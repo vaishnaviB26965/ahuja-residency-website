@@ -49,6 +49,8 @@ migration safeguards, or checks for non-trivial logic.
   reversible where policy allows, and protected against stale prices or availability.
 - Existing indexed URLs must have an explicit migration or redirect outcome.
 - Editors must be able to make routine content changes without engineering help.
+- Minimize personal data and third parties; inventory every cookie and tag, and gate
+  non-essential tracking behind valid, reversible consent wherever required.
 - No dark patterns, review gating, misleading urgency, or inaccessible interactions.
 
 Keep changes focused. Never commit secrets, credentials, guest data, or production

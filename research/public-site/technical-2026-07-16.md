@@ -52,6 +52,18 @@ These are lab observations, not field Core Web Vitals.
 Observed domains include Google Tag Manager/Analytics/Ads, Google reCAPTCHA,
 Facebook, Microsoft Clarity/Bing, Google Fonts, and Icons8.
 
+## Cookies and consent
+
+The sampled public homepage source loaded Google Tag Manager, Meta Pixel, Microsoft
+Clarity, and reCAPTCHA code but exposed no recognizable consent-management platform
+or cookie-policy page. Popup Maker also declares cookies that remember closed popups;
+those are interface state, not privacy consent.
+
+This observation is location- and date-specific. A region-targeted banner or tags
+injected through the private Tag Manager container may not be visible in this test.
+Authenticated access must establish the complete cookie/tag inventory, purposes,
+retention, recipients, consent defaults, withdrawal behavior, and privacy notices.
+
 ## Response headers
 
 The sampled homepage returned:
