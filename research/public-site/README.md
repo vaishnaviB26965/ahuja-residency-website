@@ -35,6 +35,8 @@ Captured: `2026-07-16` (exact UTC timestamp in `summary.json`)
 - [`external-domains.csv`](external-domains.csv) — linked external-domain counts
 - [`booking-handoffs-2026-07-16.csv`](booking-handoffs-2026-07-16.csv) — rendered
   hotel booking destinations and external property identifiers
+- [`wordpress-components-2026-07-16.csv`](wordpress-components-2026-07-16.csv) —
+  publicly detectable themes, plugins, page coverage, and apparent purpose
 - [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md) — field definitions and limitations
 
 These files can support URL migration, redirect planning, content modeling, media

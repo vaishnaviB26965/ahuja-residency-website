@@ -52,6 +52,9 @@ a browser run.
   host, provider property ID, and provider chain ID where present. This browser-derived
   file is dated because destinations are generated only after submitting the rendered
   booking form and are not visible in static page links.
+- `wordpress-components-2026-07-16.csv`: components detectable from public asset
+  paths, generator metadata, sitemaps, or unresolved markup. `pages_observed` is the
+  number of crawled pages exposing an asset path, not proof of activation or use.
 
 ## Limitations
 
@@ -60,5 +63,7 @@ a browser run.
 - Lazy-loaded, background, video, CSS, and API-delivered assets may be incomplete.
 - Request timing is not field performance or Core Web Vitals.
 - Generator metadata can be absent, cached, misleading, or outdated.
+- Backend-only plugins and code that emits no public evidence cannot be inventoried
+  without authenticated hosting or WordPress access.
 - A successful response does not prove content quality, accessibility, security, or
   operational correctness.

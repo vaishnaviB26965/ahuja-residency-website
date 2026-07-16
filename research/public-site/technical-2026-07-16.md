@@ -16,9 +16,10 @@ Public evidence only. Validate again before making implementation or security cl
 - TranslatePress English/Japanese routing
 - Contact Form 7 and reCAPTCHA
 
-The homepage references at least 15 plugin families, including Elementor,
-Templaza/UIPro, Advanced Product, Slider Revolution, Contact Form 7, MakeStories,
-testimonials, popups, careers, translation, and UTM tracking.
+The public crawl exposed asset paths for 16 plugin families. Additional metadata
+identified Yoast SEO, WP Rocket, and Redux. See
+`wordpress-components-2026-07-16.csv` for the dated inventory and apparent roles.
+This cannot reveal backend-only plugins.
 
 This is a customized WordPress theme implementation, not Wix and not a ground-up
 custom application. Public assets do not reveal how much PHP in the child theme is
