@@ -1,0 +1,63 @@
+# Repository instructions
+
+Build a fast, accessible, secure hospitality website that increases qualified
+direct bookings and leaves Ahuja Residences in control.
+
+Read `README.md`, the task, and every affected file before changing anything.
+Trace the real flow end to end and search before creating new code.
+
+No application has been scaffolded yet. Do not infer a framework, package manager,
+CMS, deployment platform, or test runner before discovery.
+
+## Commands
+
+```bash
+git diff --check
+git status --short --branch
+```
+
+There is no install, build, lint, test, or run command yet. Add only commands that
+have actually been verified.
+
+## Engineering
+
+Follow the pinned [Ponytail](third_party/ponytail/README.md) rules:
+
+1. Do we need to build it?
+2. Does it already exist here?
+3. Does the standard library solve it?
+4. Does the platform solve it natively?
+5. Does an installed dependency solve it?
+6. Can the solution be smaller?
+7. Only then write the minimum code that works.
+
+Prefer deletion over addition and boring over clever. Do not add speculative
+dependencies, abstractions, configuration, wrappers, or extension points. Never
+simplify away security, validation, accessibility, data-loss prevention, SEO
+migration safeguards, or checks for non-trivial logic.
+
+## Product constraints
+
+- The primary outcome is completed direct bookings, not visual novelty.
+- Mobile experience is the default.
+- Property content must be structured and reusable.
+- Integrate a certified booking engine; do not recreate inventory, rates, payments,
+  or channel parity.
+- Existing indexed URLs must have an explicit migration or redirect outcome.
+- Editors must be able to make routine content changes without engineering help.
+- No dark patterns, review gating, misleading urgency, or inaccessible interactions.
+
+Keep changes focused. Never commit secrets, credentials, guest data, or production
+exports. Run relevant checks before claiming completion; say why if a check cannot
+run. Review correctness and risk separately from Ponytail's complexity review.
+
+Keep pull requests brief, focused, and easy to review: one coherent outcome, a
+concise description, and only relevant verification and risks.
+
+Run independent parallel work in separate Git worktrees. Give each worktree a
+distinct branch and non-overlapping file or subsystem ownership; integrate and
+verify centrally.
+
+Keep repository guidance cross-agent and tool-neutral. `AGENTS.md` is the single
+source of truth; do not duplicate it into agent-specific files, prompts, manifests,
+hooks, or configuration unless a tool cannot use it and there is a current need.
