@@ -1,0 +1,15 @@
+{
+  "captured_at": "2026-07-16T19:02:50.433976+00:00",
+  "source": "https://ahujaresidences.com/sitemap_index.xml",
+  "urls": 165,
+  "successful": 165,
+  "errors": 0,
+  "sitemaps": {
+    "post-sitemap.xml": 55,
+    "page-sitemap.xml": 24,
+    "ap_product-sitemap.xml": 42,
+    "makestories_story-sitemap.xml": 30,
+    "category-sitemap.xml": 2,
+    "ktspcategory-sitemap.xml": 12
+  }
+}
