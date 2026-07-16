@@ -1,0 +1,60 @@
+# Public-site dataset dictionary
+
+The crawler reads the public XML sitemaps and each listed HTML page. Counts describe
+markup returned to the crawler unless a dated analysis explicitly says it came from
+a browser run.
+
+## `summary.json`
+
+| Field | Meaning |
+| --- | --- |
+| `captured_at` | UTC time when the crawl began |
+| `source` | Sitemap index used for discovery |
+| `urls` | Discovered sitemap URLs |
+| `successful` | URLs returning HTTP 200 |
+| `errors` | Requests or parses that raised an error |
+| `sitemaps` | URL count grouped by child sitemap |
+
+## `pages.csv`
+
+| Field | Meaning |
+| --- | --- |
+| `sitemap` | Child sitemap containing the URL |
+| `url` | Discovered URL |
+| `status` | HTTP response status |
+| `final_url` | URL after redirects |
+| `elapsed_ms` | request duration in the crawl environment |
+| `html_bytes` | downloaded HTML response size |
+| `content_type` | response content type |
+| `title` | HTML title text |
+| `description` | meta description |
+| `canonical` | canonical link target |
+| `robots` | meta robots value |
+| `lang` | HTML document language |
+| `h1_count` | number of non-empty H1 elements |
+| `h1` | H1 text, joined with ` | ` when multiple exist |
+| `images` | image elements in returned markup |
+| `images_missing_alt` | image elements with missing or blank alt text |
+| `forms` | form elements |
+| `scripts` | script elements |
+| `stylesheets` | stylesheet link elements |
+| `jsonld` | JSON-LD script elements |
+| `generators` | public generator metadata |
+| `error` | request or parse error, if any |
+
+## Relationship files
+
+- `internal-links.csv`: `source` page and normalized internal `target`; fragments are
+  removed, but query strings are retained.
+- `media.csv`: page URL and absolute media URL found in `src`, `data-src`, or `srcset`.
+- `external-domains.csv`: external domain and total link occurrences across the crawl.
+
+## Limitations
+
+- Sitemap discovery does not find orphaned or authenticated pages.
+- Static HTML counts can differ from the rendered browser DOM.
+- Lazy-loaded, background, video, CSS, and API-delivered assets may be incomplete.
+- Request timing is not field performance or Core Web Vitals.
+- Generator metadata can be absent, cached, misleading, or outdated.
+- A successful response does not prove content quality, accessibility, security, or
+  operational correctness.

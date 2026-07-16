@@ -1,21 +1,54 @@
-# Public-site research
+# Public-site audit
 
-Reproducible snapshot of the crawlable Ahuja Residences website.
+Reproducible public evidence from the current Ahuja Residences website.
 
 Source: `https://ahujaresidences.com/sitemap_index.xml`
+Captured: `2026-07-16` (exact UTC timestamp in `summary.json`)
 
-- `summary.json` records capture time, URL counts, and crawl success.
-- `pages.csv` contains page-level metadata, headings, size, forms, scripts, styles,
-  images, structured-data count, and generator disclosures.
-- `external-domains.csv` counts external domains linked from crawled pages.
-- `internal-links.csv` records the public internal link graph.
-- `media.csv` records image references by page.
+## Snapshot
 
-Refresh from the repository root:
+- 165 sitemap URLs crawled successfully
+- 41 public property pages analyzed
+- 4,480 internal-link relationships recorded
+- 6,234 page-to-media references recorded
+- 21 externally linked domains recorded
+
+## Analysis
+
+- [`findings-2026-07-16.md`](findings-2026-07-16.md) — decisions supported by
+  the evidence and questions that still require private access
+- [`technical-2026-07-16.md`](technical-2026-07-16.md) — stack, delivery weight,
+  third parties, response headers, and technical risks
+- [`content-model-2026-07-16.md`](content-model-2026-07-16.md) — property content
+  inventory, repeated defects, and proposed structured-data boundary
+- [`ux-booking-2026-07-16.md`](ux-booking-2026-07-16.md) — navigation, discovery,
+  enquiry behavior, booking unknowns, and mobile observations
+
+## Dataset
+
+- [`summary.json`](summary.json) — capture time, source, URL totals, and crawl outcome
+- [`pages.csv`](pages.csv) — page-level status, metadata, headings, weight, forms,
+  scripts, styles, images, structured data, and generator disclosures
+- [`internal-links.csv`](internal-links.csv) — source-to-target internal link graph
+- [`media.csv`](media.csv) — page-to-media references
+- [`external-domains.csv`](external-domains.csv) — linked external-domain counts
+- [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md) — field definitions and limitations
+
+These files can support URL migration, redirect planning, content modeling, media
+inventory, SEO remediation, performance work, and future before/after comparisons.
+
+## Refresh
 
 ```bash
 python3 scripts/audit_public_site.py
 ```
 
-This is dated public evidence, not live analytics. Check `summary.json` before using
-the data and rerun the crawler when freshness matters.
+Run from the repository root. A refresh replaces the generated CSV/JSON snapshot;
+review the diff and add new dated analysis only when conclusions materially change.
+
+## Evidence boundary
+
+This is dated public evidence, not live analytics or an authenticated system audit.
+It does not establish traffic, rankings, conversion, revenue, CMS workflows, lead
+routing, hosting operations, or booking/PMS/payment/CRM capabilities. Check
+`summary.json` before use and rerun the crawler whenever freshness matters.
