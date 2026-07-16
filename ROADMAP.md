@@ -7,8 +7,9 @@ content ownership, and booking-provider cooperation are confirmed.
 
 **Do**
 
-- Get access to the current website, domain, hosting, analytics, Search Console,
-  booking engine, PMS, CRM, and relevant vendor contacts.
+- Get access to the current WordPress admin, source repository and deployment history,
+  hosting files/database and backups, domain, analytics, Search Console, booking engine,
+  PMS, CRM, and relevant vendor contacts.
 - Inventory public URLs, property pages, content, media, forms, scripts, plugins,
   integrations, and current operating costs.
 - Establish current traffic, rankings, speed, enquiries, and direct-booking conversion.

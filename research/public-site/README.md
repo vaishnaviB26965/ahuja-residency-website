@@ -48,8 +48,10 @@ inventory, SEO remediation, performance work, and future before/after comparison
 python3 scripts/audit_public_site.py
 ```
 
-Run from the repository root. A refresh replaces the generated CSV/JSON snapshot;
-review the diff and add new dated analysis only when conclusions materially change.
+Run from the repository root. It refreshes `summary.json`, `pages.csv`,
+`internal-links.csv`, `media.csv`, and `external-domains.csv`. The dated booking and
+WordPress-component inventories require separate browser/public-code verification.
+Review diffs and add new dated analysis only when conclusions materially change.
 
 ## Evidence boundary
 
