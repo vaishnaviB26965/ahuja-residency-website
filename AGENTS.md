@@ -67,6 +67,7 @@ hooks, or configuration unless a tool cannot use it and there is a current need.
 - `README.md` owns the stable project overview and navigation.
 - `ROADMAP.md` owns delivery phases and exit criteria.
 - `AGENTS.md` owns working rules and verified commands.
+- `research/` contains dated evidence, not current product instructions.
 - `third_party/` contains pinned upstream material only.
 
 Before adding guidance, search for its canonical owner. Update that source and link

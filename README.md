@@ -5,4 +5,5 @@ mobile experience that helps guests find the right property and book directly.
 
 - [ROADMAP.md](ROADMAP.md) — delivery phases and exit criteria
 - [AGENTS.md](AGENTS.md) — repository rules and verified commands
+- [`research/public-site/`](research/public-site/) — dated public-site evidence
 - [`third_party/ponytail/`](third_party/ponytail/) — pinned Ponytail references
