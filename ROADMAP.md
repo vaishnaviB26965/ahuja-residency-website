@@ -24,6 +24,8 @@ content ownership, and booking-provider cooperation are confirmed.
 **Do**
 
 - Map the guest journey from landing page to completed booking.
+- Map how authorized assistants could discover, compare, and initiate the same journey
+  without creating a separate source of truth.
 - Define property, room, amenity, offer, dining, event, location, and policy content.
 - Separate required launch features from later ideas.
 - Identify missing, outdated, or low-quality copy and photography.
@@ -110,4 +112,3 @@ content ownership, and booking-provider cooperation are confirmed.
 **Exit when**
 
 - The site has a stable operating baseline and a data-backed improvement backlog.
-

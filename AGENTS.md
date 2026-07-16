@@ -41,8 +41,12 @@ migration safeguards, or checks for non-trivial logic.
 - The primary outcome is completed direct bookings, not visual novelty.
 - Mobile experience is the default.
 - Property content must be structured and reusable.
+- Prepare for agentic commerce: expose trustworthy, machine-readable property,
+  availability, price, policy, and booking data from the same sources used by guests.
 - Integrate a certified booking engine; do not recreate inventory, rates, payments,
   or channel parity.
+- Any agent-initiated booking action must be authenticated, consented, auditable,
+  reversible where policy allows, and protected against stale prices or availability.
 - Existing indexed URLs must have an explicit migration or redirect outcome.
 - Editors must be able to make routine content changes without engineering help.
 - No dark patterns, review gating, misleading urgency, or inaccessible interactions.
