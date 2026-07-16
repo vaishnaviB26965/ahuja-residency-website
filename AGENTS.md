@@ -61,3 +61,15 @@ verify centrally.
 Keep repository guidance cross-agent and tool-neutral. `AGENTS.md` is the single
 source of truth; do not duplicate it into agent-specific files, prompts, manifests,
 hooks, or configuration unless a tool cannot use it and there is a current need.
+
+## Documentation ownership
+
+- `README.md` owns the stable project overview and navigation.
+- `ROADMAP.md` owns delivery phases and exit criteria.
+- `AGENTS.md` owns working rules and verified commands.
+- `third_party/` contains pinned upstream material only.
+
+Before adding guidance, search for its canonical owner. Update that source and link
+to it elsewhere; do not copy the text. Delete obsolete guidance instead of adding
+exceptions. Avoid volatile task status, duplicated checklists, speculative documents,
+and agent-specific copies that can drift.
