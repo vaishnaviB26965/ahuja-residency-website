@@ -8,6 +8,8 @@ Source: `https://ahujaresidences.com/sitemap_index.xml`
 - `pages.csv` contains page-level metadata, headings, size, forms, scripts, styles,
   images, structured-data count, and generator disclosures.
 - `external-domains.csv` counts external domains linked from crawled pages.
+- `internal-links.csv` records the public internal link graph.
+- `media.csv` records image references by page.
 
 Refresh from the repository root:
 
@@ -17,4 +19,3 @@ python3 scripts/audit_public_site.py
 
 This is dated public evidence, not live analytics. Check `summary.json` before using
 the data and rerun the crawler when freshness matters.
-

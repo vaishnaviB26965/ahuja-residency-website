@@ -71,6 +71,7 @@ class PageParser(HTMLParser):
         self.jsonld = 0
         self.generators: list[str] = []
         self.links: set[str] = set()
+        self.media: set[str] = set()
         self._capture: str | None = None
         self._text: list[str] = []
 
@@ -102,6 +103,12 @@ class PageParser(HTMLParser):
             self.images += 1
             if not (attributes.get("alt") or "").strip():
                 self.images_missing_alt += 1
+            for name in ("src", "data-src"):
+                if attributes.get(name):
+                    self.media.add(attributes[name])
+            for item in (attributes.get("srcset") or "").split(","):
+                if item.strip():
+                    self.media.add(item.strip().split()[0])
         elif tag == "form":
             self.forms += 1
         elif tag == "script":
@@ -126,10 +133,14 @@ class PageParser(HTMLParser):
             self._text.append(data)
 
 
-def audit(row: tuple[str, str]) -> tuple[dict[str, object], Counter[str]]:
+def audit(
+    row: tuple[str, str],
+) -> tuple[dict[str, object], Counter[str], set[str], set[str]]:
     sitemap, url = row
     result: dict[str, object] = {"sitemap": sitemap, "url": url}
     domains: Counter[str] = Counter()
+    internal_links: set[str] = set()
+    media: set[str] = set()
     try:
         status, final_url, headers, body, elapsed_ms = fetch(url)
         parser = PageParser()
@@ -137,8 +148,11 @@ def audit(row: tuple[str, str]) -> tuple[dict[str, object], Counter[str]]:
         for link in parser.links:
             absolute = urljoin(final_url, link)
             domain = urlparse(absolute).netloc.lower()
-            if domain and domain != urlparse(ROOT).netloc:
+            if domain == urlparse(ROOT).netloc:
+                internal_links.add(absolute.split("#", 1)[0])
+            elif domain:
                 domains[domain] += 1
+        media = {urljoin(final_url, item) for item in parser.media}
         result.update(
             status=status,
             final_url=final_url,
@@ -163,7 +177,7 @@ def audit(row: tuple[str, str]) -> tuple[dict[str, object], Counter[str]]:
         )
     except Exception as error:
         result.update(status="", final_url="", error=f"{type(error).__name__}: {error}")
-    return result, domains
+    return result, domains, internal_links, media
 
 
 def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
@@ -185,15 +199,31 @@ def main() -> None:
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         audited = list(pool.map(audit, sitemap_rows))
 
-    pages = [row for row, _ in audited]
+    pages = [row for row, _, _, _ in audited]
     domains: Counter[str] = Counter()
-    for _, counts in audited:
+    for _, counts, _, _ in audited:
         domains.update(counts)
 
     write_csv(args.output / "pages.csv", pages)
     write_csv(
         args.output / "external-domains.csv",
         [{"domain": domain, "links": count} for domain, count in domains.most_common()],
+    )
+    write_csv(
+        args.output / "internal-links.csv",
+        [
+            {"source": page["url"], "target": target}
+            for page, _, links, _ in audited
+            for target in sorted(links)
+        ],
+    )
+    write_csv(
+        args.output / "media.csv",
+        [
+            {"page": page["url"], "url": media_url}
+            for page, _, _, media_urls in audited
+            for media_url in sorted(media_urls)
+        ],
     )
     summary = {
         "captured_at": captured_at,
