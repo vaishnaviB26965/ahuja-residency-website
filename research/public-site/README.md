@@ -9,6 +9,7 @@ Captured: `2026-07-16` (exact UTC timestamp in `summary.json`)
 
 - 165 sitemap URLs crawled successfully
 - 41 public property pages analyzed
+- 16 rendered hotel booking handoffs traced
 - 4,480 internal-link relationships recorded
 - 6,234 page-to-media references recorded
 - 21 externally linked domains recorded
@@ -32,6 +33,8 @@ Captured: `2026-07-16` (exact UTC timestamp in `summary.json`)
 - [`internal-links.csv`](internal-links.csv) — source-to-target internal link graph
 - [`media.csv`](media.csv) — page-to-media references
 - [`external-domains.csv`](external-domains.csv) — linked external-domain counts
+- [`booking-handoffs-2026-07-16.csv`](booking-handoffs-2026-07-16.csv) — rendered
+  hotel booking destinations and external property identifiers
 - [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md) — field definitions and limitations
 
 These files can support URL migration, redirect planning, content modeling, media

@@ -48,6 +48,10 @@ a browser run.
   removed, but query strings are retained.
 - `media.csv`: page URL and absolute media URL found in `src`, `data-src`, or `srcset`.
 - `external-domains.csv`: external domain and total link occurrences across the crawl.
+- `booking-handoffs-2026-07-16.csv`: source property page, observed provider and
+  host, provider property ID, and provider chain ID where present. This browser-derived
+  file is dated because destinations are generated only after submitting the rendered
+  booking form and are not visible in static page links.
 
 ## Limitations
 

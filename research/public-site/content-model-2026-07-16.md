@@ -23,7 +23,8 @@ Public evidence from the 41 property URLs in the property sitemap.
 ## Portfolio-wide content issues
 
 - All 41 property pages contain more than one H1: 38 have two and three have three.
-- All 41 expose enquiry-modal behavior rather than a verified live booking flow.
+- All 41 expose enquiry behavior; the 16 hotel pages also expose off-site booking
+  handoffs, while the 25 serviced-apartment pages do not.
 - Repeated template errors include `Book This Tent` and `You May Interested Width`.
 - `Book This Tent` appeared 164 times across the property sample.
 - Five property pages lack meta descriptions.
@@ -45,4 +46,3 @@ of content blocks. Do not copy the current page-builder HTML into the future CMS
 - Review image ownership and select approved master assets.
 - Rewrite or edit inconsistent property copy.
 - Decide which languages launch and who approves translations.
-

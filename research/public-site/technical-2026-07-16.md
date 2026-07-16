@@ -7,6 +7,7 @@ Public evidence only. Validate again before making implementation or security cl
 - Hostinger with LiteSpeed
 - PHP 8.2.30
 - WordPress 7.0.1
+- TemPlaza Kamper commercial theme with a `kamper-child` customization layer
 - Elementor 3.33.0
 - Slider Revolution 6.7.23
 - WP Rocket 3.21.3
@@ -18,6 +19,20 @@ Public evidence only. Validate again before making implementation or security cl
 The homepage references at least 15 plugin families, including Elementor,
 Templaza/UIPro, Advanced Product, Slider Revolution, Contact Form 7, MakeStories,
 testimonials, popups, careers, translation, and UTM tracking.
+
+This is a customized WordPress theme implementation, not Wix and not a ground-up
+custom application. Public assets do not reveal how much PHP in the child theme is
+bespoke.
+
+## Booking handoffs
+
+Rendered browser tests found a `Book Now` flow on all 16 hotel property pages:
+
+- 12 hand off to `bookmystay.io`
+- 4 hand off to Sabre SynXis at `be.synxis.com`, all under chain ID `34682`
+
+The 25 serviced-apartment pages expose enquiry behavior but no equivalent rendered
+booking form. See `booking-handoffs-2026-07-16.csv` for property mappings.
 
 ## Delivery and page weight
 
@@ -55,4 +70,3 @@ Referrer-Policy, or Permissions-Policy headers. This is not a penetration test.
 - Dependency and patch-management burden
 - Consent behavior and privacy coverage for analytics/advertising scripts
 - Backup, restore, monitoring, and incident practices
-

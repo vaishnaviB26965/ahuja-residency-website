@@ -18,14 +18,19 @@ Public static and browser-based observations. No forms were submitted.
 - Public property calls to action use `#modal-enquiry`.
 - Property pages label modal content `Book This Tent`, indicating template leakage.
 - A sampled property page contained duplicate `id="modal-enquiry"` elements.
+- All 16 hotel pages expose a rendered date/guest form that hands booking off-site:
+  12 to BookMyStay and four to Sabre SynXis.
+- All 25 serviced-apartment pages expose enquiry behavior without that booking form.
 - Homepage contact form asks for name, email, phone, booking date, and query.
 - Event form asks for name, phone, email, location, attendees, event date, event type,
   and details.
 - Careers leave the site for Zoho Recruit.
 - WhatsApp is a prominent external contact path.
 
-No public markup identified the certified booking/PMS provider. The current experience
-appears enquiry-led until provider access proves otherwise.
+The exact handoff mapping is in `booking-handoffs-2026-07-16.csv`. The destinations
+are generated after form submission, so the static link crawl did not expose them.
+Public evidence still does not establish how either provider connects to the PMS,
+channel manager, payments, CRM, or the source of rates and availability.
 
 ## Mobile browser observation
 
@@ -42,4 +47,3 @@ appears enquiry-led until provider access proves otherwise.
 - What are form completion and booking conversion rates?
 - Which booking, PMS, channel-manager, and payment products are contracted?
 - Which fields and flows are mandatory under those providers' APIs?
-
