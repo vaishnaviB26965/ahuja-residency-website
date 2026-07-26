@@ -2,6 +2,7 @@
   "name": "ahuja-residences-website",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@10.12.1",
   "engines": {
     "node": "24.x",
@@ -12,10 +13,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "payload": "payload",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@payloadcms/db-postgres": "3.86.0",
+    "@payloadcms/next": "3.86.0",
+    "@payloadcms/richtext-lexical": "3.86.0",
+    "@payloadcms/ui": "3.86.0",
+    "graphql": "16.11.0",
     "next": "16.2.12",
+    "payload": "3.86.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },

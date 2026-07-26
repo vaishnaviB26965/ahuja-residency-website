@@ -7,8 +7,8 @@ Read `README.md`, the task, and every affected file before changing anything.
 Trace the real flow end to end and search before creating new code.
 
 The application shell uses Next.js App Router, strict TypeScript, Tailwind CSS,
-Node.js 24, and pnpm. Local development PostgreSQL runs through Docker Compose.
-Payload, booking integrations, and a test runner have not been added yet.
+Node.js 24, pnpm, and Payload CMS. Local development PostgreSQL runs through
+Docker Compose. Booking integrations and a test runner have not been added yet.
 
 ## Commands
 
@@ -19,6 +19,10 @@ pnpm install
 docker compose up -d --wait postgres
 docker compose ps
 docker compose stop postgres
+pnpm payload migrate
+pnpm payload migrate:status
+pnpm payload generate:types
+pnpm payload generate:importmap
 pnpm dev
 pnpm lint
 pnpm typecheck
