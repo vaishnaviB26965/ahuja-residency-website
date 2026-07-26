@@ -6,18 +6,27 @@ direct bookings and leaves Ahuja Residences in control.
 Read `README.md`, the task, and every affected file before changing anything.
 Trace the real flow end to end and search before creating new code.
 
-No application has been scaffolded yet. Do not infer a framework, package manager,
-CMS, deployment platform, or test runner before discovery.
+The application shell uses Next.js App Router, strict TypeScript, Tailwind CSS,
+Node.js 24, and pnpm. Payload, PostgreSQL, booking integrations, and a test runner
+have not been added yet.
 
 ## Commands
 
 ```bash
+nvm use
+corepack enable
+pnpm install
+pnpm dev
+pnpm lint
+pnpm typecheck
+pnpm build
+pnpm start
 git diff --check
 git status --short --branch
 ```
 
-There is no install, build, lint, test, or run command yet. Add only commands that
-have actually been verified.
+Run `pnpm build` before `pnpm start`. Add only commands that have actually been
+verified.
 
 ## Engineering
 
