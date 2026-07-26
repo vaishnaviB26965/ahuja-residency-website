@@ -80,6 +80,9 @@ when it stops adding information.
 - The primary outcome is completed direct bookings, not visual novelty.
 - Mobile experience is the default.
 - Property content must be structured and reusable.
+- Keep CMS schemas minimal and editor-readable: add fields only for a current
+  public or editorial need, use plain labels, and avoid speculative page-builder
+  controls.
 - Prepare for agentic commerce: expose trustworthy, machine-readable property,
   availability, price, policy, and booking data from the same sources used by guests.
 - Integrate a certified booking engine; do not recreate inventory, rates, payments,

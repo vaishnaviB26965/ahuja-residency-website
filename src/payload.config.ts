@@ -1,9 +1,9 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
-import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import path from "node:path";
 import { buildConfig } from "payload";
 import { fileURLToPath } from "node:url";
 
+import { Properties } from "@/collections/Properties";
 import { Users } from "@/collections/Users";
 
 const filename = fileURLToPath(import.meta.url);
@@ -26,14 +26,13 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users],
+  collections: [Users, Properties],
   db: postgresAdapter({
     pool: {
       connectionString: requireEnvironmentVariable("DATABASE_URL"),
     },
     push: false,
   }),
-  editor: lexicalEditor(),
   graphQL: {
     disable: true,
   },
