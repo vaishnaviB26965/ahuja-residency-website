@@ -36,6 +36,29 @@ dependencies, abstractions, configuration, wrappers, or extension points. Never
 simplify away security, validation, accessibility, data-loss prevention, SEO
 migration safeguards, or checks for non-trivial logic.
 
+## Code shape and architecture context
+
+Keep modules cohesive and easy to review. File size is a signal, not a rule:
+split when a file owns multiple responsibilities, changes for unrelated reasons,
+or becomes difficult to test and understand. Do not split solely to satisfy a
+line-count limit.
+
+Prefer colocating implementation, tests, types, and route-specific components.
+Extract shared code only after a real second use or when required by a stable
+cross-system contract.
+
+Do not create companion documentation for every folder, file, or function.
+Comments and documentation should explain non-obvious decisions, invariants,
+failure modes, security boundaries, or external-system contracts—not restate code.
+
+Record expensive-to-reverse decisions, such as CMS selection, booking ownership,
+canonical data sources, and URL migration strategy, in a short decision record.
+Do not create decision records for routine implementation choices.
+
+Add directory-level guidance only when a subsystem has durable rules not covered
+here. Keep it local, short, linked from the repository navigation, and delete it
+when it stops adding information.
+
 ## Product constraints
 
 - The primary outcome is completed direct bookings, not visual novelty.
