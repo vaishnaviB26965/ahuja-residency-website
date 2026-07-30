@@ -1,5 +1,17 @@
 import type { Metadata } from "next";
+import { Jost, Marcellus } from "next/font/google";
 import "../globals.css";
+
+const jost = Jost({
+  subsets: ["latin"],
+  variable: "--font-jost",
+});
+
+const marcellus = Marcellus({
+  subsets: ["latin"],
+  variable: "--font-marcellus",
+  weight: "400",
+});
 
 export const metadata: Metadata = {
   title: "Ahuja Residences",
@@ -13,8 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={`${jost.variable} ${marcellus.variable}`}>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

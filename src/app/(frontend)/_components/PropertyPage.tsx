@@ -76,11 +76,11 @@ export async function PropertyPage({
   return (
     <main className="flex min-h-screen items-center justify-center px-6 py-16">
       <article
-        className="w-full max-w-3xl rounded-3xl border border-black/10 bg-white p-8 shadow-sm sm:p-12"
+        className="border-rule bg-surface w-full max-w-3xl rounded-3xl border p-8 shadow-sm sm:p-12"
         aria-labelledby="property-name"
       >
         <div className="flex flex-wrap items-center gap-3">
-          <p className="text-sm font-semibold tracking-[0.16em] text-black/60 uppercase">
+          <p className="text-brand text-sm font-semibold tracking-[0.16em] uppercase">
             Ahuja Residences · {propertyTypeLabels[propertyType]}
           </p>
           {isDraft ? (
@@ -91,14 +91,14 @@ export async function PropertyPage({
         </div>
         <h1
           id="property-name"
-          className="mt-5 text-4xl leading-tight font-semibold tracking-tight sm:text-5xl"
+          className="font-display text-brand mt-5 text-4xl leading-tight font-normal tracking-tight sm:text-5xl"
         >
           {property.name}
         </h1>
-        <p className="mt-3 text-base font-medium text-black/60">
+        <p className="text-muted mt-3 text-base font-medium">
           {property.city}
         </p>
-        <p className="mt-7 max-w-2xl text-base leading-7 text-black/70 sm:text-lg">
+        <p className="text-muted mt-7 max-w-2xl text-base leading-7 sm:text-lg">
           {property.summary}
         </p>
       </article>
