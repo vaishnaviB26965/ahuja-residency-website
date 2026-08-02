@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --breakpoint-nav: 60rem;
   --color-page: #f9f9f5;
   --color-surface: #ffffff;
   --color-ink: #1f2124;
@@ -39,8 +40,123 @@ body {
   display: none;
 }
 
-.site-mobile-nav {
-  box-shadow: 100vw 0 0 100vw rgb(0 0 0 / 65%);
+.site-mobile-dialog {
+  transform: translateX(-100%);
+  transition:
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    display 350ms allow-discrete,
+    overlay 350ms allow-discrete;
+}
+
+.site-mobile-dialog[open] {
+  transform: translateX(0);
+}
+
+.site-mobile-dialog::backdrop {
+  background: transparent;
+  transition:
+    background-color 300ms ease,
+    display 300ms allow-discrete,
+    overlay 300ms allow-discrete;
+}
+
+.site-mobile-dialog[open]::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+@starting-style {
+  .site-mobile-dialog[open] {
+    transform: translateX(-100%);
+  }
+
+  .site-mobile-dialog[open]::backdrop {
+    background: transparent;
+  }
+}
+
+.home-hero-image {
+  transition: opacity 1s ease;
+}
+
+.home-hero-title {
+  font-size: 6.25vw;
+  line-height: 14.5833vw;
+  letter-spacing: 0.2083vw;
+  animation: home-hero-title-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-hero-description {
+  font-size: 3.3333vw;
+  line-height: 5.8333vw;
+  letter-spacing: 0.2083vw;
+  animation: home-hero-description-in 1s 460ms cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+@media (min-width: 30rem) {
+  .home-hero-title {
+    font-size: 5.2083vw;
+    line-height: 12.5vw;
+    letter-spacing: 0.3906vw;
+  }
+
+  .home-hero-description {
+    font-size: 2.0833vw;
+    line-height: 3.6458vw;
+    letter-spacing: 0.2604vw;
+  }
+}
+
+@media (min-width: 48.625rem) {
+  .home-hero-title {
+    font-size: 5.3711vw;
+    line-height: 12.5vw;
+    letter-spacing: 0.3906vw;
+  }
+
+  .home-hero-description {
+    font-size: 1.6602vw;
+    line-height: 2.0508vw;
+    letter-spacing: 0.293vw;
+  }
+}
+
+@media (min-width: 64rem) {
+  .home-hero-title {
+    font-size: min(70px, 5.8333vw);
+    line-height: min(150px, 12.5vw);
+    letter-spacing: min(5px, 0.4167vw);
+  }
+
+  .home-hero-description {
+    font-size: min(20px, 1.6667vw);
+    line-height: min(25px, 2.0833vw);
+    letter-spacing: min(4px, 0.3333vw);
+  }
+}
+
+@keyframes home-hero-title-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes home-hero-description-in {
+  from {
+    opacity: 0;
+    transform: translateX(4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .site-nav-linked-back-label {
@@ -55,14 +171,18 @@ body {
   transform: rotate(180deg);
 }
 
-@media (max-width: 63.999rem) {
+@media (max-width: 59.999rem) {
+  .site-nav-item > summary .site-nav-chevron svg {
+    transform: rotate(-90deg);
+  }
+
   .site-nav-item[open] > summary {
     position: fixed;
-    top: 5rem;
+    top: 0;
     left: 0;
     z-index: 70;
     display: flex;
-    width: min(250px, calc(100% - 4rem));
+    width: 100%;
     height: 3.5rem;
     transform: none;
     align-items: center;
@@ -79,32 +199,67 @@ body {
     display: inline;
   }
 
-  .site-nav-item[open] > summary svg {
+  .site-nav-item[open] > summary .site-nav-chevron {
     order: -1;
+    width: auto;
+    height: auto;
+    border-left: 0;
+  }
+
+  .site-nav-item[open] > summary svg {
     transform: rotate(90deg);
   }
 
   .site-nav-item[open] + .site-nav-submenu {
     position: fixed;
-    top: 8.5rem;
+    top: 3.5rem;
     bottom: 0;
     left: 0;
     z-index: 60;
-    width: min(250px, calc(100% - 4rem));
+    width: 100%;
     margin: 0;
     overflow-y: auto;
     border-left: 0;
     background: var(--color-surface);
+    animation: site-nav-submenu-enter 300ms cubic-bezier(0.22, 1, 0.36, 1)
+      both;
   }
 }
 
-@media (min-width: 64rem) {
-  .site-mobile-nav {
-    box-shadow: none;
+@keyframes site-nav-submenu-enter {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (min-width: 60rem) {
+  .site-desktop-nav[data-overlay="false"] > ul > li > a,
+  .site-desktop-nav[data-overlay="false"] > ul > li > details > summary {
+    color: var(--color-brand);
   }
 
   .site-nav-entry:hover > .site-nav-submenu,
   .site-nav-entry:focus-within > .site-nav-submenu {
     display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-mobile-dialog,
+  .site-mobile-dialog::backdrop,
+  .site-nav-item[open] + .site-nav-submenu,
+  .home-hero-image {
+    transition-duration: 0.01ms;
+  }
+
+  .site-nav-item[open] + .site-nav-submenu,
+  .home-hero-title,
+  .home-hero-description {
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
   }
 }

@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
         pathname: "/wp-content/uploads/**",
         protocol: "https",
       },
+      {
+        hostname: "ahujaresidences.com",
+        pathname:
+          "/wp-content/plugins/translatepress-multilingual/assets/flags/**",
+        protocol: "https",
+      },
     ],
   },
   turbopack: {

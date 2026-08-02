@@ -1,15 +1,25 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
 
 type NavigationItem = {
   label: string;
   href?: string;
-  external?: boolean;
+  local?: boolean;
+  newTab?: boolean;
   children?: readonly NavigationItem[];
 };
 
+// Keep unfinished destinations usable until their local replacements are ready.
+const productionPage = (path: `/${string}`) =>
+  `https://ahujaresidences.com${path}`;
+
 const navigation: readonly NavigationItem[] = [
-  { label: "Home", href: "/" },
+  { label: "Home", href: "/", local: true },
   {
     label: "About us",
     href: "/about-us/",
@@ -69,32 +79,59 @@ const navigation: readonly NavigationItem[] = [
   {
     label: "Careers",
     href: "https://ahujaresidencycareers.peoplestrong.com/home",
-    external: true,
+    newTab: true,
   },
   { label: "Contact Us", href: "/contact-us/" },
   {
     label: "EN",
     href: "/",
+    local: true,
     children: [{ label: "JA", href: "/ja/" }],
   },
 ];
 
-function Chevron() {
+function Chevron({ cell = false }: { cell?: boolean }) {
   return (
-    <svg
+    <span
       aria-hidden="true"
-      className="h-3 w-3 transition-transform"
-      fill="none"
-      viewBox="0 0 12 8"
+      className={
+        cell
+          ? "site-nav-chevron flex h-auto w-[60px] shrink-0 self-stretch items-center justify-center border-l border-rule nav:w-auto nav:self-auto nav:border-0"
+          : "site-nav-chevron flex shrink-0 items-center justify-center"
+      }
     >
-      <path
-        d="m1 1 5 5 5-5"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-      />
-    </svg>
+      <svg
+        className="h-3 w-3 transition-transform"
+        fill="none"
+        viewBox="0 0 12 8"
+      >
+        <path
+          d="m1 1 5 5 5-5"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.5"
+        />
+      </svg>
+    </span>
+  );
+}
+
+function LanguageFlag({ label }: { label: string }) {
+  if (label !== "EN" && label !== "JA") {
+    return null;
+  }
+
+  return (
+    <Image
+      alt=""
+      aria-hidden="true"
+      className="mr-2 ml-1 h-[14px] w-[18px]"
+      height={14}
+      src={`https://ahujaresidences.com/wp-content/plugins/translatepress-multilingual/assets/flags/1x1/${label === "EN" ? "en_US" : "ja"}.svg`}
+      unoptimized
+      width={18}
+    />
   );
 }
 
@@ -107,47 +144,63 @@ function NavigationLink({
 }) {
   const className =
     level === 1
-      ? "block py-3 pr-12 text-sm font-medium text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:px-2 lg:py-8 lg:pr-7 lg:text-[0.78rem] lg:text-white lg:hover:text-white/75 lg:focus-visible:outline-white"
-      : "block py-2.5 pr-12 text-sm leading-5 text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+      ? `font-display flex min-h-[58px] items-center border-b border-rule px-[14px] text-[15px] font-normal text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:min-h-0 nav:border-0 nav:px-2 nav:py-4 ${item.children ? "pr-[60px] nav:pr-7" : "pr-[14px] nav:pr-2"} nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white`
+      : "block py-2.5 pr-12 text-[15px] leading-5 text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
   if (!item.href) {
     return null;
   }
 
-  if (item.external) {
+  const href =
+    item.local || !item.href.startsWith("/")
+      ? item.href
+      : productionPage(item.href as `/${string}`);
+
+  const content = (
+    <>
+      <LanguageFlag label={item.label} />
+      {item.label}
+    </>
+  );
+
+  if (href.startsWith("https://")) {
     return (
       <a
-        aria-label={`${item.label} (opens in a new tab)`}
+        aria-label={
+          item.newTab ? `${item.label} (opens in a new tab)` : undefined
+        }
         className={className}
-        href={item.href}
-        rel="noopener noreferrer"
-        target="_blank"
+        href={href}
+        rel={item.newTab ? "noopener noreferrer" : undefined}
+        target={item.newTab ? "_blank" : undefined}
       >
-        {item.label}
+        {content}
       </a>
     );
   }
 
   return (
-    <Link className={className} href={item.href}>
-      {item.label}
+    <Link className={className} href={href}>
+      {content}
     </Link>
   );
 }
 
 function NavigationItems({
+  groupName,
   items,
   level = 1,
 }: {
+  groupName: string;
   items: readonly NavigationItem[];
   level?: number;
 }) {
   const listClassName =
     level === 1
-      ? "flex flex-col px-5 py-4 lg:flex-row lg:items-center lg:gap-0.5 lg:p-0"
+      ? "flex flex-col p-0 nav:flex-row nav:items-center nav:gap-0.5"
       : level === 2
-        ? "site-nav-submenu border-rule hidden border-t bg-surface px-5 py-2 lg:absolute lg:top-full lg:left-0 lg:min-w-64 lg:rounded-b-xl lg:border lg:p-3 lg:shadow-xl"
-        : "site-nav-submenu border-rule ml-3 hidden border-l px-4 py-1 lg:absolute lg:top-0 lg:left-full lg:ml-1 lg:min-w-48 lg:rounded-xl lg:border lg:bg-surface lg:p-3 lg:shadow-xl";
+        ? "site-nav-submenu border-rule hidden border-t bg-surface px-5 py-2 nav:absolute nav:top-full nav:left-0 nav:min-w-64 nav:rounded-b-xl nav:border nav:p-3 nav:shadow-xl"
+        : "site-nav-submenu border-rule ml-3 hidden border-l px-4 py-1 nav:absolute nav:top-0 nav:left-full nav:ml-1 nav:min-w-48 nav:rounded-xl nav:border nav:bg-surface nav:p-3 nav:shadow-xl";
 
   return (
     <ul className={listClassName}>
@@ -162,12 +215,12 @@ function NavigationItems({
                     ? "site-nav-item contents"
                     : "site-nav-item relative"
                 }
-                name={level === 1 ? "primary-navigation" : undefined}
+                name={`${groupName}-${level}`}
               >
                 {item.href ? (
                   <summary
                     aria-label={`Toggle ${item.label} submenu`}
-                    className="absolute top-0 right-0 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:top-1/2 lg:h-8 lg:w-6 lg:-translate-y-1/2 lg:text-white lg:hover:text-white/75 lg:focus-visible:outline-white"
+                    className="site-nav-linked-toggle absolute top-0 right-0 z-10 flex h-[58px] w-[60px] cursor-pointer items-center justify-center border-l border-rule text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:top-1/2 nav:h-8 nav:w-6 nav:-translate-y-1/2 nav:border-0 nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white"
                   >
                     <span className="site-nav-linked-back-label">
                       {item.label}
@@ -178,16 +231,20 @@ function NavigationItems({
                   <summary
                     className={
                       level === 1
-                        ? "flex cursor-pointer items-center justify-between py-3 text-sm font-medium text-ink hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:gap-2 lg:px-2 lg:py-8 lg:text-[0.78rem] lg:text-white lg:hover:text-white/75 lg:focus-visible:outline-white"
-                        : "flex cursor-pointer items-center justify-between py-2.5 pr-2 text-sm leading-5 text-ink hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                        ? "site-nav-direct-toggle font-display flex h-[58px] cursor-pointer items-stretch justify-between border-b border-rule pl-[14px] text-[15px] font-normal text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:h-auto nav:min-h-0 nav:items-center nav:gap-2 nav:border-0 nav:px-2 nav:py-4 nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white"
+                        : "flex cursor-pointer items-center justify-between py-2.5 pr-2 text-[15px] leading-5 text-ink hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     }
                   >
-                    <span>{item.label}</span>
-                    <Chevron />
+                    <span className="flex items-center">{item.label}</span>
+                    <Chevron cell={level === 1} />
                   </summary>
                 )}
               </details>
-              <NavigationItems items={item.children} level={level + 1} />
+              <NavigationItems
+                groupName={groupName}
+                items={item.children}
+                level={level + 1}
+              />
             </>
           ) : (
             <NavigationLink item={item} level={level} />
@@ -199,56 +256,173 @@ function NavigationItems({
 }
 
 export function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const overlayHeader = pathname === "/";
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    const desktopQuery = window.matchMedia("(min-width: 60rem)");
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        dialogRef.current?.close();
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    desktopQuery.addEventListener("change", handleBreakpointChange);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      desktopQuery.removeEventListener("change", handleBreakpointChange);
+    };
+  }, [menuOpen]);
+
+  const handleNavigationClick = (event: MouseEvent<HTMLElement>) => {
+    if ((event.target as HTMLElement).closest("a")) {
+      dialogRef.current?.close();
+    }
+  };
+
+  const openMenu = (event: MouseEvent<HTMLButtonElement>) => {
+    if (!dialogRef.current?.open) {
+      dialogRef.current?.showModal();
+      setMenuOpen(true);
+      if (event.detail === 0) {
+        closeMenuButtonRef.current?.focus();
+      } else {
+        dialogRef.current?.focus();
+      }
+    }
+  };
+
+  const closeMenu = () => {
+    dialogRef.current?.close();
+  };
+
   return (
-    <header className="site-header bg-brand sticky top-0 z-50 shadow-md shadow-black/10">
+    <header
+      className={`site-header relative z-50 ${overlayHeader ? "bg-surface shadow-md shadow-black/10 nav:absolute nav:inset-x-0 nav:top-0 nav:bg-transparent nav:shadow-none" : "bg-surface shadow-md shadow-black/10"}`}
+      data-overlay={overlayHeader}
+    >
       <a
         className="bg-surface text-brand focus-visible:outline-brand sr-only z-[60] rounded-sm px-4 py-2 font-semibold focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus-visible:outline-2 focus-visible:outline-offset-2"
         href="#main-content"
       >
         Skip to main content
       </a>
-      <div className="mx-auto flex min-h-20 max-w-[1440px] items-center justify-between gap-5 px-4 sm:px-6 lg:min-h-24 lg:px-8">
+      <div className="flex min-h-[100px] w-full items-center justify-between gap-5 px-5 nav:min-h-[110px] nav:px-10">
         <Link
           aria-label="Ahuja Residences home"
           className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           href="/"
         >
-          <Image
-            alt="Ahuja Residences"
-            className="h-auto w-[132px] lg:w-[146px]"
-            height={150}
-            priority
-            src="https://ahujaresidences.com/wp-content/uploads/2025/01/ahija-new-white-logo.png"
-            width={299}
-          />
+          {overlayHeader ? (
+            <>
+              <Image
+                alt="Ahuja Residences"
+                className="h-auto w-[140px] nav:hidden"
+                height={150}
+                src="https://ahujaresidences.com/wp-content/uploads/2024/08/Ahuja-Logo_cropped.webp"
+                width={299}
+              />
+              <Image
+                alt=""
+                aria-hidden="true"
+                className="hidden h-auto w-[140px] nav:block"
+                height={150}
+                src="https://ahujaresidences.com/wp-content/uploads/2025/01/ahija-new-white-logo.png"
+                width={299}
+              />
+            </>
+          ) : (
+            <Image
+              alt="Ahuja Residences"
+              className="h-auto w-[140px]"
+              height={150}
+              src="https://ahujaresidences.com/wp-content/uploads/2024/08/Ahuja-Logo_cropped.webp"
+              width={299}
+            />
+          )}
         </Link>
 
-        <details className="group/mobile static lg:contents">
-          <summary
-            aria-label="Open navigation menu"
-            className="flex cursor-pointer items-center rounded-sm p-2 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:hidden"
+        <button
+          aria-controls="primary-navigation"
+          aria-expanded={menuOpen}
+          aria-label="Open navigation menu"
+          className="text-brand flex cursor-pointer items-center rounded-sm p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand nav:hidden"
+          onClick={openMenu}
+          ref={openMenuButtonRef}
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            className="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeWidth="1.75"
+            />
+          </svg>
+        </button>
+
+        <nav
+          aria-label="Primary navigation"
+          className="site-desktop-nav hidden nav:block nav:shrink-0"
+          data-overlay={overlayHeader}
+        >
+          <NavigationItems groupName="desktop-navigation" items={navigation} />
+        </nav>
+
+        <dialog
+          aria-label="Navigation menu"
+          className="site-mobile-dialog bg-surface fixed inset-y-0 left-0 z-[60] m-0 h-dvh max-h-none w-[250px] max-w-[calc(100%-4rem)] overflow-y-auto border-0 p-0 outline-none nav:hidden"
+          id="primary-navigation"
+          onClose={() => {
+            setMenuOpen(false);
+            window.requestAnimationFrame(() =>
+              openMenuButtonRef.current?.focus(),
+            );
+          }}
+          ref={dialogRef}
+          tabIndex={-1}
+        >
+          <button
+            aria-label="Close navigation menu"
+            className="site-mobile-menu-close text-muted flex h-[45px] w-full cursor-pointer items-center justify-end border-b border-rule pr-[22px] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand nav:hidden"
+            onClick={closeMenu}
+            ref={closeMenuButtonRef}
+            type="button"
           >
             <svg
               aria-hidden="true"
-              className="h-6 w-6"
+              className="h-5 w-5"
               fill="none"
-              viewBox="0 0 24 24"
+              viewBox="0 0 20 20"
             >
               <path
-                d="M4 7h16M4 12h16M4 17h16"
+                d="M3 3l14 14M17 3 3 17"
                 stroke="currentColor"
                 strokeLinecap="round"
-                strokeWidth="1.75"
+                strokeWidth="1.5"
               />
             </svg>
-          </summary>
-          <nav
-            aria-label="Primary navigation"
-            className="site-mobile-nav bg-surface absolute top-full left-0 hidden h-[calc(100vh-5rem)] w-[250px] max-w-[calc(100%-4rem)] overflow-y-auto border-t border-white/15 group-open/mobile:block lg:static lg:block lg:h-auto lg:w-auto lg:max-w-none lg:shrink-0 lg:overflow-visible lg:border-0 lg:bg-transparent"
-          >
-            <NavigationItems items={navigation} />
+          </button>
+          <nav aria-label="Primary navigation" onClick={handleNavigationClick}>
+            <NavigationItems groupName="mobile-navigation" items={navigation} />
           </nav>
-        </details>
+        </dialog>
       </div>
     </header>
   );
