@@ -74,7 +74,10 @@ export async function PropertyPage({
   const isDraft = property._status !== "published";
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-6 py-16">
+    <main
+      className="flex min-h-screen items-center justify-center px-6 py-16"
+      id="main-content"
+    >
       <article
         className="border-rule bg-surface w-full max-w-3xl rounded-3xl border p-8 shadow-sm sm:p-12"
         aria-labelledby="property-name"

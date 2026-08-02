@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Jost, Marcellus } from "next/font/google";
 import "../globals.css";
+import { SiteHeader } from "./_components/SiteHeader";
 
 const jost = Jost({
   subsets: ["latin"],
@@ -26,7 +27,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${jost.variable} ${marcellus.variable}`}>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <SiteHeader />
+        {children}
+      </body>
     </html>
   );
 }

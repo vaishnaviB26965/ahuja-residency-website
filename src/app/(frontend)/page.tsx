@@ -1,6 +1,9 @@
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center px-6 py-16">
+    <main
+      className="flex min-h-screen items-center justify-center px-6 py-16"
+      id="main-content"
+    >
       <section
         className="border-rule bg-surface w-full max-w-2xl rounded-3xl border p-8 shadow-sm sm:p-12"
         aria-labelledby="page-title"
