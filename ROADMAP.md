@@ -13,7 +13,10 @@ content ownership, and booking-provider cooperation are confirmed.
 - Inventory public URLs, property pages, content, media, forms, scripts, plugins,
   integrations, and current operating costs.
 - Establish current traffic, rankings, speed, enquiries, and direct-booking conversion.
-- Confirm stakeholders, approval owner, target launch scope, languages, and budget.
+- Confirm stakeholders, approval owner, target editorial roles, launch scope, languages,
+  and budget.
+- Document the current and target draft, preview, approval, publishing, and agency
+  handover workflows.
 
 **Exit when**
 
@@ -28,6 +31,8 @@ content ownership, and booking-provider cooperation are confirmed.
 - Map how authorized assistants could discover, compare, and initiate the same journey
   without creating a separate source of truth.
 - Define property, room, amenity, offer, dining, event, location, and policy content.
+- Define editor-readable blog and property workflows using representative updates from
+  the current agency-operated process.
 - Separate required launch features from later ideas.
 - Identify missing, outdated, or low-quality copy and photography.
 
