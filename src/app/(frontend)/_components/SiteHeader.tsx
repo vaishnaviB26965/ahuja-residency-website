@@ -82,6 +82,19 @@ const navigation: readonly NavigationItem[] = [
   },
 ];
 
+const overlayHeaderPaths = new Set([
+  "/",
+  "/about-us",
+  "/blogs",
+  "/blogs/news",
+  "/faqs",
+  "/hotels",
+  "/our-gallery",
+  "/service-apartments",
+  "/testimonials",
+  "/whistleblower-policy",
+]);
+
 function Chevron({ cell = false }: { cell?: boolean }) {
   return (
     <span
@@ -234,11 +247,7 @@ export function SiteHeader() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openMenuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const overlayHeader =
-    pathname === "/" ||
-    pathname === "/about-us" ||
-    pathname === "/hotels" ||
-    pathname === "/service-apartments";
+  const overlayHeader = overlayHeaderPaths.has(pathname);
 
   useEffect(() => {
     if (!menuOpen) {

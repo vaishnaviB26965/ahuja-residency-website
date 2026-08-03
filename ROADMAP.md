@@ -116,8 +116,20 @@ content ownership, and booking-provider cooperation are confirmed.
   reconstruction currently keeps filtering local with a `?city=` query. Property
   links depend on imported published records and may 404 until that content
   migration is complete.
+- [ ] Replace the hardcoded Resources content in `blogs/data.ts`, `faqs/data.ts`,
+  `our-gallery/data.ts`, and `testimonials/page.tsx`, plus the Whistleblower Policy
+  copy, with the approved Payload Post, News, Gallery, FAQ, Testimonial, and standard
+  page records. Keep these models structured and editor-readable; do not introduce a
+  generic page builder.
+- [ ] Import the full approved set of 49 Blog posts and 9 News posts, build their
+  local detail routes and blog archive pagination, and verify every existing post URL
+  has a local migration outcome. The reconstructed first archive page and News
+  archive intentionally expose local-only links while these dependencies remain
+  incomplete.
 - [ ] Import approved production media into Ahuja-owned storage and replace temporary
-  `wp-content` asset URLs without changing the verified visual baseline.
+  `wp-content` asset URLs without changing the verified visual baseline. Replace the
+  Whistleblower Policy's theme-demo hero dependency and add meaningful editorial alt
+  text to gallery records before treating the Resources migration as complete.
 - [ ] Confirm the Careers application provider behind local `/careers/` and resolve
   the currently unreachable Ahuja Rentals destination before treating either as a
   complete integration.

@@ -1,0 +1,28 @@
+# Resources public-state evidence — 2026-08-02
+
+Read-only inspection of the six production destinations under the Resources
+navigation established the reconstruction baseline. No WordPress settings or
+content were changed.
+
+| Destination | Production route | Observed public state |
+| --- | --- | --- |
+| News | `/blogs/news/` | 9 news cards in a three-column desktop archive |
+| Gallery | `/our-gallery/` | 48 Hotel & Suites images and 11 Service Apartments images behind two tabs; image links open a lightbox |
+| Blogs | `/blogs/` | 9 posts on page one with archive pagination through page six |
+| Testimonials | `/testimonials/` | 6 vertically stacked guest quotes with one supporting image |
+| FAQs | `/faqs/` | 13 Hotel & Suites and 6 Service Apartments disclosure items in separate accordion groups |
+| WhistleBlower Policy | `/whistleblower-policy/` | 7 policy sections with email and written reporting channels |
+
+The shared production visual pattern is an image or gradient hero beneath the
+overlay desktop header, followed by route-specific content and the common site
+footer. Gallery, Testimonials, and FAQs also use the shared contact section.
+
+Temporary reconstruction boundaries:
+
+- Public copy and media remain hardcoded until approved records are imported into
+  Payload and Ahuja-owned media storage.
+- Blog and News card destinations and blog archive pages after page one remain local
+  migration work; no links fall back to the WordPress site.
+- The Whistleblower Policy hero currently comes from the same third-party theme-demo
+  asset used by production and must be replaced with an approved Ahuja-owned Media
+  record.
