@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  HomeSectionHeading,
-  homePrimaryLinkClassName,
-} from "./HomeSectionHeading";
+import { primaryLinkClassName } from "../linkStyles";
+import { SectionHeading } from "../SectionHeading";
 
 const blogPosts = [
   {
@@ -39,8 +37,8 @@ export function HomeBlog() {
       aria-labelledby="home-blog-title"
       className="bg-page px-5 py-[70px] sm:px-8"
     >
-      <div className="home-scroll-reveal mx-auto max-w-[1320px]">
-        <HomeSectionHeading
+      <div className="content-scroll-reveal mx-auto max-w-[1320px]">
+        <SectionHeading
           id="home-blog-title"
           overline="Latest Blogs"
           title="Explore Our Blog"
@@ -80,7 +78,7 @@ export function HomeBlog() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Link className={homePrimaryLinkClassName} href="/blogs/">
+          <Link className={primaryLinkClassName} href="/blogs/">
             View More
           </Link>
         </div>

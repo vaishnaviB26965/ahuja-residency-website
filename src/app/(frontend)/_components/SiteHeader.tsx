@@ -82,6 +82,37 @@ const navigation: readonly NavigationItem[] = [
   },
 ];
 
+const serviceHeaderPaths = new Set([
+  "/contact-us",
+  "/hospitality-services",
+  "/managed-housing",
+  "/partner-with-us",
+]);
+
+const restaurantHeaderPaths = new Set([
+  "/asagao",
+  "/banquets",
+  "/cafe-breeze",
+  "/food-beverages",
+  "/meetings",
+  "/restaurants-banquet",
+]);
+
+const overlayHeaderPaths = new Set([
+  "/",
+  "/about-us",
+  "/blogs",
+  "/blogs/news",
+  "/faqs",
+  "/hotels",
+  "/our-gallery",
+  "/service-apartments",
+  "/testimonials",
+  "/whistleblower-policy",
+  ...restaurantHeaderPaths,
+  ...serviceHeaderPaths,
+]);
+
 function Chevron({ cell = false }: { cell?: boolean }) {
   return (
     <span
@@ -230,18 +261,33 @@ function NavigationItems({
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const closeMenuButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openMenuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const overlayHeader = pathname === "/";
+  const restaurantHeader = restaurantHeaderPaths.has(pathname);
+  const serviceHeader = serviceHeaderPaths.has(pathname);
+  const overlayHeader = overlayHeaderPaths.has(pathname);
+  const overlayActive = overlayHeader && (!serviceHeader || !scrolled);
+
+  useEffect(() => {
+    if (!serviceHeader) {
+      return;
+    }
+
+    const updateHeader = () => setScrolled(window.scrollY > 80);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, [serviceHeader]);
 
   useEffect(() => {
     if (!menuOpen) {
       return;
     }
 
-    const previousOverflow = document.body.style.overflow;
     const desktopQuery = window.matchMedia("(min-width: 60rem)");
     const handleBreakpointChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
@@ -249,13 +295,10 @@ export function SiteHeader() {
       }
     };
 
-    document.body.style.overflow = "hidden";
     desktopQuery.addEventListener("change", handleBreakpointChange);
 
-    return () => {
-      document.body.style.overflow = previousOverflow;
+    return () =>
       desktopQuery.removeEventListener("change", handleBreakpointChange);
-    };
   }, [menuOpen]);
 
   const handleNavigationClick = (event: MouseEvent<HTMLElement>) => {
@@ -282,8 +325,18 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`site-header relative z-50 ${overlayHeader ? "bg-surface shadow-md shadow-black/10 nav:absolute nav:inset-x-0 nav:top-0 nav:bg-transparent nav:shadow-none" : "bg-surface shadow-md shadow-black/10"}`}
-      data-overlay={overlayHeader}
+      className={`site-header relative z-50 transition-colors ${
+        overlayActive
+          ? `bg-surface shadow-md shadow-black/10 nav:absolute nav:inset-x-0 nav:top-0 nav:shadow-none ${
+              restaurantHeader
+                ? "nav:bg-[linear-gradient(0deg,rgba(34,34,34,0.01)_0%,#134779_100%)]"
+                : "nav:bg-transparent"
+            }`
+          : serviceHeader
+            ? "bg-surface shadow-md shadow-black/10 nav:fixed nav:inset-x-0 nav:top-0"
+            : "bg-surface shadow-md shadow-black/10"
+      }`}
+      data-overlay={overlayActive}
     >
       <a
         className="bg-surface text-brand focus-visible:outline-brand sr-only z-[60] rounded-sm px-4 py-2 font-semibold focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -291,13 +344,13 @@ export function SiteHeader() {
       >
         Skip to main content
       </a>
-      <div className="flex min-h-[100px] w-full items-center justify-between gap-5 px-5 nav:min-h-[110px] nav:px-10">
+      <div className="flex min-h-[114px] w-full items-center justify-between gap-5 px-5 nav:min-h-[110px] nav:px-10">
         <Link
           aria-label="Ahuja Residences home"
-          className={`shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${overlayHeader ? "focus-visible:outline-brand nav:focus-visible:outline-white" : "focus-visible:outline-brand"}`}
+          className={`shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${overlayActive ? "focus-visible:outline-brand nav:focus-visible:outline-white" : "focus-visible:outline-brand"}`}
           href="/"
         >
-          {overlayHeader ? (
+          {overlayActive ? (
             <>
               <Image
                 alt="Ahuja Residences"
@@ -353,7 +406,7 @@ export function SiteHeader() {
         <nav
           aria-label="Primary navigation"
           className="site-desktop-nav hidden nav:block nav:shrink-0"
-          data-overlay={overlayHeader}
+          data-overlay={overlayActive}
         >
           <NavigationItems groupName="desktop-navigation" items={navigation} />
         </nav>

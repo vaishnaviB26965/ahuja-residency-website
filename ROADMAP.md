@@ -95,18 +95,72 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Replace the hardcoded `hospitalityServices` and `blogPosts` data in the
   corresponding `home/` components with structured Service/Partner relationships
   and latest or explicitly featured published Post queries.
+- [ ] Replace the hardcoded About page copy, statistics, offering cards, values,
+  director biographies, team profiles, external profile links, and production media
+  in `about-us/_components/` with approved Payload editorial content and Media
+  relationships.
+- [ ] Replace the hardcoded Managed Housing, Partner With Us, and Hospitality
+  Services page and SEO copy, contact details, leadership references, and temporary
+  production media URLs with approved structured Payload content and Media
+  relationships. Verify quantitative portfolio and tenure claims, operating cities,
+  leadership roles, and LPCS contact details against approved sources. Define the
+  enquiry fields, source/service routing, destination, consent copy, retention rules,
+  validation and accessible errors, spam protection, analytics events, and submission
+  failure/success states before enabling online submissions.
+- [ ] Replace the hardcoded dining, restaurant, meeting, banquet, venue-capacity,
+  testimonial, opening-hours, event-contact, and temporary production-media data in
+  `(restaurants-and-banquets)/` with editor-readable Payload dining and event records
+  plus Site Settings. Confirm venue facts and capacity figures with an approved source;
+  define reservation and event-enquiry recipients, consent copy, retention, CRM/email
+  routing, analytics events, and failure/success states before replacing the current
+  local contact and telephone handoffs. Do not store guest enquiries in Payload by
+  default. Preserve the current metadata until the SEO migration explicitly approves
+  changes, and define a redirect or retirement outcome for legacy
+  `/banquets-and-lawns/`.
 - [ ] Move sitewide contact details, legal identity, social profiles, logos, footer
   content, default SEO metadata, and intentional external integration destinations
   into validated Site Settings. Keep route topology in code unless editors have a
   confirmed need to manage navigation.
+- [ ] Replace the hardcoded Contact Us directory, corporate-office details, and
+  temporary production media URLs with approved Payload content and Site Settings.
+  Verify every displayed name, phone number, audience label, and local destination
+  with the responsible teams. Define the enquiry destination, service routing,
+  consent copy, retention rules, spam protection, analytics events, and accessible
+  success/error states before enabling online submission.
 - [ ] Build every local route referenced by the reconstructed header, homepage, and
   footer; keep production WordPress fallbacks prohibited and verify the completed
   journey has no accidental 404s.
+- [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
+  options, and temporary production media URLs in `hotels/` and
+  `service-apartments/` with published Payload Property queries and Media
+  relationships. Define the canonical outcome for legacy city archive URLs; the
+  reconstruction currently keeps filtering local with a `?city=` query. Property
+  links depend on imported published records and may 404 until that content
+  migration is complete.
+- [ ] Replace the hardcoded Resources content in `blogs/data.ts`, `faqs/data.ts`,
+  `our-gallery/data.ts`, and `testimonials/page.tsx`, plus the Whistleblower Policy
+  copy, with the approved Payload Post, News, Gallery, FAQ, Testimonial, and standard
+  page records. Keep these models structured and editor-readable; do not introduce a
+  generic page builder.
+- [ ] Import the full approved set of 49 Blog posts and 9 News posts, build their
+  local detail routes and blog archive pagination, and verify every existing post URL
+  has a local migration outcome. The reconstructed first archive page and News
+  archive intentionally expose local-only links while these dependencies remain
+  incomplete.
 - [ ] Import approved production media into Ahuja-owned storage and replace temporary
-  `wp-content` asset URLs without changing the verified visual baseline.
-- [ ] Confirm the Careers application provider behind local `/careers/` and resolve
-  the currently unreachable Ahuja Rentals destination before treating either as a
-  complete integration.
+  `wp-content` asset URLs without changing the verified visual baseline. First
+  inventory each remote asset by page and role, match generated thumbnails to their
+  source attachments or approved masters, confirm ownership and usage rights, and
+  avoid importing WordPress or Elementor derivatives when a suitable original
+  exists. Manage the approved files through Payload Media backed by Ahuja-owned
+  object storage. Replace the Whistleblower Policy's theme-demo hero dependency and
+  add meaningful editorial alt text to gallery records before treating the Resources
+  migration as complete.
+- [ ] Confirm Ahuja owns and approves the Zoho Recruit board currently reached through
+  local `/careers/`, then decide whether the temporary redirect remains the launch
+  outcome. The production PeopleStrong navigation destination currently returns 404;
+  see `research/public-site/careers-handoff-2026-08-03.md`. Resolve the separately
+  unreachable Ahuja Rentals destination before treating either integration as complete.
 
 **Exit when**
 

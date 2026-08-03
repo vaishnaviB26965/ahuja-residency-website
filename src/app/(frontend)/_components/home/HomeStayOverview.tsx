@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  HomeSectionHeading,
-  homePrimaryLinkClassName,
-} from "./HomeSectionHeading";
+import { primaryLinkClassName } from "../linkStyles";
+import { SectionHeading } from "../SectionHeading";
 
 export function HomeStayOverview() {
   return (
@@ -12,7 +10,7 @@ export function HomeStayOverview() {
         aria-labelledby="business-case-title"
         className="bg-surface px-5 py-[70px] sm:px-8 lg:py-20"
       >
-        <div className="home-scroll-reveal mx-auto grid max-w-[1340px] items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="content-scroll-reveal mx-auto grid max-w-[1340px] items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="relative aspect-[1.2/1] overflow-hidden">
             <Image
               alt="The Belaire residences in Gurugram"
@@ -23,7 +21,7 @@ export function HomeStayOverview() {
             />
           </div>
           <div>
-            <HomeSectionHeading
+            <SectionHeading
               align="left"
               id="business-case-title"
               overline="The Business Case"
@@ -50,7 +48,7 @@ export function HomeStayOverview() {
               <p>You focus on the work – we’ll handle everything else.</p>
             </div>
             <Link
-              className={`${homePrimaryLinkClassName} mt-7`}
+              className={`${primaryLinkClassName} mt-7`}
               href="/hotels/"
             >
               View More
@@ -63,9 +61,9 @@ export function HomeStayOverview() {
         aria-labelledby="service-apartment-advantage-title"
         className="bg-[#e1e7b4] px-5 py-[60px] sm:px-8 lg:py-20"
       >
-        <div className="home-scroll-reveal mx-auto grid max-w-[1340px] items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="content-scroll-reveal mx-auto grid max-w-[1340px] items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <HomeSectionHeading
+            <SectionHeading
               align="left"
               id="service-apartment-advantage-title"
               title="The Service Apartment Advantage"
@@ -95,7 +93,7 @@ export function HomeStayOverview() {
               </p>
             </div>
             <Link
-              className={`${homePrimaryLinkClassName} mt-7`}
+              className={`${primaryLinkClassName} mt-7`}
               href="/service-apartments/"
             >
               View More

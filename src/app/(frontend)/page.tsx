@@ -1,5 +1,5 @@
+import { ContactCta } from "./_components/ContactCta";
 import { HomeBlog } from "./_components/home/HomeBlog";
-import { HomeContact } from "./_components/home/HomeContact";
 import { HomeFaqs } from "./_components/home/HomeFaqs";
 import { HomeHero } from "./_components/home/HomeHero";
 import { HomeHospitalityServices } from "./_components/home/HomeHospitalityServices";
@@ -19,7 +19,7 @@ export default function Home() {
       <HomeHospitalityServices />
       <HomeFaqs />
       <HomeBlog />
-      <HomeContact />
+      <ContactCta />
     </main>
   );
 }

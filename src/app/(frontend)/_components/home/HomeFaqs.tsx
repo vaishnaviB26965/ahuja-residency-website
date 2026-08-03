@@ -1,8 +1,6 @@
 import Link from "next/link";
-import {
-  HomeSectionHeading,
-  homePrimaryLinkClassName,
-} from "./HomeSectionHeading";
+import { primaryLinkClassName } from "../linkStyles";
+import { SectionHeading } from "../SectionHeading";
 
 const hotelFaqs = [
   {
@@ -57,8 +55,8 @@ export function HomeFaqs() {
       aria-labelledby="home-faq-title"
       className="bg-surface px-5 py-[70px] sm:px-8"
     >
-      <div className="home-scroll-reveal mx-auto max-w-[1320px]">
-        <HomeSectionHeading
+      <div className="content-scroll-reveal mx-auto max-w-[1320px]">
+        <SectionHeading
           id="home-faq-title"
           overline="FAQ’s"
           title="Ahuja Residences Frequently Asked Questions"
@@ -68,7 +66,7 @@ export function HomeFaqs() {
           <FaqGroup faqs={apartmentFaqs} title="Service Apartments" />
         </div>
         <div className="mt-10 text-center">
-          <Link className={homePrimaryLinkClassName} href="/faqs/">
+          <Link className={primaryLinkClassName} href="/faqs/">
             View More
           </Link>
         </div>

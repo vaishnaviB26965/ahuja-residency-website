@@ -47,6 +47,16 @@ Follow the pinned [Ponytail](third_party/ponytail/README.md) rules:
 6. Can the solution be smaller?
 7. Only then write the minimum code that works.
 
+Choose the simplest implementation that fully meets current requirements. Do not
+preserve obsolete internal APIs, component contracts, schemas, or compatibility
+layers unless a current consumer or approved migration requires them. Public URLs,
+persisted content and data, booking or vendor contracts, and staged migrations remain
+compatibility requirements until they have an explicit outcome.
+
+When the platform and standard library do not solve the problem, prefer an
+established, well-maintained dependency that is already installed or currently
+justified over a custom implementation.
+
 Prefer deletion over addition and boring over clever. Do not add speculative
 dependencies, abstractions, configuration, wrappers, or extension points. Never
 simplify away security, validation, accessibility, data-loss prevention, SEO
