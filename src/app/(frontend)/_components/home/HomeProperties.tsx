@@ -1,166 +1,85 @@
+import { hotels } from "../../hotels/data";
+import { serviceApartments } from "../../service-apartments/data";
+import type { PropertyArchiveListing } from "../PropertyArchive";
 import {
   PropertyCarousel,
   type PropertyCard,
 } from "./PropertyCarousel";
 
-const hotelCards: readonly PropertyCard[] = [
-  {
-    city: "Gurugram",
-    href: "/hotels/ar-suites-sohna-road/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/10/AR-Suites-Sohna-Road-4-scaled.webp",
-    title: "AR Suites Sohna Road",
-  },
-  {
-    city: "Gurugram",
-    href: "/hotels/hays-air-by-ahuja-residences/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/10/Ahuja-Residency-Hays-10-scaled.webp",
-    title: "HAYs AIR by Ahuja Residences",
-  },
-  {
-    city: "Gurugram",
-    href: "/hotels/ahuja-residences-gcr/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/10/Ahuja-Residency-GCR-8-scaled.webp",
-    title: "Ahuja Residences GCR",
-  },
-  {
-    city: "Delhi",
-    href: "/hotels/ahuja-residency-sage/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/04/DSC01819-scaled.jpg",
-    title: "Ahuja Residency – SAGE – Delhi",
-  },
-  {
-    city: "Gurugram",
-    href: "/hotels/ahuja-residency-cyber-city-1/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/4028-1.jpg",
-    title: "Ahuja Residency CYBERCITY-1 – Gurugram",
-  },
-  {
-    city: "Gurugram",
-    href: "/hotels/ahuja-residency-mayfield-garden/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/68549.jpg",
-    title: "Ahuja Residency Mayfield Garden – Gurugram",
-  },
-  {
-    city: "Gurugram",
-    href: "/hotels/ahuja-residency-dlf-phase-2/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/5905.jpg",
-    title: "Ahuja Residency DLF PHASE-2 – Gurugram",
-  },
-  {
-    city: "Gurugram",
-    href: "/hotels/ahuja-residency-cybercity-2/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/52690.jpg",
-    title: "Ahuja Residency CYBERCITY-2 – Gurugram",
-  },
-  {
-    city: "Pune",
-    href: "/hotels/ar-suites-jewels-royale/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/studio-room-3.jpg",
-    title: "AR Suites JEWELS ROYALE – Pune",
-  },
-  {
-    city: "Pune",
-    href: "/hotels/ar-suites-fontana-bay/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/Fontana-Bay-Deluxe-room-1-scaled.jpg",
-    title: "AR Suites FONTANA BAY – Pune",
-  },
-  {
-    city: "Noida",
-    href: "/hotels/ahuja-residency-noida/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/Noida-Deluxe-room-1-scaled.jpg",
-    title: "Ahuja Residency NOIDA",
-  },
-  {
-    city: "Delhi",
-    href: "/hotels/ahuja-residency-sunder-nagar/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/Sunder-Nagar-Deluxe-room-3-scaled.jpg",
-    title: "Ahuja Residency SUNDER NAGAR – Delhi",
-  },
-];
+const featuredHotelSlugs = [
+  "ar-suites-sohna-road",
+  "hays-air-by-ahuja-residences",
+  "ahuja-residences-gcr",
+  "ahuja-residency-sage",
+  "ahuja-residency-cyber-city-1",
+  "ahuja-residency-mayfield-garden",
+  "ahuja-residency-dlf-phase-2",
+  "ahuja-residency-cybercity-2",
+  "ar-suites-jewels-royale",
+  "ar-suites-fontana-bay",
+  "ahuja-residency-noida",
+  "ahuja-residency-sunder-nagar",
+] as const satisfies readonly (typeof hotels)[number]["slug"][];
 
-const apartmentCards: readonly PropertyCard[] = [
-  {
-    city: "Chennai",
-    href: "/service-apartments/the-crest-velachery-chennai/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/Banner.jpg",
-    title: "The Crest – Velachery, Chennai",
-  },
-  {
-    city: "Delhi",
-    href: "/service-apartments/anand-niketan/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/Copy-of-DSC00825-1-scaled.jpg",
-    title: "Anand Niketan -DELHI",
-  },
-  {
-    city: "Delhi",
-    href: "/service-apartments/shanti-niketan/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/Copy-of-DSC01219-1-scaled.jpg",
-    title: "Shanti Niketan -DELHI",
-  },
-  {
-    city: "Ahmedabad",
-    href: "/service-apartments/one49-ahmedabad/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/ONE49-road-view-top.jpg",
-    title: "ONE49 – Ahmedabad",
-  },
-  {
-    city: "Ahmedabad",
-    href: "/service-apartments/kalhar-blues-greens-ahmedabad/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/kalhaar_blues_greens_12.jpg",
-    title: "Kalhar Blues & Greens – Ahmedabad",
-  },
-  {
-    city: "Ahmedabad",
-    href: "/service-apartments/78gokuldham-ahmedabad/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/facad.jpg",
-    title: "78@Gokuldham – Ahmedabad",
-  },
-  {
-    city: "Gurugram",
-    href: "/service-apartments/emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram/",
-    image: "https://ahujaresidences.com/wp-content/uploads/2025/05/7-2.jpg",
-    title: "Emaar MGF The Villas, DLF Phase 2, Sector 25, Gurugram",
-  },
-  {
-    city: "Delhi",
-    href: "/service-apartments/vasant-vihar-delhi/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/Copy-of-DSC00293-copy-scaled.jpg",
-    title: "VASANT VIHAR – DELHI",
-  },
-  {
-    city: "Delhi",
-    href: "/service-apartments/defence-colony-delhi/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/Copy-of-DSC00520-scaled.jpg",
-    title: "DEFENCE COLONY – DELHI",
-  },
-  {
-    city: "Gurugram",
-    href: "/service-apartments/belgravia-central-park-ii/",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/459783172_26984363651210250_4159123579693746025_n.jpg",
-    title: "Belgravia Central Park II – Gurugram",
-  },
-];
+const featuredApartmentSlugs = [
+  "the-crest-velachery-chennai",
+  "anand-niketan",
+  "shanti-niketan",
+  "one49-ahmedabad",
+  "kalhar-blues-greens-ahmedabad",
+  "78gokuldham-ahmedabad",
+  "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
+  "vasant-vihar-delhi",
+  "defence-colony-delhi",
+  "belgravia-central-park-ii",
+] as const satisfies readonly (typeof serviceApartments)[number]["slug"][];
+
+const homepageHotelImages = {
+  "ahuja-residency-noida":
+    "https://ahujaresidences.com/wp-content/uploads/2025/03/Noida-Deluxe-room-1-scaled.jpg",
+  "ahuja-residency-sunder-nagar":
+    "https://ahujaresidences.com/wp-content/uploads/2025/03/Sunder-Nagar-Deluxe-room-3-scaled.jpg",
+  "ar-suites-fontana-bay":
+    "https://ahujaresidences.com/wp-content/uploads/2025/03/Fontana-Bay-Deluxe-room-1-scaled.jpg",
+  "ar-suites-jewels-royale":
+    "https://ahujaresidences.com/wp-content/uploads/2025/03/studio-room-3.jpg",
+} as const satisfies Partial<
+  Record<(typeof featuredHotelSlugs)[number], string>
+>;
+
+function selectPropertyCards(
+  listings: readonly PropertyArchiveListing[],
+  slugs: readonly string[],
+  hrefBase: "/hotels" | "/service-apartments",
+  imageOverrides: Readonly<Partial<Record<string, string>>> = {},
+): readonly PropertyCard[] {
+  return slugs.map((slug) => {
+    const listing = listings.find((candidate) => candidate.slug === slug);
+
+    if (!listing) {
+      throw new Error(`Featured property not found: ${slug}`);
+    }
+
+    return {
+      city: listing.city,
+      href: `${hrefBase}/${slug}/`,
+      image: imageOverrides[slug] ?? listing.image,
+      title: listing.accessibleName ?? listing.title,
+    };
+  });
+}
+
+const hotelCards = selectPropertyCards(
+  hotels,
+  featuredHotelSlugs,
+  "/hotels",
+  homepageHotelImages,
+);
+const apartmentCards = selectPropertyCards(
+  serviceApartments,
+  featuredApartmentSlugs,
+  "/service-apartments",
+);
 
 export function HomeProperties() {
   return (

@@ -254,7 +254,6 @@ export function SiteHeader() {
       return;
     }
 
-    const previousOverflow = document.body.style.overflow;
     const desktopQuery = window.matchMedia("(min-width: 60rem)");
     const handleBreakpointChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
@@ -262,13 +261,10 @@ export function SiteHeader() {
       }
     };
 
-    document.body.style.overflow = "hidden";
     desktopQuery.addEventListener("change", handleBreakpointChange);
 
-    return () => {
-      document.body.style.overflow = previousOverflow;
+    return () =>
       desktopQuery.removeEventListener("change", handleBreakpointChange);
-    };
   }, [menuOpen]);
 
   const handleNavigationClick = (event: MouseEvent<HTMLElement>) => {
