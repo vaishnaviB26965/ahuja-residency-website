@@ -5,6 +5,8 @@ mobile experience that helps guests find the right property and book directly.
 
 - [ROADMAP.md](ROADMAP.md) — delivery phases and exit criteria
 - [AGENTS.md](AGENTS.md) — repository rules and verified commands
+- [DEPLOYMENT.md](DEPLOYMENT.md) — Vercel and Supabase environment topology,
+  release procedure, verification, and rollback boundaries
 - [`decisions/0001-platform-stack.md`](decisions/0001-platform-stack.md) — accepted
   platform architecture and validation gates
 - [`research/cms-workflow-2026-07-31.md`](research/cms-workflow-2026-07-31.md) —
