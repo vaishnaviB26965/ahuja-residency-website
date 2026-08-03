@@ -106,9 +106,16 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Build every local route referenced by the reconstructed header, homepage, and
   footer; keep production WordPress fallbacks prohibited and verify the completed
   journey has no accidental 404s.
-- [ ] Complete the About page's CTA dependencies by reconstructing the local
-  `/service-apartments/` and `/contact-us/` routes. Their current local 404s are
-  expected migration work; never redirect them to the production WordPress pages.
+- [ ] Complete the About page's remaining CTA dependency by reconstructing the local
+  `/contact-us/` route. Its current local 404 is expected migration work; never
+  redirect it to the production WordPress page.
+- [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
+  options, and temporary production media URLs in `hotels/` and
+  `service-apartments/` with published Payload Property queries and Media
+  relationships. Define the canonical outcome for legacy city archive URLs; the
+  reconstruction currently keeps filtering local with a `?city=` query. Property
+  links depend on imported published records and may 404 until that content
+  migration is complete.
 - [ ] Import approved production media into Ahuja-owned storage and replace temporary
   `wp-content` asset URLs without changing the verified visual baseline.
 - [ ] Confirm the Careers application provider behind local `/careers/` and resolve
