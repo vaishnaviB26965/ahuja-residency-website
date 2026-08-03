@@ -83,6 +83,7 @@ const navigation: readonly NavigationItem[] = [
 ];
 
 const serviceHeaderPaths = new Set([
+  "/contact-us",
   "/hospitality-services",
   "/managed-housing",
   "/partner-with-us",
