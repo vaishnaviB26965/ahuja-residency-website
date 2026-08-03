@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ResourceHero } from "../_components/ResourceHero";
-import { StayContact } from "../_components/StayContact";
+import { ContactCta } from "../_components/ContactCta";
+import { PageHero } from "../_components/PageHero";
 import { apartmentFaqs, hotelFaqs } from "./data";
 import type { Faq } from "./data";
 
@@ -54,7 +54,7 @@ function FaqGroup({
 export default function FaqsPage() {
   return (
     <main id="main-content">
-      <ResourceHero
+      <PageHero
         heightClassName="h-[378px] nav:h-[340px]"
         image="https://ahujaresidences.com/wp-content/uploads/2025/03/57346-1.jpg"
         title="Frequently Asked Questions"
@@ -73,7 +73,7 @@ export default function FaqsPage() {
           title="Service Apartments"
         />
       </div>
-      <StayContact />
+      <ContactCta />
     </main>
   );
 }

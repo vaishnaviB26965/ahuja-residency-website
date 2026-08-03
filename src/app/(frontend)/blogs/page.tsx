@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ResourceHero } from "../_components/ResourceHero";
+import { PageHero } from "../_components/PageHero";
 import { blogPosts } from "./data";
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function BlogsPage() {
   return (
     <main id="main-content">
-      <ResourceHero title="Blogs" />
+      <PageHero title="Blogs" />
       <section aria-label="Latest articles" className="px-5 py-[60px] sm:px-8 lg:py-[100px]">
         <div className="mx-auto max-w-[1000px] space-y-10">
           {blogPosts.map((post, index) => (

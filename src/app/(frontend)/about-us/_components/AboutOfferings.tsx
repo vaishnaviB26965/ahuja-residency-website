@@ -47,6 +47,16 @@ const offerings = [
   },
 ] as const;
 
+const offeringIconPaths = {
+  apartments: "M5 20V6h14v14M8 9h2m4 0h2M8 13h2m4 0h2M10 20v-3h4v3",
+  hospitality:
+    "M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 7c.7-3.3 3-5 7-5s6.3 1.7 7 5M18 4v5m-2-2h4",
+  hotel:
+    "M4 20V8h16v12M7 11h3v3H7v-3Zm7 0h3v3h-3v-3ZM8 20v-3h8v3M3 8l9-4 9 4",
+  housing:
+    "M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6M16 6V3h3v6",
+} as const;
+
 export function AboutOfferings() {
   return (
     <section
@@ -82,16 +92,6 @@ export function AboutOfferings() {
 }
 
 function OfferingIcon({ name }: { name: (typeof offerings)[number]["icon"] }) {
-  const paths = {
-    apartments: "M5 20V6h14v14M8 9h2m4 0h2M8 13h2m4 0h2M10 20v-3h4v3",
-    hospitality:
-      "M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 7c.7-3.3 3-5 7-5s6.3 1.7 7 5M18 4v5m-2-2h4",
-    hotel:
-      "M4 20V8h16v12M7 11h3v3H7v-3Zm7 0h3v3h-3v-3ZM8 20v-3h8v3M3 8l9-4 9 4",
-    housing:
-      "M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6M16 6V3h3v6",
-  } as const;
-
   return (
     <svg
       aria-hidden="true"
@@ -100,7 +100,7 @@ function OfferingIcon({ name }: { name: (typeof offerings)[number]["icon"] }) {
       viewBox="0 0 24 24"
     >
       <path
-        d={paths[name]}
+        d={offeringIconPaths[name]}
         stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"

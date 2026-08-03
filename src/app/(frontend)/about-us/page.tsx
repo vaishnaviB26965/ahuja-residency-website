@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { StayContact } from "../_components/StayContact";
+import { ContactCta } from "../_components/ContactCta";
+import { PageHero } from "../_components/PageHero";
 import { AboutDirectors } from "./_components/AboutDirectors";
-import { AboutHero } from "./_components/AboutHero";
 import { AboutIntroduction } from "./_components/AboutIntroduction";
 import { AboutOfferings } from "./_components/AboutOfferings";
 import { AboutPromise } from "./_components/AboutPromise";
@@ -17,14 +17,21 @@ export const metadata: Metadata = {
 export default function AboutUsPage() {
   return (
     <main id="main-content">
-      <AboutHero />
+      <PageHero
+        heightClassName="h-[320px]"
+        image="https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-3.6-scaled.webp"
+        overlayClassName="bg-black/20"
+        title="About Us"
+        titleClassName="text-[2rem] sm:text-[2.25rem]"
+        titleOffsetClassName=""
+      />
       <AboutIntroduction />
       <AboutOfferings />
       <AboutPromise />
       <AboutValues />
       <AboutDirectors />
       <AboutTeam />
-      <StayContact />
+      <ContactCta />
     </main>
   );
 }

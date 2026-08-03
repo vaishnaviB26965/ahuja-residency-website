@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ResourceHero } from "../_components/ResourceHero";
+import { PageHero } from "../_components/PageHero";
 
 export const metadata: Metadata = {
   title: "WhistleBlower Policy - Ahuja Residences",
@@ -69,7 +69,7 @@ function PolicyList({ items }: { items: readonly string[] }) {
 export default function WhistleblowerPolicyPage() {
   return (
     <main id="main-content">
-      <ResourceHero
+      <PageHero
         image="https://kamper.templaza.net/wp-content/uploads/2024/08/bg-breadcrumb.jpg"
         title="WhistleBlower Policy"
         unoptimized

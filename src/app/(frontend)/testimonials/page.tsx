@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ResourceHero } from "../_components/ResourceHero";
+import { ContactCta } from "../_components/ContactCta";
+import { PageHero } from "../_components/PageHero";
 import { SectionHeading } from "../_components/SectionHeading";
-import { StayContact } from "../_components/StayContact";
 
 export const metadata: Metadata = {
   title: "Testimonials - Ahuja Residences",
@@ -51,7 +51,7 @@ const testimonials = [
 export default function TestimonialsPage() {
   return (
     <main id="main-content">
-      <ResourceHero
+      <PageHero
         heightClassName="h-[310px] nav:h-[400px]"
         image="https://ahujaresidences.com/wp-content/uploads/2025/02/testimonial-banner.jpg"
         overlayClassName="bg-black/10"
@@ -101,7 +101,7 @@ export default function TestimonialsPage() {
           </div>
         </div>
       </section>
-      <StayContact />
+      <ContactCta />
     </main>
   );
 }

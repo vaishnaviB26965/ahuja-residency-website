@@ -99,6 +99,14 @@ content ownership, and booking-provider cooperation are confirmed.
   director biographies, team profiles, external profile links, and production media
   in `about-us/_components/` with approved Payload editorial content and Media
   relationships.
+- [ ] Replace the hardcoded Managed Housing, Partner With Us, and Hospitality
+  Services page and SEO copy, contact details, leadership references, and temporary
+  production media URLs with approved structured Payload content and Media
+  relationships. Verify quantitative portfolio and tenure claims, operating cities,
+  leadership roles, and LPCS contact details against approved sources. Define the
+  enquiry fields, source/service routing, destination, consent copy, retention rules,
+  validation and accessible errors, spam protection, analytics events, and submission
+  failure/success states before enabling online submissions.
 - [ ] Move sitewide contact details, legal identity, social profiles, logos, footer
   content, default SEO metadata, and intentional external integration destinations
   into validated Site Settings. Keep route topology in code unless editors have a
@@ -106,9 +114,9 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Build every local route referenced by the reconstructed header, homepage, and
   footer; keep production WordPress fallbacks prohibited and verify the completed
   journey has no accidental 404s.
-- [ ] Complete the About page's remaining CTA dependency by reconstructing the local
-  `/contact-us/` route. Its current local 404 is expected migration work; never
-  redirect it to the production WordPress page.
+- [ ] Complete the sitewide CTA dependency by reconstructing the local `/contact-us/`
+  route. Its current local 404 is expected migration work; never redirect it to the
+  production WordPress page.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
   options, and temporary production media URLs in `hotels/` and
   `service-apartments/` with published Payload Property queries and Media

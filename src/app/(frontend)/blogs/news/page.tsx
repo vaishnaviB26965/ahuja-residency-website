@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ResourceHero } from "../../_components/ResourceHero";
+import { PageHero } from "../../_components/PageHero";
 import { newsPosts } from "../data";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function NewsPage() {
   return (
     <main id="main-content">
-      <ResourceHero
+      <PageHero
         heightClassName="h-[306px] nav:h-[323px]"
         image="https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-3.6-scaled.webp"
         title="News"

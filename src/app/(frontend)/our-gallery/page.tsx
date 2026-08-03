@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ResourceHero } from "../_components/ResourceHero";
-import { StayContact } from "../_components/StayContact";
+import { ContactCta } from "../_components/ContactCta";
+import { PageHero } from "../_components/PageHero";
 import { apartmentGallery, hotelGallery } from "./data";
 import { GalleryTabs } from "./GalleryTabs";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <main id="main-content">
-      <ResourceHero
+      <PageHero
         heightClassName="h-[340px]"
         image="https://ahujaresidences.com/wp-content/uploads/2025/03/57346-1.jpg"
         title="Our Gallery"
@@ -30,7 +30,7 @@ export default function GalleryPage() {
           />
         </div>
       </section>
-      <StayContact />
+      <ContactCta />
     </main>
   );
 }
