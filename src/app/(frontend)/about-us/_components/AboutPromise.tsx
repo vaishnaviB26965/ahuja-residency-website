@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { primaryLinkClassName } from "../../_components/SectionHeading";
+import { primaryLinkClassName } from "../../_components/linkStyles";
 import { AboutSectionHeading } from "./AboutSectionHeading";
 
 export function AboutPromise() {

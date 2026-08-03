@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  primaryLinkClassName,
-  SectionHeading,
-} from "../SectionHeading";
+import { primaryLinkClassName } from "../linkStyles";
+import { SectionHeading } from "../SectionHeading";
 
 const blogPosts = [
   {
