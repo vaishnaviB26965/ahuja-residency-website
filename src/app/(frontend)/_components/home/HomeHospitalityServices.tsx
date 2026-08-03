@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  HomeSectionHeading,
-  homePrimaryLinkClassName,
-} from "./HomeSectionHeading";
+  primaryLinkClassName,
+  SectionHeading,
+} from "../SectionHeading";
 
 const hospitalityServices = [
   {
@@ -37,8 +37,8 @@ export function HomeHospitalityServices() {
       aria-labelledby="hospitality-services-title"
       className="bg-[#e3e7af] px-5 py-[70px] sm:px-8"
     >
-      <div className="home-scroll-reveal mx-auto max-w-[1320px]">
-        <HomeSectionHeading
+      <div className="content-scroll-reveal mx-auto max-w-[1320px]">
+        <SectionHeading
           id="hospitality-services-title"
           overline="Services"
           title="Providers for Hospitality."
@@ -75,7 +75,7 @@ export function HomeHospitalityServices() {
         </div>
         <div className="mt-8 text-center">
           <Link
-            className={homePrimaryLinkClassName}
+            className={primaryLinkClassName}
             href="/hospitality-services/"
           >
             View More

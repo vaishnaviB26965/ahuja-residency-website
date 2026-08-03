@@ -98,7 +98,7 @@ export function PropertyCarousel({
       onMouseEnter={() => setInteractionPaused(true)}
       onMouseLeave={() => setInteractionPaused(false)}
     >
-      <div className="home-scroll-reveal mx-auto max-w-[1320px]">
+      <div className="content-scroll-reveal mx-auto max-w-[1320px]">
         <div className="mx-auto max-w-[770px] text-center">
           <p className="text-brand text-xs uppercase before:mr-2 before:inline-block before:h-2 before:w-2 before:rounded-full before:bg-[#dce1e3]">
             {overline}

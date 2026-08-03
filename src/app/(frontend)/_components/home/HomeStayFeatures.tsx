@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { HomeSectionHeading } from "./HomeSectionHeading";
+import { SectionHeading } from "../SectionHeading";
 
 const stayFeatures = [
   {
@@ -44,8 +44,8 @@ export function HomeStayFeatures() {
       aria-labelledby="stay-features-title"
       className="bg-[#e3e7af] px-5 py-[70px] sm:px-8"
     >
-      <div className="home-scroll-reveal mx-auto max-w-[1320px]">
-        <HomeSectionHeading
+      <div className="content-scroll-reveal mx-auto max-w-[1320px]">
+        <SectionHeading
           id="stay-features-title"
           overline="The thoughtful details"
           title="Features That Make Every Stay Effortless"

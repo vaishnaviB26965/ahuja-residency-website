@@ -1,17 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  HomeSectionHeading,
-  homePrimaryLinkClassName,
-} from "./HomeSectionHeading";
+import { primaryLinkClassName, SectionHeading } from "./SectionHeading";
 
-export function HomeContact() {
+export function StayContact() {
   return (
     <section
       aria-labelledby="contact-stay-title"
-      className="relative bg-[url('https://ahujaresidences.com/wp-content/uploads/2025/03/74871-1.png')] bg-cover px-5 pt-5 sm:px-8 lg:pt-[120px]"
+      className="relative isolate overflow-hidden px-5 pt-5 sm:px-8 lg:pt-[120px]"
     >
-      <div className="home-scroll-reveal mx-auto grid max-w-[1320px] overflow-hidden lg:grid-cols-[35%_65%]">
+      <Image
+        alt=""
+        aria-hidden="true"
+        className="-z-10 object-cover"
+        fill
+        sizes="100vw"
+        src="https://ahujaresidences.com/wp-content/uploads/2025/03/74871-1.png"
+      />
+      <div className="content-scroll-reveal relative mx-auto grid max-w-[1320px] overflow-hidden lg:grid-cols-[35%_65%]">
         <div className="relative min-h-64 lg:min-h-[500px]">
           <Image
             alt="Ahuja Residences courtyard seating"
@@ -22,7 +27,7 @@ export function HomeContact() {
           />
         </div>
         <div className="bg-surface flex flex-col justify-center px-5 py-10 sm:px-10 lg:p-12">
-          <HomeSectionHeading
+          <SectionHeading
             align="left"
             id="contact-stay-title"
             overline="Contact Us"
@@ -35,7 +40,7 @@ export function HomeContact() {
             stays or customized housing, we ensure clarity at every step.
           </p>
           <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-10">
-            <Link className={homePrimaryLinkClassName} href="/contact-us/">
+            <Link className={primaryLinkClassName} href="/contact-us/">
               Contact Us
             </Link>
             <a

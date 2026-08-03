@@ -95,6 +95,10 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Replace the hardcoded `hospitalityServices` and `blogPosts` data in the
   corresponding `home/` components with structured Service/Partner relationships
   and latest or explicitly featured published Post queries.
+- [ ] Replace the hardcoded About page copy, statistics, offering cards, values,
+  director biographies, team profiles, external profile links, and production media
+  in `about-us/_components/` with approved Payload editorial content and Media
+  relationships.
 - [ ] Move sitewide contact details, legal identity, social profiles, logos, footer
   content, default SEO metadata, and intentional external integration destinations
   into validated Site Settings. Keep route topology in code unless editors have a
@@ -102,6 +106,9 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Build every local route referenced by the reconstructed header, homepage, and
   footer; keep production WordPress fallbacks prohibited and verify the completed
   journey has no accidental 404s.
+- [ ] Complete the About page's CTA dependencies by reconstructing the local
+  `/service-apartments/` and `/contact-us/` routes. Their current local 404s are
+  expected migration work; never redirect them to the production WordPress pages.
 - [ ] Import approved production media into Ahuja-owned storage and replace temporary
   `wp-content` asset URLs without changing the verified visual baseline.
 - [ ] Confirm the Careers application provider behind local `/careers/` and resolve

@@ -234,7 +234,7 @@ export function SiteHeader() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openMenuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const overlayHeader = pathname === "/";
+  const overlayHeader = pathname === "/" || pathname === "/about-us";
 
   useEffect(() => {
     if (!menuOpen) {

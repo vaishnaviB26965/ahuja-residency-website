@@ -28,6 +28,10 @@ body {
   color: var(--color-ink);
 }
 
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 .site-header summary {
   list-style: none;
 }
@@ -107,8 +111,8 @@ body {
       animation-timeline: view();
     }
 
-    .home-scroll-reveal {
-      animation: home-scroll-reveal-in both;
+    .content-scroll-reveal {
+      animation: content-scroll-reveal-in both;
       animation-range: entry 5% cover 28%;
       animation-timeline: view();
     }
@@ -205,7 +209,7 @@ body {
   }
 }
 
-@keyframes home-scroll-reveal-in {
+@keyframes content-scroll-reveal-in {
   from {
     opacity: 0;
     transform: translateY(2rem);
