@@ -1,4 +1,5 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { buildConfig } from "payload";
 import { fileURLToPath } from "node:url";
@@ -19,6 +20,25 @@ function requireEnvironmentVariable(name: "DATABASE_URL" | "PAYLOAD_SECRET") {
   return value;
 }
 
+function getDatabasePool() {
+  const connectionString = requireEnvironmentVariable("DATABASE_URL");
+  const databaseUrl = new URL(connectionString);
+
+  if (!databaseUrl.hostname.endsWith(".supabase.com")) {
+    return { connectionString };
+  }
+
+  databaseUrl.searchParams.delete("sslmode");
+
+  return {
+    connectionString: databaseUrl.toString(),
+    ssl: {
+      ca: readFileSync(path.resolve(dirname, "supabase-root-2021.crt"), "utf8"),
+      rejectUnauthorized: true,
+    },
+  };
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -28,9 +48,7 @@ export default buildConfig({
   },
   collections: [Users, Properties],
   db: postgresAdapter({
-    pool: {
-      connectionString: requireEnvironmentVariable("DATABASE_URL"),
-    },
+    pool: getDatabasePool(),
     push: false,
   }),
   graphQL: {
