@@ -93,6 +93,28 @@ body {
     both;
 }
 
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-introduction-image {
+      animation: home-introduction-image-in both;
+      animation-range: entry 5% cover 35%;
+      animation-timeline: view();
+    }
+
+    .home-introduction-copy {
+      animation: home-introduction-copy-in both;
+      animation-range: entry 10% cover 35%;
+      animation-timeline: view();
+    }
+
+    .home-scroll-reveal {
+      animation: home-scroll-reveal-in both;
+      animation-range: entry 5% cover 28%;
+      animation-timeline: view();
+    }
+  }
+}
+
 @media (min-width: 30rem) {
   .home-hero-title {
     font-size: 5.2083vw;
@@ -156,6 +178,42 @@ body {
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@keyframes home-introduction-image-in {
+  from {
+    opacity: 0;
+    transform: translateX(3rem) scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes home-introduction-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-scroll-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

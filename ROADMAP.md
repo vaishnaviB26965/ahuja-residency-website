@@ -76,6 +76,38 @@ content ownership, and booking-provider cooperation are confirmed.
 - Add accessibility, responsive behavior, error states, and automated checks as each
   flow is built.
 
+**Current reconstruction cleanup ledger**
+
+- [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
+  section copy, headings, CTA labels, and images in the route-specific `home/`
+  components with a typed Payload Homepage global and Media relationships.
+- [ ] Derive homepage search locations from published property data; define stay length
+  once in the typed `/search/` filter contract; build the local `/search/` and
+  `/about-us/` routes now exposed by the homepage.
+- [ ] Replace the hardcoded `homeStatistics` data in `HomeStatistics.tsx` with
+  authoritative computed property, room, city, and founding-year data. Keep only
+  verified non-computable claims in Site Settings.
+- [ ] Replace the hardcoded `stayFeatures`, `hotelCards`, `apartmentCards`,
+  `hotelFaqs`, and `apartmentFaqs` data in the corresponding `home/` components
+  with Homepage relationships, filtered Payload Property queries, and shared
+  structured FAQ records. Extend the existing Property model instead of creating
+  a separate card model.
+- [ ] Replace the hardcoded `hospitalityServices` and `blogPosts` data in the
+  corresponding `home/` components with structured Service/Partner relationships
+  and latest or explicitly featured published Post queries.
+- [ ] Move sitewide contact details, legal identity, social profiles, logos, footer
+  content, default SEO metadata, and intentional external integration destinations
+  into validated Site Settings. Keep route topology in code unless editors have a
+  confirmed need to manage navigation.
+- [ ] Build every local route referenced by the reconstructed header, homepage, and
+  footer; keep production WordPress fallbacks prohibited and verify the completed
+  journey has no accidental 404s.
+- [ ] Import approved production media into Ahuja-owned storage and replace temporary
+  `wp-content` asset URLs without changing the verified visual baseline.
+- [ ] Confirm the Careers application provider behind local `/careers/` and resolve
+  the currently unreachable Ahuja Rentals destination before treating either as a
+  complete integration.
+
 **Exit when**
 
 - A complete representative journey works in staging with editable CMS content.

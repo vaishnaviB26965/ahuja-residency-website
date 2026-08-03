@@ -73,6 +73,14 @@ migration safeguards, or checks for non-trivial logic.
 
 - Keep implementation changes uncommitted while the user is visually reviewing
   them.
+- Close every reviewable slice with a cleanup audit. Record unresolved hardcoded
+  content, temporary assets, missing local routes, incomplete integrations, known
+  mismatches, and other follow-up work in its canonical owner; do not leave it only
+  in chat, scattered TODO comments, or agent-specific notes.
+- Put actionable remaining work and exit criteria in `ROADMAP.md`, dated supporting
+  evidence in `research/`, and expensive-to-reverse choices in `decisions/`. Remove
+  or update each record when the work is resolved so the repository remains the
+  auditable source of truth.
 - Do not stage, commit, amend, squash, push, or open a pull request without an
   explicit instruction.
 - When a commit is approved, create one coherent commit for the reviewed slice.
@@ -106,6 +114,9 @@ when it stops adding information.
 
 - The primary outcome is completed direct bookings, not visual novelty.
 - Mobile experience is the default.
+- Keep rebuilt journeys inside this application. Do not use production WordPress
+  pages or endpoints as fallbacks for unfinished routes or actions; make missing
+  local flows explicit so they remain visible migration work.
 - Property content must be structured and reusable.
 - Keep CMS schemas minimal and editor-readable: add fields only for a current
   public or editorial need, use plain labels, and avoid speculative page-builder

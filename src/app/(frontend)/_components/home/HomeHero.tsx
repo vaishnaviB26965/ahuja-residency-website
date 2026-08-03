@@ -34,7 +34,7 @@ const slides = [
   },
 ] as const;
 
-const slideDuration = 9_000;
+const slideDurationMilliseconds = 9_000;
 
 export function HomeHero() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -68,7 +68,7 @@ export function HomeHero() {
     const interval = window.setInterval(() => {
       setPreviousSlide(activeSlide);
       setActiveSlide(nextSlide);
-    }, slideDuration);
+    }, slideDurationMilliseconds);
 
     return () => window.clearInterval(interval);
   }, [activeSlide, nextSlide, playing]);

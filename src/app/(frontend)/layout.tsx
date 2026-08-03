@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Jost, Marcellus } from "next/font/google";
 import "../globals.css";
+import { SiteFooter } from "./_components/SiteFooter";
 import { SiteHeader } from "./_components/SiteHeader";
 
 const jost = Jost({
@@ -30,6 +31,7 @@ export default function RootLayout({
       <body className="font-sans">
         <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

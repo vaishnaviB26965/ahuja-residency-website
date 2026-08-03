@@ -9,17 +9,11 @@ import type { MouseEvent } from "react";
 type NavigationItem = {
   label: string;
   href?: string;
-  local?: boolean;
-  newTab?: boolean;
   children?: readonly NavigationItem[];
 };
 
-// Keep unfinished destinations usable until their local replacements are ready.
-const productionPage = (path: `/${string}`) =>
-  `https://ahujaresidences.com${path}`;
-
 const navigation: readonly NavigationItem[] = [
-  { label: "Home", href: "/", local: true },
+  { label: "Home", href: "/" },
   {
     label: "About us",
     href: "/about-us/",
@@ -78,14 +72,12 @@ const navigation: readonly NavigationItem[] = [
   },
   {
     label: "Careers",
-    href: "https://ahujaresidencycareers.peoplestrong.com/home",
-    newTab: true,
+    href: "/careers/",
   },
   { label: "Contact Us", href: "/contact-us/" },
   {
     label: "EN",
     href: "/",
-    local: true,
     children: [{ label: "JA", href: "/ja/" }],
   },
 ];
@@ -151,10 +143,7 @@ function NavigationLink({
     return null;
   }
 
-  const href =
-    item.local || !item.href.startsWith("/")
-      ? item.href
-      : productionPage(item.href as `/${string}`);
+  const href = item.href;
 
   const content = (
     <>
@@ -162,22 +151,6 @@ function NavigationLink({
       {item.label}
     </>
   );
-
-  if (href.startsWith("https://")) {
-    return (
-      <a
-        aria-label={
-          item.newTab ? `${item.label} (opens in a new tab)` : undefined
-        }
-        className={className}
-        href={href}
-        rel={item.newTab ? "noopener noreferrer" : undefined}
-        target={item.newTab ? "_blank" : undefined}
-      >
-        {content}
-      </a>
-    );
-  }
 
   return (
     <Link className={className} href={href}>
@@ -321,7 +294,7 @@ export function SiteHeader() {
       <div className="flex min-h-[100px] w-full items-center justify-between gap-5 px-5 nav:min-h-[110px] nav:px-10">
         <Link
           aria-label="Ahuja Residences home"
-          className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className={`shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${overlayHeader ? "focus-visible:outline-brand nav:focus-visible:outline-white" : "focus-visible:outline-brand"}`}
           href="/"
         >
           {overlayHeader ? (
