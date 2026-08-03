@@ -52,6 +52,33 @@ dependencies, abstractions, configuration, wrappers, or extension points. Never
 simplify away security, validation, accessibility, data-loss prevention, SEO
 migration safeguards, or checks for non-trivial logic.
 
+## Reconstruction workflow
+
+- The current public website is the baseline for content, information architecture,
+  visual identity, responsive behavior, and interactions. Recreate it faithfully
+  in maintainable code before proposing a redesign.
+- Improve performance, accessibility, security, and maintainability without
+  casually changing recognizable behavior. Call out intentional deviations before
+  implementing them.
+- Before building a visible component, inspect the production version at comparable
+  desktop and mobile viewports. Check complete interactive and timed states—such as
+  dropdowns, drawers, hover behavior, and slideshows—not only static screenshots.
+- Build one reviewable visual slice at a time and keep the local preview available
+  when practical. Do not substitute generic placeholder designs for existing
+  production content.
+- Consult the repository's current-state research before assuming where pages,
+  properties, media, or integrations live.
+
+## Review and commit cadence
+
+- Keep implementation changes uncommitted while the user is visually reviewing
+  them.
+- Do not stage, commit, amend, squash, push, or open a pull request without an
+  explicit instruction.
+- When a commit is approved, create one coherent commit for the reviewed slice.
+  Exclude local tooling, credentials, access configuration, and unrelated files
+  unless explicitly requested.
+
 ## Code shape and architecture context
 
 Keep modules cohesive and easy to review. File size is a signal, not a rule:
