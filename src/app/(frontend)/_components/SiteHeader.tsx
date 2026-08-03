@@ -88,6 +88,15 @@ const serviceHeaderPaths = new Set([
   "/partner-with-us",
 ]);
 
+const restaurantHeaderPaths = new Set([
+  "/asagao",
+  "/banquets",
+  "/cafe-breeze",
+  "/food-beverages",
+  "/meetings",
+  "/restaurants-banquet",
+]);
+
 const overlayHeaderPaths = new Set([
   "/",
   "/about-us",
@@ -99,6 +108,7 @@ const overlayHeaderPaths = new Set([
   "/service-apartments",
   "/testimonials",
   "/whistleblower-policy",
+  ...restaurantHeaderPaths,
   ...serviceHeaderPaths,
 ]);
 
@@ -255,6 +265,7 @@ export function SiteHeader() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openMenuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  const restaurantHeader = restaurantHeaderPaths.has(pathname);
   const serviceHeader = serviceHeaderPaths.has(pathname);
   const overlayHeader = overlayHeaderPaths.has(pathname);
   const overlayActive = overlayHeader && (!serviceHeader || !scrolled);
@@ -315,7 +326,11 @@ export function SiteHeader() {
     <header
       className={`site-header relative z-50 transition-colors ${
         overlayActive
-          ? "bg-surface shadow-md shadow-black/10 nav:absolute nav:inset-x-0 nav:top-0 nav:bg-transparent nav:shadow-none"
+          ? `bg-surface shadow-md shadow-black/10 nav:absolute nav:inset-x-0 nav:top-0 nav:shadow-none ${
+              restaurantHeader
+                ? "nav:bg-[linear-gradient(0deg,rgba(34,34,34,0.01)_0%,#134779_100%)]"
+                : "nav:bg-transparent"
+            }`
           : serviceHeader
             ? "bg-surface shadow-md shadow-black/10 nav:fixed nav:inset-x-0 nav:top-0"
             : "bg-surface shadow-md shadow-black/10"

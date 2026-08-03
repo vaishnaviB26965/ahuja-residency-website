@@ -107,6 +107,16 @@ content ownership, and booking-provider cooperation are confirmed.
   enquiry fields, source/service routing, destination, consent copy, retention rules,
   validation and accessible errors, spam protection, analytics events, and submission
   failure/success states before enabling online submissions.
+- [ ] Replace the hardcoded dining, restaurant, meeting, banquet, venue-capacity,
+  testimonial, opening-hours, event-contact, and temporary production-media data in
+  `(restaurants-and-banquets)/` with editor-readable Payload dining and event records
+  plus Site Settings. Confirm venue facts and capacity figures with an approved source;
+  define reservation and event-enquiry recipients, consent copy, retention, CRM/email
+  routing, analytics events, and failure/success states before replacing the current
+  local contact and telephone handoffs. Do not store guest enquiries in Payload by
+  default. Preserve the current metadata until the SEO migration explicitly approves
+  changes, and define a redirect or retirement outcome for legacy
+  `/banquets-and-lawns/`.
 - [ ] Move sitewide contact details, legal identity, social profiles, logos, footer
   content, default SEO metadata, and intentional external integration destinations
   into validated Site Settings. Keep route topology in code unless editors have a
@@ -138,9 +148,11 @@ content ownership, and booking-provider cooperation are confirmed.
   `wp-content` asset URLs without changing the verified visual baseline. Replace the
   Whistleblower Policy's theme-demo hero dependency and add meaningful editorial alt
   text to gallery records before treating the Resources migration as complete.
-- [ ] Confirm the Careers application provider behind local `/careers/` and resolve
-  the currently unreachable Ahuja Rentals destination before treating either as a
-  complete integration.
+- [ ] Confirm Ahuja owns and approves the Zoho Recruit board currently reached through
+  local `/careers/`, then decide whether the temporary redirect remains the launch
+  outcome. The production PeopleStrong navigation destination currently returns 404;
+  see `research/public-site/careers-handoff-2026-08-03.md`. Resolve the separately
+  unreachable Ahuja Rentals destination before treating either integration as complete.
 
 **Exit when**
 
