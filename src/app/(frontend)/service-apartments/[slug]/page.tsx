@@ -2,6 +2,11 @@ import {
   getPropertyMetadata,
   PropertyPage,
 } from "../../_components/PropertyPage";
+import { getPropertyParams } from "../../_data/propertyContent";
+
+export function generateStaticParams() {
+  return getPropertyParams("service-apartment");
+}
 
 export async function generateMetadata({
   params,

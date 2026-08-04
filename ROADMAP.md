@@ -134,9 +134,22 @@ content ownership, and booking-provider cooperation are confirmed.
   options, and temporary production media URLs in `hotels/` and
   `service-apartments/` with published Payload Property queries and Media
   relationships. Define the canonical outcome for legacy city archive URLs; the
-  reconstruction currently keeps filtering local with a `?city=` query. Property
-  links depend on imported published records and may 404 until that content
-  migration is complete.
+  reconstruction currently keeps filtering local with a `?city=` query.
+- [ ] Replace the dated 41-property reconstruction snapshot in
+  `_data/property-content.generated.json` with reviewed, published Payload Property,
+  Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
+  room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies
+  recorded in `research/public-site/property-detail-content-2026-08-03.md`; obtain
+  approved media masters and alt text; then prove that all 41 local detail URLs still
+  render from the CMS. The reconstructed hotel and serviced-apartment enquiry forms
+  remain deliberately disabled, and hotel booking remains unconnected, until their
+  provider, destination, privacy, validation, analytics, spam, retention, and
+  failure-state contracts are approved. Confirm whether the production Google Reviews
+  badge's static five-star artwork remains approved; keep each badge tied to its
+  verified property-specific Google URL and never infer a live rating from the image.
+  After UI parity is approved, add the production-domain metadata base and normalize
+  every property canonical and Open Graph URL to its final non-redirecting route as
+  part of the indexed-URL migration review.
 - [ ] Replace the hardcoded Resources content in `blogs/data.ts`, `faqs/data.ts`,
   `our-gallery/data.ts`, and `testimonials/page.tsx`, plus the Whistleblower Policy
   copy, with the approved Payload Post, News, Gallery, FAQ, Testimonial, and standard

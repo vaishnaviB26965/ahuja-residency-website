@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
           "/wp-content/plugins/translatepress-multilingual/assets/flags/**",
         protocol: "https",
       },
+      {
+        hostname: "digitactix.co.in",
+        pathname: "/clients/ahuja/wp-content/uploads/**",
+        protocol: "https",
+      },
     ],
   },
   turbopack: {

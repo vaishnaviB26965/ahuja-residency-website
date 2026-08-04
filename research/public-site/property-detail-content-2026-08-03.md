@@ -1,0 +1,125 @@
+# Public property-detail content audit
+
+Captured: 2026-08-03
+
+This note records the public, read-only evidence used for the first local property-detail
+UI. It does not establish that production copy, dimensions, amenities, media, or SEO
+claims are approved or factually correct.
+
+## Boundary and coverage
+
+- All 41 published property URLs were read through public GET requests: 16 hotels and
+  25 serviced apartments.
+- No WordPress admin action, booking, enquiry, form submission, or server write was
+  performed.
+- A read-only public-page recheck on 2026-08-04 found structured editorial content
+  on 40 pages: 347 ordered heading, paragraph, and list blocks. DLF Phase 2 exposes
+  no `More details about property` container, so its visible summary remains the
+  local fallback. The earlier paragraph-only capture dropped lists and nested
+  headings and has been replaced.
+- The temporary reconstruction snapshot is
+  `src/app/(frontend)/_data/property-content.generated.json`.
+- The snapshot retains source URLs as provenance, but the local UI does not link back
+  to unfinished production WordPress routes.
+- The local detail UI reproduces the hotel and serviced-apartment enquiry field sets,
+  but keeps every field and submission disabled. No guest data is sent or saved while
+  the operational owner, routing, privacy, retention, spam, analytics, and failure-state
+  contracts remain undefined. Hotel booking is also deliberately unconnected until a
+  certified provider integration is approved.
+
+## Reusable shape
+
+All 41 live pages were also checked for their outer visual and action structure. They
+use one `ap_product` detail template with two action variants:
+
+- 16 hotels: image-only hero, H1 below the hero, desktop content column plus sticky
+  `Book Now`/`Enquiry` sidebar, and a single mobile column with the action card after
+  the content. Every hotel has both a provider booking form and a separate enquiry
+  form.
+- 25 serviced apartments: the same hero/title/content/sidebar template, but the
+  action card contains only `Enquiry` and no booking form.
+
+The complete row-level variant and section inventory is in
+`property-template-matrix-2026-08-03.csv`. One optional-section content model covers
+the portfolio:
+
+```text
+property
+├── identity and SEO
+├── production-visible hero media
+├── amenity groups
+├── room types and room galleries (hotels)
+├── editorial sections
+├── floor plans (selected serviced apartments)
+├── surroundings and optional map
+├── optional FAQs
+└── optional testimonials
+```
+
+If local section navigation is retained as an intentional improvement, it must be
+generated only from populated content. The current WordPress template advertises
+anchors whose destination is absent on many pages.
+
+Production uses the `ap-slideshow` image set when that component exists and otherwise
+shows only the property's featured image. The earlier snapshot mislabeled other
+attachment relationships as hero media. The local runtime snapshot now retains only
+the media visibly rendered in that production hero position: 125 image relationships
+across the 41 properties.
+
+## Important review-state defects
+
+The snapshot preserves production wording so discrepancies remain visible for an
+editorial review. Known defects include:
+
+- 78@Gokuldham contains a DLF Park Place heading.
+- Anand Niketan opens with copy about Golf Links.
+- Shanti Niketan SEO names Vasant Vihar.
+- DLF Primus has a DLF Park Place heading and contradicts itself about a gym.
+- Emaar Digi Home has a DLF Park Place heading.
+- Castle Rock Hiranandani references Jaipur Airport.
+- Emaar MGF The Villas says it is in Delhi despite its Gurugram location.
+- Hotel room dimensions and room-type descriptions conflict on Mayfield Garden,
+  Parklane, AIR, and Fontana Bay.
+- GCR, AR Suites Sohna Road, and HAYs AIR reuse the SAGE hero-image family even
+  though their archive cards show property-specific images.
+- Some metadata descriptions are missing; naming alternates between Gurgaon and
+  Gurugram and between several Cyber City spellings.
+- Some floor-plan labels are truncated in the production source itself.
+- Several testimonial sets appear generic or hotel-oriented rather than specific to
+the property on which they render.
+
+The production title row exposes a real Google Reviews link on 12 hotel pages. The
+exact public destinations are recorded in `property-google-reviews-2026-08-03.csv`.
+The other four hotels and all 25 serviced apartments expose no such link, so the local
+template must omit the treatment for those records rather than inventing a rating.
+The production treatment is the shared 1030×514 `google-ratings-icon.webp` asset,
+displayed at 120×60 and linked to the property-specific Google destination. The local
+reconstruction preserves that exact badge and display size only for those 12 verified
+properties. The graphic itself depicts five stars even though the live Google ratings
+observed during the audit ranged from 4.2 to 4.8, so it must not be treated as live
+rating data or supplemented with a hardcoded numeric rating or review count.
+
+Fifteen pages also expose property-specific Google Maps embed URLs. Those exact URLs
+remain attached to their corresponding records in the temporary reconstruction
+snapshot; pages without an observed production map do not receive a generated one.
+
+These issues must be resolved by an approved content owner before CMS import. Do not
+silently normalize them into authoritative facts.
+
+## Temporary media boundary
+
+The reconstruction uses public production media to preserve the visual baseline.
+Most files are on `ahujaresidences.com`; 117 captured property-image relationships
+use the legacy `digitactix.co.in/clients/ahuja/wp-content/uploads/` host. Ownership,
+approved masters, alt text, and final Ahuja-controlled storage remain migration work.
+
+## Exit criteria for replacing the snapshot
+
+- Approved, editor-readable Payload fields cover the optional model above.
+- Every property record is reviewed for conflicting copy and factual claims.
+- Approved media masters and meaningful alt text live in Ahuja-owned storage.
+- Published Payload records drive archive, detail, homepage, and machine-readable
+  content from one source.
+- Booking-enabled hotels use an approved certified provider handoff with current
+  availability and price validation; enquiry-only properties have an approved lead
+  destination and privacy contract.

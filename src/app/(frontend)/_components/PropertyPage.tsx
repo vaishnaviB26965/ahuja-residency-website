@@ -1,50 +1,20 @@
-import config from "@payload-config";
+import Image from "next/image";
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { getPayload } from "payload";
-import { cache } from "react";
+import {
+  findProperty,
+  getPropertyPath,
+  type PropertyType,
+} from "../_data/propertyContent";
+import { PropertyActionCard } from "./property/PropertyActionCard";
+import { PropertyDetailContent } from "./property/PropertyDetailContent";
+import { PropertyHero } from "./property/PropertyHero";
 
-type PropertyType = "hotel" | "service-apartment";
-
-const propertyTypeLabels: Record<PropertyType, string> = {
-  hotel: "Hotel",
-  "service-apartment": "Serviced apartment",
-};
-
-const findProperty = cache(async (slug: string, propertyType: PropertyType) => {
-  const payload = await getPayload({ config });
-  const { user } = await payload.auth({ headers: await headers() });
-  const result = await payload.find({
-    collection: "properties",
-    draft: Boolean(user),
-    limit: 1,
-    overrideAccess: false,
-    user: user ?? undefined,
-    where: {
-      and: [
-        {
-          slug: {
-            equals: slug,
-          },
-        },
-        {
-          propertyType: {
-            equals: propertyType,
-          },
-        },
-      ],
-    },
-  });
-
-  return result.docs[0] ?? null;
-});
-
-export async function getPropertyMetadata(
+export function getPropertyMetadata(
   slug: string,
   propertyType: PropertyType,
-): Promise<Metadata> {
-  const property = await findProperty(slug, propertyType);
+): Metadata {
+  const property = findProperty(slug, propertyType);
 
   if (!property) {
     return {
@@ -52,59 +22,79 @@ export async function getPropertyMetadata(
     };
   }
 
+  const description = property.seo.description || property.summary;
+  const path = getPropertyPath(property);
+
   return {
-    title: `${property.name} | Ahuja Residences`,
-    description: property.summary,
+    alternates: { canonical: path },
+    description,
+    openGraph: {
+      description,
+      images: property.seo.image ? [{ url: property.seo.image }] : undefined,
+      title: property.seo.title || `${property.name} | Ahuja Residences`,
+      type: "website",
+      url: path,
+    },
+    title: property.seo.title || `${property.name} | Ahuja Residences`,
   };
 }
 
-export async function PropertyPage({
+export function PropertyPage({
   slug,
   propertyType,
 }: {
   slug: string;
   propertyType: PropertyType;
 }) {
-  const property = await findProperty(slug, propertyType);
+  const property = findProperty(slug, propertyType);
 
   if (!property) {
     notFound();
   }
 
-  const isDraft = property._status !== "published";
-
   return (
-    <main
-      className="flex min-h-screen items-center justify-center px-6 py-16"
-      id="main-content"
-    >
-      <article
-        className="border-rule bg-surface w-full max-w-3xl rounded-3xl border p-8 shadow-sm sm:p-12"
-        aria-labelledby="property-name"
-      >
-        <div className="flex flex-wrap items-center gap-3">
-          <p className="text-brand text-sm font-semibold tracking-[0.16em] uppercase">
-            Ahuja Residences · {propertyTypeLabels[propertyType]}
-          </p>
-          {isDraft ? (
-            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
-              Draft preview
-            </span>
-          ) : null}
+    <main id="main-content">
+      <PropertyHero
+        images={property.heroImages}
+        key={property.slug}
+        title={property.name}
+      />
+
+      <div className="bg-page px-5 py-10 sm:px-10">
+        <div className="mx-auto max-w-[1360px]">
+          <div className="flex min-h-[60px] flex-col items-start justify-between gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <h1 className="font-display text-brand max-w-5xl text-3xl leading-[1.1] font-bold sm:text-[2.5rem]">
+              {property.name}
+            </h1>
+            {property.googleReviewsUrl ? (
+              <a
+                aria-label={`Read Google reviews for ${property.name} (opens in a new tab)`}
+                className="block shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                href={property.googleReviewsUrl}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <Image
+                  alt="Google Reviews"
+                  className="h-auto w-[120px]"
+                  height={514}
+                  src="https://ahujaresidences.com/wp-content/uploads/2025/04/google-ratings-icon.webp"
+                  width={1030}
+                />
+              </a>
+            ) : null}
+          </div>
+
+          <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,2.1fr)_minmax(373px,1fr)] lg:items-start lg:gap-10 lg:pr-10">
+            <PropertyDetailContent property={property} />
+            <PropertyActionCard
+              actionMode={property.actionMode}
+              propertyName={property.name}
+              propertyType={property.propertyType}
+            />
+          </div>
         </div>
-        <h1
-          id="property-name"
-          className="font-display text-brand mt-5 text-4xl leading-tight font-normal tracking-tight sm:text-5xl"
-        >
-          {property.name}
-        </h1>
-        <p className="text-muted mt-3 text-base font-medium">
-          {property.city}
-        </p>
-        <p className="text-muted mt-7 max-w-2xl text-base leading-7 sm:text-lg">
-          {property.summary}
-        </p>
-      </article>
+      </div>
     </main>
   );
 }

@@ -119,8 +119,8 @@ function Chevron({ cell = false }: { cell?: boolean }) {
       aria-hidden="true"
       className={
         cell
-          ? "site-nav-chevron flex h-auto w-[60px] shrink-0 self-stretch items-center justify-center border-l border-rule nav:w-auto nav:self-auto nav:border-0"
-          : "site-nav-chevron flex shrink-0 items-center justify-center"
+          ? "site-nav-chevron flex h-auto w-[60px] shrink-0 self-stretch items-center justify-center border-l border-rule nav:hidden"
+          : "site-nav-chevron flex shrink-0 items-center justify-center nav:hidden"
       }
     >
       <svg
@@ -167,8 +167,8 @@ function NavigationLink({
 }) {
   const className =
     level === 1
-      ? `font-display flex min-h-[58px] items-center border-b border-rule px-[14px] text-[15px] font-normal text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:min-h-0 nav:border-0 nav:px-2 nav:py-4 ${item.children ? "pr-[60px] nav:pr-7" : "pr-[14px] nav:pr-2"} nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white`
-      : "block py-2.5 pr-12 text-[15px] leading-5 text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+      ? `font-display flex min-h-[58px] items-center border-b border-rule px-[14px] text-[15px] font-normal text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:min-h-0 nav:border-0 nav:px-2.5 nav:py-2.5 nav:pr-2.5 nav:leading-[27.2px] ${item.children ? "pr-[60px]" : "pr-[14px]"} nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white`
+      : "block px-[15px] py-2.5 text-[14px] leading-[27.2px] text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
   if (!item.href) {
     return null;
@@ -201,10 +201,10 @@ function NavigationItems({
 }) {
   const listClassName =
     level === 1
-      ? "flex flex-col p-0 nav:flex-row nav:items-center nav:gap-0.5"
+      ? "flex flex-col p-0 nav:flex-row nav:items-center nav:gap-0"
       : level === 2
-        ? "site-nav-submenu border-rule hidden border-t bg-surface px-5 py-2 nav:absolute nav:top-full nav:left-0 nav:min-w-64 nav:rounded-b-xl nav:border nav:p-3 nav:shadow-xl"
-        : "site-nav-submenu border-rule ml-3 hidden border-l px-4 py-1 nav:absolute nav:top-0 nav:left-full nav:ml-1 nav:min-w-48 nav:rounded-xl nav:border nav:bg-surface nav:p-3 nav:shadow-xl";
+        ? "site-nav-submenu border-rule hidden border-t bg-surface px-5 py-2 nav:absolute nav:top-full nav:left-0 nav:min-w-[250px] nav:rounded-[10px] nav:border-0 nav:px-0 nav:py-5 nav:shadow-[0_2px_3px_2px_rgba(0,0,0,0.1)]"
+        : "site-nav-submenu border-rule ml-3 hidden border-l px-4 py-1 nav:absolute nav:top-0 nav:left-full nav:ml-0 nav:min-w-[220px] nav:rounded-[10px] nav:border-0 nav:bg-surface nav:px-0 nav:py-2.5 nav:shadow-none";
 
   return (
     <ul className={listClassName}>
@@ -224,7 +224,7 @@ function NavigationItems({
                 {item.href ? (
                   <summary
                     aria-label={`Toggle ${item.label} submenu`}
-                    className="site-nav-linked-toggle absolute top-0 right-0 z-10 flex h-[58px] w-[60px] cursor-pointer items-center justify-center border-l border-rule text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:top-1/2 nav:h-8 nav:w-6 nav:-translate-y-1/2 nav:border-0 nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white"
+                    className="site-nav-linked-toggle absolute top-0 right-0 z-10 flex h-[58px] w-[60px] cursor-pointer items-center justify-center border-l border-rule text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:hidden"
                   >
                     <span className="site-nav-linked-back-label">
                       {item.label}
@@ -235,7 +235,7 @@ function NavigationItems({
                   <summary
                     className={
                       level === 1
-                        ? "site-nav-direct-toggle font-display flex h-[58px] cursor-pointer items-stretch justify-between border-b border-rule pl-[14px] text-[15px] font-normal text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:h-auto nav:min-h-0 nav:items-center nav:gap-2 nav:border-0 nav:px-2 nav:py-4 nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white"
+                        ? "site-nav-direct-toggle font-display flex h-[58px] cursor-pointer items-stretch justify-between border-b border-rule pl-[14px] text-[15px] font-normal text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:h-auto nav:min-h-0 nav:items-center nav:gap-0 nav:border-0 nav:px-2.5 nav:py-2.5 nav:leading-[27.2px] nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white"
                         : "flex cursor-pointer items-center justify-between py-2.5 pr-2 text-[15px] leading-5 text-ink hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     }
                   >
@@ -268,7 +268,10 @@ export function SiteHeader() {
   const pathname = usePathname();
   const restaurantHeader = restaurantHeaderPaths.has(pathname);
   const serviceHeader = serviceHeaderPaths.has(pathname);
-  const overlayHeader = overlayHeaderPaths.has(pathname);
+  const propertyHeader =
+    pathname.startsWith("/hotels/") ||
+    pathname.startsWith("/service-apartments/");
+  const overlayHeader = overlayHeaderPaths.has(pathname) || propertyHeader;
   const overlayActive = overlayHeader && (!serviceHeader || !scrolled);
 
   useEffect(() => {
@@ -344,7 +347,7 @@ export function SiteHeader() {
       >
         Skip to main content
       </a>
-      <div className="flex min-h-[114px] w-full items-center justify-between gap-5 px-5 nav:min-h-[110px] nav:px-10">
+      <div className="flex min-h-[114px] w-full items-center justify-between gap-5 px-5 nav:min-h-[70px] nav:px-10">
         <Link
           aria-label="Ahuja Residences home"
           className={`shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${overlayActive ? "focus-visible:outline-brand nav:focus-visible:outline-white" : "focus-visible:outline-brand"}`}

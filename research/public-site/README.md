@@ -24,6 +24,15 @@ Captured: `2026-07-16` (exact UTC timestamp in `summary.json`)
   inventory, repeated defects, and proposed structured-data boundary
 - [`ux-booking-2026-07-16.md`](ux-booking-2026-07-16.md) — navigation, discovery,
   enquiry behavior, booking unknowns, and mobile observations
+- [`property-detail-content-2026-08-03.md`](property-detail-content-2026-08-03.md) —
+  complete published-property template coverage, review-state defects, and the
+  temporary local detail-page data boundary
+- [`property-template-matrix-2026-08-03.csv`](property-template-matrix-2026-08-03.csv) —
+  all 41 properties mapped to the verified shared visual template, action variant,
+  booking provider, and optional content modules
+- [`property-google-reviews-2026-08-03.csv`](property-google-reviews-2026-08-03.csv) —
+  the 12 real property-specific Google Reviews destinations exposed by production;
+  no link was observed on the other 29 property pages
 
 ## Dataset
 
