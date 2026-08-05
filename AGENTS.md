@@ -162,6 +162,8 @@ hooks, or configuration unless a tool cannot use it and there is a current need.
 
 - `README.md` owns the stable project overview and navigation.
 - `ROADMAP.md` owns delivery phases and exit criteria.
+- `URL_MIGRATION.md` owns the current production-to-local public URL map and each
+  route's keep, redirect, replace, or retirement outcome.
 - `AGENTS.md` owns working rules and verified commands.
 - `research/` contains dated evidence, not current product instructions.
 - `third_party/` contains pinned upstream material only.

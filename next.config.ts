@@ -35,6 +35,26 @@ const nextConfig: NextConfig = {
         permanent: false,
         source: "/search/",
       },
+      {
+        destination: "/banquets/",
+        permanent: true,
+        source: "/banquets-and-lawns",
+      },
+      {
+        destination: "/banquets/",
+        permanent: true,
+        source: "/banquets-and-lawns/",
+      },
+      {
+        destination: "/blogs/",
+        permanent: true,
+        source: "/blogs/blog",
+      },
+      {
+        destination: "/blogs/",
+        permanent: true,
+        source: "/blogs/blog/",
+      },
     ];
   },
   images: {

@@ -120,8 +120,8 @@ content ownership, and booking-provider cooperation are confirmed.
   routing, analytics events, and failure/success states before replacing the current
   local contact and telephone handoffs. Do not store guest enquiries in Payload by
   default. Preserve the current metadata until the SEO migration explicitly approves
-  changes, and define a redirect or retirement outcome for legacy
-  `/banquets-and-lawns/`.
+  changes. Retain the permanent compatibility redirect from legacy
+  `/banquets-and-lawns/` to `/banquets/` through the indexed-URL migration review.
 - [ ] Move sitewide contact details, legal identity, social profiles, logos, footer
   content, default SEO metadata, and intentional external integration destinations
   into validated Site Settings. Keep route topology in code unless editors have a
@@ -134,7 +134,9 @@ content ownership, and booking-provider cooperation are confirmed.
   Verify every displayed name, phone number, audience label, and local destination
   with the responsible teams. Define the enquiry destination, service routing,
   consent copy, retention rules, spam protection, analytics events, and accessible
-  success/error states before enabling online submission.
+  success/error states before enabling online submission. Route to the existing
+  noindex `/thank-you/` page only after a validated submission succeeds; never expose
+  it as evidence that an unsubmitted enquiry was received.
 - [ ] Close the public-route parity gap. Build every local route referenced by the
   reconstructed header, homepage, footer, and indexed guest journeys—including
   approved Blog detail routes. Decide the English/Japanese launch
@@ -143,7 +145,9 @@ content ownership, and booking-provider cooperation are confirmed.
   WordPress fallbacks prohibited and verify there are no hard 404s or homepage soft
   fallbacks. Refresh the production sitemap inventory before cutover and assign an
   explicit keep, replace, redirect, or retire outcome to the 32 indexed Web Stories,
-  the 12 legacy `?ktspcategory=` testimonial URLs, and every other indexed URL.
+  the 12 legacy `?ktspcategory=` testimonial URLs, and every other indexed URL. Keep
+  [`URL_MIGRATION.md`](URL_MIGRATION.md) current as those outcomes are approved, and
+  retain the permanent `/blogs/blog/` to `/blogs/` compatibility redirect.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
   options, and temporary production media URLs in `hotels/` and
   `service-apartments/` with published Payload Property queries and Media
@@ -169,6 +173,9 @@ content ownership, and booking-provider cooperation are confirmed.
   failure-state contracts are approved. Confirm whether the production Google Reviews
   badge's static five-star artwork remains approved; keep each badge tied to its
   verified property-specific Google URL and never infer a live rating from the image.
+  The noindex `/booking-confirmation/` route must remain a neutral support handoff
+  until the certified provider can authenticate and verify a booking server-side; a
+  query-string reference alone must never produce a confirmation claim.
   After UI parity is approved, add the production-domain metadata base and normalize
   every property canonical and Open Graph URL to its final non-redirecting route as
   part of the indexed-URL migration review.

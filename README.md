@@ -4,6 +4,8 @@ Future brand-owned website for Ahuja Residences. The goal is a fast, trustworthy
 mobile experience that helps guests find the right property and book directly.
 
 - [ROADMAP.md](ROADMAP.md) — delivery phases and exit criteria
+- [URL_MIGRATION.md](URL_MIGRATION.md) — canonical production-to-local public URL
+  map and migration outcomes
 - [AGENTS.md](AGENTS.md) — repository rules and verified commands
 - [DEPLOYMENT.md](DEPLOYMENT.md) — Vercel and Supabase environment topology,
   release procedure, verification, and rollback boundaries
