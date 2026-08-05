@@ -111,9 +111,10 @@ content ownership, and booking-provider cooperation are confirmed.
   enquiry fields, source/service routing, destination, consent copy, retention rules,
   validation and accessible errors, spam protection, analytics events, and submission
   failure/success states before enabling online submissions.
-- [ ] Replace the hardcoded dining, restaurant, meeting, banquet, venue-capacity,
-  testimonial, opening-hours, event-contact, and temporary production-media data in
-  `(restaurants-and-banquets)/` with editor-readable Payload dining and event records
+- [ ] Replace the hardcoded dining, restaurant, meeting, banquet, venue-location,
+  venue-capacity, testimonial, opening-hours, event-contact, and temporary
+  production-media data in `(restaurants-and-banquets)/` with editor-readable Payload
+  dining and event records
   plus Site Settings. Confirm venue facts and capacity figures with an approved source;
   define reservation and event-enquiry recipients, consent copy, retention, CRM/email
   routing, analytics events, and failure/success states before replacing the current
@@ -136,7 +137,6 @@ content ownership, and booking-provider cooperation are confirmed.
   success/error states before enabling online submission.
 - [ ] Close the public-route parity gap. Build every local route referenced by the
   reconstructed header, homepage, footer, and indexed guest journeys—including
-  the substantive `/gurugram/`, `/new-delhi/`, and `/pune/` location landings and
   approved Blog detail routes. Decide the English/Japanese launch
   scope: either build and editorially support `/ja/` with the required localized
   routes, or hide the language selector until that work is approved. Keep production
@@ -147,8 +147,11 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
   options, and temporary production media URLs in `hotels/` and
   `service-apartments/` with published Payload Property queries and Media
-  relationships. Define the canonical outcome for legacy city archive URLs; the
-  reconstruction currently keeps filtering local with a `?city=` query.
+  relationships. Preserve the nine canonical city archive URLs as views over the
+  same structured property source; do not create empty city/type combinations.
+  Retain redirects from the currently linked legacy typos
+  `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
+  migration review confirms their final outcome.
 - [ ] Replace the dated 41-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,

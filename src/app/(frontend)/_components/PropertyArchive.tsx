@@ -16,10 +16,11 @@ export function resolveArchiveCity<City extends string>(
 ): City | undefined {
   const requestedCity = Array.isArray(parameter) ? parameter[0] : parameter;
 
-  return requestedCity !== undefined &&
-    cities.some((city) => city === requestedCity)
-    ? (requestedCity as City)
-    : undefined;
+  return requestedCity === undefined
+    ? undefined
+    : cities.find(
+        (city) => city.toLowerCase() === requestedCity.toLowerCase(),
+      );
 }
 
 export function PropertyListingCard({
@@ -89,7 +90,7 @@ export function PropertyArchive({
           className="absolute inset-0 bg-linear-to-b from-[#134779] to-[rgba(34,34,34,0.99)]"
         />
         <h1 className="font-display relative text-center text-[30px] leading-[1.2] font-normal text-rule nav:text-[40px]">
-          {title}
+          {activeCity ?? title}
         </h1>
       </section>
 
@@ -104,6 +105,7 @@ export function PropertyArchive({
           <ArchiveCityFilter
             activeCity={activeCity}
             cities={cities}
+            hrefBase={hrefBase}
             labelId={cityLabelId}
             placeholder={filterPlaceholder}
           />

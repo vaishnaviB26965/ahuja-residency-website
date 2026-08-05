@@ -94,7 +94,10 @@ const restaurantHeaderPaths = new Set([
   "/banquets",
   "/cafe-breeze",
   "/food-beverages",
+  "/gurugram",
   "/meetings",
+  "/new-delhi",
+  "/pune",
   "/restaurants-banquet",
 ]);
 

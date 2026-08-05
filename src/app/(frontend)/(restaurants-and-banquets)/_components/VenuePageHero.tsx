@@ -1,6 +1,12 @@
 import { PageHero } from "../../_components/PageHero";
 
-type HeroStyle = "banquet" | "dining" | "food" | "landing" | "meeting";
+type HeroStyle =
+  | "banquet"
+  | "dining"
+  | "food"
+  | "landing"
+  | "location"
+  | "meeting";
 
 const heroClasses: Record<HeroStyle, { section: string; title: string }> = {
   banquet: {
@@ -18,6 +24,10 @@ const heroClasses: Record<HeroStyle, { section: string; title: string }> = {
   landing: {
     section: "h-[400px]",
     title: "text-[1.875rem] leading-none",
+  },
+  location: {
+    section: "h-[400px]",
+    title: "text-[2.8125rem] leading-[1.08] nav:text-[3.125rem]",
   },
   meeting: {
     section: "h-[350px] lg:h-[400px]",
@@ -38,7 +48,7 @@ export function VenuePageHero({
     <PageHero
       heightClassName={heroClasses[style].section}
       image={image}
-      overlayClassName={null}
+      overlayClassName={style === "location" ? "bg-black/20" : null}
       title={title}
       titleClassName={`max-w-5xl [text-shadow:0_2px_12px_rgb(0_0_0/45%)] ${heroClasses[style].title}`}
       titleOffsetClassName=""

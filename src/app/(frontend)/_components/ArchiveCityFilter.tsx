@@ -1,27 +1,28 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import type { ChangeEvent } from "react";
 
 export function ArchiveCityFilter({
   activeCity,
   cities,
+  hrefBase,
   labelId,
   placeholder,
 }: {
   activeCity?: string;
   cities: readonly string[];
+  hrefBase: string;
   labelId: string;
   placeholder: string;
 }) {
-  const pathname = usePathname();
   const router = useRouter();
 
   const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const city = event.currentTarget.value;
     const destination = city
-      ? `${pathname}?city=${encodeURIComponent(city)}`
-      : pathname;
+      ? `${hrefBase}/${encodeURIComponent(city.toLowerCase())}/`
+      : `${hrefBase}/`;
 
     router.replace(destination, { scroll: false });
   };

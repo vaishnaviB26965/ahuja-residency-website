@@ -6,6 +6,26 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        destination: "/service-apartments/gurugram/",
+        permanent: true,
+        source: "/service-apartments/gurgoan",
+      },
+      {
+        destination: "/service-apartments/gurugram/",
+        permanent: true,
+        source: "/service-apartments/gurgoan/",
+      },
+      {
+        destination: "/service-apartments/delhi/",
+        permanent: true,
+        source: "/service-apartment/delhi",
+      },
+      {
+        destination: "/service-apartments/delhi/",
+        permanent: true,
+        source: "/service-apartment/delhi/",
+      },
+      {
         destination: "/blogs/search-listing/",
         permanent: false,
         source: "/search",

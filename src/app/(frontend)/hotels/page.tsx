@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import {
-  PropertyArchive,
-  resolveArchiveCity,
-} from "../_components/PropertyArchive";
-import { hotelCities, hotels } from "./data";
+import { resolveArchiveCity } from "../_components/PropertyArchive";
+import { hotelCities } from "./data";
+import { HotelArchive } from "./HotelArchive";
 
 export const metadata: Metadata = {
   title:
@@ -21,19 +19,5 @@ export default async function HotelsPage({
     hotelCities,
     (await searchParams).city,
   );
-  const visibleHotels = activeCity
-    ? hotels.filter((hotel) => hotel.city === activeCity)
-    : hotels;
-
-  return (
-    <PropertyArchive
-      activeCity={activeCity}
-      cities={hotelCities}
-      cityPrompt="Select A City For Hotel"
-      filterPlaceholder="Hotels"
-      hrefBase="/hotels"
-      listings={visibleHotels}
-      title="Hotels"
-    />
-  );
+  return <HotelArchive activeCity={activeCity} />;
 }

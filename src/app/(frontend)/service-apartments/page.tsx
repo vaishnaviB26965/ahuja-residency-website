@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import {
-  PropertyArchive,
-  resolveArchiveCity,
-} from "../_components/PropertyArchive";
-import {
-  serviceApartmentCities,
-  serviceApartments,
-} from "./data";
+import { resolveArchiveCity } from "../_components/PropertyArchive";
+import { serviceApartmentCities } from "./data";
+import { ServiceApartmentArchive } from "./ServiceApartmentArchive";
 
 export const metadata: Metadata = {
   title: "Best Serviced Apartments in India | Ahuja Residences",
@@ -23,19 +18,5 @@ export default async function ServiceApartmentsPage({
     serviceApartmentCities,
     (await searchParams).city,
   );
-  const visibleApartments = activeCity
-    ? serviceApartments.filter((apartment) => apartment.city === activeCity)
-    : serviceApartments;
-
-  return (
-    <PropertyArchive
-      activeCity={activeCity}
-      cities={serviceApartmentCities}
-      cityPrompt="Select A City For Service Apartments"
-      filterPlaceholder="Service Apartments"
-      hrefBase="/service-apartments"
-      listings={visibleApartments}
-      title="Service Apartments"
-    />
-  );
+  return <ServiceApartmentArchive activeCity={activeCity} />;
 }
