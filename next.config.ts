@@ -2,6 +2,21 @@ import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [
+      {
+        destination: "/blogs/search-listing/",
+        permanent: false,
+        source: "/search",
+      },
+      {
+        destination: "/blogs/search-listing/",
+        permanent: false,
+        source: "/search/",
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

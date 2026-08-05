@@ -81,9 +81,13 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
-- [ ] Derive homepage search locations from published property data; define stay length
-  once in the typed `/search/` filter contract; build the local `/search/` and
-  `/about-us/` routes now exposed by the homepage.
+- [ ] Replace the reconstructed `/blogs/search-listing/` listings and location
+  options, currently derived from the hardcoded archive arrays, with published
+  Property queries and an explicit default sort value. Preserve the public
+  `field[ap_locations]`, `field[ap_how-many-days]`, and `post_type` query contract
+  unless it receives an approved migration outcome. Replace the temporary
+  hotel-versus-serviced-apartment stay-length classification and Parklane exception
+  with approved structured eligibility or minimum-stay data before enabling booking.
 - [ ] Replace the hardcoded `homeStatistics` data in `HomeStatistics.tsx` with
   authoritative computed property, room, city, and founding-year data. Keep only
   verified non-computable claims in Site Settings.
@@ -120,16 +124,26 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Move sitewide contact details, legal identity, social profiles, logos, footer
   content, default SEO metadata, and intentional external integration destinations
   into validated Site Settings. Keep route topology in code unless editors have a
-  confirmed need to manage navigation.
+  confirmed need to manage navigation. Decide whether persistent WhatsApp and
+  “Talk to an Expert” affordances are required at launch; if approved, implement one
+  accessible shared component with intentional context, consent, and analytics
+  instead of copying the production WordPress widget stack.
 - [ ] Replace the hardcoded Contact Us directory, corporate-office details, and
   temporary production media URLs with approved Payload content and Site Settings.
   Verify every displayed name, phone number, audience label, and local destination
   with the responsible teams. Define the enquiry destination, service routing,
   consent copy, retention rules, spam protection, analytics events, and accessible
   success/error states before enabling online submission.
-- [ ] Build every local route referenced by the reconstructed header, homepage, and
-  footer; keep production WordPress fallbacks prohibited and verify the completed
-  journey has no accidental 404s.
+- [ ] Close the public-route parity gap. Build every local route referenced by the
+  reconstructed header, homepage, footer, and indexed guest journeys—including
+  the substantive `/gurugram/`, `/new-delhi/`, and `/pune/` location landings and
+  approved Blog detail routes. Decide the English/Japanese launch
+  scope: either build and editorially support `/ja/` with the required localized
+  routes, or hide the language selector until that work is approved. Keep production
+  WordPress fallbacks prohibited and verify there are no hard 404s or homepage soft
+  fallbacks. Refresh the production sitemap inventory before cutover and assign an
+  explicit keep, replace, redirect, or retire outcome to the 32 indexed Web Stories,
+  the 12 legacy `?ktspcategory=` testimonial URLs, and every other indexed URL.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
   options, and temporary production media URLs in `hotels/` and
   `service-apartments/` with published Payload Property queries and Media
@@ -141,9 +155,14 @@ content ownership, and booking-provider cooperation are confirmed.
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies
   recorded in `research/public-site/property-detail-content-2026-08-03.md`; obtain
   approved media masters and alt text; then prove that all 41 local detail URLs still
-  render from the CMS. The reconstructed hotel and serviced-apartment enquiry forms
-  remain deliberately disabled, and hotel booking remains unconnected, until their
-  provider, destination, privacy, validation, analytics, spam, retention, and
+  render from the CMS. Restore the 23 currently blank surrounding-location
+  descriptions, reconcile the role of KLJ Square's Revolution Slider layers versus
+  its `.ap-slideshow` gallery media, and add an accessible native room-photo
+  lightbox rather than porting the production slider plugins. Match the visible
+  production booking and enquiry field layout and responsive states while keeping
+  submission disabled. Inventory the property-specific BookMyStay and SynXis hotel
+  handoffs, and keep both the hotel and serviced-apartment flows unconnected until
+  their provider, destination, privacy, validation, analytics, spam, retention, and
   failure-state contracts are approved. Confirm whether the production Google Reviews
   badge's static five-star artwork remains approved; keep each badge tied to its
   verified property-specific Google URL and never infer a live rating from the image.
@@ -174,6 +193,11 @@ content ownership, and booking-provider cooperation are confirmed.
   outcome. The production PeopleStrong navigation destination currently returns 404;
   see `research/public-site/careers-handoff-2026-08-03.md`. Resolve the separately
   unreachable Ahuja Rentals destination before treating either integration as complete.
+- [ ] Complete a production-behavior inventory before declaring parity. Reproduce only
+  approved guest-visible contracts with the Next.js platform and current dependencies;
+  do not port Elementor, TemPlaza/UIkit, Revolution Slider, Owl/Slick, Contact Form 7,
+  Popup Maker, TranslatePress runtime, WP Job Openings, Advanced Product, duplicate
+  jQuery stacks, or legacy tracking packages merely because production loads them.
 
 **Exit when**
 

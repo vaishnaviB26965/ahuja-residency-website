@@ -22,21 +22,23 @@ export function resolveArchiveCity<City extends string>(
     : undefined;
 }
 
-function PropertyArchiveCard({
-  hrefBase,
+export function PropertyListingCard({
+  href,
   listing,
   eager,
+  sizes = "(min-width: 60rem) 31vw, (min-width: 40rem) 44vw, 100vw",
 }: {
-  hrefBase: string;
+  href: string;
   listing: PropertyArchiveListing;
   eager: boolean;
+  sizes?: string;
 }) {
   return (
     <article className="content-scroll-reveal sm:pl-[30px] [contain-intrinsic-block-size:auto_390px] [content-visibility:auto]">
       <Link
         aria-label={listing.accessibleName}
         className="group block bg-[#bbd5e9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-        href={`${hrefBase}/${listing.slug}/`}
+        href={href}
       >
         <div className="relative h-[280px] overflow-hidden">
           <Image
@@ -44,7 +46,7 @@ function PropertyArchiveCard({
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none"
             fill
             loading={eager ? "eager" : "lazy"}
-            sizes="(min-width: 60rem) 31vw, (min-width: 40rem) 44vw, 100vw"
+            sizes={sizes}
             src={listing.image}
           />
         </div>
@@ -109,9 +111,9 @@ export function PropertyArchive({
 
         <div className="mt-[26px] grid grid-cols-1 gap-y-[70px] sm:grid-cols-2 sm:px-5 nav:grid-cols-3">
           {listings.map((listing, index) => (
-            <PropertyArchiveCard
+            <PropertyListingCard
               eager={index === 0}
-              hrefBase={hrefBase}
+              href={`${hrefBase}/${listing.slug}/`}
               key={listing.slug}
               listing={listing}
             />

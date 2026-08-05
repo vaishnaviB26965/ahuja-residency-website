@@ -1,26 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import {
+  propertySearchLocationParam,
+  propertySearchLocations,
+  propertySearchPostTypeParam,
+  propertySearchStayLengthParam,
+  stayLengthOptions,
+} from "../../_data/propertySearch";
 import { HomeStatistics } from "./HomeStatistics";
-
-const searchLocations = [
-  "Ahmedabad",
-  "Chennai",
-  "Delhi",
-  "Gurugram",
-  "Mumbai",
-  "Noida",
-  "Pune",
-] as const;
-
-const stayLengths = [
-  ["1-day", "1 Day"],
-  ["one-month", "1 Month"],
-  ["one-month-2", "1 Month +"],
-  ["10-days", "10+ Days"],
-  ["2-3-days", "2-3 Days"],
-  ["4-5-days", "4-5 Days"],
-] as const;
 
 function SearchSelect({
   children,
@@ -53,22 +41,30 @@ export function HomeIntroduction() {
         className="relative z-20 -mt-[70px] px-[10px] py-[10px]"
       >
         <form
-          action="/search/"
+          action="/blogs/search-listing/"
           className="mx-auto grid max-w-[1340px] gap-5 bg-page px-[30px] py-5 min-[60rem]:grid-cols-[1fr_1fr_0.755fr] min-[60rem]:py-[30px] min-[60rem]:pr-[194px] min-[60rem]:pl-[214px]"
           method="get"
           role="search"
         >
-          <SearchSelect label="Location" name="location">
+          <input
+            name={propertySearchPostTypeParam}
+            type="hidden"
+            value="ap_product"
+          />
+          <SearchSelect label="Location" name={propertySearchLocationParam}>
             <option value="">All Locations</option>
-            {searchLocations.map((location) => (
+            {propertySearchLocations.map((location) => (
               <option key={location} value={location.toLowerCase()}>
                 {location}
               </option>
             ))}
           </SearchSelect>
-          <SearchSelect label="Length of stay" name="stayLength">
+          <SearchSelect
+            label="Length of stay"
+            name={propertySearchStayLengthParam}
+          >
             <option value="">All How many days</option>
-            {stayLengths.map(([value, label]) => (
+            {stayLengthOptions.map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
               </option>

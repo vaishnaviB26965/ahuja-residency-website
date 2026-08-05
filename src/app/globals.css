@@ -2,6 +2,7 @@
 
 @theme {
   --breakpoint-nav: 60rem;
+  --breakpoint-wide-nav: 75rem;
   --color-page: #f9f9f5;
   --color-surface: #ffffff;
   --color-ink: #1f2124;
@@ -356,7 +357,7 @@ body:has(dialog[open]) {
   transform: rotate(180deg);
 }
 
-@media (max-width: 59.999rem) {
+@media (max-width: 74.999rem) {
   .site-nav-item > summary .site-nav-chevron svg {
     transform: rotate(-90deg);
   }
@@ -421,7 +422,7 @@ body:has(dialog[open]) {
   }
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 75rem) {
   .site-desktop-nav[data-overlay="false"] > ul > li > a,
   .site-desktop-nav[data-overlay="false"] > ul > li > details > summary {
     color: var(--color-brand);
