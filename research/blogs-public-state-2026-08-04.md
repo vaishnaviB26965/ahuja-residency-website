@@ -52,5 +52,5 @@ than exposing the longer REST excerpt or its WordPress “Continue reading” li
 - Featured images still use the verified production `wp-content/uploads` sources.
   Import them into Ahuja-owned storage through the media migration ledger before
   WordPress retirement.
-- The snapshot covers Blog posts only. The nine News detail routes remain separate
-  migration work in `ROADMAP.md`.
+- The snapshot covers Blog posts only. The separate nine-post News snapshot and
+  detail-route evidence are recorded in `news-public-state-2026-08-04.md`.

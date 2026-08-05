@@ -336,14 +336,14 @@ export function SiteHeader() {
     <header
       className={`site-header relative z-50 transition-colors ${
         overlayActive
-          ? `bg-surface shadow-md shadow-black/10 wide-nav:absolute wide-nav:inset-x-0 wide-nav:top-0 wide-nav:shadow-none ${
+          ? `bg-surface shadow-md shadow-black/10 wide-nav:absolute wide-nav:inset-x-10 wide-nav:top-5 wide-nav:shadow-none ${
               restaurantHeader
                 ? "wide-nav:bg-[linear-gradient(0deg,rgba(34,34,34,0.01)_0%,#134779_100%)]"
                 : "wide-nav:bg-transparent"
             }`
           : serviceHeader
             ? "bg-surface shadow-md shadow-black/10 wide-nav:fixed wide-nav:inset-x-0 wide-nav:top-0"
-            : "bg-surface shadow-md shadow-black/10"
+            : "bg-surface shadow-md shadow-black/10 wide-nav:mx-10 wide-nav:mt-5 wide-nav:mb-5"
       }`}
       data-overlay={overlayActive}
     >
@@ -353,7 +353,7 @@ export function SiteHeader() {
       >
         Skip to main content
       </a>
-      <div className="flex min-h-[100px] w-full items-center justify-between gap-5 px-5 wide-nav:min-h-[70px] wide-nav:px-10">
+      <div className="flex min-h-[100px] w-full items-center justify-between gap-5 px-5 wide-nav:min-h-[70px] wide-nav:px-0">
         <Link
           aria-label="Ahuja Residences home"
           className={`shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${overlayActive ? "focus-visible:outline-brand wide-nav:focus-visible:outline-white" : "focus-visible:outline-brand"}`}
@@ -392,7 +392,7 @@ export function SiteHeader() {
           aria-controls="primary-navigation"
           aria-expanded={menuOpen}
           aria-label="Open navigation menu"
-          className="text-brand flex cursor-pointer items-center rounded-sm p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand wide-nav:hidden"
+          className="text-brand flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand wide-nav:hidden"
           onClick={openMenu}
           ref={openMenuButtonRef}
           type="button"

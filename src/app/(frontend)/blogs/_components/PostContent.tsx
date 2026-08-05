@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import type { BlogBlock, BlogInline } from "../data";
+import type { PostBlock, PostInline } from "../content-types";
 
 const headingClassName = "font-display pt-4 font-normal text-brand";
 
-function InlineContent({ content }: { content: BlogInline[] }) {
+function InlineContent({ content }: { content: PostInline[] }) {
   return content.map((chunk, index) => {
     let value: React.ReactNode = chunk.text;
     if (chunk.bold) value = <strong>{value}</strong>;
@@ -24,7 +24,7 @@ function InlineContent({ content }: { content: BlogInline[] }) {
   });
 }
 
-export function BlogContent({ blocks }: { blocks: BlogBlock[] }) {
+export function PostContent({ blocks }: { blocks: PostBlock[] }) {
   return (
     <div className="space-y-6 text-base leading-[1.75] text-ink">
       {blocks.map((block, index) => {

@@ -40,17 +40,17 @@ export default function NewsPage() {
                   />
                 </div>
                 <div className="mt-[38px] px-[15px] pb-[38px]">
-                  <p className="text-sm leading-[1.6] text-muted">
+                  <p className="text-sm leading-[1.83] text-muted">
                     By: <strong className="font-medium text-ink">{post.author}</strong>
                     <span aria-hidden="true"> · </span>News
                   </p>
-                  <h2 className="font-display mt-3 line-clamp-3 text-[1.875rem] leading-[1.2] font-normal text-[#173f73]">
+                  <h2 className="font-display mt-3 line-clamp-3 text-[1.875rem] leading-[1.2] font-normal text-[#0d324d] capitalize">
                     {post.title}
                   </h2>
-                  <p className="mt-5 line-clamp-3 text-base leading-[1.7] text-ink">
+                  <p className="mt-5 line-clamp-3 text-base leading-[1.7] text-muted">
                     {post.excerpt}
                   </p>
-                  <span className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#16477e] px-[15px] text-sm uppercase text-white">
+                  <span className="font-display mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-5 text-[15px] text-white">
                     Read more <span aria-hidden="true">→</span>
                   </span>
                 </div>

@@ -22,8 +22,10 @@ Temporary reconstruction boundaries:
 - Public copy and media remain hardcoded until approved records are imported into
   Payload and Ahuja-owned media storage.
 - Blog detail routes and archive pagination were completed from a safe frontend
-  snapshot on 2026-08-04; see `blogs-public-state-2026-08-04.md`. News detail routes
-  remain local migration work, and no links fall back to the WordPress site.
+  snapshot on 2026-08-04; see `blogs-public-state-2026-08-04.md`. The nine News
+  detail routes were completed from a separate safe frontend snapshot on the same
+  date; see `news-public-state-2026-08-04.md`. No article link falls back to the
+  WordPress site.
 - The Whistleblower Policy hero currently comes from the same third-party theme-demo
   asset used by production and must be replaced with an approved Ahuja-owned Media
   record.

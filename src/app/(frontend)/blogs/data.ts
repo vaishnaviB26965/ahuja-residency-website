@@ -1,20 +1,8 @@
 import blogSnapshot from "./blog-content.generated.json";
-
-export type BlogInline = {
-  bold?: true;
-  href?: string;
-  italic?: true;
-  text: string;
-};
-
-export type BlogBlock =
-  | { content: BlogInline[]; type: "paragraph" }
-  | { content: BlogInline[]; level: 2 | 3; type: "heading" }
-  | { items: BlogInline[][]; ordered: boolean; type: "list" }
-  | { rows: BlogInline[][][]; type: "table" };
+import type { PostBlock } from "./content-types";
 
 type BlogPost = {
-  blocks: BlogBlock[];
+  blocks: PostBlock[];
   date: string;
   excerpt: string;
   image: string;

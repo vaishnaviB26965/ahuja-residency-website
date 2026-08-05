@@ -181,9 +181,10 @@ content ownership, and booking-provider cooperation are confirmed.
   build all six archive pages and 49 local detail routes, and preserve the existing
   Blog URL paths. Evidence and normalization boundaries are recorded in
   `research/blogs-public-state-2026-08-04.md`.
-- [ ] Import the 9 News posts, build their local detail routes, and verify every News
-  URL has a local migration outcome. The reconstructed News archive intentionally
-  exposes local-only links while these detail routes remain incomplete.
+- [x] Capture the 9 production News posts as a safe structured frontend snapshot,
+  build their local detail routes, and verify every News URL and retained internal
+  article link has a local outcome. Evidence and normalization boundaries are
+  recorded in `research/news-public-state-2026-08-04.md`.
 - [ ] Import approved production media into Ahuja-owned storage and replace temporary
   `wp-content` asset URLs without changing the verified visual baseline. First
   inventory each remote asset by page and role, match generated thumbnails to their
