@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "../../_components/PageHero";
-import { newsPosts } from "../data";
+import { newsPosts } from "./data";
 
 export const metadata: Metadata = {
   title: "News Archives - Ahuja Residences",

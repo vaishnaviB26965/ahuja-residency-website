@@ -96,9 +96,9 @@ content ownership, and booking-provider cooperation are confirmed.
   with Homepage relationships, filtered Payload Property queries, and shared
   structured FAQ records. Extend the existing Property model instead of creating
   a separate card model.
-- [ ] Replace the hardcoded `hospitalityServices` and `blogPosts` data in the
-  corresponding `home/` components with structured Service/Partner relationships
-  and latest or explicitly featured published Post queries.
+- [ ] Replace the hardcoded `hospitalityServices` data and the shared frontend Blog
+  snapshot used by the homepage and Blog routes with structured Service/Partner
+  relationships and latest or explicitly featured published Post queries.
 - [ ] Replace the hardcoded About page copy, statistics, offering cards, values,
   director biographies, team profiles, external profile links, and production media
   in `about-us/_components/` with approved Payload editorial content and Media
@@ -177,11 +177,13 @@ content ownership, and booking-provider cooperation are confirmed.
   copy, with the approved Payload Post, News, Gallery, FAQ, Testimonial, and standard
   page records. Keep these models structured and editor-readable; do not introduce a
   generic page builder.
-- [ ] Import the full approved set of 49 Blog posts and 9 News posts, build their
-  local detail routes and blog archive pagination, and verify every existing post URL
-  has a local migration outcome. The reconstructed first archive page and News
-  archive intentionally expose local-only links while these dependencies remain
-  incomplete.
+- [x] Capture the 49 production Blog posts as a safe structured frontend snapshot,
+  build all six archive pages and 49 local detail routes, and preserve the existing
+  Blog URL paths. Evidence and normalization boundaries are recorded in
+  `research/blogs-public-state-2026-08-04.md`.
+- [ ] Import the 9 News posts, build their local detail routes, and verify every News
+  URL has a local migration outcome. The reconstructed News archive intentionally
+  exposes local-only links while these detail routes remain incomplete.
 - [ ] Import approved production media into Ahuja-owned storage and replace temporary
   `wp-content` asset URLs without changing the verified visual baseline. First
   inventory each remote asset by page and role, match generated thumbnails to their
