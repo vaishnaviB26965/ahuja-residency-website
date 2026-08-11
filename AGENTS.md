@@ -28,6 +28,9 @@ pnpm lint
 pnpm typecheck
 pnpm locale:audit
 pnpm test:locale-audit
+pnpm route:audit
+pnpm route:manifest
+pnpm test:route-audit
 pnpm build
 pnpm start
 git diff --check

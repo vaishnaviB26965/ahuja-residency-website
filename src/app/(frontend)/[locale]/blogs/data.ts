@@ -1,5 +1,6 @@
 import blogSnapshot from "./blog-content.generated.json";
 import type { PostBlock } from "./content-types";
+import { BLOG_POSTS_PER_PAGE } from "./pagination";
 
 type BlogPost = {
   blocks: PostBlock[];
@@ -16,7 +17,6 @@ type BlogPost = {
 
 export const blogPosts = blogSnapshot as readonly BlogPost[];
 
-const BLOG_POSTS_PER_PAGE = 9;
 export const BLOG_PAGE_COUNT = Math.ceil(blogPosts.length / BLOG_POSTS_PER_PAGE);
 
 export function getBlogPage(page: number) {

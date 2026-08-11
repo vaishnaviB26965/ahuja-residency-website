@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Find Hotels and Serviced Apartments | Ahuja Residences",
   description:
     "Find Ahuja Residences hotels and serviced apartments by location and length of stay.",
+  robots: { follow: false, index: false },
 };
 
 type SearchPageProps = {

@@ -18,6 +18,11 @@ while Japanese routes are unreleased.
 `pnpm locale:audit` additionally rejects missing, extra, blank, malformed, or
 placeholder-incompatible fixed messages. It runs automatically before every build.
 
+`src/i18n/public-routes.txt` freezes every retained public route identity and its
+indexing or redirect policy. `pnpm route:audit` derives the same inventory from the
+App Router and current property, Blog, and News sources; builds fail if the reviewed
+manifest drifts.
+
 ## Local development
 
 ```bash
