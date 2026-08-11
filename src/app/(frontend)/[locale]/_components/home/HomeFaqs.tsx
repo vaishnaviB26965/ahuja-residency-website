@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { primaryLinkClassName } from "../linkStyles";
 import { SectionHeading } from "../SectionHeading";
 

@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/locales";
 import { ContactCta } from "./_components/ContactCta";
 import { HomeBlog } from "./_components/home/HomeBlog";
 import { HomeFaqs } from "./_components/home/HomeFaqs";
@@ -8,11 +9,17 @@ import { HomeProperties } from "./_components/home/HomeProperties";
 import { HomeStayFeatures } from "./_components/home/HomeStayFeatures";
 import { HomeStayOverview } from "./_components/home/HomeStayOverview";
 
-export default function Home() {
+type HomeProps = {
+  params: Promise<{ locale: Locale }>;
+};
+
+export default async function Home({ params }: HomeProps) {
+  const { locale } = await params;
+
   return (
     <main id="main-content">
       <HomeHero />
-      <HomeIntroduction />
+      <HomeIntroduction locale={locale} />
       <HomeStayOverview />
       <HomeStayFeatures />
       <HomeProperties />

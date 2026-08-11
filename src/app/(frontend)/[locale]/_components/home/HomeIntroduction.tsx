@@ -1,6 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import type { Locale } from "@/i18n/locales";
+import { getPathname, Link } from "@/i18n/navigation";
 import {
   propertySearchLocationParam,
   propertySearchLocations,
@@ -33,7 +34,12 @@ function SearchSelect({
   );
 }
 
-export function HomeIntroduction() {
+export function HomeIntroduction({ locale }: { locale: Locale }) {
+  const searchPathname = getPathname({
+    href: "/blogs/search-listing/",
+    locale,
+  });
+
   return (
     <>
       <section
@@ -41,7 +47,7 @@ export function HomeIntroduction() {
         className="relative z-20 -mt-[70px] px-[10px] py-[10px]"
       >
         <form
-          action="/blogs/search-listing/"
+          action={searchPathname}
           className="mx-auto grid max-w-[1340px] gap-5 bg-page px-[30px] py-5 min-[60rem]:grid-cols-[1fr_1fr_0.755fr] min-[60rem]:py-[30px] min-[60rem]:pr-[194px] min-[60rem]:pl-[214px]"
           method="get"
           role="search"
