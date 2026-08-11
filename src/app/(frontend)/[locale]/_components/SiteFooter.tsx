@@ -1,78 +1,89 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/locales";
+import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 const overviewLinks = [
-  ["About Us", "/about-us/"],
-  ["Blogs", "/blogs/"],
-  ["Picture Gallery", "/our-gallery/"],
-  ["Careers", "/careers/"],
+  ["about", "/about-us/"],
+  ["blogs", "/blogs/"],
+  ["pictureGallery", "/our-gallery/"],
+  ["careers", "/careers/"],
 ] as const;
 
 const quickLinks = [
-  ["Contact Us", "/contact-us/"],
-  ["Banquets", "/banquets/"],
-  ["Hotels", "/hotels/"],
-  ["Serviced Apartments", "/service-apartments/"],
-  ["Partner with us", "/partner-with-us/"],
+  ["contact", "/contact-us/"],
+  ["banquets", "/banquets/"],
+  ["hotels", "/hotels/"],
+  ["apartments", "/service-apartments/"],
+  ["partner", "/partner-with-us/"],
 ] as const;
 
-export function SiteFooter() {
+export async function SiteFooter({ locale }: { locale: Locale }) {
+  const [footer, navigation] = await Promise.all([
+    getTranslations({ locale, namespace: "footer" }),
+    getTranslations({ locale, namespace: "navigation" }),
+  ]);
+
   return (
     <footer className="flex min-h-[979px] flex-col bg-brand px-5 pt-[30px] text-white sm:min-h-[747px] sm:px-8 nav:min-h-[502px]">
       <div className="mx-auto grid max-w-[1340px] grid-cols-2 gap-x-7 gap-y-10 pb-[30px] lg:grid-cols-[2fr_1fr_1fr_2fr] lg:gap-10">
         <div className="col-span-2 text-center sm:col-span-1 sm:text-left lg:col-span-1">
           <Image
-            alt="Ahuja Residences"
+            alt={navigation("homeLabel")}
             className="mx-auto h-auto w-[200px] sm:mx-0"
             height={150}
             src="https://ahujaresidences.com/wp-content/uploads/2025/01/ahija-new-white-logo.png"
             width={299}
           />
           <p className="mx-auto mt-5 max-w-sm text-base leading-[1.7] sm:mx-0">
-            Established in 1982, Ahuja Residences is one of India&apos;s leading
-            providers of diverse and quality accommodation solutions.
+            {footer("summary")}
           </p>
           <div className="mt-5 flex justify-center gap-3 sm:justify-start">
             <SocialLink
               href="https://www.facebook.com/AhujaResidences"
-              label="Facebook"
+              label={footer("socialFacebook")}
             >
               f
             </SocialLink>
             <SocialLink
               href="https://www.instagram.com/ahuja.residences/"
-              label="Instagram"
+              label={footer("socialInstagram")}
             >
               ◎
             </SocialLink>
             <SocialLink
               href="https://www.youtube.com/@ahujaresidences"
-              label="YouTube"
+              label={footer("socialYouTube")}
             >
               ▶
             </SocialLink>
             <SocialLink
               href="https://www.linkedin.com/company/ahuja-residences"
-              label="LinkedIn"
+              label={footer("socialLinkedIn")}
             >
               in
             </SocialLink>
           </div>
         </div>
-        <FooterLinks links={overviewLinks} title="Overview" />
-        <FooterLinks links={quickLinks} title="Quick Links" />
+        <FooterLinks
+          links={overviewLinks.map(([key, href]) => [navigation(key), href] as const)}
+          title={footer("overview")}
+        />
+        <FooterLinks
+          links={quickLinks.map(([key, href]) => [navigation(key), href] as const)}
+          title={footer("quickLinks")}
+        />
         <div className="col-span-2 sm:col-span-1 lg:col-span-1">
           <h2 className="font-display text-xl leading-6 font-normal text-[#e8e8de]">
-            Contact
+            {footer("contact")}
           </h2>
           <address className="mt-5 space-y-4 text-base leading-[1.7] not-italic text-[#bfbfbf]">
             <a
               className="block hover:underline"
               href="https://maps.app.goo.gl/LyqiFD5FSsQrunjw5"
             >
-              Corporate Office - AHUJA RESIDENCY Pvt.Ltd. 302A-304, Emaar MGF
-              Palm Springs Plaza Golf Course Road, Sector 54, Gurugram – 122002
+              {footer("address")}
             </a>
             <a className="block hover:underline" href="tel:+918899770770">
               +91 8899770770
@@ -81,7 +92,7 @@ export function SiteFooter() {
         </div>
       </div>
       <p className="mt-auto w-full max-w-[1340px] self-center border-t border-white/15 py-5 text-center text-sm text-[#bfbfbf] sm:text-base">
-        All Rights Reserved © Copyright 2026 Ahuja Residency Pvt Ltd
+        {footer("copyright")}
       </p>
     </footer>
   );

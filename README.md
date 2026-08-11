@@ -10,6 +10,11 @@ slice at a time. Japanese routes currently return 404; they will not be exposed
 until their English and Japanese content is complete. Locale routing does not change
 Payload or PostgreSQL.
 
+Fixed interface copy is stored in exact-shape `messages/en.json` and
+`messages/ja.json` dictionaries; typechecking fails if their keys diverge. The shared
+header and footer use those dictionaries, but the language selector remains absent
+while Japanese routes are unreleased.
+
 ## Local development
 
 ```bash

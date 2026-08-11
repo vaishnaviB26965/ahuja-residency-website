@@ -1,85 +1,98 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import type { NavigationMessageKey } from "@/i18n/messages";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 
 type NavigationItem = {
-  label: string;
-  href?: string;
   children?: readonly NavigationItem[];
+  href?: string;
+  labelKey: NavigationLabelKey;
 };
 
+type NavigationLabelKey = Exclude<
+  NavigationMessageKey,
+  | "closeMenu"
+  | "homeLabel"
+  | "menu"
+  | "openMenu"
+  | "primary"
+  | "skip"
+  | "toggleSubmenu"
+>;
+
+function useNavigationLabel() {
+  const t = useTranslations("navigation");
+
+  return (item: NavigationItem) => t(item.labelKey);
+}
+
 const navigation: readonly NavigationItem[] = [
-  { label: "Home", href: "/" },
+  { labelKey: "home", href: "/" },
   {
-    label: "About us",
+    labelKey: "about",
     href: "/about-us/",
     children: [
-      { label: "Overview", href: "/about-us/#overview" },
-      { label: "Our Team", href: "/about-us/#our_team" },
+      { labelKey: "overview", href: "/about-us/#overview" },
+      { labelKey: "team", href: "/about-us/#our_team" },
     ],
   },
   {
-    label: "Accommodation",
+    labelKey: "accommodation",
     children: [
-      { label: "Hotels", href: "/hotels/" },
-      { label: "Serviced Apartments", href: "/service-apartments/" },
+      { labelKey: "hotels", href: "/hotels/" },
+      { labelKey: "apartments", href: "/service-apartments/" },
     ],
   },
   {
-    label: "Restaurants & Banquets",
+    labelKey: "restaurants",
     href: "/restaurants-banquet/",
     children: [
-      { label: "Food & Beverages", href: "/food-beverages/" },
-      { label: "Asagao (A Japanese restaurant)", href: "/asagao/" },
+      { labelKey: "food", href: "/food-beverages/" },
+      { labelKey: "asagao", href: "/asagao/" },
       {
-        label: "Café Breeze (All day dining restaurant)",
+        labelKey: "cafe",
         href: "/cafe-breeze/",
       },
-      { label: "Meetings & Conferences", href: "/meetings/" },
-      { label: "Banquets", href: "/banquets/" },
+      { labelKey: "meetings", href: "/meetings/" },
+      { labelKey: "banquets", href: "/banquets/" },
       {
-        label: "Locations",
+        labelKey: "locations",
         children: [
-          { label: "Gurugram", href: "/gurugram/" },
-          { label: "New Delhi", href: "/new-delhi/" },
-          { label: "Pune", href: "/pune/" },
+          { labelKey: "gurugram", href: "/gurugram/" },
+          { labelKey: "newDelhi", href: "/new-delhi/" },
+          { labelKey: "pune", href: "/pune/" },
         ],
       },
     ],
   },
   {
-    label: "Other Services",
+    labelKey: "otherServices",
     children: [
-      { label: "Managed Housing", href: "/managed-housing/" },
-      { label: "Partner With Us", href: "/partner-with-us/" },
-      { label: "Hospitality services", href: "/hospitality-services/" },
+      { labelKey: "managedHousing", href: "/managed-housing/" },
+      { labelKey: "partner", href: "/partner-with-us/" },
+      { labelKey: "hospitality", href: "/hospitality-services/" },
     ],
   },
   {
-    label: "Resources",
+    labelKey: "resources",
     children: [
-      { label: "News", href: "/blogs/news/" },
-      { label: "Gallery", href: "/our-gallery/" },
-      { label: "Blogs", href: "/blogs/" },
-      { label: "Testimonials", href: "/testimonials/" },
-      { label: "FAQs", href: "/faqs/" },
-      { label: "WhistleBlower Policy", href: "/whistleblower-policy/" },
+      { labelKey: "news", href: "/blogs/news/" },
+      { labelKey: "gallery", href: "/our-gallery/" },
+      { labelKey: "blogs", href: "/blogs/" },
+      { labelKey: "testimonials", href: "/testimonials/" },
+      { labelKey: "faqs", href: "/faqs/" },
+      { labelKey: "whistleblower", href: "/whistleblower-policy/" },
     ],
   },
   {
-    label: "Careers",
+    labelKey: "careers",
     href: "/careers/",
   },
-  { label: "Contact Us", href: "/contact-us/" },
-  {
-    label: "EN",
-    href: "/",
-    children: [{ label: "JA", href: "/ja/" }],
-  },
+  { labelKey: "contact", href: "/contact-us/" },
 ];
 
 const serviceHeaderPaths = new Set([
@@ -146,24 +159,6 @@ function Chevron({ cell = false }: { cell?: boolean }) {
   );
 }
 
-function LanguageFlag({ label }: { label: string }) {
-  if (label !== "EN" && label !== "JA") {
-    return null;
-  }
-
-  return (
-    <Image
-      alt=""
-      aria-hidden="true"
-      className="mr-2 ml-1 h-[14px] w-[18px]"
-      height={14}
-      src={`https://ahujaresidences.com/wp-content/plugins/translatepress-multilingual/assets/flags/1x1/${label === "EN" ? "en_US" : "ja"}.svg`}
-      unoptimized
-      width={18}
-    />
-  );
-}
-
 function NavigationLink({
   item,
   level,
@@ -171,6 +166,7 @@ function NavigationLink({
   item: NavigationItem;
   level: number;
 }) {
+  const labelFor = useNavigationLabel();
   const className =
     level === 1
       ? `font-display flex min-h-[58px] items-center border-b border-rule px-[14px] text-[15px] font-normal text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand wide-nav:min-h-0 wide-nav:border-0 wide-nav:px-2.5 wide-nav:py-2.5 wide-nav:pr-2.5 wide-nav:leading-[27.2px] ${item.children ? "pr-[60px]" : "pr-[14px]"} wide-nav:text-white wide-nav:hover:text-white/75 wide-nav:focus-visible:outline-offset-2 wide-nav:focus-visible:outline-white`
@@ -182,16 +178,9 @@ function NavigationLink({
 
   const href = item.href;
 
-  const content = (
-    <>
-      <LanguageFlag label={item.label} />
-      {item.label}
-    </>
-  );
-
   return (
     <Link className={className} href={href}>
-      {content}
+      {labelFor(item)}
     </Link>
   );
 }
@@ -205,6 +194,8 @@ function NavigationItems({
   items: readonly NavigationItem[];
   level?: number;
 }) {
+  const labelFor = useNavigationLabel();
+  const t = useTranslations("navigation");
   const listClassName =
     level === 1
       ? "flex flex-col p-0 wide-nav:flex-row wide-nav:items-center wide-nav:gap-0"
@@ -215,7 +206,10 @@ function NavigationItems({
   return (
     <ul className={listClassName}>
       {items.map((item) => (
-        <li className="site-nav-entry relative" key={`${level}-${item.label}`}>
+        <li
+          className="site-nav-entry relative"
+          key={`${level}-${item.labelKey}`}
+        >
           {item.children ? (
             <>
               {item.href ? <NavigationLink item={item} level={level} /> : null}
@@ -229,11 +223,11 @@ function NavigationItems({
               >
                 {item.href ? (
                   <summary
-                    aria-label={`Toggle ${item.label} submenu`}
+                    aria-label={t("toggleSubmenu", { label: labelFor(item) })}
                     className="site-nav-linked-toggle absolute top-0 right-0 z-10 flex h-[58px] w-[60px] cursor-pointer items-center justify-center border-l border-rule text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand wide-nav:hidden"
                   >
                     <span className="site-nav-linked-back-label">
-                      {item.label}
+                      {labelFor(item)}
                     </span>
                     <Chevron />
                   </summary>
@@ -245,7 +239,7 @@ function NavigationItems({
                         : "flex cursor-pointer items-center justify-between py-2.5 pr-2 text-[15px] leading-5 text-ink hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     }
                   >
-                    <span className="flex items-center">{item.label}</span>
+                    <span className="flex items-center">{labelFor(item)}</span>
                     <Chevron cell={level === 1} />
                   </summary>
                 )}
@@ -266,6 +260,7 @@ function NavigationItems({
 }
 
 export function SiteHeader() {
+  const t = useTranslations("navigation");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const closeMenuButtonRef = useRef<HTMLButtonElement>(null);
@@ -353,18 +348,18 @@ export function SiteHeader() {
         className="bg-surface text-brand focus-visible:outline-brand sr-only z-[60] rounded-sm px-4 py-2 font-semibold focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus-visible:outline-2 focus-visible:outline-offset-2"
         href="#main-content"
       >
-        Skip to main content
+        {t("skip")}
       </a>
       <div className="flex min-h-[100px] w-full items-center justify-between gap-5 px-5 wide-nav:min-h-[70px] wide-nav:px-0">
         <Link
-          aria-label="Ahuja Residences home"
+          aria-label={t("homeLabel")}
           className={`shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${overlayActive ? "focus-visible:outline-brand wide-nav:focus-visible:outline-white" : "focus-visible:outline-brand"}`}
           href="/"
         >
           {overlayActive ? (
             <>
               <Image
-                alt="Ahuja Residences"
+                alt={t("homeLabel")}
                 className="h-auto w-[140px] wide-nav:hidden"
                 height={150}
                 src="https://ahujaresidences.com/wp-content/uploads/2024/08/Ahuja-Logo_cropped.webp"
@@ -381,7 +376,7 @@ export function SiteHeader() {
             </>
           ) : (
             <Image
-              alt="Ahuja Residences"
+              alt={t("homeLabel")}
               className="h-auto w-[140px]"
               height={150}
               src="https://ahujaresidences.com/wp-content/uploads/2024/08/Ahuja-Logo_cropped.webp"
@@ -393,7 +388,7 @@ export function SiteHeader() {
         <button
           aria-controls="primary-navigation"
           aria-expanded={menuOpen}
-          aria-label="Open navigation menu"
+          aria-label={t("openMenu")}
           className="text-brand flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand wide-nav:hidden"
           onClick={openMenu}
           ref={openMenuButtonRef}
@@ -415,7 +410,7 @@ export function SiteHeader() {
         </button>
 
         <nav
-          aria-label="Primary navigation"
+          aria-label={t("primary")}
           className="site-desktop-nav hidden wide-nav:block wide-nav:shrink-0"
           data-overlay={overlayActive}
         >
@@ -423,7 +418,7 @@ export function SiteHeader() {
         </nav>
 
         <dialog
-          aria-label="Navigation menu"
+          aria-label={t("menu")}
           className="site-mobile-dialog bg-surface fixed inset-y-0 left-0 z-[60] m-0 h-dvh max-h-none w-[250px] max-w-[calc(100%-4rem)] overflow-y-auto border-0 p-0 outline-none wide-nav:hidden"
           id="primary-navigation"
           onClose={() => {
@@ -436,7 +431,7 @@ export function SiteHeader() {
           tabIndex={-1}
         >
           <button
-            aria-label="Close navigation menu"
+            aria-label={t("closeMenu")}
             className="site-mobile-menu-close text-muted flex h-[45px] w-full cursor-pointer items-center justify-end border-b border-rule pr-[22px] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand wide-nav:hidden"
             onClick={closeMenu}
             ref={closeMenuButtonRef}
@@ -456,7 +451,7 @@ export function SiteHeader() {
               />
             </svg>
           </button>
-          <nav aria-label="Primary navigation" onClick={handleNavigationClick}>
+          <nav aria-label={t("primary")} onClick={handleNavigationClick}>
             <NavigationItems groupName="mobile-navigation" items={navigation} />
           </nav>
         </dialog>
