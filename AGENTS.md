@@ -26,6 +26,8 @@ pnpm payload generate:importmap
 pnpm dev
 pnpm lint
 pnpm typecheck
+pnpm locale:audit
+pnpm test:locale-audit
 pnpm build
 pnpm start
 git diff --check
