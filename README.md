@@ -1,7 +1,28 @@
 # Ahuja Residences Website
 
-Future brand-owned website for Ahuja Residences. The goal is a fast, trustworthy
-mobile experience that helps guests find the right property and book directly.
+Brand-owned Next.js and Payload CMS website for Ahuja Residences. The goal is a
+fast, trustworthy mobile experience that helps guests find the right property and
+book directly.
+
+English remains available at the existing unprefixed public URLs. Guest routes are
+internally nested under a locale segment so Japanese can be added one reviewed
+slice at a time. Japanese routes currently return 404; they will not be exposed
+until their English and Japanese content is complete. Locale routing does not change
+Payload or PostgreSQL.
+
+## Local development
+
+```bash
+nvm use
+corepack enable
+pnpm install
+docker compose up -d --wait postgres
+pnpm payload migrate
+pnpm dev
+```
+
+The guest site is at `http://localhost:3000/` and Payload is at
+`http://localhost:3000/admin/`.
 
 - [ROADMAP.md](ROADMAP.md) — delivery phases and exit criteria
 - [URL_MIGRATION.md](URL_MIGRATION.md) — canonical production-to-local public URL
