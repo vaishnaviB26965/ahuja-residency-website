@@ -18,8 +18,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-jost);
-  --font-display: var(--font-marcellus);
+  --font-sans: var(--font-site-sans);
+  --font-display: var(--font-site-display);
 }
 
 :root {
@@ -27,7 +27,20 @@
 }
 
 html {
+  --font-site-display: var(--font-marcellus);
+  --font-site-sans: var(--font-jost);
   background: var(--color-page);
+}
+
+html:lang(ja) {
+  --font-site-display:
+    "Noto Serif JP", "Noto Serif CJK JP", "Yu Mincho", YuMincho,
+    "Hiragino Mincho ProN", serif;
+  --font-site-sans:
+    "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  line-break: strict;
+  word-break: normal;
 }
 
 body {

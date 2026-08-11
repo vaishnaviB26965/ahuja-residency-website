@@ -15,6 +15,10 @@ Fixed interface copy is stored in exact-shape `messages/en.json` and
 header and footer use those dictionaries, but the language selector remains absent
 while Japanese routes are unreleased.
 
+English typography uses Jost and Marcellus. Japanese uses native Gothic and Mincho
+font stacks, preferring Noto when installed, plus strict Japanese line breaking.
+This avoids shipping the multi-megabyte CJK webfont payload.
+
 `pnpm locale:audit` additionally rejects missing, extra, blank, malformed, or
 placeholder-incompatible fixed messages. It runs automatically before every build.
 
