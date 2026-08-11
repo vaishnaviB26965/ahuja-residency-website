@@ -5,9 +5,15 @@ URLs and this application's guest-facing routes. It covers public pages, propert
 articles, archive and taxonomy URLs, observed Japanese translations, and local
 compatibility routes. Payload admin and API endpoints are intentionally out of scope.
 
-**Last live sitemap refresh:** 2026-08-04
+**Last live sitemap refresh:** 2026-08-09
+
+**Last deployed-replica parity audit:** 2026-08-09 — the deployed replica is not
+one-to-one. See the [summary](research/public-site/live-parity-2026-08-09.md) and
+[315-row evidence](research/public-site/live-parity-2026-08-09.csv).
 
 **Production source:** [https://ahujaresidences.com/sitemap_index.xml](https://ahujaresidences.com/sitemap_index.xml)
+
+**Replica source:** [https://ahuja-residences-website.vercel.app/](https://ahuja-residences-website.vercel.app/)
 
 **Local source:** `src/app/(frontend)/` plus `next.config.ts` redirects
 

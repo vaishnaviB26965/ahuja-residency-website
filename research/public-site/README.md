@@ -33,6 +33,9 @@ Captured: `2026-07-16` (exact UTC timestamp in `summary.json`)
 - [`property-google-reviews-2026-08-03.csv`](property-google-reviews-2026-08-03.csv) —
   the 12 real property-specific Google Reviews destinations exposed by production;
   no link was observed on the other 29 property pages
+- [`live-parity-2026-08-09.md`](live-parity-2026-08-09.md) — dated production-to-
+  Vercel route coverage verdict, confirmed hard 404s, soft homepage fallbacks, and
+  SEO/machine-readable gaps
 
 ## Dataset
 
@@ -46,6 +49,11 @@ Captured: `2026-07-16` (exact UTC timestamp in `summary.json`)
   hotel booking destinations and external property identifiers
 - [`wordpress-components-2026-07-16.csv`](wordpress-components-2026-07-16.csv) —
   publicly detectable themes, plugins, page coverage, and apparent purpose
+- [`live-parity-2026-08-09.csv`](live-parity-2026-08-09.csv) — all 315 dated mapping
+  rows with production and replica response, redirect, heading, canonical, form,
+  media, and JSON-LD evidence
+- [`live-parity-2026-08-09.json`](live-parity-2026-08-09.json) — parity totals and
+  route outcomes grouped by inventory section
 - [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md) — field definitions and limitations
 
 These files can support URL migration, redirect planning, content modeling, media
@@ -61,6 +69,16 @@ Run from the repository root. It refreshes `summary.json`, `pages.csv`,
 `internal-links.csv`, `media.csv`, and `external-domains.csv`. The dated booking and
 WordPress-component inventories require separate browser/public-code verification.
 Review diffs and add new dated analysis only when conclusions materially change.
+
+Refresh the deployed-replica comparison separately with:
+
+```bash
+python3 scripts/audit_live_parity.py \
+  --output research/public-site/live-parity-YYYY-MM-DD.csv
+```
+
+The command refuses to overwrite an existing dated CSV or its paired JSON summary;
+use a new date unless replacement is intentional and reviewed.
 
 ## Evidence boundary
 
