@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useState } from "react";
 import type { PropertyType } from "../../_data/propertyContent";
 import { PropertyEnquiryForm } from "./PropertyEnquiryForm";
