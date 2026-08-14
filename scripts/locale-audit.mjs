@@ -116,6 +116,7 @@ export function auditMessages(
 
 const invariantContentFields = new Set([
   "href",
+  "id",
   "icon",
   "image",
   "slug",

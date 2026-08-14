@@ -1,51 +1,5 @@
+import type { AboutContent } from "@/content/about";
 import { AboutSectionHeading } from "./AboutSectionHeading";
-
-const offerings = [
-  {
-    description:
-      "Tailored for modern business and leisure travellers, our hotels bring comfort and consistency to every stay.",
-    icon: "hotel",
-    points: [
-      "Strategically located in prime business and cultural districts.",
-      "Highly rated on TripAdvisor, Google, and trusted travel platforms.",
-      "Exceptional operational standards with superior repeat guest satisfaction.",
-    ],
-    title: "Hotels",
-  },
-  {
-    description:
-      "Flexible and fully managed stays for corporate expats, executives, and senior professionals seeking comfort without compromise.",
-    icon: "apartments",
-    points: [
-      "Dedicated properties across key Indian cities for short and long-term stays.",
-      "Cost-effective without sacrificing service quality or personalization.",
-      "End-to-end management with deep focus on client-specific needs.",
-    ],
-    title: "Service Apartments",
-  },
-  {
-    description:
-      "Corporate travel requires simplicity, consistency, and flexibility – and our managed housing delivers all three.",
-    icon: "housing",
-    points: [
-      "From compact studios to expansive penthouses in top city neighbourhoods.",
-      "Fully furnished with premium appliances, utilities, and elegant design.",
-      "Preferred by expats, CXOs, and relocating families for long-term convenience.",
-    ],
-    title: "Managed Housing",
-  },
-  {
-    description:
-      "A refined hospitality experience, thoughtfully crafted for Japanese travellers.",
-    icon: "hospitality",
-    points: [
-      "Japanese-style interiors and culturally attuned services.",
-      "Bilingual staff and hospitality protocols tailored to guest preferences.",
-      "Home to ‘Asagao’ – our authentic in-house Japanese restaurant.",
-    ],
-    title: "Japanese Hospitality Services",
-  },
-] as const;
 
 const offeringIconPaths = {
   apartments: "M5 20V6h14v14M8 9h2m4 0h2M8 13h2m4 0h2M10 20v-3h4v3",
@@ -57,7 +11,11 @@ const offeringIconPaths = {
     "M3 11 12 4l9 7M5 10v10h14V10M9 20v-6h6v6M16 6V3h3v6",
 } as const;
 
-export function AboutOfferings() {
+export function AboutOfferings({
+  content,
+}: {
+  content: AboutContent["offerings"];
+}) {
   return (
     <section
       aria-labelledby="about-offerings-title"
@@ -65,11 +23,11 @@ export function AboutOfferings() {
     >
       <AboutSectionHeading
         id="about-offerings-title"
-        title="Different Needs, One Trusted Name"
+        title={content.title}
       />
 
       <div className="content-scroll-reveal mx-auto mt-[70px] grid max-w-[1180px] gap-8 sm:grid-cols-2">
-        {offerings.map((offering) => (
+        {content.items.map((offering) => (
           <article
             className="bg-brand flex min-h-[360px] flex-col items-start rounded-[15px] px-8 py-10 text-left text-white sm:px-10"
             key={offering.title}
@@ -91,7 +49,14 @@ export function AboutOfferings() {
   );
 }
 
-function OfferingIcon({ name }: { name: (typeof offerings)[number]["icon"] }) {
+function OfferingIcon({ name }: { name: string }) {
+  const path =
+    offeringIconPaths[name as keyof typeof offeringIconPaths];
+
+  if (!path) {
+    throw new Error(`Unknown about offering icon: ${name}`);
+  }
+
   return (
     <svg
       aria-hidden="true"
@@ -100,7 +65,7 @@ function OfferingIcon({ name }: { name: (typeof offerings)[number]["icon"] }) {
       viewBox="0 0 24 24"
     >
       <path
-        d={offeringIconPaths[name]}
+        d={path}
         stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"

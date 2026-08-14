@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getAboutContent } from "@/content/about";
+import type { Locale } from "@/i18n/locales";
 import { ContactCta } from "../_components/ContactCta";
 import { PageHero } from "../_components/PageHero";
 import { AboutDirectors } from "./_components/AboutDirectors";
@@ -8,30 +10,47 @@ import { AboutPromise } from "./_components/AboutPromise";
 import { AboutTeam } from "./_components/AboutTeam";
 import { AboutValues } from "./_components/AboutValues";
 
-export const metadata: Metadata = {
-  title: "About Us | Ahuja Residences",
-  description:
-    "Learn how Ahuja Residences grew into a trusted Indian hospitality brand for boutique hotels, serviced apartments, and managed stays.",
+type AboutUsPageProps = {
+  params: Promise<{ locale: Locale }>;
 };
 
-export default function AboutUsPage() {
+export async function generateMetadata({
+  params,
+}: AboutUsPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const { metadata } = getAboutContent(locale);
+
+  return metadata;
+}
+
+export default async function AboutUsPage({ params }: AboutUsPageProps) {
+  const { locale } = await params;
+  const content = getAboutContent(locale);
+
   return (
     <main id="main-content">
       <PageHero
         heightClassName="h-[320px]"
         image="https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-3.6-scaled.webp"
         overlayClassName="bg-black/20"
-        title="About Us"
+        title={content.hero.title}
         titleClassName="text-[2rem] sm:text-[2.25rem]"
         titleOffsetClassName=""
       />
-      <AboutIntroduction />
-      <AboutOfferings />
-      <AboutPromise />
-      <AboutValues />
-      <AboutDirectors />
-      <AboutTeam />
-      <ContactCta />
+      <AboutIntroduction content={content.introduction} locale={locale} />
+      <AboutOfferings content={content.offerings} />
+      <AboutPromise content={content.promise} />
+      <AboutValues content={content.values} />
+      <AboutDirectors content={content.directors} />
+      <AboutTeam content={content.team} />
+      <ContactCta
+        contactLabel={content.contact.contactLabel}
+        description={content.contact.description}
+        expertLabel={content.contact.expertLabel}
+        imageAlt={content.contact.imageAlt}
+        overline={content.contact.overline}
+        title={content.contact.title}
+      />
     </main>
   );
 }

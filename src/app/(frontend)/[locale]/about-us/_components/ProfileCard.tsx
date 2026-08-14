@@ -38,10 +38,18 @@ export function ProfileCard({
   );
 }
 
-export function LinkedInLink({ href, name }: { href: string; name: string }) {
+export function LinkedInLink({
+  href,
+  label,
+  name,
+}: {
+  href: string;
+  label: string;
+  name: string;
+}) {
   return (
     <a
-      aria-label={`View ${name} on LinkedIn`}
+      aria-label={`${name}: ${label}`}
       className="border-brand text-brand hover:bg-brand inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       href={href}
       rel="noreferrer"

@@ -1,0 +1,346 @@
+{
+  "metadata": {
+    "title": "会社概要 | Ahuja Residences",
+    "description": "Ahuja Residencesが、ブティックホテル、サービスアパートメント、マネージドステイを展開するインドの信頼あるホスピタリティブランドへ成長した歩みをご紹介します。"
+  },
+  "hero": {
+    "title": "会社概要"
+  },
+  "introduction": {
+    "overline": "Ahuja Residencesへようこそ",
+    "title": "インドで信頼されるブティック・ホスピタリティブランド",
+    "imageAlt": "Ahuja Residencesのブティックホテル外観",
+    "label": "私たちについて",
+    "brandName": "Ahuja Residences",
+    "paragraphs": [
+      "Rashmi Ahujaが1982年に創業したAhuja Residencesは、心のこもったおもてなしを届けたいという思いから始まりました。現在は代表取締役のJaideep Ahujaが率い、主要都市でブティックホテル、サービスアパートメント、マネージドステイを展開する、インド有数の信頼あるブランドへ成長しています。",
+      "南デリーの温かなベッド＆ブレックファストとして出発したAhuja Residencesは、今ではインド各地の企業、駐在員、ご家族から選ばれる総合ホスピタリティブランドです。",
+      "家族経営の姿勢と、人と人とのつながりを大切にする心は、今も変わりません。",
+      "美しさと機能性を両立した空間で、私たちのチームが誠実なサービスをお届けします。Ahujaが大切にしているのは、上質な滞在だけではありません。人、目的、そしてどこにいても自宅のように安らげる安心感です。"
+    ],
+    "statisticsAriaLabel": "Ahuja Residencesの概要",
+    "statistics": [
+      {
+        "label": "客室",
+        "value": 2500
+      },
+      {
+        "label": "インド国内の展開都市",
+        "value": 10
+      },
+      {
+        "label": "年のサービス実績",
+        "value": 40
+      }
+    ],
+    "valueSuffix": "以上"
+  },
+  "offerings": {
+    "title": "多様なニーズに応える、ひとつの信頼",
+    "items": [
+      {
+        "description": "ビジネスにもレジャーにもふさわしい快適さと、どの滞在でも変わらない安心をお届けします。",
+        "icon": "hotel",
+        "points": [
+          "主要なビジネス街や文化地区に近い、利便性の高い立地。",
+          "TripAdvisor、Googleをはじめ、信頼ある旅行プラットフォームで高評価。",
+          "高い運営基準と、リピーターのお客様に支持されるサービス品質。"
+        ],
+        "title": "ホテル"
+      },
+      {
+        "description": "快適さを妥協したくない駐在員、経営層、長期出張者のための、柔軟で充実した管理サービス付き滞在です。",
+        "icon": "apartments",
+        "points": [
+          "インドの主要都市で、短期・長期のどちらにも対応する専用物件を展開。",
+          "サービス品質やパーソナライズを損なわない、納得感のある料金。",
+          "お客様ごとのニーズに寄り添う、入居から退去までの一貫したサポート。"
+        ],
+        "title": "サービスアパートメント"
+      },
+      {
+        "description": "法人の出張・赴任に求められる、手軽さ、一貫性、柔軟性を兼ね備えた住まいをご用意します。",
+        "icon": "housing",
+        "points": [
+          "都市の人気エリアに、コンパクトなスタジオから広々としたペントハウスまで用意。",
+          "上質な家電、生活設備、洗練されたインテリアを備えた家具付き住戸。",
+          "長期滞在の駐在員、CXO、転居するご家族に選ばれる利便性。"
+        ],
+        "title": "法人向け住宅管理"
+      },
+      {
+        "description": "日本からお越しのお客様のために、文化や習慣への理解を細部まで反映した滞在をご提供します。",
+        "icon": "hospitality",
+        "points": [
+          "日本の暮らしに馴染む内装と、文化的なご要望に配慮したサービス。",
+          "バイリンガルスタッフと、お客様の嗜好に合わせた接客体制。",
+          "館内の本格日本料理レストラン「Asagao」。"
+        ],
+        "title": "日本人向けホスピタリティサービス"
+      }
+    ]
+  },
+  "promise": {
+    "title": "Ahuja Residencesの約束",
+    "hotels": {
+      "title": "ホテル＆スイート",
+      "imageAlt": "Ahuja Residencesホテルのバルコニー席",
+      "paragraphs": [
+        "Ahuja Residences Hotels & Suitesは、主要なビジネス街や文化地区で、現代の旅行者にふさわしい立地とデザインを備えた空間をご提供します。洗練されたインテリア、ビジネスに必要な設備、きめ細かなサービスを整え、主要オフィス、地下鉄駅、空港、観光スポットへも便利にアクセスできます。",
+        "活気ある都市の中心に位置するAhuja Residencyの各ホテルは、ビジネスでのご滞在にも週末のご旅行にも快適です。高速通信、落ち着いた空間、心配りの行き届いたサービスでお迎えします。"
+      ]
+    },
+    "apartments": {
+      "title": "サービスアパートメント",
+      "lead": "自宅のような快適さと、ホテルのサービスをひとつに。",
+      "paragraphs": [
+        "長期滞在だからこそ、慣れない環境で我慢する必要はありません。転居、プロジェクト赴任、数か月にわたる都市での生活など、より長く、より快適に過ごしたい方のために、暮らしと仕事を無理なく両立できる家具付きアパートメントをご用意しています。",
+        "Delhi、Gurugram、Noida、Pune、Neemrana、Ahmedabadの利便性の高いエリアに、スタジオタイプから四ベッドルーム、ペントハウスまで、幅広い間取りを取り揃えています。"
+      ],
+      "points": [
+        "Delhi、Gurugram、Noida、Pune、Ahmedabadなどに15を超える物件",
+        "上質な家具、フルキッチン、便利な生活設備、洗練されたインテリア",
+        "長期滞在、プロジェクト赴任、役員向け住宅を支える個別サポート"
+      ],
+      "closing": "暮らす。働く。くつろぐ。Ahuja Residencesなら、そのすべてを快適にかなえられます。",
+      "bookNow": "今すぐ予約",
+      "imageAlt": "Ahuja Residencesのサービスアパートメント"
+    }
+  },
+  "values": {
+    "title": "私たちが大切にすること",
+    "items": [
+      {
+        "description": "上質なサービスは人から始まります。Ahuja Residencesでは、専門的な研修、厳正な採用、定期的な評価を通じて、すべてのお客様に安全で思いやりのあるサービスをお届けします。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/teamwork.png",
+        "title": "思いやりと専門性を備えたチーム"
+      },
+      {
+        "description": "清潔さは快適な滞在の基本です。Ahuja Residencesでは、すべての施設を常に清潔で良好な状態に保つため、日々細部まで徹底して管理しています。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/construction.png",
+        "title": "清潔さへのこだわり"
+      },
+      {
+        "description": "Ahuja Residencesは、高い倫理・法令基準に責任を持ち、お客様、チーム、取引先、地域社会、行政機関をはじめ、あらゆる関係において誠実に行動します。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/commitment.png",
+        "title": "誠実さへの責任"
+      },
+      {
+        "description": "優れたホスピタリティは、人にも地球にも配慮すべきだと考えています。持続可能な設計、クリーンエネルギー、ウェルネスを重視する「Conscious Living」の考え方で、心地よく、環境にもやさしい空間をつくります。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/sustainable.png",
+        "title": "環境とサステナビリティ"
+      },
+      {
+        "description": "お支払いいただく一円一円の価値を大切にしています。心のこもったサービス、便利な立地、ご要望に合う長期滞在プランを通じて、不要な負担を増やすことなく、期待を上回る快適さ、安心、品質をお届けします。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/value-proposal.png",
+        "title": "価格以上の価値"
+      }
+    ]
+  },
+  "directors": {
+    "title": "取締役会",
+    "knowMore": "詳しく見る",
+    "closeProfile": "プロフィールを閉じる",
+    "linkedinLabel": "LinkedInプロフィールを見る",
+    "items": [
+      {
+        "biographyBeforeList": [
+          "Mrs. Rashmi Ahujaは、Ahuja Residencesの創業者であり会長です。1982年にわずか二室の小さなベッド＆ブレックファストとして始まった事業は、そのリーダーシップのもと、インド各地でホテルとサービスアパートメントを展開する著名なホスピタリティブランドへ成長しました。",
+          "確かな存在感とオペレーション品質への揺るぎないこだわりにより、持続可能で収益性の高い成長へ会社を導いてきました。事業拡大の機会をブランドの中核価値と結びつけ、優れた運営成果につなげています。",
+          "Mrs. Ahujaが築いたものは事業だけではありません。心に残る滞在体験、サービスを尊ぶ文化、そしてインドのホスピタリティ業界における新たな基準です。"
+        ],
+        "biographyList": [],
+        "biographyAfterList": [],
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/Rashmi-Ahuja.jpg",
+        "id": "rashmi-ahuja",
+        "name": "Mrs. Rashmi Ahuja",
+        "role": "会長（Ahuja Residences）"
+      },
+      {
+        "biographyBeforeList": [
+          "Jaideep Ahujaは、インド有数のホスピタリティグループであるAhuja Residency Pvt. Ltd.の代表取締役兼CEOです。DelhiのShri Ram College of CommerceでB.Com（Hons）を修了し、London School of Economicsで経営学修士号を取得。Harvard Business SchoolのOwner President Management Programでも学んでいます。",
+          "Accentureで四年間勤務した後、2002年に家業へ参画し、事業を多角的なポートフォリオへ拡大してきました。"
+        ],
+        "biographyList": [
+          "Delhi、Gurugram、Ahmedabad、Mumbai、Chennaiに広がるサービスアパートメントの全国ネットワーク",
+          "Ahuja Residencesブランドのバジェットホテル",
+          "Pune、Noida、Manesarで展開するアパートメントホテル「AR Suites」",
+          "Gurugramで営業し、BengaluruとPuneにも開業予定の「Air」ブランドのブティックホテル",
+          "日本人向け宿泊を専門とするYuhi Hospitality",
+          "総合プロパティマネジメント子会社Lime Services"
+        ],
+        "biographyAfterList": [
+          "CII Northern Region Councilの委員を務め、CII Delhiでは2024–25年度の議長を歴任しました。CII Young IndiansのNational Management Teamにも参加し、現在はYPO Delhiの活動にも取り組んでいます。",
+          "Millennium City Guest House Associationの会長を長年務めました。教育分野にも情熱を注ぎ、Guru Gobind Singh Indraprastha UniversityのCourtメンバーを務めるほか、Delhi UniversityのKamala Nehru CollegeではGoverning Councilの議長を歴任しました。",
+          "仕事を離れると、運動やテニス、ゴルフを楽しんでいます。"
+        ],
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/45657.jpg",
+        "id": "jaideep-ahuja",
+        "linkedin": "https://www.linkedin.com/in/jaideepahuja/",
+        "name": "Mr. Jaideep Ahuja",
+        "role": "代表取締役兼CEO"
+      },
+      {
+        "biographyBeforeList": [
+          "Kanika AhujaはJesus and Mary Collegeで商学士号を取得後、International Management Instituteで人事・経営学の修士課程を修了しました。2001年にAhuja Residencyの取締役に就任して以来、二十年以上にわたり、各施設のデザインを担っています。",
+          "近年はインテリアデザインスタジオ「Turn it Around」を共同設立し、2019年以降100を超える空間を手がけました。Young FICCI Ladies Organisationの委員も務めています。"
+        ],
+        "biographyList": [],
+        "biographyAfterList": [],
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/98551.jpg",
+        "id": "kanika-ahuja",
+        "name": "Mrs. Kanika Ahuja",
+        "role": "取締役"
+      },
+      {
+        "biographyBeforeList": [
+          "Delhi UniversityのSt. Stephen’s CollegeおよびLausanneのIMD Business Schoolで学んだArun Kumar Batraは、公認会計士として三十年以上にわたり幅広い業界でリーダーシップを発揮してきました。",
+          "Nestléでの勤務を経て、Eternit Everest Ltd.のManaging Director兼CEOを務めました。その後はGroup 4 SecuricorのSouth Asia Regional Managing Directorとして、複数国のチームを率い、複雑な市場環境の中で継続的な成長を実現しました。",
+          "企業でのキャリアを終えた後はブティック型コンサルティング会社を設立し、事業再編、コスト最適化、コーポレートガバナンス、経営幹部の採用を支援する一方、SIS Indiaの社外取締役を務めています。",
+          "Rajiv Gandhi Cancer Institute & Research Centreの創設メンバーであり、Governing Councilの委員でもあります。",
+          "幅広い経験と価値観に根差したリーダーシップが、Ahujaの戦略的な成長に新たな視点をもたらします。"
+        ],
+        "biographyList": [],
+        "biographyAfterList": [],
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/ffffff.jpg",
+        "id": "arun-kumar-batra",
+        "name": "Mr. Arun Kumar Batra",
+        "role": "社外取締役"
+      },
+      {
+        "biographyBeforeList": [
+          "CA試験の成績優秀者であるMr. Sureshは、The Container Corporation of Indiaで勤務した後、自身の会計事務所を設立しました。",
+          "Mr. Aggarwalは社外取締役として、ブランドの今後の成長計画に助言し、重要な役割を担っています。"
+        ],
+        "biographyList": [],
+        "biographyAfterList": [],
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/68701-1.jpg",
+        "id": "suresh-aggarwal",
+        "name": "Mr. Suresh Aggarwal",
+        "role": "社外取締役"
+      },
+      {
+        "biographyBeforeList": [
+          "RakeshはTata Teleservices Ltd（TTL）でインド各地の拠点を統括し、Managing Directorに報告していました。2011年から2023年十二月の定年退職までは、Chief Ethics Counsellor兼Chief Safety OfficerとしてBoard ChairmanおよびAudit Committeeに報告しました。",
+          "また、インド国内外の複数拠点で四社の大規模な立ち上げに携わりました。Hughes Software、Oracle Software、Wipro BPO、Quatrro Global Services Ltd.の業務基盤となる施設です。",
+          "Tata Management Training Center（Pune）の客員講師も務め、Tata Group各社でEthics、FMSS、EHSのMaster Classを実施しました。12年間にわたり、Tataの事業会社向けにFMSSおよびEHSプログラムを設計し、展開を支援しました。",
+          "Tata Group Ethics officeの上級メンバーとともに、ジェンダー配慮に関する研修の設計と、Tata Code of Conduct 2015の改訂にも携わりました。",
+          "現在は、インド企業や多国籍企業で多文化・多拠点の業務に携わった経験を生かし、組織のFMSS体制、倫理・安全の仕組みづくりと強化を支援しています。"
+        ],
+        "biographyList": [],
+        "biographyAfterList": [],
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/09/rakesh-sharma.jpg",
+        "id": "rakesh-sharma",
+        "name": "Mr. Rakesh Sharma",
+        "role": "社外取締役"
+      }
+    ]
+  },
+  "team": {
+    "title": "チーム紹介",
+    "linkedinLabel": "LinkedInプロフィールを見る",
+    "items": [
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1714376524-1-1.jpg",
+        "linkedin": "https://www.linkedin.com/in/sandeep-gauba-748162a/",
+        "name": "Mr. Sandeep Kumar",
+        "role": "サービスアパートメント部門 COO"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/57776.png",
+        "linkedin": "https://www.linkedin.com/in/rudra001/",
+        "name": "Mr. Rudra Pratap Singh",
+        "role": "ホテル部門 COO"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/09/Sonal-Pathak_new.webp",
+        "linkedin": "https://www.linkedin.com/in/sphrdq/",
+        "name": "Ms. Sonal Pathak",
+        "role": "最高人事責任者"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1715840266-1.jpg",
+        "linkedin": "https://www.linkedin.com/in/ca-mukul-asthana-18144417/",
+        "name": "Mr. Mukul Asthana",
+        "role": "最高財務責任者"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/1715840435-3-1.jpg",
+        "linkedin": "https://www.linkedin.com/in/sidharth-talwar-915340109/",
+        "name": "Mr. Sidharth Talwar",
+        "role": "不動産部門 CEO"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1714377452-1-1.jpg",
+        "name": "COL (Retd) Sk Tugnait",
+        "role": "オペレーション担当副社長"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/manish-kumar_imresizer.jpg",
+        "linkedin": "https://www.linkedin.com/in/manishsinghihm/",
+        "name": "Mr. Manish Kumar",
+        "role": "事業開発担当副社長"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1714378973-1-1.jpg",
+        "linkedin": "https://www.linkedin.com/in/parul-wadhwa-86b1b348/",
+        "name": "Ms. Parul Wadhwa",
+        "role": "全インド日本デスク責任者"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/63276-1.jpg",
+        "linkedin": "https://www.linkedin.com/in/aditya-kumar-9b6bbb20/",
+        "name": "Mr. Aditya Kumar",
+        "role": "長期滞在部門 営業責任者"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/95211-1.jpg",
+        "name": "Mr. Bhanu Pratap",
+        "role": "オペレーション責任者"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/45703-1.jpg",
+        "linkedin": "https://www.linkedin.com/in/sunil-verma-0996b3163/",
+        "name": "Mr. Sunil Verma",
+        "role": "長期滞在部門 ハウスキーピング責任者"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/57486.jpg",
+        "linkedin": "https://www.linkedin.com/in/mamta-pratap-9567b514/",
+        "name": "Ms. Mamta Pratap",
+        "role": "ホテル部門 営業責任者"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/90586.jpg",
+        "linkedin": "https://www.linkedin.com/in/nitin-ahuja-24b18933/",
+        "name": "Mr. Nitin Ahuja",
+        "role": "クラスター総支配人"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1714373807-1.jpg",
+        "linkedin": "https://www.linkedin.com/in/bhaskar-makhija-9a09162a2/",
+        "name": "Mr. Bhaskar Makhija",
+        "role": "ホテル総支配人"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/1717655540-1.jpg",
+        "linkedin": "https://www.linkedin.com/in/rai-singh-singhal-2a45b14b/",
+        "name": "Mr. Rai Singh Singhal",
+        "role": "エンジニアリング・プロジェクト担当取締役"
+      },
+      {
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/pradeep-sharma.jpg",
+        "name": "Mr. Pradeep Sharma",
+        "role": "ホテル部門 ハウスキーピング総支配人"
+      }
+    ]
+  },
+  "contact": {
+    "overline": "お問い合わせ",
+    "title": "次の滞在を、もっと快適に",
+    "description": "出張、長期滞在、サービスレジデンスをお探しの方まで、私たちのチームがお手伝いします。お部屋選びから長期滞在、法人住宅のご相談まで、一つひとつ分かりやすくご案内します。",
+    "imageAlt": "Ahuja Residencesの中庭にあるシーティングエリア",
+    "contactLabel": "お問い合わせ",
+    "expertLabel": "ご相談はこちら"
+  }
+}

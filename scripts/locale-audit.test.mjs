@@ -99,6 +99,19 @@ test("rejects changed topology, blanks, and invariants", () => {
   assert.ok(result.errors.some((error) => error.includes("must match the invariant")));
 });
 
+test("rejects changed invariant identifiers", () => {
+  const result = auditLocalizedContent(
+    { item: { id: "hotel-a" } },
+    { item: { id: "hotel-b" } },
+  );
+
+  assert.ok(
+    result.errors.includes(
+      "ja:<root>.item.id must match the invariant English value",
+    ),
+  );
+});
+
 test("rejects changed content tokens", () => {
   const result = auditLocalizedContent(
     {
