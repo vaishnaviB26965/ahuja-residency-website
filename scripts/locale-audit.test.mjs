@@ -98,3 +98,25 @@ test("rejects changed topology, blanks, and invariants", () => {
   assert.ok(result.errors.some((error) => error.includes("must not be blank")));
   assert.ok(result.errors.some((error) => error.includes("must match the invariant")));
 });
+
+test("rejects changed content tokens", () => {
+  const result = auditLocalizedContent(
+    {
+      description:
+        "Call +91 1234, email stays@example.com, or visit https://example.com/{slug}.",
+    },
+    {
+      description:
+        "+91 5678に電話するか、info@example.comまたはhttps://example.jp/{path}をご利用ください。",
+    },
+  );
+
+  for (const tokenType of [
+    "placeholders",
+    "URLs",
+    "email addresses",
+    "numbers",
+  ]) {
+    assert.ok(result.errors.some((error) => error.includes(tokenType)));
+  }
+});

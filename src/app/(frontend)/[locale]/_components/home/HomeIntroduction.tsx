@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import type { HomeContent } from "@/content/home";
 import type { Locale } from "@/i18n/locales";
 import { getPathname, Link } from "@/i18n/navigation";
 import {
@@ -34,7 +35,26 @@ function SearchSelect({
   );
 }
 
-export function HomeIntroduction({ locale }: { locale: Locale }) {
+function getLocationLabel(
+  labels: HomeContent["locationLabels"],
+  location: string,
+) {
+  if (!Object.hasOwn(labels, location)) {
+    throw new Error(`Missing localized search location: ${location}`);
+  }
+
+  return labels[location as keyof typeof labels];
+}
+
+export function HomeIntroduction({
+  content,
+  locale,
+  locationLabels,
+}: {
+  content: HomeContent["introduction"];
+  locale: Locale;
+  locationLabels: HomeContent["locationLabels"];
+}) {
   const searchPathname = getPathname({
     href: "/blogs/search-listing/",
     locale,
@@ -43,7 +63,7 @@ export function HomeIntroduction({ locale }: { locale: Locale }) {
   return (
     <>
       <section
-        aria-label="Find accommodation"
+        aria-label={content.search.ariaLabel}
         className="relative z-20 -mt-[70px] px-[10px] py-[10px]"
       >
         <form
@@ -57,22 +77,25 @@ export function HomeIntroduction({ locale }: { locale: Locale }) {
             type="hidden"
             value="ap_product"
           />
-          <SearchSelect label="Location" name={propertySearchLocationParam}>
-            <option value="">All Locations</option>
+          <SearchSelect
+            label={content.search.locationLabel}
+            name={propertySearchLocationParam}
+          >
+            <option value="">{content.search.allLocations}</option>
             {propertySearchLocations.map((location) => (
               <option key={location} value={location.toLowerCase()}>
-                {location}
+                {getLocationLabel(locationLabels, location)}
               </option>
             ))}
           </SearchSelect>
           <SearchSelect
-            label="Length of stay"
+            label={content.search.stayLengthLabel}
             name={propertySearchStayLengthParam}
           >
-            <option value="">All How many days</option>
-            {stayLengthOptions.map(([value, label]) => (
+            <option value="">{content.search.allStayLengths}</option>
+            {stayLengthOptions.map(([value]) => (
               <option key={value} value={value}>
-                {label}
+                {content.search.stayLengthLabels[value]}
               </option>
             ))}
           </SearchSelect>
@@ -80,7 +103,7 @@ export function HomeIntroduction({ locale }: { locale: Locale }) {
             className="font-display h-[50px] cursor-pointer rounded-full bg-brand text-[14px] text-white uppercase transition-colors hover:bg-[#4cbcdc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             type="submit"
           >
-            Search
+            {content.search.submit}
           </button>
         </form>
       </section>
@@ -94,7 +117,7 @@ export function HomeIntroduction({ locale }: { locale: Locale }) {
           href="/about-us/"
         >
           <Image
-            alt="Ahuja Residences hotel exterior"
+            alt={content.aboutImageAlt}
             className="aspect-square w-full object-cover transition-transform duration-500 hover:scale-105"
             height={500}
             sizes="(max-width: 59.999rem) calc(100vw - 70px), 500px"
@@ -108,26 +131,22 @@ export function HomeIntroduction({ locale }: { locale: Locale }) {
             className="font-display mt-[10px] text-[29.6912px] leading-[1.1] font-normal text-brand"
             id="home-introduction-title"
           >
-            Welcome To Ahuja Residences
+            {content.title}
           </h2>
           <p className="mt-[30px] text-[16px] leading-[1.7] text-black min-[60rem]:mt-5">
-            Ahuja Residences acclaimed collection of luxury hotels and service
-            apartments awaits you. Perfectly located in India&apos;s most premium
-            destinations, Ahuja Residences welcomes you with ever-attentive
-            service and 21st-century luxury steeped in the core tenets of
-            hospitality.
+            {content.description}
           </p>
           <Link
             className="font-display mt-10 inline-flex min-h-[50px] items-center rounded-full bg-brand px-[30px] text-[14px] text-white uppercase transition-colors hover:bg-[#4cbcdc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand min-[60rem]:mt-[60px]"
             href="/about-us/"
           >
-            More about us
+            {content.moreAboutUs}
           </Link>
         </div>
       </section>
 
-      <section aria-label="Ahuja Residences at a glance" className="mt-5">
-        <HomeStatistics />
+      <section aria-label={content.statisticsAriaLabel} className="mt-5">
+        <HomeStatistics content={content} locale={locale} />
       </section>
     </>
   );

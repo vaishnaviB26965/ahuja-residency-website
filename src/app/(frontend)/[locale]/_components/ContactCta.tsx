@@ -7,13 +7,19 @@ const defaultDescription =
   "Whether you’re planning a business trip, looking for long-stay solutions, or exploring our serviced residences, our team is here to help. From booking the right room to guiding you through extended stays or customized housing, we ensure clarity at every step.";
 
 export function ContactCta({
+  contactLabel = "Contact Us",
   description = defaultDescription,
   expertLabel = "Need Help? Talk To An Expert",
+  imageAlt = "Ahuja Residences courtyard seating",
+  overline = "Contact Us",
   title = "Let’s Make Your Next Stay Effortless",
   variant = "default",
 }: {
+  contactLabel?: string;
   description?: string;
   expertLabel?: string;
+  imageAlt?: string;
+  overline?: string;
   title?: string;
   variant?: "default" | "partner" | "service";
 }) {
@@ -43,7 +49,7 @@ export function ContactCta({
           }`}
         >
           <Image
-            alt="Ahuja Residences courtyard seating"
+            alt={imageAlt}
             className="object-cover"
             fill
             sizes="(min-width: 1024px) 35vw, calc(100vw - 40px)"
@@ -62,7 +68,7 @@ export function ContactCta({
           <SectionHeading
             align="left"
             id="contact-cta-title"
-            overline="Contact Us"
+            overline={overline}
             title={title}
           />
           <p className="mt-6 max-w-3xl text-base leading-7 text-black">
@@ -70,7 +76,7 @@ export function ContactCta({
           </p>
           <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-10">
             <Link className={primaryLinkClassName} href="/contact-us/">
-              Contact Us
+              {contactLabel}
             </Link>
             <a
               className="text-brand flex items-center gap-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"

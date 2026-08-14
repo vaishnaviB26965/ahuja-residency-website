@@ -8,9 +8,13 @@ export type Statistic = {
 };
 
 export function AnimatedStatistics({
+  numberLocale = "en-US",
   statistics,
+  valueSuffix = " plus",
 }: {
+  numberLocale?: string;
   statistics: readonly Statistic[];
+  valueSuffix?: string;
 }) {
   const containerRef = useRef<HTMLDListElement>(null);
 
@@ -52,7 +56,7 @@ export function AnimatedStatistics({
               if (statistic) {
                 element.textContent = `${Math.round(
                   statistic.value * nextProgress,
-                ).toLocaleString("en-US")}+`;
+                ).toLocaleString(numberLocale)}+`;
               }
             });
             lastRenderedAt = now;
@@ -73,7 +77,7 @@ export function AnimatedStatistics({
       observer.disconnect();
       window.cancelAnimationFrame(animationFrame);
     };
-  }, [statistics]);
+  }, [numberLocale, statistics]);
 
   return (
     <dl
@@ -81,7 +85,7 @@ export function AnimatedStatistics({
       ref={containerRef}
     >
       {statistics.map((statistic) => {
-        const value = statistic.value.toLocaleString("en-US");
+        const value = statistic.value.toLocaleString(numberLocale);
 
         return (
           <div className="flex flex-col text-center" key={statistic.label}>
@@ -93,7 +97,7 @@ export function AnimatedStatistics({
                 {value}+
               </span>
               <span className="sr-only">
-                {statistic.value.toLocaleString("en-US")} plus
+                {statistic.value.toLocaleString(numberLocale)}{valueSuffix}
               </span>
             </dd>
           </div>

@@ -122,6 +122,17 @@ const invariantContentFields = new Set([
   "url",
 ]);
 
+const protectedContentTokens = [
+  ["placeholders", /\{[^{}]+\}/g],
+  ["URLs", /https?:\/\/[^\s<>\"]+/g],
+  ["email addresses", /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi],
+  ["numbers", /\d+(?:[.,:]\d+)*/g],
+];
+
+function tokensFor(value, pattern) {
+  return (value.match(pattern) ?? []).toSorted();
+}
+
 function contentType(value) {
   if (Array.isArray(value)) {
     return "array";
@@ -202,6 +213,16 @@ export function auditLocalizedContent(
       }
       if (translatedValue.trim().length === 0) {
         errors.push(`${translationLocale}:${path} must not be blank`);
+      }
+
+      for (const [label, pattern] of protectedContentTokens) {
+        const sourceTokens = tokensFor(sourceValue, pattern);
+        const translatedTokens = tokensFor(translatedValue, pattern);
+        if (JSON.stringify(sourceTokens) !== JSON.stringify(translatedTokens)) {
+          errors.push(
+            `${translationLocale}:${path} changes ${label}: expected ${JSON.stringify(sourceTokens)}, received ${JSON.stringify(translatedTokens)}`,
+          );
+        }
       }
 
       const field = path.split(".").at(-1)?.replace(/\[\d+\]$/, "");

@@ -1,12 +1,39 @@
 import Image from "next/image";
+import type { HomeContent } from "@/content/home";
+import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { blogPosts } from "../../blogs/data";
 import { primaryLinkClassName } from "../linkStyles";
 import { SectionHeading } from "../SectionHeading";
 
-const latestBlogPosts = blogPosts.slice(0, 3);
+export function HomeBlog({
+  content,
+  locale,
+}: {
+  content: HomeContent["blog"];
+  locale: Locale;
+}) {
+  const latestBlogPosts = content.posts.map((copy, index) => {
+    const source = blogPosts[index];
 
-export function HomeBlog() {
+    if (!source || source.slug !== copy.slug) {
+      throw new Error(
+        `Latest blog selection changed at position ${index + 1}; update both homepage locales before publishing.`,
+      );
+    }
+
+    if (
+      locale === "en" &&
+      (source.title !== copy.title || source.excerpt !== copy.excerpt)
+    ) {
+      throw new Error(
+        `English homepage blog copy is stale for ${source.slug}; update both homepage locales before publishing.`,
+      );
+    }
+
+    return { ...copy, image: source.image };
+  });
+
   return (
     <section
       aria-labelledby="home-blog-title"
@@ -15,11 +42,11 @@ export function HomeBlog() {
       <div className="content-scroll-reveal mx-auto max-w-[1320px]">
         <SectionHeading
           id="home-blog-title"
-          overline="Latest Blogs"
-          title="Explore Our Blog"
+          overline={content.overline}
+          title={content.title}
         />
         <div
-          aria-label="Latest blog posts"
+          aria-label={content.ariaLabel}
           className="mt-10 flex snap-x snap-mandatory gap-10 overflow-x-auto lg:grid lg:grid-cols-3 lg:overflow-visible"
         >
           {latestBlogPosts.map((post) => (
@@ -45,7 +72,8 @@ export function HomeBlog() {
                     {post.excerpt}
                   </p>
                   <span className="bg-brand mt-5 inline-flex min-h-12 items-center rounded-full px-7 text-sm uppercase text-white">
-                    Read More <span aria-hidden="true" className="ml-2">→</span>
+                    {content.readMore}{" "}
+                    <span aria-hidden="true" className="ml-2">→</span>
                   </span>
                 </div>
               </Link>
@@ -54,7 +82,7 @@ export function HomeBlog() {
         </div>
         <div className="mt-10 text-center">
           <Link className={primaryLinkClassName} href="/blogs/">
-            View More
+            {content.viewMore}
           </Link>
         </div>
       </div>

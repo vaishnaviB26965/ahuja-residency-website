@@ -1,3 +1,4 @@
+import type { HomeContent } from "@/content/home";
 import { hotels } from "../../hotels/data";
 import { serviceApartments } from "../../service-apartments/data";
 import type { PropertyArchiveListing } from "../PropertyArchive";
@@ -47,10 +48,13 @@ const homepageHotelImages = {
   Record<(typeof featuredHotelSlugs)[number], string>
 >;
 
-function selectPropertyCards(
-  listings: readonly PropertyArchiveListing[],
+type CityLabels = HomeContent["locationLabels"];
+
+function selectPropertyCards<City extends keyof CityLabels>(
+  listings: readonly PropertyArchiveListing<City>[],
   slugs: readonly string[],
   hrefBase: "/hotels" | "/service-apartments",
+  cityLabels: CityLabels,
   imageOverrides: Readonly<Partial<Record<string, string>>> = {},
 ): readonly PropertyCard[] {
   return slugs.map((slug) => {
@@ -61,7 +65,7 @@ function selectPropertyCards(
     }
 
     return {
-      city: listing.city,
+      city: cityLabels[listing.city],
       href: `${hrefBase}/${slug}/`,
       image: imageOverrides[slug] ?? listing.image,
       title: listing.accessibleName ?? listing.title,
@@ -69,34 +73,52 @@ function selectPropertyCards(
   });
 }
 
-const hotelCards = selectPropertyCards(
-  hotels,
-  featuredHotelSlugs,
-  "/hotels",
-  homepageHotelImages,
-);
-const apartmentCards = selectPropertyCards(
-  serviceApartments,
-  featuredApartmentSlugs,
-  "/service-apartments",
-);
+export function HomeProperties({
+  content,
+  locationLabels,
+}: {
+  content: HomeContent["properties"];
+  locationLabels: CityLabels;
+}) {
+  const hotelCards = selectPropertyCards(
+    hotels,
+    featuredHotelSlugs,
+    "/hotels",
+    locationLabels,
+    homepageHotelImages,
+  );
+  const apartmentCards = selectPropertyCards(
+    serviceApartments,
+    featuredApartmentSlugs,
+    "/service-apartments",
+    locationLabels,
+  );
 
-export function HomeProperties() {
   return (
     <>
       <PropertyCarousel
         cards={hotelCards}
-        description="Our distinct line-up of premium hotels."
+        description={content.hotels.description}
         id="premium-hotels-title"
-        overline="Your perfect stay, every time"
-        title="Ahuja Residences: Premium Hotels & Executive Suites"
+        nextLabel={content.hotels.next}
+        overline={content.hotels.overline}
+        pauseLabel={content.pauseCarousel}
+        playLabel={content.playCarousel}
+        previousLabel={content.hotels.previous}
+        title={content.hotels.title}
+        viewMoreLabel={content.viewMore}
       />
       <PropertyCarousel
         cards={apartmentCards}
-        description="Our handpicked selection of homely serviced apartments."
+        description={content.apartments.description}
         id="signature-apartments-title"
-        overline="Feel at home, wherever you are"
-        title="Signature Serviced Apartments by Ahuja Residences"
+        nextLabel={content.apartments.next}
+        overline={content.apartments.overline}
+        pauseLabel={content.pauseCarousel}
+        playLabel={content.playCarousel}
+        previousLabel={content.apartments.previous}
+        title={content.apartments.title}
+        viewMoreLabel={content.viewMore}
       />
     </>
   );

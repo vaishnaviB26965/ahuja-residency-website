@@ -15,8 +15,13 @@ type PropertyCarouselProps = {
   cards: readonly PropertyCard[];
   description: string;
   id: string;
+  nextLabel: string;
   overline: string;
+  pauseLabel: string;
+  playLabel: string;
+  previousLabel: string;
   title: string;
+  viewMoreLabel: string;
 };
 
 const advanceInterval = 8_000;
@@ -25,8 +30,13 @@ export function PropertyCarousel({
   cards,
   description,
   id,
+  nextLabel,
   overline,
+  pauseLabel,
+  playLabel,
+  previousLabel,
   title,
+  viewMoreLabel,
 }: PropertyCarouselProps) {
   const [activeCard, setActiveCard] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(1);
@@ -121,7 +131,7 @@ export function PropertyCarousel({
             {visibleCards.map((card) => (
               <article className="overflow-hidden bg-[#ddd69d]" key={card.href}>
                 <Link
-                  aria-label={`View ${card.title}`}
+                  aria-label={`${card.title}: ${viewMoreLabel}`}
                   className="group block"
                   href={card.href}
                 >
@@ -140,7 +150,7 @@ export function PropertyCarousel({
                       {card.title}
                     </h3>
                     <span className="bg-brand mt-5 inline-flex min-h-12 items-center rounded-full px-10 text-sm uppercase text-white transition-colors group-hover:bg-[#2e5f8f]">
-                      View More
+                      {viewMoreLabel}
                     </span>
                   </div>
                 </Link>
@@ -151,7 +161,7 @@ export function PropertyCarousel({
           {pageCount > 1 ? (
             <div className="mt-6 flex items-center justify-center gap-3 lg:absolute lg:inset-x-0 lg:top-[9.5rem] lg:mt-0 lg:justify-between lg:px-3">
               <button
-                aria-label={`Show previous ${title.toLowerCase()}`}
+                aria-label={previousLabel}
                 className="bg-surface text-brand flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                 onClick={() => changePage(-1)}
                 type="button"
@@ -159,7 +169,7 @@ export function PropertyCarousel({
                 <ArrowIcon direction="previous" />
               </button>
               <button
-                aria-label={autoplayEnabled ? "Pause property carousel" : "Play property carousel"}
+                aria-label={autoplayEnabled ? pauseLabel : playLabel}
                 className="bg-surface text-brand flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current lg:absolute lg:right-16"
                 onClick={togglePlayback}
                 type="button"
@@ -167,7 +177,7 @@ export function PropertyCarousel({
                 {autoplayEnabled ? <PauseIcon /> : <PlayIcon />}
               </button>
               <button
-                aria-label={`Show next ${title.toLowerCase()}`}
+                aria-label={nextLabel}
                 className="bg-surface text-brand flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                 onClick={() => changePage(1)}
                 type="button"

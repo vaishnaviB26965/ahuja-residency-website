@@ -1,11 +1,19 @@
+import type { HomeContent } from "@/content/home";
+import type { Locale } from "@/i18n/locales";
 import { AnimatedStatistics } from "../AnimatedStatistics";
 
-const homeStatistics = [
-  { label: "Rooms", value: 2_500 },
-  { label: "Indian Cities", value: 10 },
-  { label: "Years of Expertise", value: 40 },
-] as const;
-
-export function HomeStatistics() {
-  return <AnimatedStatistics statistics={homeStatistics} />;
+export function HomeStatistics({
+  content,
+  locale,
+}: {
+  content: HomeContent["introduction"];
+  locale: Locale;
+}) {
+  return (
+    <AnimatedStatistics
+      numberLocale={locale}
+      statistics={content.statistics}
+      valueSuffix={content.valueSuffix}
+    />
+  );
 }

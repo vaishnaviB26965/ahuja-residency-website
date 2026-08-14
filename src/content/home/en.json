@@ -24,5 +24,269 @@
     ],
     "pauseSlideshow": "Pause hero slideshow",
     "playSlideshow": "Play hero slideshow"
+  },
+  "locationLabels": {
+    "Ahmedabad": "Ahmedabad",
+    "Chennai": "Chennai",
+    "Delhi": "Delhi",
+    "Gurugram": "Gurugram",
+    "Mumbai": "Mumbai",
+    "Noida": "Noida",
+    "Pune": "Pune"
+  },
+  "introduction": {
+    "search": {
+      "ariaLabel": "Find accommodation",
+      "locationLabel": "Location",
+      "allLocations": "All Locations",
+      "stayLengthLabel": "Length of stay",
+      "allStayLengths": "All How many days",
+      "stayLengthLabels": {
+        "1-day": "1 Day",
+        "one-month": "1 Month",
+        "one-month-2": "1 Month +",
+        "10-days": "10+ Days",
+        "2-3-days": "2-3 Days",
+        "4-5-days": "4-5 Days"
+      },
+      "submit": "Search"
+    },
+    "aboutImageAlt": "Ahuja Residences hotel exterior",
+    "title": "Welcome To Ahuja Residences",
+    "description": "Ahuja Residences acclaimed collection of luxury hotels and service apartments awaits you. Perfectly located in India's most premium destinations, Ahuja Residences welcomes you with ever-attentive service and 21st-century luxury steeped in the core tenets of hospitality.",
+    "moreAboutUs": "More about us",
+    "statisticsAriaLabel": "Ahuja Residences at a glance",
+    "statistics": [
+      {
+        "label": "Rooms",
+        "value": 2500
+      },
+      {
+        "label": "Indian Cities",
+        "value": 10
+      },
+      {
+        "label": "Years of Expertise",
+        "value": 40
+      }
+    ],
+    "valueSuffix": " plus"
+  },
+  "stayOverview": {
+    "business": {
+      "imageAlt": "The Belaire residences in Gurugram",
+      "overline": "The Business Case",
+      "title": "At Ahuja Residences, it’s never business as usual",
+      "introduction": "For business travelers, Ahuja Residences offers a complete package of productivity-focused facilities.",
+      "facilitySegments": [
+        {
+          "text": "With dedicated ",
+          "emphasis": false
+        },
+        {
+          "text": "meeting and conference spaces",
+          "emphasis": true
+        },
+        {
+          "text": ", ",
+          "emphasis": false
+        },
+        {
+          "text": "business amenities",
+          "emphasis": true
+        },
+        {
+          "text": ", ",
+          "emphasis": false
+        },
+        {
+          "text": "luxury suites",
+          "emphasis": true
+        },
+        {
+          "text": ", and the choicest ",
+          "emphasis": false
+        },
+        {
+          "text": "cafes and eateries",
+          "emphasis": true
+        },
+        {
+          "text": ", Ahuja Residences provides the perfect place for everything from high-powered conferences to intimate dinners.",
+          "emphasis": false
+        }
+      ],
+      "experience": "An elegant atmosphere, timeless décor, gracious service, and impeccable dining complement the experience. Add to that our well-appointed suites, thoughtful concierge services, and operational excellence so that you get more than a stay.",
+      "closing": "You focus on the work – we’ll handle everything else.",
+      "linkLabel": "View More"
+    },
+    "apartments": {
+      "imageAlt": "Entrance to an Ahuja Residences serviced apartment",
+      "title": "The Service Apartment Advantage",
+      "paragraphs": [
+        "Business takes you places, and sometimes for long. But extended trips don’t have to mean you lose the comfort of a home.",
+        "Ahuja Residences’ service apartments provide the perfect stay for working, relaxing, and living. Our apartments have everything you need to feel at home during your stay.",
+        "Enjoy amenities like a clubhouse, swimming pool, concierge services, and more — along with smart meeting facilities, on-call concierge support, reliable connectivity, and understated elegance. Our service apartments offer more than just a business-friendly stay; they provide a seamless extension of your lifestyle.",
+        "The result? Fewer delays, fewer distractions, and more time for what matters most. At Ahuja, we don’t just support business — we understand its cadence."
+      ],
+      "linkLabel": "View More"
+    }
+  },
+  "stayFeatures": {
+    "overline": "The thoughtful details",
+    "title": "Features That Make Every Stay Effortless",
+    "items": [
+      {
+        "description": "The ambiance sets a relaxed tone from the moment you step in, creating an atmosphere that feels like a true home.",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/writer.png",
+        "title": "Warm, Personal Spaces"
+      },
+      {
+        "description": "From laundry and daily newspaper to cable connection and high-speed WiFi, every modern need is dedicatedly taken care of.",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/building.png",
+        "title": "Modern Conveniences"
+      },
+      {
+        "description": "Each unit includes comfortable furnishings and a fully equipped kitchen, prioritizing ease of use and everyday comfort.",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/property.png",
+        "title": "Home-like Setup"
+      },
+      {
+        "description": "Our housekeeping and maintenance ensure every room stays pristine, functional, and welcoming.",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/customer-service.png",
+        "title": "Dedicated Service"
+      },
+      {
+        "description": "Enjoy easy access to top cultural attractions and restaurants, along with an easy commute and connectivity to public transport.",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/route.png",
+        "title": "Prime City Locations"
+      }
+    ]
+  },
+  "properties": {
+    "viewMore": "View More",
+    "pauseCarousel": "Pause property carousel",
+    "playCarousel": "Play property carousel",
+    "hotels": {
+      "description": "Our distinct line-up of premium hotels.",
+      "overline": "Your perfect stay, every time",
+      "title": "Ahuja Residences: Premium Hotels & Executive Suites",
+      "previous": "Show previous hotels",
+      "next": "Show next hotels"
+    },
+    "apartments": {
+      "description": "Our handpicked selection of homely serviced apartments.",
+      "overline": "Feel at home, wherever you are",
+      "title": "Signature Serviced Apartments by Ahuja Residences",
+      "previous": "Show previous serviced apartments",
+      "next": "Show next serviced apartments"
+    }
+  },
+  "hospitalityServices": {
+    "overline": "Services",
+    "title": "Providers for Hospitality.",
+    "description": "Apart from offering homely, hospitable stays for travelers, we also provide additional services to make properties and homes more welcoming!",
+    "items": [
+      {
+        "description": "Lime PropCare is an all-in-one solution for residential property management.",
+        "href": "https://www.limepropcare.com/",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/handshake.png",
+        "title": "LimeProp Care"
+      },
+      {
+        "description": "Ahuja Rentals offers a smarter alternative—renting high-quality, modern furniture tailored to your needs.",
+        "href": "http://ahujarentals.com/",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/office.png",
+        "title": "Ahuja Rentals"
+      },
+      {
+        "description": "Yuhi Hospitality is specially designed for Japanese expatriates and professionals visiting or staying in India.",
+        "href": "https://www.yuhihospitality.com/",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/room-service.png",
+        "title": "Yuhi Hospitality"
+      }
+    ],
+    "viewMore": "View More"
+  },
+  "faqs": {
+    "overline": "FAQ’s",
+    "title": "Ahuja Residences Frequently Asked Questions",
+    "groups": [
+      {
+        "title": "Hotel & Suites",
+        "items": [
+          {
+            "answer": "You can cancel or modify your reservation in accordance with the hotel’s cancellation policy as stated during the reservation process. Please call reservations at +91-8899 770770 for assistance with cancellations.",
+            "question": "What is the Cancellation Policy?"
+          },
+          {
+            "answer": "Yes. E-invoices need to be requested at the time of reservation or during check-in. Accurate GST details for your enterprise are required to generate an e-invoice at checkout.",
+            "question": "Can I Get A GST E-Invoice For My Stay?"
+          },
+          {
+            "answer": "Typical check-in time at Ahuja Residences hotels is 2:00 pm and checkout time is 12:00 noon. Please call reservations at +91-8899 770770 or the hotel directly before arrival to make arrangements.",
+            "question": "How Do I Request An Early Check-In Or Late-Check-Out With The Hotel?"
+          },
+          {
+            "answer": "Visitors may visit a guest room up to 8:00 pm. Any visitor staying beyond this time must be registered, and extra charges may apply.",
+            "question": "Can I Have A Visitor In My Room?"
+          }
+        ]
+      },
+      {
+        "title": "Service Apartments",
+        "items": [
+          {
+            "answer": "Ahuja Residences offers fully furnished studios, 1–5 BHK apartments, and select penthouses for both short and extended stays.",
+            "question": "What types of serviced apartments does Ahuja Residences offer?"
+          },
+          {
+            "answer": "Yes. Fully equipped kitchens, private workspaces, and essential amenities make the apartments suitable for stays of weeks or months.",
+            "question": "Are the serviced apartments suitable for long-term stays?"
+          },
+          {
+            "answer": "Yes, regular housekeeping is included. Additional services can also be arranged on request.",
+            "question": "Do the apartments come with housekeeping services?"
+          },
+          {
+            "answer": "Yes, secure on-site parking is available at most properties for both short and long-term stays.",
+            "question": "Is parking available for residents?"
+          }
+        ]
+      }
+    ],
+    "viewMore": "View More"
+  },
+  "blog": {
+    "overline": "Latest Blogs",
+    "title": "Explore Our Blog",
+    "ariaLabel": "Latest blog posts",
+    "posts": [
+      {
+        "slug": "host-your-next-big-event-at-banquet-halls-in-gurgaon",
+        "title": "Host Your Next Big Event at Banquet Halls in Gurgaon",
+        "excerpt": "The execution of an Annual General Meeting (AGM) or a high-level leadership summit leaves zero margin for operational error. Unlike typical social gatherings, corporate governance…"
+      },
+      {
+        "slug": "monsoon-escapes-discover-top-boutique-hotels-delhi",
+        "title": "Monsoon Escapes: Discover Top Boutique Hotels Delhi",
+        "excerpt": "The arrival of the monsoon across the National Capital Region brings a welcome relief from the brutal summer heat, but it also introduces its own…"
+      },
+      {
+        "slug": "indoor-wedding-planning-the-benefits-of-a-managed-conference-hall-in-gurgaon",
+        "title": "Indoor Wedding Planning: The Benefits of a Managed Conference Hall in Gurgaon",
+        "excerpt": "A monsoon wedding sounds incredibly romantic on paper. You imagine cool breezes, a light drizzle, and beautiful green backdrops. But anyone who has lived through…"
+      }
+    ],
+    "readMore": "Read More",
+    "viewMore": "View More"
+  },
+  "contact": {
+    "overline": "Contact Us",
+    "title": "Let’s Make Your Next Stay Effortless",
+    "description": "Whether you’re planning a business trip, looking for long-stay solutions, or exploring our serviced residences, our team is here to help. From booking the right room to guiding you through extended stays or customized housing, we ensure clarity at every step.",
+    "imageAlt": "Ahuja Residences courtyard seating",
+    "contactLabel": "Contact Us",
+    "expertLabel": "Need Help? Talk To An Expert"
   }
 }

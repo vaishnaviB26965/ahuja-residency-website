@@ -21,14 +21,28 @@ export default async function Home({ params }: HomeProps) {
   return (
     <main id="main-content">
       <HomeHero content={content.hero} />
-      <HomeIntroduction locale={locale} />
-      <HomeStayOverview />
-      <HomeStayFeatures />
-      <HomeProperties />
-      <HomeHospitalityServices />
-      <HomeFaqs />
-      <HomeBlog />
-      <ContactCta />
+      <HomeIntroduction
+        content={content.introduction}
+        locale={locale}
+        locationLabels={content.locationLabels}
+      />
+      <HomeStayOverview content={content.stayOverview} />
+      <HomeStayFeatures content={content.stayFeatures} />
+      <HomeProperties
+        content={content.properties}
+        locationLabels={content.locationLabels}
+      />
+      <HomeHospitalityServices content={content.hospitalityServices} />
+      <HomeFaqs content={content.faqs} />
+      <HomeBlog content={content.blog} locale={locale} />
+      <ContactCta
+        contactLabel={content.contact.contactLabel}
+        description={content.contact.description}
+        expertLabel={content.contact.expertLabel}
+        imageAlt={content.contact.imageAlt}
+        overline={content.contact.overline}
+        title={content.contact.title}
+      />
     </main>
   );
 }
