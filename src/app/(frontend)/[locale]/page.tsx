@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/locales";
+import { getHomeContent } from "@/content/home";
 import { ContactCta } from "./_components/ContactCta";
 import { HomeBlog } from "./_components/home/HomeBlog";
 import { HomeFaqs } from "./_components/home/HomeFaqs";
@@ -15,10 +16,11 @@ type HomeProps = {
 
 export default async function Home({ params }: HomeProps) {
   const { locale } = await params;
+  const content = getHomeContent(locale);
 
   return (
     <main id="main-content">
-      <HomeHero />
+      <HomeHero content={content.hero} />
       <HomeIntroduction locale={locale} />
       <HomeStayOverview />
       <HomeStayFeatures />

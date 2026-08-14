@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "slides": [
+      {
+        "description": "ビジネスに必要な設備と、仕事後のくつろぎを理想的なバランスで。",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/IMG-20220322-WA0013-5.webp",
+        "title": "ビジネストラベルを再定義"
+      },
+      {
+        "description": "利便性、快適さ、価値を追求した質の高い滞在を。",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/01/71434.jpg",
+        "title": "上質をスタンダードに"
+      },
+      {
+        "description": "最新設備を備えた高品質なサービスアパートメントで、ストレスのない暮らしを。",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/261A0965-2.webp",
+        "title": "我が家のようなホスピタリティを"
+      },
+      {
+        "description": "レジャーから出張まで、インド各地で洗練された新しい暮らし方・働き方をお届けします。",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/2M9A5747-copy-1-scaled.webp",
+        "title": "インドの滞在スタイルを変える"
+      }
+    ],
+    "pauseSlideshow": "ヒーロースライドショーを一時停止",
+    "playSlideshow": "ヒーロースライドショーを再生"
+  }
+}

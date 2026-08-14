@@ -139,9 +139,9 @@ content ownership, and booking-provider cooperation are confirmed.
   it as evidence that an unsubmitted enquiry was received.
 - [ ] Close the public-route parity gap. Build every local route referenced by the
   reconstructed header, homepage, footer, and indexed guest journeys—including
-  approved Blog detail routes. Decide the English/Japanese launch
-  scope: either build and editorially support `/ja/` with the required localized
-  routes, or hide the language selector until that work is approved. Keep production
+  approved Blog detail routes. Build and editorially support `/ja/` across every
+  retained local route, while keeping the language selector hidden until every
+  localized route passes the release audit. Keep production
   WordPress fallbacks prohibited and verify there are no hard 404s or homepage soft
   fallbacks. Refresh the production sitemap inventory before cutover and assign an
   explicit keep, replace, redirect, or retire outcome to the 32 indexed Web Stories,

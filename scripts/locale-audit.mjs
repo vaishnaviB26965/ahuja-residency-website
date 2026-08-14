@@ -1,5 +1,5 @@
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { readFile, readdir } from "node:fs/promises";
+import { dirname, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import {
@@ -114,8 +114,160 @@ export function auditMessages(
   return { errors, messageCount: sourcePaths.length };
 }
 
+const invariantContentFields = new Set([
+  "href",
+  "icon",
+  "image",
+  "slug",
+  "url",
+]);
+
+function contentType(value) {
+  if (Array.isArray(value)) {
+    return "array";
+  }
+
+  if (value === null) {
+    return "null";
+  }
+
+  return typeof value;
+}
+
+export function auditLocalizedContent(
+  source,
+  translation,
+  { sourceLocale = "en", translationLocale = "ja" } = {},
+) {
+  const errors = [];
+  let valueCount = 0;
+
+  function visit(sourceValue, translatedValue, path) {
+    const sourceValueType = contentType(sourceValue);
+    const translatedValueType = contentType(translatedValue);
+
+    if (sourceValueType !== translatedValueType) {
+      errors.push(
+        `${translationLocale}:${path} must be ${sourceValueType}, not ${translatedValueType}`,
+      );
+      return;
+    }
+
+    if (sourceValueType === "array") {
+      if (sourceValue.length !== translatedValue.length) {
+        errors.push(
+          `${translationLocale}:${path} must contain ${sourceValue.length} items, not ${translatedValue.length}`,
+        );
+      }
+
+      const comparableLength = Math.min(
+        sourceValue.length,
+        translatedValue.length,
+      );
+      for (let index = 0; index < comparableLength; index += 1) {
+        visit(sourceValue[index], translatedValue[index], `${path}[${index}]`);
+      }
+      return;
+    }
+
+    if (sourceValueType === "object") {
+      const sourceKeys = Object.keys(sourceValue).sort();
+      const translatedKeys = new Set(Object.keys(translatedValue));
+
+      for (const key of sourceKeys) {
+        const childPath = path ? `${path}.${key}` : key;
+        if (!translatedKeys.has(key)) {
+          errors.push(`${translationLocale}:${childPath} is missing`);
+          continue;
+        }
+        visit(sourceValue[key], translatedValue[key], childPath);
+      }
+
+      for (const key of [...translatedKeys].sort()) {
+        if (!(key in sourceValue)) {
+          const childPath = path ? `${path}.${key}` : key;
+          errors.push(
+            `${translationLocale}:${childPath} has no ${sourceLocale} counterpart`,
+          );
+        }
+      }
+      return;
+    }
+
+    valueCount += 1;
+
+    if (sourceValueType === "string") {
+      if (sourceValue.trim().length === 0) {
+        errors.push(`${sourceLocale}:${path} must not be blank`);
+      }
+      if (translatedValue.trim().length === 0) {
+        errors.push(`${translationLocale}:${path} must not be blank`);
+      }
+
+      const field = path.split(".").at(-1)?.replace(/\[\d+\]$/, "");
+      if (field && invariantContentFields.has(field) && sourceValue !== translatedValue) {
+        errors.push(`${translationLocale}:${path} must match the invariant English value`);
+      }
+      return;
+    }
+
+    if (sourceValue !== translatedValue) {
+      errors.push(`${translationLocale}:${path} must match the English value`);
+    }
+  }
+
+  visit(source, translation, "<root>");
+  return { errors, valueCount };
+}
+
 async function readJson(path) {
   return JSON.parse(await readFile(path, "utf8"));
+}
+
+async function listJsonFiles(directory) {
+  const files = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = resolve(directory, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await listJsonFiles(path)));
+    } else if (entry.isFile() && entry.name.endsWith(".json")) {
+      files.push(path);
+    }
+  }
+  return files;
+}
+
+async function auditContentFiles(contentRoot) {
+  const files = await listJsonFiles(contentRoot);
+  const localeFiles = files.filter((path) => /\/(en|ja)\.json$/.test(path));
+  const directories = new Set(localeFiles.map((path) => dirname(path)));
+  const errors = [];
+  let pairCount = 0;
+  let valueCount = 0;
+
+  for (const directory of [...directories].sort()) {
+    const englishPath = resolve(directory, "en.json");
+    const japanesePath = resolve(directory, "ja.json");
+    const englishExists = localeFiles.includes(englishPath);
+    const japaneseExists = localeFiles.includes(japanesePath);
+    const label = relative(contentRoot, directory) || "<root>";
+
+    if (!englishExists || !japaneseExists) {
+      errors.push(`${label} must contain both en.json and ja.json`);
+      continue;
+    }
+
+    const [english, japanese] = await Promise.all([
+      readJson(englishPath),
+      readJson(japanesePath),
+    ]);
+    const result = auditLocalizedContent(english, japanese);
+    errors.push(...result.errors.map((error) => `${label}:${error}`));
+    pairCount += 1;
+    valueCount += result.valueCount;
+  }
+
+  return { errors, pairCount, valueCount };
 }
 
 async function main() {
@@ -124,6 +276,8 @@ async function main() {
     readJson(resolve("messages/ja.json")),
   ]);
   const result = auditMessages(english, japanese);
+  const contentResult = await auditContentFiles(resolve("src/content"));
+  result.errors.push(...contentResult.errors);
 
   if (result.errors.length > 0) {
     console.error("Locale audit failed:");
@@ -135,7 +289,7 @@ async function main() {
   }
 
   console.log(
-    `Locale audit passed: ${result.messageCount} English/Japanese messages match.`,
+    `Locale audit passed: ${result.messageCount} messages and ${contentResult.valueCount} content values match across ${contentResult.pairCount} content pair.`,
   );
 }
 

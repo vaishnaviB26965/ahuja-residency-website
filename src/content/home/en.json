@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "slides": [
+      {
+        "description": "With the perfect mix of business-focused amenities and post-work unwinding.",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/IMG-20220322-WA0013-5.webp",
+        "title": "Redefining Business Travel"
+      },
+      {
+        "description": "With quality stays crafted for the utmost convenience, comfort, and value.",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/01/71434.jpg",
+        "title": "Making Luxury a Standard"
+      },
+      {
+        "description": "With high-spec serviced apartments equipped with the most modern fixtures for a fuss-free life.",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/261A0965-2.webp",
+        "title": "Extending Home-like Hospitality"
+      },
+      {
+        "description": "From leisure to business travelers, we’re enabling newer, refined ways of living & working around India.",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/2M9A5747-copy-1-scaled.webp",
+        "title": "Changing the way India stays"
+      }
+    ],
+    "pauseSlideshow": "Pause hero slideshow",
+    "playSlideshow": "Play hero slideshow"
+  }
+}

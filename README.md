@@ -30,6 +30,11 @@ This avoids shipping the multi-megabyte CJK webfont payload.
 `pnpm locale:audit` additionally rejects missing, extra, blank, malformed, or
 placeholder-incompatible fixed messages. It runs automatically before every build.
 
+Long code-owned page content lives in paired `src/content/<family>/en.json` and
+`ja.json` files. The same audit rejects changed structure, missing values, and
+changed invariant URLs or identifiers; runtime selection requires an explicit
+locale and has no fallback branch.
+
 `src/i18n/public-routes.txt` freezes every retained public route identity and its
 indexing or redirect policy. `pnpm route:audit` derives the same inventory from the
 App Router and current property, Blog, and News sources; builds fail if the reviewed

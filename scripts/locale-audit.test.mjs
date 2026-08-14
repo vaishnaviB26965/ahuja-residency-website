@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { auditMessages } from "./locale-audit.mjs";
+import { auditLocalizedContent, auditMessages } from "./locale-audit.mjs";
 
 test("accepts matching translated messages", () => {
   const result = auditMessages(
@@ -59,4 +59,42 @@ test("reports invalid or changed ICU messages", () => {
   assert.ok(
     invalid.errors.some((error) => error.includes("contains invalid ICU syntax")),
   );
+});
+
+test("accepts structurally matching localized content", () => {
+  const result = auditLocalizedContent(
+    {
+      hero: {
+        slides: [{ image: "https://example.com/hero.webp", title: "Welcome" }],
+      },
+    },
+    {
+      hero: {
+        slides: [
+          { image: "https://example.com/hero.webp", title: "ようこそ" },
+        ],
+      },
+    },
+  );
+
+  assert.deepEqual(result, { errors: [], valueCount: 2 });
+});
+
+test("rejects changed topology, blanks, and invariants", () => {
+  const result = auditLocalizedContent(
+    {
+      hero: {
+        slides: [{ image: "hero.webp", title: "Welcome" }],
+      },
+    },
+    {
+      hero: {
+        slides: [{ image: "translated.webp", title: " " }, { image: "extra" }],
+      },
+    },
+  );
+
+  assert.ok(result.errors.some((error) => error.includes("must contain 1 items")));
+  assert.ok(result.errors.some((error) => error.includes("must not be blank")));
+  assert.ok(result.errors.some((error) => error.includes("must match the invariant")));
 });
