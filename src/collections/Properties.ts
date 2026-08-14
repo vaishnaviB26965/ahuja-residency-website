@@ -60,6 +60,7 @@ export const Properties: CollectionConfig = {
       name: "name",
       type: "text",
       label: "Property name",
+      localized: true,
       required: true,
     },
     {
@@ -92,6 +93,7 @@ export const Properties: CollectionConfig = {
     {
       name: "city",
       type: "text",
+      localized: true,
       required: true,
     },
     {
@@ -102,6 +104,7 @@ export const Properties: CollectionConfig = {
           "A short introduction shown near the property name on the public page.",
       },
       label: "Short summary",
+      localized: true,
       maxLength: 320,
       required: true,
     },

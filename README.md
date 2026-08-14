@@ -19,6 +19,10 @@ The fixed property template chrome and booking/enquiry panel use the same audite
 dictionaries, including section labels, controls, form states, accessible names,
 and ICU-formatted values.
 
+Payload uses the same `en | ja` locale definition for editor-owned fields. Its
+global fallback is disabled, so a missing Japanese value stays missing instead of
+silently rendering English. Slugs and property types remain locale-invariant.
+
 English typography uses Jost and Marcellus. Japanese uses native Gothic and Mincho
 font stacks, preferring Noto when installed, plus strict Japanese line breaking.
 This avoids shipping the multi-megabyte CJK webfont payload.
