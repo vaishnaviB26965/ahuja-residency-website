@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import type { PropertyType } from "../../_data/propertyContent";
 
 const inputClassName =
@@ -12,30 +13,36 @@ export function PropertyEnquiryForm({
   propertyName: string;
   propertyType: PropertyType;
 }) {
+  const t = useTranslations("propertyAction");
   const idPrefix = `property-enquiry-${propertyType}`;
 
   return (
     <form
       aria-describedby={`${idPrefix}-status ${idPrefix}-notice`}
-      aria-label={`Enquiry for ${propertyName}`}
+      aria-label={t("enquiryLabel", { propertyName })}
       className="mt-6"
     >
       <p
         className="border-brand border-l-2 pl-4 text-sm leading-6 text-[#333]"
         id={`${idPrefix}-status`}
       >
-        Preview only—details are not sent or saved. Call{" "}
-        <a className="text-brand font-semibold underline" href="tel:+918899770770">
-          +91 8899770770
-        </a>{" "}
-        for help.
+        {t.rich("previewNotice", {
+          phone: (chunks) => (
+            <a
+              className="text-brand font-semibold underline"
+              href="tel:+918899770770"
+            >
+              {chunks}
+            </a>
+          ),
+        })}
       </p>
 
       <fieldset className="mt-6 space-y-5 border-0 p-0" disabled>
         <TextField
           autoComplete="name"
           id={`${idPrefix}-name`}
-          label="Full name"
+          label={t("fullName")}
           maxLength={100}
           name="fullName"
           required
@@ -43,7 +50,7 @@ export function PropertyEnquiryForm({
         <TextField
           autoComplete="email"
           id={`${idPrefix}-email`}
-          label="Email address"
+          label={t("emailAddress")}
           maxLength={254}
           name="email"
           required
@@ -53,7 +60,7 @@ export function PropertyEnquiryForm({
           autoComplete="tel"
           id={`${idPrefix}-phone`}
           inputMode="tel"
-          label="Phone number"
+          label={t("phoneNumber")}
           maxLength={20}
           name="phone"
           pattern="[0-9+() .-]{7,20}"
@@ -68,7 +75,7 @@ export function PropertyEnquiryForm({
         )}
 
         <label className={labelClassName} htmlFor={`${idPrefix}-message`}>
-          Message
+          {t("message")}
           <textarea
             className={`${inputClassName} min-h-28 resize-y py-3`}
             id={`${idPrefix}-message`}
@@ -83,31 +90,33 @@ export function PropertyEnquiryForm({
           disabled
           type="submit"
         >
-          Submit enquiry
+          {t("submitEnquiry")}
         </button>
       </fieldset>
 
       <p className="text-muted mt-4 text-xs leading-5" id={`${idPrefix}-notice`}>
-        An enquiry does not reserve a stay or guarantee price or availability.
+        {t("enquiryDisclaimer")}
       </p>
     </form>
   );
 }
 
 function HotelStayFields({ idPrefix }: { idPrefix: string }) {
+  const t = useTranslations("propertyAction");
+
   return (
     <>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <TextField
           id={`${idPrefix}-check-in`}
-          label="Check-in date"
+          label={t("checkInDate")}
           name="checkIn"
           required
           type="date"
         />
         <TextField
           id={`${idPrefix}-check-out`}
-          label="Check-out date"
+          label={t("checkOutDate")}
           name="checkOut"
           required
           type="date"
@@ -117,7 +126,7 @@ function HotelStayFields({ idPrefix }: { idPrefix: string }) {
         <TextField
           defaultValue={1}
           id={`${idPrefix}-adults`}
-          label="Adults"
+          label={t("adults")}
           min={1}
           name="adults"
           required
@@ -127,7 +136,7 @@ function HotelStayFields({ idPrefix }: { idPrefix: string }) {
         <TextField
           defaultValue={0}
           id={`${idPrefix}-children`}
-          label="Children"
+          label={t("children")}
           min={0}
           name="children"
           required
@@ -140,17 +149,19 @@ function HotelStayFields({ idPrefix }: { idPrefix: string }) {
 }
 
 function ApartmentStayFields({ idPrefix }: { idPrefix: string }) {
+  const t = useTranslations("propertyAction");
+
   return (
     <>
       <TextField
         id={`${idPrefix}-move-in`}
-        label="Preferred move-in date"
+        label={t("preferredMoveInDate")}
         name="moveIn"
         required
         type="date"
       />
       <label className={labelClassName} htmlFor={`${idPrefix}-duration`}>
-        Expected stay length
+        {t("expectedStayLength")}
         <select
           className={`${inputClassName} appearance-none`}
           defaultValue=""
@@ -158,16 +169,16 @@ function ApartmentStayFields({ idPrefix }: { idPrefix: string }) {
           name="duration"
           required
         >
-          <option value="">Select stay length</option>
+          <option value="">{t("selectStayLength")}</option>
           {Array.from({ length: 12 }, (_, index) => {
             const months = index + 1;
             return (
               <option key={months} value={`${months}-month`}>
-                {months} {months === 1 ? "month" : "months"}
+                {t("monthCount", { count: months })}
               </option>
             );
           })}
-          <option value="12-plus-months">12+ months</option>
+          <option value="12-plus-months">{t("twelvePlusMonths")}</option>
         </select>
       </label>
     </>

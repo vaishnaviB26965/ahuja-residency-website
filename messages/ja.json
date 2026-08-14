@@ -54,5 +54,32 @@
     "socialLinkedIn": "Ahuja ResidencesのLinkedIn公式ページ",
     "address": "本社：AHUJA RESIDENCY Pvt.Ltd. 302A-304, Emaar MGF Palm Springs Plaza, Golf Course Road, Sector 54, Gurugram – 122002",
     "copyright": "© 2026 Ahuja Residency Pvt Ltd. 無断転載を禁じます。"
+  },
+  "propertyAction": {
+    "stayOptions": "{propertyName}の宿泊オプション",
+    "actions": "宿泊施設の操作",
+    "bookNow": "予約する",
+    "enquiry": "お問い合わせ",
+    "bookTitle": "宿泊を予約",
+    "bookingUnavailable": "現在、この画面では空室確認とオンライン予約をご利用いただけません。予約担当チームが最新の宿泊プランをご案内します。",
+    "contactReservations": "予約担当へ問い合わせる",
+    "enquiryTitle": "この宿泊施設について問い合わせる",
+    "enquiryLabel": "{propertyName}へのお問い合わせ",
+    "previewNotice": "このフォームはプレビュー用です。入力内容は送信・保存されません。サポートが必要な場合は<phone>+91 8899770770</phone>までお電話ください。",
+    "fullName": "お名前",
+    "emailAddress": "メールアドレス",
+    "phoneNumber": "電話番号",
+    "checkInDate": "チェックイン日",
+    "checkOutDate": "チェックアウト日",
+    "adults": "大人",
+    "children": "子ども",
+    "preferredMoveInDate": "入居希望日",
+    "expectedStayLength": "滞在予定期間",
+    "selectStayLength": "滞在期間を選択",
+    "monthCount": "{count, plural, one {#か月} other {#か月}}",
+    "twelvePlusMonths": "12か月以上",
+    "message": "メッセージ",
+    "submitEnquiry": "問い合わせを送信",
+    "enquiryDisclaimer": "お問い合わせを送信しても、宿泊予約は確定せず、料金や空室状況も保証されません。"
   }
 }

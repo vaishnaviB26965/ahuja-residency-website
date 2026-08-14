@@ -54,5 +54,32 @@
     "socialLinkedIn": "Ahuja Residences on LinkedIn",
     "address": "Corporate Office - AHUJA RESIDENCY Pvt.Ltd. 302A-304, Emaar MGF Palm Springs Plaza Golf Course Road, Sector 54, Gurugram – 122002",
     "copyright": "All Rights Reserved © Copyright 2026 Ahuja Residency Pvt Ltd"
+  },
+  "propertyAction": {
+    "stayOptions": "Stay options for {propertyName}",
+    "actions": "Property actions",
+    "bookNow": "Book Now",
+    "enquiry": "Enquiry",
+    "bookTitle": "Book Your Stay",
+    "bookingUnavailable": "Online availability and booking are not connected in this UI phase. Our reservations team can help with current stay options.",
+    "contactReservations": "Contact Reservations",
+    "enquiryTitle": "Enquire About This Property",
+    "enquiryLabel": "Enquiry for {propertyName}",
+    "previewNotice": "Preview only—details are not sent or saved. Call <phone>+91 8899770770</phone> for help.",
+    "fullName": "Full name",
+    "emailAddress": "Email address",
+    "phoneNumber": "Phone number",
+    "checkInDate": "Check-in date",
+    "checkOutDate": "Check-out date",
+    "adults": "Adults",
+    "children": "Children",
+    "preferredMoveInDate": "Preferred move-in date",
+    "expectedStayLength": "Expected stay length",
+    "selectStayLength": "Select stay length",
+    "monthCount": "{count, plural, one {# month} other {# months}}",
+    "twelvePlusMonths": "12+ months",
+    "message": "Message",
+    "submitEnquiry": "Submit enquiry",
+    "enquiryDisclaimer": "An enquiry does not reserve a stay or guarantee price or availability."
   }
 }

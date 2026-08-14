@@ -1,6 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { PropertyType } from "../../_data/propertyContent";
 import { PropertyEnquiryForm } from "./PropertyEnquiryForm";
@@ -16,6 +17,7 @@ export function PropertyActionCard({
   propertyName: string;
   propertyType: PropertyType;
 }) {
+  const t = useTranslations("propertyAction");
   const bookingEnabled = actionMode === "booking";
   const [action, setAction] = useState<Action>(
     bookingEnabled ? "booking" : "enquiry",
@@ -23,17 +25,17 @@ export function PropertyActionCard({
 
   return (
     <aside
-      aria-label={`Stay options for ${propertyName}`}
+      aria-label={t("stayOptions", { propertyName })}
       className="lg:pt-10"
     >
       <div className="border-rule bg-surface overflow-hidden border shadow-[0_10px_35px_rgba(0,0,0,0.09)] lg:sticky lg:top-6">
-        <div aria-label="Property actions" className="grid grid-cols-2">
+        <div aria-label={t("actions")} className="grid grid-cols-2">
           {bookingEnabled ? (
             <ActionTab
               active={action === "booking"}
               onClick={() => setAction("booking")}
             >
-              Book Now
+              {t("bookNow")}
             </ActionTab>
           ) : null}
           <ActionTab
@@ -41,31 +43,30 @@ export function PropertyActionCard({
             fullWidth={!bookingEnabled}
             onClick={() => setAction("enquiry")}
           >
-            Enquiry
+            {t("enquiry")}
           </ActionTab>
         </div>
 
         {bookingEnabled ? (
           <div className={action === "booking" ? "p-6 sm:p-8" : "hidden"}>
             <h2 className="font-display text-brand text-3xl font-normal">
-              Book Your Stay
+              {t("bookTitle")}
             </h2>
             <p className="text-muted mt-5 leading-7">
-              Online availability and booking are not connected in this UI phase.
-              Our reservations team can help with current stay options.
+              {t("bookingUnavailable")}
             </p>
             <Link
               className="bg-brand mt-7 block rounded-full px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               href="/contact-us/"
             >
-              Contact Reservations
+              {t("contactReservations")}
             </Link>
           </div>
         ) : null}
 
         <div className={action === "enquiry" ? "p-6 sm:p-8" : "hidden"}>
           <h2 className="font-display text-brand text-3xl font-normal">
-            Enquire About This Property
+            {t("enquiryTitle")}
           </h2>
           <PropertyEnquiryForm
             propertyName={propertyName}

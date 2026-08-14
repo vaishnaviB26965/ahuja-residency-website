@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import {
   findProperty,
@@ -39,7 +41,7 @@ export function getPropertyMetadata(
   };
 }
 
-export function PropertyPage({
+export async function PropertyPage({
   slug,
   propertyType,
 }: {
@@ -51,6 +53,8 @@ export function PropertyPage({
   if (!property) {
     notFound();
   }
+
+  const messages = await getMessages();
 
   return (
     <main id="main-content">
@@ -87,11 +91,15 @@ export function PropertyPage({
 
           <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,2.1fr)_minmax(373px,1fr)] lg:items-start lg:gap-10 lg:pr-10">
             <PropertyDetailContent property={property} />
-            <PropertyActionCard
-              actionMode={property.actionMode}
-              propertyName={property.name}
-              propertyType={property.propertyType}
-            />
+            <NextIntlClientProvider
+              messages={{ propertyAction: messages.propertyAction }}
+            >
+              <PropertyActionCard
+                actionMode={property.actionMode}
+                propertyName={property.name}
+                propertyType={property.propertyType}
+              />
+            </NextIntlClientProvider>
           </div>
         </div>
       </div>
