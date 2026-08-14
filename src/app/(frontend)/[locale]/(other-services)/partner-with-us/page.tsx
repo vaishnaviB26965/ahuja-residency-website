@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import type { Locale } from "@/i18n/locales";
 import { ProfileCard } from "../../about-us/_components/ProfileCard";
 import { ContactCta } from "../../_components/ContactCta";
 import { primaryLinkClassName } from "../../_components/linkStyles";
@@ -115,13 +116,20 @@ const leaders = [
   },
 ] as const;
 
-export default function PartnerWithUsPage() {
+export default async function PartnerWithUsPage({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}) {
+  const { locale } = await params;
+
   return (
     <main id="main-content">
       <ServiceHero title="Partner With Us" />
 
       <ServiceLead
         label="Ahuja Residences"
+        locale={locale}
         title="India’s Trusted Name in Thoughtful Stays"
         variant="partner"
       >

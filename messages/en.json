@@ -106,5 +106,20 @@
     "message": "Message",
     "submitEnquiry": "Submit enquiry",
     "enquiryDisclaimer": "An enquiry does not reserve a stay or guarantee price or availability."
+  },
+  "serviceEnquiry": {
+    "ariaLabel": "Service enquiry",
+    "fullName": "Full Name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "Email ID",
+    "phone": "Contact Number",
+    "service": "Service",
+    "services": "Services",
+    "hotel": "Hotel",
+    "suites": "Suites",
+    "apartment": "Apartment",
+    "message": "Message",
+    "submit": "Submit",
+    "routingNotice": "Online submission is not connected yet, so no details were sent. Please call <phone>+91 8899770770</phone>."
   }
 }

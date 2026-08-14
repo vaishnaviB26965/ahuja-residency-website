@@ -43,6 +43,46 @@ test("reports blank values", () => {
   assert.ok(result.errors.includes("ja:navigation.home must not be blank"));
 });
 
+test("rejects untranslated and English-only messages", () => {
+  const result = auditMessages(
+    { labels: { copied: "Submit", rewritten: "Managed Housing" } },
+    { labels: { copied: "Submit", rewritten: "Corporate Housing" } },
+  );
+
+  assert.ok(
+    result.errors.includes(
+      "ja:labels.copied must be translated or explicitly allowlisted",
+    ),
+  );
+  assert.ok(
+    result.errors.includes(
+      "ja:labels.rewritten contains unapproved English-only text",
+    ),
+  );
+});
+
+test("accepts approved invariant messages", () => {
+  const result = auditMessages(
+    { site: { name: "Ahuja Residences" } },
+    { site: { name: "Ahuja Residences" } },
+  );
+
+  assert.deepEqual(result, { errors: [], messageCount: 1 });
+});
+
+test("rejects replacing one approved invariant with another", () => {
+  const result = auditMessages(
+    { site: { name: "Ahuja Rentals" } },
+    { site: { name: "Ahuja Residences" } },
+  );
+
+  assert.ok(
+    result.errors.includes(
+      "ja:site.name contains unapproved English-only text",
+    ),
+  );
+});
+
 test("reports invalid or changed ICU messages", () => {
   const changed = auditMessages(
     { navigation: { greeting: "Hello {name}" } },
@@ -108,6 +148,24 @@ test("rejects changed invariant identifiers", () => {
   assert.ok(
     result.errors.includes(
       "ja:<root>.item.id must match the invariant English value",
+    ),
+  );
+});
+
+test("rejects untranslated and English-only content", () => {
+  const result = auditLocalizedContent(
+    { copied: "Managed Housing", rewritten: "Managed Housing" },
+    { copied: "Managed Housing", rewritten: "Corporate Housing" },
+  );
+
+  assert.ok(
+    result.errors.includes(
+      "ja:<root>.copied must be translated or explicitly allowlisted",
+    ),
+  );
+  assert.ok(
+    result.errors.includes(
+      "ja:<root>.rewritten contains unapproved English-only text",
     ),
   );
 });

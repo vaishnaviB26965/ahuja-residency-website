@@ -28,7 +28,9 @@ font stacks, preferring Noto when installed, plus strict Japanese line breaking.
 This avoids shipping the multi-megabyte CJK webfont payload.
 
 `pnpm locale:audit` additionally rejects missing, extra, blank, malformed, or
-placeholder-incompatible fixed messages. It runs automatically before every build.
+placeholder-incompatible fixed messages, plus untranslated or English-only values
+outside the explicit invariant allowlist. It runs automatically before every
+build.
 
 Long code-owned page content lives in paired `src/content/<family>/en.json` and
 `ja.json` files. The same audit rejects changed structure, missing values, and

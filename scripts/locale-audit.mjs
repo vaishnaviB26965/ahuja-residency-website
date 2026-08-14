@@ -47,6 +47,38 @@ function parseMessage(message, locale, path) {
   }
 }
 
+const approvedInvariantTextValues = new Set([
+  "Ahuja Rentals",
+  "Ahuja Residences",
+  "LimeProp Care",
+  "Yuhi Hospitality",
+]);
+
+const japaneseScriptPattern =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const latinLetterPattern = /[A-Za-z]/;
+
+function auditJapaneseText(sourceValue, translatedValue, allowInvariant = false) {
+  if (
+    allowInvariant ||
+    (sourceValue === translatedValue &&
+      approvedInvariantTextValues.has(sourceValue))
+  ) {
+    return;
+  }
+
+  if (sourceValue === translatedValue) {
+    return "must be translated or explicitly allowlisted";
+  }
+
+  if (
+    latinLetterPattern.test(translatedValue) &&
+    !japaneseScriptPattern.test(translatedValue)
+  ) {
+    return "contains unapproved English-only text";
+  }
+}
+
 export function auditMessages(
   source,
   translation,
@@ -86,6 +118,14 @@ export function auditMessages(
       errors.push(`${translationLocale}:${path} must not be blank`);
     }
 
+    const japaneseTextError = auditJapaneseText(
+      sourceMessage,
+      translatedMessage,
+    );
+    if (japaneseTextError) {
+      errors.push(`${translationLocale}:${path} ${japaneseTextError}`);
+    }
+
     const sourceAst = parseMessage(sourceMessage, sourceLocale, path);
     const translationAst = parseMessage(
       translatedMessage,
@@ -115,10 +155,15 @@ export function auditMessages(
 }
 
 const invariantContentFields = new Set([
+  "brandName",
+  "email",
   "href",
   "id",
   "icon",
   "image",
+  "linkedin",
+  "name",
+  "phone",
   "slug",
   "url",
 ]);
@@ -227,8 +272,20 @@ export function auditLocalizedContent(
       }
 
       const field = path.split(".").at(-1)?.replace(/\[\d+\]$/, "");
-      if (field && invariantContentFields.has(field) && sourceValue !== translatedValue) {
+      const invariantField = Boolean(
+        field && invariantContentFields.has(field),
+      );
+      if (invariantField && sourceValue !== translatedValue) {
         errors.push(`${translationLocale}:${path} must match the invariant English value`);
+      }
+
+      const japaneseTextError = auditJapaneseText(
+        sourceValue,
+        translatedValue,
+        invariantField,
+      );
+      if (japaneseTextError) {
+        errors.push(`${translationLocale}:${path} ${japaneseTextError}`);
       }
       return;
     }

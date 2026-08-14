@@ -1,18 +1,23 @@
 import type { ReactNode } from "react";
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/locales";
 import { ServiceEnquiryForm } from "./ServiceEnquiryForm";
 
-export function ServiceLead({
+export async function ServiceLead({
   children,
   label,
+  locale,
   title,
   variant,
 }: {
   children: ReactNode;
   label: string;
+  locale: Locale;
   title: string;
   variant: "managed" | "partner";
 }) {
   const managed = variant === "managed";
+  const t = await getTranslations({ locale, namespace: "serviceEnquiry" });
 
   return (
     <>
@@ -56,7 +61,30 @@ export function ServiceLead({
             {children}
           </div>
         </div>
-        <ServiceEnquiryForm compact={managed} />
+        <ServiceEnquiryForm
+          compact={managed}
+          content={{
+            apartment: t("apartment"),
+            ariaLabel: t("ariaLabel"),
+            emailLabel: t("emailLabel"),
+            emailPlaceholder: t("emailPlaceholder"),
+            fullName: t("fullName"),
+            hotel: t("hotel"),
+            message: t("message"),
+            phone: t("phone"),
+            routingNotice: t.rich("routingNotice", {
+              phone: (chunks) => (
+                <a className="text-brand underline" href="tel:+918899770770">
+                  {chunks}
+                </a>
+              ),
+            }),
+            service: t("service"),
+            services: t("services"),
+            submit: t("submit"),
+            suites: t("suites"),
+          }}
+        />
       </section>
     </>
   );

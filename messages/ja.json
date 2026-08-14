@@ -106,5 +106,20 @@
     "message": "メッセージ",
     "submitEnquiry": "問い合わせを送信",
     "enquiryDisclaimer": "お問い合わせを送信しても、宿泊予約は確定せず、料金や空室状況も保証されません。"
+  },
+  "serviceEnquiry": {
+    "ariaLabel": "サービスに関するお問い合わせ",
+    "fullName": "お名前",
+    "emailLabel": "メールアドレス",
+    "emailPlaceholder": "メールアドレス",
+    "phone": "電話番号",
+    "service": "サービス",
+    "services": "サービスを選択",
+    "hotel": "ホテル",
+    "suites": "スイート",
+    "apartment": "アパートメント",
+    "message": "メッセージ",
+    "submit": "送信",
+    "routingNotice": "オンライン送信は現在ご利用いただけないため、入力内容は送信されていません。お問い合わせは<phone>+91 8899770770</phone>へお電話ください。"
   }
 }

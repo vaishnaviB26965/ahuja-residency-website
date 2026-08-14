@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "title": "Managed Housing | Ahuja Residences",
+    "description": "Fully managed, company-dedicated housing for corporate teams, business travellers, and long-term assignments across India."
+  },
+  "hero": {
+    "title": "Managed Housing"
+  },
+  "lead": {
+    "label": "Managed Housing",
+    "title": "Managed Housing, Perfected",
+    "heading": "Efficient Housing Solutions for Your Business & Team",
+    "paragraphs": [
+      "Ahuja Residences specializes in fully managed, dedicated guest houses for companies designed to meet the needs of corporate teams and business travelers. These properties are exclusively operated for individual organizations, with no shared occupancy by other companies or guests.",
+      "From daily operations to upkeep and hospitality, every aspect is managed end-to-end to ensure consistency, privacy, and comfort for the assigned teams."
+    ]
+  },
+  "features": {
+    "customized": {
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/WhatsApp-Image-2024-07-12-at-12.05.14.jpeg",
+      "imageAlt": "Comfortable shared lounge in a managed Ahuja residence",
+      "overline": "Customized Housing",
+      "title": "Built for Your Team’s Comfort and Productivity",
+      "paragraphs": [
+        "Ahuja Residences goes beyond just providing accommodation—we ensure your employees feel at home with the highest standards of service. We take care of everything, from fully setting up company-dedicated residences to ensuring ongoing management with 24/7 support.",
+        "With Ahuja Residences, you can rest assured that your team’s housing is hassle-free, secure, and perfectly suited to their comfort and productivity."
+      ]
+    },
+    "duration": {
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-1.9-scaled.webp",
+      "imageAlt": "Conference room prepared for a corporate team",
+      "overline": "Short-Term or Long-Term",
+      "title": "We’ve Got Your Corporate Housing Covered",
+      "paragraphs": [
+        "We understand that your employees need more than just a place to stay. Our managed housing options are carefully customized to fit your specific needs.",
+        "Our properties are perfectly furnished with modern amenities, including fast Wi-Fi, kitchenettes, and workspaces. From ensuring smooth check-ins to handling maintenance requests, Ahuja Residences offers comprehensive service management."
+      ]
+    }
+  },
+  "contact": {
+    "overline": "Contact Us",
+    "title": "Let Us Take the Hassle Out",
+    "description": "Whether you’re planning a business trip, a long-term stay, or an event with us, we’re here to make it effortless. From bookings to personalized support—expect clarity, comfort, and complete care at every step.",
+    "imageAlt": "Ahuja Residences courtyard seating",
+    "contactLabel": "Contact Us",
+    "expertLabel": "Need Help? Talk To An Expert"
+  }
+}
