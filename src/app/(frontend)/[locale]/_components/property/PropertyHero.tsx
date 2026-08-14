@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import type { PropertyImage } from "../../_data/propertyContent";
 
@@ -13,6 +14,7 @@ export function PropertyHero({
   images: PropertyImage[];
   title: string;
 }) {
+  const t = useTranslations("propertyTemplate");
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -44,12 +46,19 @@ export function PropertyHero({
 
   const image = images[activeSlide];
   const imageAlt = image
-    ? getHeroImageAlt(image.alt, title, activeSlide, images.length)
+    ? getHeroImageAlt(
+        image.alt,
+        t("heroImageAlt", {
+          index: activeSlide + 1,
+          propertyName: title,
+          total: images.length,
+        }),
+      )
     : "";
 
   return (
     <section
-      aria-label={`${title} image gallery`}
+      aria-label={t("gallery", { propertyName: title })}
       aria-live="off"
       className="bg-brand relative isolate h-[325px] overflow-hidden nav:h-[700px]"
     >
@@ -69,11 +78,11 @@ export function PropertyHero({
           <p
             className="mr-1 rounded-full bg-black/45 px-3 py-2 text-xs tabular-nums text-white"
           >
-            <span className="sr-only">Image </span>
+            <span className="sr-only">{t("imageNumber")} </span>
             {activeSlide + 1} / {images.length}
           </p>
           <SlideButton
-            label="Show previous property image"
+            label={t("previousImage")}
             onClick={() =>
               setActiveSlide(
                 (current) => (current - 1 + images.length) % images.length,
@@ -83,7 +92,7 @@ export function PropertyHero({
             <ArrowIcon direction="left" />
           </SlideButton>
           <SlideButton
-            label={playing ? "Pause property slideshow" : "Play property slideshow"}
+            label={playing ? t("pauseSlideshow") : t("playSlideshow")}
             onClick={() => {
               if (reduceMotion) {
                 setReduceMotion(false);
@@ -97,7 +106,7 @@ export function PropertyHero({
             {playing ? <PauseIcon /> : <PlayIcon />}
           </SlideButton>
           <SlideButton
-            label="Show next property image"
+            label={t("nextImage")}
             onClick={() =>
               setActiveSlide((current) => (current + 1) % images.length)
             }
@@ -112,9 +121,7 @@ export function PropertyHero({
 
 function getHeroImageAlt(
   sourceAlt: string,
-  title: string,
-  index: number,
-  total: number,
+  fallback: string,
 ) {
   const normalized = sourceAlt.trim();
   const fileLike =
@@ -123,9 +130,7 @@ function getHeroImageAlt(
       normalized,
     );
 
-  return fileLike
-    ? `${title} property image ${index + 1} of ${total}`
-    : normalized;
+  return fileLike ? fallback : normalized;
 }
 
 function SlideButton({

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 type Testimonial = {
@@ -13,6 +14,7 @@ export function PropertyTestimonials({
 }: {
   testimonials: Testimonial[];
 }) {
+  const t = useTranslations("propertyTemplate");
   const [activeIndex, setActiveIndex] = useState(0);
   const testimonial = testimonials[activeIndex];
 
@@ -32,7 +34,7 @@ export function PropertyTestimonials({
         className="font-display text-[#043955] text-[30px] leading-9 font-normal capitalize"
         id="property-testimonials-title"
       >
-        Testimonials
+        {t("testimonials")}
       </h2>
       <figure
         aria-live="polite"
@@ -42,7 +44,7 @@ export function PropertyTestimonials({
           “{testimonial.quote}”
         </blockquote>
         <div
-          aria-label={`${rating} out of 5 stars`}
+          aria-label={t("rating", { rating })}
           className="mt-5 flex justify-center gap-1 text-xl text-[#f5a623]"
           role="img"
         >
@@ -61,7 +63,7 @@ export function PropertyTestimonials({
       {testimonials.length > 1 ? (
         <div className="mt-5 flex items-center justify-center gap-4">
           <TestimonialButton
-            label="Show previous testimonial"
+            label={t("previousTestimonial")}
             onClick={() =>
               setActiveIndex((current) =>
                 current === 0 ? testimonials.length - 1 : current - 1,
@@ -74,7 +76,7 @@ export function PropertyTestimonials({
             {activeIndex + 1} / {testimonials.length}
           </p>
           <TestimonialButton
-            label="Show next testimonial"
+            label={t("nextTestimonial")}
             onClick={() =>
               setActiveIndex((current) => (current + 1) % testimonials.length)
             }

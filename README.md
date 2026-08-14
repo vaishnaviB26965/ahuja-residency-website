@@ -15,8 +15,9 @@ Fixed interface copy is stored in exact-shape `messages/en.json` and
 header and footer use those dictionaries, but the language selector remains absent
 while Japanese routes are unreleased.
 
-The property booking and enquiry panel uses the same audited dictionaries, including
-form labels, accessible names, disabled-state guidance, and ICU-formatted values.
+The fixed property template chrome and booking/enquiry panel use the same audited
+dictionaries, including section labels, controls, form states, accessible names,
+and ICU-formatted values.
 
 English typography uses Jost and Marcellus. Japanese uses native Gothic and Mincho
 font stacks, preferring Noto when installed, plus strict Japanese line breaking.

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 import type {
   PropertyContent,
   PropertyDetailBlock,
@@ -9,11 +10,12 @@ import { PropertyTestimonials } from "./PropertyTestimonials";
 const fileLikeImageAltPattern =
   /\.(jpe?g|png|webp|svg)$|^(dsc|img|copy of|\d)[-_\s\d]/i;
 
-export function PropertyDetailContent({
+export async function PropertyDetailContent({
   property,
 }: {
   property: PropertyContent;
 }) {
+  const t = await getTranslations("propertyTemplate");
   const [primaryFeatureGroup, ...remainingFeatureGroups] =
     property.featureGroups;
 
@@ -24,7 +26,7 @@ export function PropertyDetailContent({
       ) : null}
 
       {property.roomTypes.length > 0 ? (
-        <PropertySection id="room-types" title="Room Type">
+        <PropertySection id="room-types" title={t("roomType")}>
           <div className="space-y-14">
             {property.roomTypes.map((room, roomIndex) => (
               <article key={`${room.name}-${roomIndex}`}>
@@ -45,8 +47,13 @@ export function PropertyDetailContent({
                 ) : null}
                 {room.images.length > 0 ? (
                   <ImageRow
+                    fallbackAlts={room.images.map((_, imageIndex) =>
+                      t("contentImageAlt", {
+                        index: imageIndex + 1,
+                        title: `${property.name} ${room.name}`,
+                      }),
+                    )}
                     images={room.images}
-                    title={`${property.name} ${room.name}`}
                   />
                 ) : null}
               </article>
@@ -60,31 +67,31 @@ export function PropertyDetailContent({
       ))}
 
       {property.detailBlocks.length > 0 ? (
-        <PropertySection id="property-details" title="More Details About Property">
+        <PropertySection id="property-details" title={t("moreDetails")}>
           <PropertyDetails blocks={property.detailBlocks} />
         </PropertySection>
       ) : null}
 
       {property.mapEmbedUrl ? (
-        <PropertySection id="location-map" title="Location Map">
+        <PropertySection id="location-map" title={t("locationMap")}>
           <iframe
             allowFullScreen
             className="h-[420px] w-full border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             src={property.mapEmbedUrl}
-            title={`Map showing ${property.name}`}
+            title={t("mapTitle", { propertyName: property.name })}
           />
         </PropertySection>
       ) : null}
 
       {property.surroundings.length > 0 ? (
-        <PropertySection id="surroundings" title="Surroundings">
+        <PropertySection id="surroundings" title={t("surroundings")}>
           <div className="grid gap-10 sm:grid-cols-2">
             {property.surroundings.map((group, groupIndex) => (
               <section key={`${group.heading}-${groupIndex}`}>
                 <h3 className="font-display text-brand text-2xl font-normal">
-                  {group.heading || "Nearby"}
+                  {group.heading || t("nearby")}
                 </h3>
                 <dl className="mt-4 divide-y divide-rule">
                   {group.items.map((item, itemIndex) => (
@@ -106,7 +113,7 @@ export function PropertyDetailContent({
       ) : null}
 
       {property.floorPlans.length > 0 ? (
-        <PropertySection id="floor-plans" title="Floor Plans">
+        <PropertySection id="floor-plans" title={t("floorPlans")}>
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {property.floorPlans.map((plan, planIndex) => (
               <article
@@ -115,7 +122,10 @@ export function PropertyDetailContent({
               >
                 <div className="relative aspect-[4/3] bg-white">
                   <Image
-                    alt={`${property.name} ${plan.name} floor plan`}
+                    alt={t("floorPlanAlt", {
+                      planName: plan.name,
+                      propertyName: property.name,
+                    })}
                     className="object-contain p-3"
                     fill
                     sizes="(min-width: 1280px) 22vw, (min-width: 640px) 35vw, calc(100vw - 40px)"
@@ -135,7 +145,7 @@ export function PropertyDetailContent({
       ) : null}
 
       {property.faqs.length > 0 ? (
-        <PropertySection id="property-faqs" title="FAQ's">
+        <PropertySection id="property-faqs" title={t("faqs")}>
           <div className="border-rule border-t">
             {property.faqs.map((faq, faqIndex) => (
               <details
@@ -227,7 +237,13 @@ function PropertySection({
   );
 }
 
-function ImageRow({ images, title }: { images: PropertyImage[]; title: string }) {
+function ImageRow({
+  fallbackAlts,
+  images,
+}: {
+  fallbackAlts: string[];
+  images: PropertyImage[];
+}) {
   return (
     <div className="mt-7 grid gap-3 sm:grid-cols-3">
       {images.map((image, imageIndex) => (
@@ -236,7 +252,7 @@ function ImageRow({ images, title }: { images: PropertyImage[]; title: string })
           key={`${image.url}-${imageIndex}`}
         >
           <Image
-            alt={getImageAlt(image.alt, `${title} image ${imageIndex + 1}`)}
+            alt={getImageAlt(image.alt, fallbackAlts[imageIndex] ?? "")}
             className="object-cover"
             fill
             sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, calc(100vw - 40px)"
