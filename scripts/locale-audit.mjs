@@ -69,10 +69,12 @@ function messageLiteralText(elements) {
 const approvedInvariantTextValues = new Set([
   "Ahuja Rentals",
   "Ahuja Residences",
+  "AIR by Ahuja Residences",
   "Ahuja Residences GCR",
   "Ahuja Residency Mayfield Garden",
   "AR Suites Sohna Road",
   "AR Suites Jewels Royale",
+  "AR Suites KLJ Square",
   "Cafe Breeze",
   "HAYs AIR",
   "HAYs AIR by Ahuja Residences",
