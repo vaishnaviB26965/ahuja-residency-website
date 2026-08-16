@@ -139,6 +139,7 @@ const approvedJapaneseLatinTerms = [
   "HAYs AIR",
   "Hotelogix",
   "TripAdvisor",
+  "Booking.com",
   "Google",
   "Wi-Fi",
   "B.Com",
