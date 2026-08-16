@@ -74,6 +74,7 @@ const approvedInvariantTextValues = new Set([
   "AR Suites Jewels Royale",
   "Cafe Breeze",
   "HAYs AIR",
+  "HAYs AIR by Ahuja Residences",
   "LimeProp Care",
   "Yuhi Hospitality",
 ]);
@@ -140,6 +141,7 @@ const approvedJapaneseLatinTerms = [
   "YouTube",
   "Cafe Breeze",
   "HAYs AIR",
+  "HAYs AIR by Ahuja Residences",
   "AIR",
   "AIR – Conscious Living by Ahuja Residences",
   "Breathe Easy",
