@@ -151,8 +151,8 @@ content ownership, and booking-provider cooperation are confirmed.
   no-fallback content pairs now cover the shell, home, About, Managed Housing, Partner
   With Us, Hospitality Services, Asagao, Café Breeze, Food & Beverages, Meetings,
   Banquets, Restaurants & Banquets, the Gurugram, New Delhi, and Pune event pages,
-  Contact Us, Thank You, Booking Confirmation, and the Whistleblower Policy. The
-  Careers route is a language-neutral external handoff with no local copy;
+  Contact Us, Thank You, Booking Confirmation, the Whistleblower Policy, and FAQs.
+  The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
   options, and temporary production media URLs in `hotels/` and
@@ -185,12 +185,16 @@ content ownership, and booking-provider cooperation are confirmed.
   After UI parity is approved, add the production-domain metadata base and normalize
   every property canonical and Open Graph URL to its final non-redirecting route as
   part of the indexed-URL migration review.
-- [ ] Replace the hardcoded Resources content in `blogs/data.ts`, `faqs/data.ts`,
-  `our-gallery/data.ts`, and `testimonials/page.tsx`, plus the Whistleblower Policy
-  copy, with the approved Payload Post, News, Gallery, FAQ, Testimonial, and standard
-  page records. Obtain responsible legal and Japanese-language review of the paired
-  Whistleblower Policy before release. Keep these models structured and
-  editor-readable; do not introduce a generic page builder.
+- [ ] Replace the hardcoded Resources content in `blogs/data.ts`,
+  `our-gallery/data.ts`, and `testimonials/page.tsx`, plus the audited paired FAQ
+  content in `src/content/faqs/` and Whistleblower Policy copy, with the approved
+  Payload Post, News, Gallery, FAQ, Testimonial, and standard page records. Obtain
+  responsible legal and Japanese-language review of the paired Whistleblower Policy
+  before release. Verify the FAQ snapshot's booking, account, credit-card, visitor,
+  pet, tax-invoice, and cancellation claims against the certified provider and
+  approved operating policies, and correct its legacy English copy errors before
+  release. Keep these models structured and editor-readable; do not introduce a
+  generic page builder.
 - [x] Capture the 49 production Blog posts as a safe structured frontend snapshot,
   build all six archive pages and 49 local detail routes, and preserve the existing
   Blog URL paths. Evidence and normalization boundaries are recorded in

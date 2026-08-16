@@ -251,11 +251,11 @@ test("rejects changed content tokens", () => {
   const result = auditLocalizedContent(
     {
       description:
-        "Call +91 1234, email stays@example.com, or visit https://example.com/{slug}.",
+        "Call +91 1234, email stays@example.com, visit https://example.com/{slug}, or see www.example.com.",
     },
     {
       description:
-        "+91 5678に電話するか、info@example.comまたはhttps://example.jp/{path}をご利用ください。",
+        "+91 5678に電話するか、info@example.com、https://example.jp/{path}、またはwww.example.jpをご利用ください。",
     },
   );
 
@@ -263,6 +263,7 @@ test("rejects changed content tokens", () => {
     "placeholders",
     "URLs",
     "email addresses",
+    "domains",
     "numbers",
   ]) {
     assert.ok(result.errors.some((error) => error.includes(tokenType)));

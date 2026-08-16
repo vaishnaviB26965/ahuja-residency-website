@@ -12,6 +12,7 @@ const localizedSourceRoots = [
   "src/app/(frontend)/[locale]/booking-confirmation",
   "src/app/(frontend)/[locale]/careers",
   "src/app/(frontend)/[locale]/contact-us",
+  "src/app/(frontend)/[locale]/faqs",
   "src/app/(frontend)/[locale]/thank-you",
   "src/app/(frontend)/[locale]/whistleblower-policy",
 ];

@@ -163,6 +163,7 @@ const ignoredJapaneseLatinPatterns = [
   /\{[^{}]+\}/g,
   /https?:\/\/[^\s<>\"]+/g,
   /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,
+  /\bwww\.[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+\b/gi,
   /(?<![A-Za-z])\d+[A-Z](?![A-Za-z])/g,
 ];
 
@@ -369,6 +370,7 @@ const protectedContentTokens = [
   ["placeholders", /\{[^{}]+\}/g],
   ["URLs", /https?:\/\/[^\s<>\"]+/g],
   ["email addresses", /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi],
+  ["domains", /\bwww\.[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+\b/gi],
   ["numbers", /\d+(?:[.,:]\d+)*/g],
 ];
 
