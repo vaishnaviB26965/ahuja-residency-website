@@ -105,6 +105,8 @@ const approvedJapaneseLatinTerms = [
   "Lime Services",
   "Yuhi Hospitality",
   "The Belaire",
+  "The Crest",
+  "The Metrozone",
   "Shri Ram College of Commerce",
   "London School of Economics",
   "Harvard Business School",
