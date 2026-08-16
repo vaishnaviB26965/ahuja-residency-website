@@ -4,7 +4,11 @@ import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { PostContent } from "../_components/PostContent";
-import { blogPosts, getBlogPost } from "../data";
+import {
+  blogArticleSlugs,
+  getBlogArticle,
+  getBlogArticles,
+} from "../data";
 import { NewsPostDetail } from "../news/_components/NewsPostDetail";
 import { getNewsPost, newsPostSlugs } from "../news/data";
 
@@ -16,14 +20,14 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return [
-    ...blogPosts.map((post) => post.slug),
+    ...blogArticleSlugs,
     ...newsPostSlugs,
   ].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const post = getBlogPost(slug) ?? getNewsPost(locale, slug);
+  const post = getBlogArticle(locale, slug) ?? getNewsPost(locale, slug);
   if (!post) return {};
 
   return {
@@ -42,13 +46,17 @@ export default async function PostPage({ params }: Props) {
   const newsPost = getNewsPost(locale, slug);
   if (newsPost) return <NewsPostDetail locale={locale} post={newsPost} />;
 
-  const post = getBlogPost(slug);
+  const post = getBlogArticle(locale, slug);
   if (!post) notFound();
 
-  const postIndex = blogPosts.findIndex((candidate) => candidate.slug === post.slug);
+  const blogArticles = getBlogArticles(locale);
+  const postIndex = blogArticles.findIndex(
+    (candidate) => candidate.slug === post.slug,
+  );
   const relatedPosts = Array.from(
     { length: 3 },
-    (_, index) => blogPosts[(postIndex + index + 1) % blogPosts.length],
+    (_, index) =>
+      blogArticles[(postIndex + index + 1) % blogArticles.length],
   );
 
   return (

@@ -67,6 +67,12 @@ alt text, share labels, related-post controls, and dates are locale-aware; slugs
 timestamps, author identifiers, media, and links are audited invariants. Internal
 article links preserve the active locale.
 
+The Blog homepage cards, listing, and all six pagination views share one paired
+`src/content/blog-previews/` list. A preview is a post identity, title, and excerpt;
+page numbers are derived views rather than stored content. Full Blog article bodies
+remain in the reconstruction snapshot while they are migrated in reviewed groups,
+and an unfinished Japanese article returns 404 instead of showing English.
+
 Files, components, types, and message groups use plain guest-facing terms such as
 `PropertyListings` and `PropertyCityFilter`. Avoid CMS and SEO jargon such as
 “archive” in code names unless the code truly implements that technical concept.

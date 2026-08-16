@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { HomeContent } from "@/content/home";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { blogPosts } from "../../blogs/data";
+import { getBlogPage } from "../../blogs/data";
 import { primaryLinkClassName } from "../linkStyles";
 import { SectionHeading } from "../SectionHeading";
 
@@ -13,26 +13,7 @@ export function HomeBlog({
   content: HomeContent["blog"];
   locale: Locale;
 }) {
-  const latestBlogPosts = content.posts.map((copy, index) => {
-    const source = blogPosts[index];
-
-    if (!source || source.slug !== copy.slug) {
-      throw new Error(
-        `Latest blog selection changed at position ${index + 1}; update both homepage locales before publishing.`,
-      );
-    }
-
-    if (
-      locale === "en" &&
-      (source.title !== copy.title || source.excerpt !== copy.excerpt)
-    ) {
-      throw new Error(
-        `English homepage blog copy is stale for ${source.slug}; update both homepage locales before publishing.`,
-      );
-    }
-
-    return { ...copy, image: source.image };
-  });
+  const latestBlogPosts = getBlogPage(1, locale).slice(0, 3);
 
   return (
     <section

@@ -253,23 +253,6 @@
     "overline": "最新ブログ",
     "title": "ブログを読む",
     "ariaLabel": "最新のブログ記事",
-    "posts": [
-      {
-        "slug": "host-your-next-big-event-at-banquet-halls-in-gurgaon",
-        "title": "グルガオンの宴会場で次の大型イベントを開催",
-        "excerpt": "年次株主総会（AGM）や経営幹部サミットの運営では、進行上のミスは許されません。一般的な懇親会とは異なり、企業統治に関わるイベントでは…"
-      },
-      {
-        "slug": "monsoon-escapes-discover-top-boutique-hotels-delhi",
-        "title": "モンスーンの旅：デリーのおすすめブティックホテル",
-        "excerpt": "首都圏にモンスーンが訪れると、厳しい夏の暑さが和らぐ一方で、この季節ならではの課題も生まれます…"
-      },
-      {
-        "slug": "indoor-wedding-planning-the-benefits-of-a-managed-conference-hall-in-gurgaon",
-        "title": "屋内ウェディングの計画：グルガオンの運営付き会議会場を選ぶメリット",
-        "excerpt": "モンスーンの結婚式は、涼しい風や小雨、美しい緑の風景に包まれるロマンチックなものに思えます。しかし、実際の季節を経験した方なら…"
-      }
-    ],
     "readMore": "続きを読む",
     "viewMore": "詳しく見る"
   },

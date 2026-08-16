@@ -1,18 +1,28 @@
 import type { Metadata } from "next";
+import { getBlogPageContent } from "@/content/blog-page";
+import type { Locale } from "@/i18n/locales";
 import { PageHero } from "../_components/PageHero";
-import { BlogArchive } from "./_components/BlogArchive";
+import { BlogListings } from "./_components/BlogListings";
 
-export const metadata: Metadata = {
-  title: "Blogs - Ahuja Residences",
-  description:
-    "Travel, accommodation, hospitality, and event insights from Ahuja Residences.",
+type BlogsPageProps = {
+  params: Promise<{ locale: Locale }>;
 };
 
-export default function BlogsPage() {
+export async function generateMetadata({
+  params,
+}: BlogsPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  return getBlogPageContent(locale).metadata;
+}
+
+export default async function BlogsPage({ params }: BlogsPageProps) {
+  const { locale } = await params;
+  const content = getBlogPageContent(locale);
+
   return (
     <main id="main-content">
-      <PageHero title="Blogs" />
-      <BlogArchive page={1} />
+      <PageHero title={content.title} />
+      <BlogListings locale={locale} page={1} />
     </main>
   );
 }

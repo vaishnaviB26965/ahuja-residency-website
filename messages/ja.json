@@ -99,6 +99,17 @@
     "previousRelatedPosts": "前の関連記事を表示",
     "nextRelatedPosts": "次の関連記事を表示"
   },
+  "blog": {
+    "listingLabel": "ブログ記事",
+    "readPost": "「{title}」を読む",
+    "readMore": "続きを読む",
+    "paginationLabel": "ブログのページ",
+    "previousPage": "前のブログページ",
+    "nextPage": "次のブログページ",
+    "pageLabel": "ブログの{page}ページ",
+    "pageTitle": "ブログ - {page}ページ | Ahuja Residences",
+    "pageDescription": "Ahuja Residencesがお届けする、旅行、宿泊、ホスピタリティ、イベントに関する情報の{page}ページです。"
+  },
   "propertyAction": {
     "stayOptions": "{propertyName}の宿泊オプション",
     "actions": "宿泊施設の操作",

@@ -157,7 +157,10 @@ content ownership, and booking-provider cooperation are confirmed.
   Contact Us, Thank You, Booking Confirmation, the Whistleblower Policy, FAQs,
   Gallery, Testimonials, and the hotel and service-apartment archives including all
   nine city views, the noindex property-search results and empty state, and the News
-  listing with all nine retained News detail routes.
+  listing with all nine retained News detail routes. The Blog landing page, all five
+  paginated listing routes, and homepage Blog cards also share audited paired
+  previews; the 49 Blog article bodies remain gated until their paired migration is
+  complete.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter

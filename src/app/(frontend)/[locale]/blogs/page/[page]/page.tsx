@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { getBlogPageContent } from "@/content/blog-page";
+import type { Locale } from "@/i18n/locales";
 import { PageHero } from "../../../_components/PageHero";
-import { BlogArchive } from "../../_components/BlogArchive";
+import { BlogListings } from "../../_components/BlogListings";
 import { BLOG_PAGE_COUNT } from "../../data";
 
-type Props = { params: Promise<{ page: string }> };
+type Props = { params: Promise<{ locale: Locale; page: string }> };
 
 export const dynamicParams = false;
 
@@ -13,21 +16,26 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const page = Number((await params).page);
+  const { locale, page: pageParam } = await params;
+  const page = Number(pageParam);
+  const t = await getTranslations({ locale, namespace: "blog" });
+
   return {
-    title: `Blogs - Page ${page} - Ahuja Residences`,
-    description: `Travel, accommodation, hospitality, and event insights from Ahuja Residences, page ${page}.`,
+    title: t("pageTitle", { page }),
+    description: t("pageDescription", { page }),
   };
 }
 
 export default async function PaginatedBlogsPage({ params }: Props) {
-  const page = Number((await params).page);
+  const { locale, page: pageParam } = await params;
+  const page = Number(pageParam);
   if (!Number.isInteger(page) || page < 2 || page > BLOG_PAGE_COUNT) notFound();
+  const content = getBlogPageContent(locale);
 
   return (
     <main id="main-content">
-      <PageHero title="Blogs" />
-      <BlogArchive page={page} />
+      <PageHero title={content.title} />
+      <BlogListings locale={locale} page={page} />
     </main>
   );
 }

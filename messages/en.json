@@ -99,6 +99,17 @@
     "previousRelatedPosts": "Show previous related posts",
     "nextRelatedPosts": "Show next related posts"
   },
+  "blog": {
+    "listingLabel": "Blog articles",
+    "readPost": "Read {title}",
+    "readMore": "Read more",
+    "paginationLabel": "Blog pages",
+    "previousPage": "Previous blog page",
+    "nextPage": "Next blog page",
+    "pageLabel": "Blog page {page}",
+    "pageTitle": "Blogs - Page {page} - Ahuja Residences",
+    "pageDescription": "Travel, accommodation, hospitality, and event insights from Ahuja Residences, page {page}."
+  },
   "propertyAction": {
     "stayOptions": "Stay options for {propertyName}",
     "actions": "Property actions",

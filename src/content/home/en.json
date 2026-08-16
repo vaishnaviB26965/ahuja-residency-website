@@ -253,23 +253,6 @@
     "overline": "Latest Blogs",
     "title": "Explore Our Blog",
     "ariaLabel": "Latest blog posts",
-    "posts": [
-      {
-        "slug": "host-your-next-big-event-at-banquet-halls-in-gurgaon",
-        "title": "Host Your Next Big Event at Banquet Halls in Gurgaon",
-        "excerpt": "The execution of an Annual General Meeting (AGM) or a high-level leadership summit leaves zero margin for operational error. Unlike typical social gatherings, corporate governance…"
-      },
-      {
-        "slug": "monsoon-escapes-discover-top-boutique-hotels-delhi",
-        "title": "Monsoon Escapes: Discover Top Boutique Hotels Delhi",
-        "excerpt": "The arrival of the monsoon across the National Capital Region brings a welcome relief from the brutal summer heat, but it also introduces its own…"
-      },
-      {
-        "slug": "indoor-wedding-planning-the-benefits-of-a-managed-conference-hall-in-gurgaon",
-        "title": "Indoor Wedding Planning: The Benefits of a Managed Conference Hall in Gurgaon",
-        "excerpt": "A monsoon wedding sounds incredibly romantic on paper. You imagine cool breezes, a light drizzle, and beautiful green backdrops. But anyone who has lived through…"
-      }
-    ],
     "readMore": "Read More",
     "viewMore": "View More"
   },
