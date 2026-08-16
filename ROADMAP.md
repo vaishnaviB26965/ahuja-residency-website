@@ -185,10 +185,9 @@ content ownership, and booking-provider cooperation are confirmed.
   After UI parity is approved, add the production-domain metadata base and normalize
   every property canonical and Open Graph URL to its final non-redirecting route as
   part of the indexed-URL migration review.
-- [ ] Replace the hardcoded Resources content in `blogs/data.ts`,
-  `our-gallery/data.ts`, and `testimonials/page.tsx`, plus the audited paired FAQ
-  content in `src/content/faqs/`, the audited paired Gallery copy in
-  `src/content/gallery/`, and Whistleblower Policy copy, with the approved
+- [ ] Replace the hardcoded Resources snapshots in `blogs/data.ts` and
+  `our-gallery/data.ts`, plus the audited paired FAQ, Gallery, Testimonial, and
+  Whistleblower Policy copy in `src/content/`, with the approved
   Payload Post, News, Gallery, FAQ, Testimonial, and standard page records. Obtain
   responsible legal and Japanese-language review of the paired Whistleblower Policy
   before release. Verify the FAQ snapshot's booking, account, credit-card, visitor,

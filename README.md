@@ -50,9 +50,9 @@ questions, answers, metadata, and its contact call-to-action are selected by an
 explicit locale, while stable group identifiers and referenced domains are audited
 as invariants.
 
-The Gallery follows that rule for metadata, headings, category controls, dialog
-labels, and its contact call-to-action. Its reviewed image URLs remain one
-locale-invariant dataset, so they are not duplicated or used as translated copy.
+The Gallery and Testimonials follow that rule for metadata, headings, guest copy,
+interactive labels, and their contact calls-to-action. Reviewed image URLs remain
+locale-invariant, so they are not duplicated or used as translated copy.
 
 `src/i18n/public-routes.txt` freezes every retained public route identity and its
 indexing or redirect policy. `pnpm route:audit` derives the same inventory from the
