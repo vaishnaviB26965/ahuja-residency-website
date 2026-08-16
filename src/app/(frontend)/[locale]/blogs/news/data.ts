@@ -3,8 +3,8 @@ import {
   getNewsPosts as getLocalizedNewsPosts,
   type NewsPostContent,
 } from "@/content/news-posts";
+import type { PostBlock } from "@/content/post-content";
 import type { Locale } from "@/i18n/locales";
-import type { PostBlock } from "../content-types";
 
 export type NewsPost = Omit<NewsPostContent, "blocks"> & {
   blocks: PostBlock[];

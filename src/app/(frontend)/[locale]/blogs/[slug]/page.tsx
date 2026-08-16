@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
@@ -7,14 +8,12 @@ import { PostContent } from "../_components/PostContent";
 import {
   blogArticleSlugs,
   getBlogArticle,
-  getBlogArticles,
+  getBlogListingPosts,
 } from "../data";
 import { NewsPostDetail } from "../news/_components/NewsPostDetail";
 import { getNewsPost, newsPostSlugs } from "../news/data";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
-
-const postDateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "long" });
 
 export const dynamicParams = false;
 
@@ -29,9 +28,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const post = getBlogArticle(locale, slug) ?? getNewsPost(locale, slug);
   if (!post) return {};
+  const t = await getTranslations({ locale, namespace: "blog" });
 
   return {
-    title: post.seoTitle || `${post.title} - Ahuja Residences`,
+    title: post.seoTitle || t("articleTitle", { title: post.title }),
     description: post.seoDescription || post.excerpt,
     openGraph: {
       images: [{ alt: post.imageAlt || post.title, url: post.image }],
@@ -49,15 +49,19 @@ export default async function PostPage({ params }: Props) {
   const post = getBlogArticle(locale, slug);
   if (!post) notFound();
 
-  const blogArticles = getBlogArticles(locale);
-  const postIndex = blogArticles.findIndex(
+  const blogListings = getBlogListingPosts(locale);
+  const postIndex = blogListings.findIndex(
     (candidate) => candidate.slug === post.slug,
   );
   const relatedPosts = Array.from(
     { length: 3 },
     (_, index) =>
-      blogArticles[(postIndex + index + 1) % blogArticles.length],
+      blogListings[(postIndex + index + 1) % blogListings.length],
   );
+  const t = await getTranslations({ locale, namespace: "blog" });
+  const postDateFormatter = new Intl.DateTimeFormat(locale, {
+    dateStyle: "long",
+  });
 
   return (
     <main id="main-content" className="bg-page pb-20">
@@ -84,10 +88,11 @@ export default async function PostPage({ params }: Props) {
 
         {post.tags.length ? (
           <div className="mt-12 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-rule pt-6 text-sm">
-            <strong className="text-ink">Tags:</strong>
+            <strong className="text-ink">{t("tags")}</strong>
             {post.tags.map((tag, index) => (
               <span className="text-brand" key={tag}>
-                {tag}{index < post.tags.length - 1 ? "," : ""}
+                {tag}
+                {index < post.tags.length - 1 ? t("tagSeparator") : ""}
               </span>
             ))}
           </div>
@@ -96,15 +101,19 @@ export default async function PostPage({ params }: Props) {
 
       <section aria-labelledby="related-posts-title" className="mx-auto mt-16 max-w-[1440px] px-5 sm:px-8">
         <h2 className="font-display text-3xl font-normal text-brand" id="related-posts-title">
-          Related Posts
+          {t("relatedPosts")}
         </h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
           {relatedPosts.map((related) => (
             <article key={related.slug}>
-              <Link className="group block" href={`/blogs/${related.slug}/`}>
+              <Link
+                aria-label={t("readPost", { title: related.title })}
+                className="group block"
+                href={`/blogs/${related.slug}/`}
+              >
                 <div className="relative aspect-[16/9] overflow-hidden bg-rule">
                   <Image
-                    alt={related.imageAlt || related.title}
+                    alt=""
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none"
                     fill
                     sizes="(min-width: 48rem) 31vw, calc(100vw - 40px)"

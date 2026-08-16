@@ -1,10 +1,14 @@
 import {
+  getBlogArticleContent,
+  type BlogArticleContent,
+} from "@/content/blog-articles";
+import {
   getBlogPreviews,
   type BlogPreview,
 } from "@/content/blog-previews";
+import type { PostBlock } from "@/content/post-content";
 import type { Locale } from "@/i18n/locales";
 import blogSnapshot from "./blog-content.generated.json";
-import type { PostBlock } from "./content-types";
 import { BLOG_POSTS_PER_PAGE } from "./pagination";
 
 export type BlogArticle = {
@@ -43,7 +47,16 @@ function getArticleSource(slug: string) {
   return source;
 }
 
-export type BlogListingPost = BlogPreview & { image: string };
+function getPreview(locale: Locale, slug: string) {
+  const preview = getBlogPreviews(locale).find((item) => item.slug === slug);
+  if (!preview) throw new Error(`Blog preview is missing for ${slug}`);
+  return preview;
+}
+
+export type BlogListingPost = BlogPreview & {
+  date: string;
+  image: string;
+};
 
 function joinPreviews(locale: Locale) {
   const previews = getBlogPreviews(locale);
@@ -57,7 +70,7 @@ function joinPreviews(locale: Locale) {
   return previews.map((preview) => {
     const source = getArticleSource(preview.slug);
 
-    return { image: source.image, ...preview };
+    return { date: source.date, image: source.image, ...preview };
   });
 }
 
@@ -65,11 +78,6 @@ const listingsByLocale: Record<Locale, readonly BlogListingPost[]> = {
   en: joinPreviews("en"),
   ja: joinPreviews("ja"),
 };
-
-const englishBlogArticles = listingsByLocale.en.map((listing) => ({
-  ...getArticleSource(listing.slug),
-  ...listing,
-}));
 
 export function getBlogListingPosts(locale: Locale) {
   return listingsByLocale[locale];
@@ -83,18 +91,35 @@ export function getBlogPage(page: number, locale: Locale) {
   );
 }
 
-export function getBlogArticles(locale: Locale) {
-  if (locale !== "en") {
-    throw new Error(`Blog article bodies are not localized for ${locale}`);
-  }
+function assembleLocalizedArticle(
+  locale: Locale,
+  content: BlogArticleContent,
+): BlogArticle {
+  const source = getArticleSource(content.slug);
+  const preview = getPreview(locale, content.slug);
 
-  return englishBlogArticles;
+  return {
+    blocks: content.blocks,
+    date: source.date,
+    excerpt: preview.excerpt,
+    image: source.image,
+    imageAlt: content.imageAlt,
+    seoDescription: content.seoDescription,
+    seoTitle: content.seoTitle,
+    slug: source.slug,
+    tags: content.tags,
+    title: preview.title,
+  };
 }
 
 export function getBlogArticle(locale: Locale, slug: string) {
-  if (locale !== "en") {
-    return undefined;
+  const localizedContent = getBlogArticleContent(locale, slug);
+  if (localizedContent) {
+    return assembleLocalizedArticle(locale, localizedContent);
   }
 
-  return englishBlogArticles.find((article) => article.slug === slug);
+  if (locale === "ja") return undefined;
+
+  const source = articleSourceBySlug.get(slug);
+  return source ? { ...source, ...getPreview("en", slug) } : undefined;
 }

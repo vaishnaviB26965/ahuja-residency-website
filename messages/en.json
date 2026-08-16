@@ -108,7 +108,11 @@
     "nextPage": "Next blog page",
     "pageLabel": "Blog page {page}",
     "pageTitle": "Blogs - Page {page} - Ahuja Residences",
-    "pageDescription": "Travel, accommodation, hospitality, and event insights from Ahuja Residences, page {page}."
+    "pageDescription": "Travel, accommodation, hospitality, and event insights from Ahuja Residences, page {page}.",
+    "tags": "Tags:",
+    "tagSeparator": ",",
+    "relatedPosts": "Related Posts",
+    "articleTitle": "{title} - Ahuja Residences"
   },
   "propertyAction": {
     "stayOptions": "Stay options for {propertyName}",

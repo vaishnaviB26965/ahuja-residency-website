@@ -151,6 +151,8 @@ const approvedJapaneseLatinTerms = [
   "IFL",
   "IMFL",
   "AGM",
+  "IMARC",
+  "B2B",
   "GST",
   "BHK",
   "NRI",

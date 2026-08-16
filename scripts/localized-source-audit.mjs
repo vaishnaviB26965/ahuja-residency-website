@@ -15,6 +15,8 @@ const localizedSourceRoots = [
   "src/app/(frontend)/[locale]/blogs/search-listing",
   "src/app/(frontend)/[locale]/blogs/news",
   "src/app/(frontend)/[locale]/blogs/_components/BlogListings.tsx",
+  "src/app/(frontend)/[locale]/blogs/_components/PostContent.tsx",
+  "src/app/(frontend)/[locale]/blogs/[slug]/page.tsx",
   "src/app/(frontend)/[locale]/blogs/page.tsx",
   "src/app/(frontend)/[locale]/blogs/page/[page]/page.tsx",
   "src/app/(frontend)/[locale]/careers",

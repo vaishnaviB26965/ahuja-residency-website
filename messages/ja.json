@@ -108,7 +108,11 @@
     "nextPage": "次のブログページ",
     "pageLabel": "ブログの{page}ページ",
     "pageTitle": "ブログ - {page}ページ | Ahuja Residences",
-    "pageDescription": "Ahuja Residencesがお届けする、旅行、宿泊、ホスピタリティ、イベントに関する情報の{page}ページです。"
+    "pageDescription": "Ahuja Residencesがお届けする、旅行、宿泊、ホスピタリティ、イベントに関する情報の{page}ページです。",
+    "tags": "タグ：",
+    "tagSeparator": "、",
+    "relatedPosts": "関連記事",
+    "articleTitle": "{title} | Ahuja Residences 公式サイト"
   },
   "propertyAction": {
     "stayOptions": "{propertyName}の宿泊オプション",
