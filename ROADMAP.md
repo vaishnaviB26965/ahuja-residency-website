@@ -174,8 +174,15 @@ content ownership, and booking-provider cooperation are confirmed.
   the Gardenia venue for 120 guests, while the current property page identifies the
   Oasis venue for up to 100 guests. The paired Blog copy now uses the current property
   facts provisionally, but an Ahuja content owner must approve the resolution before
-  launch. Apply the same verification rule to every inconsistency corrected during
-  reconstruction and translation.
+  launch. The property snapshot has the same class of unresolved source defects:
+  Ahuja Residences GCR is described as a hotel in its page copy but as apartments in
+  its SEO description, repeats power backup in its amenity list, and uses file-name
+  hero alt text. Its 2 km distance, 21-room count, and 50-person event capacity are
+  captured claims, not owner-approved facts. The wider known-defect inventory is in
+  `research/public-site/property-detail-content-2026-08-03.md`. Apply the same
+  verification rule to every inconsistency corrected during reconstruction and
+  translation: resolve the English source first, record the approved source and
+  decision, and only then require the Japanese counterpart to state the same fact.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
   options, and temporary production media URLs in `hotels/` and
   `service-apartments/` with published Payload Property queries and Media

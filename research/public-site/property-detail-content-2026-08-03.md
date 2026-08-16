@@ -81,7 +81,10 @@ editorial review. Known defects include:
 - Hotel room dimensions and room-type descriptions conflict on Mayfield Garden,
   Parklane, AIR, and Fontana Bay.
 - GCR, AR Suites Sohna Road, and HAYs AIR reuse the SAGE hero-image family even
-  though their archive cards show property-specific images.
+  though their archive cards show property-specific images. GCR's captured SEO
+  description also calls the hotel apartments, its amenity list repeats power backup,
+  and its hero alt text is made from file names. The captured 2 km distance, 21-room
+  count, and 50-person event capacity still require owner-approved source verification.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
