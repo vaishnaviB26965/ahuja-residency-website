@@ -342,6 +342,12 @@ const invariantContentPathPatterns = new Map([
     [/^<root>\.(?:directors|team)\.items\[\d+\]\.name$/],
   ],
   [
+    "contact",
+    [
+      /^<root>\.directories\.serviceApartments\.items\[\d+\]\.contactName$/,
+    ],
+  ],
+  [
     "hospitality-services",
     [/^<root>\.contacts\.[^.]+\.name$/],
   ],
@@ -352,6 +358,10 @@ const invariantContentPathPatterns = new Map([
   [
     "restaurants-banquet",
     [/^<root>\.testimonials\.items\[\d+\]\.name$/],
+  ],
+  [
+    "whistleblower-policy",
+    [/^<root>\.reporting\.contactName$/],
   ],
 ]);
 

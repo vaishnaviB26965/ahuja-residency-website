@@ -1,43 +1,20 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { getWhistleblowerPolicyContent } from "@/content/whistleblower-policy";
+import type { Locale } from "@/i18n/locales";
 import { PageHero } from "../_components/PageHero";
 
-export const metadata: Metadata = {
-  title: "WhistleBlower Policy - Ahuja Residences",
-  description:
-    "How employees, partners, vendors, and stakeholders can report concerns to Ahuja Residences confidentially.",
+type WhistleblowerPolicyPageProps = {
+  params: Promise<{ locale: Locale }>;
 };
 
-const reportableConcerns = [
-  "Financial irregularities, misrepresentation, or fraud",
-  "Corruption, bribery, or abuse of authority",
-  "Misuse of company assets or resources",
-  "Violations of laws, regulations, or internal policies",
-  "Harassment, discrimination, or retaliation",
-  "Health, safety, or environmental risks",
-] as const;
+export async function generateMetadata({
+  params,
+}: WhistleblowerPolicyPageProps): Promise<Metadata> {
+  const { locale } = await params;
 
-const applicableGroups = [
-  "All employees across levels (permanent, contractual, part-time, trainees, interns)",
-  "Directors and Board members",
-  "Vendors, suppliers, contractors, and service providers",
-  "Business partners, consultants, and associates",
-] as const;
-
-const commitments = [
-  "All genuine concerns will be reviewed fairly and objectively",
-  "Confidentiality will be maintained to the fullest extent possible",
-  "Retaliation against whistleblowers acting in good faith will not be tolerated",
-  "Appropriate corrective action will be taken wherever required",
-] as const;
-
-const excludedMatters = [
-  "Vague, unclear, or unverifiable complaints",
-  "Matters already pending before courts or statutory authorities",
-  "Personal employment or service-related grievances are covered under labour laws",
-  "Trivial or frivolous complaints",
-  "Knowingly false or malicious allegations may result in disciplinary action.",
-] as const;
+  return getWhistleblowerPolicyContent(locale).metadata;
+}
 
 function PolicySection({
   children,
@@ -66,85 +43,84 @@ function PolicyList({ items }: { items: readonly string[] }) {
   );
 }
 
-export default function WhistleblowerPolicyPage() {
+export default async function WhistleblowerPolicyPage({
+  params,
+}: WhistleblowerPolicyPageProps) {
+  const { locale } = await params;
+  const content = getWhistleblowerPolicyContent(locale);
+
   return (
     <main id="main-content">
       <PageHero
-        image="https://kamper.templaza.net/wp-content/uploads/2024/08/bg-breadcrumb.jpg"
-        title="WhistleBlower Policy"
+        image={content.hero.image}
+        title={content.hero.title}
         unoptimized
       />
       <article className="mx-auto max-w-[1056px] space-y-10 px-5 py-[60px] sm:px-8 lg:px-0">
-        <PolicySection title="Speak Up With Confidence">
-          <p>
-            At Ahuja Residences, integrity, fairness, and accountability are
-            core to how we operate. We encourage employees, partners, vendors,
-            and stakeholders to speak up if they observe misconduct, unethical
-            behavior, or violations of our policies.
-          </p>
-          <p>
-            All concerns raised in good faith are taken seriously and handled
-            with strict confidentiality.
-          </p>
+        <PolicySection title={content.introduction.title}>
+          {content.introduction.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </PolicySection>
 
-        <PolicySection title="What You Can Report">
-          <p>You may report concerns related to, but not limited to:</p>
-          <PolicyList items={reportableConcerns} />
+        <PolicySection title={content.reportable.title}>
+          <p>{content.reportable.introduction}</p>
+          <PolicyList items={content.reportable.items} />
         </PolicySection>
 
-        <PolicySection title="How to Report a Concern">
-          <p>Concerns can be raised through any of the following channels:</p>
+        <PolicySection title={content.reporting.title}>
+          <p>{content.reporting.introduction}</p>
           <div>
-            <strong className="block text-brand">Email:</strong>
+            <strong className="block text-brand">
+              {content.reporting.emailLabel}
+            </strong>
             <a
               className="underline decoration-brand/40 underline-offset-4 hover:decoration-brand"
-              href="mailto:whistleblower@ahujaresidency.com"
+              href={`mailto:${content.reporting.email}`}
             >
-              whistleblower@ahujaresidency.com
+              {content.reporting.email}
             </a>
           </div>
           <div>
-            <strong className="block text-brand">Written Communication:</strong>
+            <strong className="block text-brand">
+              {content.reporting.writtenLabel}
+            </strong>
             <address className="not-italic">
-              Head of Whistleblower Policy
+              {content.reporting.recipientTitle}
               <br />
-              Mr. Rakesh Sharma
+              {content.reporting.contactLabel} {content.reporting.contactName}
               <br />
-              Aspen Greens 21, Nirvana Country
-              <br />
-              Sector 50, Gurgaon, Haryana – 122018
+              {content.reporting.addressLines.map((line, index) => (
+                <span key={line}>
+                  {line}
+                  {index < content.reporting.addressLines.length - 1 ? (
+                    <br />
+                  ) : null}
+                </span>
+              ))}
             </address>
           </div>
-          <p>
-            You may choose to share your identity or report anonymously. All
-            disclosures will be handled discreetly.
-          </p>
+          <p>{content.reporting.anonymity}</p>
         </PolicySection>
 
-        <PolicySection title="Who This Policy Applies To">
-          <p>This policy is applicable to:</p>
-          <PolicyList items={applicableGroups} />
+        <PolicySection title={content.applicability.title}>
+          <p>{content.applicability.introduction}</p>
+          <PolicyList items={content.applicability.items} />
         </PolicySection>
 
-        <PolicySection title="Our Commitment to You">
-          <PolicyList items={commitments} />
+        <PolicySection title={content.commitments.title}>
+          <PolicyList items={content.commitments.items} />
         </PolicySection>
 
-        <PolicySection title="Matters Not Covered Under This Policy">
-          <p>The following are not covered under the Whistleblower Policy:</p>
-          <PolicyList items={excludedMatters} />
+        <PolicySection title={content.exclusions.title}>
+          <p>{content.exclusions.introduction}</p>
+          <PolicyList items={content.exclusions.items} />
         </PolicySection>
 
-        <PolicySection title="A Culture of Responsibility">
-          <p>
-            Speaking up helps us protect our people, our partners, and our
-            values.
-          </p>
-          <p>
-            If something does not feel right, we encourage you to report it.
-          </p>
-          <p>Integrity begins with transparency.</p>
+        <PolicySection title={content.responsibility.title}>
+          {content.responsibility.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </PolicySection>
       </article>
     </main>

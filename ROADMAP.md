@@ -129,7 +129,7 @@ content ownership, and booking-provider cooperation are confirmed.
   “Talk to an Expert” affordances are required at launch; if approved, implement one
   accessible shared component with intentional context, consent, and analytics
   instead of copying the production WordPress widget stack.
-- [ ] Replace the hardcoded Contact Us directory, corporate-office details, and
+- [ ] Replace the audited paired Contact Us directory, corporate-office details, and
   temporary production media URLs with approved Payload content and Site Settings.
   Verify every displayed name, phone number, audience label, and local destination
   with the responsible teams. Define the enquiry destination, service routing,
@@ -150,7 +150,9 @@ content ownership, and booking-provider cooperation are confirmed.
   retain the permanent `/blogs/blog/` to `/blogs/` compatibility redirect. Exact-shape
   no-fallback content pairs now cover the shell, home, About, Managed Housing, Partner
   With Us, Hospitality Services, Asagao, Café Breeze, Food & Beverages, Meetings,
-  Banquets, Restaurants & Banquets, and the Gurugram, New Delhi, and Pune event pages;
+  Banquets, Restaurants & Banquets, the Gurugram, New Delhi, and Pune event pages,
+  Contact Us, Thank You, Booking Confirmation, and the Whistleblower Policy. The
+  Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
   options, and temporary production media URLs in `hotels/` and
@@ -186,8 +188,9 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Replace the hardcoded Resources content in `blogs/data.ts`, `faqs/data.ts`,
   `our-gallery/data.ts`, and `testimonials/page.tsx`, plus the Whistleblower Policy
   copy, with the approved Payload Post, News, Gallery, FAQ, Testimonial, and standard
-  page records. Keep these models structured and editor-readable; do not introduce a
-  generic page builder.
+  page records. Obtain responsible legal and Japanese-language review of the paired
+  Whistleblower Policy before release. Keep these models structured and
+  editor-readable; do not introduce a generic page builder.
 - [x] Capture the 49 production Blog posts as a safe structured frontend snapshot,
   build all six archive pages and 49 local detail routes, and preserve the existing
   Blog URL paths. Evidence and normalization boundaries are recorded in

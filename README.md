@@ -39,6 +39,12 @@ Long code-owned page content lives in paired `src/content/<family>/en.json` and
 changed invariant URLs or identifiers; runtime selection requires an explicit
 locale and has no fallback branch.
 
+The same gate covers Contact Us, its disabled form state, thank-you and booking
+support states, and the Whistleblower Policy. Their metadata, accessible labels,
+form controls, contact details, and visible copy must remain complete in both
+languages. Careers is an intentional language-neutral redirect to the approved
+external recruitment handoff; it has no local copy to translate.
+
 `src/i18n/public-routes.txt` freezes every retained public route identity and its
 indexing or redirect policy. `pnpm route:audit` derives the same inventory from the
 App Router and current property, Blog, and News sources; builds fail if the reviewed

@@ -9,11 +9,17 @@ const localizedSourceRoots = [
   "src/app/(frontend)/[locale]/about-us",
   "src/app/(frontend)/[locale]/(other-services)",
   "src/app/(frontend)/[locale]/(restaurants-and-banquets)",
+  "src/app/(frontend)/[locale]/booking-confirmation",
+  "src/app/(frontend)/[locale]/careers",
+  "src/app/(frontend)/[locale]/contact-us",
+  "src/app/(frontend)/[locale]/thank-you",
+  "src/app/(frontend)/[locale]/whistleblower-policy",
 ];
 
 const technicalAttributes = new Set([
   "align",
   "aria-atomic",
+  "aria-describedby",
   "aria-hidden",
   "aria-labelledby",
   "aria-live",

@@ -231,7 +231,7 @@ test("rejects guest-facing literals in declared localized source", () => {
 test("accepts localized source values supplied through expressions", () => {
   const errors = auditLocalizedSource(`
     export function Example({content}) {
-      return <><p>{content.copy}</p><Widget title={content.title} /><input name="email" /><span aria-hidden="true">‹</span></>;
+      return <><p>{content.copy}</p><Widget title={content.title} /><input aria-describedby="email-help" name="email" /><span aria-hidden="true">‹</span></>;
     }
   `, "Example.tsx");
 

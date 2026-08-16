@@ -1,47 +1,56 @@
+import type { ContactContent } from "@/content/contact";
+
 const fieldClassName =
   "h-[50px] w-full cursor-not-allowed border border-[#dedede] bg-[#e8e8de] px-[15px] text-sm text-[#555] outline-none placeholder:text-[#555]";
 
-export function ContactEnquiryForm() {
+export function ContactEnquiryForm({
+  content,
+}: {
+  content: ContactContent["form"];
+}) {
   return (
     <div className="w-full">
       <p
         className="mb-7 max-w-xl border-l-2 border-brand pl-4 text-sm leading-6 text-[#333]"
         id="contact-form-status"
       >
-        Online submission is not connected in this preview. Please call{" "}
-        <a className="text-brand underline" href="tel:+918899770770">
-          +91 8899770770
+        {content.statusBeforePhone}{" "}
+        <a className="text-brand underline" href={`tel:${content.phone}`}>
+          {content.phoneDisplay}
         </a>{" "}
-        for assistance.
+        {content.statusAfterPhone}
       </p>
 
-      <form aria-describedby="contact-form-status" aria-label="Contact enquiry">
+      <form
+        aria-describedby="contact-form-status"
+        aria-label={content.ariaLabel}
+      >
         <fieldset className="m-0 border-0 p-0" disabled>
           <label className="sr-only" htmlFor="contact-full-name">
-            Full Name
+            {content.fullNameLabel}
           </label>
           <input
             autoComplete="name"
             className={fieldClassName}
             id="contact-full-name"
             name="fullName"
-            placeholder="Full Name"
+            placeholder={content.fullNamePlaceholder}
           />
 
           <label className="sr-only" htmlFor="contact-email">
-            Email ID
+            {content.emailLabel}
           </label>
           <input
             autoComplete="email"
             className={`${fieldClassName} mt-[30px]`}
             id="contact-email"
             name="email"
-            placeholder="Email ID"
+            placeholder={content.emailPlaceholder}
             type="email"
           />
 
           <label className="sr-only" htmlFor="contact-phone">
-            Contact Number
+            {content.phoneLabel}
           </label>
           <input
             autoComplete="tel"
@@ -49,12 +58,12 @@ export function ContactEnquiryForm() {
             id="contact-phone"
             inputMode="tel"
             name="phone"
-            placeholder="Contact Number"
+            placeholder={content.phonePlaceholder}
             type="tel"
           />
 
           <label className="sr-only" htmlFor="contact-query-type">
-            What is your query about?
+            {content.queryTypeLabel}
           </label>
           <select
             className={`${fieldClassName} mt-[15px] appearance-none bg-[linear-gradient(45deg,transparent_50%,#555_50%),linear-gradient(135deg,#555_50%,transparent_50%)] bg-[position:calc(100%-20px)_22px,calc(100%-15px)_22px] bg-[size:5px_5px,5px_5px] bg-no-repeat text-[14.4px]`}
@@ -62,22 +71,22 @@ export function ContactEnquiryForm() {
             id="contact-query-type"
             name="queryType"
           >
-            <option value="">What is Your Query About ?</option>
-            <option value="hotels">Hotels</option>
-            <option value="service-apartments">Service Apartments</option>
-            <option value="banquets">Banquets</option>
-            <option value="meeting-rooms">Meeting Rooms</option>
-            <option value="others">Others</option>
+            <option value="">{content.queryTypePlaceholder}</option>
+            {content.queryTypeOptions.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.label}
+              </option>
+            ))}
           </select>
 
           <label className="sr-only" htmlFor="contact-query">
-            Queries
+            {content.queryLabel}
           </label>
           <textarea
             className={`${fieldClassName} mt-[30px] h-[100px] resize-none py-[15px] text-[14.4px]`}
             id="contact-query"
             name="query"
-            placeholder="Queries"
+            placeholder={content.queryPlaceholder}
           />
 
           <button
@@ -85,7 +94,7 @@ export function ContactEnquiryForm() {
             disabled
             type="button"
           >
-            Submit
+            {content.submitLabel}
           </button>
         </fieldset>
       </form>

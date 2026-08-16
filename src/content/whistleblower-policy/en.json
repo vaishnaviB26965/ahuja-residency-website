@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "title": "WhistleBlower Policy - Ahuja Residences",
+    "description": "How employees, partners, vendors, and stakeholders can report concerns to Ahuja Residences confidentially."
+  },
+  "hero": {
+    "title": "WhistleBlower Policy",
+    "image": "https://kamper.templaza.net/wp-content/uploads/2024/08/bg-breadcrumb.jpg"
+  },
+  "introduction": {
+    "title": "Speak Up With Confidence",
+    "paragraphs": [
+      "At Ahuja Residences, integrity, fairness, and accountability are core to how we operate. We encourage employees, partners, vendors, and stakeholders to speak up if they observe misconduct, unethical behavior, or violations of our policies.",
+      "All concerns raised in good faith are taken seriously and handled with strict confidentiality."
+    ]
+  },
+  "reportable": {
+    "title": "What You Can Report",
+    "introduction": "You may report concerns related to, but not limited to:",
+    "items": [
+      "Financial irregularities, misrepresentation, or fraud",
+      "Corruption, bribery, or abuse of authority",
+      "Misuse of company assets or resources",
+      "Violations of laws, regulations, or internal policies",
+      "Harassment, discrimination, or retaliation",
+      "Health, safety, or environmental risks"
+    ]
+  },
+  "reporting": {
+    "title": "How to Report a Concern",
+    "introduction": "Concerns can be raised through any of the following channels:",
+    "emailLabel": "Email:",
+    "email": "whistleblower@ahujaresidency.com",
+    "writtenLabel": "Written Communication:",
+    "recipientTitle": "Head of Whistleblower Policy",
+    "contactLabel": "Mr.",
+    "contactName": "Rakesh Sharma",
+    "addressLines": [
+      "Aspen Greens 21, Nirvana Country",
+      "Sector 50, Gurgaon, Haryana – 122018"
+    ],
+    "anonymity": "You may choose to share your identity or report anonymously. All disclosures will be handled discreetly."
+  },
+  "applicability": {
+    "title": "Who This Policy Applies To",
+    "introduction": "This policy is applicable to:",
+    "items": [
+      "All employees across levels (permanent, contractual, part-time, trainees, interns)",
+      "Directors and Board members",
+      "Vendors, suppliers, contractors, and service providers",
+      "Business partners, consultants, and associates"
+    ]
+  },
+  "commitments": {
+    "title": "Our Commitment to You",
+    "items": [
+      "All genuine concerns will be reviewed fairly and objectively",
+      "Confidentiality will be maintained to the fullest extent possible",
+      "Retaliation against whistleblowers acting in good faith will not be tolerated",
+      "Appropriate corrective action will be taken wherever required"
+    ]
+  },
+  "exclusions": {
+    "title": "Matters Not Covered Under This Policy",
+    "introduction": "The following are not covered under the Whistleblower Policy:",
+    "items": [
+      "Vague, unclear, or unverifiable complaints",
+      "Matters already pending before courts or statutory authorities",
+      "Personal employment or service-related grievances are covered under labour laws",
+      "Trivial or frivolous complaints",
+      "Knowingly false or malicious allegations may result in disciplinary action."
+    ]
+  },
+  "responsibility": {
+    "title": "A Culture of Responsibility",
+    "paragraphs": [
+      "Speaking up helps us protect our people, our partners, and our values.",
+      "If something does not feel right, we encourage you to report it.",
+      "Integrity begins with transparency."
+    ]
+  }
+}
