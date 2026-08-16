@@ -1,4 +1,5 @@
 import {
+  blogArticleContentSlugs,
   getBlogArticleContent,
   type BlogArticleContent,
 } from "@/content/blog-articles";
@@ -6,9 +7,9 @@ import {
   getBlogPreviews,
   type BlogPreview,
 } from "@/content/blog-previews";
+import blogPosts from "@/content/blog-posts.json";
 import type { PostBlock } from "@/content/post-content";
 import type { Locale } from "@/i18n/locales";
-import blogSnapshot from "./blog-content.generated.json";
 import { BLOG_POSTS_PER_PAGE } from "./pagination";
 
 export type BlogArticle = {
@@ -24,27 +25,34 @@ export type BlogArticle = {
   title: string;
 };
 
-const articleSources = blogSnapshot as readonly BlogArticle[];
-const articleSourceBySlug = new Map(
-  articleSources.map((article) => [article.slug, article]),
+const postBySlug = new Map(
+  blogPosts.map((post) => [post.slug, post]),
 );
 
-if (articleSourceBySlug.size !== articleSources.length) {
-  throw new Error("Blog article slugs must be unique");
+if (postBySlug.size !== blogPosts.length) {
+  throw new Error("Blog post slugs must be unique");
 }
 
 export const blogArticleSlugs = getBlogPreviews("en").map(
   (preview) => preview.slug,
 );
 
+const contentSlugSet = new Set(blogArticleContentSlugs);
+if (
+  blogArticleSlugs.length !== contentSlugSet.size ||
+  blogArticleSlugs.some((slug) => !contentSlugSet.has(slug))
+) {
+  throw new Error("Every Blog preview must have paired article content");
+}
+
 export const BLOG_PAGE_COUNT = Math.ceil(
   blogArticleSlugs.length / BLOG_POSTS_PER_PAGE,
 );
 
-function getArticleSource(slug: string) {
-  const source = articleSourceBySlug.get(slug);
-  if (!source) throw new Error(`Blog article source is missing for ${slug}`);
-  return source;
+function getBlogPost(slug: string) {
+  const post = postBySlug.get(slug);
+  if (!post) throw new Error(`Blog post is missing for ${slug}`);
+  return post;
 }
 
 function getPreview(locale: Locale, slug: string) {
@@ -61,16 +69,16 @@ export type BlogListingPost = BlogPreview & {
 function joinPreviews(locale: Locale) {
   const previews = getBlogPreviews(locale);
 
-  if (previews.length !== articleSourceBySlug.size) {
+  if (previews.length !== postBySlug.size) {
     throw new Error(
       `Blog preview count does not match article count for ${locale}`,
     );
   }
 
   return previews.map((preview) => {
-    const source = getArticleSource(preview.slug);
+    const post = getBlogPost(preview.slug);
 
-    return { date: source.date, image: source.image, ...preview };
+    return { date: post.date, image: post.image, ...preview };
   });
 }
 
@@ -95,18 +103,18 @@ function assembleLocalizedArticle(
   locale: Locale,
   content: BlogArticleContent,
 ): BlogArticle {
-  const source = getArticleSource(content.slug);
+  const post = getBlogPost(content.slug);
   const preview = getPreview(locale, content.slug);
 
   return {
     blocks: content.blocks,
-    date: source.date,
+    date: post.date,
     excerpt: preview.excerpt,
-    image: source.image,
+    image: post.image,
     imageAlt: content.imageAlt,
     seoDescription: content.seoDescription,
     seoTitle: content.seoTitle,
-    slug: source.slug,
+    slug: post.slug,
     tags: content.tags,
     title: preview.title,
   };
@@ -114,12 +122,7 @@ function assembleLocalizedArticle(
 
 export function getBlogArticle(locale: Locale, slug: string) {
   const localizedContent = getBlogArticleContent(locale, slug);
-  if (localizedContent) {
-    return assembleLocalizedArticle(locale, localizedContent);
-  }
+  if (!localizedContent) return undefined;
 
-  if (locale === "ja") return undefined;
-
-  const source = articleSourceBySlug.get(slug);
-  return source ? { ...source, ...getPreview("en", slug) } : undefined;
+  return assembleLocalizedArticle(locale, localizedContent);
 }

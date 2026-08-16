@@ -43,6 +43,8 @@ if (
   throw new Error("Blog article content must contain unique English–Japanese pairs");
 }
 
+export const blogArticleContentSlugs = [...articleContentBySlug.keys()];
+
 export function getBlogArticleContent(locale: Locale, slug: string) {
   const content = articleContentBySlug.get(slug);
   return content ? getLocalizedContent(content, locale) : undefined;
