@@ -95,6 +95,7 @@ const approvedJapaneseLatinTerms = [
   "Ahuja Residences",
   "Ahuja Residences GCR",
   "Ahuja Residency",
+  "Ahuja Residency Sunder Nagar",
   "Ahuja Rentals",
   "Lime PropCare",
   "LimeProp Care",
