@@ -1,21 +1,23 @@
+import {
+  getNewsPost as getLocalizedNewsPost,
+  getNewsPosts as getLocalizedNewsPosts,
+  type NewsPostContent,
+} from "@/content/news-posts";
+import type { Locale } from "@/i18n/locales";
 import type { PostBlock } from "../content-types";
-import newsSnapshot from "./news-content.generated.json";
 
-export type NewsPost = {
-  author: string;
+export type NewsPost = Omit<NewsPostContent, "blocks"> & {
   blocks: PostBlock[];
-  date: string;
-  excerpt: string;
-  image: string;
-  imageAlt: string;
-  seoDescription: string;
-  seoTitle: string;
-  slug: string;
-  title: string;
 };
 
-export const newsPosts = newsSnapshot as readonly NewsPost[];
+export const newsPostSlugs = getLocalizedNewsPosts("en").map(
+  (post) => post.slug,
+);
 
-export function getNewsPost(slug: string) {
-  return newsPosts.find((post) => post.slug === slug);
+export function getNewsPosts(locale: Locale) {
+  return getLocalizedNewsPosts(locale) as readonly NewsPost[];
+}
+
+export function getNewsPost(locale: Locale, slug: string) {
+  return getLocalizedNewsPost(locale, slug) as NewsPost | undefined;
 }

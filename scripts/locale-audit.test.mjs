@@ -191,6 +191,29 @@ test("rejects changed invariant identifiers", () => {
   );
 });
 
+test("accepts invariant post structure and linked URL text", () => {
+  const result = auditLocalizedContent(
+    {
+      date: "2025-03-24T12:39:47",
+      block: {
+        type: "paragraph",
+        text: "https://example.com/news/",
+        href: "https://example.com/news/",
+      },
+    },
+    {
+      date: "2025-03-24T12:39:47",
+      block: {
+        type: "paragraph",
+        text: "https://example.com/news/",
+        href: "https://example.com/news/",
+      },
+    },
+  );
+
+  assert.deepEqual(result, { errors: [], valueCount: 4 });
+});
+
 test("requires name fields to be explicitly invariant", () => {
   const unclassified = auditLocalizedContent(
     { card: { name: "Managed Housing" } },

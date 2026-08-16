@@ -84,6 +84,21 @@
     "location": " in {city}",
     "status": "{count, plural, one {Showing # property{location}.} other {Showing # properties{location}.}}"
   },
+  "news": {
+    "listingLabel": "Ahuja Residences news",
+    "readPost": "Read {title}",
+    "by": "By:",
+    "category": "News",
+    "readMore": "Read more",
+    "share": "Share:",
+    "shareOnFacebook": "Share on Facebook",
+    "shareOnX": "Share on X",
+    "shareOnPinterest": "Share on Pinterest",
+    "shareOnLinkedIn": "Share on LinkedIn",
+    "relatedPosts": "Related Posts",
+    "previousRelatedPosts": "Show previous related posts",
+    "nextRelatedPosts": "Show next related posts"
+  },
   "propertyAction": {
     "stayOptions": "Stay options for {propertyName}",
     "actions": "Property actions",

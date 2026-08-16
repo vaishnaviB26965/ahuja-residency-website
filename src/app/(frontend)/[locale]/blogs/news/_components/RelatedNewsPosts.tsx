@@ -1,20 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef } from "react";
+import { Link } from "@/i18n/navigation";
 
 export type RelatedNewsPost = {
   author: string;
   date: string;
+  dateLabel: string;
   image: string;
   slug: string;
   title: string;
 };
 
-const postDateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "long" });
-
-export function RelatedNewsPosts({ posts }: { posts: readonly RelatedNewsPost[] }) {
+export function RelatedNewsPosts({
+  nextLabel,
+  posts,
+  previousLabel,
+}: {
+  nextLabel: string;
+  posts: readonly RelatedNewsPost[];
+  previousLabel: string;
+}) {
   const trackRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: -1 | 1) => {
@@ -60,7 +67,7 @@ export function RelatedNewsPosts({ posts }: { posts: readonly RelatedNewsPost[] 
                 />
               </div>
               <p className="mt-4 text-sm text-muted">
-                <time dateTime={post.date}>{postDateFormatter.format(new Date(post.date))}</time>
+                <time dateTime={post.date}>{post.dateLabel}</time>
                 <span aria-hidden="true"> · </span>
                 {post.author.toLowerCase()}
               </p>
@@ -73,7 +80,7 @@ export function RelatedNewsPosts({ posts }: { posts: readonly RelatedNewsPost[] 
       </div>
 
       <button
-        aria-label="Show previous related posts"
+        aria-label={previousLabel}
         className="absolute top-[38%] left-0 hidden h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-brand bg-surface text-brand shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand nav:flex"
         onClick={() => scroll(-1)}
         type="button"
@@ -81,7 +88,7 @@ export function RelatedNewsPosts({ posts }: { posts: readonly RelatedNewsPost[] 
         <ArrowIcon direction="previous" />
       </button>
       <button
-        aria-label="Show next related posts"
+        aria-label={nextLabel}
         className="absolute top-[38%] right-0 hidden h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-brand bg-surface text-brand shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand nav:flex"
         onClick={() => scroll(1)}
         type="button"

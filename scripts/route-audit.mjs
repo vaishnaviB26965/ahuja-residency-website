@@ -168,7 +168,7 @@ async function discoverRoutePatterns() {
 }
 
 async function concreteRoutes() {
-  const [patterns, propertySnapshot, blogPosts, newsPosts, hotelData, apartmentData, pagination] =
+  const [patterns, propertySnapshot, blogPosts, newsContent, hotelData, apartmentData, pagination] =
     await Promise.all([
       discoverRoutePatterns(),
       readJson(
@@ -183,7 +183,7 @@ async function concreteRoutes() {
       ),
       readJson(
         resolve(
-          "src/app/(frontend)/[locale]/blogs/news/news-content.generated.json",
+          "src/content/news-posts/en.json",
         ),
       ),
       import(
@@ -204,6 +204,7 @@ async function concreteRoutes() {
     ]);
 
   const properties = propertySnapshot.properties;
+  const newsPosts = newsContent.posts;
   if (!Array.isArray(properties) || !Array.isArray(blogPosts) || !Array.isArray(newsPosts)) {
     throw new Error("A route content source is not an array");
   }

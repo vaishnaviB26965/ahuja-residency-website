@@ -61,6 +61,12 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
+The News listing and its nine retained articles share one paired
+`src/content/news-posts/` source. Titles, excerpts, article bodies, metadata, image
+alt text, share labels, related-post controls, and dates are locale-aware; slugs,
+timestamps, author identifiers, media, and links are audited invariants. Internal
+article links preserve the active locale.
+
 Files, components, types, and message groups use plain guest-facing terms such as
 `PropertyListings` and `PropertyCityFilter`. Avoid CMS and SEO jargon such as
 “archive” in code names unless the code truly implements that technical concept.

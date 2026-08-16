@@ -156,7 +156,8 @@ content ownership, and booking-provider cooperation are confirmed.
   Banquets, Restaurants & Banquets, the Gurugram, New Delhi, and Pune event pages,
   Contact Us, Thank You, Booking Confirmation, the Whistleblower Policy, FAQs,
   Gallery, Testimonials, and the hotel and service-apartment archives including all
-  nine city views, plus the noindex property-search results and empty state.
+  nine city views, the noindex property-search results and empty state, and the News
+  listing with all nine retained News detail routes.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter

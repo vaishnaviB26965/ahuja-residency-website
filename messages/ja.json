@@ -84,6 +84,21 @@
     "location": "{city}の",
     "status": "{count, plural, one {{location}物件を#件表示しています。} other {{location}物件を#件表示しています。}}"
   },
+  "news": {
+    "listingLabel": "Ahuja Residencesのニュース",
+    "readPost": "「{title}」を読む",
+    "by": "投稿者：",
+    "category": "ニュース",
+    "readMore": "詳しく読む",
+    "share": "共有：",
+    "shareOnFacebook": "Facebookで共有",
+    "shareOnX": "エックスで共有",
+    "shareOnPinterest": "ピンタレストで共有",
+    "shareOnLinkedIn": "LinkedInで共有",
+    "relatedPosts": "関連記事",
+    "previousRelatedPosts": "前の関連記事を表示",
+    "nextRelatedPosts": "次の関連記事を表示"
+  },
   "propertyAction": {
     "stayOptions": "{propertyName}の宿泊オプション",
     "actions": "宿泊施設の操作",

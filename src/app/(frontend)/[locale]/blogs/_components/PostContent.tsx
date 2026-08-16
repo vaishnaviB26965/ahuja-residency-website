@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { Fragment } from "react";
+import { Link } from "@/i18n/navigation";
 import type { PostBlock, PostInline } from "../content-types";
 
 const headingClassName = "font-display pt-4 font-normal text-brand";

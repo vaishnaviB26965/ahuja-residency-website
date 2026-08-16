@@ -69,6 +69,10 @@ function messageLiteralText(elements) {
 const approvedInvariantTextValues = new Set([
   "Ahuja Rentals",
   "Ahuja Residences",
+  "Ahuja Residences GCR",
+  "AR Suites Sohna Road",
+  "Cafe Breeze",
+  "HAYs AIR",
   "LimeProp Care",
   "Yuhi Hospitality",
 ]);
@@ -80,13 +84,16 @@ const latinLetterPattern = /[A-Za-z]/;
 const approvedJapaneseLatinTerms = [
   "AHUJA RESIDENCY Pvt.Ltd.",
   "AIR by Ahuja Residences",
+  "AIR Conscious Living",
   "Air by Ahuja",
   "AR Suites",
+  "AR Suites Sohna Road",
   "AR Suites Jewels Royale",
   "AR Suites KLJ Square",
   "Ahuja Residency Pvt. Ltd.",
   "Ahuja Residency Pvt Ltd",
   "Ahuja Residences",
+  "Ahuja Residences GCR",
   "Ahuja Residency",
   "Ahuja Rentals",
   "Lime PropCare",
@@ -128,12 +135,16 @@ const approvedJapaneseLatinTerms = [
   "Instagram",
   "LinkedIn",
   "YouTube",
+  "Cafe Breeze",
+  "HAYs AIR",
+  "Hotelogix",
   "TripAdvisor",
   "Google",
   "Wi-Fi",
   "B.Com",
   "Hons",
   "CII",
+  "THSC",
   "YPO",
   "FICCI",
   "IMD",
@@ -331,6 +342,7 @@ export function auditMessages(
 
 const invariantContentFields = new Set([
   "brandName",
+  "date",
   "email",
   "href",
   "id",
@@ -339,6 +351,7 @@ const invariantContentFields = new Set([
   "linkedin",
   "phone",
   "slug",
+  "type",
   "url",
 ]);
 
@@ -353,6 +366,7 @@ const invariantContentPathPatterns = new Map([
       /^<root>\.directories\.serviceApartments\.items\[\d+\]\.contactName$/,
     ],
   ],
+  ["news-posts", [/^<root>\.posts\[\d+\]\.author$/]],
   [
     "hospitality-services",
     [/^<root>\.contacts\.[^.]+\.name$/],
@@ -496,7 +510,10 @@ export function auditLocalizedContent(
       const invariantPath = invariantPathPatterns.some((pattern) =>
         pattern.test(path),
       );
-      const invariantValue = invariantField || invariantPath;
+      const invariantValue =
+        invariantField ||
+        invariantPath ||
+        /^https?:\/\/\S+$/.test(sourceValue);
       const allowJapaneseLatin = japaneseLatinPathPatterns.some((pattern) =>
         pattern.test(path),
       );
