@@ -159,11 +159,24 @@ content ownership, and booking-provider cooperation are confirmed.
   nine city views, the noindex property-search results and empty state, and the News
   listing with all nine retained News detail routes. The Blog landing page, all five
   paginated listing routes, and homepage Blog cards also share audited paired
-  previews. The first forty-five Blog detail routes now have complete paired content;
-  the other 4 Blog article bodies remain gated until their paired migration is
+  previews. The first forty-six Blog detail routes now have complete paired content;
+  the other 3 Blog article bodies remain gated until their paired migration is
   complete.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
+- [ ] Complete an owner-approved factual review of reconstructed English and Japanese
+  content before launch. Translation parity proves that both languages say the same
+  thing; it does not prove that the underlying business claim is current. Reconcile
+  locations, venue names and capacities, room and portfolio counts, amenities,
+  distances, tenure claims, operating hours, prices, guarantees, sustainability or
+  vendor claims, and calls to action against the approved structured source, then
+  record the source and resolution for each conflict. Known example: the Blog profile
+  for AR Suites KLJ Square called the Sector 83 property a Manesar hotel and advertised
+  the Gardenia venue for 120 guests, while the current property page identifies the
+  Oasis venue for up to 100 guests. The paired Blog copy now uses the current property
+  facts provisionally, but an Ahuja content owner must approve the resolution before
+  launch. Apply the same verification rule to every inconsistency corrected during
+  reconstruction and translation.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
   options, and temporary production media URLs in `hotels/` and
   `service-apartments/` with published Payload Property queries and Media
