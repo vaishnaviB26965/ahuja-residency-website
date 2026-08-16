@@ -1,7 +1,12 @@
 import type { HomeContent } from "@/content/home";
+import { getPropertyArchivesContent } from "@/content/property-archives";
+import type { Locale } from "@/i18n/locales";
 import { hotels } from "../../hotels/data";
 import { serviceApartments } from "../../service-apartments/data";
-import type { PropertyArchiveListing } from "../PropertyArchive";
+import {
+  localizePropertyListings,
+  type PropertyArchiveListing,
+} from "../PropertyArchive";
 import {
   PropertyCarousel,
   type PropertyCard,
@@ -75,20 +80,31 @@ function selectPropertyCards<City extends keyof CityLabels>(
 
 export function HomeProperties({
   content,
+  locale,
   locationLabels,
 }: {
   content: HomeContent["properties"];
+  locale: Locale;
   locationLabels: CityLabels;
 }) {
-  const hotelCards = selectPropertyCards(
+  const archiveContent = getPropertyArchivesContent(locale);
+  const localizedHotels = localizePropertyListings(
     hotels,
+    archiveContent.hotels.listings,
+  );
+  const localizedApartments = localizePropertyListings(
+    serviceApartments,
+    archiveContent.serviceApartments.listings,
+  );
+  const hotelCards = selectPropertyCards(
+    localizedHotels,
     featuredHotelSlugs,
     "/hotels",
     locationLabels,
     homepageHotelImages,
   );
   const apartmentCards = selectPropertyCards(
-    serviceApartments,
+    localizedApartments,
     featuredApartmentSlugs,
     "/service-apartments",
     locationLabels,

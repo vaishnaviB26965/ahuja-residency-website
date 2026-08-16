@@ -210,7 +210,12 @@ function auditJapaneseDayPeriods(sourceValue, translatedValue) {
   }
 }
 
-function auditJapaneseText(sourceValue, translatedValue, allowInvariant = false) {
+function auditJapaneseText(
+  sourceValue,
+  translatedValue,
+  allowInvariant = false,
+  allowLatin = false,
+) {
   if (
     allowInvariant ||
     (sourceValue === translatedValue &&
@@ -231,7 +236,7 @@ function auditJapaneseText(sourceValue, translatedValue, allowInvariant = false)
     return "must contain Japanese text";
   }
 
-  if (latinLetterPattern.test(translatedValue)) {
+  if (!allowLatin && latinLetterPattern.test(translatedValue)) {
     const unapprovedText = unapprovedJapaneseLatinText(translatedValue);
     if (unapprovedText) {
       return `contains unapproved Latin text ${JSON.stringify(unapprovedText)}`;
@@ -366,6 +371,15 @@ const invariantContentPathPatterns = new Map([
   ],
 ]);
 
+const japaneseLatinContentPathPatterns = new Map([
+  [
+    "property-archives",
+    [
+      /^<root>\.(?:hotels|serviceApartments)\.listings\.[^.]+\.(?:title|accessibleName)$/,
+    ],
+  ],
+]);
+
 const protectedContentTokens = [
   ["placeholders", /\{[^{}]+\}/g],
   ["URLs", /https?:\/\/[^\s<>\"]+/g],
@@ -395,6 +409,7 @@ export function auditLocalizedContent(
   translation,
   {
     invariantPathPatterns = [],
+    japaneseLatinPathPatterns = [],
     sourceLocale = "en",
     translationLocale = "ja",
   } = {},
@@ -482,6 +497,9 @@ export function auditLocalizedContent(
         pattern.test(path),
       );
       const invariantValue = invariantField || invariantPath;
+      const allowJapaneseLatin = japaneseLatinPathPatterns.some((pattern) =>
+        pattern.test(path),
+      );
       if (invariantValue && sourceValue !== translatedValue) {
         errors.push(`${translationLocale}:${path} must match the invariant English value`);
       }
@@ -490,6 +508,7 @@ export function auditLocalizedContent(
         sourceValue,
         translatedValue,
         invariantValue,
+        allowJapaneseLatin,
       );
       if (japaneseTextError) {
         errors.push(`${translationLocale}:${path} ${japaneseTextError}`);
@@ -559,6 +578,8 @@ async function auditContentFiles(contentRoot) {
     ]);
     const result = auditLocalizedContent(english, japanese, {
       invariantPathPatterns: invariantContentPathPatterns.get(label) ?? [],
+      japaneseLatinPathPatterns:
+        japaneseLatinContentPathPatterns.get(label) ?? [],
     });
     errors.push(...result.errors.map((error) => `${label}:${error}`));
     pairCount += 1;

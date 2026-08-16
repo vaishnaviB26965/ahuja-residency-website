@@ -1,0 +1,198 @@
+{
+  "hotels": {
+    "metadata": {
+      "title": "Hotel Near Me for Comfortable Stays | Hotel Booking & Room Types | Ahuja Residences",
+      "description": "Book hotel near me with Ahuja Residences. Explore premium hotel room types, easy hotel booking, comfortable stays, and hotels nearby for business and leisure travel."
+    },
+    "title": "Hotels",
+    "cityPrompt": "Select A City For Hotel",
+    "filterPlaceholder": "Hotels",
+    "cities": {
+      "Delhi": "Delhi",
+      "Gurugram": "Gurugram",
+      "Noida": "Noida",
+      "Pune": "Pune"
+    },
+    "cityMetadata": {
+      "Delhi": {
+        "title": "Stay Near Delhi Airport at Our Boutique Hotels in Delhi | Ahuja Residences",
+        "description": "Looking for a hotel in Delhi near airport? Enjoy hotel booking Delhi with Ahuja Residences. Stay at boutique hotels Delhi for comfort, convenience, and a relaxing stay."
+      },
+      "Gurugram": {
+        "title": "Book Your Stay at the Best Hotels in Gurgaon | Ahuja Residences",
+        "description": "Looking for 3 star hotels in Gurugram? Book hotels in Gurgaon with Ahuja Residences and stay in Sector 25, Sector 51, or Sector 83 with modern comforts."
+      },
+      "Noida": {
+        "title": "Hotel Booking Noida Sector 44 | Ahuja Residences",
+        "description": "Enjoy a comfortable stay at hotel booking Noida, Sector 44 close to business hubs, shopping destinations, and key attractions in the city."
+      },
+      "Pune": {
+        "title": "Hotel Rooms in Pune with Easy Hotel Booking | Ahuja Residences",
+        "description": "Looking for hotel rooms in Pune? Enjoy seamless hotel booking in Pune with Ahuja Residences, offering comfortable stays for business and leisure travelers."
+      }
+    },
+    "listings": {
+      "air-by-ahuja-residences": {
+        "title": "AIR By Ahuja Residences – Gurugram"
+      },
+      "ar-suites-klj-square": {
+        "title": "AR Suites KLJ SQUARE – Gurugram"
+      },
+      "ahuja-residency-parklane": {
+        "title": "Ahuja Residency PARKLANE – Gurugram"
+      },
+      "ahuja-residency-city-centre": {
+        "title": "Ahuja Residency CITY CENTRE – Gurugram"
+      },
+      "ahuja-residency-sunder-nagar": {
+        "title": "Ahuja Residency SUNDER NAGAR – Delhi"
+      },
+      "ahuja-residency-noida": {
+        "title": "Ahuja Residency NOIDA"
+      },
+      "ar-suites-fontana-bay": {
+        "title": "AR Suites FONTANA BAY – Pune"
+      },
+      "ar-suites-jewels-royale": {
+        "title": "AR Suites JEWELS ROYALE – Pune"
+      },
+      "ahuja-residency-cybercity-2": {
+        "title": "Ahuja Residency CYBERCITY-2 – Gurugram"
+      },
+      "ahuja-residency-dlf-phase-2": {
+        "title": "Ahuja Residency DLF PHASE-2 – Gurugram"
+      },
+      "ahuja-residency-mayfield-garden": {
+        "title": "Ahuja Residency Mayfield Garden – Gurugram"
+      },
+      "ahuja-residency-cyber-city-1": {
+        "title": "Ahuja Residency CYBERCITY-1 – Gurugram"
+      },
+      "ahuja-residency-sage": {
+        "title": "Ahuja Residency – SAGE – Delhi"
+      },
+      "ahuja-residences-gcr": {
+        "title": "Ahuja Residences GCR"
+      },
+      "hays-air-by-ahuja-residences": {
+        "title": "HAYs AIR by Ahuja Residences"
+      },
+      "ar-suites-sohna-road": {
+        "title": "AR Suites Sohna Road"
+      }
+    }
+  },
+  "serviceApartments": {
+    "metadata": {
+      "title": "Best Serviced Apartments in India | Ahuja Residences",
+      "description": "India's best serviced residences & service accommodation across Delhi, Gurugram, Mumbai, Chennai & Ahmedabad. Premium furnished apartments. Book now!"
+    },
+    "title": "Service Apartments",
+    "cityPrompt": "Select A City For Service Apartments",
+    "filterPlaceholder": "Service Apartments",
+    "cities": {
+      "Ahmedabad": "Ahmedabad",
+      "Chennai": "Chennai",
+      "Delhi": "Delhi",
+      "Gurugram": "Gurugram",
+      "Mumbai": "Mumbai"
+    },
+    "cityMetadata": {
+      "Ahmedabad": {
+        "title": "Ahmedabad Archives - Ahuja Residences"
+      },
+      "Chennai": {
+        "title": "Chennai Archives - Ahuja Residences"
+      },
+      "Delhi": {
+        "title": "Luxury Service Apartments in Delhi | Ahuja Residences",
+        "description": "Stay in fully furnished luxury service apartments in Delhi by Ahuja Residences, located near South Delhi’s embassy belt and Lutyens Zone for a comfortable city experience."
+      },
+      "Gurugram": {
+        "title": "Serviced Apartments Gurgaon & Gurugram | Ahuja Residences",
+        "description": "Looking for service apartments in Gurgaon or Gurugram? Ahuja Residences offers furnished 2, 3 & 4 BHK serviced apartments near Golf Course Road. Book now!"
+      },
+      "Mumbai": {
+        "title": "Mumbai Archives - Ahuja Residences"
+      }
+    },
+    "listings": {
+      "dlf-crest-sector-54-gurgaon": {
+        "title": "DLF CREST Sector 54 Gurugram"
+      },
+      "mahindra-luminare": {
+        "title": "Mahindra Luminare – Gurugram"
+      },
+      "central-park": {
+        "title": "Central Park – Gurugram"
+      },
+      "dlf-park-place": {
+        "title": "DLF PARK PLACE – Gurugram"
+      },
+      "dlf-belaire-sector-54-gurugram": {
+        "title": "DLF BELAIRE Sector 54 Gurugram"
+      },
+      "emaar-digi-home": {
+        "title": "EMAAR DIGI HOME – Gurugram"
+      },
+      "hines-elevate": {
+        "title": "Hines Elevate – Gurugram"
+      },
+      "ireo-grand-arch": {
+        "title": "IREO GRAND ARCH – Gurugram"
+      },
+      "suncity-platinum-towers": {
+        "title": "Suncity Platinum Towers – Gurugram"
+      },
+      "dlf-primus-gurgaon": {
+        "title": "DLF PRIMUS, GURGAON"
+      },
+      "the-room-central-park-ii": {
+        "title": "The Room – Central Park II – Gurugram"
+      },
+      "la-lagune-gurugram": {
+        "title": "La-Lagune Gurugram"
+      },
+      "castle-rock-hiranandani-mumbai": {
+        "title": "Castle Rock Hiranandani Mumbai"
+      },
+      "m3m-golf-estate": {
+        "title": "M3M Golf Estate – Gurugram"
+      },
+      "the-metrozone-by-ozone-group-chennai": {
+        "title": "The Metrozone by Ozone Group Chennai"
+      },
+      "belgravia-central-park-ii": {
+        "title": "Belgravia Central Park II – Gurugram"
+      },
+      "defence-colony-delhi": {
+        "title": "DEFENCE COLONY – DELHI"
+      },
+      "vasant-vihar-delhi": {
+        "title": "VASANT VIHAR – DELHI"
+      },
+      "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram": {
+        "title": "Emaar MGF The Villas, DLF Phase 2, Sector 25, Guru...",
+        "accessibleName": "Emaar MGF The Villas, DLF Phase 2, Sector 25, Gurugram"
+      },
+      "78gokuldham-ahmedabad": {
+        "title": "78@Gokuldham – Ahmedabad"
+      },
+      "kalhar-blues-greens-ahmedabad": {
+        "title": "Kalhar Blues & Greens – Ahmedabad"
+      },
+      "one49-ahmedabad": {
+        "title": "ONE49 – Ahmedabad"
+      },
+      "shanti-niketan": {
+        "title": "Shanti Niketan -DELHI"
+      },
+      "anand-niketan": {
+        "title": "Anand Niketan -DELHI"
+      },
+      "the-crest-velachery-chennai": {
+        "title": "The Crest – Velachery, Chennai"
+      }
+    }
+  }
+}

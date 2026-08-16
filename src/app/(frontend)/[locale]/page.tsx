@@ -30,6 +30,7 @@ export default async function Home({ params }: HomeProps) {
       <HomeStayFeatures content={content.stayFeatures} />
       <HomeProperties
         content={content.properties}
+        locale={locale}
         locationLabels={content.locationLabels}
       />
       <HomeHospitalityServices content={content.hospitalityServices} />

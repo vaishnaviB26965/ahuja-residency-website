@@ -132,6 +132,33 @@ test("accepts structurally matching localized content", () => {
   assert.deepEqual(result, { errors: [], valueCount: 2 });
 });
 
+test("accepts Japanese listing titles with scoped official Latin names", () => {
+  const source = {
+    listings: { hotel: { title: "Example Hotel – Gurugram" } },
+  };
+  const translated = {
+    listings: { hotel: { title: "Example Hotel – グルグラム" } },
+  };
+  const japaneseLatinPathPatterns = [
+    /^<root>\.listings\.[^.]+\.title$/,
+  ];
+  const result = auditLocalizedContent(
+    source,
+    translated,
+    { japaneseLatinPathPatterns },
+  );
+  const unscoped = auditLocalizedContent(source, translated);
+  const untranslated = auditLocalizedContent(source, source, {
+    japaneseLatinPathPatterns,
+  });
+
+  assert.deepEqual(result.errors, []);
+  assert.ok(unscoped.errors.some((error) => error.includes("unapproved Latin")));
+  assert.ok(
+    untranslated.errors.some((error) => error.includes("must be translated")),
+  );
+});
+
 test("rejects changed topology, blanks, and invariants", () => {
   const result = auditLocalizedContent(
     {
@@ -231,7 +258,7 @@ test("rejects guest-facing literals in declared localized source", () => {
 test("accepts localized source values supplied through expressions", () => {
   const errors = auditLocalizedSource(`
     export function Example({content}) {
-      return <><p>{content.copy}</p><Widget title={content.title} /><button aria-controls="details-panel" /><input aria-describedby="email-help" name="email" /><span aria-hidden="true">‹</span></>;
+      return <><p>{content.copy}</p><Widget propertyType="hotel" title={content.title} /><button aria-controls="details-panel" /><input aria-describedby="email-help" name="email" /><span aria-hidden="true">‹</span></>;
     }
   `, "Example.tsx");
 

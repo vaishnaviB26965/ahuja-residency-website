@@ -80,6 +80,10 @@
     "previousTestimonial": "前のお客様の声を表示",
     "nextTestimonial": "次のお客様の声を表示"
   },
+  "propertyArchive": {
+    "location": "{city}の",
+    "status": "{count, plural, one {{location}物件を#件表示しています。} other {{location}物件を#件表示しています。}}"
+  },
   "propertyAction": {
     "stayOptions": "{propertyName}の宿泊オプション",
     "actions": "宿泊施設の操作",

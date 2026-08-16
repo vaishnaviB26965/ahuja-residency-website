@@ -11,7 +11,7 @@ export function ArchiveCityFilter({
   placeholder,
 }: {
   activeCity?: string;
-  cities: readonly string[];
+  cities: readonly { label: string; value: string }[];
   hrefBase: string;
   labelId: string;
   placeholder: string;
@@ -37,8 +37,8 @@ export function ArchiveCityFilter({
     >
       <option value="">{placeholder}</option>
       {cities.map((city) => (
-        <option key={city} value={city}>
-          {city}
+        <option key={city.value} value={city.value}>
+          {city.label}
         </option>
       ))}
     </select>

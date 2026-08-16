@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { ArchiveCityFilter } from "./ArchiveCityFilter";
 
@@ -9,6 +11,28 @@ export type PropertyArchiveListing<City extends string = string> = {
   slug: string;
   title: string;
 };
+
+type PropertyArchiveListingCopy = {
+  accessibleName?: string;
+  title: string;
+};
+
+export function localizePropertyListings<
+  Listing extends PropertyArchiveListing,
+>(
+  listings: readonly Listing[],
+  copyBySlug: Readonly<Record<string, PropertyArchiveListingCopy>>,
+) {
+  return listings.map((listing) => {
+    const copy = copyBySlug[listing.slug];
+
+    if (!copy) {
+      throw new Error(`Localized property listing not found: ${listing.slug}`);
+    }
+
+    return { ...listing, ...copy };
+  });
+}
 
 export function resolveArchiveCity<City extends string>(
   cities: readonly City[],
@@ -63,23 +87,28 @@ export function PropertyListingCard({
   );
 }
 
-export function PropertyArchive({
+export async function PropertyArchive({
   activeCity,
+  activeCityLabel,
   cities,
   cityPrompt,
   filterPlaceholder,
   hrefBase,
   listings,
+  locale,
   title,
 }: {
   activeCity?: string;
-  cities: readonly string[];
+  activeCityLabel?: string;
+  cities: readonly { label: string; value: string }[];
   cityPrompt: string;
   filterPlaceholder: string;
   hrefBase: string;
   listings: readonly PropertyArchiveListing[];
+  locale: Locale;
   title: string;
 }) {
+  const t = await getTranslations({ locale, namespace: "propertyArchive" });
   const cityLabelId = `${hrefBase.slice(1).replaceAll("/", "-")}-city-label`;
 
   return (
@@ -90,7 +119,7 @@ export function PropertyArchive({
           className="absolute inset-0 bg-linear-to-b from-[#134779] to-[rgba(34,34,34,0.99)]"
         />
         <h1 className="font-display relative text-center text-[30px] leading-[1.2] font-normal text-rule nav:text-[40px]">
-          {activeCity ?? title}
+          {activeCityLabel ?? title}
         </h1>
       </section>
 
@@ -123,8 +152,12 @@ export function PropertyArchive({
         </div>
 
         <p className="sr-only" role="status">
-          Showing {listings.length} properties
-          {activeCity ? ` in ${activeCity}` : ""}.
+          {t("status", {
+            count: listings.length,
+            location: activeCityLabel
+              ? t("location", { city: activeCityLabel })
+              : "",
+          })}
         </p>
       </section>
       <div aria-hidden="true" className="h-36" />

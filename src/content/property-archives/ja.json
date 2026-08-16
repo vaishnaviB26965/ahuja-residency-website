@@ -1,0 +1,198 @@
+{
+  "hotels": {
+    "metadata": {
+      "title": "快適な滞在のためのホテル検索・予約・客室タイプ | Ahuja Residences",
+      "description": "Ahuja Residencesでお近くのホテルをご予約ください。上質な客室タイプ、分かりやすい予約、快適な滞在、ビジネスやレジャーに便利なホテルをご案内します。"
+    },
+    "title": "ホテル",
+    "cityPrompt": "ホテルを都市から選ぶ",
+    "filterPlaceholder": "ホテル",
+    "cities": {
+      "Delhi": "デリー",
+      "Gurugram": "グルグラム",
+      "Noida": "ノイダ",
+      "Pune": "プネー"
+    },
+    "cityMetadata": {
+      "Delhi": {
+        "title": "デリー空港周辺のブティックホテル | Ahuja Residences",
+        "description": "デリー空港周辺でホテルをお探しですか？Ahuja Residencesのブティックホテルで、便利で快適なくつろぎの滞在をお楽しみください。"
+      },
+      "Gurugram": {
+        "title": "グルガオンのおすすめホテルを予約 | Ahuja Residences",
+        "description": "グルグラムで3つ星ホテルをお探しですか？Ahuja Residencesなら、セクター25、セクター51、セクター83で現代的な快適さを備えたホテルをご予約いただけます。"
+      },
+      "Noida": {
+        "title": "ノイダ・セクター44のホテル予約 | Ahuja Residences",
+        "description": "ビジネス街、ショッピングスポット、市内の主要な見どころに近いノイダ・セクター44で、快適なホテルステイをお楽しみください。"
+      },
+      "Pune": {
+        "title": "プネーのホテル客室を簡単予約 | Ahuja Residences",
+        "description": "プネーでホテルの客室をお探しですか？Ahuja Residencesでは、ビジネスにもレジャーにも快適な滞在を分かりやすくご予約いただけます。"
+      }
+    },
+    "listings": {
+      "air-by-ahuja-residences": {
+        "title": "AIR By Ahuja Residences – グルグラム"
+      },
+      "ar-suites-klj-square": {
+        "title": "AR Suites KLJ SQUARE – グルグラム"
+      },
+      "ahuja-residency-parklane": {
+        "title": "Ahuja Residency PARKLANE – グルグラム"
+      },
+      "ahuja-residency-city-centre": {
+        "title": "Ahuja Residency CITY CENTRE – グルグラム"
+      },
+      "ahuja-residency-sunder-nagar": {
+        "title": "Ahuja Residency SUNDER NAGAR – デリー"
+      },
+      "ahuja-residency-noida": {
+        "title": "Ahuja Residency NOIDA（ノイダ）"
+      },
+      "ar-suites-fontana-bay": {
+        "title": "AR Suites FONTANA BAY – プネー"
+      },
+      "ar-suites-jewels-royale": {
+        "title": "AR Suites JEWELS ROYALE – プネー"
+      },
+      "ahuja-residency-cybercity-2": {
+        "title": "Ahuja Residency CYBERCITY-2 – グルグラム"
+      },
+      "ahuja-residency-dlf-phase-2": {
+        "title": "Ahuja Residency DLF PHASE-2 – グルグラム"
+      },
+      "ahuja-residency-mayfield-garden": {
+        "title": "Ahuja Residency Mayfield Garden – グルグラム"
+      },
+      "ahuja-residency-cyber-city-1": {
+        "title": "Ahuja Residency CYBERCITY-1 – グルグラム"
+      },
+      "ahuja-residency-sage": {
+        "title": "Ahuja Residency – SAGE – デリー"
+      },
+      "ahuja-residences-gcr": {
+        "title": "Ahuja Residences GCR（グルグラム）"
+      },
+      "hays-air-by-ahuja-residences": {
+        "title": "HAYs AIR by Ahuja Residences（グルグラム）"
+      },
+      "ar-suites-sohna-road": {
+        "title": "AR Suites Sohna Road（グルグラム）"
+      }
+    }
+  },
+  "serviceApartments": {
+    "metadata": {
+      "title": "インドの上質なサービスアパートメント | Ahuja Residences",
+      "description": "デリー、グルグラム、ムンバイ、チェンナイ、アーメダバードで、上質な家具付きサービスレジデンスとサービスアパートメントをご案内します。"
+    },
+    "title": "サービスアパートメント",
+    "cityPrompt": "サービスアパートメントを都市から選ぶ",
+    "filterPlaceholder": "サービスアパートメント",
+    "cities": {
+      "Ahmedabad": "アーメダバード",
+      "Chennai": "チェンナイ",
+      "Delhi": "デリー",
+      "Gurugram": "グルグラム",
+      "Mumbai": "ムンバイ"
+    },
+    "cityMetadata": {
+      "Ahmedabad": {
+        "title": "アーメダバードのサービスアパートメント | Ahuja Residences"
+      },
+      "Chennai": {
+        "title": "チェンナイのサービスアパートメント | Ahuja Residences"
+      },
+      "Delhi": {
+        "title": "デリーの高級サービスアパートメント | Ahuja Residences",
+        "description": "南デリーの大使館街やルティエンス地区に近いAhuja Residencesの家具付き高級サービスアパートメントで、快適な都市滞在をお楽しみください。"
+      },
+      "Gurugram": {
+        "title": "グルガオン・グルグラムのサービスアパートメント | Ahuja Residences",
+        "description": "グルガオンまたはグルグラムでサービスアパートメントをお探しですか？Ahuja Residencesでは、ゴルフコース・ロード周辺に家具付きの2、3、4 BHKサービスアパートメントをご用意しています。"
+      },
+      "Mumbai": {
+        "title": "ムンバイのサービスアパートメント | Ahuja Residences"
+      }
+    },
+    "listings": {
+      "dlf-crest-sector-54-gurgaon": {
+        "title": "DLF CREST Sector 54（グルグラム）"
+      },
+      "mahindra-luminare": {
+        "title": "Mahindra Luminare – グルグラム"
+      },
+      "central-park": {
+        "title": "Central Park – グルグラム"
+      },
+      "dlf-park-place": {
+        "title": "DLF PARK PLACE – グルグラム"
+      },
+      "dlf-belaire-sector-54-gurugram": {
+        "title": "DLF BELAIRE Sector 54（グルグラム）"
+      },
+      "emaar-digi-home": {
+        "title": "EMAAR DIGI HOME – グルグラム"
+      },
+      "hines-elevate": {
+        "title": "Hines Elevate – グルグラム"
+      },
+      "ireo-grand-arch": {
+        "title": "IREO GRAND ARCH – グルグラム"
+      },
+      "suncity-platinum-towers": {
+        "title": "Suncity Platinum Towers – グルグラム"
+      },
+      "dlf-primus-gurgaon": {
+        "title": "DLF PRIMUS（グルガオン）"
+      },
+      "the-room-central-park-ii": {
+        "title": "The Room – Central Park II – グルグラム"
+      },
+      "la-lagune-gurugram": {
+        "title": "La-Lagune グルグラム"
+      },
+      "castle-rock-hiranandani-mumbai": {
+        "title": "Castle Rock Hiranandani ムンバイ"
+      },
+      "m3m-golf-estate": {
+        "title": "M3M Golf Estate – グルグラム"
+      },
+      "the-metrozone-by-ozone-group-chennai": {
+        "title": "The Metrozone by Ozone Group チェンナイ"
+      },
+      "belgravia-central-park-ii": {
+        "title": "Belgravia Central Park II – グルグラム"
+      },
+      "defence-colony-delhi": {
+        "title": "DEFENCE COLONY – デリー"
+      },
+      "vasant-vihar-delhi": {
+        "title": "VASANT VIHAR – デリー"
+      },
+      "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram": {
+        "title": "Emaar MGF The Villas, DLF Phase 2, Sector 25, グル...",
+        "accessibleName": "Emaar MGF The Villas, DLF Phase 2, Sector 25, グルグラム"
+      },
+      "78gokuldham-ahmedabad": {
+        "title": "78@Gokuldham – アーメダバード"
+      },
+      "kalhar-blues-greens-ahmedabad": {
+        "title": "Kalhar Blues & Greens – アーメダバード"
+      },
+      "one49-ahmedabad": {
+        "title": "ONE49 – アーメダバード"
+      },
+      "shanti-niketan": {
+        "title": "Shanti Niketan -デリー"
+      },
+      "anand-niketan": {
+        "title": "Anand Niketan -デリー"
+      },
+      "the-crest-velachery-chennai": {
+        "title": "The Crest – Velachery, チェンナイ"
+      }
+    }
+  }
+}
