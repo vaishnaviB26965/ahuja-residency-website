@@ -111,9 +111,9 @@ content ownership, and booking-provider cooperation are confirmed.
   enquiry fields, source/service routing, destination, consent copy, retention rules,
   validation and accessible errors, spam protection, analytics events, and submission
   failure/success states before enabling online submissions.
-- [ ] Replace the hardcoded dining, restaurant, meeting, banquet, venue-location,
-  venue-capacity, testimonial, opening-hours, event-contact, and temporary
-  production-media data in `(restaurants-and-banquets)/` with editor-readable Payload
+- [ ] Replace the audited paired dining, restaurant, meeting, banquet,
+  venue-location, venue-capacity, testimonial, opening-hours, event-contact, and
+  temporary production-media data in `src/content/` with editor-readable Payload
   dining and event records
   plus Site Settings. Confirm venue facts and capacity figures with an approved source;
   define reservation and event-enquiry recipients, consent copy, retention, CRM/email
@@ -147,7 +147,11 @@ content ownership, and booking-provider cooperation are confirmed.
   explicit keep, replace, redirect, or retire outcome to the 32 indexed Web Stories,
   the 12 legacy `?ktspcategory=` testimonial URLs, and every other indexed URL. Keep
   [`URL_MIGRATION.md`](URL_MIGRATION.md) current as those outcomes are approved, and
-  retain the permanent `/blogs/blog/` to `/blogs/` compatibility redirect.
+  retain the permanent `/blogs/blog/` to `/blogs/` compatibility redirect. Exact-shape
+  no-fallback content pairs now cover the shell, home, About, Managed Housing, Partner
+  With Us, Hospitality Services, Asagao, Café Breeze, Food & Beverages, Meetings,
+  Banquets, Restaurants & Banquets, and the Gurugram, New Delhi, and Pune event pages;
+  the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
   options, and temporary production media URLs in `hotels/` and
   `service-apartments/` with published Payload Property queries and Media

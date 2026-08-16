@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { DiningContact } from "./DiningContact";
 import { VenuePageHero } from "./VenuePageHero";
 
@@ -9,27 +9,53 @@ type VenueCard = {
 };
 
 type VenueGroup = {
-  exploreHref: string;
   featuredCard: VenueCard;
-  featuredSide: "left" | "right";
+  href: string;
   supportingCards: readonly VenueCard[];
   title?: string;
 };
 
-export type EventLocation = {
+type EventLocation = {
   description: string;
   eyebrow: string;
   groups: readonly VenueGroup[];
-  heroImage: string;
   heroTitle: string;
+  image: string;
   title: string;
 };
 
-export function EventLocationPage({ location }: { location: EventLocation }) {
+type DiningContactContent = {
+  contactLabel: string;
+  copy: string;
+  expertLabel: string;
+  href: string;
+  imageAlt: string;
+  overline: string;
+  phone: string;
+  title: string;
+};
+
+type FeaturedSide = "left" | "right";
+
+export function EventLocationPage({
+  contact,
+  exploreLabel,
+  featuredSides,
+  location,
+}: {
+  contact: DiningContactContent;
+  exploreLabel: string;
+  featuredSides: readonly FeaturedSide[];
+  location: EventLocation;
+}) {
+  if (featuredSides.length !== location.groups.length) {
+    throw new Error("Each event location group must have a featured-card side.");
+  }
+
   return (
     <main id="main-content">
       <VenuePageHero
-        image={location.heroImage}
+        image={location.image}
         style="location"
         title={location.heroTitle}
       />
@@ -48,34 +74,47 @@ export function EventLocationPage({ location }: { location: EventLocation }) {
       </section>
       <div className="px-5 pb-[70px] sm:px-8 nav:px-[50px]">
         {location.groups.map((group, index) => (
-          <VenueGroupSection group={group} index={index} key={group.title ?? index} />
+          <VenueGroupSection
+            exploreLabel={exploreLabel}
+            featuredSide={featuredSides[index]!}
+            group={group}
+            index={index}
+            key={group.title ?? index}
+          />
         ))}
       </div>
       <DiningContact
-        copy="Whether you are planning a business stay, a private celebration, or a corporate event, our team can help you choose the right Ahuja Residences venue and plan the next steps."
+        contactLabel={contact.contactLabel}
+        copy={contact.copy}
+        expertLabel={contact.expertLabel}
+        imageAlt={contact.imageAlt}
         mobileHeight={944}
+        overline={contact.overline}
+        phone={contact.phone}
+        phoneHref={contact.href}
         tabletHeight={620}
-        title="Let’s Make Your Next Stay Effortless"
+        title={contact.title}
       />
     </main>
   );
 }
 
 function VenueGroupSection({
+  exploreLabel,
+  featuredSide,
   group,
   index,
 }: {
+  exploreLabel: string;
+  featuredSide: FeaturedSide;
   group: VenueGroup;
   index: number;
 }) {
   const titleId = group.title ? `venue-group-${index}` : undefined;
-  const featuredLeft = group.featuredSide === "left";
+  const featuredLeft = featuredSide === "left";
 
   return (
-    <section
-      aria-labelledby={titleId}
-      className={index === 0 ? "" : "mt-[70px]"}
-    >
+    <section aria-labelledby={titleId} className={index === 0 ? "" : "mt-[70px]"}>
       {group.title ? (
         <h2
           className="font-display text-brand mb-10 text-center text-[1.875rem] leading-[1.1] font-normal nav:text-[2.5rem]"
@@ -100,7 +139,8 @@ function VenueGroupSection({
           className={`min-h-[340px] nav:min-h-[550px] ${
             featuredLeft ? "nav:order-1" : "nav:order-2"
           }`}
-          exploreHref={group.exploreHref}
+          exploreHref={group.href}
+          exploreLabel={exploreLabel}
         />
       </div>
     </section>
@@ -141,10 +181,12 @@ function VenueCardPanel({
   card,
   className,
   exploreHref,
+  exploreLabel,
 }: {
   card: VenueCard;
   className: string;
   exploreHref?: string;
+  exploreLabel?: string;
 }) {
   return (
     <article
@@ -163,12 +205,12 @@ function VenueCardPanel({
         <h3 className="font-display order-2 text-[1.875rem] leading-[1.05] font-normal text-white nav:text-[2.125rem]">
           {card.title}
         </h3>
-        {exploreHref ? (
+        {exploreHref && exploreLabel ? (
           <Link
             className="font-display bg-brand order-1 mb-5 inline-flex min-h-[50px] items-center justify-center rounded-full px-[30px] text-sm uppercase text-white transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             href={exploreHref}
           >
-            Explore More
+            {exploreLabel}
           </Link>
         ) : null}
       </div>

@@ -6,6 +6,7 @@ import {
   isStructurallySame,
   parse,
 } from "@formatjs/icu-messageformat-parser";
+import { auditLocalizedSourceFiles } from "./localized-source-audit.mjs";
 
 function collectMessages(value, locale, path = "", messages = new Map()) {
   if (typeof value === "string") {
@@ -47,6 +48,24 @@ function parseMessage(message, locale, path) {
   }
 }
 
+function messageLiteralText(elements) {
+  let value = "";
+  for (const element of elements) {
+    if (element.type === 0) {
+      value += element.value;
+    }
+    if (Array.isArray(element.children)) {
+      value += messageLiteralText(element.children);
+    }
+    if (element.options) {
+      for (const option of Object.values(element.options)) {
+        value += messageLiteralText(option.value);
+      }
+    }
+  }
+  return value;
+}
+
 const approvedInvariantTextValues = new Set([
   "Ahuja Rentals",
   "Ahuja Residences",
@@ -58,6 +77,138 @@ const japaneseScriptPattern =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const latinLetterPattern = /[A-Za-z]/;
 
+const approvedJapaneseLatinTerms = [
+  "AHUJA RESIDENCY Pvt.Ltd.",
+  "AIR by Ahuja Residences",
+  "Air by Ahuja",
+  "AR Suites",
+  "AR Suites Jewels Royale",
+  "AR Suites KLJ Square",
+  "Ahuja Residency Pvt. Ltd.",
+  "Ahuja Residency Pvt Ltd",
+  "Ahuja Residences",
+  "Ahuja Residency",
+  "Ahuja Rentals",
+  "Lime PropCare",
+  "LimeProp Care",
+  "Lime Services",
+  "Yuhi Hospitality",
+  "The Belaire",
+  "Shri Ram College of Commerce",
+  "London School of Economics",
+  "Harvard Business School",
+  "Owner President Management Program",
+  "CII Northern Region Council",
+  "CII Young Indians",
+  "Millennium City Guest House Association",
+  "Guru Gobind Singh Indraprastha University",
+  "Kamala Nehru College",
+  "Jesus and Mary College",
+  "International Management Institute",
+  "Turn it Around",
+  "Young FICCI Ladies Organisation",
+  "St. Stephen’s College",
+  "IMD Business School",
+  "Eternit Everest Ltd.",
+  "Group 4 Securicor",
+  "SIS India",
+  "Rajiv Gandhi Cancer Institute & Research Centre",
+  "The Container Corporation of India",
+  "Tata Teleservices Ltd",
+  "Hughes Software",
+  "Oracle Software",
+  "Wipro BPO",
+  "Quatrro Global Services Ltd.",
+  "Tata Management Training Center",
+  "Tata Group",
+  "Tata",
+  "Accenture",
+  "Nestlé",
+  "Facebook",
+  "Instagram",
+  "LinkedIn",
+  "YouTube",
+  "TripAdvisor",
+  "Google",
+  "Wi-Fi",
+  "B.Com",
+  "Hons",
+  "CII",
+  "YPO",
+  "FICCI",
+  "IMD",
+  "IFL",
+  "IMFL",
+  "AGM",
+  "GST",
+  "BHK",
+  "NRI",
+  "HVAC",
+  "LPCS",
+  "TTL",
+  "FMSS",
+  "EHS",
+  "KLJ",
+  "JCM",
+  "MGF",
+  "NH",
+  "AR",
+  "Air",
+  "Ahuja",
+];
+
+const ignoredJapaneseLatinPatterns = [
+  /<\/?[A-Za-z][A-Za-z0-9]*>/g,
+  /\{[A-Za-z][A-Za-z0-9_]*/g,
+  /\{[^{}]+\}/g,
+  /https?:\/\/[^\s<>\"]+/g,
+  /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,
+  /(?<![A-Za-z])\d+[A-Z](?![A-Za-z])/g,
+];
+
+function escapePattern(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+const approvedJapaneseLatinPatterns = approvedJapaneseLatinTerms
+  .toSorted((first, second) => second.length - first.length)
+  .map(
+    (term) =>
+      new RegExp(`(?<![A-Za-z])${escapePattern(term)}(?![A-Za-z])`, "g"),
+  );
+
+function unapprovedJapaneseLatinText(value) {
+  let residue = value;
+  for (const pattern of ignoredJapaneseLatinPatterns) {
+    residue = residue.replace(pattern, "");
+  }
+  for (const pattern of approvedJapaneseLatinPatterns) {
+    residue = residue.replace(pattern, "");
+  }
+  return residue.match(/[A-Za-z]+(?:[ '-][A-Za-z]+)*/)?.[0];
+}
+
+function countMatches(value, pattern) {
+  return value.match(pattern)?.length ?? 0;
+}
+
+function auditJapaneseDayPeriods(sourceValue, translatedValue) {
+  const expectedMorning = countMatches(sourceValue, /\bAM\b/gi);
+  const expectedEvening = countMatches(sourceValue, /\bPM\b/gi);
+  if (expectedMorning === 0 && expectedEvening === 0) {
+    return;
+  }
+
+  const receivedMorning = countMatches(translatedValue, /午前/g);
+  const receivedEvening = countMatches(translatedValue, /午後/g);
+  if (
+    expectedMorning !== receivedMorning ||
+    expectedEvening !== receivedEvening
+  ) {
+    return `changes AM/PM meaning: expected ${expectedMorning} 午前 and ${expectedEvening} 午後, received ${receivedMorning} 午前 and ${receivedEvening} 午後`;
+  }
+}
+
 function auditJapaneseText(sourceValue, translatedValue, allowInvariant = false) {
   if (
     allowInvariant ||
@@ -67,15 +218,23 @@ function auditJapaneseText(sourceValue, translatedValue, allowInvariant = false)
     return;
   }
 
+  if (!/\p{L}/u.test(sourceValue) && !/\p{L}/u.test(translatedValue)) {
+    return;
+  }
+
   if (sourceValue === translatedValue) {
     return "must be translated or explicitly allowlisted";
   }
 
-  if (
-    latinLetterPattern.test(translatedValue) &&
-    !japaneseScriptPattern.test(translatedValue)
-  ) {
-    return "contains unapproved English-only text";
+  if (!japaneseScriptPattern.test(translatedValue)) {
+    return "must contain Japanese text";
+  }
+
+  if (latinLetterPattern.test(translatedValue)) {
+    const unapprovedText = unapprovedJapaneseLatinText(translatedValue);
+    if (unapprovedText) {
+      return `contains unapproved Latin text ${JSON.stringify(unapprovedText)}`;
+    }
   }
 }
 
@@ -118,14 +277,6 @@ export function auditMessages(
       errors.push(`${translationLocale}:${path} must not be blank`);
     }
 
-    const japaneseTextError = auditJapaneseText(
-      sourceMessage,
-      translatedMessage,
-    );
-    if (japaneseTextError) {
-      errors.push(`${translationLocale}:${path} ${japaneseTextError}`);
-    }
-
     const sourceAst = parseMessage(sourceMessage, sourceLocale, path);
     const translationAst = parseMessage(
       translatedMessage,
@@ -141,6 +292,24 @@ export function auditMessages(
     }
 
     if (sourceAst.ast && translationAst.ast) {
+      const sourceLiteral = messageLiteralText(sourceAst.ast);
+      const translationLiteral = messageLiteralText(translationAst.ast);
+      const japaneseTextError = auditJapaneseText(
+        sourceLiteral,
+        translationLiteral,
+      );
+      if (japaneseTextError) {
+        errors.push(`${translationLocale}:${path} ${japaneseTextError}`);
+      }
+
+      const dayPeriodError = auditJapaneseDayPeriods(
+        sourceLiteral,
+        translationLiteral,
+      );
+      if (dayPeriodError) {
+        errors.push(`${translationLocale}:${path} ${dayPeriodError}`);
+      }
+
       const comparison = isStructurallySame(sourceAst.ast, translationAst.ast);
       if (!comparison.success) {
         const detail = comparison.error?.message;
@@ -162,10 +331,28 @@ const invariantContentFields = new Set([
   "icon",
   "image",
   "linkedin",
-  "name",
   "phone",
   "slug",
   "url",
+]);
+
+const invariantContentPathPatterns = new Map([
+  [
+    "about",
+    [/^<root>\.(?:directors|team)\.items\[\d+\]\.name$/],
+  ],
+  [
+    "hospitality-services",
+    [/^<root>\.contacts\.[^.]+\.name$/],
+  ],
+  [
+    "partner",
+    [/^<root>\.leadership\.items\[\d+\]\.name$/],
+  ],
+  [
+    "restaurants-banquet",
+    [/^<root>\.testimonials\.items\[\d+\]\.name$/],
+  ],
 ]);
 
 const protectedContentTokens = [
@@ -194,7 +381,11 @@ function contentType(value) {
 export function auditLocalizedContent(
   source,
   translation,
-  { sourceLocale = "en", translationLocale = "ja" } = {},
+  {
+    invariantPathPatterns = [],
+    sourceLocale = "en",
+    translationLocale = "ja",
+  } = {},
 ) {
   const errors = [];
   let valueCount = 0;
@@ -275,17 +466,31 @@ export function auditLocalizedContent(
       const invariantField = Boolean(
         field && invariantContentFields.has(field),
       );
-      if (invariantField && sourceValue !== translatedValue) {
+      const invariantPath = invariantPathPatterns.some((pattern) =>
+        pattern.test(path),
+      );
+      const invariantValue = invariantField || invariantPath;
+      if (invariantValue && sourceValue !== translatedValue) {
         errors.push(`${translationLocale}:${path} must match the invariant English value`);
       }
 
       const japaneseTextError = auditJapaneseText(
         sourceValue,
         translatedValue,
-        invariantField,
+        invariantValue,
       );
       if (japaneseTextError) {
         errors.push(`${translationLocale}:${path} ${japaneseTextError}`);
+      }
+
+      if (!invariantValue) {
+        const dayPeriodError = auditJapaneseDayPeriods(
+          sourceValue,
+          translatedValue,
+        );
+        if (dayPeriodError) {
+          errors.push(`${translationLocale}:${path} ${dayPeriodError}`);
+        }
       }
       return;
     }
@@ -340,7 +545,9 @@ async function auditContentFiles(contentRoot) {
       readJson(englishPath),
       readJson(japanesePath),
     ]);
-    const result = auditLocalizedContent(english, japanese);
+    const result = auditLocalizedContent(english, japanese, {
+      invariantPathPatterns: invariantContentPathPatterns.get(label) ?? [],
+    });
     errors.push(...result.errors.map((error) => `${label}:${error}`));
     pairCount += 1;
     valueCount += result.valueCount;
@@ -350,13 +557,14 @@ async function auditContentFiles(contentRoot) {
 }
 
 async function main() {
-  const [english, japanese] = await Promise.all([
+  const [english, japanese, sourceResult] = await Promise.all([
     readJson(resolve("messages/en.json")),
     readJson(resolve("messages/ja.json")),
+    auditLocalizedSourceFiles(),
   ]);
   const result = auditMessages(english, japanese);
   const contentResult = await auditContentFiles(resolve("src/content"));
-  result.errors.push(...contentResult.errors);
+  result.errors.push(...contentResult.errors, ...sourceResult.errors);
 
   if (result.errors.length > 0) {
     console.error("Locale audit failed:");
@@ -368,7 +576,7 @@ async function main() {
   }
 
   console.log(
-    `Locale audit passed: ${result.messageCount} messages and ${contentResult.valueCount} content values match across ${contentResult.pairCount} content pair.`,
+    `Locale audit passed: ${result.messageCount} messages, ${contentResult.valueCount} content values across ${contentResult.pairCount} content pair, and ${sourceResult.fileCount} localized source files match.`,
   );
 }
 

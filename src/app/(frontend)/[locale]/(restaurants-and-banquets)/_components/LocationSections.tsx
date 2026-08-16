@@ -29,9 +29,11 @@ export function LocationBand({
 }
 
 export function LocationMapPanel({
+  linkLabel,
   mapHref,
   title,
 }: {
+  linkLabel: string;
   mapHref: string;
   title: string;
 }) {
@@ -55,7 +57,7 @@ export function LocationMapPanel({
           rel="noreferrer"
           target="_blank"
         >
-          View location on Google Maps
+          {linkLabel}
         </a>
       </div>
     </section>

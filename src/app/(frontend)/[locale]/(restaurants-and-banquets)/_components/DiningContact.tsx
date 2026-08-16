@@ -1,19 +1,27 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
+import { Link } from "@/i18n/navigation";
 
 export function DiningContact({
+  contactLabel,
   copy,
+  expertLabel,
+  imageAlt,
   mobileHeight = 766,
-  phone = "+91 8899770770",
-  phoneHref = "tel:+918899770770",
+  overline,
+  phone,
+  phoneHref,
   tabletHeight,
   title,
 }: {
+  contactLabel: string;
   copy: string;
+  expertLabel: string;
+  imageAlt: string;
   mobileHeight?: number;
-  phone?: string;
-  phoneHref?: string;
+  overline: string;
+  phone: string;
+  phoneHref: string;
   tabletHeight?: number;
   title: string;
 }) {
@@ -39,7 +47,7 @@ export function DiningContact({
       <div className="content-scroll-reveal mx-auto grid h-[calc(100%-20px)] max-w-[1340px] overflow-hidden bg-surface nav:h-[500px] nav:grid-cols-[35%_65%]">
         <div className="relative min-h-[100px] nav:min-h-[500px]">
           <Image
-            alt="Ahuja Residences courtyard seating"
+            alt={imageAlt}
             className="object-cover"
             fill
             sizes="(min-width: 1024px) 35vw, 90vw"
@@ -47,7 +55,7 @@ export function DiningContact({
           />
         </div>
         <div className="flex flex-col justify-center px-5 py-10 sm:px-10 lg:p-[50px]">
-          <p className="font-display text-brand text-sm uppercase">Contact Us</p>
+          <p className="font-display text-brand text-sm uppercase">{overline}</p>
           <h2
             className="font-display text-brand mt-3 text-[1.875rem] leading-none font-normal sm:text-[2.5rem]"
             id="dining-contact-title"
@@ -60,13 +68,13 @@ export function DiningContact({
               className="font-display bg-accent inline-flex min-h-[50px] items-center justify-center rounded-[25px] px-[30px] text-sm uppercase text-white transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               href="/contact-us/"
             >
-              Contact Us
+              {contactLabel}
             </Link>
             <a
               className="text-brand rounded-sm text-left hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
               href={phoneHref}
             >
-              <span className="block text-base">Need help? Talk to an Expert</span>
+              <span className="block text-base">{expertLabel}</span>
               <strong className="mt-2 block text-2xl leading-none font-medium">{phone}</strong>
             </a>
           </div>

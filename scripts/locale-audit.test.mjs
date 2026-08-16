@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { auditLocalizedContent, auditMessages } from "./locale-audit.mjs";
+import { auditLocalizedSource } from "./localized-source-audit.mjs";
 
 test("accepts matching translated messages", () => {
   const result = auditMessages(
@@ -55,8 +56,19 @@ test("rejects untranslated and English-only messages", () => {
     ),
   );
   assert.ok(
+    result.errors.includes("ja:labels.rewritten must contain Japanese text"),
+  );
+});
+
+test("rejects English residue mixed into Japanese messages", () => {
+  const result = auditMessages(
+    { labels: { copy: "This entire sentence remains English." } },
+    { labels: { copy: "This entire sentence remains English. あ" } },
+  );
+
+  assert.ok(
     result.errors.includes(
-      "ja:labels.rewritten contains unapproved English-only text",
+      'ja:labels.copy contains unapproved Latin text "This entire sentence remains English"',
     ),
   );
 });
@@ -78,7 +90,7 @@ test("rejects replacing one approved invariant with another", () => {
 
   assert.ok(
     result.errors.includes(
-      "ja:site.name contains unapproved English-only text",
+      "ja:site.name must contain Japanese text",
     ),
   );
 });
@@ -152,6 +164,25 @@ test("rejects changed invariant identifiers", () => {
   );
 });
 
+test("requires name fields to be explicitly invariant", () => {
+  const unclassified = auditLocalizedContent(
+    { card: { name: "Managed Housing" } },
+    { card: { name: "Managed Housing" } },
+  );
+  const approved = auditLocalizedContent(
+    { people: [{ name: "Akira Ahuja" }] },
+    { people: [{ name: "Akira Ahuja" }] },
+    { invariantPathPatterns: [/^<root>\.people\[\d+\]\.name$/] },
+  );
+
+  assert.ok(
+    unclassified.errors.includes(
+      "ja:<root>.card.name must be translated or explicitly allowlisted",
+    ),
+  );
+  assert.deepEqual(approved, { errors: [], valueCount: 1 });
+});
+
 test("rejects untranslated and English-only content", () => {
   const result = auditLocalizedContent(
     { copied: "Managed Housing", rewritten: "Managed Housing" },
@@ -164,10 +195,56 @@ test("rejects untranslated and English-only content", () => {
     ),
   );
   assert.ok(
-    result.errors.includes(
-      "ja:<root>.rewritten contains unapproved English-only text",
+    result.errors.includes("ja:<root>.rewritten must contain Japanese text"),
+  );
+});
+
+test("preserves English AM and PM meaning in Japanese", () => {
+  const changed = auditLocalizedContent(
+    { hours: "7:30 AM – 10:30 PM" },
+    { hours: "7:30～10:30" },
+  );
+  const preserved = auditLocalizedContent(
+    { hours: "7:30 AM – 10:30 PM" },
+    { hours: "午前7:30～午後10:30" },
+  );
+
+  assert.ok(
+    changed.errors.includes(
+      "ja:<root>.hours changes AM/PM meaning: expected 1 午前 and 1 午後, received 0 午前 and 0 午後",
     ),
   );
+  assert.deepEqual(preserved, { errors: [], valueCount: 1 });
+});
+
+test("rejects guest-facing literals in declared localized source", () => {
+  const errors = auditLocalizedSource(`
+    export function Example({content}) {
+      return <><p>Contact Us</p><Widget copy={"Still English"} heading={\`Welcome \${content.name}\`} /><input aria-label="Email" /><div className="layout" id="safe" /></>;
+    }
+  `, "Example.tsx");
+
+  assert.equal(errors.length, 4);
+  assert.ok(errors.every((error) => error.includes("guest-facing literal")));
+});
+
+test("accepts localized source values supplied through expressions", () => {
+  const errors = auditLocalizedSource(`
+    export function Example({content}) {
+      return <><p>{content.copy}</p><Widget title={content.title} /><input name="email" /><span aria-hidden="true">‹</span></>;
+    }
+  `, "Example.tsx");
+
+  assert.deepEqual(errors, []);
+});
+
+test("does not treat custom name props as technical HTML attributes", () => {
+  const errors = auditLocalizedSource(
+    `export function Example() { return <Profile name="Managed Housing" />; }`,
+    "Example.tsx",
+  );
+
+  assert.equal(errors.length, 1);
 });
 
 test("rejects changed content tokens", () => {

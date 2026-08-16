@@ -1,13 +1,32 @@
 import type { Metadata } from "next";
+import { getEventLocationsContent } from "@/content/event-locations";
+import type { Locale } from "@/i18n/locales";
 import { EventLocationPage } from "../_components/EventLocationPage";
-import { gurugramLocation } from "../_components/eventLocationData";
 
-export const metadata: Metadata = {
-  title: "Restaurants in Manesar & Near Park Place Gurgaon | Ahuja Residences",
-  description:
-    "Looking for restaurants in Manesar or near Park Place Gurgaon? Enjoy dining experiences at Ahuja Residences, from casual cafes to cuisine.",
+type GurugramPageProps = {
+  params: Promise<{ locale: Locale }>;
 };
 
-export default function GurugramPage() {
-  return <EventLocationPage location={gurugramLocation} />;
+const featuredSides = ["right", "left", "right", "right", "left"] as const;
+
+export async function generateMetadata({
+  params,
+}: GurugramPageProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  return getEventLocationsContent(locale).locations.gurugram.metadata;
+}
+
+export default async function GurugramPage({ params }: GurugramPageProps) {
+  const { locale } = await params;
+  const content = getEventLocationsContent(locale);
+
+  return (
+    <EventLocationPage
+      contact={content.contact}
+      exploreLabel={content.exploreLabel}
+      featuredSides={featuredSides}
+      location={content.locations.gurugram}
+    />
+  );
 }

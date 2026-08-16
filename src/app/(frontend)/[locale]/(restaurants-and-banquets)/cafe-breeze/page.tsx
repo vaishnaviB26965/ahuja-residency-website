@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
+import {
+  getCafeBreezeContent,
+  type CafeBreezeContent,
+} from "@/content/cafe-breeze";
+import type { Locale } from "@/i18n/locales";
 import { CenteredIntroSection } from "../_components/CenteredIntroSection";
 import { DiningContact } from "../_components/DiningContact";
-import { FeatureSections, type FeatureItem } from "../_components/FeatureSections";
+import {
+  FeatureSections,
+  type FeatureItem,
+  withFeaturePresentations,
+} from "../_components/FeatureSections";
 import { VenuePageHero } from "../_components/VenuePageHero";
 
-export const metadata: Metadata = {
-  title: "Good Cafes & Coffee Shops in Gurgaon | Ahuja Residences",
-  description:
-    "Wonderful coffee shops and cafés near Ahuja Residences Gurgaon offer cozy settings and convenient access to popular dining and leisure spots.",
+type CafeBreezePageProps = {
+  params: Promise<{ locale: Locale }>;
 };
 
-const cafeFeatures = [
+const featurePresentations = [
   {
-    alt: "Warm, airy dining room at Café Breeze",
-    description: [
-      "Café Breeze is a peaceful hideaway where wholesome food and heartfelt hospitality come together. With intimate seating, it is personal by design—ideal for long brunches, quiet dinners, and everything in between.",
-      "Soft lighting, airy spaces, and courteous service make it an everyday go-to as well as a once-in-a-while indulgence.",
-    ],
     dimensions: {
       desktopHeight: 570,
       desktopImageHeight: 450,
@@ -27,19 +29,10 @@ const cafeFeatures = [
       tabletImageHeight: 350,
       tabletImageWidth: 600,
     },
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/04/2M9A5747-copy-1-1536x987.webp",
-    link: { href: "tel:+919311751847", label: "Book Your Table Now" },
-    title: "A Café That Feels Like a Warm Hug",
-    tone: "sage",
     tabletImagePosition: "after",
+    tone: "sage",
   },
   {
-    alt: "Café Breeze at AIR by Ahuja Residences",
-    description: [
-      "Within the serene ambience of AIR by Ahuja Residences, Café Breeze offers a cosy retreat with Indian, Chinese, and Continental favourites for breakfast, lunch, and dinner.",
-      "Themed dinners and weekend chef specials bring something new to the table throughout the week.",
-    ],
     dimensions: {
       desktopHeight: 599,
       desktopImageHeight: 400,
@@ -50,21 +43,10 @@ const cafeFeatures = [
       tabletImageHeight: 350,
       tabletImageWidth: 600,
     },
-    details: [["Hours", "7:30 AM – 10:30 PM"]],
-    eyebrow: "Sector 25, Sarhol, Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-21-1536x1024.webp",
     imageSide: "right",
-    link: { href: "tel:+919311751847", label: "Book Your Table Now" },
-    title: "Café Breeze — AIR by Ahuja Residences",
     tone: "blue",
   },
   {
-    alt: "Café Breeze at Ahuja Residences Mayfield Garden",
-    description: [
-      "This cosy restaurant pairs comforting favourites with an exciting mix of Indian, Chinese, and Continental flavours, including vegan and gluten-free options.",
-      "Weekly themed dinners and chef specials make it an easy choice for any occasion.",
-    ],
     dimensions: {
       desktopHeight: 562,
       desktopImageHeight: 400,
@@ -75,20 +57,10 @@ const cafeFeatures = [
       tabletImageHeight: 350,
       tabletImageWidth: 600,
     },
-    details: [["Hours", "7:30 AM – 10:30 PM"]],
-    eyebrow: "Sector 51, Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/04/261A0933-1-1536x1046.webp",
-    link: { href: "tel:+919311751847", label: "Book Your Table Now" },
-    title: "Café Breeze — Ahuja Residences Mayfield Garden",
-    tone: "sage",
     tabletImagePosition: "after",
+    tone: "sage",
   },
   {
-    alt: "Wide view of Café Breeze at AR Suites KLJ Square",
-    description: [
-      "Café Breeze at AR Suites KLJ Square focuses on fresh ingredients and balanced flavours. From hearty meals to light bites, its diverse menu includes vegan and gluten-free choices throughout the day.",
-    ],
     dimensions: {
       desktopHeight: 520,
       desktopImageHeight: 400,
@@ -99,155 +71,155 @@ const cafeFeatures = [
       tabletImageHeight: 350,
       tabletImageWidth: 600,
     },
-    details: [["Hours", "7:30 AM – 10:30 PM"]],
-    eyebrow: "NH-8, Sector 83, Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/Cafe-breeze-wide-view-3-scaled.jpg",
     imageSide: "right",
-    link: { href: "tel:+919311751847", label: "Book Your Table Now" },
-    title: "Café Breeze — AR Suites KLJ Square",
     tone: "blue",
   },
-] satisfies readonly FeatureItem[];
+] as const;
 
-const cafeMenu = [
-  {
-    alt: "Café Breeze dishes prepared for all-day dining",
-    description: [
-      "Indian mains & street-style starters",
-      "Chinese bowls & stir-fried favorites",
-      "Continental grills & baked delights",
-      "Fresh juices, craft beverages, and desserts",
-      "Vegan & gluten-free options available",
-    ],
-    dimensions: {
-      desktopHeight: 469,
-      desktopImageHeight: 349,
-      desktopImageWidth: 524,
-      mobileHeight: 713,
-      mobileImageHeight: 233,
-      tabletHeight: 850,
-      tabletImageHeight: 386,
-      tabletImageWidth: 580,
-    },
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-2.6-1-1024x682.webp",
-    title: "Flavours That Travel. Comfort That Stays.",
-    tone: "sage",
+const menuPresentation = {
+  dimensions: {
+    desktopHeight: 469,
+    desktopImageHeight: 349,
+    desktopImageWidth: 524,
+    mobileHeight: 713,
+    mobileImageHeight: 233,
+    tabletHeight: 850,
+    tabletImageHeight: 386,
+    tabletImageWidth: 580,
   },
-] satisfies readonly FeatureItem[];
+  tone: "sage",
+} as const;
 
-export default function CafeBreezePage() {
+export async function generateMetadata({
+  params,
+}: CafeBreezePageProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  return getCafeBreezeContent(locale).metadata;
+}
+
+export default async function CafeBreezePage({
+  params,
+}: CafeBreezePageProps) {
+  const { locale } = await params;
+  const content = getCafeBreezeContent(locale);
+  const features = withFeaturePresentations(
+    content.features,
+    featurePresentations,
+  );
+  const menu: FeatureItem = {
+    ...content.menu,
+    ...menuPresentation,
+  };
+
   return (
     <main id="main-content">
       <VenuePageHero
-        image="https://ahujaresidences.com/wp-content/uploads/2025/01/3-2.png"
+        image={content.hero.image}
         style="dining"
-        title="Cafe Breeze - All Day Dining Restaurant"
+        title={content.hero.title}
       />
       <CenteredIntroSection
-        eyebrow="For Every Palate"
+        eyebrow={content.introduction.eyebrow}
         heights={{ desktop: 268, mobile: 281, tablet: 280 }}
         id="cafe-breeze-introduction-title"
-        title="Café Breeze"
+        title={content.introduction.title}
       >
-        <p>
-          Indulge in authentic, diverse cuisines with vegan and gluten-free options,
-          served with thoughtful hospitality from breakfast through dinner.
-        </p>
+        <p>{content.introduction.description}</p>
       </CenteredIntroSection>
-      <FeatureSections idPrefix="cafe-feature" items={cafeFeatures.slice(0, 1)} />
+      <FeatureSections idPrefix="cafe-feature" items={features.slice(0, 1)} />
       <CenteredIntroSection
-        eyebrow="Three Gurugram Addresses"
+        eyebrow={content.locationsIntroduction.eyebrow}
         heights={{ desktop: 140, mobile: 150, tablet: 160 }}
         id="cafe-locations-title"
         spacing="compact"
-        title="Our Locations"
+        title={content.locationsIntroduction.title}
       >
-        <p>
-          Find the same easy-going Café Breeze welcome in Sector 25, Sector 51, and
-          Sector 83.
-        </p>
+        <p>{content.locationsIntroduction.description}</p>
       </CenteredIntroSection>
-      <FeatureSections idPrefix="cafe-location" items={cafeFeatures.slice(1)} mobileGap />
+      <FeatureSections
+        idPrefix="cafe-location"
+        items={features.slice(1)}
+        mobileGap
+      />
       <div aria-hidden="true" className="h-10 sm:h-[50px] nav:hidden" />
-      <FeatureSections idPrefix="cafe-menu" items={cafeMenu} />
+      <FeatureSections idPrefix="cafe-menu" items={[menu]} />
       <div aria-hidden="true" className="hidden h-10 nav:block" />
-      <CafeReservationNotice />
+      <CafeReservationNotice content={content.reservation} />
       <div aria-hidden="true" className="hidden h-10 nav:block" />
-      <CafeLocationsPanel />
+      <CafeLocationsPanel content={content.locationPanel} />
       <DiningContact
-        copy="Whether it is a themed brunch, an acoustic evening, or a relaxed meal with family, Café Breeze is your place to unwind."
+        contactLabel={content.contact.contactLabel}
+        copy={content.contact.copy}
+        expertLabel={content.contact.expertLabel}
+        imageAlt={content.contact.imageAlt}
         mobileHeight={714}
-        phone="+91 9311751847 / 9773796460"
-        phoneHref="tel:+919311751847"
+        overline={content.contact.overline}
+        phone={content.contact.phone}
+        phoneHref={content.contact.href}
         tabletHeight={652}
-        title="A Place You’ll Always Come Back To"
+        title={content.contact.title}
       />
     </main>
   );
 }
 
-const cafeLocationLinks = [
-  {
-    address: "Sector 25, Gurugram, Sarhol, Haryana",
-    href: "https://maps.google.com/?q=Cafe+Breeze+Air+by+Ahuja+Residences",
-    title: "Café Breeze — AIR by Ahuja Residences",
-  },
-  {
-    address: "Sector 51, Gurugram, Haryana",
-    href: "https://maps.google.com/?q=Cafe+Breeze+Ahuja+Residences+Mayfield+Garden",
-    title: "Café Breeze — Ahuja Residences Mayfield Garden",
-  },
-  {
-    address: "NH-8, Sector 83, Gurugram, Haryana",
-    href: "https://maps.google.com/?q=Cafe+Breeze+AR+Suites+KLJ+Square+Gurugram",
-    title: "Café Breeze — AR Suites KLJ Square",
-  },
-] as const;
-
-function CafeReservationNotice() {
+function CafeReservationNotice({
+  content,
+}: {
+  content: CafeBreezeContent["reservation"];
+}) {
   return (
     <section
       aria-labelledby="cafe-reservation-title"
       className="flex h-[691px] items-center justify-center px-5 text-center sm:h-[840px] nav:h-[610px] nav:px-[50px]"
     >
       <div className="max-w-2xl">
-        <p className="font-display text-brand text-sm uppercase">Table Reservations</p>
+        <p className="font-display text-brand text-sm uppercase">
+          {content.overline}
+        </p>
         <h2
           className="font-display text-brand mt-4 text-[1.875rem] leading-none font-normal nav:text-[2.5rem]"
           id="cafe-reservation-title"
         >
-          Plan Your Next Café Breeze Visit
+          {content.title}
         </h2>
-        <p className="mt-6 text-base leading-[1.7] text-black">
-          Online table reservations are being connected to the local booking journey.
-          Until then, our restaurant team can confirm your table directly by phone.
-        </p>
+        <p className="mt-6 text-base leading-[1.7] text-black">{content.copy}</p>
         <a
           className="font-display bg-brand mt-8 inline-flex min-h-[56px] items-center justify-center rounded-[25px] px-10 text-sm uppercase text-white hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-          href="tel:+919311751847"
+          href={content.href}
         >
-          Book Your Table Now
+          {content.label}
         </a>
       </div>
     </section>
   );
 }
 
-function CafeLocationsPanel() {
+function CafeLocationsPanel({
+  content,
+}: {
+  content: CafeBreezeContent["locationPanel"];
+}) {
   return (
-    <section aria-label="Café Breeze locations" className="h-[1238px] bg-panel-blue sm:h-[320px] nav:h-[426px]">
+    <section
+      aria-label={content.ariaLabel}
+      className="h-[1238px] bg-panel-blue sm:h-[320px] nav:h-[426px]"
+    >
       <div className="grid h-[278px] px-5 py-6 sm:h-[106px] sm:grid-cols-3 sm:gap-5 sm:px-10 sm:py-5 nav:px-[50px]">
-        {cafeLocationLinks.map((location) => (
+        {content.locations.map((location) => (
           <div key={location.title}>
-            <p className="font-display text-brand text-base leading-tight">{location.title}</p>
-            <p className="mt-2 text-sm leading-5 text-black">{location.address}</p>
+            <p className="font-display text-brand text-base leading-tight">
+              {location.title}
+            </p>
+            <p className="mt-2 text-sm leading-5 text-black">
+              {location.address}
+            </p>
           </div>
         ))}
       </div>
       <div className="grid h-[960px] gap-5 px-5 pb-5 sm:h-[214px] sm:grid-cols-3 sm:px-10 nav:h-[320px] nav:px-[50px]">
-        {cafeLocationLinks.map((location) => (
+        {content.locations.map((location) => (
           <a
             className="font-display text-brand flex h-[300px] items-center justify-center bg-white/55 px-8 text-center text-xl transition-colors hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:h-[194px] nav:h-[300px]"
             href={location.href}
@@ -255,7 +227,7 @@ function CafeLocationsPanel() {
             rel="noreferrer"
             target="_blank"
           >
-            View {location.title} on Google Maps
+            {content.linkLabel.replace("{title}", location.title)}
           </a>
         ))}
       </div>

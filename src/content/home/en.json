@@ -164,6 +164,7 @@
     ]
   },
   "properties": {
+    "carouselLabel": "carousel",
     "viewMore": "View More",
     "pauseCarousel": "Pause property carousel",
     "playCarousel": "Play property carousel",

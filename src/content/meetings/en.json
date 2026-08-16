@@ -1,0 +1,206 @@
+{
+  "metadata": {
+    "title": "Conference Hall & Conference Rooms in Gurgaon | Ahuja Residences",
+    "description": "Ahuja Residences offers conference halls and conference rooms in Gurgaon, along with corporate housing in Sector 25, Sector 51, and Sector 83 for business travelers and events."
+  },
+  "hero": {
+    "image": "https://ahujaresidences.com/wp-content/uploads/2025/01/3-2.png",
+    "title": "Meetings & Conferences"
+  },
+  "introduction": {
+    "title": "The Right Space to Think, Connect, and Decide",
+    "description": "Great meetings start with the right setting. Our meeting spaces are built for momentum, equipped with essential tech, calming aesthetics, and the flexibility to adapt to your agenda. Designed for leaders, collaborators, and decision-makers, these rooms help you make the most of your time. Because when the environment works, people do too."
+  },
+  "locations": [
+    {
+      "id": "gurugram",
+      "title": "Meeting Rooms in Gurugram",
+      "rooms": [
+        {
+          "alt": "Aura meeting room at AIR by Ahuja Residences",
+          "description": [
+            "A flexible smart meeting room for conferences, presentations, workshops, and focused team sessions."
+          ],
+          "details": [
+            {
+              "label": "Event type",
+              "value": "Conferences & meetings"
+            },
+            {
+              "label": "Size",
+              "value": "580 sq. ft."
+            },
+            {
+              "label": "Capacity",
+              "value": "36 people"
+            }
+          ],
+          "eyebrow": "AIR by Ahuja Residences, Sector 25",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/WhatsApp-Image-2024-09-28-at-1.16.43-PM-1024x691-1.jpeg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "Explore More"
+          },
+          "title": "Smart Meeting Room, Aura 1 & 2"
+        },
+        {
+          "alt": "Sky Pavilion rooftop event space",
+          "description": [
+            "An open-air rooftop setting for small corporate events and relaxed social gatherings."
+          ],
+          "details": [
+            {
+              "label": "Event type",
+              "value": "Social & corporate"
+            },
+            {
+              "label": "Size",
+              "value": "400 sq. ft."
+            },
+            {
+              "label": "Capacity",
+              "value": "40 people"
+            }
+          ],
+          "eyebrow": "AIR by Ahuja Residences, Sector 25",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/2M9A2388-cop.jpg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "Explore More"
+          },
+          "title": "Sky Pavilion, Rooftop"
+        },
+        {
+          "alt": "Parklane meeting hall in Gurugram",
+          "description": [
+            "A compact, composed meeting hall suited to workshops, reviews, and small corporate gatherings."
+          ],
+          "details": [
+            {
+              "label": "Event type",
+              "value": "Social & corporate"
+            },
+            {
+              "label": "Size",
+              "value": "350 sq. ft."
+            },
+            {
+              "label": "Capacity",
+              "value": "30 people"
+            }
+          ],
+          "eyebrow": "Ahuja Residences Parklane, Sector 26A",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Copy-of-Copy-of-DSC02575-1536x1024.jpg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "Explore More"
+          },
+          "title": "Parklane Meeting Hall"
+        },
+        {
+          "alt": "Conference hall at Ahuja Residences Cyber City 2",
+          "description": [
+            "A convenient conference room near Gurugram's business district for presentations and team meetings."
+          ],
+          "details": [
+            {
+              "label": "Event type",
+              "value": "Conferences & meetings"
+            },
+            {
+              "label": "Size",
+              "value": "300 sq. ft."
+            },
+            {
+              "label": "Capacity",
+              "value": "30 people"
+            }
+          ],
+          "eyebrow": "Ahuja Residences Cyber City 2",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Copy-of-DSC05938-1536x1024.jpg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "Explore More"
+          },
+          "title": "Cyber City 2 Conference Hall"
+        }
+      ]
+    },
+    {
+      "id": "pune",
+      "title": "Meeting Rooms in Pune",
+      "rooms": [
+        {
+          "alt": "Meeting room at AR Suites Jewels Royale in Pune",
+          "description": [
+            "A bright, well-equipped meeting room in Mundhwa for business sessions, presentations, and small conferences."
+          ],
+          "details": [
+            {
+              "label": "Event type",
+              "value": "Conferences & meetings"
+            },
+            {
+              "label": "Size",
+              "value": "375 sq. ft."
+            },
+            {
+              "label": "Capacity",
+              "value": "30 people"
+            }
+          ],
+          "eyebrow": "AR Suites Jewels Royale, Mundhwa",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/WhatsApp-Image-2024-09-28-at-1.16.43-PM-1024x691-1.jpeg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "Explore More"
+          },
+          "title": "Jewels Royale Meeting Room"
+        }
+      ]
+    },
+    {
+      "id": "delhi",
+      "title": "Meeting Rooms in Central Delhi",
+      "rooms": [
+        {
+          "alt": "Meeting room at Ahuja Residences Sunder Nagar",
+          "description": [
+            "A private central Delhi meeting room near Pragati Maidan and the Supreme Court, suited to focused small-group sessions."
+          ],
+          "details": [
+            {
+              "label": "Event type",
+              "value": "Conferences & meetings"
+            },
+            {
+              "label": "Size",
+              "value": "250 sq. ft."
+            },
+            {
+              "label": "Capacity",
+              "value": "20 people"
+            }
+          ],
+          "eyebrow": "Ahuja Residences, Sunder Nagar",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/WhatsApp-Image-2024-09-28-at-1.16.43-PM-1024x691-1.jpeg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "Explore More"
+          },
+          "title": "Sunder Nagar Meeting Room"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "overline": "Contact Us",
+    "title": "Let Us Take the Hassle Out",
+    "copy": "Whether you are arranging a strategy session, conference, or team gathering, our events team can help with venue selection, room configuration, and on-site details.",
+    "contactLabel": "Contact Us",
+    "expertLabel": "Need help? Talk to an Expert",
+    "imageAlt": "Ahuja Residences courtyard seating",
+    "phone": "+91 8899770770",
+    "href": "tel:+918899770770"
+  }
+}

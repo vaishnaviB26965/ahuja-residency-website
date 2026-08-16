@@ -3,7 +3,7 @@ export function FactsGrid({
   id,
   title,
 }: {
-  facts: readonly (readonly [title: string, description: string])[];
+  facts: readonly { description: string; title: string }[];
   id: string;
   title: string;
 }) {
@@ -14,16 +14,16 @@ export function FactsGrid({
       id={id}
     >
       <div className="content-scroll-reveal mx-auto grid max-w-[1320px] nav:grid-cols-3 nav:gap-5">
-        {facts.map(([factTitle, description]) => (
+        {facts.map((fact) => (
           <article
             className="h-[251px] bg-panel-sage-soft px-[50px] py-12 first:h-[326px] last:h-[289px] nav:h-[289px] nav:py-[50px]"
-            key={factTitle}
+            key={fact.title}
           >
             <h3 className="font-display text-brand text-2xl font-normal">
-              {factTitle}
+              {fact.title}
             </h3>
             <p className="mt-4 text-base leading-[1.7] text-black">
-              {description}
+              {fact.description}
             </p>
           </article>
         ))}

@@ -20,6 +20,7 @@ type PropertyCarouselProps = {
   pauseLabel: string;
   playLabel: string;
   previousLabel: string;
+  roleDescription: string;
   title: string;
   viewMoreLabel: string;
 };
@@ -35,6 +36,7 @@ export function PropertyCarousel({
   pauseLabel,
   playLabel,
   previousLabel,
+  roleDescription,
   title,
   viewMoreLabel,
 }: PropertyCarouselProps) {
@@ -101,7 +103,7 @@ export function PropertyCarousel({
   return (
     <section
       aria-labelledby={id}
-      aria-roledescription="carousel"
+      aria-roledescription={roleDescription}
       className="bg-page px-5 py-16 sm:px-8 lg:py-[70px]"
       onBlur={() => setInteractionPaused(false)}
       onFocus={() => setInteractionPaused(true)}

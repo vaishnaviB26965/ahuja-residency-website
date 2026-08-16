@@ -29,7 +29,9 @@ This avoids shipping the multi-megabyte CJK webfont payload.
 
 `pnpm locale:audit` additionally rejects missing, extra, blank, malformed, or
 placeholder-incompatible fixed messages, plus untranslated or English-only values
-outside the explicit invariant allowlist. It runs automatically before every
+outside the explicit invariant allowlist. It also rejects guest-facing literals in
+route families declared localized by `scripts/localized-source-audit.mjs`, so new
+copy cannot bypass the paired content files. It runs automatically before every
 build.
 
 Long code-owned page content lives in paired `src/content/<family>/en.json` and

@@ -1,0 +1,206 @@
+{
+  "metadata": {
+    "title": "グルガオンの会議ホール＆会議室 | アフジャ・レジデンス",
+    "description": "アフジャ・レジデンスでは、グルガオンの会議ホールと会議室に加え、セクター25、セクター51、セクター83で出張者やイベント向けの法人滞在をご用意しています。"
+  },
+  "hero": {
+    "image": "https://ahujaresidences.com/wp-content/uploads/2025/01/3-2.png",
+    "title": "ミーティング＆カンファレンス"
+  },
+  "introduction": {
+    "title": "考え、つながり、決断するための空間",
+    "description": "実りあるミーティングは、ふさわしい環境から始まります。必要なテクノロジー、落ち着いたデザイン、議題に合わせて変えられる柔軟性を備え、話し合いを前へ進める空間です。リーダー、協働するチーム、意思決定者が時間を有効に使えるよう設計されています。環境が整えば、人の力もより発揮されます。"
+  },
+  "locations": [
+    {
+      "id": "gurugram",
+      "title": "グルグラムの会議室",
+      "rooms": [
+        {
+          "alt": "AIR by Ahuja Residencesのオーラ会議室",
+          "description": [
+            "カンファレンス、プレゼンテーション、ワークショップ、集中したチームセッションに対応する柔軟なスマート会議室です。"
+          ],
+          "details": [
+            {
+              "label": "イベント種別",
+              "value": "カンファレンス＆ミーティング"
+            },
+            {
+              "label": "広さ",
+              "value": "580平方フィート"
+            },
+            {
+              "label": "収容人数",
+              "value": "36名"
+            }
+          ],
+          "eyebrow": "AIR by Ahuja Residences、セクター25",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/WhatsApp-Image-2024-09-28-at-1.16.43-PM-1024x691-1.jpeg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "詳しく見る"
+          },
+          "title": "スマート・ミーティングルーム、オーラ1＆2"
+        },
+        {
+          "alt": "屋上イベントスペース、スカイ・パビリオン",
+          "description": [
+            "小規模な企業イベントやくつろいだ交流会に適した、開放感のある屋上スペースです。"
+          ],
+          "details": [
+            {
+              "label": "イベント種別",
+              "value": "交流会＆企業イベント"
+            },
+            {
+              "label": "広さ",
+              "value": "400平方フィート"
+            },
+            {
+              "label": "収容人数",
+              "value": "40名"
+            }
+          ],
+          "eyebrow": "AIR by Ahuja Residences、セクター25",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/2M9A2388-cop.jpg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "詳しく見る"
+          },
+          "title": "スカイ・パビリオン、屋上"
+        },
+        {
+          "alt": "グルグラムのパークレーン・ミーティングホール",
+          "description": [
+            "ワークショップ、レビュー、小規模な企業イベントに適した、落ち着きのあるコンパクトな会議室です。"
+          ],
+          "details": [
+            {
+              "label": "イベント種別",
+              "value": "交流会＆企業イベント"
+            },
+            {
+              "label": "広さ",
+              "value": "350平方フィート"
+            },
+            {
+              "label": "収容人数",
+              "value": "30名"
+            }
+          ],
+          "eyebrow": "アフジャ・レジデンス・パークレーン、セクター26A",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Copy-of-Copy-of-DSC02575-1536x1024.jpg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "詳しく見る"
+          },
+          "title": "パークレーン・ミーティングホール"
+        },
+        {
+          "alt": "アフジャ・レジデンス・サイバーシティ2の会議ホール",
+          "description": [
+            "グルグラムのビジネス街に近く、プレゼンテーションやチームミーティングに便利な会議室です。"
+          ],
+          "details": [
+            {
+              "label": "イベント種別",
+              "value": "カンファレンス＆ミーティング"
+            },
+            {
+              "label": "広さ",
+              "value": "300平方フィート"
+            },
+            {
+              "label": "収容人数",
+              "value": "30名"
+            }
+          ],
+          "eyebrow": "アフジャ・レジデンス・サイバーシティ2",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Copy-of-DSC05938-1536x1024.jpg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "詳しく見る"
+          },
+          "title": "サイバーシティ2・カンファレンスホール"
+        }
+      ]
+    },
+    {
+      "id": "pune",
+      "title": "プネーの会議室",
+      "rooms": [
+        {
+          "alt": "プネーのARスイーツ・ジュエルズ・ロワイヤルにある会議室",
+          "description": [
+            "ムンドワでのビジネスセッション、プレゼンテーション、小規模な会議に適した、明るく設備の整った会議室です。"
+          ],
+          "details": [
+            {
+              "label": "イベント種別",
+              "value": "カンファレンス＆ミーティング"
+            },
+            {
+              "label": "広さ",
+              "value": "375平方フィート"
+            },
+            {
+              "label": "収容人数",
+              "value": "30名"
+            }
+          ],
+          "eyebrow": "ARスイーツ・ジュエルズ・ロワイヤル、ムンドワ",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/WhatsApp-Image-2024-09-28-at-1.16.43-PM-1024x691-1.jpeg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "詳しく見る"
+          },
+          "title": "ジュエルズ・ロワイヤル・ミーティングルーム"
+        }
+      ]
+    },
+    {
+      "id": "delhi",
+      "title": "デリー中心部の会議室",
+      "rooms": [
+        {
+          "alt": "アフジャ・レジデンス・スンダー・ナガルの会議室",
+          "description": [
+            "プラガティ・マイダンと最高裁判所に近く、集中した少人数セッションに適したデリー中心部のプライベート会議室です。"
+          ],
+          "details": [
+            {
+              "label": "イベント種別",
+              "value": "カンファレンス＆ミーティング"
+            },
+            {
+              "label": "広さ",
+              "value": "250平方フィート"
+            },
+            {
+              "label": "収容人数",
+              "value": "20名"
+            }
+          ],
+          "eyebrow": "アフジャ・レジデンス、スンダー・ナガル",
+          "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/WhatsApp-Image-2024-09-28-at-1.16.43-PM-1024x691-1.jpeg",
+          "link": {
+            "href": "/contact-us/",
+            "label": "詳しく見る"
+          },
+          "title": "スンダー・ナガル・ミーティングルーム"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "overline": "お問い合わせ",
+    "title": "準備の手間を軽くします",
+    "copy": "戦略会議、カンファレンス、チームの集まりなど、イベントチームが会場選び、座席レイアウト、当日の詳細までお手伝いします。",
+    "contactLabel": "お問い合わせ",
+    "expertLabel": "ご相談はお電話で",
+    "imageAlt": "アフジャ・レジデンスの中庭に設けられた客席",
+    "phone": "+91 8899770770",
+    "href": "tel:+918899770770"
+  }
+}

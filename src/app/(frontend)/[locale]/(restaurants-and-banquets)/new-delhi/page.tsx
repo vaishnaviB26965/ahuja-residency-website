@@ -1,11 +1,30 @@
 import type { Metadata } from "next";
+import { getEventLocationsContent } from "@/content/event-locations";
+import type { Locale } from "@/i18n/locales";
 import { EventLocationPage } from "../_components/EventLocationPage";
-import { newDelhiLocation } from "../_components/eventLocationData";
 
-export const metadata: Metadata = {
-  title: "New Delhi - Ahuja Residences",
+type NewDelhiPageProps = {
+  params: Promise<{ locale: Locale }>;
 };
 
-export default function NewDelhiPage() {
-  return <EventLocationPage location={newDelhiLocation} />;
+export async function generateMetadata({
+  params,
+}: NewDelhiPageProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  return getEventLocationsContent(locale).locations.newDelhi.metadata;
+}
+
+export default async function NewDelhiPage({ params }: NewDelhiPageProps) {
+  const { locale } = await params;
+  const content = getEventLocationsContent(locale);
+
+  return (
+    <EventLocationPage
+      contact={content.contact}
+      exploreLabel={content.exploreLabel}
+      featuredSides={["left"]}
+      location={content.locations.newDelhi}
+    />
+  );
 }

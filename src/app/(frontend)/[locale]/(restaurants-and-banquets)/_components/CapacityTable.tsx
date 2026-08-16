@@ -1,36 +1,38 @@
 import { Fragment } from "react";
+import type { VenueCapacityContent } from "@/content/venue-capacity";
+import type { Locale } from "@/i18n/locales";
 
-export type CapacityRow = {
-  area: string;
-  boardroom: string;
-  classroom: string;
-  cluster: string;
-  floating: string;
-  location: string;
-  spacerAfter?: boolean;
-  theatre: string;
-  uShape: string;
-  venue: string;
-};
+type CapacityRow = VenueCapacityContent["rows"][number];
+type CapacityValueKey =
+  | "area"
+  | "boardroom"
+  | "classroom"
+  | "cluster"
+  | "floating"
+  | "theatre"
+  | "uShape";
 
-const columns = [
-  ["area", "Area sq. ft."],
-  ["cluster", "Cluster"],
-  ["theatre", "Theatre"],
-  ["classroom", "Classroom"],
-  ["boardroom", "Board room"],
-  ["uShape", "U-shape"],
-  ["floating", "Floating"],
-] as const;
+const columnKeys = [
+  "area",
+  "cluster",
+  "theatre",
+  "classroom",
+  "boardroom",
+  "uShape",
+  "floating",
+] as const satisfies readonly CapacityValueKey[];
 
 export function CapacityTable({
   compactMobileTitle = false,
-  rows,
+  content,
+  locale,
 }: {
   compactMobileTitle?: boolean;
-  rows: readonly CapacityRow[];
+  content: VenueCapacityContent;
+  locale: Locale;
 }) {
-  const groups = groupRowsByLocation(rows);
+  const groups = groupRowsByLocation(content.rows);
+  const numberFormat = new Intl.NumberFormat(locale);
 
   return (
     <section
@@ -44,7 +46,7 @@ export function CapacityTable({
           }`}
           id="capacity-title"
         >
-          Capacity &amp; Dimensions
+          {content.title}
         </h2>
         <div
           className={`mt-[30px] overflow-x-auto ${
@@ -52,10 +54,7 @@ export function CapacityTable({
           }`}
         >
           <table className="h-[1551px] w-full min-w-[846px] table-fixed border-separate [border-spacing:2px] text-left text-sm font-semibold text-black nav:h-[1016px] nav:[border-spacing:2px_1.91px]">
-            <caption className="sr-only">
-              Capacity and room configuration details for Ahuja Residences event
-              venues
-            </caption>
+            <caption className="sr-only">{content.caption}</caption>
             <colgroup>
               <col className="w-[34.2%]" />
               <col className="w-[9.7%]" />
@@ -68,16 +67,19 @@ export function CapacityTable({
             </colgroup>
             <thead className="bg-panel-sage-soft text-[#134677]">
               <tr>
-                <th className="px-[15px] py-5 text-base leading-none font-semibold" scope="col">
-                  Hotel &amp; venue
+                <th
+                  className="px-[15px] py-5 text-base leading-none font-semibold"
+                  scope="col"
+                >
+                  {content.hotelVenueLabel}
                 </th>
-                {columns.map(([, label]) => (
+                {columnKeys.map((key) => (
                   <th
                     className="px-[15px] py-5 text-center text-base leading-none font-semibold"
-                    key={label}
+                    key={key}
                     scope="col"
                   >
-                    {label}
+                    {content.columns[key]}
                   </th>
                 ))}
               </tr>
@@ -87,7 +89,7 @@ export function CapacityTable({
                 <tr className="h-[84.47px] nav:h-[54px]">
                   <th
                     className="px-[15px] py-5 text-left text-sm leading-none font-semibold uppercase"
-                    colSpan={columns.length + 1}
+                    colSpan={columnKeys.length + 1}
                     scope="rowgroup"
                   >
                     {group.location}
@@ -96,18 +98,24 @@ export function CapacityTable({
                 {group.rows.map((row) => (
                   <Fragment key={row.venue}>
                     <tr className="h-[84.47px] nav:h-[54px]">
-                      <th className="px-[15px] py-5 text-sm leading-none font-semibold" scope="row">
+                      <th
+                        className="px-[15px] py-5 text-sm leading-none font-semibold"
+                        scope="row"
+                      >
                         {row.venue}
                       </th>
-                      {columns.map(([key]) => (
-                        <td className="px-[15px] py-5 text-center text-sm leading-none text-black" key={key}>
-                          {row[key]}
+                      {columnKeys.map((key) => (
+                        <td
+                          className="px-[15px] py-5 text-center text-sm leading-none text-black"
+                          key={key}
+                        >
+                          {row[key] === null ? "—" : numberFormat.format(row[key])}
                         </td>
                       ))}
                     </tr>
                     {row.spacerAfter ? (
                       <tr aria-hidden="true" className="h-0">
-                        <td className="h-0 p-0" colSpan={columns.length + 1} />
+                        <td className="h-0 p-0" colSpan={columnKeys.length + 1} />
                       </tr>
                     ) : null}
                   </Fragment>

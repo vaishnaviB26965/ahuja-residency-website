@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
+import { Link } from "@/i18n/navigation";
 
 type ContentLink = {
   href: string;
@@ -22,10 +22,22 @@ type FeatureDimensions = {
   tabletImageWidth?: number;
 };
 
+type FeaturePresentation = Pick<FeatureItem, "dimensions" | "tone"> &
+  Partial<
+    Pick<
+      FeatureItem,
+      | "imageSide"
+      | "mobileImagePosition"
+      | "tabletImagePosition"
+    >
+  >;
+
+type FeatureContent = Omit<FeatureItem, keyof FeaturePresentation>;
+
 export type FeatureItem = {
   alt: string;
   description: readonly string[];
-  details?: readonly (readonly [label: string, value: string])[];
+  details?: readonly { label: string; value: string }[];
   dimensions: FeatureDimensions;
   eyebrow?: string;
   image: string;
@@ -36,6 +48,20 @@ export type FeatureItem = {
   title: string;
   tone: "blue" | "sage";
 };
+
+export function withFeaturePresentations(
+  items: readonly FeatureContent[],
+  presentations: readonly FeaturePresentation[],
+): FeatureItem[] {
+  if (items.length !== presentations.length) {
+    throw new Error("Each feature item must have presentation dimensions.");
+  }
+
+  return items.map((item, index) => ({
+    ...item,
+    ...presentations[index]!,
+  }));
+}
 
 type FeatureVariant = "banquet" | "editorial" | "meeting";
 
@@ -125,10 +151,10 @@ export function FeatureSections({
                         : "mt-4 space-y-1"
                     }`}
                   >
-                    {item.details.map(([label, value]) => (
-                      <div key={label}>
-                        <dt className="inline font-medium">{label}: </dt>
-                        <dd className="inline">{value}</dd>
+                    {item.details.map((detail) => (
+                      <div key={detail.label}>
+                        <dt className="inline font-medium">{detail.label}: </dt>
+                        <dd className="inline">{detail.value}</dd>
                       </div>
                     ))}
                   </dl>

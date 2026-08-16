@@ -105,6 +105,7 @@ export function HomeProperties({
         pauseLabel={content.pauseCarousel}
         playLabel={content.playCarousel}
         previousLabel={content.hotels.previous}
+        roleDescription={content.carouselLabel}
         title={content.hotels.title}
         viewMoreLabel={content.viewMore}
       />
@@ -117,6 +118,7 @@ export function HomeProperties({
         pauseLabel={content.pauseCarousel}
         playLabel={content.playCarousel}
         previousLabel={content.apartments.previous}
+        roleDescription={content.carouselLabel}
         title={content.apartments.title}
         viewMoreLabel={content.viewMore}
       />

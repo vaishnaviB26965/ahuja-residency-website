@@ -164,6 +164,7 @@
     ]
   },
   "properties": {
+    "carouselLabel": "カルーセル",
     "viewMore": "詳しく見る",
     "pauseCarousel": "施設カルーセルを一時停止",
     "playCarousel": "施設カルーセルを再生",
