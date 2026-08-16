@@ -156,6 +156,7 @@ const approvedJapaneseLatinTerms = [
   "Hotelogix",
   "TripAdvisor",
   "Booking.com",
+  "Airbnb",
   "SynXis",
   "Google",
   "Wi-Fi",
