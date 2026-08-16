@@ -2,19 +2,33 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import type { GalleryContent } from "@/content/gallery";
 
 type GalleryCategory = "hotels" | "apartments";
 
-const categories = {
-  hotels: "Hotel & Suites",
-  apartments: "Service Apartments",
-} as const;
+type GalleryCopy = GalleryContent["gallery"];
+
+const categories: GalleryCategory[] = ["hotels", "apartments"];
+
+function formatGalleryLabel(
+  template: string,
+  category: string,
+  number?: number,
+) {
+  const label = template.replace("{category}", category);
+
+  return number === undefined
+    ? label
+    : label.replace("{number}", String(number));
+}
 
 export function GalleryTabs({
   apartmentImages,
+  content,
   hotelImages,
 }: {
   apartmentImages: readonly string[];
+  content: GalleryCopy;
   hotelImages: readonly string[];
 }) {
   const [activeCategory, setActiveCategory] =
@@ -26,11 +40,15 @@ export function GalleryTabs({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const images =
     activeCategory === "hotels" ? hotelImages : apartmentImages;
-  const categoryLabel = categories[activeCategory];
+  const categoryLabel = content.categories[activeCategory];
 
   const openImage = (src: string, index: number) => {
     setSelectedImage({
-      label: `${categoryLabel} gallery image ${index + 1}`,
+      label: formatGalleryLabel(
+        content.imageLabel,
+        categoryLabel,
+        index + 1,
+      ),
       src,
     });
     window.requestAnimationFrame(() => {
@@ -43,11 +61,11 @@ export function GalleryTabs({
   return (
     <>
       <div
-        aria-label="Gallery categories"
+        aria-label={content.categoriesLabel}
         className="mx-auto flex max-w-xl flex-col justify-center gap-3 sm:flex-row"
         role="group"
       >
-        {(Object.keys(categories) as GalleryCategory[]).map((category) => {
+        {categories.map((category) => {
           const selected = activeCategory === category;
 
           return (
@@ -59,20 +77,24 @@ export function GalleryTabs({
               onClick={() => setActiveCategory(category)}
               type="button"
             >
-              {categories[category]}
+              {content.categories[category]}
             </button>
           );
         })}
       </div>
 
       <div
-        aria-label={`${categoryLabel} gallery`}
+        aria-label={formatGalleryLabel(content.panelLabel, categoryLabel)}
         className="mt-5 grid gap-[15px] sm:grid-cols-2 lg:grid-cols-3"
         id="gallery-panel"
       >
         {images.map((src, index) => (
           <button
-            aria-label={`Open ${categoryLabel.toLowerCase()} gallery image ${index + 1}`}
+            aria-label={formatGalleryLabel(
+              content.openImageLabel,
+              categoryLabel,
+              index + 1,
+            )}
             className="group relative h-[220px] cursor-zoom-in overflow-hidden bg-[#e9ece5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:h-[370px] [contain-intrinsic-block-size:auto_370px] [content-visibility:auto]"
             key={src}
             onClick={() => openImage(src, index)}
@@ -91,7 +113,7 @@ export function GalleryTabs({
       </div>
 
       <dialog
-        aria-label={selectedImage?.label ?? "Gallery image"}
+        aria-label={selectedImage?.label ?? content.genericImageLabel}
         className="m-auto h-[min(86vh,900px)] w-[min(92vw,1200px)] max-w-none overflow-visible border-0 bg-transparent p-0 backdrop:bg-black/80"
         onClose={() => setSelectedImage(undefined)}
         ref={dialogRef}
@@ -106,7 +128,7 @@ export function GalleryTabs({
               src={selectedImage.src}
             />
             <button
-              aria-label="Close gallery image"
+              aria-label={content.closeImageLabel}
               className="absolute -top-10 right-0 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-2xl leading-none text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               onClick={() => dialogRef.current?.close()}
               type="button"

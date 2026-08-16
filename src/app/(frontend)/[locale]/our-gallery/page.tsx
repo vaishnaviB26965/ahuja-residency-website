@@ -1,36 +1,55 @@
 import type { Metadata } from "next";
+import { getGalleryContent } from "@/content/gallery";
+import type { Locale } from "@/i18n/locales";
 import { ContactCta } from "../_components/ContactCta";
 import { PageHero } from "../_components/PageHero";
-import { apartmentGallery, hotelGallery } from "./data";
+import { apartmentGallery, galleryHeroImage, hotelGallery } from "./data";
 import { GalleryTabs } from "./GalleryTabs";
 
-export const metadata: Metadata = {
-  title: "Our Gallery - Ahuja Residences",
-  description:
-    "Explore Ahuja Residences hotels, suites, and serviced apartments.",
+type GalleryPageProps = {
+  params: Promise<{ locale: Locale }>;
 };
 
-export default function GalleryPage() {
+export async function generateMetadata({
+  params,
+}: GalleryPageProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  return getGalleryContent(locale).metadata;
+}
+
+export default async function GalleryPage({ params }: GalleryPageProps) {
+  const { locale } = await params;
+  const content = getGalleryContent(locale);
+
   return (
     <main id="main-content">
       <PageHero
         heightClassName="h-[340px]"
-        image="https://ahujaresidences.com/wp-content/uploads/2025/03/57346-1.jpg"
-        title="Our Gallery"
+        image={galleryHeroImage}
+        title={content.hero.title}
         titleClassName="text-[2.5rem] leading-none"
       />
       <section aria-labelledby="gallery-title" className="px-5 pt-16 lg:px-10 lg:pt-20">
         <h2 className="sr-only" id="gallery-title">
-          Our Gallery
+          {content.gallery.title}
         </h2>
         <div className="mx-auto max-w-[1320px]">
           <GalleryTabs
             apartmentImages={apartmentGallery}
+            content={content.gallery}
             hotelImages={hotelGallery}
           />
         </div>
       </section>
-      <ContactCta />
+      <ContactCta
+        contactLabel={content.contact.contactLabel}
+        description={content.contact.description}
+        expertLabel={content.contact.expertLabel}
+        imageAlt={content.contact.imageAlt}
+        overline={content.contact.overline}
+        title={content.contact.title}
+      />
     </main>
   );
 }

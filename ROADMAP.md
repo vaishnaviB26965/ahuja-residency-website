@@ -187,7 +187,8 @@ content ownership, and booking-provider cooperation are confirmed.
   part of the indexed-URL migration review.
 - [ ] Replace the hardcoded Resources content in `blogs/data.ts`,
   `our-gallery/data.ts`, and `testimonials/page.tsx`, plus the audited paired FAQ
-  content in `src/content/faqs/` and Whistleblower Policy copy, with the approved
+  content in `src/content/faqs/`, the audited paired Gallery copy in
+  `src/content/gallery/`, and Whistleblower Policy copy, with the approved
   Payload Post, News, Gallery, FAQ, Testimonial, and standard page records. Obtain
   responsible legal and Japanese-language review of the paired Whistleblower Policy
   before release. Verify the FAQ snapshot's booking, account, credit-card, visitor,

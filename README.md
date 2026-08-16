@@ -50,6 +50,10 @@ questions, answers, metadata, and its contact call-to-action are selected by an
 explicit locale, while stable group identifiers and referenced domains are audited
 as invariants.
 
+The Gallery follows that rule for metadata, headings, category controls, dialog
+labels, and its contact call-to-action. Its reviewed image URLs remain one
+locale-invariant dataset, so they are not duplicated or used as translated copy.
+
 `src/i18n/public-routes.txt` freezes every retained public route identity and its
 indexing or redirect policy. `pnpm route:audit` derives the same inventory from the
 App Router and current property, Blog, and News sources; builds fail if the reviewed

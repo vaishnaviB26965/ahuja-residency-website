@@ -1,5 +1,7 @@
 const uploads = "https://ahujaresidences.com/wp-content/uploads/2025/03";
 
+export const galleryHeroImage = `${uploads}/57346-1.jpg`;
+
 export const hotelGallery = [
   "1343.jpg.jpeg",
   "4028.jpg.jpeg",
