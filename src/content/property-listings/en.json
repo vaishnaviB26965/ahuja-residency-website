@@ -1,4 +1,13 @@
 {
+  "cities": {
+    "Ahmedabad": "Ahmedabad",
+    "Chennai": "Chennai",
+    "Delhi": "Delhi",
+    "Gurugram": "Gurugram",
+    "Mumbai": "Mumbai",
+    "Noida": "Noida",
+    "Pune": "Pune"
+  },
   "hotels": {
     "metadata": {
       "title": "Hotel Near Me for Comfortable Stays | Hotel Booking & Room Types | Ahuja Residences",
@@ -7,12 +16,6 @@
     "title": "Hotels",
     "cityPrompt": "Select A City For Hotel",
     "filterPlaceholder": "Hotels",
-    "cities": {
-      "Delhi": "Delhi",
-      "Gurugram": "Gurugram",
-      "Noida": "Noida",
-      "Pune": "Pune"
-    },
     "cityMetadata": {
       "Delhi": {
         "title": "Stay Near Delhi Airport at Our Boutique Hotels in Delhi | Ahuja Residences",
@@ -90,13 +93,6 @@
     "title": "Service Apartments",
     "cityPrompt": "Select A City For Service Apartments",
     "filterPlaceholder": "Service Apartments",
-    "cities": {
-      "Ahmedabad": "Ahmedabad",
-      "Chennai": "Chennai",
-      "Delhi": "Delhi",
-      "Gurugram": "Gurugram",
-      "Mumbai": "Mumbai"
-    },
     "cityMetadata": {
       "Ahmedabad": {
         "title": "Ahmedabad Archives - Ahuja Residences"

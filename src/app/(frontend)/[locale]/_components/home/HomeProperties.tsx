@@ -1,12 +1,14 @@
 import type { HomeContent } from "@/content/home";
-import { getPropertyArchivesContent } from "@/content/property-archives";
-import type { Locale } from "@/i18n/locales";
+import type {
+  PropertyCityLabels,
+  PropertyListingsContent,
+} from "@/content/property-listings";
 import { hotels } from "../../hotels/data";
 import { serviceApartments } from "../../service-apartments/data";
 import {
   localizePropertyListings,
-  type PropertyArchiveListing,
-} from "../PropertyArchive";
+  type PropertyListing,
+} from "../PropertyListings";
 import {
   PropertyCarousel,
   type PropertyCard,
@@ -53,10 +55,10 @@ const homepageHotelImages = {
   Record<(typeof featuredHotelSlugs)[number], string>
 >;
 
-type CityLabels = HomeContent["locationLabels"];
+type CityLabels = PropertyCityLabels;
 
 function selectPropertyCards<City extends keyof CityLabels>(
-  listings: readonly PropertyArchiveListing<City>[],
+  listings: readonly PropertyListing<City>[],
   slugs: readonly string[],
   hrefBase: "/hotels" | "/service-apartments",
   cityLabels: CityLabels,
@@ -79,22 +81,21 @@ function selectPropertyCards<City extends keyof CityLabels>(
 }
 
 export function HomeProperties({
+  listingsContent,
   content,
-  locale,
   locationLabels,
 }: {
+  listingsContent: PropertyListingsContent;
   content: HomeContent["properties"];
-  locale: Locale;
   locationLabels: CityLabels;
 }) {
-  const archiveContent = getPropertyArchivesContent(locale);
   const localizedHotels = localizePropertyListings(
     hotels,
-    archiveContent.hotels.listings,
+    listingsContent.hotels.listings,
   );
   const localizedApartments = localizePropertyListings(
     serviceApartments,
-    archiveContent.serviceApartments.listings,
+    listingsContent.serviceApartments.listings,
   );
   const hotelCards = selectPropertyCards(
     localizedHotels,

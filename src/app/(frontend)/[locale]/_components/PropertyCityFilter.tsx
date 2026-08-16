@@ -3,7 +3,7 @@
 import { useRouter } from "@/i18n/navigation";
 import type { ChangeEvent } from "react";
 
-export function ArchiveCityFilter({
+export function PropertyCityFilter({
   activeCity,
   cities,
   hrefBase,

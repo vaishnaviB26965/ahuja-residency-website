@@ -1,23 +1,24 @@
-import { getPropertyArchivesContent } from "@/content/property-archives";
+import { getPropertyListingsContent } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import {
   localizePropertyListings,
-  PropertyArchive,
-} from "../_components/PropertyArchive";
+  PropertyListings,
+} from "../_components/PropertyListings";
 import {
   serviceApartmentCities,
   serviceApartments,
   type ServiceApartmentCity,
 } from "./data";
 
-export function ServiceApartmentArchive({
+export function ServiceApartmentListings({
   activeCity,
   locale,
 }: {
   activeCity?: ServiceApartmentCity;
   locale: Locale;
 }) {
-  const content = getPropertyArchivesContent(locale).serviceApartments;
+  const listingsContent = getPropertyListingsContent(locale);
+  const content = listingsContent.serviceApartments;
   const localizedApartments = localizePropertyListings(
     serviceApartments,
     content.listings,
@@ -27,11 +28,13 @@ export function ServiceApartmentArchive({
     : localizedApartments;
 
   return (
-    <PropertyArchive
+    <PropertyListings
       activeCity={activeCity}
-      activeCityLabel={activeCity ? content.cities[activeCity] : undefined}
+      activeCityLabel={
+        activeCity ? listingsContent.cities[activeCity] : undefined
+      }
       cities={serviceApartmentCities.map((city) => ({
-        label: content.cities[city],
+        label: listingsContent.cities[city],
         value: city,
       }))}
       cityPrompt={content.cityPrompt}

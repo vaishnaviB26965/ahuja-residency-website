@@ -1,31 +1,53 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PropertyListingCard } from "../../_components/PropertyArchive";
+import { getTranslations } from "next-intl/server";
+import {
+  getPropertyCityLabel,
+  getPropertyListingsContent,
+} from "@/content/property-listings";
+import { getPropertySearchContent } from "@/content/property-search";
+import type { Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { PropertyListingCard } from "../../_components/PropertyListings";
 import {
   getPropertySearchResults,
   resolvePropertySearchFilters,
 } from "../../_data/propertySearch";
 
-export const metadata: Metadata = {
-  title: "Find Hotels and Serviced Apartments | Ahuja Residences",
-  description:
-    "Find Ahuja Residences hotels and serviced apartments by location and length of stay.",
-  robots: { follow: false, index: false },
-};
-
 type SearchPageProps = {
+  params: Promise<{ locale: Locale }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export default async function SearchPage({ searchParams }: SearchPageProps) {
+export async function generateMetadata({
+  params,
+}: SearchPageProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  return {
+    ...getPropertySearchContent(locale).metadata,
+    robots: { follow: false, index: false },
+  };
+}
+
+export default async function SearchPage({
+  params,
+  searchParams,
+}: SearchPageProps) {
+  const { locale } = await params;
+  const content = getPropertySearchContent(locale);
+  const listingsContent = getPropertyListingsContent(locale);
+  const t = await getTranslations({ locale, namespace: "propertyListings" });
   const filters = resolvePropertySearchFilters(await searchParams);
-  const results = getPropertySearchResults(filters);
+  const results = getPropertySearchResults(filters, locale);
+  const locationLabel = filters.location
+    ? getPropertyCityLabel(listingsContent.cities, filters.location)
+    : undefined;
 
   return (
     <main id="main-content">
       <section aria-labelledby="search-results-title" className="pb-36">
         <h1 className="sr-only" id="search-results-title">
-          Available properties
+          {content.title}
         </h1>
 
         {results.length > 0 ? (
@@ -44,24 +66,28 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           <div className="mx-auto max-w-2xl px-5 pt-[150px] text-center">
             <div className="bg-panel-blue px-6 py-12">
               <h2 className="font-display text-2xl font-normal text-brand">
-                No matching properties
+                {content.noResults.title}
               </h2>
               <p className="mt-3 text-muted">
-                Try another location or length of stay.
+                {content.noResults.description}
               </p>
               <Link
                 className="font-display mt-6 inline-flex min-h-[46px] items-center rounded-full bg-brand px-6 text-sm text-white uppercase transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 href="/blogs/search-listing/"
               >
-                View all properties
+                {content.noResults.viewAll}
               </Link>
             </div>
           </div>
         )}
 
         <p className="sr-only" role="status">
-          Showing {results.length} {results.length === 1 ? "property" : "properties"}
-          {filters.location ? ` in ${filters.location}` : ""}.
+          {t("status", {
+            count: results.length,
+            location: locationLabel
+              ? t("location", { city: locationLabel })
+              : "",
+          })}
         </p>
       </section>
     </main>

@@ -373,7 +373,7 @@ const invariantContentPathPatterns = new Map([
 
 const japaneseLatinContentPathPatterns = new Map([
   [
-    "property-archives",
+    "property-listings",
     [
       /^<root>\.(?:hotels|serviceApartments)\.listings\.[^.]+\.(?:title|accessibleName)$/,
     ],

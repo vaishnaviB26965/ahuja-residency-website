@@ -2,26 +2,30 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import { ArchiveCityFilter } from "./ArchiveCityFilter";
+import { PropertyCityFilter } from "./PropertyCityFilter";
 
-export type PropertyArchiveListing<City extends string = string> = {
-  accessibleName?: string;
+export type PropertyListingSource<City extends string = string> = {
   city: City;
   image: string;
   slug: string;
-  title: string;
 };
 
-type PropertyArchiveListingCopy = {
+export type PropertyListing<City extends string = string> =
+  PropertyListingSource<City> & {
+    accessibleName?: string;
+    title: string;
+  };
+
+type PropertyListingCopy = {
   accessibleName?: string;
   title: string;
 };
 
 export function localizePropertyListings<
-  Listing extends PropertyArchiveListing,
+  Listing extends PropertyListingSource,
 >(
   listings: readonly Listing[],
-  copyBySlug: Readonly<Record<string, PropertyArchiveListingCopy>>,
+  copyBySlug: Readonly<Record<string, PropertyListingCopy>>,
 ) {
   return listings.map((listing) => {
     const copy = copyBySlug[listing.slug];
@@ -34,7 +38,7 @@ export function localizePropertyListings<
   });
 }
 
-export function resolveArchiveCity<City extends string>(
+export function resolvePropertyCity<City extends string>(
   cities: readonly City[],
   parameter: string | string[] | undefined,
 ): City | undefined {
@@ -54,7 +58,7 @@ export function PropertyListingCard({
   sizes = "(min-width: 60rem) 31vw, (min-width: 40rem) 44vw, 100vw",
 }: {
   href: string;
-  listing: PropertyArchiveListing;
+  listing: PropertyListing;
   eager: boolean;
   sizes?: string;
 }) {
@@ -87,7 +91,7 @@ export function PropertyListingCard({
   );
 }
 
-export async function PropertyArchive({
+export async function PropertyListings({
   activeCity,
   activeCityLabel,
   cities,
@@ -104,11 +108,11 @@ export async function PropertyArchive({
   cityPrompt: string;
   filterPlaceholder: string;
   hrefBase: string;
-  listings: readonly PropertyArchiveListing[];
+  listings: readonly PropertyListing[];
   locale: Locale;
   title: string;
 }) {
-  const t = await getTranslations({ locale, namespace: "propertyArchive" });
+  const t = await getTranslations({ locale, namespace: "propertyListings" });
   const cityLabelId = `${hrefBase.slice(1).replaceAll("/", "-")}-city-label`;
 
   return (
@@ -131,7 +135,7 @@ export async function PropertyArchive({
           >
             {cityPrompt}
           </h2>
-          <ArchiveCityFilter
+          <PropertyCityFilter
             activeCity={activeCity}
             cities={cities}
             hrefBase={hrefBase}

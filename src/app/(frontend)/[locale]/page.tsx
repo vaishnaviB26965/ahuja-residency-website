@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/locales";
 import { getHomeContent } from "@/content/home";
+import { getPropertyListingsContent } from "@/content/property-listings";
 import { ContactCta } from "./_components/ContactCta";
 import { HomeBlog } from "./_components/home/HomeBlog";
 import { HomeFaqs } from "./_components/home/HomeFaqs";
@@ -17,6 +18,7 @@ type HomeProps = {
 export default async function Home({ params }: HomeProps) {
   const { locale } = await params;
   const content = getHomeContent(locale);
+  const listingsContent = getPropertyListingsContent(locale);
 
   return (
     <main id="main-content">
@@ -24,14 +26,14 @@ export default async function Home({ params }: HomeProps) {
       <HomeIntroduction
         content={content.introduction}
         locale={locale}
-        locationLabels={content.locationLabels}
+        locationLabels={listingsContent.cities}
       />
       <HomeStayOverview content={content.stayOverview} />
       <HomeStayFeatures content={content.stayFeatures} />
       <HomeProperties
+        listingsContent={listingsContent}
         content={content.properties}
-        locale={locale}
-        locationLabels={content.locationLabels}
+        locationLabels={listingsContent.cities}
       />
       <HomeHospitalityServices content={content.hospitalityServices} />
       <HomeFaqs content={content.faqs} />

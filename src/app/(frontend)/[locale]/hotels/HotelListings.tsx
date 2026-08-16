@@ -1,30 +1,33 @@
-import { getPropertyArchivesContent } from "@/content/property-archives";
+import { getPropertyListingsContent } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import {
   localizePropertyListings,
-  PropertyArchive,
-} from "../_components/PropertyArchive";
+  PropertyListings,
+} from "../_components/PropertyListings";
 import { hotelCities, hotels, type HotelCity } from "./data";
 
-export function HotelArchive({
+export function HotelListings({
   activeCity,
   locale,
 }: {
   activeCity?: HotelCity;
   locale: Locale;
 }) {
-  const content = getPropertyArchivesContent(locale).hotels;
+  const listingsContent = getPropertyListingsContent(locale);
+  const content = listingsContent.hotels;
   const localizedHotels = localizePropertyListings(hotels, content.listings);
   const visibleHotels = activeCity
     ? localizedHotels.filter((hotel) => hotel.city === activeCity)
     : localizedHotels;
 
   return (
-    <PropertyArchive
+    <PropertyListings
       activeCity={activeCity}
-      activeCityLabel={activeCity ? content.cities[activeCity] : undefined}
+      activeCityLabel={
+        activeCity ? listingsContent.cities[activeCity] : undefined
+      }
       cities={hotelCities.map((city) => ({
-        label: content.cities[city],
+        label: listingsContent.cities[city],
         value: city,
       }))}
       cityPrompt={content.cityPrompt}

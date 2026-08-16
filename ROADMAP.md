@@ -75,6 +75,9 @@ content ownership, and booking-provider cooperation are confirmed.
 - Integrate the certified booking engine without handling card data ourselves.
 - Add accessibility, responsive behavior, error states, and automated checks as each
   flow is built.
+- Keep file, component, type, and message names understandable without CMS or SEO
+  vocabulary. Review every slice for plain, descriptive names and rename jargon as
+  part of that slice rather than preserving compatibility aliases.
 
 **Current reconstruction cleanup ledger**
 
@@ -82,7 +85,7 @@ content ownership, and booking-provider cooperation are confirmed.
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
 - [ ] Replace the reconstructed `/blogs/search-listing/` listings and location
-  options, currently derived from the hardcoded archive arrays, with published
+  options, currently derived from the hardcoded property arrays, with published
   Property queries and an explicit default sort value. Preserve the public
   `field[ap_locations]`, `field[ap_how-many-days]`, and `post_type` query contract
   unless it receives an approved migration outcome. Replace the temporary
@@ -153,7 +156,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Banquets, Restaurants & Banquets, the Gurugram, New Delhi, and Pune event pages,
   Contact Us, Thank You, Booking Confirmation, the Whistleblower Policy, FAQs,
   Gallery, Testimonials, and the hotel and service-apartment archives including all
-  nine city views.
+  nine city views, plus the noindex property-search results and empty state.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter

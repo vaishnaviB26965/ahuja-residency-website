@@ -8,14 +8,14 @@ import {
 import englishContent from "./en.json";
 import japaneseContentJson from "./ja.json";
 
-export type PropertyArchivesContent = LocalizedShape<typeof englishContent>;
+export type PropertySearchContent = LocalizedShape<typeof englishContent>;
 
-const japaneseContent: PropertyArchivesContent = japaneseContentJson;
-const contentByLocale: LocalizedContent<PropertyArchivesContent> = {
+const japaneseContent: PropertySearchContent = japaneseContentJson;
+const contentByLocale: LocalizedContent<PropertySearchContent> = {
   en: englishContent,
   ja: japaneseContent,
 };
 
-export function getPropertyArchivesContent(locale: Locale) {
+export function getPropertySearchContent(locale: Locale) {
   return getLocalizedContent(contentByLocale, locale);
 }

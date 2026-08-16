@@ -25,15 +25,6 @@
     "pauseSlideshow": "Pause hero slideshow",
     "playSlideshow": "Play hero slideshow"
   },
-  "locationLabels": {
-    "Ahmedabad": "Ahmedabad",
-    "Chennai": "Chennai",
-    "Delhi": "Delhi",
-    "Gurugram": "Gurugram",
-    "Mumbai": "Mumbai",
-    "Noida": "Noida",
-    "Pune": "Pune"
-  },
   "introduction": {
     "search": {
       "ariaLabel": "Find accommodation",

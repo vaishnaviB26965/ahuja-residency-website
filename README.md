@@ -54,11 +54,16 @@ The Gallery and Testimonials follow that rule for metadata, headings, guest copy
 interactive labels, and their contact calls-to-action. Reviewed image URLs remain
 locale-invariant, so they are not duplicated or used as translated copy.
 
-Hotel and service-apartment archives use one shared localized archive component.
+Hotel and service-apartment listing pages use one shared `PropertyListings`
+component.
 Root and city metadata, city labels, property card titles, filter copy, and result
 announcements are paired; stable slugs, filter values, and media URLs remain
-invariant. The homepage reuses the same property-title pairs rather than maintaining
-a second translation list.
+invariant. The homepage and noindex property-search results reuse the same city and
+property-title pairs rather than maintaining duplicate translation lists.
+
+Files, components, types, and message groups use plain guest-facing terms such as
+`PropertyListings` and `PropertyCityFilter`. Avoid CMS and SEO jargon such as
+“archive” in code names unless the code truly implements that technical concept.
 
 `src/i18n/public-routes.txt` freezes every retained public route identity and its
 indexing or redirect policy. `pnpm route:audit` derives the same inventory from the

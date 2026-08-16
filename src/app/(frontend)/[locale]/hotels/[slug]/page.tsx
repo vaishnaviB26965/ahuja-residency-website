@@ -1,13 +1,13 @@
-import { getPropertyArchivesContent } from "@/content/property-archives";
+import { getPropertyListingsContent } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import {
   getPropertyMetadata,
   PropertyPage,
 } from "../../_components/PropertyPage";
-import { resolveArchiveCity } from "../../_components/PropertyArchive";
+import { resolvePropertyCity } from "../../_components/PropertyListings";
 import { getPropertyParams } from "../../_data/propertyContent";
 import { hotelCities } from "../data";
-import { HotelArchive } from "../HotelArchive";
+import { HotelListings } from "../HotelListings";
 
 export function generateStaticParams() {
   return [
@@ -22,10 +22,10 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const city = resolveArchiveCity(hotelCities, slug);
+  const city = resolvePropertyCity(hotelCities, slug);
 
   return city
-    ? getPropertyArchivesContent(locale).hotels.cityMetadata[city]
+    ? getPropertyListingsContent(locale).hotels.cityMetadata[city]
     : getPropertyMetadata(slug, "hotel");
 }
 
@@ -35,10 +35,10 @@ export default async function HotelPage({
   params: Promise<{ locale: Locale; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const city = resolveArchiveCity(hotelCities, slug);
+  const city = resolvePropertyCity(hotelCities, slug);
 
   return city ? (
-    <HotelArchive activeCity={city} locale={locale} />
+    <HotelListings activeCity={city} locale={locale} />
   ) : (
     <PropertyPage slug={slug} propertyType="hotel" />
   );

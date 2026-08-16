@@ -1,6 +1,10 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { HomeContent } from "@/content/home";
+import {
+  getPropertyCityLabel,
+  type PropertyCityLabels,
+} from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import { getPathname, Link } from "@/i18n/navigation";
 import {
@@ -35,17 +39,6 @@ function SearchSelect({
   );
 }
 
-function getLocationLabel(
-  labels: HomeContent["locationLabels"],
-  location: string,
-) {
-  if (!Object.hasOwn(labels, location)) {
-    throw new Error(`Missing localized search location: ${location}`);
-  }
-
-  return labels[location as keyof typeof labels];
-}
-
 export function HomeIntroduction({
   content,
   locale,
@@ -53,7 +46,7 @@ export function HomeIntroduction({
 }: {
   content: HomeContent["introduction"];
   locale: Locale;
-  locationLabels: HomeContent["locationLabels"];
+  locationLabels: PropertyCityLabels;
 }) {
   const searchPathname = getPathname({
     href: "/blogs/search-listing/",
@@ -84,7 +77,7 @@ export function HomeIntroduction({
             <option value="">{content.search.allLocations}</option>
             {propertySearchLocations.map((location) => (
               <option key={location} value={location.toLowerCase()}>
-                {getLocationLabel(locationLabels, location)}
+                {getPropertyCityLabel(locationLabels, location)}
               </option>
             ))}
           </SearchSelect>
@@ -93,7 +86,7 @@ export function HomeIntroduction({
             name={propertySearchStayLengthParam}
           >
             <option value="">{content.search.allStayLengths}</option>
-            {stayLengthOptions.map(([value]) => (
+            {stayLengthOptions.map((value) => (
               <option key={value} value={value}>
                 {content.search.stayLengthLabels[value]}
               </option>

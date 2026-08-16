@@ -1,23 +1,26 @@
-import type { PropertyArchiveListing } from "../_components/PropertyArchive";
+import { getPropertyListingsContent } from "@/content/property-listings";
+import type { Locale } from "@/i18n/locales";
+import type { PropertyListing } from "../_components/PropertyListings";
+import { localizePropertyListings } from "../_components/PropertyListings";
 import { hotels } from "../hotels/data";
 import { serviceApartments } from "../service-apartments/data";
 
 export const stayLengthOptions = [
-  ["1-day", "1 Day"],
-  ["one-month", "1 Month"],
-  ["one-month-2", "1 Month +"],
-  ["10-days", "10+ Days"],
-  ["2-3-days", "2-3 Days"],
-  ["4-5-days", "4-5 Days"],
+  "1-day",
+  "one-month",
+  "one-month-2",
+  "10-days",
+  "2-3-days",
+  "4-5-days",
 ] as const;
 
-export type StayLength = (typeof stayLengthOptions)[number][0];
+export type StayLength = (typeof stayLengthOptions)[number];
 
 export const propertySearchLocationParam = "field[ap_locations]";
 export const propertySearchStayLengthParam = "field[ap_how-many-days]";
 export const propertySearchPostTypeParam = "post_type";
 
-export type PropertySearchListing = PropertyArchiveListing & {
+export type PropertySearchListing = PropertyListing & {
   href: string;
   propertyType: "hotel" | "service-apartment";
 };
@@ -30,7 +33,7 @@ const hotelStayLengths = new Set<StayLength>([
 ]);
 
 function createSearchListings(
-  listings: readonly PropertyArchiveListing[],
+  listings: readonly PropertyListing[],
   propertyType: PropertySearchListing["propertyType"],
 ): PropertySearchListing[] {
   const hrefBase =
@@ -43,22 +46,13 @@ function createSearchListings(
   }));
 }
 
-// Preserve the public search order until Payload provides an explicit sort value.
-const propertySearchListings: readonly PropertySearchListing[] = [
-  ...createSearchListings(hotels.slice(0, 11), "hotel"),
-  ...createSearchListings(serviceApartments.slice(0, 3), "service-apartment"),
-  ...createSearchListings(hotels.slice(11, 13), "hotel"),
-  ...createSearchListings(serviceApartments.slice(3), "service-apartment"),
-  ...createSearchListings(hotels.slice(13), "hotel"),
-];
-
 export const propertySearchLocations = Array.from(
-  new Set(propertySearchListings.map(({ city }) => city)),
+  new Set(
+    [...hotels, ...serviceApartments].map(({ city }) => city),
+  ),
 ).sort((left, right) => left.localeCompare(right));
 
-const stayLengths = new Set<StayLength>(
-  stayLengthOptions.map(([value]) => value),
-);
+const stayLengths = new Set<StayLength>(stayLengthOptions);
 
 export type PropertySearchFilters = {
   location?: string;
@@ -88,11 +82,33 @@ export function resolvePropertySearchFilters(
   };
 }
 
-export function getPropertySearchResults({
-  location,
-  stayLength,
-}: PropertySearchFilters) {
-  return propertySearchListings.filter((property) => {
+export function getPropertySearchResults(
+  { location, stayLength }: PropertySearchFilters,
+  locale: Locale,
+) {
+  const content = getPropertyListingsContent(locale);
+  const localizedHotels = localizePropertyListings(
+    hotels,
+    content.hotels.listings,
+  );
+  const localizedApartments = localizePropertyListings(
+    serviceApartments,
+    content.serviceApartments.listings,
+  );
+
+  // Preserve the public search order until Payload provides an explicit sort value.
+  const listings: readonly PropertySearchListing[] = [
+    ...createSearchListings(localizedHotels.slice(0, 11), "hotel"),
+    ...createSearchListings(
+      localizedApartments.slice(0, 3),
+      "service-apartment",
+    ),
+    ...createSearchListings(localizedHotels.slice(11, 13), "hotel"),
+    ...createSearchListings(localizedApartments.slice(3), "service-apartment"),
+    ...createSearchListings(localizedHotels.slice(13), "hotel"),
+  ];
+
+  return listings.filter((property) => {
     const matchesLocation = !location || property.city === location;
     const matchesStayLength =
       !stayLength ||

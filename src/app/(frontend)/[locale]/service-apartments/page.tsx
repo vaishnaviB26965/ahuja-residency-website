@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { getPropertyArchivesContent } from "@/content/property-archives";
+import { getPropertyListingsContent } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
-import { resolveArchiveCity } from "../_components/PropertyArchive";
+import { resolvePropertyCity } from "../_components/PropertyListings";
 import { serviceApartmentCities } from "./data";
-import { ServiceApartmentArchive } from "./ServiceApartmentArchive";
+import { ServiceApartmentListings } from "./ServiceApartmentListings";
 
 type ServiceApartmentsPageProps = {
   params: Promise<{ locale: Locale }>;
@@ -15,7 +15,7 @@ export async function generateMetadata({
 }: ServiceApartmentsPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getPropertyArchivesContent(locale).serviceApartments.metadata;
+  return getPropertyListingsContent(locale).serviceApartments.metadata;
 }
 
 export default async function ServiceApartmentsPage({
@@ -23,11 +23,11 @@ export default async function ServiceApartmentsPage({
   searchParams,
 }: ServiceApartmentsPageProps) {
   const { locale } = await params;
-  const activeCity = resolveArchiveCity(
+  const activeCity = resolvePropertyCity(
     serviceApartmentCities,
     (await searchParams).city,
   );
   return (
-    <ServiceApartmentArchive activeCity={activeCity} locale={locale} />
+    <ServiceApartmentListings activeCity={activeCity} locale={locale} />
   );
 }

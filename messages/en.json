@@ -80,7 +80,7 @@
     "previousTestimonial": "Show previous testimonial",
     "nextTestimonial": "Show next testimonial"
   },
-  "propertyArchive": {
+  "propertyListings": {
     "location": " in {city}",
     "status": "{count, plural, one {Showing # property{location}.} other {Showing # properties{location}.}}"
   },

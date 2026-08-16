@@ -1,4 +1,13 @@
 {
+  "cities": {
+    "Ahmedabad": "アーメダバード",
+    "Chennai": "チェンナイ",
+    "Delhi": "デリー",
+    "Gurugram": "グルグラム",
+    "Mumbai": "ムンバイ",
+    "Noida": "ノイダ",
+    "Pune": "プネー"
+  },
   "hotels": {
     "metadata": {
       "title": "快適な滞在のためのホテル検索・予約・客室タイプ | Ahuja Residences",
@@ -7,12 +16,6 @@
     "title": "ホテル",
     "cityPrompt": "ホテルを都市から選ぶ",
     "filterPlaceholder": "ホテル",
-    "cities": {
-      "Delhi": "デリー",
-      "Gurugram": "グルグラム",
-      "Noida": "ノイダ",
-      "Pune": "プネー"
-    },
     "cityMetadata": {
       "Delhi": {
         "title": "デリー空港周辺のブティックホテル | Ahuja Residences",
@@ -90,13 +93,6 @@
     "title": "サービスアパートメント",
     "cityPrompt": "サービスアパートメントを都市から選ぶ",
     "filterPlaceholder": "サービスアパートメント",
-    "cities": {
-      "Ahmedabad": "アーメダバード",
-      "Chennai": "チェンナイ",
-      "Delhi": "デリー",
-      "Gurugram": "グルグラム",
-      "Mumbai": "ムンバイ"
-    },
     "cityMetadata": {
       "Ahmedabad": {
         "title": "アーメダバードのサービスアパートメント | Ahuja Residences"

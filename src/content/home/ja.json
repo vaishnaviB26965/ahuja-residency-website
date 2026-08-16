@@ -25,15 +25,6 @@
     "pauseSlideshow": "ヒーロースライドショーを一時停止",
     "playSlideshow": "ヒーロースライドショーを再生"
   },
-  "locationLabels": {
-    "Ahmedabad": "アーメダバード",
-    "Chennai": "チェンナイ",
-    "Delhi": "デリー",
-    "Gurugram": "グルグラム",
-    "Mumbai": "ムンバイ",
-    "Noida": "ノイダ",
-    "Pune": "プネ"
-  },
   "introduction": {
     "search": {
       "ariaLabel": "宿泊施設を検索",
