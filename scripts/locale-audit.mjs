@@ -165,6 +165,7 @@ const approvedJapaneseLatinTerms = [
   "Wi-Fi",
   "B.Com",
   "Hons",
+  "DLF",
   "CII",
   "THSC",
   "YPO",
