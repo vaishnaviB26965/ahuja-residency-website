@@ -159,8 +159,8 @@ content ownership, and booking-provider cooperation are confirmed.
   nine city views, the noindex property-search results and empty state, and the News
   listing with all nine retained News detail routes. The Blog landing page, all five
   paginated listing routes, and homepage Blog cards also share audited paired
-  previews. The first thirty-four Blog detail routes now have complete paired content;
-  the other 15 Blog article bodies remain gated until their paired migration is
+  previews. The first thirty-five Blog detail routes now have complete paired content;
+  the other 14 Blog article bodies remain gated until their paired migration is
   complete.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
