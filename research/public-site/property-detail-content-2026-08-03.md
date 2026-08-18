@@ -145,6 +145,12 @@ editorial review. Known defects include:
   apartment page labels its first feature group "Hotel Amenities." The production
   Japanese page changed square yards to square metres; the local pair retains the
   English source unit instead of carrying that mistranslation forward.
+- DLF Crest had no source metadata description, so the paired overlay now supplies a
+  factual description derived only from the visible page. All 13 floor-plan names and
+  area descriptions are truncated in production and remain visibly incomplete here;
+  obtain full labels before launch. Verify the 3500 and 4500 sq. ft. unit claims, every
+  amenity, golf-club view, Dwarka Expressway and rapid-metro access statements, and all
+  seven nearby-place distances.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
