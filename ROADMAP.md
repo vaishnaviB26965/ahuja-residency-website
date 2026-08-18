@@ -195,7 +195,9 @@ content ownership, and booking-provider cooperation are confirmed.
   indexed URLs from the reviewed route manifest and public-locale gate; robots policy
   exposes that sitemap while excluding admin, API, and GPTBot access. The homepage
   Organization and FAQPage structured data now derive from visible, locale-matched
-  content; property and article structured data remain before locale release.
+  content. All 41 property details now emit locale-matched WebPage, Hotel or
+  LodgingBusiness, Accommodation, amenity, and breadcrumb data without prices,
+  availability, or inferred ratings; article structured data remains before release.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese
