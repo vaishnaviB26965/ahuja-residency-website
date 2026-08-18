@@ -258,6 +258,10 @@ test("preserves English AM and PM meaning in Japanese", () => {
     { hours: "7:30 AM – 10:30 PM" },
     { hours: "午前7:30～午後10:30" },
   );
+  const preservedLowercase = auditLocalizedContent(
+    { hours: "Check-in is at 2:00 pm" },
+    { hours: "チェックインは午後2:00です" },
+  );
 
   assert.ok(
     changed.errors.includes(
@@ -265,6 +269,16 @@ test("preserves English AM and PM meaning in Japanese", () => {
     ),
   );
   assert.deepEqual(preserved, { errors: [], valueCount: 1 });
+  assert.deepEqual(preservedLowercase, { errors: [], valueCount: 1 });
+});
+
+test("does not mistake the verb am for a time marker", () => {
+  const result = auditLocalizedContent(
+    { quote: "I am stay 8days." },
+    { quote: "8日間滞在しました。" },
+  );
+
+  assert.deepEqual(result, { errors: [], valueCount: 1 });
 });
 
 test("rejects guest-facing literals in declared localized source", () => {

@@ -234,8 +234,14 @@ function countMatches(value, pattern) {
 }
 
 function auditJapaneseDayPeriods(sourceValue, translatedValue) {
-  const expectedMorning = countMatches(sourceValue, /\bAM\b/gi);
-  const expectedEvening = countMatches(sourceValue, /\bPM\b/gi);
+  const expectedMorning = countMatches(
+    sourceValue,
+    /\b\d{1,2}(?::\d{2})?\s*AM\b/gi,
+  );
+  const expectedEvening = countMatches(
+    sourceValue,
+    /\b\d{1,2}(?::\d{2})?\s*PM\b/gi,
+  );
   if (expectedMorning === 0 && expectedEvening === 0) {
     return;
   }

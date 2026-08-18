@@ -89,7 +89,11 @@ editorial review. Known defects include:
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
 - Several testimonial sets appear generic or hotel-oriented rather than specific to
-the property on which they render.
+  the property on which they render. DLF Belaire is a concrete example: its captured
+  SEO targets MG Road, its FAQs make unverified 16-lane-expressway and rapid-metro
+  claims, its floor-plan labels are truncated, and its testimonials describe hotel
+  rooms, dining staff, DLF Square, and Ahuja Residency rather than clearly identifying
+  the serviced apartment. These remain owner-verification items in both languages.
 
 The production title row exposes a real Google Reviews link on 12 hotel pages. The
 exact public destinations are recorded in `property-google-reviews-2026-08-03.csv`.
