@@ -15,6 +15,9 @@ is centralized in `src/i18n/public-urls.mjs`, and page metadata composes from th
 same policy so routing, canonicals, language alternates, the sitemap, and the
 language selector cannot disagree. Unreleased locales are omitted from alternates
 instead of advertising a URL that returns 404.
+`/en/...` permanently normalizes to unprefixed English, while reviewed legacy
+Japanese slugs permanently redirect to their same-page `/ja/...` canonical; the
+complete source-to-destination map lives in `URL_MIGRATION.md`.
 
 Fixed interface copy is stored in exact-shape `messages/en.json` and
 `messages/ja.json` dictionaries; typechecking fails if their keys diverge. The shared
