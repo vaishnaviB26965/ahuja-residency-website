@@ -323,6 +323,17 @@ editorial review. Known defects include:
   Kartomania's distance field says only "Go Karting," and "Panaromic" is misspelled
   in all three source room-image alts; both are preserved as source defects. Four
   numeric hero alts are replaced after direct image review.
+- Ahuja Residency Noida's metadata calls the property serviced apartments while the
+  route presents it as a hotel. Its detail copy says only Studio Rooms have a
+  kitchenette but also says every unit has a microwave, refrigerator, and oven. A FAQ
+  promises car rentals, and another answers a New Delhi question with a confusing
+  claim that the Noida property has several New Delhi locations before describing
+  Sunder Nagar. Verify these statements, both one-adult room types paired with single
+  and double beds, all 27 repeated amenity rows, 19 nearby entries, and four reviews.
+  Production gives no distance for five named attractions, so both locales now state
+  that the distance was not provided. The first and fourth hero records show the same
+  apartment view; four numeric alts are replaced after direct image review without
+  changing the media relationships.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
