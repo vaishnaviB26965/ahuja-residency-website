@@ -4964,5 +4964,115 @@
       { "type": "paragraph", "text": "Ahuja Residences CYBERCITY-2 caters to modern traveler’s with a blend of sophistication and ease. Each room is thoughtfully designed with plush furnishings. High-speed Wi-Fi and intercom services keep guests connected, while the serene surroundings provide a refreshing escape." },
       { "type": "paragraph", "text": "For those on the hunt for hotels near DLF Cyber City that balance relaxation and functionality, this property is the perfect choice." }
     ]
+  },
+  {
+    "slug": "ahuja-residency-dlf-phase-2",
+    "name": "Ahuja Residency DLF PHASE-2 – Gurugram",
+    "city": "Gurugram",
+    "seo": {
+      "title": "Hotels in DLF Phase 2 with Modern Comforts | Ahuja Residences",
+      "description": "Looking for hotels in DLF Phase 2? Stay at Ahuja Residences and enjoy a convenient location near Cyber City, MG Road, and Gurgaon’s business districts."
+    },
+    "summary": "Looking for hotels in DLF Phase 2? Stay at Ahuja Residences and enjoy a convenient location near Cyber City, MG Road, and Gurgaon’s business districts.",
+    "heroImageAlts": [
+      "Guest room with a double bed at Ahuja Residency DLF PHASE-2",
+      "Reception desk at Ahuja Residency DLF PHASE-2",
+      "Exterior of Ahuja Residency DLF PHASE-2",
+      "Lounge and dining area at Ahuja Residency DLF PHASE-2"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Restaurant", "24/7 Power Backup", "Fitness Centre", "Laundry Service", "Air Conditioner", "Daily Housekeeping", "Professional & Trained Staff", "24/7 Hot/Cold Water", "kitchen", "In-house kitchen", "Dining Area", "Intercom", "Doctor on Call", "High Speed Wi-Fi", "Travel desk facility", "In Room Dining", "24*7 security guard", "Electronic Safes"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "Air Conditioner", "24/7 Hot/Cold Water", "kitchen", "Dining Area", "Intercom", "In-room tea/coffee maker", "High Speed Wi-Fi"
+        ]
+      }
+    ],
+    "roomTypes": [
+      {
+        "name": "Deluxe Room",
+        "description": "1 Adult with Room Size: 240 Sq.Ft | 22 Sq. Mt",
+        "features": ["Single Bed", "Double Bed"],
+        "imageAlts": ["dlf-phase-2-deluxe-room-1", "dlf-phase-2-deluxe-room-4", "dlf-phase-2-deluxe-room-6"]
+      },
+      {
+        "name": "Executive Suite",
+        "description": "1 Adult with Room Size: 400 Sq.Ft | 37 Sq.Mt",
+        "features": ["Single Bed", "Double Bed"],
+        "imageAlts": ["dlf-phase-2-executive-suite-2", "dlf-phase-2-executive-suite-1", "dlf-phase-2-executive-suite-4"]
+      }
+    ],
+    "surroundings": [
+      {
+        "heading": "Top Attractions",
+        "items": [
+          { "name": "Qutub Minar", "distance": "16 km" },
+          { "name": "Johad Village Pond", "distance": "1.6 km" },
+          { "name": "Dlf Cyber Park", "distance": "1.6 km" },
+          { "name": "Cyber Greens Park", "distance": "1.6 km" },
+          { "name": "Radha Krishna Udyan", "distance": "1.6 km" },
+          { "name": "City Affairs Garden", "distance": "3 km" },
+          { "name": "Maruti Vihar Community Centre Park", "distance": "4 km" }
+        ]
+      },
+      {
+        "heading": "Public Transport",
+        "items": [
+          { "name": "Belvedere Towers Metro", "distance": "850 m" },
+          { "name": "Cyber City Metro", "distance": "900 m" },
+          { "name": "DLF Phase III Rapid Metro Station", "distance": "1.7 km" }
+        ]
+      },
+      {
+        "heading": "Nearest Airports",
+        "items": [
+          { "name": "Delhi International Airport", "distance": "7 km" },
+          { "name": "Hindon Airport", "distance": "45 km" }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [
+      {
+        "question": "Which hotels in DLF Phase 2 are best for business travelers?",
+        "answer": "Ahuja Residences is one of the best hotels in DLF Phase 2 for business travelers. Located near Cybercity and MG Road, it offers seamless connectivity to corporate hubs. The hotel features high-speed Wi-Fi, in-room dining, a kitchenette, and a dedicated workspace, ensuring a productive stay."
+      },
+      {
+        "question": "Are there any 3-star or 4-star hotels in DLF Phase 2 Gurugram?",
+        "answer": "Yes, Ahuja Residency Hotels DLF Phase 2 offers premium hospitality with a boutique experience similar to 3-star and 4-star hotels in DLF Phase 2 Gurugram. Strategically located near business hubs like Cybercity and shopping destinations like MG Road, it ensures a comfortable stay for corporate and leisure travelers. The hotel provides deluxe rooms with modern amenities such as air conditioning, high-speed Wi-Fi, an in-house kitchen, and round-the-clock security, making it an ideal choice for travelers seeking both luxury and affordability."
+      },
+      {
+        "question": "What types of rooms are available at hotels in DLF Phase 2?",
+        "answer": "Ahuja Residency Hotels DLF Phase 2 offers well-furnished Deluxe Rooms, designed for both short and extended stays. Each room features high-speed Wi-Fi, a personal kitchenette, a dining area, air conditioning, and an intercom for seamless communication. Ideal for business travelers and long-term guests, these rooms provide a perfect balance of home-like comfort and hotel-style convenience."
+      },
+      {
+        "question": "What are the amenities offered by hotels in DLF Phase 2?",
+        "answer": "Ahuja Residences stands out among hotels in DLF Phase 2 with its premium amenities. Guests enjoy high-speed Wi-Fi, a personal kitchenette, air conditioning, an open restaurant, and in-room dining. The property ensures safety with 24/7 security, CCTV surveillance, and power backup. Additional services include a travel desk, daily housekeeping, and professional staff."
+      },
+      {
+        "question": "Are there serviced apartments with kitchens and hotels in DLF Phase 2?",
+        "answer": "Yes, Ahuja Residences which is one of the hotels in dlf phase 2, offers serviced apartments with fully equipped kitchens for guests who prefer extended stays. Each Deluxe room includes a kitchenette, a dining area, high-speed Wi-Fi, and in-room dining options. These serviced accommodations provide the perfect balance between home-like comfort and hotel convenience, making them an excellent choice for business travelers, expats, and long-term guests looking for self-sufficient living in Gurugram."
+      }
+    ],
+    "testimonialQuotes": [
+      "I enjoyed the hospitality. Very close to DLF Square office. Service from Ashok was excellent in the dining.",
+      "Great location! Clean room and good food. Staff was very courteous and the highlight for me. I had a very comfortable stay.",
+      "Had a good stay. Rooms, service and Food was good. Staff Ashok, Kamal and Shika really treated us well.",
+      "Quite enjoyed my stay here. Executive suite is beautiful and the balcony is sound too. Peaceful area, away from the hustle and bustle of the Gurugram area even though it's so close to Cyber Hub. Well done to the people maintaining the place.",
+      "Decent stay .. good food and the service was good specially Ashok who is in this property for long .. nice person and very soft spoken and prompt in serving the guest",
+      "Excellent stay at Ahuja’s, with some great service n Delicious food by Ashok.! Food was the sweet spot for me as it made my stay feel like home.. thank you Ashok for the hospitality"
+    ],
+    "detailBlocks": [
+      {
+        "type": "paragraph",
+        "text": "Looking for hotels in DLF Phase 2? Stay at Ahuja Residences and enjoy a convenient location near Cyber City, MG Road, and Gurgaon’s business districts."
+      }
+    ]
   }
 ]

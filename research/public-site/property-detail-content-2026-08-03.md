@@ -280,6 +280,14 @@ editorial review. Known defects include:
   attributions. The fourth testimonial quote is only the reviewer's own name. Four
   numeric hero alts are replaced with lobby, restaurant, reception, and guest-room
   descriptions after direct image review.
+- Ahuja Residency DLF Phase 2 describes itself as comparable to 3-star and 4-star
+  hotels without citing a classification, and its FAQs promise CCTV surveillance and
+  serviced apartments although the visible amenity list omits CCTV and the route is
+  presented as a hotel. One FAQ names only Deluxe Rooms while the page also lists an
+  Executive Suite. Verify those conflicts, both one-adult room descriptions paired
+  with single and double beds, all 25 repeated amenity rows, 12 nearby distances, and
+  six review attributions. Four numeric hero alts are replaced with guest-room,
+  reception, exterior, and lounge descriptions after direct image review.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
