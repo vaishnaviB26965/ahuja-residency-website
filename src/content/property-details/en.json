@@ -673,5 +673,104 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "central-park",
+    "name": "Central Park – Gurugram",
+    "city": "Gurugram",
+    "seo": {
+      "title": "Ahuja Residences Sohna Road Gurgaon | Serviced Apartments",
+      "description": "Stay at Ahuja Residences on Sohna Road, Gurgaon, offering premium serviced apartments with modern amenities, spacious interiors, and easy access to business and leisure hubs."
+    },
+    "summary": "Nestled in the prime location of Sector 42, Gurugram, Central Park 1 offers an unparalleled living experience. The project features spacious 2, 3, 4, and 5 BHK apartments and penthouses, with sizes ranging from approximately 1,500 to 5,000 sq. ft.",
+    "heroImageAlts": [
+      "Central Park Gurugram property image"
+    ],
+    "featureGroups": [
+      {
+        "title": "Top Amenities",
+        "itemLabels": [
+          "Park",
+          "Shopping Centre",
+          "Children's Play Area",
+          "Club House",
+          "Landscaped Gardens",
+          "Internal Street Lights",
+          "Fitness Centre",
+          "Swimming Pool",
+          "Library",
+          "24/7 Power Backup"
+        ]
+      },
+      {
+        "title": "Safety & Infrastructure",
+        "itemLabels": [
+          "Gated Community",
+          "Fire Fighting Systems",
+          "24x7 Security",
+          "24/7 Power Backup",
+          "CCTV Surveillance"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [],
+    "floorPlans": [
+      {
+        "name": "2 BHK 1541 Sq. Ft. Apartment",
+        "description": "2 Bedrooms + 2 Bathrooms + 1 Kitchen"
+      },
+      {
+        "name": "3 BHK 1850 Sq. Ft. Apartment",
+        "description": "3 Bedrooms + 3 Bathrooms + 1 Kitchen"
+      },
+      {
+        "name": "4 BHK 2439 Sq. Ft. Apartment",
+        "description": "4 Bedrooms + 4 Bathrooms + 1 Kitchen"
+      }
+    ],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About Central Park 1 Gurugram"
+      },
+      {
+        "type": "paragraph",
+        "text": "Nestled in the prime location of Sector 42, Gurugram, Central Park 1 offers an unparalleled living experience. The project features spacious 2, 3, 4, and 5 BHK apartments and penthouses, with sizes ranging from approximately 1,500 to 5,000 sq. ft."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each residence is designed to cater to those who seek both luxury and convenience. Strategically located along Golf Course Road, Central Park 1 ensures seamless connectivity to major hubs and is in close proximity to renowned schools, hospitals, and shopping centers."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Experience a Private and Luxurious Lifestyle at Central Park 1"
+      },
+      {
+        "type": "paragraph",
+        "text": "At Central Park 1, each residence is adorned with high-end finishes and modern designs, catering to those who seek both comfort and prestige. Residents can indulge in a plethora of amenities, including a fully-equipped gymnasium, serene yoga areas, and green surroundings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Families will appreciate the children’s play area, jogging tracks, and various sports courts, while the clubhouse and multipurpose hall serve as perfect venues for social gatherings. With 24×7 security, power backup, and sustainable infrastructure features like rainwater harvesting, Central Park 1 offers a secure and sophisticated living environment. ​"
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "A Statement of Luxury and Exclusivity"
+      },
+      {
+        "type": "paragraph",
+        "text": "Central Park 1 stands as a beacon of luxury in Gurugram’s skyline. From the meticulously landscaped gardens to the state-of-the-art amenities, every detail is designed to elevate your living experience."
+      },
+      {
+        "type": "paragraph",
+        "text": "Whether you’re seeking a serene retreat or a vibrant community, Central Park 1 caters to all your desires."
+      }
+    ]
   }
 ]

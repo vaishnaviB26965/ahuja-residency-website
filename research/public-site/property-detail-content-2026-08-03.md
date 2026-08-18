@@ -99,6 +99,12 @@ editorial review. Known defects include:
   hero-image set and overlapping power, CCTV, and security amenity labels. Verify its
   wellness and sustainability positioning, the 38-room breakdown, 100-person banquet
   capacity, meeting facilities, gym, sauna, and indoor and outdoor pool claims.
+- Central Park's captured SEO metadata describes a Sohna Road property, while its
+  visible body identifies Central Park 1 in Sector 42 on Golf Course Road. Confirm the
+  canonical property identity and location before correcting either language. Its
+  amenity groups also repeat power backup; verify the 2–5 BHK and 1,500–5,000 sq. ft.
+  range, floor-plan labels, nearby institutions, sports and social facilities, and
+  rainwater-harvesting claim.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
