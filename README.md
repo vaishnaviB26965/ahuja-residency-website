@@ -41,7 +41,8 @@ placeholder-incompatible fixed messages, plus untranslated or English-only value
 outside the explicit invariant allowlist. It also rejects guest-facing literals in
 route families declared localized by `scripts/localized-source-audit.mjs`, so new
 copy cannot bypass the paired content files. It runs automatically before every
-build.
+build, followed in the same command by route, indexing-policy, and localized-metadata
+coverage checks.
 
 Long code-owned page content lives in paired `src/content/<family>/en.json` and
 `ja.json` files. The same audit rejects changed structure, missing values, and
