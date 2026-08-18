@@ -232,6 +232,14 @@ editorial review. Known defects include:
   3–4 BHK, 2,685–4,175 sq. ft., 22,000 sq. ft. clubhouse, ready-to-move, 100% backup
   and parking, mobile-application, amenity, and safety claims. The source hero alt was
   only "Platinum Tower"; the bilingual overlay provides a descriptive alternative.
+- Emaar Digi Home's metadata tells guests to book at the best rates while local
+  booking and enquiry integrations remain intentionally inactive. Its detail content
+  also incorrectly heads one section "DLF Park Place." Verify the 2–3 BHK, Sector 62,
+  80% open-space, Aravalli-view, sustainability, amenity, climate-control, address,
+  and all five travel-time claims. Its 12 testimonials appear generic or hotel-
+  oriented and mention rooms, chefs, DLF Square, and Cyber Hub without clearly tying
+  the reviews to this serviced apartment; confirm every attribution before launch.
+  The filename-like "Copy of DSC01254" hero alt is replaced by a descriptive pair.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
