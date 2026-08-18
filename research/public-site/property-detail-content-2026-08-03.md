@@ -288,6 +288,14 @@ editorial review. Known defects include:
   with single and double beds, all 25 repeated amenity rows, 12 nearby distances, and
   six review attributions. Four numeric hero alts are replaced with guest-room,
   reception, exterior, and lounge descriptions after direct image review.
+- Ahuja Residency Mayfield Garden's metadata describes premium serviced apartments
+  on Golf Course Extension Road while the visible page presents a Mayfield Garden
+  hotel. Its detail copy advertises Premium and Studio rooms, then says only Superior
+  rooms have balconies, while the structured room list contains only one Superior
+  Room. Verify the intended property, inventory, one-adult description paired with
+  single and double beds, 31 repeated amenity rows, 14 nearby distances, and four
+  review attributions. Four numeric hero alts are replaced with atrium, guest-room,
+  bathroom, and restaurant descriptions after direct image review.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

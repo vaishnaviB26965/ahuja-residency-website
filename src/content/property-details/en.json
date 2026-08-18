@@ -5074,5 +5074,92 @@
         "text": "Looking for hotels in DLF Phase 2? Stay at Ahuja Residences and enjoy a convenient location near Cyber City, MG Road, and Gurgaon’s business districts."
       }
     ]
+  },
+  {
+    "slug": "ahuja-residency-mayfield-garden",
+    "name": "Ahuja Residency Mayfield Garden – Gurugram",
+    "city": "Gurugram",
+    "seo": {
+      "title": "Hotels on Golf Course Extension Road | Ahuja Residences",
+      "description": "Stay at Ahuja Residences Golf Course Extension Road, Gurgaon, with premium serviced apartments, modern amenities, and easy access to key hubs."
+    },
+    "summary": "Ahuja Residency Mayfield Garden is designed for travelers who seek comfort, convenience, and a seamless stay experience. The hotel offers thoughtfully designed rooms with modern interiors, ensuring a restful and productive visit. Whether you’re traveling for business or leisure, you’ll find everything you need, from high-speed Wi-Fi to an in-house restaurant serving freshly prepared meals.",
+    "heroImageAlts": [
+      "Atrium lobby at Ahuja Residency Mayfield Garden",
+      "Guest room with a double bed at Ahuja Residency Mayfield Garden",
+      "Guest bathroom at Ahuja Residency Mayfield Garden",
+      "Restaurant dining room at Ahuja Residency Mayfield Garden"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Restaurant", "24/7 Power Backup", "Fitness Centre", "Banquet Hall", "Laundry Service", "Air Conditioner", "Daily Housekeeping", "Professional & Trained Staff", "24/7 Hot/Cold Water", "kitchen", "In-house kitchen", "Dining Area", "Intercom", "24*7 operational cctv cameras", "Doctor on Call", "High Speed Wi-Fi", "Travel desk facility", "In Room Dining", "Conference Room", "24*7 security guard", "Electronic Safes"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "Balcony", "Air Conditioner", "24/7 Hot/Cold Water", "kitchen", "Clothes Rack", "Dining Area", "Intercom", "In-room tea/coffee maker", "High Speed Wi-Fi", "Electric Kettle"
+        ]
+      }
+    ],
+    "roomTypes": [
+      {
+        "name": "Superior Room",
+        "description": "1 Adult with Room Size: 275 Sq.Ft | 25 Sq.Mt",
+        "features": ["Single Bed", "Double Bed"],
+        "imageAlts": ["Mayfield Superior room-1", "Mayfield Superior room-2", "Mayfield Superior room-3"]
+      }
+    ],
+    "surroundings": [
+      {
+        "heading": "Top Attractions",
+        "items": [
+          { "name": "WorldMark Gurugram", "distance": "4 km" },
+          { "name": "MG Road", "distance": "8 km" },
+          { "name": "Qutub Minar", "distance": "22 km" },
+          { "name": "Neighbourhood Park", "distance": "750 m" },
+          { "name": "I Block Park", "distance": "1.1 km" },
+          { "name": "Shastri Park", "distance": "1.6 km" },
+          { "name": "Colony Ground", "distance": "2 km" },
+          { "name": "Sahid Chandra Shekhar Azad Park", "distance": "2.1 km" }
+        ]
+      },
+      {
+        "heading": "Public Transport",
+        "items": [
+          { "name": "Huda City Centre Train Station", "distance": "5 km" },
+          { "name": "HUDA City Centre Metro", "distance": "5 km" },
+          { "name": "Sector 55-56 Metro", "distance": "5 km" },
+          { "name": "Sikanderpur Metro Station", "distance": "9 km" }
+        ]
+      },
+      {
+        "heading": "Nearest Airports",
+        "items": [
+          { "name": "Delhi International Airport", "distance": "20 km" },
+          { "name": "Hindon Airport", "distance": "51 km" }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [
+      "We had booked Ahuja Residency for a family stay for our wedding celebrations. We had a very pleasant experience with the staff. Check in for our guests was seamless and food and hospitality offered by the team was top notch. Highly recommend",
+      "I am stay 8days..Had a great time! The staff and service were extremely promising. Chef Dinesh was warm and welcoming.Chef Hemant was delicious food for my family.. Thank u so much each n everyone.. Room are to good clean..",
+      "I was being there for about 2 weeks. I appreciate the receptionist specially Priyanka for helping each and every aspect during my stay. I also appreciate the Dining room staff specially Aaryan who made entire Dining facility like home. He was taking care for me like family members and served food as per my choice.",
+      "Great experience. Loved the well maintained room. Got an automatic upgrade of room. The service staff is excellent and breakfast was too good. Ahuja residency is always a class apart."
+    ],
+    "detailBlocks": [
+      { "type": "heading", "level": 3, "text": "About Ahuja Residency Mayfield Garden" },
+      { "type": "paragraph", "text": "Ahuja Residency Mayfield Garden is designed for travelers who seek comfort, convenience, and a seamless stay experience. The hotel offers thoughtfully designed rooms with modern interiors, ensuring a restful and productive visit. Whether you’re traveling for business or leisure, you’ll find everything you need, from high-speed Wi-Fi to an in-house restaurant serving freshly prepared meals." },
+      { "type": "heading", "level": 3, "text": "Experience Comfort in Every Room" },
+      { "type": "paragraph", "text": "Choose from spacious Premium rooms or stylish Studio accommodations, each equipped with essential amenities for a hassle-free stay." },
+      { "type": "paragraph", "text": "Premium rooms offer extra space and added comforts, while Studio rooms provide a cozy yet functional environment. Both options ensure a peaceful stay with soundproofing and work desks. Only Superior rooms have private balconies." },
+      { "type": "heading", "level": 4, "text": "A Service-First Approach for Every Guest" },
+      { "type": "paragraph", "text": "At Ahuja Residency Mayfield Garden, service is the core of everything we do. Enjoy a delightful dining experience at our in-house restaurant – Café Breeze , offering a variety of Indian flavors in a cozy, modern setting. The hotel also provides 24/7 room service, ensuring that delicious meals are available whenever you need them. With professional housekeeping and security services, guests can relax and focus on what truly matters during their stay." },
+      { "type": "paragraph", "text": "When we say #YourStayMatters, we mean it." }
+    ]
   }
 ]
