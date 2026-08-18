@@ -2830,5 +2830,155 @@
         "text": "To complement the interiors, La Lagune offers access to health clubs, meditation centers, and dedicated concierge services, ensuring wellness, peace, and personalized comfort are always within reach."
       }
     ]
+  },
+  {
+    "slug": "castle-rock-hiranandani-mumbai",
+    "name": "Castle Rock Hiranandani Mumbai",
+    "city": "Mumbai",
+    "seo": {
+      "title": "Serviced Apartments Powai Mumbai | Ahuja Residences Castle Rock",
+      "description": "Experience Castle Rock at Hiranandani Gardens, Powai by Ahuja Residences, offering spacious serviced apartments with premium interiors, lake views, and a prime Mumbai location."
+    },
+    "summary": "Hiranandani Gardens is a magnificent township estate that dominates the vast acres of Powai. Its complexes house grand neoclassical towers with luxurious 1, 2, 3 and 4 BHK apartments that bestow beautiful views. Here, you live in an elite community with access to lush green parks, promenades by the lake, clubhouses, business spaces, shopping malls, the prestigious Hiranandani Foundation School & Hospital, and more!",
+    "heroImageAlts": [
+      "Castle Rock Hiranandani apartment towers in Mumbai"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Garden",
+          "Intercom"
+        ]
+      },
+      {
+        "title": "Top Amenities",
+        "itemLabels": [
+          "Garden",
+          "Squash Court",
+          "Yoga/Meditation Area",
+          "Aerobics Centre",
+          "Shopping Centre",
+          "Club House",
+          "Fitness Centre",
+          "Swimming Pool",
+          "Library",
+          "Card Room",
+          "Business Lounge",
+          "Badminton Court",
+          "24/7 Power Backup",
+          "Lawn Tennis Court"
+        ]
+      },
+      {
+        "title": "Safety & Infrastructure",
+        "itemLabels": [
+          "CCTV camera security",
+          "Video Door Security",
+          "Gated Community",
+          "Paved Compound",
+          "Ample Parking",
+          "Vastu Compliant",
+          "Sewage Treatment Plant",
+          "Earthquake Resistant",
+          "Fire Fighting Systems",
+          "24x7 Security",
+          "24/7 Power Backup",
+          "Rainwater Harvesting"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "RO System",
+          "DTH Television",
+          "Property Staff Support",
+          "Intercom",
+          "Piped Gas",
+          "Entrance Lobby Access",
+          "Solar Water Heating"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [
+      {
+        "heading": "What's nearby",
+        "items": [
+          {
+            "name": "Powai Hills View",
+            "distance": "Straight view"
+          },
+          {
+            "name": "Adi Sankaracharya Marg",
+            "distance": "13 km"
+          },
+          {
+            "name": "LBS Marg & Saki Naka Metro Station",
+            "distance": "2.5 km"
+          },
+          {
+            "name": "Kanjurmarg & Eastern Express Highway",
+            "distance": "Nearby"
+          },
+          {
+            "name": "Vikhroli Railway Station",
+            "distance": "Railway access"
+          },
+          {
+            "name": "Seven Hills Hospital, Navnirman Maternity, Lotus ENT, Hiranandani Hospital",
+            "distance": "Nearby hospitals"
+          },
+          {
+            "name": "Neptune Magnet Mall, R City Mall, Fashion Street, Huma Mall, Maxus Mall, Dreams The Mall",
+            "distance": "Weekend destinations"
+          },
+          {
+            "name": "Hiranandani Gardens Township",
+            "distance": "Part of the development"
+          },
+          {
+            "name": "Metro, Railway & Major Roads",
+            "distance": "Quick connectivity"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About DLF Castle Rock Hiranandani Mumbai"
+      },
+      {
+        "type": "paragraph",
+        "text": "Hiranandani Gardens is a magnificent township estate that dominates the vast acres of Powai. Its complexes house grand neoclassical towers with luxurious 1, 2, 3 and 4 BHK apartments that bestow beautiful views. Here, you live in an elite community with access to lush green parks, promenades by the lake, clubhouses, business spaces, shopping malls, the prestigious Hiranandani Foundation School & Hospital, and more!"
+      },
+      {
+        "type": "paragraph",
+        "text": "Stroll across the pretty tree-lined streets, dine in cute cafes, or shop at Galleria Mall – you’ll discover that life in Powai holds an irreplaceable charm! The connectivity is simply seamless as JVLR, LBS Road, Eastern Express Highway, and the upcoming Powai Lake metro station are nearby. With such an enchanting locale and flats that turn into lovely homes, a lifestyle at Hiranandani Gardens is an experience beyond any other!"
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Experience the Finest Lifestyle at Castle Rock Hiranandani Mumbai"
+      },
+      {
+        "type": "paragraph",
+        "text": "Castle Rock Hiranandani is a startling residential project established by a renowned developer. It is based in the Powai locality of Mumbai. The lavish property is spread over 3 acres with 2BHK bedroom units. It is designed with class and a touch of modern architecture that brings the vibe of advanced living in the city of dreams. Castle Rock Hiranandani, a Mumbai property, has spacious apartments that are rare to find in Mumbai. The project’s site suits the best cause of its proximity to Hiranandani Garden Township. This four-tower gated community does give a commendable field of vision of Powai Hills, which is the real essence of living in this area. Castle Rock Hiranandani, Powai project was launched on March 1, 2017. On December 1, 2022, the project commenced as well."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Why Stay at Castle Rock Hiranandani Mumbai"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some over-the-top amenities that call for a classy and sassy living experience at Castle Rock Hiranandani Powai properties are listed below: Clubhouse, Coffee Lounge and Restaurants, Food Court, Bar, Jogging and Strolling Track, Outdoor Tennis Courts, Private Terraces, Private Gardens, Barbeque Pit, Dance Studio, Well Constructed Apartments, Spacious Apartments with Smart Equipments, Nearby Jaipur International Airport, Quick Access to nearest Railway Station, Well-versed with greenery."
+      }
+    ]
   }
 ]

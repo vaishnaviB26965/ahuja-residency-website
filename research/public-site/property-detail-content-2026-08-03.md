@@ -196,6 +196,14 @@ editorial review. Known defects include:
   complete amenity list, and all eight nearby distances. The source hero alt was the
   filename-like "Copy of DSC00520"; the bilingual overlay supplies a descriptive alt
   without changing the shared media relationship.
+- Castle Rock's first detail heading incorrectly prefixes the Mumbai property with
+  "DLF," and its amenity paragraph says Jaipur International Airport is nearby despite
+  placing the property in Powai. Its timeline also says it launched on March 1, 2017
+  and commenced on December 1, 2022 without clarifying what either milestone means.
+  Verify these defects together with the 1–4 BHK and 2 BHK claims, 3-acre and four-
+  tower descriptions, future Powai Lake metro claim, full amenity list, and all nine
+  surroundings descriptions. The source hero alt was only "banner"; the bilingual
+  overlay replaces it with a descriptive media alternative.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
