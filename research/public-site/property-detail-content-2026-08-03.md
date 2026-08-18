@@ -177,6 +177,12 @@ editorial review. Known defects include:
   repeatedly calls Sector 25 part of Delhi while naming the property and city Gurugram,
   and its final "DLF City Phase" place label is incomplete. Production Japanese also
   changed BHK to LDK; the reviewed pair retains the source accommodation type.
+- The Crest Velachery metadata says "Book" although the local booking and enquiry
+  integrations remain intentionally inactive. Resolve that claim before enabling the
+  route publicly. Also verify its ready-to-move status, 3 BHK and 17-acre claims, full
+  amenity list, six nearby distances, infrastructure and employer descriptions, and
+  investment-potential language. Production Japanese changed 3 BHK to 3 LDK; the
+  reviewed pair retains the English source accommodation type.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
