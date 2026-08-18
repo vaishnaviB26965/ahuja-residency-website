@@ -140,74 +140,22 @@ content ownership, and booking-provider cooperation are confirmed.
   success/error states before enabling online submission. Route to the existing
   noindex `/thank-you/` page only after a validated submission succeeds; never expose
   it as evidence that an unsubmitted enquiry was received.
-- [ ] Close the public-route parity gap. Build every local route referenced by the
-  reconstructed header, homepage, footer, and indexed guest journeys—including
-  approved Blog detail routes. Build and editorially support `/ja/` across every
-  retained local route, while keeping the language selector hidden until every
-  localized route passes the release audit. Keep production
-  WordPress fallbacks prohibited and verify there are no hard 404s or homepage soft
-  fallbacks. Refresh the production sitemap inventory before cutover and assign an
-  explicit keep, replace, redirect, or retire outcome to the 32 indexed Web Stories,
-  the 12 legacy `?ktspcategory=` testimonial URLs, and every other indexed URL. Keep
-  [`URL_MIGRATION.md`](URL_MIGRATION.md) current as those outcomes are approved, and
-  retain the permanent `/blogs/blog/` to `/blogs/` compatibility redirect. Exact-shape
-  no-fallback content pairs now cover the shell, home, About, Managed Housing, Partner
-  With Us, Hospitality Services, Asagao, Café Breeze, Food & Beverages, Meetings,
-  Banquets, Restaurants & Banquets, the Gurugram, New Delhi, and Pune event pages,
-  Contact Us, Thank You, Booking Confirmation, the Whistleblower Policy, FAQs,
-  Gallery, Testimonials, and the hotel and service-apartment archives including all
-  nine city views, the noindex property-search results and empty state, and the News
-  listing with all nine retained News detail routes. The Blog landing page, all five
-  paginated listing routes, and homepage Blog cards also share audited paired
-  previews. All forty-nine Blog detail routes now have complete paired content; no
-  Blog article body remains gated by a missing language pair.
-  Ahuja Residences GCR, DLF Belaire, Ahuja Residency Cyber City 1, AR Suites Sohna
-  Road, HAYs AIR, Central Park, and Anand Niketan are the first 7 of 41
-  property-detail routes with audited text pairs and locale-aware metadata. Mahindra
-  Luminare, Shanti Niketan, Defence Colony, Kalhar Blues & Greens, 78@Gokuldham,
-  Vasant Vihar, DLF Crest, ONE49, The Room at Central Park II, Hines Elevate, Emaar MGF
-  The Villas, The Crest Velachery, DLF Primus, La-Lagune, Castle Rock, The Metrozone,
-  Ireo Grand Arch, M3M Golf Estate, Suncity Platinum Towers, Emaar Digi Home,
-  Belgravia Central Park II, DLF Park Place, Ahuja Residency Sunder Nagar, and Ahuja
-  Residency SAGE, Ahuja Residency City Centre, Ahuja Residency Cybercity 2, and
-  Ahuja Residency DLF Phase 2, and Ahuja Residency Mayfield Garden bring the total
-  to 35 of 41; Ahuja Residency Parklane brings the total to 36 of 41. The remaining
-  5 details stay unavailable until audited. AIR by Ahuja Residences brings the total
-  to 37 of 41. AR Suites KLJ Square brings the total to 38 of 41; the remaining 3
-  details stay unavailable until audited. Ahuja Residency Noida brings the total to
-  39 of 41. AR Suites Fontana Bay brings the total to 40 of 41; the final detail
-  stays unavailable until audited. AR Suites Jewels Royale completes all 41 of 41
-  property-detail content pairs; no property detail remains gated by missing Japanese
-  content.
-  The public-locale release gate and canonical URL builder are now shared by routing
-  and metadata. The homepage proves the gated canonical/Open Graph contract without
-  advertising unreleased Japanese URLs; the remaining page families must adopt the
-  same metadata helper before the gate is opened.
-  About, Contact, FAQs, Gallery, Testimonials, the Whistleblower Policy, Thank You,
-  and Booking Confirmation now use that contract.
-  Managed Housing, Partner With Us, Hospitality Services, Asagao, Café Breeze,
-  Food & Beverages, Meetings, Banquets, Restaurants & Banquets, Gurugram, New Delhi,
-  and Pune now use it too. Hotel and service-apartment listings, all nine city views,
-  and all 41 property details now use the same canonical and Open Graph contract.
-  Blog and News listings, Blog pagination, the noindex property search, and every
-  Blog and News detail use it as well. The route audit now rejects any non-redirect
-  guest page that bypasses this shared metadata contract. The sitemap now derives
-  indexed URLs from the reviewed route manifest and public-locale gate; robots policy
-  exposes that sitemap while excluding admin, API, and GPTBot access. The homepage
-  Organization and FAQPage structured data now derive from visible, locale-matched
-  content. All 41 property details now emit locale-matched WebPage, Hotel or
-  LodgingBusiness, Accommodation, amenity, and breadcrumb data without prices,
-  availability, or inferred ratings. All 49 Blog and 9 News details now emit
-  locale-matched WebPage, BlogPosting or NewsArticle, publication, publisher, image,
-  and breadcrumb data from their existing paired post records. Permanent redirects
-  now cover the observed Japanese banquet, Blog archive, localized search, and
-  localized hotel paths; their canonical targets remain behind the release gate.
-  The same-page, query-preserving language switcher is implemented but renders
-  nothing until that gate publishes more than one locale. One `pnpm locale:audit`
-  command now owns both content parity and public route/metadata policy checks and
-  remains the automatic prebuild gate.
-  The Careers route is a language-neutral external handoff with no local copy;
-  the remaining route inventory must meet the same gate before `/ja/` is exposed.
+- [x] Publish complete English/Japanese parity for every retained local route. All
+  140 route identities now have strict no-fallback content, locale-aware metadata,
+  same-page language switching, and the approved indexing policy. The release gate
+  exposes unprefixed English and same-path `/ja/` URLs together. The generated
+  sitemap contains all 136 indexable routes in both languages; utility pages remain
+  `noindex`, Careers remains an explicit external handoff, and unknown paths return
+  true 404 responses. JSON-LD comes from the same visible localized content for the
+  organization, FAQs, all 41 properties, 49 Blog posts, and 9 News posts without
+  unsupported prices, availability, offers, or ratings. The automatic prebuild
+  audit keeps message, content, route, indexing, and metadata parity from drifting.
+- [ ] Complete the remaining production-URL cutover inventory. Refresh the live
+  production sitemap immediately before deployment and assign an approved keep,
+  replace, redirect, or retire outcome to the 32 indexed Web Stories and 12 legacy
+  `?ktspcategory=` testimonial URLs. Keep WordPress and homepage fallbacks prohibited,
+  preserve the approved compatibility redirects, and record every outcome in
+  [`URL_MIGRATION.md`](URL_MIGRATION.md).
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese
   content before launch. Translation parity proves that both languages say the same
   thing; it does not prove that the underlying business claim is current. Reconcile

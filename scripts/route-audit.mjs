@@ -339,7 +339,7 @@ async function main() {
   }
 
   console.log(
-    `Route audit passed: ${routes.length} English routes have deterministic Japanese paths.`,
+    `Route audit passed: ${routes.length} route identities have deterministic English and Japanese paths.`,
   );
 }
 

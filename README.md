@@ -4,25 +4,24 @@ Brand-owned Next.js and Payload CMS website for Ahuja Residences. The goal is a
 fast, trustworthy mobile experience that helps guests find the right property and
 book directly.
 
-English remains available at the existing unprefixed public URLs. Guest routes are
-internally nested under a locale segment so Japanese can be added one reviewed
-slice at a time. Japanese routes currently return 404; they will not be exposed
-until their English and Japanese content is complete. Locale routing does not change
-Payload or PostgreSQL.
+English remains available at the existing unprefixed public URLs. Japanese is
+published at `/ja/` with the same stable path beneath that prefix. Guest routes are
+internally nested under one locale segment; locale routing does not change Payload
+or PostgreSQL.
 
 `src/i18n/locales.ts` owns the public-locale release gate. Public URL construction
 is centralized in `src/i18n/public-urls.mjs`, and page metadata composes from that
 same policy so routing, canonicals, language alternates, the sitemap, and the
-language selector cannot disagree. Unreleased locales are omitted from alternates
-instead of advertising a URL that returns 404.
+language selector cannot disagree. Both released locales publish reciprocal `en`,
+`ja`, and `x-default` alternates.
 `/en/...` permanently normalizes to unprefixed English, while reviewed legacy
 Japanese slugs permanently redirect to their same-page `/ja/...` canonical; the
 complete source-to-destination map lives in `URL_MIGRATION.md`.
 
 Fixed interface copy is stored in exact-shape `messages/en.json` and
 `messages/ja.json` dictionaries; typechecking fails if their keys diverge. The shared
-header and footer use those dictionaries, but the language selector remains absent
-while Japanese routes are unreleased.
+header and footer use those dictionaries, and the language selector keeps the guest
+on the equivalent page while preserving search parameters.
 
 The fixed property template chrome and booking/enquiry panel use the same audited
 dictionaries, including section labels, controls, form states, accessible names,
@@ -125,8 +124,8 @@ pnpm payload migrate
 pnpm dev
 ```
 
-The guest site is at `http://localhost:3000/` and Payload is at
-`http://localhost:3000/admin/`.
+The English guest site is at `http://localhost:3000/`, Japanese is at
+`http://localhost:3000/ja/`, and Payload is at `http://localhost:3000/admin/`.
 
 - [ROADMAP.md](ROADMAP.md) — delivery phases and exit criteria
 - [URL_MIGRATION.md](URL_MIGRATION.md) — canonical production-to-local public URL

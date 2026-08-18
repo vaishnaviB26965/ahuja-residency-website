@@ -4,8 +4,7 @@ export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "en";
 
-// Flip this reviewed release gate only after every public route passes in both locales.
-export const publicLocales: readonly Locale[] = [defaultLocale];
+export const publicLocales: readonly Locale[] = locales;
 
 export const localeLabels: Record<Locale, string> = {
   en: "English",
