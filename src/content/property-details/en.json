@@ -2539,5 +2539,138 @@
         "text": "Living at The Crest in Velachery places you at the heart of convenience, close to employment zones, retail centers, educational institutions, and cultural landmarks like the historic Dandeeswarar Temple. Whether it’s accessibility, lifestyle, or investment potential, The Crest offers an address that checks every box."
       }
     ]
+  },
+  {
+    "slug": "dlf-primus-gurgaon",
+    "name": "DLF PRIMUS, GURGAON",
+    "city": "Gurugram",
+    "seo": {
+      "title": "DLF Primus, Gurgaon - Ahuja Residence | Luxury Living Redefined.",
+      "description": "Experience luxury living at DLF Primus, Gurgaon with Ahuja Residences. Offering premium serviced apartments in the heart of Gurugram for a comfortable and upscale stay."
+    },
+    "summary": "DLF The Primus in Sector 82A, Gurgaon is a ready-to-move housing society. It offers apartments in a varied budget range. These units are a perfect combination of comfort and style, specifically designed to suit your requirements and conveniences. There are 3BHK and 4BHK apartments available in this project. This housing society is now ready to be called home as families have started moving in. Check out some of the features of DLF The Primus housing society:",
+    "heroImageAlts": [
+      "DLF Primus Gurgaon property exterior"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Intercom"
+        ]
+      },
+      {
+        "title": "Top Amenities",
+        "itemLabels": [
+          "Park",
+          "Banquet Hall",
+          "Jogging Track",
+          "Squash Court",
+          "Basketball Court",
+          "Yoga/Meditation Area",
+          "Aerobics Centre",
+          "Shopping Centre",
+          "Children's Play Area",
+          "Mini Theatre",
+          "Club House",
+          "Fitness Centre",
+          "Multipurpose Hall",
+          "Multipurpose Court",
+          "Swimming Pool",
+          "Library",
+          "Business Lounge",
+          "24/7 Power Backup",
+          "Lawn Tennis Court",
+          "Community Hall"
+        ]
+      },
+      {
+        "title": "Safety & Infrastructure",
+        "itemLabels": [
+          "CCTV camera security",
+          "Video Door Security",
+          "Gated Community",
+          "Paved Compound",
+          "Vastu Compliant",
+          "Sewage Treatment Plant",
+          "Earthquake Resistant",
+          "Fire Fighting Systems",
+          "24x7 Security",
+          "24/7 Power Backup",
+          "Rainwater Harvesting"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "RO System",
+          "DTH Television",
+          "Property Staff Support",
+          "Intercom",
+          "Piped Gas",
+          "Entrance Lobby Access",
+          "Solar Water Heating"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [
+      {
+        "heading": "What's nearby",
+        "items": [
+          {
+            "name": "NH 48",
+            "distance": "2 km"
+          },
+          {
+            "name": "Miracles Apollo Hospital",
+            "distance": "3.3 km"
+          },
+          {
+            "name": "Garhi Harsaru Junction",
+            "distance": "9.6 km"
+          },
+          {
+            "name": "IGI Airport",
+            "distance": "26.9 km"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About DLF Park Place Gurgaon"
+      },
+      {
+        "type": "paragraph",
+        "text": "DLF The Primus in Sector 82A, Gurgaon is a ready-to-move housing society. It offers apartments in a varied budget range. These units are a perfect combination of comfort and style, specifically designed to suit your requirements and conveniences. There are 3BHK and 4BHK apartments available in this project. This housing society is now ready to be called home as families have started moving in. Check out some of the features of DLF The Primus housing society:"
+      },
+      {
+        "type": "paragraph",
+        "text": "*DLF The Primus Sector 82A has 9 towers, with 32 floors each and 626 units on offer."
+      },
+      {
+        "type": "paragraph",
+        "text": "*Spread over an area of 12.53 acres, DLF The Primus Sector 82A, Gurgaon, is one of the spacious housing societies in the Gurgaon region. With all the basic amenities available, DLF The Primus fits into your budget and your lifestyle."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Experience the Finest Lifestyle at DLF Primus, Gurgaon"
+      },
+      {
+        "type": "paragraph",
+        "text": "The location is excellent, featuring a clean society and a responsive maintenance team. The clubhouse includes various facilities, and security is robust. DLF Primus offers diverse apartment options at different price points."
+      },
+      {
+        "type": "paragraph",
+        "text": "Nearby shops fulfill daily needs, and the swimming pool is well-maintained. However, parking is limited to one car per household, public transportation options are scarce, and there is no gym or sufficient green space."
+      }
+    ]
   }
 ]

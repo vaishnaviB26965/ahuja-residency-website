@@ -183,6 +183,12 @@ editorial review. Known defects include:
   amenity list, six nearby distances, infrastructure and employer descriptions, and
   investment-potential language. Production Japanese changed 3 BHK to 3 LDK; the
   reviewed pair retains the English source accommodation type.
+- DLF Primus opens its detail content with the incorrect heading "About DLF Park Place
+  Gurgaon." It also lists a fitness centre as an amenity while later saying there is no
+  gym. Verify both conflicts, current ready-to-move status, 3 BHK and 4 BHK inventory,
+  9-tower, 32-floor, 626-unit, 12.53-acre, parking and transit statements, and all four
+  nearby distances before launch. The bilingual pair preserves the contradictory
+  source claims so neither locale silently changes the commercial facts.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
