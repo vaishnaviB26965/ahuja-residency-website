@@ -265,6 +265,13 @@ editorial review. Known defects include:
   Verify its three one-adult room sizes despite the single-and-double-bed labels, all
   33 repeated amenity rows, nine detail statements, and 12 nearby distances. Its 13
   camera-filename hero alts are replaced with descriptions after direct image review.
+- Ahuja Residency City Centre has no production metadata description, so the local
+  bilingual overlay supplies a factual-neutral summary for completeness. Its body
+  says MG Road Metro Station is 400 metres away, while the surroundings list assigns
+  the same 400-metre distance to HUDA City Centre Metro; confirm the correct station
+  before launch. Verify all 34 amenity rows, 11 nearby distances, and four testimonial
+  attributions. The four numeric hero alts are replaced with descriptions of the
+  guest rooms, lobby, and entrance after direct image review.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
