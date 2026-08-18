@@ -1129,5 +1129,114 @@
         "lead": "Luxury Builder Floors"
       }
     ]
+  },
+  {
+    "slug": "defence-colony-delhi",
+    "name": "DEFENCE COLONY – DELHI",
+    "city": "Delhi",
+    "seo": {
+      "title": "Defence Colony Serviced Apartments in Delhi | Ahuja Residences",
+      "description": "Ahuja Residences in Defence Colony New Delhi offers premium serviced apartments with modern amenities, comfortable living spaces, and a prime central location."
+    },
+    "summary": "Defence Colony is a highly coveted residential neighbourhood and a desirable address that offers a perfect blend of upscale living, modern conveniences, and a vibrant lifestyle. The neighbourhood consists of about 1,200 plots spread over five blocks, marked from A to E. Block A has apartments built on small plots of about 217 square yards; the B, C, and D blocks have houses and apartments built on 325 square yards plots; and Block E has about 1,000 square yard plots on the periphery of the area. The locality features Independent Houses and modern Builder Floors, often designed with modern aesthetics.",
+    "heroImageAlts": [
+      "Defence Colony Delhi property image"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Lush Patio Garden",
+          "Restaurant",
+          "24/7 Power Backup",
+          "Fitness Centre",
+          "Intercom"
+        ]
+      },
+      {
+        "title": "Safety & Infrastructure",
+        "itemLabels": [
+          "CCTV camera security",
+          "Video Door Security",
+          "Gated Community",
+          "Vastu Compliant",
+          "Sewage Treatment Plant",
+          "Earthquake Resistant",
+          "Fire Fighting Systems",
+          "24x7 Security"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "RO System",
+          "DTH Television",
+          "Property Staff Support",
+          "Intercom",
+          "Piped Gas",
+          "Solar Water Heating"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [
+      {
+        "heading": "What's nearby",
+        "items": [
+          {
+            "name": "Lodhi Road",
+            "distance": "3 km"
+          },
+          {
+            "name": "Shopping, Entertainment and Retail",
+            "distance": "3.6 km"
+          },
+          {
+            "name": "AIIMS / Moolchand Hospital",
+            "distance": "3 to 5.7 km"
+          },
+          {
+            "name": "Delhi Golf Club",
+            "distance": "4 km"
+          },
+          {
+            "name": "DPS School",
+            "distance": "5.5 km"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About Defence Colony, Delhi"
+      },
+      {
+        "type": "paragraph",
+        "text": "Defence Colony is a highly coveted residential neighbourhood and a desirable address that offers a perfect blend of upscale living, modern conveniences, and a vibrant lifestyle. The neighbourhood consists of about 1,200 plots spread over five blocks, marked from A to E. Block A has apartments built on small plots of about 217 square yards; the B, C, and D blocks have houses and apartments built on 325 square yards plots; and Block E has about 1,000 square yard plots on the periphery of the area. The locality features Independent Houses and modern Builder Floors, often designed with modern aesthetics."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Independent Homes – Bungalows"
+      },
+      {
+        "type": "paragraph",
+        "text": "Featuring charming simplexes, duplexes with garden, private driveway, garage, and spacious servant room. These properties cater to affluent families, diplomats, and business executives looking for a private space. There are very few Independent houses left in the city today since most homeowners prefer to convert them into Luxury Builder Floors."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Luxury Builder Floors"
+      },
+      {
+        "type": "paragraph",
+        "text": "The locality has a range of high-end builder floors with modern amenities. These properties appeal to professionals and families who want modern amenities, comfort, luxury, and convenience."
+      }
+    ]
   }
 ]

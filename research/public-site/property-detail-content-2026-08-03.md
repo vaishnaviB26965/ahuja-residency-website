@@ -122,6 +122,11 @@ editorial review. Known defects include:
   language. Verify the government-development and resident-profile assertions, the
   250–2000 sq. yd. plot range, the security and sustainability amenities, and all four
   surrounding-place distances.
+- Defence Colony's production Japanese seed omitted the captured 1,200-plot and Block
+  E details, so the local Japanese pair restores the complete English structure. An
+  owner still needs to verify the five-block layout, 217, 325, and 1,000 sq. yd. plot
+  claims, the assertion that few independent houses remain, the full amenity list,
+  and all five surrounding-place distances.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

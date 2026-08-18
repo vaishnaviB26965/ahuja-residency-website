@@ -164,9 +164,9 @@ content ownership, and booking-provider cooperation are confirmed.
   Ahuja Residences GCR, DLF Belaire, Ahuja Residency Cyber City 1, AR Suites Sohna
   Road, HAYs AIR, Central Park, and Anand Niketan are the first 7 of 41
   property-detail routes with audited text pairs and locale-aware metadata. Mahindra
-  Luminare and Shanti Niketan bring the total to 9 of 41; the remaining 32 details
-  stay unavailable in Japanese until they pass the same topology and completeness
-  gate.
+  Luminare, Shanti Niketan, and Defence Colony bring the total to 10 of 41; the
+  remaining 31 details stay unavailable in Japanese until they pass the same topology
+  and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese
