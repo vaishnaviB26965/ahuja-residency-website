@@ -10,6 +10,12 @@ slice at a time. Japanese routes currently return 404; they will not be exposed
 until their English and Japanese content is complete. Locale routing does not change
 Payload or PostgreSQL.
 
+`src/i18n/locales.ts` owns the public-locale release gate. Public URL construction
+is centralized in `src/i18n/public-urls.mjs`, and page metadata composes from that
+same policy so routing, canonicals, language alternates, the sitemap, and the
+language selector cannot disagree. Unreleased locales are omitted from alternates
+instead of advertising a URL that returns 404.
+
 Fixed interface copy is stored in exact-shape `messages/en.json` and
 `messages/ja.json` dictionaries; typechecking fails if their keys diverge. The shared
 header and footer use those dictionaries, but the language selector remains absent

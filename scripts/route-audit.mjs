@@ -2,6 +2,8 @@ import { glob, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { localizedPath } from "../src/i18n/public-urls.mjs";
+
 const frontendRoot = resolve("src/app/(frontend)/[locale]");
 const manifestPath = resolve("src/i18n/public-routes.txt");
 const noindexPaths = new Set([
@@ -44,10 +46,6 @@ export function routePatternFromPageFile(pageFile) {
     .filter((segment) => !(segment.startsWith("(") && segment.endsWith(")")));
 
   return segments.length === 0 ? "/" : `/${segments.join("/")}/`;
-}
-
-export function toJapanesePath(path) {
-  return path === "/" ? "/ja/" : `/ja${path}`;
 }
 
 export function sourceImplementsPolicy(source, policy) {
@@ -114,7 +112,14 @@ export function validateRoutes(routes) {
     }
   }
 
-  const japanesePaths = routes.map(({ path }) => toJapanesePath(path));
+  const japanesePaths = [];
+  for (const { path } of routes) {
+    try {
+      japanesePaths.push(localizedPath(path, "ja"));
+    } catch {
+      // The route-specific error above is more useful than aborting validation.
+    }
+  }
   if (new Set(japanesePaths).size !== japanesePaths.length) {
     errors.push("Japanese route generation produced a duplicate path");
   }

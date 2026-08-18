@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { isLocale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { notFound } from "next/navigation";
 import { getHomeContent } from "@/content/home";
 import { getPropertyListingsContent } from "@/content/property-listings";
@@ -15,6 +18,27 @@ import { HomeStayOverview } from "./_components/home/HomeStayOverview";
 type HomeProps = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({
+  params,
+}: HomeProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  if (!isLocale(locale)) {
+    return {};
+  }
+
+  const t = await getTranslations({ locale, namespace: "site" });
+
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: {
+      description: t("description"),
+      title: t("name"),
+    },
+    path: "/",
+  });
+}
 
 export default async function Home({ params }: HomeProps) {
   const { locale } = await params;

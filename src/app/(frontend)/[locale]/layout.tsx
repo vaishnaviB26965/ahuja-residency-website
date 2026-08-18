@@ -4,7 +4,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import "../../globals.css";
-import { isLocale } from "@/i18n/locales";
+import { isPublicLocale, publicLocales } from "@/i18n/locales";
+import { metadataBase } from "@/i18n/page-metadata";
 import { SiteFooter } from "./_components/SiteFooter";
 import { SiteHeader } from "./_components/SiteHeader";
 
@@ -20,7 +21,7 @@ const marcellus = Marcellus({
 });
 
 export function generateStaticParams() {
-  return [{ locale: "en" }];
+  return publicLocales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({
@@ -30,7 +31,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
 
-  if (!isLocale(locale) || locale !== "en") {
+  if (!isPublicLocale(locale)) {
     return {};
   }
 
@@ -38,6 +39,7 @@ export async function generateMetadata({
 
   return {
     description: t("description"),
+    metadataBase,
     title: t("name"),
   };
 }
@@ -51,8 +53,7 @@ export default async function RootLayout({
 }>) {
   const { locale } = await params;
 
-  // Japanese stays unavailable until a later, fully translated release slice.
-  if (!isLocale(locale) || locale !== "en") {
+  if (!isPublicLocale(locale)) {
     notFound();
   }
 

@@ -2,10 +2,16 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  canonicalPublicPath,
+  localizedAbsoluteUrl,
+  localizedAlternates,
+  localizedPath,
+} from "../src/i18n/public-urls.mjs";
+
+import {
   formatManifest,
   routePatternFromPageFile,
   sourceImplementsPolicy,
-  toJapanesePath,
   validateRoutes,
 } from "./route-audit.mjs";
 
@@ -19,8 +25,34 @@ test("converts App Router page files to public patterns", () => {
 });
 
 test("creates same-path Japanese counterparts", () => {
-  assert.equal(toJapanesePath("/"), "/ja/");
-  assert.equal(toJapanesePath("/hotels/example/"), "/ja/hotels/example/");
+  assert.equal(localizedPath("/", "ja"), "/ja/");
+  assert.equal(localizedPath("/hotels/example", "en"), "/hotels/example/");
+  assert.equal(
+    localizedPath("/hotels/example/", "ja"),
+    "/ja/hotels/example/",
+  );
+  assert.deepEqual(localizedAlternates("/about-us/", ["en", "ja"]), {
+    en: "https://ahujaresidences.com/about-us/",
+    ja: "https://ahujaresidences.com/ja/about-us/",
+    "x-default": "https://ahujaresidences.com/about-us/",
+  });
+  assert.equal(
+    localizedAbsoluteUrl("/", "ja"),
+    "https://ahujaresidences.com/ja/",
+  );
+  assert.deepEqual(localizedAlternates("/about-us/", ["en"]), {
+    en: "https://ahujaresidences.com/about-us/",
+    "x-default": "https://ahujaresidences.com/about-us/",
+  });
+});
+
+test("rejects non-canonical public path inputs", () => {
+  assert.throws(() => canonicalPublicPath("about-us"));
+  assert.throws(() => canonicalPublicPath("//example.com/about-us"));
+  assert.throws(() => canonicalPublicPath("/ja/about-us/"));
+  assert.throws(() => canonicalPublicPath("/about-us/?preview=1"));
+  assert.throws(() => localizedPath("/about-us/", "fr"));
+  assert.throws(() => localizedAlternates("/about-us/", ["ja"]));
 });
 
 test("verifies noindex and redirect source behavior", () => {

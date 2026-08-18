@@ -2,12 +2,13 @@ import createMiddleware from "next-intl/middleware";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+import { isLocale, isPublicLocale } from "./i18n/locales";
 import { routing } from "./i18n/routing";
 
 const routeLocale = createMiddleware(routing);
 
 export default function proxy(request: NextRequest) {
-  if (isJapanesePath(request.nextUrl.pathname)) {
+  if (hasUnpublishedLocalePrefix(request.nextUrl.pathname)) {
     return new NextResponse(null, { status: 404 });
   }
 
@@ -24,8 +25,10 @@ export default function proxy(request: NextRequest) {
   return routeLocale(request);
 }
 
-function isJapanesePath(pathname: string) {
-  return pathname === "/ja" || pathname.startsWith("/ja/");
+function hasUnpublishedLocalePrefix(pathname: string) {
+  const locale = pathname.split("/")[1];
+
+  return Boolean(locale && isLocale(locale) && !isPublicLocale(locale));
 }
 
 function unprefixedEnglishDestination(pathname: string) {

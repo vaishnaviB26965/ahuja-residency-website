@@ -179,6 +179,10 @@ content ownership, and booking-provider cooperation are confirmed.
   stays unavailable until audited. AR Suites Jewels Royale completes all 41 of 41
   property-detail content pairs; no property detail remains gated by missing Japanese
   content.
+  The public-locale release gate and canonical URL builder are now shared by routing
+  and metadata. The homepage proves the gated canonical/Open Graph contract without
+  advertising unreleased Japanese URLs; the remaining page families must adopt the
+  same metadata helper before the gate is opened.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese
