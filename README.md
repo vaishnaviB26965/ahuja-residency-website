@@ -98,6 +98,9 @@ Files, components, types, and message groups use plain guest-facing terms such a
 indexing or redirect policy. `pnpm route:audit` derives the same inventory from the
 App Router and current property, Blog, and News sources; builds fail if the reviewed
 manifest drifts or a guest page bypasses the shared locale-aware metadata contract.
+The sitemap reads that manifest and includes only indexed routes for released
+locales; robots policy keeps admin/API routes and GPTBot out while allowing search
+and answer-engine crawlers needed for discovery.
 
 ## Local development
 

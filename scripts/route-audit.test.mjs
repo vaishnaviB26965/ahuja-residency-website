@@ -7,6 +7,7 @@ import {
   localizedAlternates,
   localizedPath,
 } from "../src/i18n/public-urls.mjs";
+import { parsePublicRouteManifest } from "../src/i18n/public-route-manifest.server.mjs";
 
 import {
   formatManifest,
@@ -112,4 +113,18 @@ test("formats a deterministic, reviewable manifest", () => {
       "",
     ].join("\n"),
   );
+});
+
+test("parses only canonical public route manifest entries", () => {
+  assert.deepEqual(
+    parsePublicRouteManifest(
+      "# Reviewed routes\nindex\t/\nnoindex\t/thank-you/\n",
+    ),
+    [
+      { path: "/", policy: "index" },
+      { path: "/thank-you/", policy: "noindex" },
+    ],
+  );
+  assert.throws(() => parsePublicRouteManifest("draft\t/example/\n"));
+  assert.throws(() => parsePublicRouteManifest("index\t/ja/example/\n"));
 });
