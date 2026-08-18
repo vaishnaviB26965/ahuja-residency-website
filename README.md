@@ -102,6 +102,11 @@ The sitemap reads that manifest and includes only indexed routes for released
 locales; robots policy keeps admin/API routes and GPTBot out while allowing search
 and answer-engine crawlers needed for discovery.
 
+JSON-LD is rendered from the same localized content guests can see. The homepage
+publishes the organization identity and the FAQ page publishes its visible question
+and answer pairs; hidden offers, prices, availability, or unsupported claims are not
+generated.
+
 ## Local development
 
 ```bash

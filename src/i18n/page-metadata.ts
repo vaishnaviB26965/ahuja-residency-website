@@ -4,6 +4,7 @@ import { publicLocales, type Locale } from "./locales";
 import {
   localizedAbsoluteUrl,
   localizedAlternates,
+  siteName,
   siteOrigin,
 } from "./public-urls.mjs";
 
@@ -37,7 +38,7 @@ export function getLocalizedPageMetadata({
     },
     openGraph: {
       description: metadata.description ?? undefined,
-      siteName: "Ahuja Residences",
+      siteName,
       title: metadata.title ?? undefined,
       ...metadata.openGraph,
       alternateLocale:

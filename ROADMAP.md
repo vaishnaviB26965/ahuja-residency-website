@@ -193,7 +193,9 @@ content ownership, and booking-provider cooperation are confirmed.
   Blog and News detail use it as well. The route audit now rejects any non-redirect
   guest page that bypasses this shared metadata contract. The sitemap now derives
   indexed URLs from the reviewed route manifest and public-locale gate; robots policy
-  exposes that sitemap while excluding admin, API, and GPTBot access.
+  exposes that sitemap while excluding admin, API, and GPTBot access. The homepage
+  Organization and FAQPage structured data now derive from visible, locale-matched
+  content; property and article structured data remain before locale release.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese

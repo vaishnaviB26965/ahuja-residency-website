@@ -1,4 +1,5 @@
 export const siteOrigin = "https://ahujaresidences.com";
+export const siteName = "Ahuja Residences";
 
 /**
  * @param {string} path

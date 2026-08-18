@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../_components/ContactCta";
 import { PageHero } from "../_components/PageHero";
+import { StructuredData } from "../_components/StructuredData";
 
 type FaqsPageProps = {
   params: Promise<{ locale: Locale }>;
@@ -63,26 +64,44 @@ export default async function FaqsPage({ params }: FaqsPageProps) {
   const content = getFaqsContent(locale);
 
   return (
-    <main id="main-content">
-      <PageHero
-        heightClassName="h-[378px] nav:h-[340px]"
-        image={content.hero.image}
-        title={content.hero.title}
-        titleClassName="text-[1.875rem] leading-[1.3] sm:text-[2.5rem] sm:leading-none"
+    <>
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: content.groups.flatMap((group) =>
+            group.items.map((faq) => ({
+              "@type": "Question",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: faq.answer,
+              },
+              name: faq.question,
+            })),
+          ),
+        }}
       />
-      <div className="mx-auto max-w-[1340px] space-y-14 px-5 py-[60px] lg:px-0">
-        {content.groups.map((group) => (
-          <FaqGroup content={group} key={group.id} />
-        ))}
-      </div>
-      <ContactCta
-        contactLabel={content.contact.contactLabel}
-        description={content.contact.description}
-        expertLabel={content.contact.expertLabel}
-        imageAlt={content.contact.imageAlt}
-        overline={content.contact.overline}
-        title={content.contact.title}
-      />
-    </main>
+      <main id="main-content">
+        <PageHero
+          heightClassName="h-[378px] nav:h-[340px]"
+          image={content.hero.image}
+          title={content.hero.title}
+          titleClassName="text-[1.875rem] leading-[1.3] sm:text-[2.5rem] sm:leading-none"
+        />
+        <div className="mx-auto max-w-[1340px] space-y-14 px-5 py-[60px] lg:px-0">
+          {content.groups.map((group) => (
+            <FaqGroup content={group} key={group.id} />
+          ))}
+        </div>
+        <ContactCta
+          contactLabel={content.contact.contactLabel}
+          description={content.contact.description}
+          expertLabel={content.contact.expertLabel}
+          imageAlt={content.contact.imageAlt}
+          overline={content.contact.overline}
+          title={content.contact.title}
+        />
+      </main>
+    </>
   );
 }
