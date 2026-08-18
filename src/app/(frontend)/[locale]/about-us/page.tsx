@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAboutContent } from "@/content/about";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../_components/ContactCta";
 import { PageHero } from "../_components/PageHero";
 import { AboutDirectors } from "./_components/AboutDirectors";
@@ -20,7 +21,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const { metadata } = getAboutContent(locale);
 
-  return metadata;
+  return getLocalizedPageMetadata({ locale, metadata, path: "/about-us/" });
 }
 
 export default async function AboutUsPage({ params }: AboutUsPageProps) {

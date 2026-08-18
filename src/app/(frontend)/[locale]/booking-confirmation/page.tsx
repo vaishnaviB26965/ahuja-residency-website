@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getStatusPagesContent } from "@/content/status-pages";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PageHero } from "../_components/PageHero";
 
 type BookingConfirmationPageProps = {
@@ -13,10 +14,14 @@ export async function generateMetadata({
 }: BookingConfirmationPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return {
-    ...getStatusPagesContent(locale).bookingConfirmation.metadata,
-    robots: { follow: false, index: false },
-  };
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: {
+      ...getStatusPagesContent(locale).bookingConfirmation.metadata,
+      robots: { follow: false, index: false },
+    },
+    path: "/booking-confirmation/",
+  });
 }
 
 export default async function BookingConfirmationPage({

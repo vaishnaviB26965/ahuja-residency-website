@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getContactContent, type ContactContent } from "@/content/contact";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../_components/ContactCta";
 import { ContactEnquiryForm } from "./ContactEnquiryForm";
 
@@ -24,7 +25,11 @@ export async function generateMetadata({
 }: ContactUsPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getContactContent(locale).metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getContactContent(locale).metadata,
+    path: "/contact-us/",
+  });
 }
 
 export default async function ContactUsPage({ params }: ContactUsPageProps) {

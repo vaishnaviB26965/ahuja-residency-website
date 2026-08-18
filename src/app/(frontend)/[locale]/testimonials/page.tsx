@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTestimonialsContent } from "@/content/testimonials";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../_components/ContactCta";
 import { PageHero } from "../_components/PageHero";
 import { SectionHeading } from "../_components/SectionHeading";
@@ -15,7 +16,11 @@ export async function generateMetadata({
 }: TestimonialsPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getTestimonialsContent(locale).metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getTestimonialsContent(locale).metadata,
+    path: "/testimonials/",
+  });
 }
 
 export default async function TestimonialsPage({

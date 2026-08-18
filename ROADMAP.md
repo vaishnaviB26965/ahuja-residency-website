@@ -183,6 +183,9 @@ content ownership, and booking-provider cooperation are confirmed.
   and metadata. The homepage proves the gated canonical/Open Graph contract without
   advertising unreleased Japanese URLs; the remaining page families must adopt the
   same metadata helper before the gate is opened.
+  About, Contact, FAQs, Gallery, Testimonials, the Whistleblower Policy, Thank You,
+  and Booking Confirmation now use that contract. Final visual verification must
+  resolve the Testimonials fixed-column overflow observed at a 1280 px viewport.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { getWhistleblowerPolicyContent } from "@/content/whistleblower-policy";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PageHero } from "../_components/PageHero";
 
 type WhistleblowerPolicyPageProps = {
@@ -13,7 +14,11 @@ export async function generateMetadata({
 }: WhistleblowerPolicyPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getWhistleblowerPolicyContent(locale).metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getWhistleblowerPolicyContent(locale).metadata,
+    path: "/whistleblower-policy/",
+  });
 }
 
 function PolicySection({

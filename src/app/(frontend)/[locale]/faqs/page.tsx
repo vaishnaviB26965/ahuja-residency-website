@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getFaqsContent, type FaqsContent } from "@/content/faqs";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../_components/ContactCta";
 import { PageHero } from "../_components/PageHero";
 
@@ -15,7 +16,11 @@ export async function generateMetadata({
 }: FaqsPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getFaqsContent(locale).metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getFaqsContent(locale).metadata,
+    path: "/faqs/",
+  });
 }
 
 function FaqGroup({

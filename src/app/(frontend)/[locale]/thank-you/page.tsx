@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getStatusPagesContent } from "@/content/status-pages";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PageHero } from "../_components/PageHero";
 
 type ThankYouPageProps = {
@@ -14,10 +15,14 @@ export async function generateMetadata({
 }: ThankYouPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return {
-    ...getStatusPagesContent(locale).thankYou.metadata,
-    robots: { follow: false, index: false },
-  };
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: {
+      ...getStatusPagesContent(locale).thankYou.metadata,
+      robots: { follow: false, index: false },
+    },
+    path: "/thank-you/",
+  });
 }
 
 export default async function ThankYouPage({ params }: ThankYouPageProps) {

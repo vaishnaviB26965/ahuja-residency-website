@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getGalleryContent } from "@/content/gallery";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../_components/ContactCta";
 import { PageHero } from "../_components/PageHero";
 import { apartmentGallery, galleryHeroImage, hotelGallery } from "./data";
@@ -15,7 +16,11 @@ export async function generateMetadata({
 }: GalleryPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getGalleryContent(locale).metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getGalleryContent(locale).metadata,
+    path: "/our-gallery/",
+  });
 }
 
 export default async function GalleryPage({ params }: GalleryPageProps) {
