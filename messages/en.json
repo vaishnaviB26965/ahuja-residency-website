@@ -40,6 +40,7 @@
     "closeMenu": "Close navigation menu",
     "menu": "Navigation menu",
     "primary": "Primary navigation",
+    "switchLanguage": "Switch to {language}",
     "toggleSubmenu": "Toggle {label} submenu",
     "homeLabel": "Ahuja Residences home"
   },

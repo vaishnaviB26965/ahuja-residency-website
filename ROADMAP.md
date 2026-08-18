@@ -202,6 +202,8 @@ content ownership, and booking-provider cooperation are confirmed.
   and breadcrumb data from their existing paired post records. Permanent redirects
   now cover the observed Japanese banquet, Blog archive, localized search, and
   localized hotel paths; their canonical targets remain behind the release gate.
+  The same-page, query-preserving language switcher is implemented but renders
+  nothing until that gate publishes more than one locale.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese

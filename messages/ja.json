@@ -40,6 +40,7 @@
     "closeMenu": "ナビゲーションメニューを閉じる",
     "menu": "ナビゲーションメニュー",
     "primary": "メインナビゲーション",
+    "switchLanguage": "{language}に切り替える",
     "toggleSubmenu": "{label}のサブメニューを切り替える",
     "homeLabel": "Ahuja Residences ホーム"
   },

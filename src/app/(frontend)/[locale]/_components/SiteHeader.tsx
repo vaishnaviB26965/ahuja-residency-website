@@ -4,8 +4,9 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { NavigationMessageKey } from "@/i18n/messages";
 import { Link, usePathname } from "@/i18n/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 type NavigationItem = {
   children?: readonly NavigationItem[];
@@ -21,6 +22,7 @@ type NavigationLabelKey = Exclude<
   | "openMenu"
   | "primary"
   | "skip"
+  | "switchLanguage"
   | "toggleSubmenu"
 >;
 
@@ -389,7 +391,7 @@ export function SiteHeader() {
           aria-controls="primary-navigation"
           aria-expanded={menuOpen}
           aria-label={t("openMenu")}
-          className="text-brand flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand wide-nav:hidden"
+          className="text-brand order-2 flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand wide-nav:hidden"
           onClick={openMenu}
           ref={openMenuButtonRef}
           type="button"
@@ -416,6 +418,10 @@ export function SiteHeader() {
         >
           <NavigationItems groupName="desktop-navigation" items={navigation} />
         </nav>
+
+        <Suspense fallback={null}>
+          <LanguageSwitcher overlay={overlayActive} />
+        </Suspense>
 
         <dialog
           aria-label={t("menu")}
