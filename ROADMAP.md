@@ -169,8 +169,8 @@ content ownership, and booking-provider cooperation are confirmed.
   The Villas, The Crest Velachery, DLF Primus, La-Lagune, Castle Rock, The Metrozone,
   Ireo Grand Arch, M3M Golf Estate, Suncity Platinum Towers, Emaar Digi Home,
   Belgravia Central Park II, DLF Park Place, Ahuja Residency Sunder Nagar, and Ahuja
-  Residency SAGE and Ahuja Residency City Centre bring the total to 32 of 41; the
-  remaining 9 details stay
+  Residency SAGE, Ahuja Residency City Centre, and Ahuja Residency Cybercity 2
+  bring the total to 33 of 41; the remaining 8 details stay
   unavailable in Japanese until they pass the same topology and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.

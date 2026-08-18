@@ -272,6 +272,14 @@ editorial review. Known defects include:
   before launch. Verify all 34 amenity rows, 11 nearby distances, and four testimonial
   attributions. The four numeric hero alts are replaced with descriptions of the
   guest rooms, lobby, and entrance after direct image review.
+- Ahuja Residency Cybercity 2 tells guests to book in its metadata even though the
+  local booking integration remains intentionally inactive, and its five FAQs make
+  unverified best-hotel, premium-suite, city-view, family, and long-stay claims.
+  Verify those statements, the 29 repeated amenity rows, one-adult room description
+  paired with both single and double beds, all 16 nearby distances, and testimonial
+  attributions. The fourth testimonial quote is only the reviewer's own name. Four
+  numeric hero alts are replaced with lobby, restaurant, reception, and guest-room
+  descriptions after direct image review.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
