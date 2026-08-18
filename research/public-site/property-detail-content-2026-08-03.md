@@ -95,6 +95,10 @@ editorial review. Known defects include:
   duplicates power backup and substantially overlaps the CCTV and security entries.
   Verify those labels together with the 33-suite count, the in-house Café Breeze
   claim, five-minute mall access, and named expressway and commercial-hub access.
+- HAYs AIR also has no captured metadata description and reuses the same unrelated
+  hero-image set and overlapping power, CCTV, and security amenity labels. Verify its
+  wellness and sustainability positioning, the 38-room breakdown, 100-person banquet
+  capacity, meeting facilities, gym, sauna, and indoor and outdoor pool claims.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

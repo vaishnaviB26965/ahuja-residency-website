@@ -161,10 +161,10 @@ content ownership, and booking-provider cooperation are confirmed.
   paginated listing routes, and homepage Blog cards also share audited paired
   previews. All forty-nine Blog detail routes now have complete paired content; no
   Blog article body remains gated by a missing language pair.
-  Ahuja Residences GCR, DLF Belaire, Ahuja Residency Cyber City 1, and AR Suites
-  Sohna Road are the first 4 of 41 property-detail routes with audited text pairs and
-  locale-aware metadata; the remaining 37 details stay unavailable in Japanese until
-  they pass the same topology and completeness gate.
+  Ahuja Residences GCR, DLF Belaire, Ahuja Residency Cyber City 1, AR Suites Sohna
+  Road, and HAYs AIR are the first 5 of 41 property-detail routes with audited text
+  pairs and locale-aware metadata; the remaining 36 details stay unavailable in
+  Japanese until they pass the same topology and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese

@@ -588,5 +588,90 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "hays-air-by-ahuja-residences",
+    "name": "HAYs AIR by Ahuja Residences",
+    "city": "Gurugram",
+    "seo": {
+      "title": "HAYs AIR by Ahuja Residences - Ahuja Residences",
+      "description": "Discover HAYs AIR by Ahuja Residences in Gurugram, a boutique hotel shaped by wellness, sustainability, simplicity, and elegant design."
+    },
+    "summary": "Distinguished by elegant design inspired by the brand’s focus on wellness, sustainability, and simplicity, this boutique hotel stands as a haven for discerning business and leisure travelers",
+    "heroImageAlts": [
+      "HAYs AIR by Ahuja Residences property image 1",
+      "HAYs AIR by Ahuja Residences property image 2",
+      "HAYs AIR by Ahuja Residences property image 3",
+      "HAYs AIR by Ahuja Residences property image 4",
+      "HAYs AIR by Ahuja Residences property image 5",
+      "HAYs AIR by Ahuja Residences property image 6",
+      "HAYs AIR by Ahuja Residences property image 7",
+      "HAYs AIR by Ahuja Residences property image 8",
+      "HAYs AIR by Ahuja Residences property image 9",
+      "HAYs AIR by Ahuja Residences property image 10",
+      "HAYs AIR by Ahuja Residences property image 11",
+      "HAYs AIR by Ahuja Residences property image 12",
+      "HAYs AIR by Ahuja Residences property image 13"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Restaurant",
+          "24/7 Power Backup",
+          "Fitness Centre",
+          "Laundry Service",
+          "Room service",
+          "24 hrs power backup",
+          "Daily Housekeeping",
+          "Key access",
+          "Professional & Trained Staff",
+          "Security alarm",
+          "In-house kitchen",
+          "CCTV in common areas",
+          "24*7 operational cctv cameras",
+          "In Room Dining",
+          "24*7 security guard",
+          "Electronic Safes"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "paragraph",
+        "text": "Distinguished by elegant design inspired by the brand’s focus on wellness, sustainability, and simplicity, this boutique hotel stands as a haven for discerning business and leisure travelers"
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Key Information"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          {
+            "text": "38 Rooms property which includes 23 Deluxe Rooms, 9 Superior, and 6 Premium suites with luxury and comfort for transient & extended stays with in-room dining experience and high speed WIFI."
+          },
+          {
+            "text": "Restaurant, Café, and “In Room Dining” serving Indian and International cuisine."
+          },
+          {
+            "text": "Banquet Hall for up to 100 people and meeting rooms ideal for board meetings or team get-togethers. Gym and Sauna"
+          },
+          {
+            "text": "Indoor swimming pool & outdoor splash pools"
+          },
+          {
+            "text": "Open Terrace Dining Space"
+          }
+        ]
+      }
+    ]
   }
 ]
