@@ -141,12 +141,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const { locale, slug } = await params;
   const newsPost = getNewsPost(locale, slug);
-  const navigationT = await getTranslations({
-    locale,
-    namespace: "navigation",
-  });
 
   if (newsPost) {
+    const navigationT = await getTranslations({
+      locale,
+      namespace: "navigation",
+    });
+
     return (
       <>
         <StructuredData
@@ -171,6 +172,11 @@ export default async function PostPage({ params }: Props) {
   const post = getBlogArticle(locale, slug);
   if (!post) notFound();
 
+  const [navigationT, t] = await Promise.all([
+    getTranslations({ locale, namespace: "navigation" }),
+    getTranslations({ locale, namespace: "blog" }),
+  ]);
+
   const blogListings = getBlogListingPosts(locale);
   const postIndex = blogListings.findIndex(
     (candidate) => candidate.slug === post.slug,
@@ -180,7 +186,6 @@ export default async function PostPage({ params }: Props) {
     (_, index) =>
       blogListings[(postIndex + index + 1) % blogListings.length],
   );
-  const t = await getTranslations({ locale, namespace: "blog" });
   const postDateFormatter = new Intl.DateTimeFormat(locale, {
     dateStyle: "long",
   });
