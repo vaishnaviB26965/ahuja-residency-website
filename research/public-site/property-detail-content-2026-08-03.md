@@ -111,6 +111,12 @@ editorial review. Known defects include:
   either language is corrected. Confirm the 3,000-acre, 1,000-bungalow, and 70-private
   residence claims, 250–2000 sq. yd. plot range, demographic assertions, amenity and
   sustainability claims, and all four surrounding-place distances.
+- Mahindra Luminare's captured SEO targets apartments near Medanta Hospital, while
+  its visible body identifies Sector 59 and Golf Course Extension Road. Confirm the
+  intended search positioning and actual distance before correcting either language.
+  Its amenity groups repeat power backup; verify the 3–4 BHK and 2,900–6,000 sq. ft.
+  ranges, Aravalli views, private elevator lobbies, spa, sports, rainwater harvesting,
+  and all seven surrounding-place distances.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
