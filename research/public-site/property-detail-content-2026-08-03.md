@@ -342,6 +342,15 @@ editorial review. Known defects include:
   rows, 17 nearby distances, and four reviews. Bund Garden appears twice with two
   distances, and "Arboretium" is misspelled in the source place name. Four numeric
   hero alts are replaced after direct image review.
+- AR Suites Jewels Royale calls itself a 4-star property without citing its official
+  classification. The structured inventory has Studio and Suite rooms, while one FAQ
+  also claims Deluxe rooms; the page additionally promises king beds, kitchenettes,
+  balconies, and city views even though each structured room lists both single and
+  double beds. Its body puts Pune airport 6.7 km away while surroundings says 8 km,
+  and mentions a 5.2 km railway distance absent from the nearby list. Verify these
+  claims, all 30 repeated amenity rows, ten nearby distances, and four testimonials
+  duplicated from KLJ Square. "Arboretium" remains a source spelling defect. Four
+  numeric hero alts are replaced after direct image review.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

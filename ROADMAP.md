@@ -176,7 +176,9 @@ content ownership, and booking-provider cooperation are confirmed.
   to 37 of 41. AR Suites KLJ Square brings the total to 38 of 41; the remaining 3
   details stay unavailable until audited. Ahuja Residency Noida brings the total to
   39 of 41. AR Suites Fontana Bay brings the total to 40 of 41; the final detail
-  stays
+  stays unavailable until audited. AR Suites Jewels Royale completes all 41 of 41
+  property-detail content pairs; no property detail remains gated by missing Japanese
+  content.
   unavailable in Japanese until they pass the same topology and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
