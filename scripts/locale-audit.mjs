@@ -177,6 +177,7 @@ const approvedJapaneseLatinTerms = [
   "IMD",
   "IFL",
   "IMFL",
+  "JMD",
   "AGM",
   "IMARC",
   "B2B",

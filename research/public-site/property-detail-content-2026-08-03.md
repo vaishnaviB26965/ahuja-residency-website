@@ -90,6 +90,11 @@ editorial review. Known defects include:
   description also calls the hotel apartments, its amenity list repeats power backup,
   and its hero alt text is made from file names. The captured 2 km distance, 21-room
   count, and 50-person event capacity still require owner-approved source verification.
+- AR Suites Sohna Road has no captured metadata description, so the paired local
+  description is derived only from its visible source copy. Its captured amenity list
+  duplicates power backup and substantially overlaps the CCTV and security entries.
+  Verify those labels together with the 33-suite count, the in-house Café Breeze
+  claim, five-minute mall access, and named expressway and commercial-hub access.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
