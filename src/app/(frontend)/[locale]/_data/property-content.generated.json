@@ -9425,7 +9425,7 @@
       "roomTypes": [],
       "surroundings": [
         {
-          "heading": "Surroundings",
+          "heading": "Connectivity",
           "items": [
             {
               "name": "Sikanderpur Metro",
@@ -9438,7 +9438,12 @@
             {
               "name": "MG Road Metro Station",
               "distance": "2 km | 15 min"
-            },
+            }
+          ]
+        },
+        {
+          "heading": "Infrastructure",
+          "items": [
             {
               "name": "NH-48",
               "distance": "1 km | 10 min"
@@ -9458,7 +9463,12 @@
             {
               "name": "St. Stephen's Hospital",
               "distance": "3.5 km | 15 min"
-            },
+            }
+          ]
+        },
+        {
+          "heading": "Neighborhood",
+          "items": [
             {
               "name": "Sector 24",
               "distance": "3.5 km | 15 min"

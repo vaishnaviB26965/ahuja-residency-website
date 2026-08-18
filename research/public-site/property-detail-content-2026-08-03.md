@@ -170,6 +170,13 @@ editorial review. Known defects include:
   developer partnership, designer attribution, complete amenity list, and all six
   nearby travel times. The production Japanese page leaves most nearby names and times
   in English; the local pair translates them without altering the stated values.
+- Emaar MGF The Villas has three visible production surroundings categories that the
+  earlier snapshot flattened; the local snapshot now preserves Connectivity,
+  Infrastructure, and Neighborhood as separate groups. Verify the 35-unit,
+  3,500–5,978 sq. ft., 2 BHK, 3 BHK, amenity, and all 11 distance/time claims. The copy
+  repeatedly calls Sector 25 part of Delhi while naming the property and city Gurugram,
+  and its final "DLF City Phase" place label is incomplete. Production Japanese also
+  changed BHK to LDK; the reviewed pair retains the source accommodation type.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

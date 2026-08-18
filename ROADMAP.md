@@ -165,9 +165,9 @@ content ownership, and booking-provider cooperation are confirmed.
   Road, HAYs AIR, Central Park, and Anand Niketan are the first 7 of 41
   property-detail routes with audited text pairs and locale-aware metadata. Mahindra
   Luminare, Shanti Niketan, Defence Colony, Kalhar Blues & Greens, 78@Gokuldham,
-  Vasant Vihar, DLF Crest, ONE49, The Room at Central Park II, and Hines Elevate bring
-  the total to 17 of 41; the remaining 24 details stay unavailable in Japanese until
-  they pass the same topology
+  Vasant Vihar, DLF Crest, ONE49, The Room at Central Park II, Hines Elevate, and Emaar
+  MGF The Villas bring the total to 18 of 41; the remaining 23 details stay unavailable
+  in Japanese until they pass the same topology
   and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
