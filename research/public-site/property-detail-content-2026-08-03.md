@@ -105,6 +105,12 @@ editorial review. Known defects include:
   amenity groups also repeat power backup; verify the 2–5 BHK and 1,500–5,000 sq. ft.
   range, floor-plan labels, nearby institutions, sports and social facilities, and
   rainwater-harvesting claim.
+- Anand Niketan's captured summary and opening detail paragraph describe Golf Links,
+  the Delhi Golf Course, and the Lutyens bungalow zone rather than Anand Niketan; the
+  same paragraph also says "Gold Course." Verify the correct neighborhood copy before
+  either language is corrected. Confirm the 3,000-acre, 1,000-bungalow, and 70-private
+  residence claims, 250–2000 sq. yd. plot range, demographic assertions, amenity and
+  sustainability claims, and all four surrounding-place distances.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

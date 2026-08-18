@@ -772,5 +772,122 @@
         "text": "Whether you’re seeking a serene retreat or a vibrant community, Central Park 1 caters to all your desires."
       }
     ]
+  },
+  {
+    "slug": "anand-niketan",
+    "name": "Anand Niketan -DELHI",
+    "city": "Delhi",
+    "seo": {
+      "title": "ANAND NIKETAN - DELHI - Ahuja Residence | Luxury Living Redefined.",
+      "description": "Experience luxury living at ANAND NIKETAN - DELHI with Ahuja Residences. Offering premium serviced apartments in the heart of DELHI for a comfortable and upscale stay."
+    },
+    "summary": "Golf Links is a posh residential locality in central Delhi housing the Delhi Golf Course, and in proximity to the National Zoological Park. The locality is a part of the Lutyens bungalow zone (LBZ) and follows its guidelines of having no basements and a maximum of two and two-and-a-half storey construction for its villas and bungalows. A major portion of the locality is covered by the Gold Course and various green patches. The locality is spread across 3,000 acres with around 1,000 bungalows, out of which only 70 are for private use, and thus is listed amongst the most expensive real estate in India. Most occupants are either from the government and influential political families, with the rest being business tycoons, CEO, and directors of large MNCs.",
+    "heroImageAlts": [
+      "Anand Niketan Delhi property image"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Intercom"
+        ]
+      },
+      {
+        "title": "Safety & Infrastructure",
+        "itemLabels": [
+          "CCTV camera security",
+          "Video Door Security",
+          "Gated Community",
+          "Vastu Compliant",
+          "Earthquake Resistant",
+          "Fire Fighting Systems",
+          "24x7 Security",
+          "Rainwater Harvesting"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "RO System",
+          "DTH Television",
+          "Property Staff Support",
+          "Intercom",
+          "Piped Gas",
+          "Solar Water Heating"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [
+      {
+        "heading": "Surroundings",
+        "items": [
+          {
+            "name": "Diplomatic Enclave / Embassy Area Chanakyapuri",
+            "distance": "7 km"
+          },
+          {
+            "name": "Shopping, Entertainment and Retail",
+            "distance": "3.6 km"
+          },
+          {
+            "name": "Fortis Hospital",
+            "distance": "8.7 km"
+          },
+          {
+            "name": "Airport",
+            "distance": "8 km"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About ANAND NIKETAN-Delhi"
+      },
+      {
+        "type": "paragraph",
+        "text": "Golf Links is a posh residential locality in central Delhi housing the Delhi Golf Course, and in proximity to the National Zoological Park. The locality is a part of the Lutyens bungalow zone (LBZ) and follows its guidelines of having no basements and a maximum of two and two-and-a-half storey construction for its villas and bungalows. A major portion of the locality is covered by the Gold Course and various green patches. The locality is spread across 3,000 acres with around 1,000 bungalows, out of which only 70 are for private use, and thus is listed amongst the most expensive real estate in India. Most occupants are either from the government and influential political families, with the rest being business tycoons, CEO, and directors of large MNCs."
+      },
+      {
+        "type": "paragraph",
+        "text": "The area is home to a diverse mix of families, expatriates, and high-income professionals. It attracts individuals from all walks of life, contributing to its lively and inclusive community.",
+        "lead": "Demographics"
+      },
+      {
+        "type": "paragraph",
+        "text": "Residents often engage in social activities and cultural events. The neighborhood RWA’s hosts several community initiatives.",
+        "lead": "Community Engagement"
+      },
+      {
+        "type": "paragraph",
+        "text": "Anand Niketan has a modern yet culturally rich atmosphere. The presence of Embassies and international organizations adds a global touch to the local culture.",
+        "lead": "Local Culture"
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Housing And Real Estate In Anand Niketan"
+      },
+      {
+        "type": "paragraph",
+        "text": "The area boasts a diverse range of properties, ranging from sprawling bungalows and independent homes to luxury builder floors with plot sizes ranging from 250 to 2000 sq yds"
+      },
+      {
+        "type": "paragraph",
+        "text": "Anand Niketan is home to spacious independent houses, often featuring large gardens, private driveways, and ample parking space. These properties cater to affluent families, diplomats, and business executives looking for a private and serene living space.",
+        "lead": "Independent Homes and Bungalows"
+      },
+      {
+        "type": "paragraph",
+        "text": "The neighborhood also has a range of high-end builder floors with modern amenities. These properties appeal to professionals and families who want modern amenities, comfort, luxury, and convenience.",
+        "lead": "Luxury Builder Floors"
+      }
+    ]
   }
 ]
