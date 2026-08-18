@@ -166,9 +166,9 @@ content ownership, and booking-provider cooperation are confirmed.
   property-detail routes with audited text pairs and locale-aware metadata. Mahindra
   Luminare, Shanti Niketan, Defence Colony, Kalhar Blues & Greens, 78@Gokuldham,
   Vasant Vihar, DLF Crest, ONE49, The Room at Central Park II, Hines Elevate, Emaar MGF
-  The Villas, The Crest Velachery, DLF Primus, La-Lagune, and Castle Rock bring the
-  total to 22 of 41; the remaining 19 details stay unavailable in Japanese until they
-  pass the same topology and completeness gate.
+  The Villas, The Crest Velachery, DLF Primus, La-Lagune, Castle Rock, and The
+  Metrozone bring the total to 23 of 41; the remaining 18 details stay unavailable in
+  Japanese until they pass the same topology and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese

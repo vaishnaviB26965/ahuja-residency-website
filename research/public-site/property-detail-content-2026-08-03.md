@@ -204,6 +204,13 @@ editorial review. Known defects include:
   tower descriptions, future Powai Lake metro claim, full amenity list, and all nine
   surroundings descriptions. The source hero alt was only "banner"; the bilingual
   overlay replaces it with a descriptive media alternative.
+- The Metrozone says it is currently under construction while also saying both its
+  commencement and occupancy certificates were granted; confirm its actual status.
+  Verify the 1–5 BHK, 29-tower, 40-acre, regulatory-certification, finishes, amenity,
+  address, and three numeric distance claims. Production supplies no distance for
+  "KV Next to Metrozone," so the local snapshot now says "Distance not provided" in
+  English and Japanese instead of treating a blank as valid content. Its source hero
+  alt was the generic "Banner" and is replaced by a descriptive bilingual alternative.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
