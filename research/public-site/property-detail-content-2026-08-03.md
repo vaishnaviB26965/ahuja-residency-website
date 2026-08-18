@@ -164,6 +164,12 @@ editorial review. Known defects include:
   statements, and the five nearby-place distance/time values. Its production Japanese
   page leaves several surroundings names and part of one paragraph in English; the
   reviewed local Japanese pair translates those values rather than preserving residue.
+- Hines Elevate alternates between Sector 59 in its main description and Sector 58 in
+  its appended address. Verify the correct sector and whether the future-tense 556-unit
+  development copy is still current, together with the 2,100–3,400 sq. ft. range,
+  developer partnership, designer attribution, complete amenity list, and all six
+  nearby travel times. The production Japanese page leaves most nearby names and times
+  in English; the local pair translates them without altering the stated values.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
