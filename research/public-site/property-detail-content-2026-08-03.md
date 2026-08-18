@@ -246,6 +246,13 @@ editorial review. Known defects include:
   17-floor, 840-unit, 50-acre, climate-control, Golf Course Road, amenity, and all 12
   nearby-distance claims. The numeric filename used as its hero alt is replaced by a
   descriptive bilingual alternative without changing the image relationship.
+- DLF Park Place exposes seven floor-plan descriptions truncated after their area
+  number; obtain complete approved labels before launch. Verify the 3–4 BHK, servant-
+  room, Sector 54, DLF City Phase V, privacy, climate-control, complete amenity, FAQ,
+  and all nine nearby-distance claims. Its 12 testimonials are the same generic,
+  hotel-oriented set attached to Emaar Digi Home and mention rooms, chefs, DLF Square,
+  and Cyber Hub without clearly identifying Park Place; verify every attribution.
+  The source hero alt "Copy of 45" is replaced by a descriptive bilingual alternative.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
