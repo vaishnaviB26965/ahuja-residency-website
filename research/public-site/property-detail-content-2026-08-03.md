@@ -189,6 +189,13 @@ editorial review. Known defects include:
   9-tower, 32-floor, 626-unit, 12.53-acre, parking and transit statements, and all four
   nearby distances before launch. The bilingual pair preserves the contradictory
   source claims so neither locale silently changes the commercial facts.
+- La-Lagune's production metadata says "La-Lagune Gurugram, Guru" while the visible
+  page consistently identifies Gurugram; verify and correct the malformed SEO location
+  with an approved source. Also verify its 4–5-bedroom and 3,160–4,160 sq. ft. claims,
+  architect and landscape-designer attributions, service-room and elevator details,
+  complete amenity list, and all eight nearby distances. The source hero alt was the
+  filename-like "Copy of DSC00520"; the bilingual overlay supplies a descriptive alt
+  without changing the shared media relationship.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
