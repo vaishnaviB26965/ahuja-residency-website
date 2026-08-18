@@ -110,6 +110,7 @@ const approvedJapaneseLatinTerms = [
   "Ahuja Residency SAGE",
   "78@Gokuldham",
   "ONE49",
+  "M3M",
   "Ahuja Rentals",
   "Lime PropCare",
   "LimeProp Care",

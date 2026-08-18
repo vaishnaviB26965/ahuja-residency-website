@@ -3266,5 +3266,164 @@
         "text": "Give your family the kind of happy place they deserve!"
       }
     ]
+  },
+  {
+    "slug": "m3m-golf-estate",
+    "name": "M3M Golf Estate – Gurugram",
+    "city": "Gurugram",
+    "seo": {
+      "title": "Ahuja Residences Golf Course Road | Apartments in Gurgaon",
+      "description": "Ahuja Residences on Golf Course Road Gurgaon offers premium serviced apartments with modern amenities, spacious living, and easy access to business and lifestyle hubs."
+    },
+    "summary": "M3M Golf Estate is a landmark development by M3M, designed to set a new standard for luxury and sophistication. Nestled in the heart of Gurugram, it offers an exquisite lifestyle that blends grandeur, comfort, and modernity. Spread over 56 acres, this project is thoughtfully curated to meet the desires of the most discerning homeowners.",
+    "heroImageAlts": [
+      "M3M Golf Estate apartment towers in Gurugram"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Intercom"
+        ]
+      },
+      {
+        "title": "Top Amenities",
+        "itemLabels": [
+          "Park",
+          "Banquet Hall",
+          "Jogging Track",
+          "Squash Court",
+          "Basketball Court",
+          "Yoga/Meditation Area",
+          "Aerobics Centre",
+          "Shopping Centre",
+          "Children's Play Area",
+          "Mini Theatre",
+          "Club House",
+          "Fitness Centre",
+          "Multipurpose Hall",
+          "Swimming Pool",
+          "Business Lounge",
+          "24/7 Power Backup",
+          "Lawn Tennis Court"
+        ]
+      },
+      {
+        "title": "Safety & Infrastructure",
+        "itemLabels": [
+          "CCTV camera security",
+          "Video Door Security",
+          "Gated Community",
+          "Paved Compound",
+          "Vastu Compliant",
+          "Sewage Treatment Plant",
+          "Earthquake Resistant",
+          "Fire Fighting Systems",
+          "24x7 Security",
+          "24/7 Power Backup",
+          "Rainwater Harvesting"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "RO System",
+          "DTH Television",
+          "Property Staff Support",
+          "Intercom",
+          "Piped Gas",
+          "Entrance Lobby Access",
+          "Solar Water Heating"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [
+      {
+        "heading": "What's nearby",
+        "items": [
+          {
+            "name": "Golf Course Road",
+            "distance": "5 Mins"
+          },
+          {
+            "name": "Sohna Road",
+            "distance": "7 Minutes"
+          },
+          {
+            "name": "HUDA City Centre Metro Station",
+            "distance": "10 Mins"
+          },
+          {
+            "name": "Indira Gandhi International Airport",
+            "distance": "40 Mins"
+          },
+          {
+            "name": "NH-8",
+            "distance": "15 Mins"
+          },
+          {
+            "name": "Sector 55-56 Rapid Metro Station",
+            "distance": "10 Mins"
+          },
+          {
+            "name": "IFC",
+            "distance": "2 Mins"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About M3M Golf Estate Gurugram"
+      },
+      {
+        "type": "paragraph",
+        "text": "M3M Golf Estate is a landmark development by M3M, designed to set a new standard for luxury and sophistication. Nestled in the heart of Gurugram, it offers an exquisite lifestyle that blends grandeur, comfort, and modernity. Spread over 56 acres, this project is thoughtfully curated to meet the desires of the most discerning homeowners."
+      },
+      {
+        "type": "paragraph",
+        "text": "Residents enjoy access to exclusive amenities, including luxurious clubhouses, swimming pools, spa facilities, fitness centers, and sports zones, ensuring a holistic and active lifestyle. The project’s well-planned infrastructure and connectivity to major business hubs, top schools, and healthcare facilities make it the ideal address for modern families, professionals, and alike."
+      },
+      {
+        "type": "paragraph",
+        "text": "M3M Golfestate is curated as an integrated luxury development, seamlessly combining fine luxury residences, recreational facilities, and dynamic community spaces. The project promotes active lifestyles with its open spaces, shaded walkways, and eco-friendly design principles, ensuring a perfect balance between nature and modern living."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Experience the Finest Lifestyle at M3M Golf Estate, Gurugram"
+      },
+      {
+        "type": "paragraph",
+        "text": "At Ahuja Residences , we’re proud to offer fully furnished serviced apartments in the prestigious M3M Golf Estate, Gurugram , where comfort meets contemporary living. Each residence is thoughtfully designed to offer a seamless blend of style, functionality, and convenience."
+      },
+      {
+        "type": "paragraph",
+        "text": "Enjoy access to premium on-site amenities, including a modern fitness center and efficient climate control, ensuring year-round comfort and well-being."
+      },
+      {
+        "type": "paragraph",
+        "text": "Whether you’re searching for a refined urban lifestyle or a welcoming family retreat, M3M Golf Estate offers the perfect harmony of modern living and timeless elegance."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Why Stay at M3M Golf Estate, Gurugram"
+      },
+      {
+        "type": "paragraph",
+        "text": "At Ahuja Residences, each apartment exudes warmth and sophistication, making it ideal for both short-term and long-term stays. The coveted location near Golf Course Road places you close to shopping centers, top schools, and entertainment venues, all within easy reach."
+      },
+      {
+        "type": "paragraph",
+        "text": "By choosing a serviced apartment at M3M Golf Estate Gurugram through Ahuja Residences, you will enjoy the benefits of world-class amenities, contemporary design, and unmatched hospitality, ensuring you feel right at home from the moment you arrive."
+      }
+    ]
   }
 ]

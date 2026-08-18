@@ -167,8 +167,9 @@ content ownership, and booking-provider cooperation are confirmed.
   Luminare, Shanti Niketan, Defence Colony, Kalhar Blues & Greens, 78@Gokuldham,
   Vasant Vihar, DLF Crest, ONE49, The Room at Central Park II, Hines Elevate, Emaar MGF
   The Villas, The Crest Velachery, DLF Primus, La-Lagune, Castle Rock, The Metrozone,
-  and Ireo Grand Arch bring the total to 24 of 41; the remaining 17 details stay
-  unavailable in Japanese until they pass the same topology and completeness gate.
+  Ireo Grand Arch, and M3M Golf Estate bring the total to 25 of 41; the remaining 16
+  details stay unavailable in Japanese until they pass the same topology and
+  completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese

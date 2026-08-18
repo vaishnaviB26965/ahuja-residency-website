@@ -218,6 +218,12 @@ editorial review. Known defects include:
   confirm whether "Hyatt Residency Hotel" is the intended nearby property name. The
   source hero alt misspells the project as "Ireo Grand Arc"; the bilingual overlay
   uses a descriptive alternative without changing the shared image.
+- M3M Golf Estate uses both "Golf Estate" and "Golfestate" and makes broad luxury,
+  eco-friendly-design, connectivity, and hospitality claims. Verify the 56-acre
+  figure, complete amenity list, climate-control statement, and all seven nearby
+  travel times. The source hero alt was the filename-like "desktop-banner"; the
+  bilingual overlay replaces it with a descriptive alternative. The official M3M
+  token is narrowly allowed in Japanese content rather than broadening residue rules.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
