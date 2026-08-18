@@ -5670,12 +5670,8 @@
       "roomTypes": [],
       "surroundings": [
         {
-          "heading": "Surroundings",
+          "heading": "Top International Schools (Within 7 km)",
           "items": [
-            {
-              "name": "Top International Schools (Within 7 km)",
-              "distance": ""
-            },
             {
               "name": "Ahmedabad International School",
               "distance": "Approx. 18.6 km – IB and Cambridge curriculum; highly regarded for delivering a globally benchmarked education."
@@ -5687,19 +5683,21 @@
             {
               "name": "GD Goenka International School",
               "distance": "Approx. 26 km – Affiliated with international boards; focuses on all-round development and global exposure."
-            },
-            {
-              "name": "World-Class Healthcare Facilities",
-              "distance": ""
-            },
+            }
+          ]
+        },
+        {
+          "heading": "World-Class Healthcare Facilities",
+          "items": [
             {
               "name": "Zydus Hospital",
               "distance": "Approx. 21.6 km – A leading multi-specialty hospital equipped with state-of-the-art facilities and internationally trained professionals."
-            },
-            {
-              "name": "Luxury Shopping & Lifestyle Destinations",
-              "distance": ""
-            },
+            }
+          ]
+        },
+        {
+          "heading": "Luxury Shopping & Lifestyle Destinations",
+          "items": [
             {
               "name": "Palladium Mall, Ahmedabad",
               "distance": "Approx. 21 km – A premier shopping destination housing international luxury brands, gourmet restaurants, and upscale entertainment options."
@@ -5707,11 +5705,12 @@
             {
               "name": "Ahmedabad One Mall",
               "distance": "Approx. 21 km – Offers a complete lifestyle experience with high-end retail, global food outlets, and multiplex cinemas."
-            },
-            {
-              "name": "Premium Grocery & Essentials Access",
-              "distance": ""
-            },
+            }
+          ]
+        },
+        {
+          "heading": "Premium Grocery & Essentials Access",
+          "items": [
             {
               "name": "Reliance Fresh / Big Bazaar",
               "distance": "Within 11 km – Convenient access to premium groceries, imported goods, and household essentials for everyday needs."

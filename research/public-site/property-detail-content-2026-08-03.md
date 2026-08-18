@@ -127,6 +127,12 @@ editorial review. Known defects include:
   owner still needs to verify the five-block layout, 217, 325, and 1,000 sq. yd. plot
   claims, the assertion that few independent houses remain, the full amenity list,
   and all five surrounding-place distances.
+- Kalhar Blues & Greens encoded four surroundings categories as place rows with empty
+  distances; the local snapshot now models them as four named groups without changing
+  their wording or entries. Its "within 7 km" school heading conflicts with the listed
+  18.6, 35, and 26 km distances. Verify that conflict along with the 500-acre and
+  15-minute claims, golf-course views, pool, gym, sports lounge, café, Japanese TV,
+  service commitments, and every nearby-place description.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

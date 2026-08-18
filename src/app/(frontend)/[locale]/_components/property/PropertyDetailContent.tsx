@@ -100,7 +100,7 @@ export async function PropertyDetailContent({
                       key={`${item.name}-${itemIndex}`}
                     >
                       <dt className="text-muted font-medium">{item.name}</dt>
-                      <dd className="text-muted shrink-0 text-right">
+                      <dd className="text-muted min-w-0 text-right">
                         {item.distance}
                       </dd>
                     </div>
