@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getPropertyListingsContent } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { resolvePropertyCity } from "../_components/PropertyListings";
 import { hotelCities } from "./data";
 import { HotelListings } from "./HotelListings";
@@ -15,7 +16,11 @@ export async function generateMetadata({
 }: HotelsPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getPropertyListingsContent(locale).hotels.metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getPropertyListingsContent(locale).hotels.metadata,
+    path: "/hotels/",
+  });
 }
 
 export default async function HotelsPage({

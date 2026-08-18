@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/locales";
-import { getPathname } from "@/i18n/navigation";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import {
   findProperty,
   getPropertyPath,
@@ -26,23 +26,21 @@ export function getPropertyMetadata(
   }
 
   const description = property.seo.description || property.summary;
-  const path = getPathname({
-    href: getPropertyPath(property),
-    locale,
-  });
+  const title = property.seo.title || `${property.name} | Ahuja Residences`;
 
-  return {
-    alternates: { canonical: path },
-    description,
-    openGraph: {
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: {
       description,
-      images: property.seo.image ? [{ url: property.seo.image }] : undefined,
-      title: property.seo.title || `${property.name} | Ahuja Residences`,
-      type: "website",
-      url: path,
+      openGraph: {
+        images: property.seo.image ? [{ url: property.seo.image }] : undefined,
+        title,
+        type: "website",
+      },
+      title,
     },
-    title: property.seo.title || `${property.name} | Ahuja Residences`,
-  };
+    path: getPropertyPath(property),
+  });
 }
 
 export async function PropertyPage({

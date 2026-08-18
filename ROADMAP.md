@@ -187,7 +187,8 @@ content ownership, and booking-provider cooperation are confirmed.
   and Booking Confirmation now use that contract.
   Managed Housing, Partner With Us, Hospitality Services, Asagao, Café Breeze,
   Food & Beverages, Meetings, Banquets, Restaurants & Banquets, Gurugram, New Delhi,
-  and Pune now use it too.
+  and Pune now use it too. Hotel and service-apartment listings, all nine city views,
+  and all 41 property details now use the same canonical and Open Graph contract.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese

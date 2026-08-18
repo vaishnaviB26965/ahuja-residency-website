@@ -1,5 +1,6 @@
 import { getPropertyListingsContent } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import {
   getPropertyMetadata,
   PropertyPage,
@@ -24,9 +25,15 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const city = resolvePropertyCity(hotelCities, slug);
 
-  return city
-    ? getPropertyListingsContent(locale).hotels.cityMetadata[city]
-    : getPropertyMetadata(locale, slug, "hotel");
+  if (!city) {
+    return getPropertyMetadata(locale, slug, "hotel");
+  }
+
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getPropertyListingsContent(locale).hotels.cityMetadata[city],
+    path: `/hotels/${slug}/`,
+  });
 }
 
 export default async function HotelPage({
