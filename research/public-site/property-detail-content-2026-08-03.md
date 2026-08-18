@@ -80,6 +80,11 @@ editorial review. Known defects include:
 - Emaar MGF The Villas says it is in Delhi despite its Gurugram location.
 - Hotel room dimensions and room-type descriptions conflict on Mayfield Garden,
   Parklane, AIR, and Fontana Bay.
+- Cyber City 1 labels its only captured room type as Superior while its FAQs and
+  editorial copy advertise Deluxe rooms; its amenity list repeats power backup, and
+  several captured surrounding-location names concatenate transport types with place
+  names. Confirm the approved room name, dimensions, amenities, and nearby-place data
+  before release.
 - GCR, AR Suites Sohna Road, and HAYs AIR reuse the SAGE hero-image family even
   though their archive cards show property-specific images. GCR's captured SEO
   description also calls the hotel apartments, its amenity list repeats power backup,
