@@ -197,7 +197,9 @@ content ownership, and booking-provider cooperation are confirmed.
   Organization and FAQPage structured data now derive from visible, locale-matched
   content. All 41 property details now emit locale-matched WebPage, Hotel or
   LodgingBusiness, Accommodation, amenity, and breadcrumb data without prices,
-  availability, or inferred ratings; article structured data remains before release.
+  availability, or inferred ratings. All 49 Blog and 9 News details now emit
+  locale-matched WebPage, BlogPosting or NewsArticle, publication, publisher, image,
+  and breadcrumb data from their existing paired post records.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese

@@ -106,7 +106,9 @@ JSON-LD is rendered from the same localized content guests can see. The homepage
 publishes the organization identity and the FAQ page publishes its visible question
 and answer pairs. Property details publish their visible lodging type, description,
 images, amenities, accommodations, and navigation hierarchy. Hidden offers, prices,
-availability, ratings, or unsupported claims are not generated.
+availability, ratings, or unsupported claims are not generated. Blog and News details
+publish their localized article identity, source publication date, image, publisher,
+and navigation hierarchy from the same paired post records used by the page.
 
 ## Local development
 

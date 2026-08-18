@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locales";
-import { getPathname } from "@/i18n/navigation";
+import { localizedAbsoluteUrl } from "@/i18n/public-urls.mjs";
 import { PostContent } from "../../_components/PostContent";
 import { getNewsPosts, type NewsPost } from "../data";
 import { RelatedNewsPosts } from "./RelatedNewsPosts";
@@ -29,14 +29,7 @@ export async function NewsPostDetail({
       slug,
       title,
     }));
-  const canonicalPath = getPathname({
-    href: `/blogs/${post.slug}/`,
-    locale,
-  });
-  const canonicalUrl = new URL(
-    canonicalPath,
-    "https://ahujaresidences.com",
-  ).toString();
+  const canonicalUrl = localizedAbsoluteUrl(`/blogs/${post.slug}/`, locale);
 
   return (
     <main id="main-content" className="bg-page pb-20">
