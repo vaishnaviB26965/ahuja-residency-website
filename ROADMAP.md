@@ -173,7 +173,8 @@ content ownership, and booking-provider cooperation are confirmed.
   Ahuja Residency DLF Phase 2, and Ahuja Residency Mayfield Garden bring the total
   to 35 of 41; Ahuja Residency Parklane brings the total to 36 of 41. The remaining
   5 details stay unavailable until audited. AIR by Ahuja Residences brings the total
-  to 37 of 41; the remaining 4 details stay
+  to 37 of 41. AR Suites KLJ Square brings the total to 38 of 41; the remaining 3
+  details stay
   unavailable in Japanese until they pass the same topology and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.

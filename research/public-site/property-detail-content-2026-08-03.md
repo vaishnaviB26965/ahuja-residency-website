@@ -315,6 +315,14 @@ editorial review. Known defects include:
   reused from three other property pages. Production supplies no distance for the
   MG Road malls or Cyberhub, so both locales explicitly say the distance was not
   provided. Four numeric hero alts are replaced after direct image review.
+- AR Suites KLJ Square's summary contains only an "About" heading, and its marketing
+  copy repeatedly makes unverified best-hotel, luxury, gourmet, unmatched-access, and
+  state-of-the-art claims. Confirm the three dining venues, Oasis name and 100-person
+  capacity, room and view descriptions, all three one-adult room types paired with
+  single and double beds, 28 amenity rows, nine nearby entries, and four reviews.
+  Kartomania's distance field says only "Go Karting," and "Panaromic" is misspelled
+  in all three source room-image alts; both are preserved as source defects. Four
+  numeric hero alts are replaced after direct image review.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
