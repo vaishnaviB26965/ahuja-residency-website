@@ -213,7 +213,7 @@ function RestaurantsStory({
       <h2 className="font-display text-brand text-center text-[1.875rem] leading-none font-normal">
         {content.overline}
       </h2>
-      <div className="mt-[60px] nav:mt-10 nav:grid nav:grid-cols-[600px_660px] nav:justify-between">
+      <div className="mt-[60px] nav:mt-10 nav:grid nav:grid-cols-2 nav:justify-between min-[1366px]:grid-cols-[600px_660px]">
         <div className="text-center nav:pt-[70px] nav:text-left">
           <h3
             className="font-display text-brand text-[1.875rem] leading-none font-normal uppercase"
@@ -230,7 +230,7 @@ function RestaurantsStory({
         <video
           aria-hidden="true"
           autoPlay
-          className="mt-10 h-[197px] w-full object-cover nav:mt-0 nav:h-[371px] nav:w-[660px]"
+          className="mt-10 h-[197px] w-full object-cover nav:mt-0 nav:h-[371px] min-[1366px]:w-[660px]"
           loop
           muted
           playsInline
