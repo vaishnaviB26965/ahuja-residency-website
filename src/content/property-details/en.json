@@ -1968,5 +1968,138 @@
         "text": "Our dedicated services—including daily housekeeping and responsive maintenance—are designed to simplify your everyday routine. Whether you’re relocating for work, in town for an extended project, or seeking a premium stay in Ahmedabad, ONE49 offers a sophisticated, hassle-free environment that makes you feel at home from day one."
       }
     ]
+  },
+  {
+    "slug": "the-room-central-park-ii",
+    "name": "The Room – Central Park II – Gurugram",
+    "city": "Gurugram",
+    "seo": {
+      "title": "Ahuja Residences Central Park Gurgaon | Studio Apartments",
+      "description": "Stay at Ahuja Residences near Central Park, Gurgaon, offering modern studio apartments with smart layouts, fully furnished interiors, and convenient access to business and leisure hubs."
+    },
+    "summary": "THE ROOM, which has Studio, 1 BR and 1 BR + Study apartments and retail space on ground floor, part of Central Park II on Sohna Road is one of the first such apartment complex in Gurugram which will bring a paradigm change in the hospitality industry in the biggest financial and industrial district of India.",
+    "heroImageAlts": [
+      "The Room Central Park II Gurugram property image"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Intercom"
+        ]
+      },
+      {
+        "title": "Top Amenities",
+        "itemLabels": [
+          "Park",
+          "Banquet Hall",
+          "Jogging Track",
+          "Children's Play Area",
+          "Club House",
+          "Fitness Centre",
+          "Multipurpose Hall",
+          "Multipurpose Court",
+          "Swimming Pool",
+          "Library",
+          "Business Lounge",
+          "24/7 Power Backup",
+          "Community Hall"
+        ]
+      },
+      {
+        "title": "Safety & Infrastructure",
+        "itemLabels": [
+          "CCTV camera security",
+          "Gated Community",
+          "Paved Compound",
+          "Vastu Compliant",
+          "Sewage Treatment Plant",
+          "Earthquake Resistant",
+          "Fire Fighting Systems",
+          "24x7 Security",
+          "24/7 Power Backup",
+          "Rainwater Harvesting"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "RO System",
+          "DTH Television",
+          "Property Staff Support",
+          "Intercom",
+          "Piped Gas",
+          "Entrance Lobby Access"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [
+      {
+        "heading": "What's nearby",
+        "items": [
+          {
+            "name": "Project located right on Sohna Road ( Near Subhash Chowk)",
+            "distance": "Gurugram"
+          },
+          {
+            "name": "Rajiv Chowk National Highway -8",
+            "distance": "2 Km or 5 min ( approx.)"
+          },
+          {
+            "name": "Medanta, Medicity Gurugram",
+            "distance": "2 Km or 5 min ( approx.)"
+          },
+          {
+            "name": "signal-free to Indira Gandhi International Airport (T3), New Delhi, Gurugram.",
+            "distance": "14 Km or 20 min ( approx.)"
+          },
+          {
+            "name": "DLF Cybercity & Infinity Towers, Gurugram",
+            "distance": "6 Km or 10 minutes"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About The Room – Central Park II Gurugram"
+      },
+      {
+        "type": "paragraph",
+        "text": "THE ROOM, which has Studio, 1 BR and 1 BR + Study apartments and retail space on ground floor, part of Central Park II on Sohna Road is one of the first such apartment complex in Gurugram which will bring a paradigm change in the hospitality industry in the biggest financial and industrial district of India."
+      },
+      {
+        "type": "paragraph",
+        "text": "With specially designed 291 apartments, a fully equipped club (including temperature-controlled swimming pool, gymnasium, steam, and sauna), business center, restaurant, and lots of other features and amenities, the complex offers a 5-star living experience with a blend of hospitality, creating newer heights for living in Gurugram."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Experience the Finest Lifestyle at The Room – Central Park II, Gurugram"
+      },
+      {
+        "type": "paragraph",
+        "text": "‘ The Room ‘, a concept that will change the way you look at the concept of studio apartments. With ‘ The Room ‘ so well appointed that you just need to wheel in your bags, these apartments come overstated with all the bells and whistles of 5-star living. Or just step out of your apartment to find a well-managed 24/7 service floor with a choice of multi-cuisine restaurants, world-class retail outlets, and lots more."
+      },
+      {
+        "type": "paragraph",
+        "text": "Just a five-minute drive from the very heart of the city centre, IFFCO Chowk, a mere 10 minutes from the Metro station and barely 20 minutes from the International Airport, The Room in Gurugram’s Central Park 2 is a stone’s throw from the centre of town. This property is just minutes away from prestigious schools, such as Pathways World School and GD Goenka World School. World-class medical care is in your grasp as well, with reputed hospitals like Medanta and Artemis just minutes away."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Why Stay at The Room – Central Park II, Gurugram"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you still think studio apartments are about limited luxury, just get down to the retail floor. Check out international retail brands, multi-cuisine restaurants overflowing with mouth-watering recipes, or enjoy a world-class spa. Explore the all-new definition of hospitality."
+      }
+    ]
   }
 ]

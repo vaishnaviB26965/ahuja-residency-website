@@ -158,6 +158,12 @@ editorial review. Known defects include:
   intercom-only group "Hotel Amenities." Production exposes a Google Maps handoff,
   while the reconstructed snapshot has no valid embeddable map URL; keep that visible
   as unfinished parity work rather than using the production page as a fallback.
+- The Room at Central Park II makes promotional claims about being an early category-
+  changing complex in India's largest financial and industrial district. Verify those
+  claims, the 291-apartment and 5-star descriptions, all amenity and 24/7 service
+  statements, and the five nearby-place distance/time values. Its production Japanese
+  page leaves several surroundings names and part of one paragraph in English; the
+  reviewed local Japanese pair translates those values rather than preserving residue.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
