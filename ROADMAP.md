@@ -179,7 +179,6 @@ content ownership, and booking-provider cooperation are confirmed.
   stays unavailable until audited. AR Suites Jewels Royale completes all 41 of 41
   property-detail content pairs; no property detail remains gated by missing Japanese
   content.
-  unavailable in Japanese until they pass the same topology and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese
