@@ -211,6 +211,13 @@ editorial review. Known defects include:
   "KV Next to Metrozone," so the local snapshot now says "Distance not provided" in
   English and Japanese instead of treating a blank as valid content. Its source hero
   alt was the generic "Banner" and is replaced by a descriptive bilingual alternative.
+- Ireo Grand Arch makes an absolute lifetime seepage-free claim for its shear-wall
+  construction and names L&T as contractor; obtain approved technical substantiation.
+  Verify the 700-plus-acre township, 60-metre road, Sector 58, 2–4 BHK, 1,375–2,896
+  sq. ft., tower-count and height, amenity, and all seven nearby-distance claims. Also
+  confirm whether "Hyatt Residency Hotel" is the intended nearby property name. The
+  source hero alt misspells the project as "Ireo Grand Arc"; the bilingual overlay
+  uses a descriptive alternative without changing the shared image.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

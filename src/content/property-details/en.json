@@ -3123,5 +3123,148 @@
         "text": "The Metrozone special amenities include a clubhouse, outdoor tennis court, and jogging & cycling track. The project is just 1.1 km from Chennai Public School, 1.3 km from Mega Mart, and 1.4 km from Robin Hospitals. The infrastructure is developed with luxurious, spacious, and affordable apartments."
       }
     ]
+  },
+  {
+    "slug": "ireo-grand-arch",
+    "name": "IREO GRAND ARCH – Gurugram",
+    "city": "Gurugram",
+    "seo": {
+      "title": "IREO GRAND ARCH - Ahuja Residence | Luxury Living Redefined.",
+      "description": "Experience luxury living at IREO GRAND ARCH with Ahuja Residences. Offering premium serviced apartments in the heart of Gurugram for a comfortable and upscale stay."
+    },
+    "summary": "IREO Grand Arch is part of a 700+ acre township called the IREO City, located at the Golf Course Road Extension on a 60-meter-wide road, in Sector-58. It offers lavish 2, 3, and 4 BHK Apartments with floor sizes from 1375 to 2896 sq.ft. The construction is being done by L&T and follows the Shear Wall Construction concept. The Shear Wall Construction method ensures a completely brick-less structure, and hence delivers a quality finish and a seepage-free product for the lifetime.",
+    "heroImageAlts": [
+      "IREO Grand Arch apartment towers in Gurugram"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Garden",
+          "Intercom"
+        ]
+      },
+      {
+        "title": "Top Amenities",
+        "itemLabels": [
+          "Garden",
+          "Terrace Garden",
+          "Park",
+          "Banquet Hall",
+          "Jogging Track",
+          "Squash Court",
+          "Basketball Court",
+          "Yoga/Meditation Area",
+          "Aerobics Centre",
+          "Shopping Centre",
+          "Children's Play Area",
+          "Mini Theatre",
+          "Club House",
+          "Fitness Centre",
+          "Multipurpose Hall",
+          "Multipurpose Court",
+          "Swimming Pool",
+          "Library",
+          "Card Room",
+          "Business Lounge",
+          "24/7 Power Backup",
+          "Lawn Tennis Court",
+          "Community Hall"
+        ]
+      },
+      {
+        "title": "Safety & Infrastructure",
+        "itemLabels": [
+          "CCTV camera security",
+          "Video Door Security",
+          "Gated Community",
+          "Vastu Compliant",
+          "Sewage Treatment Plant",
+          "Earthquake Resistant",
+          "Fire Fighting Systems",
+          "24x7 Security",
+          "24/7 Power Backup",
+          "Rainwater Harvesting"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "RO System",
+          "DTH Television",
+          "Property Staff Support",
+          "Intercom",
+          "Entrance Lobby Access",
+          "Solar Water Heating"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [
+      {
+        "heading": "What's nearby",
+        "items": [
+          {
+            "name": "Sector 55-56 Metro Station",
+            "distance": "2.5 km"
+          },
+          {
+            "name": "Hyatt Residency Hotel",
+            "distance": "1.5 km"
+          },
+          {
+            "name": "International Tech Park",
+            "distance": "1.5 km"
+          },
+          {
+            "name": "W. Pratiksha Hospital",
+            "distance": "3.7 km"
+          },
+          {
+            "name": "Paras Trinity Mall",
+            "distance": "3.5 km"
+          },
+          {
+            "name": "Shalom Presidency School",
+            "distance": "3.7 km"
+          },
+          {
+            "name": "Teri Golf Course",
+            "distance": "5.1 km"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About IREO Grand Arch"
+      },
+      {
+        "type": "paragraph",
+        "text": "IREO Grand Arch is part of a 700+ acre township called the IREO City, located at the Golf Course Road Extension on a 60-meter-wide road, in Sector-58. It offers lavish 2, 3, and 4 BHK Apartments with floor sizes from 1375 to 2896 sq.ft. The construction is being done by L&T and follows the Shear Wall Construction concept. The Shear Wall Construction method ensures a completely brick-less structure, and hence delivers a quality finish and a seepage-free product for the lifetime."
+      },
+      {
+        "type": "paragraph",
+        "text": "A lot of thought has gone into the planning of Ireo The Grand Arch Gurgaon. Unlike most developments, the Grand Arch has a very Multidimensional feel to it, as the towers are well placed, and of different heights (4 Towers of G+7, 4 Towers of G+29, and 1 Tower of G+22). Also, there are plenty of open spaces & landscaped gardens, giving each resident a sense of space & freedom."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Experience the Finest Lifestyle at IREO Grand Arch"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ireo Grand Arch Gurgaon is well-furnished and includes state-of-the-art amenities such as a dining area, swimming pool, kids’ play area, tennis court, cricket arena, clubhouse, fitness room, and much more. You can experience a beautiful scenic view from the stunning balconies. It offers a spacious and elegant entrance with superb infrastructure. There are gardens and parks that reflect nature’s eternal beauty. The surrounding area is safe, hygienic, and homely."
+      },
+      {
+        "type": "paragraph",
+        "text": "Give your family the kind of happy place they deserve!"
+      }
+    ]
   }
 ]
