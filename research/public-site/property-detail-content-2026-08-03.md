@@ -296,6 +296,15 @@ editorial review. Known defects include:
   single and double beds, 31 repeated amenity rows, 14 nearby distances, and four
   review attributions. Four numeric hero alts are replaced with atrium, guest-room,
   bathroom, and restaurant descriptions after direct image review.
+- Ahuja Residency Parklane has no production metadata description, so the local pair
+  adds a factual-neutral one. Its body says there are 18 Deluxe and Studio rooms,
+  while the structured inventory lists Deluxe and Suite rooms. Confirm that inventory,
+  Strawn Park's name, private-balcony and sustainability claims, the restaurant name
+  "Pavillion," both one-adult room descriptions paired with single and double beds,
+  31 repeated amenities, and 17 nearby distances. The Restaurants & Cafés group lists
+  Anil Tailors, and the Public Transport group includes two airports. Two hero media
+  records display the same guest-room view; all four numeric alts are replaced after
+  direct image review without changing those media relationships.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

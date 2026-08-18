@@ -171,7 +171,8 @@ content ownership, and booking-provider cooperation are confirmed.
   Belgravia Central Park II, DLF Park Place, Ahuja Residency Sunder Nagar, and Ahuja
   Residency SAGE, Ahuja Residency City Centre, Ahuja Residency Cybercity 2, and
   Ahuja Residency DLF Phase 2, and Ahuja Residency Mayfield Garden bring the total
-  to 35 of 41; the remaining 6 details stay
+  to 35 of 41; Ahuja Residency Parklane brings the total to 36 of 41. The remaining
+  5 details stay
   unavailable in Japanese until they pass the same topology and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
