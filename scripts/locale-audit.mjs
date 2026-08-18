@@ -107,6 +107,7 @@ const approvedJapaneseLatinTerms = [
   "Ahuja Residency DLF Phase 2",
   "Ahuja Residency Mayfield Garden",
   "Ahuja Residency SAGE",
+  "78@Gokuldham",
   "Ahuja Rentals",
   "Lime PropCare",
   "LimeProp Care",

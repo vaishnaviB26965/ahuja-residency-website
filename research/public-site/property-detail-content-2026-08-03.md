@@ -133,6 +133,12 @@ editorial review. Known defects include:
   18.6, 35, and 26 km distances. Verify that conflict along with the 500-acre and
   15-minute claims, golf-course views, pool, gym, sports lounge, café, Japanese TV,
   service commitments, and every nearby-place description.
+- The 2026-08-17 production recapture of 78@Gokuldham supplied seven surroundings
+  descriptions that were blank in the earlier local snapshot. The English and Japanese
+  pages agree on their 3–7 km distances. Verify those values along with the 7-acre,
+  29,400 sq. m, 192-home, 3 BHK, 4 BHK, finish, amenity, security, and service claims.
+  Its final detail heading incorrectly names DLF Park Place in Gurgaon; the bilingual
+  pair preserves that source defect until the content owner supplies the intended text.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
