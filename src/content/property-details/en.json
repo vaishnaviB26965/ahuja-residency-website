@@ -1505,5 +1505,143 @@
         "text": "Choosing a serviced apartment at 78@Gokuldham through Ahuja Residences means enjoying the comforts of home with the added benefit of world-class amenities and personalized services. From fully furnished interiors and advanced climate control to exclusive offerings like bathtubs, deep freezers, Japanese TV channel access, and high-speed internet, each residence is designed with your comfort in mind. With dedicated housekeeping and maintenance support, you can focus on living while we take care of the rest—ensuring a welcoming, hassle-free stay from the moment you arrive."
       }
     ]
+  },
+  {
+    "slug": "vasant-vihar-delhi",
+    "name": "VASANT VIHAR – DELHI",
+    "city": "Delhi",
+    "seo": {
+      "title": "VASANT VIHAR - DELHI - Ahuja Residence | Luxury Living Redefined.",
+      "description": "Experience luxury living at VASANT VIHAR - DELHI with Ahuja Residences. Offering premium serviced apartments in the heart of DELHI for a comfortable and upscale stay."
+    },
+    "summary": "Vasant Vihar has an upscale, serene atmosphere characterised by tree-lined streets and quiet residential blocks. The area offers a balance of peace and accessibility, with a touch of cosmopolitan flair. Vasant Vihar is home to a mix of residents, including diplomats, expatriates, high-ranking government officials, and business professionals. This diverse community creates a cosmopolitan atmosphere. The area offers a harmonious blend of modernity and tradition, making it attractive to people from all walks of life.",
+    "heroImageAlts": [
+      "Vasant Vihar Delhi property image"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Intercom"
+        ]
+      },
+      {
+        "title": "Safety & Infrastructure",
+        "itemLabels": [
+          "CCTV camera security",
+          "Video Door Security",
+          "Gated Community",
+          "Vastu Compliant",
+          "Sewage Treatment Plant",
+          "Earthquake Resistant",
+          "Fire Fighting Systems",
+          "24x7 Security",
+          "Rainwater Harvesting"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "RO System",
+          "DTH Television",
+          "Property Staff Support",
+          "Intercom",
+          "Piped Gas",
+          "Solar Water Heating"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [
+      {
+        "heading": "What's nearby",
+        "items": [
+          {
+            "name": "Diplomatic Enclave / Embassy Area, Chanakyapuri",
+            "distance": "7 km"
+          },
+          {
+            "name": "Shopping, Entertainment and Retail",
+            "distance": "3.6 km"
+          },
+          {
+            "name": "Fortis Hospital",
+            "distance": "5.7 km"
+          },
+          {
+            "name": "Airport",
+            "distance": "7.4 km"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About Vasant Vihar, Delhi"
+      },
+      {
+        "type": "paragraph",
+        "text": "Vasant Vihar has an upscale, serene atmosphere characterised by tree-lined streets and quiet residential blocks. The area offers a balance of peace and accessibility, with a touch of cosmopolitan flair. Vasant Vihar is home to a mix of residents, including diplomats, expatriates, high-ranking government officials, and business professionals. This diverse community creates a cosmopolitan atmosphere. The area offers a harmonious blend of modernity and tradition, making it attractive to people from all walks of life."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Demographics"
+      },
+      {
+        "type": "paragraph",
+        "text": "The area is home to a diverse mix of families, expatriates, and high-income professionals. It attracts individuals from all walks of life, contributing to its lively and inclusive community."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Community Engagement"
+      },
+      {
+        "type": "paragraph",
+        "text": "Residents often engage in social activities and cultural events. The neighbourhood RWAs host several community initiatives."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Local Culture"
+      },
+      {
+        "type": "paragraph",
+        "text": "Vasant Vihar has a modern yet culturally rich atmosphere. The presence of embassies and international organizations adds a global touch to the local culture."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Housing and Real Estate in Vasant Vihar"
+      },
+      {
+        "type": "paragraph",
+        "text": "The area boasts a diverse range of properties, ranging from sprawling bungalows and independent homes to luxury builder floors with plot sizes ranging from 250 to 2000 sq yds."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Independent Homes and Bungalows"
+      },
+      {
+        "type": "paragraph",
+        "text": "Vasant Vihar is home to spacious independent houses, often featuring large gardens, private driveways, and ample parking space. These properties cater to affluent families, diplomats, and business executives looking for a private and serene living space."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Luxury Builder Floors"
+      },
+      {
+        "type": "paragraph",
+        "text": "The neighbourhood also has a range of high-end builder floors with modern amenities. These properties appeal to professionals and families who want modern amenities, comfort, luxury, and convenience."
+      }
+    ]
   }
 ]

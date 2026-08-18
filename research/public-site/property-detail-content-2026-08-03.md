@@ -139,6 +139,12 @@ editorial review. Known defects include:
   29,400 sq. m, 192-home, 3 BHK, 4 BHK, finish, amenity, security, and service claims.
   Its final detail heading incorrectly names DLF Park Place in Gurgaon; the bilingual
   pair preserves that source defect until the content owner supplies the intended text.
+- Vasant Vihar describes neighborhood demographics, culture, housing, and diplomatic
+  character rather than the offered apartment itself. Verify those broad claims, the
+  250–2000 sq. yd. plot range, all four nearby-place distances, and why the service-
+  apartment page labels its first feature group "Hotel Amenities." The production
+  Japanese page changed square yards to square metres; the local pair retains the
+  English source unit instead of carrying that mistranslation forward.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
