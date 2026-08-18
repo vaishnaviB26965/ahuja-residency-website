@@ -75,9 +75,9 @@ other non-translatable facts remain in one shared reconstruction snapshot. Displ
 property text lives in exact-shape `src/content/property-details/en.json` and
 `ja.json` pairs. The loader validates every paired array and editorial-block shape
 before combining localized text with those shared facts, so translated labels cannot
-silently attach to the wrong image, amenity, room, or location. During the incremental
-migration, an unpaired detail remains available only from its original English
-snapshot; requesting that property in Japanese returns no record rather than English.
+silently attach to the wrong image, amenity, room, or location. All 41 details must
+have both language records at startup, and runtime reads only the requested localized
+record; it never returns the reconstruction snapshot as a language fallback.
 
 The News listing and its nine retained articles share one paired
 `src/content/news-posts/` source. Titles, excerpts, article bodies, metadata, image

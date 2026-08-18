@@ -131,20 +131,14 @@ export function findProperty(
   slug: string,
   propertyType: PropertyType,
 ) {
-  const property = propertyBySlug.get(slug);
-
-  if (!property || property.propertyType !== propertyType) {
+  const localizedProperty = localizedPropertyBySlug.get(slug);
+  if (!localizedProperty) {
     return;
   }
 
-  const localizedProperty = localizedPropertyBySlug.get(slug);
-  if (localizedProperty) {
-    return getLocalizedContent(localizedProperty, locale);
-  }
+  const property = getLocalizedContent(localizedProperty, locale);
 
-  // The English reconstruction remains available while property translations
-  // are added incrementally. Japanese never reads from that English snapshot.
-  return locale === "en" ? property : undefined;
+  return property.propertyType === propertyType ? property : undefined;
 }
 
 export function getPropertyPath(property: PropertyContent) {
