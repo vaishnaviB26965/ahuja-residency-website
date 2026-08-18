@@ -175,7 +175,8 @@ content ownership, and booking-provider cooperation are confirmed.
   5 details stay unavailable until audited. AIR by Ahuja Residences brings the total
   to 37 of 41. AR Suites KLJ Square brings the total to 38 of 41; the remaining 3
   details stay unavailable until audited. Ahuja Residency Noida brings the total to
-  39 of 41; the remaining 2 details stay
+  39 of 41. AR Suites Fontana Bay brings the total to 40 of 41; the final detail
+  stays
   unavailable in Japanese until they pass the same topology and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.

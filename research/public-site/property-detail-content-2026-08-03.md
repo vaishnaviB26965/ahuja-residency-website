@@ -334,6 +334,14 @@ editorial review. Known defects include:
   that the distance was not provided. The first and fourth hero records show the same
   apartment view; four numeric alts are replaced after direct image review without
   changing the media relationships.
+- AR Suites Fontana Bay's metadata description ends with a duplicated, unspaced
+  search phrase. The page lists Deluxe and Suite rooms, while its body says only
+  Studio Rooms have kitchenettes and its FAQs instead describe 19 one-bedroom and
+  five two-bedroom suites. Verify the intended inventory and kitchen scope, both
+  one-adult room types paired with single and double beds, all 27 repeated amenity
+  rows, 17 nearby distances, and four reviews. Bund Garden appears twice with two
+  distances, and "Arboretium" is misspelled in the source place name. Four numeric
+  hero alts are replaced after direct image review.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
