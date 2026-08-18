@@ -97,7 +97,7 @@ Files, components, types, and message groups use plain guest-facing terms such a
 `src/i18n/public-routes.txt` freezes every retained public route identity and its
 indexing or redirect policy. `pnpm route:audit` derives the same inventory from the
 App Router and current property, Blog, and News sources; builds fail if the reviewed
-manifest drifts.
+manifest drifts or a guest page bypasses the shared locale-aware metadata contract.
 
 ## Local development
 

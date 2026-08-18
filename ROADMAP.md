@@ -190,7 +190,8 @@ content ownership, and booking-provider cooperation are confirmed.
   and Pune now use it too. Hotel and service-apartment listings, all nine city views,
   and all 41 property details now use the same canonical and Open Graph contract.
   Blog and News listings, Blog pagination, the noindex property search, and every
-  Blog and News detail use it as well.
+  Blog and News detail use it as well. The route audit now rejects any non-redirect
+  guest page that bypasses this shared metadata contract.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese

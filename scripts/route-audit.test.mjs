@@ -12,6 +12,7 @@ import {
   formatManifest,
   routePatternFromPageFile,
   sourceImplementsPolicy,
+  sourceUsesLocalizedMetadata,
   validateRoutes,
 } from "./route-audit.mjs";
 
@@ -72,6 +73,16 @@ test("verifies noindex and redirect source behavior", () => {
     true,
   );
   assert.equal(sourceImplementsPolicy("return null;", "redirect"), false);
+});
+
+test("requires the shared localized metadata contract", () => {
+  assert.equal(
+    sourceUsesLocalizedMetadata(
+      "return getLocalizedPageMetadata({ locale, metadata, path });",
+    ),
+    true,
+  );
+  assert.equal(sourceUsesLocalizedMetadata("return metadata;"), false);
 });
 
 test("rejects duplicates, prefixed paths, and changed noindex policy", () => {

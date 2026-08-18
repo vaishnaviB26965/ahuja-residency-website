@@ -62,6 +62,10 @@ export function sourceImplementsPolicy(source, policy) {
   return true;
 }
 
+export function sourceUsesLocalizedMetadata(source) {
+  return /\bgetLocalizedPageMetadata\s*\(/.test(source);
+}
+
 export function validateRoutes(routes) {
   const errors = [];
   const paths = new Set();
@@ -143,6 +147,30 @@ async function validateImplementedPolicies(routes) {
         `${route.path} does not implement its ${route.policy} route policy`,
       );
     }
+  }
+
+  return errors;
+}
+
+async function validateLocalizedMetadata() {
+  const errors = [];
+
+  for await (const pageFile of glob("**/page.tsx", { cwd: frontendRoot })) {
+    const routePattern = routePatternFromPageFile(pageFile);
+    if (redirectPaths.has(routePattern)) continue;
+
+    const source = await readFile(resolve(frontendRoot, pageFile), "utf8");
+    if (!sourceUsesLocalizedMetadata(source)) {
+      errors.push(`${routePattern} does not use localized page metadata`);
+    }
+  }
+
+  const propertyMetadataSource = await readFile(
+    resolve(frontendRoot, "_components/PropertyPage.tsx"),
+    "utf8",
+  );
+  if (!sourceUsesLocalizedMetadata(propertyMetadataSource)) {
+    errors.push("Property details do not use localized page metadata");
   }
 
   return errors;
@@ -290,6 +318,7 @@ async function main() {
   const errors = [
     ...validateRoutes(routes),
     ...(await validateImplementedPolicies(routes)),
+    ...(await validateLocalizedMetadata()),
   ];
   if (errors.length > 0) {
     throw new Error(errors.join("\n"));
