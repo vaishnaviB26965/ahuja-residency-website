@@ -151,6 +151,13 @@ editorial review. Known defects include:
   obtain full labels before launch. Verify the 3500 and 4500 sq. ft. unit claims, every
   amenity, golf-club view, Dwarka Expressway and rapid-metro access statements, and all
   seven nearby-place distances.
+- ONE49 encoded four surroundings categories as blank-distance place rows; the local
+  snapshot now models them as four named groups without changing their wording or
+  entries. Verify the 1.12-acre, 104-home, 3 BHK, 4 BHK, 19-floor, finish, amenity,
+  service, and nearby-place claims, plus why this service-apartment page labels an
+  intercom-only group "Hotel Amenities." Production exposes a Google Maps handoff,
+  while the reconstructed snapshot has no valid embeddable map URL; keep that visible
+  as unfinished parity work rather than using the production page as a fallback.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

@@ -82,6 +82,7 @@ const approvedInvariantTextValues = new Set([
   "HAYs AIR",
   "HAYs AIR by Ahuja Residences",
   "LimeProp Care",
+  "ONE49",
   "Yuhi Hospitality",
 ]);
 
@@ -108,6 +109,7 @@ const approvedJapaneseLatinTerms = [
   "Ahuja Residency Mayfield Garden",
   "Ahuja Residency SAGE",
   "78@Gokuldham",
+  "ONE49",
   "Ahuja Rentals",
   "Lime PropCare",
   "LimeProp Care",
