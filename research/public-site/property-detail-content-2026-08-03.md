@@ -224,6 +224,14 @@ editorial review. Known defects include:
   travel times. The source hero alt was the filename-like "desktop-banner"; the
   bilingual overlay replaces it with a descriptive alternative. The official M3M
   token is narrowly allowed in Japanese content rather than broadening residue rules.
+- Suncity Platinum Towers' metadata targets serviced apartments near Medanta Medicity
+  while the body places the property on MG Road and describes a residential project;
+  confirm the intended search promise. Its surroundings heading calls every listed
+  journey walking distance from Iffco Chowk, including a 15-minute airport journey.
+  Verify those seven travel times, the 5.57-acre, 6-tower, 21/23-floor, 258-unit,
+  3–4 BHK, 2,685–4,175 sq. ft., 22,000 sq. ft. clubhouse, ready-to-move, 100% backup
+  and parking, mobile-application, amenity, and safety claims. The source hero alt was
+  only "Platinum Tower"; the bilingual overlay provides a descriptive alternative.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
