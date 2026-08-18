@@ -117,6 +117,11 @@ editorial review. Known defects include:
   Its amenity groups repeat power backup; verify the 3–4 BHK and 2,900–6,000 sq. ft.
   ranges, Aravalli views, private elevator lobbies, spa, sports, rainwater harvesting,
   and all seven surrounding-place distances.
+- Shanti Niketan's captured SEO names Vasant Vihar while the page title and body name
+  Shanti Niketan. Confirm the canonical property identity before correcting either
+  language. Verify the government-development and resident-profile assertions, the
+  250–2000 sq. yd. plot range, the security and sustainability amenities, and all four
+  surrounding-place distances.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

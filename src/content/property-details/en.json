@@ -1011,5 +1011,123 @@
         "text": "Whether you’re seeking a serene retreat or a vibrant community, Mahindra Luminare caters to all your desires."
       }
     ]
+  },
+  {
+    "slug": "shanti-niketan",
+    "name": "Shanti Niketan -DELHI",
+    "city": "Delhi",
+    "seo": {
+      "title": "Apartments in Vasant Vihar South Delhi | Ahuja Residences",
+      "description": "Ahuja Residences in South Delhi, Vasant Vihar offers premium serviced apartments with modern amenities, spacious interiors, and a comfortable stay for both short and long-term guests."
+    },
+    "summary": "Located along the Rao Tularam Marg, Shanti Niketan is one of the posh localities in South New Delhi. Shanti Niketan is an exclusive housing colony that was developed by the central government for the housing needs of government officials. The colony is dominated by horizontal residential development, which consists of premium bungalows and builder floors. It lies next to South Moti Bagh, RK Puram Sector 8, 9, and 12, Anand Niketan, West End Colony, Chanakyapuri, and Vasant Vihar, and houses high-profile executives and industrialists. The region is highly prized real estate in the capital and very close to the embassy area of Shantipath.",
+    "heroImageAlts": [
+      "Shanti Niketan Delhi property image"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Intercom"
+        ]
+      },
+      {
+        "title": "Safety & Infrastructure",
+        "itemLabels": [
+          "CCTV camera security",
+          "Video Door Security",
+          "Gated Community",
+          "Vastu Compliant",
+          "Sewage Treatment Plant",
+          "Earthquake Resistant",
+          "Fire Fighting Systems",
+          "24x7 Security",
+          "Rainwater Harvesting"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "RO System",
+          "DTH Television",
+          "Property Staff Support",
+          "Intercom",
+          "Piped Gas",
+          "Solar Water Heating"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [
+      {
+        "heading": "What's nearby",
+        "items": [
+          {
+            "name": "Diplomatic Enclave / Embassy Area, Chanakyapuri",
+            "distance": "7 km"
+          },
+          {
+            "name": "Shopping, Entertainment and Retail",
+            "distance": "3.6 km"
+          },
+          {
+            "name": "Fortis Hospital",
+            "distance": "8.7 km"
+          },
+          {
+            "name": "Airport",
+            "distance": "8 km"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About Shanti Niketan-Delhi"
+      },
+      {
+        "type": "paragraph",
+        "text": "Located along the Rao Tularam Marg, Shanti Niketan is one of the posh localities in South New Delhi. Shanti Niketan is an exclusive housing colony that was developed by the central government for the housing needs of government officials. The colony is dominated by horizontal residential development, which consists of premium bungalows and builder floors. It lies next to South Moti Bagh, RK Puram Sector 8, 9, and 12, Anand Niketan, West End Colony, Chanakyapuri, and Vasant Vihar, and houses high-profile executives and industrialists. The region is highly prized real estate in the capital and very close to the embassy area of Shantipath."
+      },
+      {
+        "type": "paragraph",
+        "text": "The area is home to a diverse mix of families, expatriates, and high-income professionals. It attracts individuals from all walks of life, contributing to its lively and inclusive community.",
+        "lead": "Demographics"
+      },
+      {
+        "type": "paragraph",
+        "text": "Residents often engage in social activities and cultural events. The neighborhood RWA’s hosts several community initiatives.",
+        "lead": "Community Engagement"
+      },
+      {
+        "type": "paragraph",
+        "text": "Shanti Niketan has a modern yet culturally rich atmosphere. The presence of Embassies and international organizations adds a global touch to the local culture.",
+        "lead": "Local Culture"
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Housing And Real Estate In Shanti Niketan"
+      },
+      {
+        "type": "paragraph",
+        "text": "The area boasts a diverse range of properties, ranging from sprawling bungalows and independent homes to luxury builder floors with plot sizes ranging from 250 to 2000 sq yds"
+      },
+      {
+        "type": "paragraph",
+        "text": "Shanti Niketan is home to spacious independent houses, often featuring large gardens, private driveways, and ample parking space. These properties cater to affluent families, diplomats, and business executives looking for a private and serene living space.",
+        "lead": "Independent Homes and Bungalows"
+      },
+      {
+        "type": "paragraph",
+        "text": "The neighborhood also has a range of high-end builder floors with modern amenities. These properties appeal to professionals and families who want modern amenities, comfort, luxury, and convenience.",
+        "lead": "Luxury Builder Floors"
+      }
+    ]
   }
 ]
