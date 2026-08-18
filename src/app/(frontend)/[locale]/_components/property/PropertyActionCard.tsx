@@ -29,7 +29,11 @@ export function PropertyActionCard({
       className="lg:pt-10"
     >
       <div className="border-rule bg-surface overflow-hidden border shadow-[0_10px_35px_rgba(0,0,0,0.09)] lg:sticky lg:top-6">
-        <div aria-label={t("actions")} className="grid grid-cols-2">
+        <div
+          aria-label={t("actions")}
+          className="grid grid-cols-2"
+          role="group"
+        >
           {bookingEnabled ? (
             <ActionTab
               active={action === "booking"}

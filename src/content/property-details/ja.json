@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "ahuja-residences-gcr",
+    "name": "Ahuja Residences GCR",
+    "city": "グルグラム",
+    "seo": {
+      "title": "ガレリア・マーケット近くのホテル | Ahuja Residences グルガオン",
+      "description": "グルガオンのガレリア・マーケット近くに位置するAhuja Residencesで、主要拠点へ移動しやすい上質なアパートメントをお楽しみください。"
+    },
+    "summary": "竹林を抜けると、洗練されたインテリアと趣ある植栽が調和した、心安らぐ空間が広がります。ガレリア・マーケットからわずか2キロメートル、ゴルフコース・ロードとサンセット・ブルバードへも歩いてすぐの場所にあり、サイバー・ハブ、DLFオフィスタワー、グルグラムの主要ビジネス街へ便利にアクセスできるホテルです。",
+    "heroImageAlts": [
+      "Ahuja Residences GCRの施設画像1",
+      "Ahuja Residences GCRの施設画像2",
+      "Ahuja Residences GCRの施設画像3",
+      "Ahuja Residences GCRの施設画像4",
+      "Ahuja Residences GCRの施設画像5",
+      "Ahuja Residences GCRの施設画像6",
+      "Ahuja Residences GCRの施設画像7",
+      "Ahuja Residences GCRの施設画像8",
+      "Ahuja Residences GCRの施設画像9",
+      "Ahuja Residences GCRの施設画像10",
+      "Ahuja Residences GCRの施設画像11",
+      "Ahuja Residences GCRの施設画像12",
+      "Ahuja Residences GCRの施設画像13"
+    ],
+    "featureGroups": [
+      {
+        "title": "ホテルの設備・サービス",
+        "itemLabels": [
+          "緑豊かなパティオガーデン",
+          "レストラン",
+          "24時間・週7日の予備電源",
+          "ランドリーサービス",
+          "環境配慮型建築",
+          "会議室",
+          "ルームサービス",
+          "24時間の予備電源",
+          "毎日のハウスキーピング",
+          "専門研修を受けたスタッフ",
+          "防犯アラーム",
+          "館内キッチン",
+          "24時間・週7日稼働の防犯カメラ",
+          "トラベルデスク",
+          "客室内ダイニング",
+          "24時間・週7日の警備員",
+          "電子式セーフティボックス"
+        ]
+      }
+    ],
+    "roomTypes": [],
+    "surroundings": [
+      {
+        "heading": "最寄りのスポット",
+        "items": [
+          {
+            "name": "ガレリア・マーケット",
+            "distance": "2キロメートル"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "paragraph",
+        "text": "竹林を抜けると、洗練されたインテリアと趣ある植栽が調和した、心安らぐ空間が広がります。ガレリア・マーケットからわずか2キロメートル、ゴルフコース・ロードとサンセット・ブルバードへも歩いてすぐの場所にあり、サイバー・ハブ、DLFオフィスタワー、グルグラムの主要ビジネス街へ便利にアクセスできるホテルです。"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          {
+            "text": "上質な快適性、高速Wi-Fi、洗練された設備を備えた、エレガントなスーペリアルーム21室"
+          },
+          {
+            "text": "厳選したインド料理と各国料理を提供する、落ち着いた館内レストラン"
+          },
+          {
+            "text": "小規模な会議やパーティーに対応する、最大50名収容のミーティング・イベントスペース"
+          },
+          {
+            "text": "くつろぎの時間や少人数の集まりに適した、緑豊かなパティオガーデン。"
+          }
+        ]
+      }
+    ]
+  }
+]

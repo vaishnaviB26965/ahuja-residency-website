@@ -1,4 +1,5 @@
-import type { Locale } from "@/i18n/locales";
+import { isLocale } from "@/i18n/locales";
+import { notFound } from "next/navigation";
 import { getHomeContent } from "@/content/home";
 import { getPropertyListingsContent } from "@/content/property-listings";
 import { ContactCta } from "./_components/ContactCta";
@@ -12,11 +13,16 @@ import { HomeStayFeatures } from "./_components/home/HomeStayFeatures";
 import { HomeStayOverview } from "./_components/home/HomeStayOverview";
 
 type HomeProps = {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 };
 
 export default async function Home({ params }: HomeProps) {
   const { locale } = await params;
+
+  if (!isLocale(locale)) {
+    notFound();
+  }
+
   const content = getHomeContent(locale);
   const listingsContent = getPropertyListingsContent(locale);
 

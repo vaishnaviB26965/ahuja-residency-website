@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import type { Locale } from "@/i18n/locales";
+import { getPathname } from "@/i18n/navigation";
 import {
   findProperty,
   getPropertyPath,
@@ -13,19 +15,21 @@ import { PropertyDetailContent } from "./property/PropertyDetailContent";
 import { PropertyHero } from "./property/PropertyHero";
 
 export function getPropertyMetadata(
+  locale: Locale,
   slug: string,
   propertyType: PropertyType,
 ): Metadata {
-  const property = findProperty(slug, propertyType);
+  const property = findProperty(locale, slug, propertyType);
 
   if (!property) {
-    return {
-      title: "Property not found | Ahuja Residences",
-    };
+    return {};
   }
 
   const description = property.seo.description || property.summary;
-  const path = getPropertyPath(property);
+  const path = getPathname({
+    href: getPropertyPath(property),
+    locale,
+  });
 
   return {
     alternates: { canonical: path },
@@ -42,21 +46,23 @@ export function getPropertyMetadata(
 }
 
 export async function PropertyPage({
+  locale,
   slug,
   propertyType,
 }: {
+  locale: Locale;
   slug: string;
   propertyType: PropertyType;
 }) {
-  const property = findProperty(slug, propertyType);
+  const property = findProperty(locale, slug, propertyType);
 
   if (!property) {
     notFound();
   }
 
   const [messages, t] = await Promise.all([
-    getMessages(),
-    getTranslations("propertyTemplate"),
+    getMessages({ locale }),
+    getTranslations({ locale, namespace: "propertyTemplate" }),
   ]);
 
   return (

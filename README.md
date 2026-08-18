@@ -61,6 +61,15 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
+Property-detail URLs, media, map/review destinations, provider modes, ratings, and
+other non-translatable facts remain in one shared reconstruction snapshot. Displayed
+property text lives in exact-shape `src/content/property-details/en.json` and
+`ja.json` pairs. The loader validates every paired array and editorial-block shape
+before combining localized text with those shared facts, so translated labels cannot
+silently attach to the wrong image, amenity, room, or location. During the incremental
+migration, an unpaired detail remains available only from its original English
+snapshot; requesting that property in Japanese returns no record rather than English.
+
 The News listing and its nine retained articles share one paired
 `src/content/news-posts/` source. Titles, excerpts, article bodies, metadata, image
 alt text, share labels, related-post controls, and dates are locale-aware; slugs,

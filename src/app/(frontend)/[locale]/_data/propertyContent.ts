@@ -1,3 +1,16 @@
+import {
+  getPropertyDetailsContent,
+  propertyDetailsContentSlugs,
+  type PropertyDetailBlock,
+  type PropertyDetailText,
+} from "@/content/property-details";
+import type { Locale } from "@/i18n/locales";
+import {
+  getLocalizedContent,
+  type LocalizedContent,
+} from "@/i18n/localized-content";
+
+import { localizeProperty } from "./localizeProperty";
 import snapshot from "./property-content.generated.json";
 
 export type PropertyType = "hotel" | "service-apartment";
@@ -7,23 +20,7 @@ export type PropertyImage = {
   url: string;
 };
 
-type PropertyDetailText = {
-  lead?: string;
-  text: string;
-};
-
-export type PropertyDetailBlock =
-  | {
-      level: 3 | 4;
-      text: string;
-      type: "heading";
-    }
-  | ({ type: "paragraph" } & PropertyDetailText)
-  | {
-      items: PropertyDetailText[];
-      ordered: boolean;
-      type: "list";
-    };
+export type { PropertyDetailBlock };
 
 export type PropertyContent = {
   actionMode: "booking" | "enquiry";
@@ -98,11 +95,56 @@ const propertySnapshot: PropertyContentSnapshot = {
 
 export const properties = propertySnapshot.properties;
 
-export function findProperty(slug: string, propertyType: PropertyType) {
-  return properties.find(
-    (property) =>
-      property.slug === slug && property.propertyType === propertyType,
-  );
+const propertyBySlug = new Map(
+  properties.map((property) => [property.slug, property]),
+);
+
+if (propertyBySlug.size !== properties.length) {
+  throw new Error("Property slugs must be unique");
+}
+
+const localizedPropertyBySlug = new Map<
+  string,
+  LocalizedContent<PropertyContent>
+>(
+  propertyDetailsContentSlugs.map((slug) => {
+    const property = propertyBySlug.get(slug);
+    const englishContent = getPropertyDetailsContent("en", slug);
+    const japaneseContent = getPropertyDetailsContent("ja", slug);
+
+    if (!property || !englishContent || !japaneseContent) {
+      throw new Error(`Complete property details are missing for ${slug}`);
+    }
+
+    return [
+      slug,
+      {
+        en: localizeProperty(property, englishContent),
+        ja: localizeProperty(property, japaneseContent),
+      },
+    ];
+  }),
+);
+
+export function findProperty(
+  locale: Locale,
+  slug: string,
+  propertyType: PropertyType,
+) {
+  const property = propertyBySlug.get(slug);
+
+  if (!property || property.propertyType !== propertyType) {
+    return;
+  }
+
+  const localizedProperty = localizedPropertyBySlug.get(slug);
+  if (localizedProperty) {
+    return getLocalizedContent(localizedProperty, locale);
+  }
+
+  // The English reconstruction remains available while property translations
+  // are added incrementally. Japanese never reads from that English snapshot.
+  return locale === "en" ? property : undefined;
 }
 
 export function getPropertyPath(property: PropertyContent) {

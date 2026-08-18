@@ -161,6 +161,9 @@ content ownership, and booking-provider cooperation are confirmed.
   paginated listing routes, and homepage Blog cards also share audited paired
   previews. All forty-nine Blog detail routes now have complete paired content; no
   Blog article body remains gated by a missing language pair.
+  Ahuja Residences GCR is the first of 41 property-detail routes with an audited
+  text pair and locale-aware metadata; the remaining 40 details stay unavailable in
+  Japanese until they pass the same topology and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese

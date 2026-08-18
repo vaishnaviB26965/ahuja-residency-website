@@ -26,7 +26,7 @@ export async function generateMetadata({
 
   return city
     ? getPropertyListingsContent(locale).hotels.cityMetadata[city]
-    : getPropertyMetadata(slug, "hotel");
+    : getPropertyMetadata(locale, slug, "hotel");
 }
 
 export default async function HotelPage({
@@ -40,6 +40,6 @@ export default async function HotelPage({
   return city ? (
     <HotelListings activeCity={city} locale={locale} />
   ) : (
-    <PropertyPage slug={slug} propertyType="hotel" />
+    <PropertyPage locale={locale} slug={slug} propertyType="hotel" />
   );
 }

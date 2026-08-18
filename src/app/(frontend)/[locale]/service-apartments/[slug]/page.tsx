@@ -26,7 +26,7 @@ export async function generateMetadata({
 
   return city
     ? getPropertyListingsContent(locale).serviceApartments.cityMetadata[city]
-    : getPropertyMetadata(slug, "service-apartment");
+    : getPropertyMetadata(locale, slug, "service-apartment");
 }
 
 export default async function ServiceApartmentPage({
@@ -40,6 +40,10 @@ export default async function ServiceApartmentPage({
   return city ? (
     <ServiceApartmentListings activeCity={city} locale={locale} />
   ) : (
-    <PropertyPage slug={slug} propertyType="service-apartment" />
+    <PropertyPage
+      locale={locale}
+      slug={slug}
+      propertyType="service-apartment"
+    />
   );
 }
