@@ -240,6 +240,12 @@ editorial review. Known defects include:
   oriented and mention rooms, chefs, DLF Square, and Cyber Hub without clearly tying
   the reviews to this serviced apartment; confirm every attribution before launch.
   The filename-like "Copy of DSC01254" hero alt is replaced by a descriptive pair.
+- Belgravia alternates among "Belgravia Central Park II," "Central Park Resort
+  Belgravia," and "Central Park Resort Belgravia Residences"; confirm the approved
+  public property name. Verify its ready-to-move, 3 BHK, Sector 48, 16-tower,
+  17-floor, 840-unit, 50-acre, climate-control, Golf Course Road, amenity, and all 12
+  nearby-distance claims. The numeric filename used as its hero alt is replaced by a
+  descriptive bilingual alternative without changing the image relationship.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.
