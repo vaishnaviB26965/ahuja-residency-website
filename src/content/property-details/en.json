@@ -4425,5 +4425,225 @@
         "text": "You’ll love how close it is to hotspots like the Delhi High Court and Pragati Maidan – perfect for those who want to be right in the middle of the action! With its combination of prime location, exquisite design, and dedicated service, Ahuja Residences SUNDER NAGAR New Delhi ensures a memorable and luxurious stay in the capital city of India. Whether you are here for work or leisure, expect nothing but the best in hospitality and comfort."
       }
     ]
+  },
+  {
+    "slug": "ahuja-residency-sage",
+    "name": "Ahuja Residency – SAGE – Delhi",
+    "city": "Delhi",
+    "seo": {
+      "title": "Guest House Near Saket Malls | Ahuja Residences Saket",
+      "description": "Enjoy house accommodations, convenient access to shopping and entertainment venues at Ahuja Residences, which is close to Saket malls."
+    },
+    "summary": "Welcome to Ahuja Residences SAGE , where premium comfort meets peaceful living in the heart of South Delhi. Tucked away in a serene, park-facing location, this boutique property offers a relaxed and refined stay perfect for long-term guests, corporate travelers, and families alike.",
+    "heroImageAlts": [
+      "Ahuja Residency SAGE guest room with tufted bed",
+      "Ahuja Residency SAGE open restaurant",
+      "Ahuja Residency SAGE marble bathroom with bathtub",
+      "Ahuja Residency SAGE guest room tea and coffee setup",
+      "Ahuja Residency SAGE guest room entrance",
+      "Ahuja Residency SAGE bathroom vanity",
+      "Ahuja Residency SAGE restaurant seating",
+      "Ahuja Residency SAGE dining tables",
+      "Ahuja Residency SAGE buffet counter",
+      "Ahuja Residency SAGE decorative mirror",
+      "Ahuja Residency SAGE lobby staircase",
+      "Ahuja Residency SAGE suite with sitting area",
+      "Ahuja Residency SAGE guest room with sitting area"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Restaurant",
+          "24/7 Power Backup",
+          "Fitness Centre",
+          "Banquet Hall",
+          "AQI Index",
+          "Laundry Service",
+          "Green Building",
+          "Meeting Room",
+          "24 hrs power backup",
+          "Air Conditioner",
+          "Daily Housekeeping",
+          "Professional & Trained Staff",
+          "24/7 Hot/Cold Water",
+          "kitchen",
+          "In-house kitchen",
+          "Dining Area",
+          "Intercom",
+          "24*7 operational cctv cameras",
+          "Doctor on Call",
+          "High Speed Wi-Fi",
+          "Travel desk facility",
+          "In Room Dining",
+          "Conference Room",
+          "24*7 security guard",
+          "Electronic Safes"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "Air Conditioner",
+          "24/7 Hot/Cold Water",
+          "kitchen",
+          "Dining Area",
+          "Intercom",
+          "Wake-Up Service",
+          "In-room tea/coffee maker",
+          "High Speed Wi-Fi"
+        ]
+      }
+    ],
+    "roomTypes": [
+      {
+        "name": "Deluxe Room",
+        "description": "1 Adult with Room Size: 238 Sq.Ft | 22 Sq.Mt",
+        "features": [
+          "Single Bed",
+          "Double Bed"
+        ],
+        "imageAlts": [
+          "Sage Deluxe room-1",
+          "Sage Deluxe room-2",
+          "Sage Deluxe room-3"
+        ]
+      },
+      {
+        "name": "Superior Room",
+        "description": "1 Adult with Room Size: 268 Sq.Ft | 24 Sq.Mt",
+        "features": [
+          "Single Bed",
+          "Double Bed"
+        ],
+        "imageAlts": [
+          "Sage Superior room-1",
+          "Sage Superior room-2",
+          "Sage Superior room-3"
+        ]
+      },
+      {
+        "name": "Premium Room",
+        "description": "1 Adult with Room Size: 344 Sq.Ft | 31 Sq.Mt",
+        "features": [
+          "Single Bed",
+          "Double Bed"
+        ],
+        "imageAlts": [
+          "Sage Premium-room-3",
+          "Sage Premium-room-2",
+          "Sage Premium-room-1"
+        ]
+      }
+    ],
+    "surroundings": [
+      {
+        "heading": "What's nearby",
+        "items": [
+          {
+            "name": "Hauz Khas Village",
+            "distance": "1.9 km"
+          },
+          {
+            "name": "Jahaz Mahal",
+            "distance": "3.1 km"
+          },
+          {
+            "name": "Ambience Mall Vasant Kunj",
+            "distance": "4.7 km"
+          }
+        ]
+      },
+      {
+        "heading": "Top attractions",
+        "items": [
+          {
+            "name": "Tughlaqabad Fort",
+            "distance": "6 km"
+          },
+          {
+            "name": "National Rail Museum",
+            "distance": "6.3 km"
+          },
+          {
+            "name": "Tomb of Safdar Jang",
+            "distance": "6.4 km"
+          },
+          {
+            "name": "Nizamuddin Dargah",
+            "distance": "7.6 km"
+          },
+          {
+            "name": "Humayun's Tomb",
+            "distance": "8.3 km"
+          }
+        ]
+      },
+      {
+        "heading": "Public Transport",
+        "items": [
+          {
+            "name": "Malviya Nagar Metro Station",
+            "distance": "850 Meter"
+          },
+          {
+            "name": "Saket Metro Station",
+            "distance": "2 km"
+          },
+          {
+            "name": "Hauz Khas Metro Station",
+            "distance": "3 km"
+          },
+          {
+            "name": "Indira Gandhi International Airport",
+            "distance": "13 km"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [],
+    "testimonialQuotes": [],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About Ahuja Residences SAGE"
+      },
+      {
+        "type": "paragraph",
+        "text": "Welcome to Ahuja Residences SAGE , where premium comfort meets peaceful living in the heart of South Delhi. Tucked away in a serene, park-facing location, this boutique property offers a relaxed and refined stay perfect for long-term guests, corporate travelers, and families alike."
+      },
+      {
+        "type": "paragraph",
+        "text": "Just a short drive from famous landmarks, Ahuja Residences SAGE offers easy accessibility with the charm of a quiet neighborhood. Whether you’re here for work, recovery, or simply a peaceful getaway, our personalized service and home-like facilities ensure a memorable experience."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "A Tranquil Retreat in South Delhi"
+      },
+      {
+        "type": "paragraph",
+        "text": "SAGE is a peaceful urban retreat, ideal for extended stays and restful stopovers. Our rooms are thoughtfully designed to provide privacy, natural light, and convenience."
+      },
+      {
+        "type": "paragraph",
+        "text": "With access to nearby hospitals, business hubs, and shopping districts, our location offers the best of both worlds: close connectivity and a calming environment. Whether you’re attending appointments, traveling for business, or simply taking a break, Ahuja Residences SAGE provides everything you need for a comfortable stay."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Thoughtful Living, Every Step of the Way at Ahuja Residences SAGE"
+      },
+      {
+        "type": "paragraph",
+        "text": "From the moment you arrive, our professional team ensures your stay is smooth, safe, and satisfying. With daily housekeeping, in-room dining, and a dedicated travel desk, we take care of the details so you can focus on what matters."
+      },
+      {
+        "type": "paragraph",
+        "text": "Come, relax in our open restaurant, or simply unwind in our fully-equipped residential apartments at SAGE."
+      }
+    ]
   }
 ]

@@ -260,6 +260,11 @@ editorial review. Known defects include:
   beds, and verify the sustainability claim for solar water heaters. The four numeric
   hero alts are replaced after direct image review with descriptions of the garden,
   terrace dining area, guest room, and reception.
+- Ahuja Residency SAGE lists an air-quality index without a value and calls itself a
+  green building without supporting detail; define and substantiate both claims.
+  Verify its three one-adult room sizes despite the single-and-double-bed labels, all
+  33 repeated amenity rows, nine detail statements, and 12 nearby distances. Its 13
+  camera-filename hero alts are replaced with descriptions after direct image review.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

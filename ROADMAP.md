@@ -168,9 +168,9 @@ content ownership, and booking-provider cooperation are confirmed.
   Vasant Vihar, DLF Crest, ONE49, The Room at Central Park II, Hines Elevate, Emaar MGF
   The Villas, The Crest Velachery, DLF Primus, La-Lagune, Castle Rock, The Metrozone,
   Ireo Grand Arch, M3M Golf Estate, Suncity Platinum Towers, Emaar Digi Home,
-  Belgravia Central Park II, DLF Park Place, and Ahuja Residency Sunder Nagar bring
-  the total to 30 of 41; the remaining 11 details stay unavailable in Japanese until
-  they pass the same topology and completeness gate.
+  Belgravia Central Park II, DLF Park Place, Ahuja Residency Sunder Nagar, and Ahuja
+  Residency SAGE bring the total to 31 of 41; the remaining 10 details stay
+  unavailable in Japanese until they pass the same topology and completeness gate.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese
