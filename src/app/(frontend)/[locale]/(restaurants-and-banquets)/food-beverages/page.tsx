@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getFoodBeveragesContent } from "@/content/food-beverages";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { CenteredIntroSection } from "../_components/CenteredIntroSection";
 import { DiningContact } from "../_components/DiningContact";
 import {
@@ -104,7 +105,11 @@ export async function generateMetadata({
 }: FoodBeveragesPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getFoodBeveragesContent(locale).metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getFoodBeveragesContent(locale).metadata,
+    path: "/food-beverages/",
+  });
 }
 
 export default async function FoodBeveragesPage({

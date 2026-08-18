@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getEventLocationsContent } from "@/content/event-locations";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { EventLocationPage } from "../_components/EventLocationPage";
 
 type NewDelhiPageProps = {
@@ -12,7 +13,11 @@ export async function generateMetadata({
 }: NewDelhiPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getEventLocationsContent(locale).locations.newDelhi.metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getEventLocationsContent(locale).locations.newDelhi.metadata,
+    path: "/new-delhi/",
+  });
 }
 
 export default async function NewDelhiPage({ params }: NewDelhiPageProps) {

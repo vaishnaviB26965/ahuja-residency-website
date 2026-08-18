@@ -4,6 +4,7 @@ import {
   type RestaurantsBanquetContent,
 } from "@/content/restaurants-banquet";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { DiningContact } from "../_components/DiningContact";
 import {
   FeatureSections,
@@ -141,7 +142,11 @@ export async function generateMetadata({
 }: RestaurantsBanquetPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getRestaurantsBanquetContent(locale).metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getRestaurantsBanquetContent(locale).metadata,
+    path: "/restaurants-banquet/",
+  });
 }
 
 export default async function RestaurantsBanquetsPage({

@@ -6,6 +6,7 @@ import {
 } from "@/content/partner";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ProfileCard } from "../../about-us/_components/ProfileCard";
 import { ContactCta } from "../../_components/ContactCta";
 import { primaryLinkClassName } from "../../_components/linkStyles";
@@ -30,7 +31,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const { metadata } = getPartnerContent(locale);
 
-  return metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata,
+    path: "/partner-with-us/",
+  });
 }
 
 export default async function PartnerWithUsPage({

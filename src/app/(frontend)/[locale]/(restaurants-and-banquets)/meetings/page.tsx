@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import { getMeetingsContent } from "@/content/meetings";
 import { getVenueCapacityContent } from "@/content/venue-capacity";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { CapacityTable } from "../_components/CapacityTable";
 import { DiningContact } from "../_components/DiningContact";
 import {
@@ -123,7 +124,11 @@ export async function generateMetadata({
 }: MeetingsPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getMeetingsContent(locale).metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getMeetingsContent(locale).metadata,
+    path: "/meetings/",
+  });
 }
 
 export default async function MeetingsPage({ params }: MeetingsPageProps) {

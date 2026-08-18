@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getEventLocationsContent } from "@/content/event-locations";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { EventLocationPage } from "../_components/EventLocationPage";
 
 type GurugramPageProps = {
@@ -14,7 +15,11 @@ export async function generateMetadata({
 }: GurugramPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getEventLocationsContent(locale).locations.gurugram.metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getEventLocationsContent(locale).locations.gurugram.metadata,
+    path: "/gurugram/",
+  });
 }
 
 export default async function GurugramPage({ params }: GurugramPageProps) {

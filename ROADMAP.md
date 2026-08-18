@@ -185,6 +185,10 @@ content ownership, and booking-provider cooperation are confirmed.
   same metadata helper before the gate is opened.
   About, Contact, FAQs, Gallery, Testimonials, the Whistleblower Policy, Thank You,
   and Booking Confirmation now use that contract.
+  Managed Housing, Partner With Us, Hospitality Services, Asagao, Café Breeze,
+  Food & Beverages, Meetings, Banquets, Restaurants & Banquets, Gurugram, New Delhi,
+  and Pune now use it too. Final visual verification must resolve the fixed-width
+  Restaurants & Banquets video overflow observed at a 1280 px viewport.
   The Careers route is a language-neutral external handoff with no local copy;
   the remaining route inventory must meet the same gate before `/ja/` is exposed.
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese

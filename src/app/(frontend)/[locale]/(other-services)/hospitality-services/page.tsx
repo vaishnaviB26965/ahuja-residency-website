@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { getHospitalityServicesContent } from "@/content/hospitality-services";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../../_components/ContactCta";
 import { ServiceFeature } from "../_components/ServiceFeature";
 import { ServiceHero } from "../_components/ServiceHero";
@@ -28,7 +29,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const { metadata } = getHospitalityServicesContent(locale);
 
-  return metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata,
+    path: "/hospitality-services/",
+  });
 }
 
 export default async function HospitalityServicesPage({

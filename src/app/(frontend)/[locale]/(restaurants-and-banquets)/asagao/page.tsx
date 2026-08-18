@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAsagaoContent } from "@/content/asagao";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { CenteredIntroSection } from "../_components/CenteredIntroSection";
 import { DiningContact } from "../_components/DiningContact";
 import { FactsGrid } from "../_components/FactsGrid";
@@ -24,7 +25,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const { metadata } = getAsagaoContent(locale);
 
-  return metadata;
+  return getLocalizedPageMetadata({ locale, metadata, path: "/asagao/" });
 }
 
 export default async function AsagaoPage({ params }: AsagaoPageProps) {

@@ -4,6 +4,7 @@ import {
   type CafeBreezeContent,
 } from "@/content/cafe-breeze";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { CenteredIntroSection } from "../_components/CenteredIntroSection";
 import { DiningContact } from "../_components/DiningContact";
 import {
@@ -95,7 +96,11 @@ export async function generateMetadata({
 }: CafeBreezePageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getCafeBreezeContent(locale).metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getCafeBreezeContent(locale).metadata,
+    path: "/cafe-breeze/",
+  });
 }
 
 export default async function CafeBreezePage({
