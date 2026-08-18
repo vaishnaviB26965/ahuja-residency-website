@@ -39,7 +39,7 @@ export default async function TestimonialsPage({
         titleClassName="text-[3.125rem] leading-none"
       />
       <section aria-labelledby="testimonials-title" className="px-5 py-[15px] sm:px-8 lg:px-[50px] lg:py-[60px]">
-        <div className="mx-auto grid max-w-[1340px] gap-5 lg:grid-cols-[2fr_1fr] lg:items-start xl:grid-cols-[864px_433px]">
+        <div className="mx-auto grid max-w-[1340px] gap-5 lg:grid-cols-[2fr_1fr] lg:items-start min-[1440px]:grid-cols-[864px_433px]">
           <div className="lg:pt-2.5">
             <div className="lg:px-12">
               <SectionHeading
