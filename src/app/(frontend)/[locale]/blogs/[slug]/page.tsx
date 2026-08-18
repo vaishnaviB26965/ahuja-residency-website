@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PostContent } from "../_components/PostContent";
 import {
   blogArticleSlugs,
@@ -30,15 +31,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const t = await getTranslations({ locale, namespace: "blog" });
 
-  return {
-    title: post.seoTitle || t("articleTitle", { title: post.title }),
-    description: post.seoDescription || post.excerpt,
-    openGraph: {
-      images: [{ alt: post.imageAlt || post.title, url: post.image }],
-      title: post.seoTitle || post.title,
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: {
       description: post.seoDescription || post.excerpt,
+      openGraph: {
+        description: post.seoDescription || post.excerpt,
+        images: [{ alt: post.imageAlt || post.title, url: post.image }],
+        title: post.seoTitle || post.title,
+      },
+      title: post.seoTitle || t("articleTitle", { title: post.title }),
     },
-  };
+    path: `/blogs/${slug}/`,
+  });
 }
 
 export default async function PostPage({ params }: Props) {

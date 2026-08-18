@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getBlogPageContent } from "@/content/blog-page";
 import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PageHero } from "../../../_components/PageHero";
 import { BlogListings } from "../../_components/BlogListings";
 import { BLOG_PAGE_COUNT } from "../../data";
@@ -20,10 +21,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = Number(pageParam);
   const t = await getTranslations({ locale, namespace: "blog" });
 
-  return {
-    title: t("pageTitle", { page }),
-    description: t("pageDescription", { page }),
-  };
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: {
+      description: t("pageDescription", { page }),
+      title: t("pageTitle", { page }),
+    },
+    path: `/blogs/page/${page}/`,
+  });
 }
 
 export default async function PaginatedBlogsPage({ params }: Props) {

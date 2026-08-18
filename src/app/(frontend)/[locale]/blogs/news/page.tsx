@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { getNewsContent } from "@/content/news-posts";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PageHero } from "../../_components/PageHero";
 import { getNewsPosts } from "./data";
 
@@ -16,7 +17,11 @@ export async function generateMetadata({
 }: NewsPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getNewsContent(locale).page.metadata;
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getNewsContent(locale).page.metadata,
+    path: "/blogs/news/",
+  });
 }
 
 export default async function NewsPage({ params }: NewsPageProps) {

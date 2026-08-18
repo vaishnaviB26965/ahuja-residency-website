@@ -7,6 +7,7 @@ import {
 import { getPropertySearchContent } from "@/content/property-search";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PropertyListingCard } from "../../_components/PropertyListings";
 import {
   getPropertySearchResults,
@@ -23,10 +24,14 @@ export async function generateMetadata({
 }: SearchPageProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return {
-    ...getPropertySearchContent(locale).metadata,
-    robots: { follow: false, index: false },
-  };
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: {
+      ...getPropertySearchContent(locale).metadata,
+      robots: { follow: false, index: false },
+    },
+    path: "/blogs/search-listing/",
+  });
 }
 
 export default async function SearchPage({
