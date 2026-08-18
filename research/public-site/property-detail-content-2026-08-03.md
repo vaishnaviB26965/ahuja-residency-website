@@ -253,6 +253,13 @@ editorial review. Known defects include:
   hotel-oriented set attached to Emaar Digi Home and mention rooms, chefs, DLF Square,
   and Cyber Hub without clearly identifying Park Place; verify every attribution.
   The source hero alt "Copy of 45" is replaced by a descriptive bilingual alternative.
+- Ahuja Residency Sunder Nagar lists four room sizes, 28 amenity rows with repeated
+  power and hot-water concepts, 23 nearby distances, four broad Delhi-NCR FAQs, and
+  five testimonials; verify each value and attribution. In particular, confirm why
+  every room type is described for one adult while listing both single and double
+  beds, and verify the sustainability claim for solar water heaters. The four numeric
+  hero alts are replaced after direct image review with descriptions of the garden,
+  terrace dining area, guest room, and reception.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

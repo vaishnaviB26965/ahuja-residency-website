@@ -4134,5 +4134,296 @@
         "text": "By choosing a serviced apartment at DLF Park Place Gurugram through Ahuja Residences, you will enjoy the benefits of world-class amenities, contemporary design, and unmatched hospitality, ensuring you feel right at home from the moment you arrive."
       }
     ]
+  },
+  {
+    "slug": "ahuja-residency-sunder-nagar",
+    "name": "Ahuja Residency SUNDER NAGAR – Delhi",
+    "city": "Delhi",
+    "seo": {
+      "title": "Ahuja Residency Sunder Nagar | Hotels in Sunder Nagar Delhi",
+      "description": "Discover a peaceful stay at Ahuja Residency Sunder Nagar, located near Delhi High Court, Pragati Maidan, and cultural landmarks in the heart of New Delhi."
+    },
+    "summary": "Nestled in the vibrant heart of Delhi, Ahuja Residences SUNDER NAGAR New Delhi offers a premium boutique hotel experience, ideal for both business travelers and leisure tourists seeking comfort and luxury.",
+    "heroImageAlts": [
+      "Ahuja Residency Sunder Nagar garden",
+      "Ahuja Residency Sunder Nagar terrace dining area",
+      "Ahuja Residency Sunder Nagar guest room",
+      "Ahuja Residency Sunder Nagar reception"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Restaurant",
+          "24/7 Power Backup",
+          "Fitness Centre",
+          "Garden",
+          "Laundry Service",
+          "Meeting Room",
+          "24 hrs power backup",
+          "Air Conditioner",
+          "Daily Housekeeping",
+          "Professional & Trained Staff",
+          "24/7 Hot/Cold Water",
+          "kitchen",
+          "In-house kitchen",
+          "Dining Area",
+          "Intercom",
+          "Doctor on Call",
+          "High Speed Wi-Fi",
+          "Travel desk facility",
+          "In Room Dining",
+          "24*7 security guard",
+          "Electronic Safes"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": [
+          "Air Conditioner",
+          "24/7 Hot/Cold Water",
+          "kitchen",
+          "Dining Area",
+          "Intercom",
+          "In-room tea/coffee maker",
+          "High Speed Wi-Fi"
+        ]
+      }
+    ],
+    "roomTypes": [
+      {
+        "name": "Deluxe Room",
+        "description": "1 Adult with Room Size: 104 Sq.Ft | 9 Sq.Mt",
+        "features": [
+          "Single Bed",
+          "Double Bed"
+        ],
+        "imageAlts": [
+          "Sunder Nagar Deluxe-room-3",
+          "Sunder Nagar Deluxe-room-2",
+          "Sunder Nagar Deluxe-room-1"
+        ]
+      },
+      {
+        "name": "Maharani Suite",
+        "description": "1 Adult with Room Size: 374 Sq.Ft | 34 Sq.Mt",
+        "features": [
+          "Single Bed",
+          "Double Bed"
+        ],
+        "imageAlts": [
+          "Sunder Nagar Maharani room-1",
+          "Sunder Nagar Maharani room-2",
+          "Sunder Nagar Maharani room-3"
+        ]
+      },
+      {
+        "name": "Premium Room",
+        "description": "1 Adult with Room Size: 150 Sq.Ft | 13 Sq.Mt",
+        "features": [
+          "Single Bed",
+          "Double Bed"
+        ],
+        "imageAlts": [
+          "Sunder Nagar Premium room-1",
+          "Sunder Nagar Premium room-2",
+          "Sunder Nagar Premium room-3"
+        ]
+      },
+      {
+        "name": "Executive Suite",
+        "description": "1 Adult with Room Size: 220 Sq.Ft | 20 Sq.Mt",
+        "features": [
+          "Single Bed",
+          "Double Bed"
+        ],
+        "imageAlts": [
+          "Sunder Nagar Executive-room-3",
+          "Sunder Nagar Executive-room-2",
+          "Sunder Nagar Executive-room-1"
+        ]
+      }
+    ],
+    "surroundings": [
+      {
+        "heading": "Top Attractions",
+        "items": [
+          {
+            "name": "Humayun's Tomb",
+            "distance": "1.8 km"
+          },
+          {
+            "name": "India Gate",
+            "distance": "2.2 km"
+          },
+          {
+            "name": "Lodhi Gardens",
+            "distance": "3.4 km"
+          },
+          {
+            "name": "National Museum, Delhi",
+            "distance": "3.7 km"
+          },
+          {
+            "name": "Gandhi Smriti",
+            "distance": "3.8 km"
+          },
+          {
+            "name": "National Gandhi Museum",
+            "distance": "4.6 km"
+          },
+          {
+            "name": "Red Fort",
+            "distance": "6 km"
+          }
+        ]
+      },
+      {
+        "heading": "What's Nearby",
+        "items": [
+          {
+            "name": "Sunder Nagar Market Park",
+            "distance": "100 m"
+          },
+          {
+            "name": "Sunder Nursery",
+            "distance": "100 m"
+          },
+          {
+            "name": "Park-Sunder Nagar",
+            "distance": "350 m"
+          },
+          {
+            "name": "Delhi Zoo",
+            "distance": "400 m"
+          },
+          {
+            "name": "Park-D. P. School",
+            "distance": "550 m"
+          },
+          {
+            "name": "N. D. M. C Park, Delhi High Court",
+            "distance": "1 km"
+          },
+          {
+            "name": "Purana Qila (old fort)",
+            "distance": "1 km"
+          },
+          {
+            "name": "Park-Lodhi Road",
+            "distance": "1.3 km"
+          },
+          {
+            "name": "Pandara Road Park",
+            "distance": "1.6 km"
+          },
+          {
+            "name": "Pandara Rd",
+            "distance": "1.6 km"
+          }
+        ]
+      },
+      {
+        "heading": "Public Transport",
+        "items": [
+          {
+            "name": "MetroKhan Market",
+            "distance": "1.9 km"
+          },
+          {
+            "name": "TrainPragati Maidan",
+            "distance": "3.8 km"
+          },
+          {
+            "name": "MetroJawaharlal Nehru Stadium",
+            "distance": "2.2 km"
+          },
+          {
+            "name": "TrainHazrat Nizammudin Railway Station",
+            "distance": "2.5 km"
+          }
+        ]
+      },
+      {
+        "heading": "Closest Airports",
+        "items": [
+          {
+            "name": "Delhi International Airport",
+            "distance": "20 km"
+          },
+          {
+            "name": "Hindon Airport",
+            "distance": "20 km"
+          }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [
+      {
+        "question": "What are the best luxury boutique hotels in delhi ncr?",
+        "answer": "Ahuja Residences offers some of the best luxury boutique hotels in Delhi NCR , including properties like Ahuja Residency Sunder Nagar and AIR By Ahuja Residences. These hotels provide personalized services, elegant accommodations, and modern amenities, ensuring a memorable stay for guests seeking boutique hotels in Delhi NCR."
+      },
+      {
+        "question": "Do boutique hotels in Delhi NCR have meeting and conference rooms?",
+        "answer": "Yes, boutique hotels in Delhi NCR , such as Ahuja Residences, feature well-equipped meeting and conference rooms. These spaces are designed to accommodate corporate meetings, seminars, and training sessions, providing modern amenities and a professional ambiance."
+      },
+      {
+        "question": "Do boutique hotels in Delhi NCR have conference rooms for corporate meetings?",
+        "answer": "Certainly, boutique hotels in Delhi NCR , including Ahuja Residences, offer conference rooms tailored for corporate meetings. These venues are equipped with state-of-the-art audio-visual equipment, high-speed internet access, and ergonomic seating arrangements, ensuring a productive environment for business gatherings."
+      },
+      {
+        "question": "Are boutique hotels in Delhi NCR suitable for business travelers?",
+        "answer": "Boutique hotels in Delhi NCR , such as Ahuja Residences, are suitable for business travelers. They offer comfortable accommodations, modern amenities, and convenient locations near major corporate hubs, ensuring a seamless experience for professionals visiting the city."
+      }
+    ],
+    "testimonialQuotes": [
+      "The team at Ahuja were all incredible and we had a wonderful stay. Rajeev, Mukesh and Lovely were particularly awesome and went above and beyond during our trip. Thanks from thor and damini",
+      "Staff is kind and very helpful. Hotel is beautiful. Food delicious. Outside garden green, with lots of different birds. Upstairs patio very nice. Rooms spacious. Highly recommend however do avoid room 101.",
+      "The staff at this hotel went above and beyond to make our stay enjoyable.Every one so friendly and attentive.Mamta was very caring and helpful. Deep, Ganesh and Purohit went extra mile to make our stay comfortable .This residency is in posh location very near to Sundar nagar market and Khan market.",
+      "Excellent hotel in the heart of Delhi. Loved the greenery and plants on the terrace. Also enjoyed hosting the yoga classes in the lawn space. Made to order omelet and delicious Indian breads were the highlight of the stay. Will be back!",
+      "Stayed at Ahuja Residency and was pleasantly surprised. We were a large group but the hotel handled it very well. Although the hotel is basic, the customer service was excellent. All the staff were very helpful and catered to our requirements efficiently. Overall a good experience."
+    ],
+    "detailBlocks": [
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "About Ahuja Residences, SUNDER NAGAR"
+      },
+      {
+        "type": "paragraph",
+        "text": "Nestled in the vibrant heart of Delhi, Ahuja Residences SUNDER NAGAR New Delhi offers a premium boutique hotel experience, ideal for both business travelers and leisure tourists seeking comfort and luxury."
+      },
+      {
+        "type": "paragraph",
+        "text": "We offer a range of room options that blend classic elegance with modern comforts. From deluxe to premium accommodations, each space comes with high-speed Wi-Fi, air conditioning, and even in-room coffee and tea makers. It’s all about making your stay as relaxing and convenient as possible."
+      },
+      {
+        "type": "paragraph",
+        "text": "Enjoy perks like daily housekeeping, in-room dining, and round-the-clock security. Plus, if you’re keen to explore, our travel desk is ready to help with bookings and share insider tips on making the best of your stay in New Delhi."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Unwind in Style at Ahuja Residences SUNDER NAGAR, New Delhi"
+      },
+      {
+        "type": "paragraph",
+        "text": "Step into our hotel, and you’ll be greeted by beautifully appointed rooms and suites, featuring designer furniture and chic decor. Our bathrooms are designed with sustainability in mind, showcasing eco-friendly solar water heaters and refreshing rain showers that elevate your experience."
+      },
+      {
+        "type": "paragraph",
+        "text": "But it’s not just about the rooms! We have lovely communal spaces to enjoy, like our open restaurant with park views, a calming terrace dining room, and a charming terrace lounge. These spots are perfect for relaxing and soaking in the peaceful vibe of the city. Getting around is a breeze, too."
+      },
+      {
+        "type": "heading",
+        "level": 4,
+        "text": "Ahuja Residency SUNDER NAGAR: A Blend of Comfort and Convenience"
+      },
+      {
+        "type": "paragraph",
+        "text": "You’ll love how close it is to hotspots like the Delhi High Court and Pragati Maidan – perfect for those who want to be right in the middle of the action! With its combination of prime location, exquisite design, and dedicated service, Ahuja Residences SUNDER NAGAR New Delhi ensures a memorable and luxurious stay in the capital city of India. Whether you are here for work or leisure, expect nothing but the best in hospitality and comfort."
+      }
+    ]
   }
 ]
