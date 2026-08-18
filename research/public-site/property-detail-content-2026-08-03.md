@@ -305,6 +305,16 @@ editorial review. Known defects include:
   Anil Tailors, and the Public Transport group includes two airports. Two hero media
   records display the same guest-room view; all four numeric alts are replaced after
   direct image review without changing those media relationships.
+- AIR by Ahuja Residences lists an air-quality index without a value and calls itself
+  a green building without substantiation. Its structured Deluxe Room is 255 sq. ft.,
+  while the body says 253; all three one-adult rooms list both single and double beds,
+  while the body instead assigns queen and king beds. The body gives the airport as
+  8 km away but surroundings says 7 km. Verify these conflicts, sustainability,
+  soundproofing, city/garden-view, smart-room and corporate-event claims, all 31
+  amenity rows, 12 nearby entries, four broad regional FAQs, and 12 testimonials
+  reused from three other property pages. Production supplies no distance for the
+  MG Road malls or Cyberhub, so both locales explicitly say the distance was not
+  provided. Four numeric hero alts are replaced after direct image review.
 - Some metadata descriptions are missing; naming alternates between Gurgaon and
   Gurugram and between several Cyber City spellings.
 - Some floor-plan labels are truncated in the production source itself.

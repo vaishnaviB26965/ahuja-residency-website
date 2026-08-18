@@ -5259,5 +5259,119 @@
       { "type": "paragraph", "text": "Enjoy a delightful culinary experience at the in-house restaurant, Pavillion, which offers a multicuisine menu with a focus on Indian flavors. Open for breakfast, lunch, dinner, and high tea, it provides a diverse selection of dishes in a modern ambiance. Whether you’re starting your day with a hearty meal or indulging in a relaxing dinner, the restaurant ensures a satisfying dining experience." },
       { "type": "paragraph", "text": "The open restaurant provides a beautiful outdoor dining space for guests who prefer an alfresco experience. The property also features a picturesque banquet area, perfect for hosting intimate gatherings, celebrations, or business meetings in a serene park-facing environment." }
     ]
+  },
+  {
+    "slug": "air-by-ahuja-residences",
+    "name": "AIR By Ahuja Residences – Gurugram",
+    "city": "Gurugram",
+    "seo": {
+      "title": "Stay at AIR by Ahuja Residences Near MG Road Gurgaon",
+      "description": "Choose AIR by Ahuja Residences for a comfortable stay in DLF Phase 2, Gurgaon, near to MG Road, Cyber City and major business hubs."
+    },
+    "summary": "Tucked away in the calm lanes of DLF Phase 2, Sector 25 Gurugram, AIR by Ahuja Residences offers a quiet retreat for business travellers, city dwellers, and extended-stay guests.",
+    "heroImageAlts": [
+      "Exterior of AIR by Ahuja Residences",
+      "Lobby lounge at AIR by Ahuja Residences",
+      "Landscaped courtyard seating at AIR by Ahuja Residences",
+      "Guest room with a double bed at AIR by Ahuja Residences"
+    ],
+    "featureGroups": [
+      {
+        "title": "Hotel Amenities",
+        "itemLabels": [
+          "Restaurant", "24/7 Power Backup", "Fitness Centre", "Rooftop Lounge", "Banquet Hall", "AQI Index", "Laundry Service", "Green Building", "Meeting Room", "Air Conditioner", "Daily Housekeeping", "Professional & Trained Staff", "24/7 Hot/Cold Water", "In-house kitchen", "Intercom", "Doctor on Call", "High Speed Wi-Fi", "Travel desk facility", "In Room Dining", "Conference Room", "24*7 security guard", "Electronic Safes"
+        ]
+      },
+      {
+        "title": "Room Amenities",
+        "itemLabels": ["Bath Tub", "Alexa", "Balcony", "Touch Panel", "Air Conditioner", "24/7 Hot/Cold Water", "Intercom", "In-room tea/coffee maker", "High Speed Wi-Fi"]
+      }
+    ],
+    "roomTypes": [
+      {
+        "name": "Deluxe Room",
+        "description": "1 Adult with Room Size: 255 Sq.Ft | 23 Sq.Mt",
+        "features": ["Single Bed", "Double Bed"],
+        "imageAlts": ["AIR Deluxe room-1", "AIR Deluxe room washroom", "AIR Deluxe room-2"]
+      },
+      {
+        "name": "Superior Room",
+        "description": "1 Adult with Room Size: 275 Sq.Ft | 25 Sq.Mt",
+        "features": ["Single Bed", "Double Bed"],
+        "imageAlts": ["AIR Superior room-2", "AIR Superior room washroom", "AIR Superior room-1"]
+      },
+      {
+        "name": "Premium Room",
+        "description": "1 Adult with Room Size: 275 Sq.Ft | 25 Sq.Mt",
+        "features": ["Single Bed", "Double Bed"],
+        "imageAlts": ["AIR Premium room-1", "AIR Premium room washroom", "AIR Premium room-2"]
+      }
+    ],
+    "surroundings": [
+      {
+        "heading": "Nearby Attractions",
+        "items": [
+          { "name": "Johad Village Pond", "distance": "3.9 km" },
+          { "name": "Malls on MG Road", "distance": "Distance not provided" },
+          { "name": "Cyberhub", "distance": "Distance not provided" },
+          { "name": "Qutub Minar", "distance": "12 km" },
+          { "name": "Tughlaqabad Fort", "distance": "19 km" },
+          { "name": "National Rail Museum", "distance": "19 km" },
+          { "name": "Nehru Park", "distance": "20 km" },
+          { "name": "DLF 3 Park", "distance": "2.1 km" },
+          { "name": "DLF City Club", "distance": "2.4 km" }
+        ]
+      },
+      {
+        "heading": "Nearest Airports",
+        "items": [
+          { "name": "IGI Airport", "distance": "7km" }
+        ]
+      },
+      {
+        "heading": "Public Transport",
+        "items": [
+          { "name": "Sikanderpur Metro Station", "distance": "350 m" },
+          { "name": "Phase 2 Metro", "distance": "1.2 km" }
+        ]
+      }
+    ],
+    "floorPlans": [],
+    "faqs": [
+      { "question": "What are the best luxury boutique hotels in delhi ncr?", "answer": "Ahuja Residences offers some of the best luxury boutique hotels in Delhi NCR , including properties like Ahuja Residency Sunder Nagar and AIR By Ahuja Residences. These hotels provide personalized services, elegant accommodations, and modern amenities, ensuring a memorable stay for guests seeking boutique hotels in Delhi NCR." },
+      { "question": "Do boutique hotels in Delhi NCR have meeting and conference rooms?", "answer": "Yes, boutique hotels in Delhi NCR , such as Ahuja Residences, feature well-equipped meeting and conference rooms. These spaces are designed to accommodate corporate meetings, seminars, and training sessions, providing modern amenities and a professional ambiance." },
+      { "question": "Do boutique hotels in Delhi NCR have conference rooms for corporate meetings?", "answer": "Certainly, boutique hotels in Delhi NCR , including Ahuja Residences, offer conference rooms tailored for corporate meetings. These venues are equipped with state-of-the-art audio-visual equipment, high-speed internet access, and ergonomic seating arrangements, ensuring a productive environment for business gatherings." },
+      { "question": "Are boutique hotels in Delhi NCR suitable for business travelers?", "answer": "Boutique hotels in Delhi NCR , such as Ahuja Residences, are suitable for business travelers. They offer comfortable accommodations, modern amenities, and convenient locations near major corporate hubs, ensuring a seamless experience for professionals visiting the city." }
+    ],
+    "testimonialQuotes": [
+      "We had booked Ahuja Residency for a family stay for our wedding celebrations. We had a very pleasant experience with the staff. Check in for our guests was seamless and food and hospitality offered by the team was top notch. Highly recommend",
+      "I am stay 8days..Had a great time! The staff and service were extremely promising. Chef Dinesh was warm and welcoming.Chef Hemant was delicious food for my family.. Thank u so much each n everyone.. Room are to good clean..",
+      "I was being there for about 2 weeks. I appreciate the receptionist specially Priyanka for helping each and every aspect during my stay. I also appreciate the Dining room staff specially Aaryan who made entire Dining facility like home. He was taking care for me like family members and served food as per my choice.",
+      "Great experience. Loved the well maintained room. Got an automatic upgrade of room. The service staff is excellent and breakfast was too good. Ahuja residency is always a class apart.",
+      "I enjoyed the hospitality. Very close to DLF Square office. Service from Ashok was excellent in the dining.",
+      "Great location! Clean room and good food. Staff was very courteous and the highlight for me. I had a very comfortable stay.",
+      "Had a good stay. Rooms, service and Food was good. Staff Ashok, Kamal and Shika really treated us well.",
+      "Quite enjoyed my stay here. Executive suite is beautiful and the balcony is sound too. Peaceful area, away from the hustle and bustle of the Gurugram area even though it's so close to Cyber Hub. Well done to the people maintaining the place.",
+      "Decent stay .. good food and the service was good specially Ashok who is in this property for long .. nice person and very soft spoken and prompt in serving the guest",
+      "Excellent stay at Ahuja’s, with some great service n Delicious food by Ashok.! Food was the sweet spot for me as it made my stay feel like home.. thank you Ashok for the hospitality",
+      "I had an excellent stay. The staff especially Mr. Krishna, Mr. Santosh and Mr. Ramesh were friendly, the room was clean, and the food was fantastic. Highly recommend for anyone visiting.",
+      "Great & comfortable Hotel with great food. Special appreciation to Mr. Krishna. He is a great help throughout the 8 day stay. Also great food prepared by chef Manoj. Overall a great experience. Waiting to visit again. Thank you 😊"
+    ],
+    "detailBlocks": [
+      { "type": "heading", "level": 3, "text": "About AIR by Ahuja Residences" },
+      { "type": "paragraph", "text": "Tucked away in the calm lanes of DLF Phase 2, Sector 25 Gurugram, AIR by Ahuja Residences offers a quiet retreat for business travellers, city dwellers, and extended-stay guests." },
+      { "type": "paragraph", "text": "With a focus on wellness, sustainability, and simplicity, this boutique hotel stands apart from typical hotels in Gurugram. The moment you step in, you’ll notice the difference, from the warm, minimalist interiors to the efficiency of services." },
+      { "type": "paragraph", "text": "Whether you’re traveling for work or a well-earned break, this hotel offers the comfort of familiarity with the professionalism of a top-rated stay." },
+      { "type": "heading", "level": 3, "text": "Premium Suites Crafted for Peace, Privacy & Productivity" },
+      { "type": "paragraph", "text": "AIR offers three categories of well-appointed rooms – Deluxe, Superior, and Premium. Each is designed to create a sense of ease with thoughtful touches like air purifiers, blackout curtains, and modern interiors." },
+      { "type": "paragraph", "text": "The Deluxe Room offers 253 sq. ft. of functional comfort with a plush queen bed, perfect for solo travelers or couples." },
+      { "type": "paragraph", "text": "The Superior Room , slightly more spacious at 275 sq. ft., features a king-sized bed, a dedicated work desk, and lush garden views." },
+      { "type": "paragraph", "text": "For those who want a touch of indulgence, the Premium Room delivers city views, a king bed, and an elegantly modern setting – ideal for business professionals or extended stays." },
+      { "type": "paragraph", "text": "All suites come with free high-speed WiFi, smart TVs, balconies (select rooms), and soundproofing, making it a preferred choice of travellers while choosing hotels in Gurgaon ." },
+      { "type": "heading", "level": 4, "text": "Stay Connected to What Matters" },
+      { "type": "paragraph", "text": "A family-friendly in-house restaurant serves Indian and American fare in a cosy indoor or breezy terrace setting. For business travellers, this property is directly connected to MG Road, Ambience Mall, and MGF Megacity Mall, all just a short drive away." },
+      { "type": "paragraph", "text": "A banquet space allows for small, meaningful gatherings, while the 24-hour front desk ensures you’re supported at any hour. The hotel is just minutes from MGF Metropolitan Mall, Ambience Mall, and MG Road Metro Station, with Indira Gandhi International Airport only 8 km away." },
+      { "type": "paragraph", "text": "For guests comparing hotels in Gurugram, AIR offers more than just rooms to stay – it offers intention, integrity, and a quieter kind of comfort." }
+    ]
   }
 ]
