@@ -201,7 +201,7 @@ function MeetingsIntroduction({
   return (
     <section
       aria-labelledby="meetings-introduction-title"
-      className="mt-[50px] h-[388px] px-5 pt-[50px] text-center sm:h-[245px] nav:h-[176px] nav:px-[50px]"
+      className="mt-[50px] min-h-[388px] px-5 pt-[50px] text-center sm:min-h-[245px] nav:min-h-[176px] nav:px-[50px]"
     >
       <h2
         className="font-display text-brand text-[1.875rem] leading-none font-normal uppercase nav:text-[2.5rem]"

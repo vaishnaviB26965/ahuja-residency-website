@@ -18,7 +18,7 @@ type LinkContact =
 type ContactCard = PhoneContact | LinkContact;
 
 const contactLinkClassName =
-  "flex flex-col items-center gap-5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand nav:min-h-[70px] nav:flex-row nav:items-start nav:gap-8 nav:px-[10px] nav:text-left";
+  "flex flex-col items-center gap-5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand md:min-h-[70px] md:flex-row md:items-start md:gap-2 md:px-[10px] md:text-left";
 
 export async function generateMetadata({
   params,
@@ -38,15 +38,15 @@ export default async function ContactUsPage({ params }: ContactUsPageProps) {
 
   return (
     <main id="main-content">
-      <section className="relative min-h-[475px] bg-[#e3e7af] px-10 py-[30px] text-center nav:min-h-[490px] nav:bg-[linear-gradient(180deg,#124675_0,#809ca0_12%,#e3e7af_30%)] nav:px-[50px] nav:pt-[172px] nav:pb-20 nav:text-left">
+      <section className="relative min-h-[575px] bg-[#e3e7af] px-10 pt-[130px] pb-10 text-center md:min-h-[529px] md:bg-[linear-gradient(180deg,#124675_0,#809ca0_12%,#e3e7af_30%)] md:pt-[140px] md:pb-20 md:text-left nav:min-h-[459px] nav:px-[50px]">
         <div className="mx-auto max-w-[1340px]">
-          <h1 className="font-display text-[30px] leading-none font-normal text-brand capitalize sm:text-[34px] nav:text-[40px]">
+          <h1 className="font-display text-[30px] leading-none font-normal text-brand capitalize sm:text-[34px] md:text-[40px]">
             {content.hero.title}
           </h1>
-          <p className="mt-11 text-base leading-7 text-black nav:mt-5">
+          <p className="mt-11 text-base leading-7 text-black md:mt-5">
             {content.hero.description}
           </p>
-          <div className="mt-7 flex flex-col gap-7 nav:mt-6 nav:grid nav:max-w-[790px] nav:grid-cols-2 nav:gap-12">
+          <div className="mt-7 flex flex-col gap-7 md:mt-6 nav:grid nav:w-full nav:grid-cols-3 nav:gap-0">
             <a
               className="font-display flex items-center gap-4 text-[22px] leading-tight text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:text-[27px]"
               href={`tel:${content.hero.phone}`}
@@ -65,7 +65,7 @@ export default async function ContactUsPage({ params }: ContactUsPageProps) {
         </div>
       </section>
 
-      <div className="space-y-[90px] px-5 pt-[35px] pb-[60px] sm:px-8 nav:space-y-[85px] nav:px-[50px] nav:pt-[60px]">
+      <div className="space-y-[90px] px-5 pt-[35px] pb-[60px] sm:px-8 md:space-y-[85px] md:px-10 md:pt-[60px] nav:px-[50px]">
         <ContactDirectory
           contacts={content.directories.serviceApartments.items}
           subtitle={content.directories.serviceApartments.subtitle}
@@ -109,14 +109,14 @@ export default async function ContactUsPage({ params }: ContactUsPageProps) {
 
         <section
           aria-label={content.office.ariaLabel}
-          className="mx-auto grid max-w-[1340px] gap-10 nav:grid-cols-[1fr_.94fr] nav:gap-5"
+          className="mx-auto grid max-w-[1340px] gap-10 md:grid-cols-[1fr_.94fr] md:gap-5"
         >
           <div className="relative flex min-h-[500px] items-center justify-center overflow-hidden px-6 py-12 text-center text-white">
             <Image
               alt={content.office.imageAlt}
               className="object-cover"
               fill
-              sizes="(min-width: 960px) 50vw, calc(100vw - 40px)"
+              sizes="(min-width: 768px) 50vw, calc(100vw - 40px)"
               src={content.office.image}
             />
             <div aria-hidden="true" className="absolute inset-0 bg-black/55" />
@@ -145,7 +145,7 @@ export default async function ContactUsPage({ params }: ContactUsPageProps) {
               </a>
             </address>
           </div>
-          <div className="py-2 nav:px-0 nav:py-[35px]">
+          <div className="py-2 md:px-0 md:py-[35px]">
             <ContactEnquiryForm content={content.form} />
           </div>
         </section>
@@ -175,23 +175,23 @@ function ContactDirectory({
   title: string;
 }) {
   return (
-    <section className="mx-auto max-w-[1340px] text-center nav:text-left">
-      <h2 className="font-display text-[30px] leading-none font-normal text-brand capitalize nav:text-[40px]">
+    <section className="mx-auto max-w-[1340px] text-center md:text-left">
+      <h2 className="font-display text-[30px] leading-none font-normal text-brand capitalize md:text-[40px]">
         {title}
       </h2>
-      <p className="font-display mt-10 text-[20px] leading-none text-brand capitalize nav:mt-5 nav:text-[25px]">
+      <p className="font-display mt-10 text-[20px] leading-none text-brand capitalize md:mt-5 md:text-[25px]">
         {subtitle}
       </p>
       {note ? (
-        <div className="font-display mt-5 text-[22px] leading-[1.4] text-brand capitalize nav:text-[24px]">
+        <div className="font-display mt-5 text-[22px] leading-[1.4] text-brand capitalize md:text-[24px]">
           {note}
         </div>
       ) : null}
-      <div className="mt-12 grid gap-y-5 nav:mt-[51px] nav:auto-rows-[70px] nav:grid-cols-3 nav:gap-x-0 nav:gap-y-10">
+      <div className="mt-12 grid gap-y-5 md:mt-[51px] md:grid-cols-2 md:gap-x-0 md:gap-y-10 nav:grid-cols-3">
         {contacts.map((contact) => {
           const cardContent = (
             <>
-              <span className="relative block h-[60px] w-[120px] shrink-0 self-start overflow-hidden rounded-md nav:self-auto">
+              <span className="relative block h-[60px] w-[120px] shrink-0 self-start overflow-hidden rounded-md md:self-auto">
                 <Image
                   alt=""
                   className="object-cover"
@@ -200,7 +200,7 @@ function ContactDirectory({
                   src={contact.image}
                 />
               </span>
-              <div className="w-full nav:w-auto nav:pt-[7px]">
+              <div className="w-full md:w-auto">
                 <h3 className="font-display text-[26px] leading-[1.2] font-normal text-brand capitalize nav:text-[26.24px]">
                   {contact.label}
                 </h3>

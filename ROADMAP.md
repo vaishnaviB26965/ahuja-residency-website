@@ -172,7 +172,10 @@ content ownership, and booking-provider cooperation are confirmed.
   its SEO description, repeats power backup in its amenity list, and uses file-name
   hero alt text. Its 2 km distance, 21-room count, and 50-person event capacity are
   captured claims, not owner-approved facts. The wider known-defect inventory is in
-  `research/public-site/property-detail-content-2026-08-03.md`. Apply the same
+  `research/public-site/property-detail-content-2026-08-03.md`. The live Contact page
+  also links the Mumbai card to `9819302345` while displaying `9220904630`, and links
+  the Bangalore card to `7428918185` while displaying `9220904013`; confirm both
+  intended numbers with an Ahuja owner before launch. Apply the same
   verification rule to every inconsistency corrected during reconstruction and
   translation: resolve the English source first, record the approved source and
   decision, and only then require the Japanese counterpart to state the same fact.

@@ -60,7 +60,7 @@ export function PropertyHero({
     <section
       aria-label={t("gallery", { propertyName: title })}
       aria-live="off"
-      className="bg-brand relative isolate h-[325px] overflow-hidden nav:h-[700px]"
+      className="bg-brand relative isolate aspect-[4/3] min-h-[325px] w-full max-h-[700px] overflow-hidden"
     >
       {image ? (
         <Image
