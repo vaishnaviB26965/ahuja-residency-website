@@ -390,38 +390,38 @@ export function SiteHeader() {
           <NavigationItems groupName="desktop-navigation" items={navigation} />
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 nav:ml-0">
+        <div className="hidden shrink-0 nav:block">
           <Suspense fallback={null}>
             <LanguageSwitcher overlay={overlayActive} />
           </Suspense>
-          <button
-            aria-controls="primary-navigation"
-            aria-expanded={menuOpen}
-            aria-label={t("openMenu")}
-            className={`flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm p-2 focus-visible:outline-2 focus-visible:outline-offset-2 nav:hidden ${
-              overlayActive
-                ? "text-brand focus-visible:outline-brand md:text-white md:focus-visible:outline-white"
-                : "text-brand focus-visible:outline-brand"
-            }`}
-            onClick={openMenu}
-            ref={openMenuButtonRef}
-            type="button"
-          >
-            <svg
-              aria-hidden="true"
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M4 7h16M4 12h16M4 17h16"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth="1.75"
-              />
-            </svg>
-          </button>
         </div>
+        <button
+          aria-controls="primary-navigation"
+          aria-expanded={menuOpen}
+          aria-label={t("openMenu")}
+          className={`ml-auto flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm p-2 focus-visible:outline-2 focus-visible:outline-offset-2 nav:hidden ${
+            overlayActive
+              ? "text-brand focus-visible:outline-brand md:text-white md:focus-visible:outline-white"
+              : "text-brand focus-visible:outline-brand"
+          }`}
+          onClick={openMenu}
+          ref={openMenuButtonRef}
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            className="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeWidth="1.75"
+            />
+          </svg>
+        </button>
 
         <dialog
           aria-label={t("menu")}
@@ -459,6 +459,11 @@ export function SiteHeader() {
           </button>
           <nav aria-label={t("primary")} onClick={handleNavigationClick}>
             <NavigationItems groupName="mobile-navigation" items={navigation} />
+            <div className="flex min-h-[58px] items-center border-b border-rule px-[14px] py-[7px]">
+              <Suspense fallback={null}>
+                <LanguageSwitcher overlay={false} />
+              </Suspense>
+            </div>
           </nav>
         </dialog>
       </div>

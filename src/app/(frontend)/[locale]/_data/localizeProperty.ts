@@ -3,10 +3,14 @@ import type {
   PropertyDetailsContent,
 } from "@/content/property-details";
 
-import type { PropertyContent } from "./propertyContent";
+import type {
+  PropertyContent,
+  PropertyDetailBlockShape,
+  PropertyFacts,
+} from "./propertyContent";
 
 export function localizeProperty(
-  property: PropertyContent,
+  property: PropertyFacts,
   content: PropertyDetailsContent,
 ): PropertyContent {
   if (property.slug !== content.slug) {
@@ -16,98 +20,99 @@ export function localizeProperty(
   }
 
   return {
-    ...property,
+    actionMode: property.actionMode,
     city: content.city,
     detailBlocks: mergeDetailBlocks(
-      property.detailBlocks,
+      property.contentShape.detailBlocks,
       content.detailBlocks,
       property.slug,
     ),
-    faqs: mergeItems(
-      property.faqs,
+    faqs: assertItemCount(
       content.faqs,
+      property.contentShape.faqCount,
       property.slug,
       "faqs",
-      (_faq, localizedFaq) => localizedFaq,
     ),
     featureGroups: mergeItems(
-      property.featureGroups,
+      property.featureGroupItemIcons,
       content.featureGroups,
       property.slug,
       "feature groups",
-      (group, localizedGroup, groupIndex) => ({
-        ...group,
+      (itemIcons, localizedGroup, groupIndex) => ({
         items: mergeItems(
-          group.items,
+          itemIcons,
           localizedGroup.itemLabels,
           property.slug,
           `feature group ${groupIndex + 1} items`,
-          (item, label) => ({ ...item, label }),
+          (icon, label) => ({ icon, label }),
         ),
         title: localizedGroup.title,
       }),
     ),
     floorPlans: mergeItems(
-      property.floorPlans,
+      property.floorPlanImages,
       content.floorPlans,
       property.slug,
       "floor plans",
-      (floorPlan, localizedFloorPlan) => ({
-        ...floorPlan,
+      (image, localizedFloorPlan) => ({
         ...localizedFloorPlan,
+        image,
       }),
     ),
+    googleReviewsUrl: property.googleReviewsUrl,
     heroImages: mergeItems(
-      property.heroImages,
+      property.heroImageUrls,
       content.heroImageAlts,
       property.slug,
       "hero images",
-      (image, alt) => ({ ...image, alt }),
+      (url, alt) => ({ alt, url }),
     ),
+    mapEmbedUrl: property.mapEmbedUrl,
     name: content.name,
+    propertyType: property.propertyType,
     roomTypes: mergeItems(
       property.roomTypes,
       content.roomTypes,
       property.slug,
       "room types",
       (room, localizedRoom, roomIndex) => ({
-        ...room,
         description: localizedRoom.description,
-        features: mergeItems(
-          room.features,
+        features: assertItemCount(
           localizedRoom.features,
+          room.featureCount,
           property.slug,
           `room type ${roomIndex + 1} features`,
-          (_feature, localizedFeature) => localizedFeature,
         ),
         images: mergeItems(
-          room.images,
+          room.imageUrls,
           localizedRoom.imageAlts,
           property.slug,
           `room type ${roomIndex + 1} images`,
-          (image, alt) => ({ ...image, alt }),
+          (url, alt) => ({ alt, url }),
         ),
         name: localizedRoom.name,
       }),
     ),
     seo: {
-      ...property.seo,
       ...content.seo,
+      image: property.seoImage,
     },
+    slug: property.slug,
+    sourceName: property.sourceName,
+    sourceUrl: property.sourceUrl,
     summary: content.summary,
     surroundings: mergeItems(
-      property.surroundings,
+      property.contentShape.surroundingsItemCounts,
       content.surroundings,
       property.slug,
       "surroundings",
-      (group, localizedGroup, groupIndex) => ({
+      (itemCount, localizedGroup, groupIndex) => ({
         heading: localizedGroup.heading,
-        items: mergeItems(
-          group.items,
+        items: assertItemCount(
           localizedGroup.items,
+          itemCount,
           property.slug,
           `surroundings group ${groupIndex + 1} items`,
-          (_item, localizedItem) => localizedItem,
         ),
       }),
     ),
@@ -116,9 +121,28 @@ export function localizeProperty(
       content.testimonialQuotes,
       property.slug,
       "testimonials",
-      (testimonial, quote) => ({ ...testimonial, quote }),
+      (testimonial, quote) => ({
+        author: testimonial.author,
+        quote,
+        rating: testimonial.rating,
+      }),
     ),
   };
+}
+
+function assertItemCount<Item>(
+  items: Item[],
+  expectedCount: number,
+  slug: string,
+  field: string,
+) {
+  if (items.length !== expectedCount) {
+    throw new Error(
+      `${slug} ${field} must contain ${expectedCount} localized items, not ${items.length}`,
+    );
+  }
+
+  return items;
 }
 
 function mergeItems<Source, Localized, Result>(
@@ -140,7 +164,7 @@ function mergeItems<Source, Localized, Result>(
 }
 
 function mergeDetailBlocks(
-  sourceBlocks: PropertyDetailBlock[],
+  sourceBlocks: PropertyDetailBlockShape[],
   localizedBlocks: PropertyDetailBlock[],
   slug: string,
 ) {
@@ -169,7 +193,12 @@ function mergeDetailBlocks(
         sourceBlock.type === "paragraph" &&
         localizedBlock.type === "paragraph"
       ) {
-        assertLeadShape(sourceBlock, localizedBlock, slug, blockIndex);
+        assertLeadShape(
+          sourceBlock.hasLead,
+          localizedBlock,
+          slug,
+          blockIndex,
+        );
         return localizedBlock;
       }
 
@@ -181,13 +210,13 @@ function mergeDetailBlocks(
         }
 
         mergeItems(
-          sourceBlock.items,
+          sourceBlock.itemHasLead,
           localizedBlock.items,
           slug,
           `detail list ${blockIndex + 1} items`,
-          (sourceItem, localizedItem, itemIndex) => {
+          (hasLead, localizedItem, itemIndex) => {
             assertLeadShape(
-              sourceItem,
+              hasLead,
               localizedItem,
               slug,
               blockIndex,
@@ -205,13 +234,13 @@ function mergeDetailBlocks(
 }
 
 function assertLeadShape(
-  source: { lead?: string },
+  expectedLead: boolean,
   localized: { lead?: string },
   slug: string,
   blockIndex: number,
   itemIndex?: number,
 ) {
-  if ((source.lead !== undefined) !== (localized.lead !== undefined)) {
+  if (expectedLead !== (localized.lead !== undefined)) {
     const item = itemIndex === undefined ? "" : ` item ${itemIndex + 1}`;
     throw new Error(
       `${slug} detail block ${blockIndex + 1}${item} must preserve its lead text shape`,

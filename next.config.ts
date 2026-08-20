@@ -17,6 +17,9 @@ function redirectWithSlashVariants(
 }
 
 const nextConfig: NextConfig = {
+  // Keep proxy decisions on the public URL so next-intl's internal `/en`
+  // rewrite is not mistaken for an explicit default-locale request.
+  skipProxyUrlNormalize: true,
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [

@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "prebuild": "pnpm locale:audit",
+    "prebuild": "pnpm test && pnpm locale:audit",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -18,8 +18,7 @@
     "payload": "payload",
     "route:audit": "node scripts/route-audit.mjs",
     "route:manifest": "node scripts/route-audit.mjs --write",
-    "test:locale-audit": "node --test scripts/locale-audit.test.mjs",
-    "test:route-audit": "node --test scripts/route-audit.test.mjs",
+    "test": "node --test",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

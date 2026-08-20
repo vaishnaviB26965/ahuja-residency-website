@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import nextConfig from "../next.config.ts";
 import {
   canonicalPublicPath,
   localizedAbsoluteUrl,
   localizedAlternates,
   localizedPath,
+  unprefixedEnglishLocation,
 } from "../src/i18n/public-urls.mjs";
 import { parsePublicRouteManifest } from "../src/i18n/public-route-manifest.server.mjs";
 
@@ -16,6 +18,20 @@ import {
   sourceUsesLocalizedMetadata,
   validateRoutes,
 } from "./route-audit.mjs";
+
+test("preserves the public URL shape inside proxy", () => {
+  assert.equal(nextConfig.skipProxyUrlNormalize, true);
+  assert.equal(nextConfig.skipTrailingSlashRedirect, true);
+});
+
+test("builds host-preserving locations for explicit English URLs", () => {
+  assert.equal(
+    unprefixedEnglishLocation("/en/about-us/", "?ref=test"),
+    "/about-us/?ref=test",
+  );
+  assert.equal(unprefixedEnglishLocation("/en/"), "/");
+  assert.equal(unprefixedEnglishLocation("/ja/about-us/"), null);
+});
 
 test("converts App Router page files to public patterns", () => {
   assert.equal(routePatternFromPageFile("page.tsx"), "/");

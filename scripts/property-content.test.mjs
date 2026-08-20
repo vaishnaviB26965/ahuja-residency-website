@@ -1,0 +1,304 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+import { localizeProperty } from "../src/app/(frontend)/[locale]/_data/localizeProperty.ts";
+
+const facts = {
+  actionMode: "booking",
+  contentShape: {
+    detailBlocks: [
+      { level: 3, type: "heading" },
+      { hasLead: true, type: "paragraph" },
+      { itemHasLead: [true, false], ordered: false, type: "list" },
+    ],
+    faqCount: 1,
+    surroundingsItemCounts: [1],
+  },
+  featureGroupItemIcons: [["feature.svg"]],
+  floorPlanImages: ["floor-plan.jpg"],
+  googleReviewsUrl: "https://example.com/reviews",
+  heroImageUrls: ["hero.jpg"],
+  mapEmbedUrl: "https://example.com/map",
+  propertyType: "hotel",
+  roomTypes: [{ featureCount: 1, imageUrls: ["room.jpg"] }],
+  seoImage: "seo.jpg",
+  slug: "example-property",
+  sourceName: "Example source",
+  sourceUrl: "https://example.com/source",
+  testimonials: [{ author: "Guest", rating: 5 }],
+};
+
+const content = {
+  city: "Localized city",
+  detailBlocks: [
+    { level: 3, text: "Localized heading", type: "heading" },
+    {
+      lead: "Localized lead",
+      text: "Localized paragraph",
+      type: "paragraph",
+    },
+    {
+      items: [
+        { lead: "Localized item lead", text: "Localized item" },
+        { text: "Localized second item" },
+      ],
+      ordered: false,
+      type: "list",
+    },
+  ],
+  faqs: [{ answer: "Localized answer", question: "Localized question" }],
+  featureGroups: [
+    { itemLabels: ["Localized feature"], title: "Localized group" },
+  ],
+  floorPlans: [
+    { description: "Localized floor plan", name: "Localized plan" },
+  ],
+  heroImageAlts: ["Localized hero alt"],
+  name: "Localized property",
+  roomTypes: [
+    {
+      description: "Localized room description",
+      features: ["Localized room feature"],
+      imageAlts: ["Localized room alt"],
+      name: "Localized room",
+    },
+  ],
+  seo: {
+    description: "Localized SEO description",
+    title: "Localized SEO title",
+  },
+  slug: "example-property",
+  summary: "Localized summary",
+  surroundings: [
+    {
+      heading: "Localized surroundings",
+      items: [{ distance: "1 km", name: "Localized place" }],
+    },
+  ],
+  testimonialQuotes: ["Localized quote"],
+};
+
+test("assembles localized text and shared property facts", () => {
+  assert.deepEqual(localizeProperty(facts, content), {
+    actionMode: "booking",
+    city: "Localized city",
+    detailBlocks: content.detailBlocks,
+    faqs: content.faqs,
+    featureGroups: [
+      {
+        items: [{ icon: "feature.svg", label: "Localized feature" }],
+        title: "Localized group",
+      },
+    ],
+    floorPlans: [
+      {
+        description: "Localized floor plan",
+        image: "floor-plan.jpg",
+        name: "Localized plan",
+      },
+    ],
+    googleReviewsUrl: "https://example.com/reviews",
+    heroImages: [{ alt: "Localized hero alt", url: "hero.jpg" }],
+    mapEmbedUrl: "https://example.com/map",
+    name: "Localized property",
+    propertyType: "hotel",
+    roomTypes: [
+      {
+        description: "Localized room description",
+        features: ["Localized room feature"],
+        images: [{ alt: "Localized room alt", url: "room.jpg" }],
+        name: "Localized room",
+      },
+    ],
+    seo: {
+      description: "Localized SEO description",
+      image: "seo.jpg",
+      title: "Localized SEO title",
+    },
+    slug: "example-property",
+    sourceName: "Example source",
+    sourceUrl: "https://example.com/source",
+    summary: "Localized summary",
+    surroundings: content.surroundings,
+    testimonials: [{ author: "Guest", quote: "Localized quote", rating: 5 }],
+  });
+});
+
+const invalidCases = [
+  [
+    "a changed slug",
+    ({ content: changed }) => {
+      changed.slug = "other-property";
+    },
+    /Property content mismatch/,
+  ],
+  [
+    "a changed detail-block count",
+    ({ content: changed }) => changed.detailBlocks.pop(),
+    /detail blocks must contain 3 localized items, not 2/,
+  ],
+  [
+    "a changed detail-block type",
+    ({ content: changed }) => {
+      changed.detailBlocks[0] = { text: "Changed", type: "paragraph" };
+    },
+    /detail block 1 must remain heading/,
+  ],
+  [
+    "a changed heading level",
+    ({ content: changed }) => {
+      changed.detailBlocks[0].level = 4;
+    },
+    /detail heading 1 must remain level 3/,
+  ],
+  [
+    "a changed paragraph lead shape",
+    ({ content: changed }) => {
+      delete changed.detailBlocks[1].lead;
+    },
+    /detail block 2 must preserve its lead text shape/,
+  ],
+  [
+    "changed list ordering",
+    ({ content: changed }) => {
+      changed.detailBlocks[2].ordered = true;
+    },
+    /detail list 3 must preserve its ordering/,
+  ],
+  [
+    "a changed list-item count",
+    ({ content: changed }) => changed.detailBlocks[2].items.pop(),
+    /detail list 3 items must contain 2 localized items, not 1/,
+  ],
+  [
+    "a changed list-item lead shape",
+    ({ content: changed }) => {
+      delete changed.detailBlocks[2].items[0].lead;
+    },
+    /detail block 3 item 1 must preserve its lead text shape/,
+  ],
+  [
+    "a changed FAQ count",
+    ({ content: changed }) => changed.faqs.pop(),
+    /faqs must contain 1 localized items, not 0/,
+  ],
+  [
+    "a changed feature-group count",
+    ({ content: changed }) => changed.featureGroups.pop(),
+    /feature groups must contain 1 localized items, not 0/,
+  ],
+  [
+    "a changed feature-item count",
+    ({ content: changed }) => changed.featureGroups[0].itemLabels.pop(),
+    /feature group 1 items must contain 1 localized items, not 0/,
+  ],
+  [
+    "a changed floor-plan count",
+    ({ content: changed }) => changed.floorPlans.pop(),
+    /floor plans must contain 1 localized items, not 0/,
+  ],
+  [
+    "a changed hero-image count",
+    ({ content: changed }) => changed.heroImageAlts.pop(),
+    /hero images must contain 1 localized items, not 0/,
+  ],
+  [
+    "a changed room count",
+    ({ content: changed }) => changed.roomTypes.pop(),
+    /room types must contain 1 localized items, not 0/,
+  ],
+  [
+    "a changed room-feature count",
+    ({ content: changed }) => changed.roomTypes[0].features.pop(),
+    /room type 1 features must contain 1 localized items, not 0/,
+  ],
+  [
+    "a changed room-image count",
+    ({ content: changed }) => changed.roomTypes[0].imageAlts.pop(),
+    /room type 1 images must contain 1 localized items, not 0/,
+  ],
+  [
+    "a changed surroundings-group count",
+    ({ content: changed }) => changed.surroundings.pop(),
+    /surroundings must contain 1 localized items, not 0/,
+  ],
+  [
+    "a changed surroundings-item count",
+    ({ content: changed }) => changed.surroundings[0].items.pop(),
+    /surroundings group 1 items must contain 1 localized items, not 0/,
+  ],
+  [
+    "a changed testimonial count",
+    ({ content: changed }) => changed.testimonialQuotes.pop(),
+    /testimonials must contain 1 localized items, not 0/,
+  ],
+];
+
+for (const [name, mutate, expectedError] of invalidCases) {
+  test(`rejects ${name}`, () => {
+    const changed = {
+      content: structuredClone(content),
+      facts: structuredClone(facts),
+    };
+    mutate(changed);
+
+    assert.throws(
+      () => localizeProperty(changed.facts, changed.content),
+      expectedError,
+    );
+  });
+}
+
+function readJson(url) {
+  return JSON.parse(readFileSync(url, "utf8"));
+}
+
+test("assembles every English and Japanese property from matching facts", () => {
+  const snapshot = readJson(
+    new URL(
+      "../src/app/(frontend)/[locale]/_data/property-content.generated.json",
+      import.meta.url,
+    ),
+  );
+  const localized = {
+    en: readJson(
+      new URL("../src/content/property-details/en.json", import.meta.url),
+    ),
+    ja: readJson(
+      new URL("../src/content/property-details/ja.json", import.meta.url),
+    ),
+  };
+  const factSlugs = snapshot.properties.map((property) => property.slug);
+
+  assert.equal(factSlugs.length, 41);
+  assert.equal(new Set(factSlugs).size, factSlugs.length);
+  assert.equal(
+    snapshot.properties.filter(({ propertyType }) => propertyType === "hotel")
+      .length,
+    16,
+  );
+  assert.equal(
+    snapshot.properties.filter(
+      ({ propertyType }) => propertyType === "service-apartment",
+    ).length,
+    25,
+  );
+
+  for (const [locale, properties] of Object.entries(localized)) {
+    assert.deepEqual(
+      properties.map((property) => property.slug).sort(),
+      [...factSlugs].sort(),
+      `${locale} property slugs must match the facts snapshot`,
+    );
+
+    const contentBySlug = new Map(
+      properties.map((property) => [property.slug, property]),
+    );
+    for (const property of snapshot.properties) {
+      assert.doesNotThrow(() =>
+        localizeProperty(property, contentBySlug.get(property.slug)),
+      );
+    }
+  }
+});

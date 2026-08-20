@@ -2,7 +2,6 @@ import {
   getPropertyDetailsContent,
   propertyDetailsContentSlugs,
   type PropertyDetailBlock,
-  type PropertyDetailText,
 } from "@/content/property-details";
 import type { Locale } from "@/i18n/locales";
 import {
@@ -21,6 +20,48 @@ export type PropertyImage = {
 };
 
 export type { PropertyDetailBlock };
+
+export type PropertyDetailBlockShape =
+  | {
+      level: 3 | 4;
+      type: "heading";
+    }
+  | {
+      hasLead: boolean;
+      type: "paragraph";
+    }
+  | {
+      itemHasLead: boolean[];
+      ordered: boolean;
+      type: "list";
+    };
+
+export type PropertyFacts = {
+  actionMode: PropertyContent["actionMode"];
+  contentShape: {
+    detailBlocks: PropertyDetailBlockShape[];
+    faqCount: number;
+    surroundingsItemCounts: number[];
+  };
+  featureGroupItemIcons: string[][];
+  floorPlanImages: string[];
+  googleReviewsUrl: string;
+  heroImageUrls: string[];
+  mapEmbedUrl: string;
+  propertyType: PropertyType;
+  roomTypes: Array<{
+    featureCount: number;
+    imageUrls: string[];
+  }>;
+  seoImage: string;
+  slug: string;
+  sourceName: string;
+  sourceUrl: string;
+  testimonials: Array<{
+    author: string;
+    rating: number;
+  }>;
+};
 
 export type PropertyContent = {
   actionMode: "booking" | "enquiry";
@@ -76,24 +117,34 @@ export type PropertyContent = {
   }>;
 };
 
-type PropertyContentSnapshot = {
-  capturedAt: string;
-  properties: PropertyContent[];
-  source: string;
-};
-
-const propertySnapshot: PropertyContentSnapshot = {
-  capturedAt: snapshot.capturedAt,
-  properties: snapshot.properties.map((property) => ({
-    ...property,
-    actionMode: parseActionMode(property.actionMode),
-    detailBlocks: property.detailBlocks.map(parsePropertyDetailBlock),
-    propertyType: parsePropertyType(property.propertyType),
+const properties: PropertyFacts[] = snapshot.properties.map((property) => ({
+  ...property,
+  actionMode: parseActionMode(property.actionMode),
+  contentShape: {
+    detailBlocks: property.contentShape.detailBlocks.map(
+      parsePropertyDetailBlockShape,
+    ),
+    faqCount: parseItemCount(
+      property.contentShape.faqCount,
+      `${property.slug} FAQs`,
+    ),
+    surroundingsItemCounts:
+      property.contentShape.surroundingsItemCounts.map((count, index) =>
+        parseItemCount(
+          count,
+          `${property.slug} surroundings group ${index + 1}`,
+        ),
+      ),
+  },
+  propertyType: parsePropertyType(property.propertyType),
+  roomTypes: property.roomTypes.map((room, index) => ({
+    ...room,
+    featureCount: parseItemCount(
+      room.featureCount,
+      `${property.slug} room type ${index + 1} features`,
+    ),
   })),
-  source: snapshot.source,
-};
-
-export const properties = propertySnapshot.properties;
+}));
 
 const propertyBySlug = new Map(
   properties.map((property) => [property.slug, property]),
@@ -101,6 +152,12 @@ const propertyBySlug = new Map(
 
 if (propertyBySlug.size !== properties.length) {
   throw new Error("Property slugs must be unique");
+}
+
+if (propertyDetailsContentSlugs.length !== properties.length) {
+  throw new Error(
+    "Property facts and localized details must contain the same slugs",
+  );
 }
 
 const localizedPropertyBySlug = new Map<
@@ -170,51 +227,55 @@ function parsePropertyType(value: string): PropertyType {
   throw new Error(`Unknown property type: ${value}`);
 }
 
-function parsePropertyDetailBlock(value: unknown): PropertyDetailBlock {
+function parsePropertyDetailBlockShape(
+  value: unknown,
+): PropertyDetailBlockShape {
   if (!isRecord(value)) {
-    throw new Error("Invalid property detail block.");
+    throw new Error("Invalid property detail block shape.");
   }
 
   if (value.type === "heading") {
-    if (
-      (value.level === 3 || value.level === 4) &&
-      typeof value.text === "string"
-    ) {
-      return { level: value.level, text: value.text, type: "heading" };
+    if (value.level === 3 || value.level === 4) {
+      return { level: value.level, type: "heading" };
     }
 
-    throw new Error("Invalid property detail heading.");
+    throw new Error("Invalid property detail heading shape.");
   }
 
   if (value.type === "paragraph") {
-    return { ...parsePropertyDetailText(value), type: "paragraph" };
+    if (typeof value.hasLead === "boolean") {
+      return { hasLead: value.hasLead, type: "paragraph" };
+    }
+
+    throw new Error("Invalid property detail paragraph shape.");
   }
 
   if (
     value.type === "list" &&
     typeof value.ordered === "boolean" &&
-    Array.isArray(value.items)
+    Array.isArray(value.itemHasLead) &&
+    value.itemHasLead.every((hasLead) => typeof hasLead === "boolean")
   ) {
     return {
-      items: value.items.map(parsePropertyDetailText),
+      itemHasLead: value.itemHasLead,
       ordered: value.ordered,
       type: "list",
     };
   }
 
-  throw new Error("Unknown property detail block.");
+  throw new Error("Unknown property detail block shape.");
 }
 
-function parsePropertyDetailText(value: unknown): PropertyDetailText {
+function parseItemCount(value: unknown, field: string) {
   if (
-    !isRecord(value) ||
-    typeof value.text !== "string" ||
-    (value.lead !== undefined && typeof value.lead !== "string")
+    typeof value !== "number" ||
+    !Number.isSafeInteger(value) ||
+    value < 0
   ) {
-    throw new Error("Invalid property detail text.");
+    throw new Error(`${field} count must be a non-negative integer`);
   }
 
-  return value.lead ? { lead: value.lead, text: value.text } : { text: value.text };
+  return value;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

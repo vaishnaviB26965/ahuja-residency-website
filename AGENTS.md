@@ -26,11 +26,10 @@ pnpm payload generate:importmap
 pnpm dev
 pnpm lint
 pnpm typecheck
+pnpm test
 pnpm locale:audit
-pnpm test:locale-audit
 pnpm route:audit
 pnpm route:manifest
-pnpm test:route-audit
 pnpm build
 pnpm start
 git diff --check

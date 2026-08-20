@@ -2,6 +2,23 @@ export const siteOrigin = "https://ahujaresidences.com";
 export const siteName = "Ahuja Residences";
 
 /**
+ * @param {string} pathname
+ * @param {string} [search]
+ * @returns {string | null}
+ */
+export function unprefixedEnglishLocation(pathname, search = "") {
+  if (pathname === "/en" || pathname === "/en/") {
+    return `/${search}`;
+  }
+
+  if (pathname.startsWith("/en/")) {
+    return `${pathname.slice(3)}${search}`;
+  }
+
+  return null;
+}
+
+/**
  * @param {string} path
  * @returns {string}
  */
