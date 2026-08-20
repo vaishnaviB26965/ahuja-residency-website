@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "title": "Find Hotels and Serviced Apartments | Ahuja Residences",
+    "description": "Find Ahuja Residences hotels and serviced apartments by location and length of stay."
+  },
+  "title": "Available properties",
+  "noResults": {
+    "title": "No matching properties",
+    "description": "Try another location or length of stay.",
+    "viewAll": "View all properties"
+  }
+}

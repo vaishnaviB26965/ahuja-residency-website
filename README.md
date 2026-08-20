@@ -1,7 +1,131 @@
 # Ahuja Residences Website
 
-Future brand-owned website for Ahuja Residences. The goal is a fast, trustworthy
-mobile experience that helps guests find the right property and book directly.
+Brand-owned Next.js and Payload CMS website for Ahuja Residences. The goal is a
+fast, trustworthy mobile experience that helps guests find the right property and
+book directly.
+
+English remains available at the existing unprefixed public URLs. Japanese is
+published at `/ja/` with the same stable path beneath that prefix. Guest routes are
+internally nested under one locale segment; locale routing does not change Payload
+or PostgreSQL.
+
+`src/i18n/locales.ts` owns the public-locale release gate. Public URL construction
+is centralized in `src/i18n/public-urls.mjs`, and page metadata composes from that
+same policy so routing, canonicals, language alternates, the sitemap, and the
+language selector cannot disagree. Both released locales publish reciprocal `en`,
+`ja`, and `x-default` alternates.
+`/en/...` permanently normalizes to unprefixed English, while reviewed legacy
+Japanese slugs permanently redirect to their same-page `/ja/...` canonical; the
+complete source-to-destination map lives in `URL_MIGRATION.md`.
+
+Fixed interface copy is stored in exact-shape `messages/en.json` and
+`messages/ja.json` dictionaries; typechecking fails if their keys diverge. The shared
+header and footer use those dictionaries, and the language selector keeps the guest
+on the equivalent page while preserving search parameters.
+
+The fixed property template chrome and booking/enquiry panel use the same audited
+dictionaries, including section labels, controls, form states, accessible names,
+and ICU-formatted values.
+
+Payload uses the same `en | ja` locale definition for editor-owned fields. Its
+global fallback is disabled, so a missing Japanese value stays missing instead of
+silently rendering English. Slugs and property types remain locale-invariant.
+
+English typography uses Jost and Marcellus. Japanese uses native Gothic and Mincho
+font stacks, preferring Noto when installed, plus strict Japanese line breaking.
+This avoids shipping the multi-megabyte CJK webfont payload.
+
+`pnpm locale:audit` additionally rejects missing, extra, blank, malformed, or
+placeholder-incompatible fixed messages, plus untranslated or English-only values
+outside the explicit invariant allowlist. It also rejects guest-facing literals in
+route families declared localized by `scripts/localized-source-audit.mjs`, so new
+copy cannot bypass the paired content files. It runs automatically before every
+build, followed in the same command by route, indexing-policy, and localized-metadata
+coverage checks.
+
+Long code-owned page content lives in paired `src/content/<family>/en.json` and
+`ja.json` files. The same audit rejects changed structure, missing values, and
+changed invariant URLs or identifiers; runtime selection requires an explicit
+locale and has no fallback branch.
+
+The same gate covers Contact Us, its disabled form state, thank-you and booking
+support states, and the Whistleblower Policy. Their metadata, accessible labels,
+form controls, contact details, and visible copy must remain complete in both
+languages. Careers is an intentional language-neutral redirect to the approved
+external recruitment handoff; it has no local copy to translate.
+
+The standalone FAQ page follows the same paired-content rule. FAQ groups,
+questions, answers, metadata, and its contact call-to-action are selected by an
+explicit locale, while stable group identifiers and referenced domains are audited
+as invariants.
+
+The Gallery and Testimonials follow that rule for metadata, headings, guest copy,
+interactive labels, and their contact calls-to-action. Reviewed image URLs remain
+locale-invariant, so they are not duplicated or used as translated copy.
+
+Hotel and service-apartment listing pages use one shared `PropertyListings`
+component.
+Root and city metadata, city labels, property card titles, filter copy, and result
+announcements are paired; stable slugs, filter values, and media URLs remain
+invariant. The homepage and noindex property-search results reuse the same city and
+property-title pairs rather than maintaining duplicate translation lists.
+
+Property-detail URLs, media, map/review destinations, provider modes, ratings, and
+other non-translatable facts remain in one shared reconstruction snapshot. Displayed
+property text lives in exact-shape `src/content/property-details/en.json` and
+`ja.json` pairs. The loader validates every paired array and editorial-block shape
+before combining localized text with those shared facts, so translated labels cannot
+silently attach to the wrong image, amenity, room, or location. All 41 details must
+have both language records at startup, and runtime reads only the requested localized
+record; it never returns the reconstruction snapshot as a language fallback.
+
+The News listing and its nine retained articles share one paired
+`src/content/news-posts/` source. Titles, excerpts, article bodies, metadata, image
+alt text, share labels, related-post controls, and dates are locale-aware; slugs,
+timestamps, author identifiers, media, and links are audited invariants. Internal
+article links preserve the active locale.
+
+The Blog homepage cards, listing, and all six pagination views share one paired
+`src/content/blog-previews/` list. A preview is a post identity, title, and excerpt;
+page numbers are derived views rather than stored content. All 49 Blog article bodies
+live in exact-shape English and Japanese `src/content/blog-articles/` lists, while
+`src/content/blog-posts.json` holds only the shared slug, date, and image. A missing
+article in either language returns 404; the Blog loader has no cross-language or
+reconstruction-snapshot fallback.
+
+Files, components, types, and message groups use plain guest-facing terms such as
+`PropertyListings` and `PropertyCityFilter`. Avoid CMS and SEO jargon such as
+“archive” in code names unless the code truly implements that technical concept.
+
+`src/i18n/public-routes.txt` freezes every retained public route identity and its
+indexing or redirect policy. `pnpm route:audit` derives the same inventory from the
+App Router and current property, Blog, and News sources; builds fail if the reviewed
+manifest drifts or a guest page bypasses the shared locale-aware metadata contract.
+The sitemap reads that manifest and includes only indexed routes for released
+locales; robots policy keeps admin/API routes and GPTBot out while allowing search
+and answer-engine crawlers needed for discovery.
+
+JSON-LD is rendered from the same localized content guests can see. The homepage
+publishes the organization identity and the FAQ page publishes its visible question
+and answer pairs. Property details publish their visible lodging type, description,
+images, amenities, accommodations, and navigation hierarchy. Hidden offers, prices,
+availability, ratings, or unsupported claims are not generated. Blog and News details
+publish their localized article identity, source publication date, image, publisher,
+and navigation hierarchy from the same paired post records used by the page.
+
+## Local development
+
+```bash
+nvm use
+corepack enable
+pnpm install
+docker compose up -d --wait postgres
+pnpm payload migrate
+pnpm dev
+```
+
+The English guest site is at `http://localhost:3000/`, Japanese is at
+`http://localhost:3000/ja/`, and Payload is at `http://localhost:3000/admin/`.
 
 - [ROADMAP.md](ROADMAP.md) — delivery phases and exit criteria
 - [URL_MIGRATION.md](URL_MIGRATION.md) — canonical production-to-local public URL

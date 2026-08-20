@@ -1,0 +1,30 @@
+{
+  "thankYou": {
+    "metadata": {
+      "title": "Thank You - Ahuja Residences"
+    },
+    "heroTitle": "Thank You",
+    "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/AR_Fontana_Suite-scaled.webp",
+    "imageAlt": "Ahuja Residences suite kitchen and welcome amenities",
+    "message": "Thank You for Your Enquiry! Our Team Will Get Back to You Shortly to Help Plan Your Perfect Stay.",
+    "home": {
+      "href": "/",
+      "label": "Return Home"
+    }
+  },
+  "bookingConfirmation": {
+    "metadata": {
+      "title": "Booking Confirmation - Ahuja Residences"
+    },
+    "heroTitle": "Booking Confirmation",
+    "title": "We Can't Display a Booking Confirmation Yet",
+    "providerStatus": "This website is not connected to the reservation provider, so it cannot verify a booking reference, payment, price, or availability.",
+    "supportGuidance": "If you completed a booking elsewhere, please use the confirmation sent by that provider or contact our reservations team.",
+    "phone": "+918899770770",
+    "callLabel": "Call +91 8899770770",
+    "contact": {
+      "href": "/contact-us/",
+      "label": "Contact Reservations"
+    }
+  }
+}

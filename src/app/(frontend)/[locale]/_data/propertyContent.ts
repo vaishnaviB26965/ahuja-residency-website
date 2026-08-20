@@ -1,0 +1,283 @@
+import {
+  getPropertyDetailsContent,
+  propertyDetailsContentSlugs,
+  type PropertyDetailBlock,
+} from "@/content/property-details";
+import type { Locale } from "@/i18n/locales";
+import {
+  getLocalizedContent,
+  type LocalizedContent,
+} from "@/i18n/localized-content";
+
+import { localizeProperty } from "./localizeProperty";
+import snapshot from "./property-content.generated.json";
+
+export type PropertyType = "hotel" | "service-apartment";
+
+export type PropertyImage = {
+  alt: string;
+  url: string;
+};
+
+export type { PropertyDetailBlock };
+
+export type PropertyDetailBlockShape =
+  | {
+      level: 3 | 4;
+      type: "heading";
+    }
+  | {
+      hasLead: boolean;
+      type: "paragraph";
+    }
+  | {
+      itemHasLead: boolean[];
+      ordered: boolean;
+      type: "list";
+    };
+
+export type PropertyFacts = {
+  actionMode: PropertyContent["actionMode"];
+  contentShape: {
+    detailBlocks: PropertyDetailBlockShape[];
+    faqCount: number;
+    surroundingsItemCounts: number[];
+  };
+  featureGroupItemIcons: string[][];
+  floorPlanImages: string[];
+  googleReviewsUrl: string;
+  heroImageUrls: string[];
+  mapEmbedUrl: string;
+  propertyType: PropertyType;
+  roomTypes: Array<{
+    featureCount: number;
+    imageUrls: string[];
+  }>;
+  seoImage: string;
+  slug: string;
+  sourceName: string;
+  sourceUrl: string;
+  testimonials: Array<{
+    author: string;
+    rating: number;
+  }>;
+};
+
+export type PropertyContent = {
+  actionMode: "booking" | "enquiry";
+  city: string;
+  detailBlocks: PropertyDetailBlock[];
+  faqs: Array<{
+    answer: string;
+    question: string;
+  }>;
+  featureGroups: Array<{
+    items: Array<{
+      icon: string;
+      label: string;
+    }>;
+    title: string;
+  }>;
+  floorPlans: Array<{
+    description: string;
+    image: string;
+    name: string;
+  }>;
+  googleReviewsUrl: string;
+  heroImages: PropertyImage[];
+  mapEmbedUrl: string;
+  name: string;
+  propertyType: PropertyType;
+  roomTypes: Array<{
+    description: string;
+    features: string[];
+    images: PropertyImage[];
+    name: string;
+  }>;
+  seo: {
+    description: string;
+    image: string;
+    title: string;
+  };
+  slug: string;
+  sourceName: string;
+  sourceUrl: string;
+  summary: string;
+  surroundings: Array<{
+    heading: string;
+    items: Array<{
+      distance: string;
+      name: string;
+    }>;
+  }>;
+  testimonials: Array<{
+    author: string;
+    quote: string;
+    rating: number;
+  }>;
+};
+
+const properties: PropertyFacts[] = snapshot.properties.map((property) => ({
+  ...property,
+  actionMode: parseActionMode(property.actionMode),
+  contentShape: {
+    detailBlocks: property.contentShape.detailBlocks.map(
+      parsePropertyDetailBlockShape,
+    ),
+    faqCount: parseItemCount(
+      property.contentShape.faqCount,
+      `${property.slug} FAQs`,
+    ),
+    surroundingsItemCounts:
+      property.contentShape.surroundingsItemCounts.map((count, index) =>
+        parseItemCount(
+          count,
+          `${property.slug} surroundings group ${index + 1}`,
+        ),
+      ),
+  },
+  propertyType: parsePropertyType(property.propertyType),
+  roomTypes: property.roomTypes.map((room, index) => ({
+    ...room,
+    featureCount: parseItemCount(
+      room.featureCount,
+      `${property.slug} room type ${index + 1} features`,
+    ),
+  })),
+}));
+
+const propertyBySlug = new Map(
+  properties.map((property) => [property.slug, property]),
+);
+
+if (propertyBySlug.size !== properties.length) {
+  throw new Error("Property slugs must be unique");
+}
+
+if (propertyDetailsContentSlugs.length !== properties.length) {
+  throw new Error(
+    "Property facts and localized details must contain the same slugs",
+  );
+}
+
+const localizedPropertyBySlug = new Map<
+  string,
+  LocalizedContent<PropertyContent>
+>(
+  propertyDetailsContentSlugs.map((slug) => {
+    const property = propertyBySlug.get(slug);
+    const englishContent = getPropertyDetailsContent("en", slug);
+    const japaneseContent = getPropertyDetailsContent("ja", slug);
+
+    if (!property || !englishContent || !japaneseContent) {
+      throw new Error(`Complete property details are missing for ${slug}`);
+    }
+
+    return [
+      slug,
+      {
+        en: localizeProperty(property, englishContent),
+        ja: localizeProperty(property, japaneseContent),
+      },
+    ];
+  }),
+);
+
+export function findProperty(
+  locale: Locale,
+  slug: string,
+  propertyType: PropertyType,
+) {
+  const localizedProperty = localizedPropertyBySlug.get(slug);
+  if (!localizedProperty) {
+    return;
+  }
+
+  const property = getLocalizedContent(localizedProperty, locale);
+
+  return property.propertyType === propertyType ? property : undefined;
+}
+
+export function getPropertyPath(property: PropertyContent) {
+  const directory =
+    property.propertyType === "hotel" ? "hotels" : "service-apartments";
+
+  return `/${directory}/${property.slug}/`;
+}
+
+export function getPropertyParams(propertyType: PropertyType) {
+  return properties
+    .filter((property) => property.propertyType === propertyType)
+    .map(({ slug }) => ({ slug }));
+}
+
+function parseActionMode(value: string): PropertyContent["actionMode"] {
+  if (value === "booking" || value === "enquiry") {
+    return value;
+  }
+
+  throw new Error(`Unknown property action mode: ${value}`);
+}
+
+function parsePropertyType(value: string): PropertyType {
+  if (value === "hotel" || value === "service-apartment") {
+    return value;
+  }
+
+  throw new Error(`Unknown property type: ${value}`);
+}
+
+function parsePropertyDetailBlockShape(
+  value: unknown,
+): PropertyDetailBlockShape {
+  if (!isRecord(value)) {
+    throw new Error("Invalid property detail block shape.");
+  }
+
+  if (value.type === "heading") {
+    if (value.level === 3 || value.level === 4) {
+      return { level: value.level, type: "heading" };
+    }
+
+    throw new Error("Invalid property detail heading shape.");
+  }
+
+  if (value.type === "paragraph") {
+    if (typeof value.hasLead === "boolean") {
+      return { hasLead: value.hasLead, type: "paragraph" };
+    }
+
+    throw new Error("Invalid property detail paragraph shape.");
+  }
+
+  if (
+    value.type === "list" &&
+    typeof value.ordered === "boolean" &&
+    Array.isArray(value.itemHasLead) &&
+    value.itemHasLead.every((hasLead) => typeof hasLead === "boolean")
+  ) {
+    return {
+      itemHasLead: value.itemHasLead,
+      ordered: value.ordered,
+      type: "list",
+    };
+  }
+
+  throw new Error("Unknown property detail block shape.");
+}
+
+function parseItemCount(value: unknown, field: string) {
+  if (
+    typeof value !== "number" ||
+    !Number.isSafeInteger(value) ||
+    value < 0
+  ) {
+    throw new Error(`${field} count must be a non-negative integer`);
+  }
+
+  return value;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}

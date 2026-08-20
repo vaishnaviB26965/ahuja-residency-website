@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import { Properties } from "@/collections/Properties";
 import { Users } from "@/collections/Users";
+import { defaultLocale, localeLabels, locales } from "@/i18n/locales";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -53,6 +54,11 @@ export default buildConfig({
   }),
   graphQL: {
     disable: true,
+  },
+  localization: {
+    defaultLocale,
+    fallback: false,
+    locales: locales.map((code) => ({ code, label: localeLabels[code] })),
   },
   secret: requireEnvironmentVariable("PAYLOAD_SECRET"),
   telemetry: false,

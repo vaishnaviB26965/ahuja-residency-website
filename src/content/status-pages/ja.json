@@ -1,0 +1,30 @@
+{
+  "thankYou": {
+    "metadata": {
+      "title": "お問い合わせありがとうございます - Ahuja Residences"
+    },
+    "heroTitle": "お問い合わせありがとうございます",
+    "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/AR_Fontana_Suite-scaled.webp",
+    "imageAlt": "Ahuja Residencesのスイートにあるキッチンとウェルカムアメニティ",
+    "message": "お問い合わせありがとうございます。理想のご滞在を計画できるよう、担当チームより近日中にご連絡いたします。",
+    "home": {
+      "href": "/",
+      "label": "ホームへ戻る"
+    }
+  },
+  "bookingConfirmation": {
+    "metadata": {
+      "title": "予約確認 - Ahuja Residences"
+    },
+    "heroTitle": "予約確認",
+    "title": "現在、予約確認を表示できません",
+    "providerStatus": "このウェブサイトは予約事業者のシステムに接続されていないため、予約番号、支払い、料金、空室状況を確認できません。",
+    "supportGuidance": "別のサイトで予約を完了された場合は、その事業者から届いた確認内容をご利用いただくか、予約担当チームまでお問い合わせください。",
+    "phone": "+918899770770",
+    "callLabel": "+91 8899770770へ電話する",
+    "contact": {
+      "href": "/contact-us/",
+      "label": "予約担当へ問い合わせる"
+    }
+  }
+}

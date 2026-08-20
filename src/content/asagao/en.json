@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "title": "Japanese Restaurants in Gurugram | Ahuja Residences Gurugram",
+    "description": "Stay at Ahuja Residences Gurugram with easy access to top Japanese restaurants, authentic cuisine, modern amenities, and a comfortable stay."
+  },
+  "hero": {
+    "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Cafe-breeze-9-scaled.jpg",
+    "title": "Asagao – The Japanese Kitchen & Bar"
+  },
+  "introduction": {
+    "eyebrow": "Authentic Japanese Dining",
+    "title": "Asagao – The Japanese Kitchen & Bar",
+    "description": "Elegant ambience and a refined dining experience in the heart of Gurugram."
+  },
+  "features": {
+    "experience": {
+      "alt": "Dining area at Asagao Japanese Kitchen and Bar",
+      "description": [
+        "Tucked quietly within AR Suites KLJ Square, Asagao is a homage to Japanese culture and cuisine. With just 58 seats, the space is intimate by design, allowing every meal to feel personal and unhurried.",
+        "Whether you are enjoying delicate sashimi, warming up with a bowl of ramen, or sipping a balanced cocktail, Asagao invites you to pause, savour, and reconnect—with the food, your company, and yourself."
+      ],
+      "eyebrow": "Here, Every Dish Tells a Japanese Story",
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Cafe-breeze-9-scaled.jpg",
+      "link": {
+        "href": "tel:+919311751847",
+        "label": "Book a Table"
+      },
+      "title": "The Asagao Experience"
+    },
+    "menu": {
+      "alt": "Japanese dishes served at Asagao",
+      "description": [
+        "Our menu features a thoughtful selection of Japanese delicacies, from traditional favourites to modern reinterpretations, with an emphasis on purity, balance, and careful technique."
+      ],
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Asagao-2-1536x1024.jpg",
+      "title": "A Menu Rooted in Purity and Craft"
+    },
+    "atmosphere": {
+      "alt": "Private dining room at Asagao",
+      "description": [
+        "With minimalist Japanese interiors, soft lighting, and gentle music, Asagao is made for guests who value slow moments and authentic connection.",
+        "Our hospitality is attentive yet unobtrusive, rooted in the Japanese philosophy of omotenashi, where every guest is cared for with sincerity."
+      ],
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Asagao-PDR-1536x1024.jpg",
+      "title": "Stillness, Sophistication & a Sense of Home"
+    }
+  },
+  "facts": {
+    "title": "What Awaits at Asagao",
+    "items": [
+      {
+        "title": "Cuisine",
+        "description": "Authentic Japanese food, fresh seafood, small plates, and curated desserts."
+      },
+      {
+        "title": "Bar Offerings",
+        "description": "IFL, IMFL, craft beers, cocktails, and mocktails."
+      },
+      {
+        "title": "Special Events",
+        "description": "Live music nights, themed dinner events, and weekend chef specials."
+      }
+    ]
+  },
+  "location": {
+    "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Asagao-PDR-1536x1024.jpg",
+    "title": "Asagao – The Japanese Kitchen & Bar",
+    "map": {
+      "href": "https://maps.google.com/?q=Asagao+The+Japanese+Kitchen+NH-8+Sector+83+Gurugram",
+      "label": "View location on Google Maps",
+      "title": "An authentic Japanese experience awaits at Asagao."
+    }
+  },
+  "contact": {
+    "overline": "Contact Us",
+    "title": "Let’s Plan Your Visit to Asagao",
+    "copy": "Plan a quiet dinner, a business meal, or a special evening at Asagao. Our team can help with table reservations and group dining.",
+    "imageAlt": "Ahuja Residences courtyard seating",
+    "contactLabel": "Contact Us",
+    "expertLabel": "Need help? Talk to an Expert",
+    "phone": "+91 9311751847 / 9773796460",
+    "href": "tel:+919311751847"
+  }
+}

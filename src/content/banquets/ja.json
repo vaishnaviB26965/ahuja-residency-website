@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "title": "グルガオンの結婚式・イベント向け宴会場 | アフジャ・レジデンス",
+    "description": "アフジャ・レジデンスがセクター25、セクター51、セクター83に展開する上質な宴会場で、心に残るお祝いのひとときを。"
+  },
+  "hero": {
+    "image": "https://ahujaresidences.com/wp-content/uploads/2025/01/3-2.png",
+    "title": "バンケット"
+  },
+  "introduction": {
+    "title": "レストラン＆バンケット",
+    "description": [
+      "柱のないバンケットホールは、優美なデザインとモダンな設備で、心に残る集いの舞台をつくります。洗練された意匠、優れた音響、柔軟な座席レイアウトを備え、思い出深いお祝いのために整えられた会場です。",
+      "細部への配慮、充実した設備、温かく控えめなサービスで、アフジャ・レジデンスがお客様の特別な時間を丁寧に支えます。"
+    ],
+    "sectionTitle": "グルグラムのバンケットホール"
+  },
+  "venues": [
+    {
+      "alt": "AIR by Ahuja Residencesのオアシス・バンケットホール",
+      "description": [
+        "交流会、結婚式前の催し、カンファレンス、企業イベントに対応する柱のないホールです。柔軟なレイアウトと行き届いたサービスをご用意します。"
+      ],
+      "details": [
+        {
+          "label": "イベント種別",
+          "value": "交流会、結婚式、企業イベント"
+        },
+        {
+          "label": "広さ",
+          "value": "2,000平方フィート"
+        },
+        {
+          "label": "収容人数",
+          "value": "立食120名"
+        }
+      ],
+      "eyebrow": "AIR by Ahuja Residences、セクター25",
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Oasis-Banquet-2-1536x949.png",
+      "link": {
+        "href": "/contact-us/",
+        "label": "詳しく見る"
+      },
+      "title": "オアシス・バンケットホール"
+    },
+    {
+      "alt": "ARスイーツKLJスクエアのオアシス・バンケットホール",
+      "description": [
+        "セクター83にある、交流会や企業イベント向けの上品な屋内会場です。柔軟な座席プランと現代的なイベント設備を備えています。"
+      ],
+      "details": [
+        {
+          "label": "イベント種別",
+          "value": "交流会＆企業イベント"
+        },
+        {
+          "label": "広さ",
+          "value": "1,500平方フィート"
+        },
+        {
+          "label": "収容人数",
+          "value": "100名"
+        }
+      ],
+      "eyebrow": "ARスイーツKLJスクエア、セクター83",
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Conference-hall-4-1536x1024.jpg",
+      "link": {
+        "href": "/contact-us/",
+        "label": "詳しく見る"
+      },
+      "title": "オアシス・バンケットホール"
+    },
+    {
+      "alt": "ARスイーツKLJスクエアのKLJローンズ",
+      "description": [
+        "大規模なお祝いや企業イベントに適した広々とした芝生会場です。自由な装飾、柔軟なステージ設営、多くのゲストを迎える余裕があります。"
+      ],
+      "details": [
+        {
+          "label": "イベント種別",
+          "value": "交流会＆企業イベント"
+        },
+        {
+          "label": "広さ",
+          "value": "屋外芝生会場"
+        },
+        {
+          "label": "収容人数",
+          "value": "着席500名"
+        }
+      ],
+      "eyebrow": "ARスイーツKLJスクエア、セクター83",
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1C3A8288h.jpg",
+      "link": {
+        "href": "/contact-us/",
+        "label": "詳しく見る"
+      },
+      "title": "KLJローンズ"
+    },
+    {
+      "alt": "アフジャ・レジデンシー・メイフィールド・ガーデンのオアシス・バンケットホール",
+      "description": [
+        "セクター51にある、お祝いやビジネスイベント向けの広々としたバンケットホールです。心を配ったサービスと柔軟な会場レイアウトで支えます。"
+      ],
+      "details": [
+        {
+          "label": "イベント種別",
+          "value": "交流会＆企業イベント"
+        },
+        {
+          "label": "広さ",
+          "value": "2,500平方フィート"
+        },
+        {
+          "label": "収容人数",
+          "value": "150名"
+        }
+      ],
+      "eyebrow": "アフジャ・レジデンシー・メイフィールド・ガーデン、セクター51",
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/MAYFIELD_OASIS_4-scaled.jpg",
+      "link": {
+        "href": "/contact-us/",
+        "label": "詳しく見る"
+      },
+      "title": "オアシス・バンケットホール"
+    }
+  ],
+  "contact": {
+    "overline": "お問い合わせ",
+    "title": "心に残る集いを計画しましょう",
+    "copy": "お祝いの内容とご予定の人数をお聞かせください。イベントチームが会場やレイアウトを比較し、具体的な次のステップをご案内します。",
+    "contactLabel": "お問い合わせ",
+    "expertLabel": "ご相談はお電話で",
+    "imageAlt": "アフジャ・レジデンスの中庭に設けられた客席",
+    "phone": "+91 9311751847 / 9773796460",
+    "href": "tel:+919311751847"
+  }
+}

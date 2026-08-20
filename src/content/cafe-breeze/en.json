@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "title": "Good Cafes & Coffee Shops in Gurgaon | Ahuja Residences",
+    "description": "Wonderful coffee shops and cafés near Ahuja Residences Gurgaon offer cozy settings and convenient access to popular dining and leisure spots."
+  },
+  "hero": {
+    "image": "https://ahujaresidences.com/wp-content/uploads/2025/01/3-2.png",
+    "title": "Cafe Breeze - All Day Dining Restaurant"
+  },
+  "introduction": {
+    "eyebrow": "For Every Palate",
+    "title": "Café Breeze",
+    "description": "Indulge in authentic, diverse cuisines with vegan and gluten-free options, served with thoughtful hospitality from breakfast through dinner."
+  },
+  "features": [
+    {
+      "alt": "Warm, airy dining room at Café Breeze",
+      "description": [
+        "Café Breeze is a peaceful hideaway where wholesome food and heartfelt hospitality come together. With intimate seating, it is personal by design—ideal for long brunches, quiet dinners, and everything in between.",
+        "Soft lighting, airy spaces, and courteous service make it an everyday go-to as well as a once-in-a-while indulgence."
+      ],
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/2M9A5747-copy-1-1536x987.webp",
+      "link": {
+        "href": "tel:+919311751847",
+        "label": "Book Your Table Now"
+      },
+      "title": "A Café That Feels Like a Warm Hug"
+    },
+    {
+      "alt": "Café Breeze at AIR by Ahuja Residences",
+      "description": [
+        "Within the serene ambience of AIR by Ahuja Residences, Café Breeze offers a cosy retreat with Indian, Chinese, and Continental favourites for breakfast, lunch, and dinner.",
+        "Themed dinners and weekend chef specials bring something new to the table throughout the week."
+      ],
+      "details": [
+        {
+          "label": "Hours",
+          "value": "7:30 AM – 10:30 PM"
+        }
+      ],
+      "eyebrow": "Sector 25, Sarhol, Gurugram",
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-21-1536x1024.webp",
+      "link": {
+        "href": "tel:+919311751847",
+        "label": "Book Your Table Now"
+      },
+      "title": "Café Breeze — AIR by Ahuja Residences"
+    },
+    {
+      "alt": "Café Breeze at Ahuja Residences Mayfield Garden",
+      "description": [
+        "This cosy restaurant pairs comforting favourites with an exciting mix of Indian, Chinese, and Continental flavours, including vegan and gluten-free options.",
+        "Weekly themed dinners and chef specials make it an easy choice for any occasion."
+      ],
+      "details": [
+        {
+          "label": "Hours",
+          "value": "7:30 AM – 10:30 PM"
+        }
+      ],
+      "eyebrow": "Sector 51, Gurugram",
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/261A0933-1-1536x1046.webp",
+      "link": {
+        "href": "tel:+919311751847",
+        "label": "Book Your Table Now"
+      },
+      "title": "Café Breeze — Ahuja Residences Mayfield Garden"
+    },
+    {
+      "alt": "Wide view of Café Breeze at AR Suites KLJ Square",
+      "description": [
+        "Café Breeze at AR Suites KLJ Square focuses on fresh ingredients and balanced flavours. From hearty meals to light bites, its diverse menu includes vegan and gluten-free choices throughout the day."
+      ],
+      "details": [
+        {
+          "label": "Hours",
+          "value": "7:30 AM – 10:30 PM"
+        }
+      ],
+      "eyebrow": "NH-8, Sector 83, Gurugram",
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/Cafe-breeze-wide-view-3-scaled.jpg",
+      "link": {
+        "href": "tel:+919311751847",
+        "label": "Book Your Table Now"
+      },
+      "title": "Café Breeze — AR Suites KLJ Square"
+    }
+  ],
+  "locationsIntroduction": {
+    "eyebrow": "Three Gurugram Addresses",
+    "title": "Our Locations",
+    "description": "Find the same easy-going Café Breeze welcome in Sector 25, Sector 51, and Sector 83."
+  },
+  "menu": {
+    "alt": "Café Breeze dishes prepared for all-day dining",
+    "description": [
+      "Indian mains & street-style starters",
+      "Chinese bowls & stir-fried favorites",
+      "Continental grills & baked delights",
+      "Fresh juices, craft beverages, and desserts",
+      "Vegan & gluten-free options available"
+    ],
+    "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-2.6-1-1024x682.webp",
+    "title": "Flavours That Travel. Comfort That Stays."
+  },
+  "reservation": {
+    "overline": "Table Reservations",
+    "title": "Plan Your Next Café Breeze Visit",
+    "copy": "Online table reservations are being connected to the local booking journey. Until then, our restaurant team can confirm your table directly by phone.",
+    "href": "tel:+919311751847",
+    "label": "Book Your Table Now"
+  },
+  "locationPanel": {
+    "ariaLabel": "Café Breeze locations",
+    "linkLabel": "View {title} on Google Maps",
+    "locations": [
+      {
+        "address": "Sector 25, Gurugram, Sarhol, Haryana",
+        "href": "https://maps.google.com/?q=Cafe+Breeze+Air+by+Ahuja+Residences",
+        "title": "Café Breeze — AIR by Ahuja Residences"
+      },
+      {
+        "address": "Sector 51, Gurugram, Haryana",
+        "href": "https://maps.google.com/?q=Cafe+Breeze+Ahuja+Residences+Mayfield+Garden",
+        "title": "Café Breeze — Ahuja Residences Mayfield Garden"
+      },
+      {
+        "address": "NH-8, Sector 83, Gurugram, Haryana",
+        "href": "https://maps.google.com/?q=Cafe+Breeze+AR+Suites+KLJ+Square+Gurugram",
+        "title": "Café Breeze — AR Suites KLJ Square"
+      }
+    ]
+  },
+  "contact": {
+    "overline": "Contact Us",
+    "title": "A Place You’ll Always Come Back To",
+    "copy": "Whether it is a themed brunch, an acoustic evening, or a relaxed meal with family, Café Breeze is your place to unwind.",
+    "contactLabel": "Contact Us",
+    "expertLabel": "Need help? Talk to an Expert",
+    "imageAlt": "Ahuja Residences courtyard seating",
+    "phone": "+91 9311751847 / 9773796460",
+    "href": "tel:+919311751847"
+  }
+}

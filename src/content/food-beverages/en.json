@@ -1,0 +1,101 @@
+{
+  "metadata": {
+    "title": "Food & Beverages - Ahuja Residences"
+  },
+  "hero": {
+    "image": "https://ahujaresidences.com/wp-content/uploads/2025/01/3-2.png",
+    "title": "Restaurants"
+  },
+  "introduction": {
+    "eyebrow": "Where Dining Becomes a Memory",
+    "title": "Curated Menus. Distinctive Ambience. Hospitality on Every Plate.",
+    "description": [
+      "Each dining space at Ahuja Residences reflects our commitment to comfort, culture, and culinary integrity. From laid-back cafés to specialty restaurants, we serve thoughtfully prepared meals in atmospheres suited to a working breakfast, a quiet evening, or a celebratory dinner.",
+      "These are places where conversations unfold, memories are made, and the everyday feels a little more special."
+    ]
+  },
+  "restaurants": [
+    {
+      "alt": "Café Breeze dining room at AIR by Ahuja Residences",
+      "description": [
+        "A serene all-day multicuisine restaurant serving authentic flavours in a refined, elegant setting."
+      ],
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/JCM-77-BANQUET.jpg",
+      "link": {
+        "href": "/cafe-breeze/",
+        "label": "Explore More"
+      },
+      "title": "Café Breeze — AIR by Ahuja Residences"
+    },
+    {
+      "alt": "Warm Welcome Café at AR Suites KLJ Square",
+      "description": [
+        "A cosy, laid-back café for relaxed conversations over fresh brews, pastries, and comfort bites."
+      ],
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/0F5A3591d-1.jpg",
+      "link": {
+        "href": "/contact-us/",
+        "label": "Explore More"
+      },
+      "title": "The Warm Welcome Café — AR Suites KLJ Square"
+    },
+    {
+      "alt": "Asagao Japanese Kitchen and Bar",
+      "description": [
+        "An authentic Japanese dining destination in Gurugram, pairing traditional flavours with a thoughtfully curated bar."
+      ],
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/93298.jpg.jpeg",
+      "link": {
+        "href": "/asagao/",
+        "label": "Explore More"
+      },
+      "title": "Asagao, Japanese Kitchen & Bar — AR Suites KLJ Square"
+    },
+    {
+      "alt": "Café Breeze multicuisine dining room at AR Suites KLJ Square",
+      "description": [
+        "A tastefully designed multicuisine restaurant offering global flavours and warm hospitality in a refined ambience."
+      ],
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/47181.jpg.jpeg",
+      "link": {
+        "href": "/cafe-breeze/",
+        "label": "Explore More"
+      },
+      "title": "Café Breeze — AR Suites KLJ Square"
+    },
+    {
+      "alt": "Café Breeze at Ahuja Residency Mayfield Garden",
+      "description": [
+        "Comfort food meets understated elegance at this multicuisine restaurant known for clean flavours and a calm atmosphere."
+      ],
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/29299.jpg",
+      "link": {
+        "href": "/cafe-breeze/",
+        "label": "Explore More"
+      },
+      "title": "Café Breeze — Ahuja Residency Mayfield Garden"
+    },
+    {
+      "alt": "Atrium Restaurant at AR Suites Jewels Royale in Pune",
+      "description": [
+        "Bright, inviting, and multicuisine by nature, Atrium offers an elevated yet familiar dining experience in Pune."
+      ],
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/IMG_5717-scaled.jpg",
+      "link": {
+        "href": "/contact-us/",
+        "label": "Explore More"
+      },
+      "title": "Atrium Restaurant — AR Suites Jewels Royale, Pune"
+    }
+  ],
+  "contact": {
+    "overline": "Contact Us",
+    "title": "Let Us Set the Table for You",
+    "copy": "From curated menus to cosy corners, every dining experience is designed to feel special. Reach out for reservations, event dining options, or details about our culinary offerings.",
+    "contactLabel": "Contact Us",
+    "expertLabel": "Need help? Talk to an Expert",
+    "imageAlt": "Ahuja Residences courtyard seating",
+    "phone": "+91 8899770770",
+    "href": "tel:+918899770770"
+  }
+}

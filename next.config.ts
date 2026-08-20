@@ -1,60 +1,56 @@
 import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+function redirectWithSlashVariants(
+  source: string,
+  destination: string,
+  permanent = true,
+) {
+  return [source, `${source}/`].map((variant) => ({
+    destination,
+    permanent,
+    source: variant,
+  }));
+}
 
 const nextConfig: NextConfig = {
+  // Keep proxy decisions on the public URL so next-intl's internal `/en`
+  // rewrite is not mistaken for an explicit default-locale request.
+  skipProxyUrlNormalize: true,
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [
-      {
-        destination: "/service-apartments/gurugram/",
-        permanent: true,
-        source: "/service-apartments/gurgoan",
-      },
-      {
-        destination: "/service-apartments/gurugram/",
-        permanent: true,
-        source: "/service-apartments/gurgoan/",
-      },
-      {
-        destination: "/service-apartments/delhi/",
-        permanent: true,
-        source: "/service-apartment/delhi",
-      },
-      {
-        destination: "/service-apartments/delhi/",
-        permanent: true,
-        source: "/service-apartment/delhi/",
-      },
-      {
-        destination: "/blogs/search-listing/",
-        permanent: false,
-        source: "/search",
-      },
-      {
-        destination: "/blogs/search-listing/",
-        permanent: false,
-        source: "/search/",
-      },
-      {
-        destination: "/banquets/",
-        permanent: true,
-        source: "/banquets-and-lawns",
-      },
-      {
-        destination: "/banquets/",
-        permanent: true,
-        source: "/banquets-and-lawns/",
-      },
-      {
-        destination: "/blogs/",
-        permanent: true,
-        source: "/blogs/blog",
-      },
-      {
-        destination: "/blogs/",
-        permanent: true,
-        source: "/blogs/blog/",
-      },
+      ...redirectWithSlashVariants(
+        "/service-apartments/gurgoan",
+        "/service-apartments/gurugram/",
+      ),
+      ...redirectWithSlashVariants(
+        "/service-apartment/delhi",
+        "/service-apartments/delhi/",
+      ),
+      ...redirectWithSlashVariants(
+        "/search",
+        "/blogs/search-listing/",
+        false,
+      ),
+      ...redirectWithSlashVariants("/banquets-and-lawns", "/banquets/"),
+      ...redirectWithSlashVariants("/blogs/blog", "/blogs/"),
+      ...redirectWithSlashVariants(
+        "/ja/banquets-and-lawns",
+        "/ja/banquets/",
+      ),
+      ...redirectWithSlashVariants("/ja/blogs/blog", "/ja/blogs/"),
+      ...redirectWithSlashVariants(
+        "/ja/blogs/%E6%A4%9C%E7%B4%A2%E3%83%AA%E3%82%B9%E3%83%88",
+        "/ja/blogs/search-listing/",
+      ),
+      ...redirectWithSlashVariants(
+        "/ja/%E3%83%9B%E3%83%86%E3%83%AB/:slug",
+        "/ja/hotels/:slug/",
+      ),
     ];
   },
   images: {
@@ -62,12 +58,6 @@ const nextConfig: NextConfig = {
       {
         hostname: "ahujaresidences.com",
         pathname: "/wp-content/uploads/**",
-        protocol: "https",
-      },
-      {
-        hostname: "ahujaresidences.com",
-        pathname:
-          "/wp-content/plugins/translatepress-multilingual/assets/flags/**",
         protocol: "https",
       },
       {
@@ -82,4 +72,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPayload(nextConfig);
+export default withNextIntl(withPayload(nextConfig));

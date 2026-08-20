@@ -1,0 +1,160 @@
+import type { Metadata } from "next";
+import { getBanquetsContent } from "@/content/banquets";
+import { getVenueCapacityContent } from "@/content/venue-capacity";
+import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
+import { CapacityTable } from "../_components/CapacityTable";
+import { DiningContact } from "../_components/DiningContact";
+import {
+  FeatureSections,
+  withFeaturePresentations,
+} from "../_components/FeatureSections";
+import { VenuePageHero } from "../_components/VenuePageHero";
+
+type BanquetsPageProps = {
+  params: Promise<{ locale: Locale }>;
+};
+
+const venuePresentations = [
+  {
+    dimensions: {
+      desktopHeight: 439,
+      desktopImageHeight: 319,
+      desktopImageWidth: 516,
+      mobileHeight: 755,
+      mobileImageHeight: 216,
+      tabletHeight: 958,
+      tabletImageHeight: 426,
+      tabletImageWidth: 688,
+    },
+    tone: "sage",
+  },
+  {
+    dimensions: {
+      desktopHeight: 469,
+      desktopImageHeight: 349,
+      desktopImageWidth: 524,
+      mobileHeight: 744,
+      mobileImageHeight: 233,
+      tabletHeight: 963,
+      tabletImageHeight: 459,
+      tabletImageWidth: 688,
+    },
+    imageSide: "right",
+    tone: "blue",
+  },
+  {
+    dimensions: {
+      desktopHeight: 464,
+      desktopImageHeight: 344,
+      desktopImageWidth: 516,
+      mobileHeight: 744,
+      mobileImageHeight: 233,
+      tabletHeight: 963,
+      tabletImageHeight: 459,
+      tabletImageWidth: 688,
+    },
+    tone: "sage",
+  },
+  {
+    dimensions: {
+      desktopHeight: 469,
+      desktopImageHeight: 349,
+      desktopImageWidth: 524,
+      mobileHeight: 744,
+      mobileImageHeight: 233,
+      tabletHeight: 963,
+      tabletImageHeight: 459,
+      tabletImageWidth: 688,
+    },
+    imageSide: "right",
+    tone: "blue",
+  },
+] as const;
+
+export async function generateMetadata({
+  params,
+}: BanquetsPageProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getBanquetsContent(locale).metadata,
+    path: "/banquets/",
+  });
+}
+
+export default async function BanquetsPage({ params }: BanquetsPageProps) {
+  const { locale } = await params;
+  const content = getBanquetsContent(locale);
+  const capacityContent = getVenueCapacityContent(locale);
+  const venues = withFeaturePresentations(content.venues, venuePresentations);
+
+  return (
+    <main id="main-content">
+      <VenuePageHero
+        image={content.hero.image}
+        style="banquet"
+        title={content.hero.title}
+      />
+      <BanquetsIntroduction content={content.introduction} />
+      <FeatureSections
+        idPrefix="banquet-venue"
+        items={venues}
+        mobileGap
+        variant="banquet"
+      />
+      <CapacityTable content={capacityContent} locale={locale} />
+      <DiningContact
+        contactLabel={content.contact.contactLabel}
+        copy={content.contact.copy}
+        expertLabel={content.contact.expertLabel}
+        imageAlt={content.contact.imageAlt}
+        mobileHeight={944}
+        overline={content.contact.overline}
+        phone={content.contact.phone}
+        phoneHref={content.contact.href}
+        tabletHeight={620}
+        title={content.contact.title}
+      />
+    </main>
+  );
+}
+
+function BanquetsIntroduction({
+  content,
+}: {
+  content: ReturnType<typeof getBanquetsContent>["introduction"];
+}) {
+  return (
+    <>
+      <section
+        aria-labelledby="banquets-introduction-title"
+        className="mt-[50px] h-[412px] px-5 text-center sm:h-[202px] nav:h-[182px] nav:px-[50px]"
+      >
+        <h2
+          className="font-display text-brand pt-[10px] text-[2.5rem] leading-none font-normal"
+          id="banquets-introduction-title"
+        >
+          {content.title}
+        </h2>
+        <div className="mx-auto mt-5 max-w-[1340px] space-y-4 text-base leading-[1.7] text-black">
+          {content.description.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+      <section
+        aria-labelledby="banquet-halls-title"
+        className="mt-[50px] flex h-[250px] items-start justify-center px-5 pt-10 text-center sm:h-[100px] nav:h-[144px] nav:px-10"
+      >
+        <h2
+          className="font-display text-brand text-[2.5rem] leading-none font-normal"
+          id="banquet-halls-title"
+        >
+          {content.sectionTitle}
+        </h2>
+      </section>
+    </>
+  );
+}

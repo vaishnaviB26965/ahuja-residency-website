@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "title": "ホテル・サービスアパートメントを検索 | Ahuja Residences",
+    "description": "ロケーションと滞在期間から、Ahuja Residencesのホテルとサービスアパートメントを検索できます。"
+  },
+  "title": "ご利用可能な施設",
+  "noResults": {
+    "title": "条件に一致する施設がありません",
+    "description": "別のロケーションまたは滞在期間をお試しください。",
+    "viewAll": "すべての施設を表示"
+  }
+}

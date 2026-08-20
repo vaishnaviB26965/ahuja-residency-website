@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "title": "ホスピタリティサービス | Ahuja Residences",
+    "description": "デリー首都圏で、内装改修、物件メンテナンス、施設管理、ディープクリーニング、賃貸管理を一括してご提供します。"
+  },
+  "hero": {
+    "title": "ホスピタリティ・サービス"
+  },
+  "services": {
+    "overline": "住宅・オフィス向け",
+    "title": "LPCSが提供するサービス",
+    "items": [
+      {
+        "description": "上質なモジュラーキッチンや洗面・浴室から、オーダーメイドの大理石床や複合フローリングまで、物件全体の改修を一括して承ります。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2026/06/designer.png",
+        "title": "一括改修・設計"
+      },
+      {
+        "description": "組積工事、二重天井、間仕切り、構造グラウト工事に、確かな防水施工を組み合わせて高品質に仕上げます。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/building.png",
+        "title": "建築・構造工事"
+      },
+      {
+        "description": "集中型、個別型、隠蔽型の空調設備について、設置から保守まで一括で対応し、快適な室内環境を保ちます。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/05/sustainable-practices.png",
+        "title": "空調設備（HVAC）"
+      },
+      {
+        "description": "配線、最新の照明設備、厳格な安全点検を総合的に行い、電気事故や火災のリスクを抑えます。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2026/06/electric-safety.png",
+        "title": "電気設備・安全対策"
+      },
+      {
+        "description": "水栓、シンク、オーダーメイドのシャワーブース、高効率な排水設備を、選定から施工まで一括して対応します。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2026/06/plumbing-1.png",
+        "title": "給排水設備の一括対応"
+      },
+      {
+        "description": "丁寧な塗装と精密な表面研磨により、空間全体に洗練された美しさと上質な輝きをもたらします。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2026/06/surface-polishing.png",
+        "title": "仕上げ工事"
+      },
+      {
+        "description": "環境に配慮した高度なシロアリ・害虫対策で、大切な物件を長期にわたり守ります。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2026/06/eco-pest-control.png",
+        "title": "環境・安全対策"
+      },
+      {
+        "description": "科学的な空気質調査と高度な室内汚染対策により、健やかで呼吸しやすい室内環境を整えます。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/05/air-conditioner.png",
+        "title": "室内空気質対策"
+      },
+      {
+        "description": "専門的なディープクリーニングに加え、ご希望に合わせた毎日・毎週・毎月のハウスキーピングを管理します。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2026/06/house-keeping.png",
+        "title": "施設管理・清掃"
+      }
+    ]
+  },
+  "assets": {
+    "title": "専門的な物件・資産管理",
+    "maintenance": {
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/9821-scaled.jpg",
+      "imageAlt": "適切に保守されたモダンな住宅の室内",
+      "title": "物件の保守・管理",
+      "points": [
+        "定期的な予防保全計画により、不動産資産の長期的な価値を守ります。",
+        "厳格な防犯・構造安全点検を行い、空室物件を損傷から保護します。",
+        "室内の清潔さを総合的に点検し、いつでも入居できる状態を維持します。"
+      ]
+    },
+    "tenancy": {
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/interior-design-concept-sale-home-decorations-furniture-promotions-discounts-it-is-surrounded-by-beds-sofas-armchairs-advertising-spaces-banner-white-background-3d-render-scaled.jpg",
+      "imageAlt": "専門チームが管理する家具付き住宅の室内",
+      "title": "賃貸管理の一括対応",
+      "points": [
+        "入居者からの毎月の賃料を円滑に回収・記録し、オーナーへ直接送金します。",
+        "公共料金、電気料金、管理組合費などの定期的な支払いを遅滞なく管理します。",
+        "定期点検から退去時のディープクリーニング、修繕、再塗装まで一括して対応します。"
+      ]
+    },
+    "tailored": {
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/13446480_5258235-1-scaled.jpg",
+      "imageAlt": "物件管理の専門家が支える、ニーズに合わせた住宅の室内",
+      "title": "ニーズに合わせた管理プラン",
+      "points": [
+        "お客様の具体的な収益目標に合わせ、物件管理プランをきめ細かく設計します。",
+        "一戸の住戸から大規模な不動産ポートフォリオまで、柔軟に拡張できる保守体制を整えます。",
+        "専任の専門家が運営を監督し、遠隔地のオーナーや在外インド人（NRI）のお客様にも確かな安心をご提供します。"
+      ]
+    }
+  },
+  "contacts": {
+    "overline": "デリー首都圏でサービスを提供",
+    "title": "お問い合わせ",
+    "projects": {
+      "description": "一括工事、保守、組積、電気、給排水、塗装・研磨、防水工事に対応します。",
+      "href": "tel:+919650696920",
+      "name": "Bhanu Pratap",
+      "phone": "+91 96506 96920",
+      "title": "改装・修繕・メンテナンスの一括対応"
+    },
+    "facilities": {
+      "description": "施設管理、産業施設・住宅のディープクリーニング、ハウスキーピングに対応します。",
+      "href": "tel:+919650696930",
+      "name": "Sunil Verma",
+      "phone": "+91 96506 96930",
+      "title": "施設管理・ディープクリーニング"
+    },
+    "digital": {
+      "description": "ご要望の詳細、物件概要、その他のオンラインでのお問い合わせを承ります。",
+      "email": "info@limepropcare.com",
+      "href": "mailto:info@limepropcare.com",
+      "title": "オンラインでのお問い合わせ"
+    }
+  },
+  "contact": {
+    "overline": "お問い合わせ",
+    "title": "煩雑な管理は、私たちにお任せください",
+    "description": "住まいの立ち上げ、遠隔地からの物件管理、海外チーム向けの文化に配慮した滞在環境まで、Ahujaの関連サービスが細やかさ、正確さ、専門性をもってサポートします。",
+    "imageAlt": "Ahuja Residencesの中庭にあるシーティングエリア",
+    "contactLabel": "お問い合わせ",
+    "expertLabel": "お困りですか？専門スタッフに相談する"
+  }
+}

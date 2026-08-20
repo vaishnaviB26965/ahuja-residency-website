@@ -86,10 +86,10 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'ja') | ('en' | 'ja')[];
   globals: {};
   globalsSelect: {};
-  locale: null;
+  locale: 'en' | 'ja';
   widgets: {
     collections: CollectionsWidget;
   };

@@ -1,0 +1,267 @@
+{
+  "hero": {
+    "slides": [
+      {
+        "description": "ビジネスに必要な設備と、仕事後のくつろぎを理想的なバランスで。",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/IMG-20220322-WA0013-5.webp",
+        "title": "ビジネストラベルを再定義"
+      },
+      {
+        "description": "利便性、快適さ、価値を追求した質の高い滞在を。",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/01/71434.jpg",
+        "title": "上質をスタンダードに"
+      },
+      {
+        "description": "最新設備を備えた高品質なサービスアパートメントで、ストレスのない暮らしを。",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/261A0965-2.webp",
+        "title": "我が家のようなホスピタリティを"
+      },
+      {
+        "description": "レジャーから出張まで、インド各地で洗練された新しい暮らし方・働き方をお届けします。",
+        "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/2M9A5747-copy-1-scaled.webp",
+        "title": "インドの滞在スタイルを変える"
+      }
+    ],
+    "pauseSlideshow": "ヒーロースライドショーを一時停止",
+    "playSlideshow": "ヒーロースライドショーを再生"
+  },
+  "introduction": {
+    "search": {
+      "ariaLabel": "宿泊施設を検索",
+      "locationLabel": "ロケーション",
+      "allLocations": "すべてのロケーション",
+      "stayLengthLabel": "滞在期間",
+      "allStayLengths": "すべての滞在期間",
+      "stayLengthLabels": {
+        "1-day": "1日",
+        "one-month": "1か月",
+        "one-month-2": "1か月以上",
+        "10-days": "10日以上",
+        "2-3-days": "2～3日",
+        "4-5-days": "4～5日"
+      },
+      "submit": "検索"
+    },
+    "aboutImageAlt": "Ahuja Residencesのホテル外観",
+    "title": "Ahuja Residencesへようこそ",
+    "description": "Ahuja Residencesでは、上質なホテルとサービスアパートメントを取りそろえ、皆様をお迎えしています。インド各地の利便性に優れた一等地で、細やかなサービスと21世紀の快適さを、変わらぬおもてなしの心とともにお届けします。",
+    "moreAboutUs": "私たちについて",
+    "statisticsAriaLabel": "Ahuja Residencesの概要",
+    "statistics": [
+      {
+        "label": "客室",
+        "value": 2500
+      },
+      {
+        "label": "インド国内の展開都市",
+        "value": 10
+      },
+      {
+        "label": "年の実績",
+        "value": 40
+      }
+    ],
+    "valueSuffix": "以上"
+  },
+  "stayOverview": {
+    "business": {
+      "imageAlt": "グルグラムのThe Belaireレジデンス",
+      "overline": "ビジネス滞在を支える環境",
+      "title": "Ahuja Residencesなら、出張もいつも以上の体験に",
+      "introduction": "Ahuja Residencesは、ビジネストラベラーの生産性を支える設備とサービスを総合的に提供しています。",
+      "facilitySegments": [
+        {
+          "text": "専用の",
+          "emphasis": false
+        },
+        {
+          "text": "会議・カンファレンススペース",
+          "emphasis": true
+        },
+        {
+          "text": "、",
+          "emphasis": false
+        },
+        {
+          "text": "ビジネス向け設備",
+          "emphasis": true
+        },
+        {
+          "text": "、",
+          "emphasis": false
+        },
+        {
+          "text": "ラグジュアリースイート",
+          "emphasis": true
+        },
+        {
+          "text": "、選りすぐりの",
+          "emphasis": false
+        },
+        {
+          "text": "カフェやレストラン",
+          "emphasis": true
+        },
+        {
+          "text": "を備え、重要な会議から少人数での会食まで、さまざまなビジネスシーンにふさわしい環境をご用意しています。",
+          "emphasis": false
+        }
+      ],
+      "experience": "洗練された空間、時代を超えて愛される内装、心のこもったサービス、上質な食事が滞在を彩ります。設備の整ったスイート、行き届いたコンシェルジュサービス、確かな運営品質により、宿泊以上の価値をお届けします。",
+      "closing": "仕事に集中する時間を。滞在中のことは、私たちにお任せください。",
+      "linkLabel": "詳しく見る"
+    },
+    "apartments": {
+      "imageAlt": "Ahuja Residencesのサービスアパートメント入口",
+      "title": "サービスアパートメントという選択",
+      "paragraphs": [
+        "ビジネスでは、ときに長期間にわたり各地へ赴くことがあります。長期出張でも、自宅のような快適さを諦める必要はありません。",
+        "Ahuja Residencesのサービスアパートメントは、仕事、くつろぎ、暮らしのすべてを支える滞在空間です。ご滞在中も自宅のように過ごせる設備を整えています。",
+        "クラブハウス、スイミングプール、コンシェルジュサービスなどに加え、会議設備、オンコール対応、安定した通信環境、落ち着きのある上質な空間をご利用いただけます。ビジネスに便利なだけでなく、普段のライフスタイルを自然に続けられる住まいです。",
+        "移動や手配に費やす時間を減らし、本当に大切なことに集中できる環境を。Ahuja Residencesは、ビジネスを支えるだけでなく、そのリズムまで理解しています。"
+      ],
+      "linkLabel": "詳しく見る"
+    }
+  },
+  "stayFeatures": {
+    "overline": "心を配った細部",
+    "title": "すべての滞在を快適にする特長",
+    "items": [
+      {
+        "description": "足を踏み入れた瞬間から落ち着ける、我が家のように温かく親しみのある空間です。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/writer.png",
+        "title": "温かみのある空間"
+      },
+      {
+        "description": "ランドリー、日刊紙、ケーブルテレビ、高速Wi-Fiなど、現代の暮らしに必要な設備を整えています。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/building.png",
+        "title": "充実した設備"
+      },
+      {
+        "description": "快適な家具と設備の整ったキッチンを備え、毎日の使いやすさと心地よさを大切にしています。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/property.png",
+        "title": "自宅のような住環境"
+      },
+      {
+        "description": "ハウスキーピングとメンテナンスにより、清潔で機能的な心地よいお部屋を保ちます。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/customer-service.png",
+        "title": "行き届いたサービス"
+      },
+      {
+        "description": "主要な文化施設やレストラン、公共交通機関へのアクセスに優れ、通勤にも便利です。",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/route.png",
+        "title": "都市の好立地"
+      }
+    ]
+  },
+  "properties": {
+    "carouselLabel": "カルーセル",
+    "viewMore": "詳しく見る",
+    "pauseCarousel": "施設カルーセルを一時停止",
+    "playCarousel": "施設カルーセルを再生",
+    "hotels": {
+      "description": "個性豊かなプレミアムホテルをご紹介します。",
+      "overline": "いつでも理想の滞在を",
+      "title": "Ahuja Residencesのプレミアムホテル＆エグゼクティブスイート",
+      "previous": "前のホテルを表示",
+      "next": "次のホテルを表示"
+    },
+    "apartments": {
+      "description": "自宅のようにくつろげる、厳選したサービスアパートメントをご紹介します。",
+      "overline": "どこにいても、自宅のように",
+      "title": "Ahuja Residencesのサービスアパートメント",
+      "previous": "前のサービスアパートメントを表示",
+      "next": "次のサービスアパートメントを表示"
+    }
+  },
+  "hospitalityServices": {
+    "overline": "サービス",
+    "title": "暮らしと施設を支えるサービス",
+    "description": "旅行者の皆様に心地よい滞在を提供するだけでなく、住まいや施設をより快適にするための各種サービスも展開しています。",
+    "items": [
+      {
+        "description": "Lime PropCareは、住宅のプロパティマネジメントを一括して支援するサービスです。",
+        "href": "https://www.limepropcare.com/",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/handshake.png",
+        "title": "LimeProp Care"
+      },
+      {
+        "description": "Ahuja Rentalsは、ニーズに合わせた高品質でモダンな家具をレンタルできる便利な選択肢です。",
+        "href": "http://ahujarentals.com/",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/office.png",
+        "title": "Ahuja Rentals"
+      },
+      {
+        "description": "Yuhi Hospitalityは、インドを訪問・滞在する日本人駐在員やビジネスパーソンのために設計されたサービスです。",
+        "href": "https://www.yuhihospitality.com/",
+        "icon": "https://ahujaresidences.com/wp-content/uploads/2025/03/room-service.png",
+        "title": "Yuhi Hospitality"
+      }
+    ],
+    "viewMore": "詳しく見る"
+  },
+  "faqs": {
+    "overline": "よくあるご質問",
+    "title": "Ahuja Residencesについてのよくあるご質問",
+    "groups": [
+      {
+        "title": "ホテル＆スイート",
+        "items": [
+          {
+            "answer": "ご予約時に表示されるホテルのキャンセルポリシーに従って、予約のキャンセルまたは変更が可能です。キャンセルについては、予約窓口（+91-8899 770770）までお電話ください。",
+            "question": "キャンセルポリシーについて教えてください。"
+          },
+          {
+            "answer": "はい。電子インボイスは、ご予約時またはチェックイン時にお申し付けください。チェックアウト時の発行には、企業の正確なGST情報が必要です。",
+            "question": "滞在分のGST電子インボイスを発行できますか？"
+          },
+          {
+            "answer": "Ahuja Residencesの通常のチェックインは午後2:00、チェックアウトは正午12:00です。アーリーチェックインまたはレイトチェックアウトをご希望の場合は、ご到着前に予約窓口（+91-8899 770770）またはホテルへ直接ご連絡ください。",
+            "question": "アーリーチェックインやレイトチェックアウトはどのように依頼できますか？"
+          },
+          {
+            "answer": "客室への訪問は午後8:00まで可能です。それ以降も滞在される訪問者は登録が必要で、追加料金が発生する場合があります。",
+            "question": "客室に訪問者を招くことはできますか？"
+          }
+        ]
+      },
+      {
+        "title": "サービスアパートメント",
+        "items": [
+          {
+            "answer": "Ahuja Residencesでは、家具付きのスタジオ、1～5 BHKのアパートメント、一部のペントハウスを、短期・長期のどちらの滞在にも提供しています。",
+            "question": "どのようなタイプのサービスアパートメントがありますか？"
+          },
+          {
+            "answer": "はい。設備の整ったキッチン、専用ワークスペース、生活に必要なアメニティを備えており、数週間から数か月の滞在に適しています。",
+            "question": "長期滞在にも適していますか？"
+          },
+          {
+            "answer": "はい、定期的なハウスキーピングが含まれています。ご希望に応じて追加サービスも手配できます。",
+            "question": "ハウスキーピングサービスはありますか？"
+          },
+          {
+            "answer": "はい、ほとんどの施設で、短期・長期のどちらの滞在にも安全な敷地内駐車場をご利用いただけます。",
+            "question": "居住者用の駐車場はありますか？"
+          }
+        ]
+      }
+    ],
+    "viewMore": "詳しく見る"
+  },
+  "blog": {
+    "overline": "最新ブログ",
+    "title": "ブログを読む",
+    "ariaLabel": "最新のブログ記事",
+    "readMore": "続きを読む",
+    "viewMore": "詳しく見る"
+  },
+  "contact": {
+    "overline": "お問い合わせ",
+    "title": "次の滞在を、もっと快適に",
+    "description": "出張、長期滞在、サービスレジデンスのご検討など、どのようなご相談でも私たちがお手伝いします。最適なお部屋のご案内から長期滞在、法人向け住宅のご相談まで、一つひとつ分かりやすくご案内します。",
+    "imageAlt": "Ahuja Residencesの中庭にあるシーティングエリア",
+    "contactLabel": "お問い合わせ",
+    "expertLabel": "ご相談はこちら"
+  }
+}

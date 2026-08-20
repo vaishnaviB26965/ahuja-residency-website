@@ -1,0 +1,156 @@
+import type { Metadata } from "next";
+import { getFoodBeveragesContent } from "@/content/food-beverages";
+import type { Locale } from "@/i18n/locales";
+import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
+import { CenteredIntroSection } from "../_components/CenteredIntroSection";
+import { DiningContact } from "../_components/DiningContact";
+import {
+  FeatureSections,
+  withFeaturePresentations,
+} from "../_components/FeatureSections";
+import { VenuePageHero } from "../_components/VenuePageHero";
+
+type FoodBeveragesPageProps = {
+  params: Promise<{ locale: Locale }>;
+};
+
+const restaurantPresentations = [
+  {
+    dimensions: {
+      desktopGap: 56,
+      desktopHeight: 420,
+      desktopImageHeight: 300,
+      desktopImageWidth: 500,
+      mobileHeight: 620,
+      mobileImageHeight: 210,
+      tabletHeight: 694,
+      tabletImageHeight: 299,
+      tabletImageWidth: 499,
+    },
+    tone: "sage",
+  },
+  {
+    dimensions: {
+      desktopColumnWidth: 524,
+      desktopHeight: 440,
+      desktopImageHeight: 320,
+      desktopImageWidth: 473,
+      mobileHeight: 674,
+      mobileImageHeight: 237,
+      tabletHeight: 733,
+      tabletImageHeight: 301,
+      tabletImageWidth: 444,
+    },
+    imageSide: "right",
+    tone: "blue",
+  },
+  {
+    dimensions: {
+      desktopHeight: 550,
+      desktopImageHeight: 430,
+      desktopImageWidth: 516,
+      mobileHeight: 762,
+      mobileImageHeight: 292,
+      tabletHeight: 959,
+      tabletImageHeight: 500,
+      tabletImageWidth: 600,
+    },
+    tone: "sage",
+  },
+  {
+    dimensions: {
+      desktopHeight: 557,
+      desktopImageHeight: 437,
+      desktopImageWidth: 524,
+      mobileHeight: 729,
+      mobileImageHeight: 292,
+      tabletHeight: 959,
+      tabletImageHeight: 500,
+      tabletImageWidth: 600,
+    },
+    imageSide: "right",
+    tone: "blue",
+  },
+  {
+    dimensions: {
+      desktopHeight: 550,
+      desktopImageHeight: 430,
+      desktopImageWidth: 516,
+      mobileHeight: 762,
+      mobileImageHeight: 292,
+      tabletHeight: 959.5,
+      tabletImageHeight: 500,
+      tabletImageWidth: 600,
+    },
+    tone: "sage",
+  },
+  {
+    dimensions: {
+      desktopHeight: 469,
+      desktopImageHeight: 349,
+      desktopImageWidth: 524,
+      mobileHeight: 670,
+      mobileImageHeight: 233,
+      tabletHeight: 859,
+      tabletImageHeight: 400,
+      tabletImageWidth: 600,
+    },
+    imageSide: "right",
+    tone: "blue",
+  },
+] as const;
+
+export async function generateMetadata({
+  params,
+}: FoodBeveragesPageProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  return getLocalizedPageMetadata({
+    locale,
+    metadata: getFoodBeveragesContent(locale).metadata,
+    path: "/food-beverages/",
+  });
+}
+
+export default async function FoodBeveragesPage({
+  params,
+}: FoodBeveragesPageProps) {
+  const { locale } = await params;
+  const content = getFoodBeveragesContent(locale);
+  const restaurants = withFeaturePresentations(
+    content.restaurants,
+    restaurantPresentations,
+  );
+
+  return (
+    <main id="main-content">
+      <VenuePageHero
+        image={content.hero.image}
+        style="food"
+        title={content.hero.title}
+      />
+      <CenteredIntroSection
+        eyebrow={content.introduction.eyebrow}
+        heights={{ desktop: 294, mobile: 470, tablet: 298 }}
+        id="restaurants-introduction-title"
+        title={content.introduction.title}
+      >
+        {content.introduction.description.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </CenteredIntroSection>
+      <FeatureSections idPrefix="restaurant" items={restaurants} />
+      <DiningContact
+        contactLabel={content.contact.contactLabel}
+        copy={content.contact.copy}
+        expertLabel={content.contact.expertLabel}
+        imageAlt={content.contact.imageAlt}
+        overline={content.contact.overline}
+        phone={content.contact.phone}
+        phoneHref={content.contact.href}
+        tabletHeight={665}
+        title={content.contact.title}
+      />
+    </main>
+  );
+}

@@ -56,6 +56,25 @@ a browser run.
   paths, generator metadata, sitemaps, or unresolved markup. `pages_observed` is the
   number of crawled pages exposing an asset path, not proof of activation or use.
 
+## `live-parity-YYYY-MM-DD.csv`
+
+The live-parity dataset uses the route rows in `URL_MIGRATION.md` as its input and
+checks the production and deployed-replica destinations. Each dated CSV preserves the
+inventory values used for that run; later changes to the living inventory do not
+retroactively change the evidence.
+
+- Inventory fields preserve the canonical section, production URL, expected local
+  path, status, and intended outcome.
+- `route_result` distinguishes live routes, verified redirects, external handoffs,
+  hard missing routes, unexpected redirects, request errors, and homepage soft
+  fallbacks.
+- `semantic_result`, `title_match`, and `h1_match` are normalized heading checks for
+  catching generic shells. They are not a full content or visual comparison.
+- Production and replica field groups record HTTP/final URL, request time, title, H1,
+  language, canonical, image/form/JSON-LD counts, and request error.
+- The paired `.json` file contains capture roots, row totals, result totals, and route
+  results grouped by canonical inventory section.
+
 ## Limitations
 
 - Sitemap discovery does not find orphaned or authenticated pages.
@@ -67,3 +86,6 @@ a browser run.
   without authenticated hosting or WordPress access.
 - A successful response does not prove content quality, accessibility, security, or
   operational correctness.
+- Heading matches do not prove copy, media, responsive, visual, interaction, form, or
+  booking parity. Query-bearing URLs can return a homepage with HTTP 200; the parity
+  audit classifies known cases separately instead of counting them as live pages.

@@ -75,6 +75,9 @@ content ownership, and booking-provider cooperation are confirmed.
 - Integrate the certified booking engine without handling card data ourselves.
 - Add accessibility, responsive behavior, error states, and automated checks as each
   flow is built.
+- Keep file, component, type, and message names understandable without CMS or SEO
+  vocabulary. Review every slice for plain, descriptive names and rename jargon as
+  part of that slice rather than preserving compatibility aliases.
 
 **Current reconstruction cleanup ledger**
 
@@ -82,7 +85,7 @@ content ownership, and booking-provider cooperation are confirmed.
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
 - [ ] Replace the reconstructed `/blogs/search-listing/` listings and location
-  options, currently derived from the hardcoded archive arrays, with published
+  options, currently derived from the hardcoded property arrays, with published
   Property queries and an explicit default sort value. Preserve the public
   `field[ap_locations]`, `field[ap_how-many-days]`, and `post_type` query contract
   unless it receives an approved migration outcome. Replace the temporary
@@ -111,9 +114,9 @@ content ownership, and booking-provider cooperation are confirmed.
   enquiry fields, source/service routing, destination, consent copy, retention rules,
   validation and accessible errors, spam protection, analytics events, and submission
   failure/success states before enabling online submissions.
-- [ ] Replace the hardcoded dining, restaurant, meeting, banquet, venue-location,
-  venue-capacity, testimonial, opening-hours, event-contact, and temporary
-  production-media data in `(restaurants-and-banquets)/` with editor-readable Payload
+- [ ] Replace the audited paired dining, restaurant, meeting, banquet,
+  venue-location, venue-capacity, testimonial, opening-hours, event-contact, and
+  temporary production-media data in `src/content/` with editor-readable Payload
   dining and event records
   plus Site Settings. Confirm venue facts and capacity figures with an approved source;
   define reservation and event-enquiry recipients, consent copy, retention, CRM/email
@@ -129,7 +132,7 @@ content ownership, and booking-provider cooperation are confirmed.
   “Talk to an Expert” affordances are required at launch; if approved, implement one
   accessible shared component with intentional context, consent, and analytics
   instead of copying the production WordPress widget stack.
-- [ ] Replace the hardcoded Contact Us directory, corporate-office details, and
+- [ ] Replace the audited paired Contact Us directory, corporate-office details, and
   temporary production media URLs with approved Payload content and Site Settings.
   Verify every displayed name, phone number, audience label, and local destination
   with the responsible teams. Define the enquiry destination, service routing,
@@ -137,17 +140,45 @@ content ownership, and booking-provider cooperation are confirmed.
   success/error states before enabling online submission. Route to the existing
   noindex `/thank-you/` page only after a validated submission succeeds; never expose
   it as evidence that an unsubmitted enquiry was received.
-- [ ] Close the public-route parity gap. Build every local route referenced by the
-  reconstructed header, homepage, footer, and indexed guest journeys—including
-  approved Blog detail routes. Decide the English/Japanese launch
-  scope: either build and editorially support `/ja/` with the required localized
-  routes, or hide the language selector until that work is approved. Keep production
-  WordPress fallbacks prohibited and verify there are no hard 404s or homepage soft
-  fallbacks. Refresh the production sitemap inventory before cutover and assign an
-  explicit keep, replace, redirect, or retire outcome to the 32 indexed Web Stories,
-  the 12 legacy `?ktspcategory=` testimonial URLs, and every other indexed URL. Keep
-  [`URL_MIGRATION.md`](URL_MIGRATION.md) current as those outcomes are approved, and
-  retain the permanent `/blogs/blog/` to `/blogs/` compatibility redirect.
+- [x] Publish complete English/Japanese parity for every retained local route. All
+  140 route identities now have strict no-fallback content, locale-aware metadata,
+  same-page language switching, and the approved indexing policy. The release gate
+  exposes unprefixed English and same-path `/ja/` URLs together. The generated
+  sitemap contains all 136 indexable routes in both languages; utility pages remain
+  `noindex`, Careers remains an explicit external handoff, and unknown paths return
+  true 404 responses. JSON-LD comes from the same visible localized content for the
+  organization, FAQs, all 41 properties, 49 Blog posts, and 9 News posts without
+  unsupported prices, availability, offers, or ratings. The automatic prebuild
+  audit keeps message, content, route, indexing, and metadata parity from drifting.
+- [ ] Complete the remaining production-URL cutover inventory. Refresh the live
+  production sitemap immediately before deployment and assign an approved keep,
+  replace, redirect, or retire outcome to the 32 indexed Web Stories and 12 legacy
+  `?ktspcategory=` testimonial URLs. Keep WordPress and homepage fallbacks prohibited,
+  preserve the approved compatibility redirects, and record every outcome in
+  [`URL_MIGRATION.md`](URL_MIGRATION.md).
+- [ ] Complete an owner-approved factual review of reconstructed English and Japanese
+  content before launch. Translation parity proves that both languages say the same
+  thing; it does not prove that the underlying business claim is current. Reconcile
+  locations, venue names and capacities, room and portfolio counts, amenities,
+  distances, tenure claims, operating hours, prices, guarantees, sustainability or
+  vendor claims, and calls to action against the approved structured source, then
+  record the source and resolution for each conflict. Known example: the Blog profile
+  for AR Suites KLJ Square called the Sector 83 property a Manesar hotel and advertised
+  the Gardenia venue for 120 guests, while the current property page identifies the
+  Oasis venue for up to 100 guests. The paired Blog copy now uses the current property
+  facts provisionally, but an Ahuja content owner must approve the resolution before
+  launch. The property snapshot has the same class of unresolved source defects:
+  Ahuja Residences GCR is described as a hotel in its page copy but as apartments in
+  its SEO description, repeats power backup in its amenity list, and uses file-name
+  hero alt text. Its 2 km distance, 21-room count, and 50-person event capacity are
+  captured claims, not owner-approved facts. The wider known-defect inventory is in
+  `research/public-site/property-detail-content-2026-08-03.md`. The live Contact page
+  also links the Mumbai card to `9819302345` while displaying `9220904630`, and links
+  the Bangalore card to `7428918185` while displaying `9220904013`; confirm both
+  intended numbers with an Ahuja owner before launch. Apply the same
+  verification rule to every inconsistency corrected during reconstruction and
+  translation: resolve the English source first, record the approved source and
+  decision, and only then require the Japanese counterpart to state the same fact.
 - [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
   options, and temporary production media URLs in `hotels/` and
   `service-apartments/` with published Payload Property queries and Media
@@ -179,10 +210,15 @@ content ownership, and booking-provider cooperation are confirmed.
   After UI parity is approved, add the production-domain metadata base and normalize
   every property canonical and Open Graph URL to its final non-redirecting route as
   part of the indexed-URL migration review.
-- [ ] Replace the hardcoded Resources content in `blogs/data.ts`, `faqs/data.ts`,
-  `our-gallery/data.ts`, and `testimonials/page.tsx`, plus the Whistleblower Policy
-  copy, with the approved Payload Post, News, Gallery, FAQ, Testimonial, and standard
-  page records. Keep these models structured and editor-readable; do not introduce a
+- [ ] Replace the hardcoded Resources snapshots in `blogs/data.ts` and
+  `our-gallery/data.ts`, plus the audited paired FAQ, Gallery, Testimonial, and
+  Whistleblower Policy copy in `src/content/`, with the approved
+  Payload Post, News, Gallery, FAQ, Testimonial, and standard page records. Obtain
+  responsible legal and Japanese-language review of the paired Whistleblower Policy
+  before release. Verify the FAQ snapshot's booking, account, credit-card, visitor,
+  pet, tax-invoice, and cancellation claims against the certified provider and
+  approved operating policies, and correct its legacy English copy errors before
+  release. Keep these models structured and editor-readable; do not introduce a
   generic page builder.
 - [x] Capture the 49 production Blog posts as a safe structured frontend snapshot,
   build all six archive pages and 49 local detail routes, and preserve the existing

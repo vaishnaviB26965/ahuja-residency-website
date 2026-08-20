@@ -1,0 +1,78 @@
+{
+  "captured_at": "2026-08-09T23:30:38.081886+00:00",
+  "production_root": "https://ahujaresidences.com/",
+  "replica_root": "https://ahuja-residences-website.vercel.app/",
+  "inventory_rows": 315,
+  "inventory_status": {
+    "Built": 140,
+    "Redirect": 8,
+    "Pending": 167
+  },
+  "route_results": {
+    "live": 139,
+    "external-handoff": 1,
+    "redirect": 8,
+    "missing": 155,
+    "soft-homepage-fallback": 12
+  },
+  "semantic_results": {
+    "heading-mismatch": 17,
+    "partial-heading-match": 64,
+    "title-and-h1-match": 73,
+    "not-comparable": 161
+  },
+  "by_section": {
+    "Blog and News details": {
+      "rows": 58,
+      "route_results": {
+        "live": 58
+      }
+    },
+    "Content archives": {
+      "rows": 2,
+      "route_results": {
+        "redirect": 1,
+        "live": 1
+      }
+    },
+    "Legacy testimonial taxonomy URLs": {
+      "rows": 12,
+      "route_results": {
+        "soft-homepage-fallback": 12
+      }
+    },
+    "Local canonical and compatibility routes not represented as sitemap entries": {
+      "rows": 22,
+      "route_results": {
+        "live": 16,
+        "redirect": 6
+      }
+    },
+    "Observed Japanese production routes (123)": {
+      "rows": 123,
+      "route_results": {
+        "missing": 123
+      }
+    },
+    "Properties and property search": {
+      "rows": 42,
+      "route_results": {
+        "live": 42
+      }
+    },
+    "Standard pages": {
+      "rows": 24,
+      "route_results": {
+        "live": 22,
+        "external-handoff": 1,
+        "redirect": 1
+      }
+    },
+    "Web Stories": {
+      "rows": 32,
+      "route_results": {
+        "missing": 32
+      }
+    }
+  }
+}

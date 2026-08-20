@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "title": "ギャラリー - Ahuja Residences",
+    "description": "Ahuja Residencesのホテル、スイート、サービスアパートメントの写真をご覧いただけます。"
+  },
+  "hero": {
+    "title": "ギャラリー"
+  },
+  "gallery": {
+    "title": "ギャラリー",
+    "categoriesLabel": "ギャラリーのカテゴリー",
+    "categories": {
+      "hotels": "ホテル＆スイート",
+      "apartments": "サービスアパートメント"
+    },
+    "panelLabel": "{category}のギャラリー",
+    "imageLabel": "{category}のギャラリー画像{number}",
+    "openImageLabel": "{category}のギャラリー画像{number}を開く",
+    "genericImageLabel": "ギャラリー画像",
+    "closeImageLabel": "ギャラリー画像を閉じる"
+  },
+  "contact": {
+    "overline": "お問い合わせ",
+    "title": "次のご滞在をもっとスムーズに",
+    "description": "出張、長期滞在、サービスレジデンスのご検討まで、私たちのチームがお手伝いします。最適な客室のご予約から長期滞在やご要望に合わせた住まいのご案内まで、あらゆる段階で分かりやすくご案内します。",
+    "contactLabel": "お問い合わせ",
+    "expertLabel": "お困りですか？専門スタッフにご相談ください",
+    "imageAlt": "Ahuja Residencesの中庭にあるシーティングエリア"
+  }
+}
