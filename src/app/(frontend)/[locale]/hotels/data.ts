@@ -1,8 +1,10 @@
 import type { PropertyListingSource } from "@/content/property-listings";
+import type { HotelCity } from "../../../../content/property-cities.ts";
 
-export const hotelCities = ["Delhi", "Gurugram", "Noida", "Pune"] as const;
-
-export type HotelCity = (typeof hotelCities)[number];
+export {
+  hotelCities,
+  type HotelCity,
+} from "../../../../content/property-cities.ts";
 
 export const hotels = [
   {

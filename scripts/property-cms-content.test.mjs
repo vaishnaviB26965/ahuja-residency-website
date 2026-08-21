@@ -7,7 +7,11 @@ import {
   mergePropertyListings,
 } from "../src/cms/property-listing-data.ts";
 import { changesCmsOwnedPropertyIdentity } from "../src/cms/property-ownership.ts";
-import { getPropertyRevalidationPaths } from "../src/cms/property-revalidation.ts";
+import {
+  getOwnedPropertyRevalidationPaths,
+  getPropertyRevalidationPaths,
+  getVersionedDependencyRevalidationPaths,
+} from "../src/cms/property-revalidation.ts";
 
 const now = "2026-08-21T00:00:00.000Z";
 
@@ -332,4 +336,97 @@ test("blocks identity changes only for code-owned Properties", () => {
     changesCmsOwnedPropertyIdentity(current, { slug: "new-slug" }, []),
     false,
   );
+});
+
+const ownedPropertyFixtures = [
+  { propertyType: "hotel", slug: "owned-hotel" },
+  { propertyType: "service-apartment", slug: "owned-apartment" },
+  { propertyType: "hotel", slug: "owned-hotel" },
+];
+
+test("skips dependency refresh when no Property has moved to the CMS", () => {
+  assert.deepEqual(getOwnedPropertyRevalidationPaths([]), []);
+  assert.deepEqual(
+    getVersionedDependencyRevalidationPaths(
+      { _status: "published" },
+      undefined,
+      [],
+    ),
+    [],
+  );
+});
+
+test("refreshes versioned dependencies only across a published lifecycle", () => {
+  assert.deepEqual(
+    getVersionedDependencyRevalidationPaths(
+      { _status: "draft" },
+      { _status: "draft" },
+      ownedPropertyFixtures,
+    ),
+    [],
+  );
+
+  for (const [document, previousDocument] of [
+    [{ _status: "published" }, { _status: "draft" }],
+    [{ _status: "draft" }, { _status: "published" }],
+    [{ _status: "published" }, { _status: "published" }],
+    [{ _status: "published" }, undefined],
+  ]) {
+    assert.deepEqual(
+      getVersionedDependencyRevalidationPaths(
+        document,
+        previousDocument,
+        ownedPropertyFixtures,
+      ),
+      getOwnedPropertyRevalidationPaths(ownedPropertyFixtures),
+    );
+  }
+
+  assert.deepEqual(
+    getVersionedDependencyRevalidationPaths(
+      { _status: "draft" },
+      undefined,
+      ownedPropertyFixtures,
+    ),
+    [],
+  );
+});
+
+test("deduplicates all CMS-owned Property paths for Media changes", () => {
+  const paths = getOwnedPropertyRevalidationPaths(ownedPropertyFixtures);
+
+  assert.equal(paths.length, 30);
+  assert.equal(new Set(paths).size, paths.length);
+  assert.deepEqual(paths, [
+    "/en/hotels/owned-hotel",
+    "/en/hotels",
+    "/en/hotels/delhi",
+    "/en/hotels/gurugram",
+    "/en/hotels/noida",
+    "/en/hotels/pune",
+    "/en/blogs/search-listing",
+    "/en",
+    "/ja/hotels/owned-hotel",
+    "/ja/hotels",
+    "/ja/hotels/delhi",
+    "/ja/hotels/gurugram",
+    "/ja/hotels/noida",
+    "/ja/hotels/pune",
+    "/ja/blogs/search-listing",
+    "/ja",
+    "/en/service-apartments/owned-apartment",
+    "/en/service-apartments",
+    "/en/service-apartments/ahmedabad",
+    "/en/service-apartments/chennai",
+    "/en/service-apartments/delhi",
+    "/en/service-apartments/gurugram",
+    "/en/service-apartments/mumbai",
+    "/ja/service-apartments/owned-apartment",
+    "/ja/service-apartments",
+    "/ja/service-apartments/ahmedabad",
+    "/ja/service-apartments/chennai",
+    "/ja/service-apartments/delhi",
+    "/ja/service-apartments/gurugram",
+    "/ja/service-apartments/mumbai",
+  ]);
 });

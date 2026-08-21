@@ -97,9 +97,9 @@ content ownership, and booking-provider cooperation are confirmed.
   a database backup, both locales, editing, booking/enquiry, SEO and responsive
   behavior verified in staging. Then publish and switch one Property at a time,
   remove its detail, listing and booking runtime snapshot in the same reviewed slice,
-  and verify every consumer. Before the first switch, referenced City, Amenity, FAQ,
-  Testimonial and Media lifecycle hooks must also invalidate CMS-owned Property
-  output, and sitemap membership must follow the CMS publication state. Resolve the
+  and verify every consumer. Referenced City, Amenity, FAQ, Testimonial and Media
+  lifecycle hooks now invalidate all CMS-owned Property output. Before the first
+  switch, sitemap membership must follow the CMS publication state. Resolve the
   recorded amenity/media conflicts before their affected records move. Missing or
   invalid CMS-owned content must fail visibly, never use the snapshot as a fallback.
   After Property 41, delete the ownership bridge and all remaining Property snapshot

@@ -1,16 +1,20 @@
 import type { Property } from "../payload-types.ts";
-import { hotelCities } from "../app/(frontend)/[locale]/hotels/data.ts";
-import { serviceApartmentCities } from "../app/(frontend)/[locale]/service-apartments/data.ts";
+import {
+  hotelCities,
+  serviceApartmentCities,
+} from "../content/property-cities.ts";
 import { publicLocales } from "../i18n/locales.ts";
+import {
+  cmsOwnedProperties,
+  type CmsOwnedProperty,
+} from "./property-ownership.ts";
 
-type RevalidatableProperty = Pick<
-  Property,
-  "_status" | "propertyType" | "slug"
->;
+type PropertyRoute = Pick<Property, "propertyType" | "slug">;
+type RevalidatableProperty = PropertyRoute & Pick<Property, "_status">;
 
 function addPropertyPaths(
   paths: Set<string>,
-  property: RevalidatableProperty,
+  property: PropertyRoute,
 ) {
   const directory =
     property.propertyType === "hotel" ? "hotels" : "service-apartments";
@@ -43,4 +47,29 @@ export function getPropertyRevalidationPaths(
   }
 
   return [...paths];
+}
+
+export function getOwnedPropertyRevalidationPaths(
+  ownedProperties: readonly CmsOwnedProperty[] = cmsOwnedProperties,
+) {
+  const paths = new Set<string>();
+
+  for (const property of ownedProperties) {
+    addPropertyPaths(paths, property);
+  }
+
+  return [...paths];
+}
+
+type VersionedDependency = Pick<Property, "_status">;
+
+export function getVersionedDependencyRevalidationPaths(
+  document: VersionedDependency,
+  previousDocument?: VersionedDependency,
+  ownedProperties: readonly CmsOwnedProperty[] = cmsOwnedProperties,
+) {
+  return document._status === "published" ||
+    previousDocument?._status === "published"
+    ? getOwnedPropertyRevalidationPaths(ownedProperties)
+    : [];
 }

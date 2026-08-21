@@ -118,6 +118,13 @@ does not invalidate public output. CMS-owned slugs and types are immutable until
 approved URL migration updates the ownership boundary. A real publish/unpublish
 cycle in staging remains required before the first ownership entry.
 
+Published City, Amenity, FAQ and Testimonial lifecycle changes invalidate the same
+complete output set for every manifest-owned Property. Media is unversioned, so each
+Media save or deletion does the same. The bounded manifest avoids reverse relationship
+queries, covers nested amenity icons and post-delete hooks, deduplicates shared paths,
+and is a no-op while the manifest is empty. The standalone draft importer explicitly
+disables these request-bound refresh hooks while it creates local review records.
+
 The schema migration refuses to replace the old city text field if any legacy
 Property rows unexpectedly exist. Its down path refuses to discard imported Property
 content. Before a staging import, capture a database backup as the content rollback

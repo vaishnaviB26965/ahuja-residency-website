@@ -1358,6 +1358,7 @@ async function createDocument(
 ) {
   const result: unknown = await payload.create({
     collection,
+    context: { disableRevalidate: true },
     data,
     draft: options.draft,
     file: options.file,
@@ -1383,6 +1384,7 @@ async function updateDocument(
 ) {
   const result: unknown = await payload.update({
     collection,
+    context: { disableRevalidate: true },
     data,
     draft: options.draft,
     fallbackLocale: false,

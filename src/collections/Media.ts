@@ -7,6 +7,10 @@ import {
   authenticatedField,
 } from "@/cms/access";
 import { importSourceField } from "@/cms/fields";
+import {
+  revalidateDeletedPropertyMedia,
+  revalidatePropertyMedia,
+} from "@/collections/hooks/revalidatePropertyDependencies";
 
 const validateAltText: TextFieldSingleValidation = (value, { siblingData }) => {
   if (
@@ -76,6 +80,10 @@ export const Media: CollectionConfig = {
     },
     importSourceField(),
   ],
+  hooks: {
+    afterChange: [revalidatePropertyMedia],
+    afterDelete: [revalidateDeletedPropertyMedia],
+  },
   upload: {
     adminThumbnail: "thumbnail",
     focalPoint: true,

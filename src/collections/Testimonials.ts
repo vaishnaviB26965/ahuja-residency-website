@@ -9,6 +9,10 @@ import {
   requireAdministratorToPublishCollection,
 } from "@/cms/access";
 import { importSourceField, validateSlug } from "@/cms/fields";
+import {
+  revalidateDeletedPropertyDependency,
+  revalidatePropertyDependency,
+} from "@/collections/hooks/revalidatePropertyDependencies";
 
 export const Testimonials: CollectionConfig = {
   slug: "testimonials",
@@ -73,6 +77,8 @@ export const Testimonials: CollectionConfig = {
     importSourceField(),
   ],
   hooks: {
+    afterChange: [revalidatePropertyDependency],
+    afterDelete: [revalidateDeletedPropertyDependency],
     beforeChange: [requireAdministratorToPublishCollection],
   },
   versions: {

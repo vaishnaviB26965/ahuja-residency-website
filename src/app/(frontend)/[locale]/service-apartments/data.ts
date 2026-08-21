@@ -1,14 +1,10 @@
 import type { PropertyListingSource } from "@/content/property-listings";
+import type { ServiceApartmentCity } from "../../../../content/property-cities.ts";
 
-export const serviceApartmentCities = [
-  "Ahmedabad",
-  "Chennai",
-  "Delhi",
-  "Gurugram",
-  "Mumbai",
-] as const;
-
-export type ServiceApartmentCity = (typeof serviceApartmentCities)[number];
+export {
+  serviceApartmentCities,
+  type ServiceApartmentCity,
+} from "../../../../content/property-cities.ts";
 
 export const serviceApartments = [
   {

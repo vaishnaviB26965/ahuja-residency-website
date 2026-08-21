@@ -8,7 +8,7 @@ import type {
 import { getPropertyRevalidationPaths } from "@/cms/property-revalidation";
 import type { Property } from "@/payload-types";
 
-function revalidatePropertyPaths(
+export function revalidatePropertyPaths(
   paths: readonly string[],
   payload: Payload,
 ) {
