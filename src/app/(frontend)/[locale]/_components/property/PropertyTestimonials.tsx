@@ -6,7 +6,7 @@ import { useState } from "react";
 type Testimonial = {
   author: string;
   quote: string;
-  rating: number;
+  rating: number | null;
 };
 
 export function PropertyTestimonials({
@@ -22,7 +22,10 @@ export function PropertyTestimonials({
     return null;
   }
 
-  const rating = Math.max(0, Math.min(5, Math.round(testimonial.rating)));
+  const rating =
+    testimonial.rating === null
+      ? null
+      : Math.max(0, Math.min(5, Math.round(testimonial.rating)));
 
   return (
     <section
@@ -43,17 +46,19 @@ export function PropertyTestimonials({
         <blockquote className="text-muted mx-auto max-w-3xl text-base leading-7">
           “{testimonial.quote}”
         </blockquote>
-        <div
-          aria-label={t("rating", { rating })}
-          className="mt-5 flex justify-center gap-1 text-xl text-[#f5a623]"
-          role="img"
-        >
-          {Array.from({ length: rating }, (_, index) => (
-            <span aria-hidden="true" key={index}>
-              ★
-            </span>
-          ))}
-        </div>
+        {rating === null ? null : (
+          <div
+            aria-label={t("rating", { rating })}
+            className="mt-5 flex justify-center gap-1 text-xl text-[#f5a623]"
+            role="img"
+          >
+            {Array.from({ length: rating }, (_, index) => (
+              <span aria-hidden="true" key={index}>
+                ★
+              </span>
+            ))}
+          </div>
+        )}
         {testimonial.author ? (
           <figcaption className="text-brand mt-4 text-sm font-semibold">
             {testimonial.author}

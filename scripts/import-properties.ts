@@ -115,7 +115,7 @@ type TestimonialPlan = {
   key: string;
   propertySourceUrl: string;
   quote: LocalizedPair<string>;
-  rating: number;
+  rating: number | null;
 };
 
 type PropertyPlan = {

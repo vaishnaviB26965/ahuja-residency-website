@@ -86,6 +86,15 @@ content ownership, and booking-provider cooperation are confirmed.
 
 **Current reconstruction cleanup ledger**
 
+- [ ] Complete the Property route-family cutover. Authenticated Draft Mode previews
+  now render the two imported pilot records through the real guest template and
+  Payload relationships; ordinary guest requests still use the complete reviewed
+  snapshot. Verify both locales, approved R2 delivery, editing, booking/enquiry, SEO,
+  and responsive behavior in staging; resolve the recorded amenity/media conflicts;
+  import and review all 41 records; then switch details, listings, search, homepage
+  cards, and machine-readable output together and remove the superseded snapshot.
+  Do not retain an automatic snapshot fallback after cutover; missing or invalid
+  published CMS content must fail visibly so stale content cannot masquerade as live.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.

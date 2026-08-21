@@ -61,6 +61,16 @@ and `ja`, matched every expected relationship count, confirmed local Payload Med
 URLs for representative listing, hero and floor-plan files, and returned zero
 Properties through an anonymous published-content read.
 
+The guest template now has an authenticated Draft Mode read boundary for Property
+review. A signed-in Payload user who enters preview receives the localized latest
+draft, populated City, Amenity, Media, FAQ and Testimonial relationships, and draft
+booking identifiers through the existing guest page, metadata, structured-data and
+booking/enquiry components. A normal request does not query draft Properties and
+continues to render the complete reviewed frontend snapshot. No public Property API
+or partial public cutover was introduced. An authenticated preview with no matching
+valid CMS draft does not silently substitute snapshot content; final public cutover
+deletes the superseded snapshot path rather than retaining it as a hidden fallback.
+
 The full 41-property dry run found seven Cities, 126 candidate reusable Amenities,
 50 FAQs, 95 Testimonials and 343 unique Media URLs. It also exposed source conflicts
 that intentionally block bulk apply: one Sage amenity has no icon; repeated amenity

@@ -142,6 +142,11 @@ The Property migration utility is dry-run-only by default. With the local schema
 applied, `pnpm cms:import:properties` audits the representative hotel and serviced-
 apartment pilots without writing. Local draft rehearsal additionally requires
 `--apply --target=local`; bulk and non-local apply remain intentionally disabled.
+After signing in to Payload, an editor can use a pilot Property's Preview action to
+render that localized draft through the real guest template. Ordinary guest requests
+continue to use the complete reviewed snapshot until the Property family is approved
+for one coordinated cutover. Preview never silently substitutes snapshot content for
+a missing or invalid CMS draft.
 
 The English guest site is at `http://localhost:3000/`, Japanese is at
 `http://localhost:3000/ja/`, and Payload is at `http://localhost:3000/admin/`.

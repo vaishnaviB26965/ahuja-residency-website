@@ -10,13 +10,12 @@ import {
   siteName,
   siteOrigin,
 } from "@/i18n/public-urls.mjs";
-import { getPropertyBookingConfig } from "../_data/booking";
 import {
-  findProperty,
   getPropertyPath,
   type PropertyContent,
   type PropertyType,
 } from "../_data/propertyContent";
+import { getPropertyPageData } from "../_data/propertyPageData";
 import { PropertyActionCard } from "./property/PropertyActionCard";
 import { PropertyDetailContent } from "./property/PropertyDetailContent";
 import { PropertyHero } from "./property/PropertyHero";
@@ -111,16 +110,17 @@ function getPropertyStructuredData({
   };
 }
 
-export function getPropertyMetadata(
+export async function getPropertyMetadata(
   locale: Locale,
   slug: string,
   propertyType: PropertyType,
-): Metadata {
-  const property = findProperty(locale, slug, propertyType);
+): Promise<Metadata> {
+  const data = await getPropertyPageData(locale, slug, propertyType);
 
-  if (!property) {
+  if (!data) {
     return {};
   }
+  const { property } = data;
 
   const description = property.seo.description || property.summary;
   const title = property.seo.title || `${property.name} | Ahuja Residences`;
@@ -149,11 +149,12 @@ export async function PropertyPage({
   slug: string;
   propertyType: PropertyType;
 }) {
-  const property = findProperty(locale, slug, propertyType);
+  const data = await getPropertyPageData(locale, slug, propertyType);
 
-  if (!property) {
+  if (!data) {
     notFound();
   }
+  const { booking, property } = data;
 
   const [messages, t, navigationT] = await Promise.all([
     getMessages({ locale }),
@@ -216,11 +217,7 @@ export async function PropertyPage({
             <div className="mt-10 grid gap-12 xl:grid-cols-[minmax(0,2.1fr)_360px] xl:items-start xl:gap-10 xl:pr-10">
               <PropertyDetailContent property={property} />
               <PropertyActionCard
-                booking={
-                  property.actionMode === "booking"
-                    ? getPropertyBookingConfig(property.slug)
-                    : null
-                }
+                booking={booking}
                 propertyName={property.name}
                 propertyType={property.propertyType}
               />

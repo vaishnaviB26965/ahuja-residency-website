@@ -113,7 +113,7 @@ export type PropertyContent = {
   testimonials: Array<{
     author: string;
     quote: string;
-    rating: number;
+    rating: number | null;
   }>;
 };
 

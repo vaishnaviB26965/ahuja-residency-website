@@ -24,7 +24,8 @@ Each Vercel environment requires server-only `DATABASE_URL`, `PAYLOAD_SECRET`,
 plus the public HTTPS `R2_PUBLIC_URL`. Preview and Production use separate R2
 buckets and credentials. Configure each bucket's CORS policy for authenticated
 browser uploads from its exact admin origins. `R2_ENDPOINT` is the S3-compatible API
-endpoint; `R2_PUBLIC_URL` is the guest-facing media origin.
+endpoint; `R2_PUBLIC_URL` is the guest-facing media origin and is added to the
+Next.js image allowlist at build time.
 
 The application refuses to start on Vercel when any R2 value is missing so uploaded
 media cannot silently land on an ephemeral filesystem. Local development may omit

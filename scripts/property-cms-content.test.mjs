@@ -1,0 +1,169 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import { mapCmsPropertyPageData } from "../src/cms/property-page-data.ts";
+
+const now = "2026-08-21T00:00:00.000Z";
+
+function media(id, url, alt) {
+  return {
+    alt,
+    createdAt: now,
+    decorative: false,
+    id,
+    updatedAt: now,
+    url,
+  };
+}
+
+function property(overrides = {}) {
+  const hero = media(1, "/api/media/file/hero.webp", "Localized hero");
+  const icon = media(2, "/api/media/file/icon.webp", "");
+  const floorPlan = media(3, "/api/media/file/floor.webp", "Floor plan");
+
+  return {
+    _status: "draft",
+    booking: {
+      mode: "booking",
+      provider: "synxis",
+      providerChainId: "34682",
+      providerPropertyId: "96788",
+    },
+    city: {
+      _status: "draft",
+      createdAt: now,
+      id: 1,
+      name: "Delhi",
+      slug: "delhi",
+      updatedAt: now,
+    },
+    createdAt: now,
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "Details" },
+      { blockType: "paragraph", lead: "Lead", text: "Copy" },
+      {
+        blockType: "list",
+        items: [{ lead: "Item", text: "Value" }],
+        ordered: false,
+      },
+    ],
+    faqs: [
+      {
+        _status: "draft",
+        answer: "Answer",
+        createdAt: now,
+        id: 1,
+        key: "faq",
+        question: "Question",
+        updatedAt: now,
+      },
+    ],
+    featureGroups: [
+      {
+        amenities: [
+          {
+            _status: "draft",
+            category: "featured",
+            createdAt: now,
+            icon,
+            id: 1,
+            key: "wifi",
+            name: "Wi-Fi",
+            updatedAt: now,
+          },
+        ],
+        title: "Amenities",
+      },
+    ],
+    floorPlans: [
+      {
+        description: "Plan description",
+        image: floorPlan,
+        key: "plan-1",
+        name: "Plan",
+      },
+    ],
+    googleReviewsUrl: "https://www.google.com/maps/example",
+    heroImages: [hero],
+    id: 1,
+    listingImage: hero,
+    mapEmbedUrl: "https://www.google.com/maps/embed/example",
+    name: "Pilot Property",
+    nearbyGroups: [
+      {
+        heading: "Nearby",
+        places: [{ distance: "1 km", name: "Station" }],
+      },
+    ],
+    propertyType: "hotel",
+    rooms: [
+      {
+        description: "Room description",
+        features: [{ label: "Desk" }],
+        images: [hero],
+        key: "room-1",
+        name: "Room",
+      },
+    ],
+    seo: {
+      description: "SEO description",
+      image: hero,
+      title: "SEO title",
+    },
+    slug: "pilot-property",
+    sortOrder: 1,
+    summary: "Summary",
+    testimonials: [
+      {
+        _status: "draft",
+        author: "Guest",
+        createdAt: now,
+        id: 1,
+        key: "guest",
+        quote: "Quote",
+        rating: null,
+        updatedAt: now,
+      },
+    ],
+    updatedAt: now,
+    ...overrides,
+  };
+}
+
+test("maps a populated Payload Property into the public page contract", () => {
+  const result = mapCmsPropertyPageData(property());
+
+  assert.deepEqual(result.booking, {
+    chainId: "34682",
+    hotelId: "96788",
+    provider: "synxis",
+  });
+  assert.equal(result.property.city, "Delhi");
+  assert.equal(result.property.detailBlocks[0].level, 3);
+  assert.deepEqual(result.property.featureGroups[0].items[0], {
+    icon: "/api/media/file/icon.webp",
+    label: "Wi-Fi",
+  });
+  assert.deepEqual(result.property.heroImages[0], {
+    alt: "Localized hero",
+    url: "/api/media/file/hero.webp",
+  });
+  assert.equal(result.property.roomTypes[0].features[0], "Desk");
+  assert.equal(result.property.testimonials[0].rating, null);
+});
+
+test("maps enquiry mode without inventing a booking provider", () => {
+  const result = mapCmsPropertyPageData(
+    property({ booking: { mode: "enquiry" }, propertyType: "service-apartment" }),
+  );
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+});
+
+test("rejects a relationship when the query depth did not populate it", () => {
+  assert.throws(
+    () => mapCmsPropertyPageData(property({ heroImages: [42] })),
+    /Hero image 1 relationship was not populated/,
+  );
+});

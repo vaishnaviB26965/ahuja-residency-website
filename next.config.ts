@@ -4,6 +4,31 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+type RemotePattern = NonNullable<
+  NonNullable<NextConfig["images"]>["remotePatterns"]
+>[number];
+
+function getR2ImagePatterns(): RemotePattern[] {
+  const value = process.env.R2_PUBLIC_URL?.trim();
+  if (!value) {
+    return [];
+  }
+
+  const url = new URL(value);
+  if (url.protocol !== "https:") {
+    throw new Error("R2_PUBLIC_URL must use HTTPS");
+  }
+
+  return [
+    {
+      hostname: url.hostname,
+      pathname: `${url.pathname.replace(/\/+$/, "")}/**`,
+      port: url.port,
+      protocol: "https",
+    },
+  ];
+}
+
 function redirectWithSlashVariants(
   source: string,
   destination: string,
@@ -71,6 +96,7 @@ const nextConfig: NextConfig = {
         pathname: "/clients/ahuja/wp-content/uploads/**",
         protocol: "https",
       },
+      ...getR2ImagePatterns(),
     ],
   },
   turbopack: {

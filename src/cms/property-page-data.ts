@@ -1,0 +1,172 @@
+import type { BookingConfig } from "@/app/(frontend)/[locale]/_data/booking";
+import type {
+  PropertyContent,
+  PropertyDetailBlock,
+  PropertyImage,
+} from "@/app/(frontend)/[locale]/_data/propertyContent";
+import type {
+  Amenity,
+  City,
+  Faq,
+  Media,
+  Property,
+  Testimonial,
+} from "@/payload-types";
+
+export type PropertyPageData = {
+  booking: BookingConfig | null;
+  property: PropertyContent;
+};
+
+export function mapCmsPropertyPageData(document: Property): PropertyPageData {
+  const city = requirePopulated(document.city, "City");
+
+  return {
+    booking: mapBooking(document),
+    property: {
+      actionMode: document.booking.mode,
+      city: city.name,
+      detailBlocks: (document.detailBlocks ?? []).map(mapDetailBlock),
+      faqs: (document.faqs ?? []).map((faq, index) => {
+        const populated = requirePopulated(faq, `FAQ ${index + 1}`);
+        return {
+          answer: populated.answer,
+          question: populated.question,
+        };
+      }),
+      featureGroups: (document.featureGroups ?? []).map((group, groupIndex) => ({
+        items: group.amenities.map((amenity, amenityIndex) => {
+          const populated = requirePopulated(
+            amenity,
+            `Amenity ${groupIndex + 1}.${amenityIndex + 1}`,
+          );
+          return {
+            icon: mapImage(populated.icon, `${populated.name} icon`).url,
+            label: populated.name,
+          };
+        }),
+        title: group.title,
+      })),
+      floorPlans: (document.floorPlans ?? []).map((floorPlan, index) => ({
+        description: floorPlan.description,
+        image: mapImage(floorPlan.image, `Floor plan ${index + 1}`).url,
+        name: floorPlan.name,
+      })),
+      googleReviewsUrl: document.googleReviewsUrl ?? "",
+      heroImages: document.heroImages.map((image, index) =>
+        mapImage(image, `Hero image ${index + 1}`),
+      ),
+      mapEmbedUrl: document.mapEmbedUrl ?? "",
+      name: document.name,
+      propertyType: document.propertyType,
+      roomTypes: (document.rooms ?? []).map((room, roomIndex) => ({
+        description: room.description,
+        features: (room.features ?? []).map(({ label }) => label),
+        images: room.images.map((image, imageIndex) =>
+          mapImage(image, `Room ${roomIndex + 1} image ${imageIndex + 1}`),
+        ),
+        name: room.name,
+      })),
+      seo: {
+        description: document.seo.description,
+        image: mapImage(document.seo.image, "SEO image").url,
+        title: document.seo.title,
+      },
+      slug: document.slug,
+      sourceName: "Payload CMS",
+      sourceUrl: "",
+      summary: document.summary,
+      surroundings: (document.nearbyGroups ?? []).map((group) => ({
+        heading: group.heading,
+        items: group.places.map(({ distance, name }) => ({ distance, name })),
+      })),
+      testimonials: (document.testimonials ?? []).map((testimonial, index) => {
+        const populated = requirePopulated(
+          testimonial,
+          `Testimonial ${index + 1}`,
+        );
+        return {
+          author: populated.author,
+          quote: populated.quote,
+          rating: populated.rating ?? null,
+        };
+      }),
+    },
+  };
+}
+
+function mapBooking(document: Property): BookingConfig | null {
+  const booking = document.booking;
+  if (booking.mode === "enquiry") {
+    return null;
+  }
+
+  const hotelId = booking.providerPropertyId?.trim();
+  if (!hotelId) {
+    throw new Error(`${document.slug}: booking property ID is missing`);
+  }
+
+  if (booking.provider === "bookmystay") {
+    return { hotelId, provider: "bookmystay" };
+  }
+
+  const chainId = booking.providerChainId?.trim();
+  if (booking.provider === "synxis" && chainId) {
+    return { chainId, hotelId, provider: "synxis" };
+  }
+
+  throw new Error(`${document.slug}: booking provider configuration is incomplete`);
+}
+
+function mapDetailBlock(
+  block: NonNullable<Property["detailBlocks"]>[number],
+): PropertyDetailBlock {
+  if (block.blockType === "heading") {
+    return {
+      level: block.level === "3" ? 3 : 4,
+      text: block.text,
+      type: "heading",
+    };
+  }
+
+  if (block.blockType === "paragraph") {
+    return {
+      ...(block.lead ? { lead: block.lead } : {}),
+      text: block.text,
+      type: "paragraph",
+    };
+  }
+
+  return {
+    items: block.items.map((item) => ({
+      ...(item.lead ? { lead: item.lead } : {}),
+      text: item.text,
+    })),
+    ordered: block.ordered ?? false,
+    type: "list",
+  };
+}
+
+function mapImage(value: number | Media, label: string): PropertyImage {
+  const media = requirePopulated(value, label);
+  const url = media.url?.trim();
+  if (!url) {
+    throw new Error(`${label} is missing its public URL`);
+  }
+
+  return {
+    alt: media.decorative ? "" : (media.alt?.trim() ?? ""),
+    url,
+  };
+}
+
+function requirePopulated<T extends Amenity | City | Faq | Media | Testimonial>(
+  value: number | T,
+  label: string,
+): T {
+  if (typeof value === "number") {
+    throw new Error(`${label} relationship was not populated`);
+  }
+
+  return value;
+}
