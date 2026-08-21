@@ -14,6 +14,11 @@ import {
 } from "@/cms/access";
 import { importSourceField, validateSlug } from "@/cms/fields";
 import { getPreviewUrl } from "@/cms/preview-url";
+import { protectCmsOwnedPropertyIdentity } from "@/collections/hooks/protectPropertyIdentity";
+import {
+  revalidateDeletedProperty,
+  revalidateProperty,
+} from "@/collections/hooks/revalidateProperty";
 import type { Locale } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/public-urls.mjs";
 
@@ -633,7 +638,12 @@ export const Properties: CollectionConfig = {
     importSourceField(),
   ],
   hooks: {
-    beforeChange: [requireAdministratorToPublishCollection],
+    afterChange: [revalidateProperty],
+    afterDelete: [revalidateDeletedProperty],
+    beforeChange: [
+      requireAdministratorToPublishCollection,
+      protectCmsOwnedPropertyIdentity,
+    ],
   },
   versions: {
     drafts: true,

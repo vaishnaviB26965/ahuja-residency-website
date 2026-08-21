@@ -3,6 +3,8 @@ export type CmsOwnedProperty = {
   slug: string;
 };
 
+type PropertyIdentityUpdate = Partial<CmsOwnedProperty>;
+
 // Add a property only after its published CMS record and durable media are verified.
 export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [];
 
@@ -21,5 +23,24 @@ export function isCmsOwnedProperty(
   return cmsOwnedProperties.some(
     (property) =>
       property.slug === slug && property.propertyType === propertyType,
+  );
+}
+
+export function changesCmsOwnedPropertyIdentity(
+  current: CmsOwnedProperty,
+  update: PropertyIdentityUpdate,
+  ownedProperties: readonly CmsOwnedProperty[] = cmsOwnedProperties,
+) {
+  const isOwned = ownedProperties.some(
+    (property) =>
+      property.slug === current.slug &&
+      property.propertyType === current.propertyType,
+  );
+
+  return (
+    isOwned &&
+    ((update.slug !== undefined && update.slug !== current.slug) ||
+      (update.propertyType !== undefined &&
+        update.propertyType !== current.propertyType))
   );
 }

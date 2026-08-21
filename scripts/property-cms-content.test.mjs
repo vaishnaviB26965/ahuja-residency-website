@@ -6,6 +6,8 @@ import {
   mapCmsPropertyListing,
   mergePropertyListings,
 } from "../src/cms/property-listing-data.ts";
+import { changesCmsOwnedPropertyIdentity } from "../src/cms/property-ownership.ts";
+import { getPropertyRevalidationPaths } from "../src/cms/property-revalidation.ts";
 
 const now = "2026-08-21T00:00:00.000Z";
 
@@ -236,5 +238,98 @@ test("rejects a CMS-owned listing instead of falling back to its snapshot", () =
         ["pilot-property"],
       ),
     /Published CMS property listings are missing: pilot-property/,
+  );
+});
+
+test("does not revalidate public pages for draft-only Property saves", () => {
+  assert.deepEqual(
+    getPropertyRevalidationPaths(
+      property(),
+      property({ slug: "previous-draft" }),
+    ),
+    [],
+  );
+});
+
+test("revalidates both locales and shared pages for a published Property", () => {
+  assert.deepEqual(
+    getPropertyRevalidationPaths(property({ _status: "published" })),
+    [
+      "/en/hotels/pilot-property",
+      "/en/hotels",
+      "/en/hotels/delhi",
+      "/en/hotels/gurugram",
+      "/en/hotels/noida",
+      "/en/hotels/pune",
+      "/en/blogs/search-listing",
+      "/en",
+      "/ja/hotels/pilot-property",
+      "/ja/hotels",
+      "/ja/hotels/delhi",
+      "/ja/hotels/gurugram",
+      "/ja/hotels/noida",
+      "/ja/hotels/pune",
+      "/ja/blogs/search-listing",
+      "/ja",
+    ],
+  );
+});
+
+test("revalidates the previous published paths when a Property is unpublished", () => {
+  const published = property({
+    _status: "published",
+    slug: "published-route",
+  });
+
+  assert.deepEqual(
+    getPropertyRevalidationPaths(property(), published),
+    getPropertyRevalidationPaths(published),
+  );
+});
+
+test("revalidates old and new paths after a published route change", () => {
+  const paths = getPropertyRevalidationPaths(
+    property({
+      _status: "published",
+      propertyType: "service-apartment",
+      slug: "new-route",
+    }),
+    property({ _status: "published", slug: "old-route" }),
+  );
+
+  assert.equal(paths.length, 30);
+  assert.equal(new Set(paths).size, paths.length);
+  assert.ok(paths.includes("/en/service-apartments/new-route"));
+  assert.ok(paths.includes("/ja/service-apartments/ahmedabad"));
+  assert.ok(paths.includes("/en/hotels/old-route"));
+  assert.ok(paths.includes("/ja/hotels/pune"));
+});
+
+test("blocks identity changes only for code-owned Properties", () => {
+  const current = {
+    propertyType: "hotel",
+    slug: "owned-property",
+  };
+  const owned = [current];
+
+  assert.equal(
+    changesCmsOwnedPropertyIdentity(current, { slug: "new-slug" }, owned),
+    true,
+  );
+  assert.equal(
+    changesCmsOwnedPropertyIdentity(
+      current,
+      { propertyType: "service-apartment" },
+      owned,
+    ),
+    true,
+  );
+  assert.equal(
+    changesCmsOwnedPropertyIdentity(current, { slug: current.slug }, owned),
+    false,
+  );
+  assert.equal(
+    changesCmsOwnedPropertyIdentity(current, { slug: "new-slug" }, []),
+    false,
   );
 });

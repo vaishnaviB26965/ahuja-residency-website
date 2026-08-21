@@ -88,15 +88,22 @@ content ownership, and booking-provider cooperation are confirmed.
 
 - [ ] Complete the incremental Property cutover defined in decision 0003.
   Authenticated Draft Mode previews render the two imported pilots through the real
-  guest template and Payload relationships. The ownership manifest remains empty
-  until publish/unpublish invalidation is proven and a Property has approved R2
-  media, a database backup, both locales, editing, booking/enquiry, SEO and responsive
+  guest template and Payload relationships. Property publish, unpublish and delete
+  now invalidate both internal locale routes for the detail, root and city-filtered
+  listings, search and homepage output; staging still must prove that lifecycle. A
+  CMS-owned slug or type is immutable until an approved URL migration updates the
+  ownership boundary. The ownership
+  manifest remains empty until that proof and until a Property has approved R2 media,
+  a database backup, both locales, editing, booking/enquiry, SEO and responsive
   behavior verified in staging. Then publish and switch one Property at a time,
   remove its detail, listing and booking runtime snapshot in the same reviewed slice,
-  and verify every consumer. Resolve the recorded amenity/media conflicts before
-  their affected records move. Missing or invalid CMS-owned content must fail
-  visibly, never use the snapshot as a fallback. After Property 41, delete the
-  ownership bridge and all remaining Property snapshot infrastructure.
+  and verify every consumer. Before the first switch, referenced City, Amenity, FAQ,
+  Testimonial and Media lifecycle hooks must also invalidate CMS-owned Property
+  output, and sitemap membership must follow the CMS publication state. Resolve the
+  recorded amenity/media conflicts before their affected records move. Missing or
+  invalid CMS-owned content must fail visibly, never use the snapshot as a fallback.
+  After Property 41, delete the ownership bridge and all remaining Property snapshot
+  infrastructure.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.

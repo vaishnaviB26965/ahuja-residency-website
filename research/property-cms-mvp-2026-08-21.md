@@ -111,6 +111,13 @@ route generation and audits share that boundary so a Property cannot appear from
 sources. The temporary bridge is deleted after the final Property moves, as recorded
 in decision 0003.
 
+Property lifecycle hooks now invalidate both internal locale routes for the current
+or previously published Property and the affected root and city-filtered listings,
+search and homepage output. A lifecycle with no current or previous published state
+does not invalidate public output. CMS-owned slugs and types are immutable until an
+approved URL migration updates the ownership boundary. A real publish/unpublish
+cycle in staging remains required before the first ownership entry.
+
 The schema migration refuses to replace the old city text field if any legacy
 Property rows unexpectedly exist. Its down path refuses to discard imported Property
 content. Before a staging import, capture a database backup as the content rollback

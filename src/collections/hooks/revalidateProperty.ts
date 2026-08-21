@@ -1,0 +1,48 @@
+import { revalidatePath } from "next/cache";
+import type {
+  CollectionAfterChangeHook,
+  CollectionAfterDeleteHook,
+  Payload,
+} from "payload";
+
+import { getPropertyRevalidationPaths } from "@/cms/property-revalidation";
+import type { Property } from "@/payload-types";
+
+function revalidatePropertyPaths(
+  paths: readonly string[],
+  payload: Payload,
+) {
+  if (paths.length > 0) {
+    payload.logger.info(`Revalidating Property output: ${paths.join(", ")}`);
+  }
+
+  for (const path of paths) {
+    revalidatePath(path);
+  }
+}
+
+export const revalidateProperty: CollectionAfterChangeHook<Property> = ({
+  doc,
+  previousDoc,
+  req: { context, payload },
+}) => {
+  if (!context.disableRevalidate) {
+    revalidatePropertyPaths(
+      getPropertyRevalidationPaths(doc, previousDoc),
+      payload,
+    );
+  }
+
+  return doc;
+};
+
+export const revalidateDeletedProperty: CollectionAfterDeleteHook<Property> = ({
+  doc,
+  req: { context, payload },
+}) => {
+  if (!context.disableRevalidate) {
+    revalidatePropertyPaths(getPropertyRevalidationPaths(doc), payload);
+  }
+
+  return doc;
+};
