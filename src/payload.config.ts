@@ -2,10 +2,14 @@ import { postgresAdapter } from "@payloadcms/db-postgres";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { buildConfig } from "payload";
+import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 
+import { getMediaStoragePlugin } from "@/cms/storage";
+import { Media } from "@/collections/Media";
 import { Properties } from "@/collections/Properties";
 import { Users } from "@/collections/Users";
+import { SiteSettings } from "@/globals/SiteSettings";
 import { defaultLocale, localeLabels, locales } from "@/i18n/locales";
 
 const filename = fileURLToPath(import.meta.url);
@@ -47,7 +51,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Properties],
+  collections: [Users, Media, Properties],
   db: postgresAdapter({
     pool: getDatabasePool(),
     push: false,
@@ -60,7 +64,10 @@ export default buildConfig({
     fallback: false,
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),
   },
+  globals: [SiteSettings],
+  plugins: [getMediaStoragePlugin()],
   secret: requireEnvironmentVariable("PAYLOAD_SECRET"),
+  sharp,
   telemetry: false,
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),

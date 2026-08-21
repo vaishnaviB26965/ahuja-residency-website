@@ -51,8 +51,15 @@ snapshot was deleted or switched during this incident repair.
 
 ## Follow-up boundary
 
-- Resume and verify the existing staging project before rehearsing any CMS schema or
-  content import.
+- Later on 2026-08-21, the existing `ahuja-residences-staging` project was resumed on
+  explicit approval. No replacement project or paid-plan change was created.
+- A read-only pre-migration check found zero staging Property records and zero
+  Property version records. The same pending localization migration was then applied,
+  and staging reported all three repository migrations applied. No content was
+  imported.
+- The staging dashboard reported no backups after restoration. Treat backup/restore
+  readiness as unresolved; use repeatable dry-run imports and captured counts, not
+  assumed recovery, for the first schema and content rehearsals.
 - Confirm backup and restore readiness before production content is introduced.
 - Follow the incremental migration and cutover gates in `ROADMAP.md`; do not bulk-copy
   content directly into Production or treat a successful admin load as proof that

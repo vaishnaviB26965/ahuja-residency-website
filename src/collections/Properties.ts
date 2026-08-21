@@ -1,10 +1,18 @@
 import type {
-  Access,
   CollectionConfig,
   TextFieldSingleValidation,
 } from "payload";
 
-const authenticated: Access = ({ req }) => Boolean(req.user);
+import {
+  administrators,
+  authenticated,
+  authenticatedOrPublished,
+  createDraftsOrPublishAsAdministrator,
+  requireAdministratorToPublishCollection,
+} from "@/cms/access";
+import { getPreviewUrl } from "@/cms/preview-url";
+import type { Locale } from "@/i18n/locales";
+import { localizedPath } from "@/i18n/public-urls.mjs";
 
 const validateSlug: TextFieldSingleValidation = (value) => {
   if (typeof value !== "string") {
@@ -17,17 +25,17 @@ const validateSlug: TextFieldSingleValidation = (value) => {
   );
 };
 
-function getPropertyPath(doc: Record<string, unknown>) {
+function getPropertyPath(doc: Record<string, unknown>, locale: Locale) {
   if (typeof doc.slug !== "string") {
     return null;
   }
 
   if (doc.propertyType === "hotel") {
-    return `/hotels/${doc.slug}`;
+    return localizedPath(`/hotels/${doc.slug}`, locale);
   }
 
   if (doc.propertyType === "service-apartment") {
-    return `/service-apartments/${doc.slug}`;
+    return localizedPath(`/service-apartments/${doc.slug}`, locale);
   }
 
   return null;
@@ -36,23 +44,17 @@ function getPropertyPath(doc: Record<string, unknown>) {
 export const Properties: CollectionConfig = {
   slug: "properties",
   access: {
-    create: authenticated,
-    delete: authenticated,
-    read: ({ req }) =>
-      req.user
-        ? true
-        : {
-            _status: {
-              equals: "published",
-            },
-          },
+    create: createDraftsOrPublishAsAdministrator,
+    delete: administrators,
+    read: authenticatedOrPublished,
     readVersions: authenticated,
     update: authenticated,
   },
   admin: {
     defaultColumns: ["name", "propertyType", "city", "_status"],
     group: "Content",
-    preview: getPropertyPath,
+    preview: (doc, { locale }) =>
+      getPreviewUrl(getPropertyPath(doc, locale as Locale)),
     useAsTitle: "name",
   },
   fields: [
@@ -109,6 +111,9 @@ export const Properties: CollectionConfig = {
       required: true,
     },
   ],
+  hooks: {
+    beforeChange: [requireAdministratorToPublishCollection],
+  },
   versions: {
     drafts: true,
   },

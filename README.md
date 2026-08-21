@@ -149,6 +149,8 @@ The English guest site is at `http://localhost:3000/`, Japanese is at
   release procedure, verification, and rollback boundaries
 - [`decisions/0001-platform-stack.md`](decisions/0001-platform-stack.md) — accepted
   platform architecture and validation gates
+- [`decisions/0002-cms-content-and-api-boundary.md`](decisions/0002-cms-content-and-api-boundary.md)
+  — accepted minimal CMS model, API boundary, migration contract, and first slice
 - [`research/cms-workflow-2026-07-31.md`](research/cms-workflow-2026-07-31.md) —
   dated stakeholder and authenticated CMS workflow evidence
 - [`research/wordpress-current-state-map-2026-07-31.md`](research/wordpress-current-state-map-2026-07-31.md)

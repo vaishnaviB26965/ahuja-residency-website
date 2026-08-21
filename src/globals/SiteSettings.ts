@@ -1,0 +1,207 @@
+import type {
+  GlobalConfig,
+  TextFieldSingleValidation,
+} from "payload";
+
+import {
+  authenticated,
+  requireAdministratorToPublishGlobal,
+} from "@/cms/access";
+import { getPreviewUrl } from "@/cms/preview-url";
+import type { Locale } from "@/i18n/locales";
+import { localizedPath } from "@/i18n/public-urls.mjs";
+
+const validateHttpsUrl: TextFieldSingleValidation = (value) => {
+  if (!value) {
+    return true;
+  }
+
+  try {
+    return (
+      new URL(value).protocol === "https:" || "Use a complete HTTPS URL."
+    );
+  } catch {
+    return "Use a complete HTTPS URL.";
+  }
+};
+
+const validatePhone: TextFieldSingleValidation = (value) => {
+  if (typeof value !== "string") {
+    return true;
+  }
+
+  return (
+    /^\+?[0-9 ()-]{7,25}$/.test(value) ||
+    "Use a valid telephone number, including the country code when applicable."
+  );
+};
+
+export const SiteSettings: GlobalConfig = {
+  slug: "site-settings",
+  access: {
+    read: authenticated,
+    readVersions: authenticated,
+    update: authenticated,
+  },
+  admin: {
+    group: "Settings",
+    preview: (_doc, { locale }) =>
+      getPreviewUrl(localizedPath("/", locale as Locale)),
+  },
+  fields: [
+    {
+      type: "tabs",
+      tabs: [
+        {
+          label: "Identity",
+          fields: [
+            {
+              name: "legalName",
+              type: "text",
+              label: "Legal name",
+              required: true,
+            },
+            {
+              name: "displayName",
+              type: "text",
+              label: "Display name",
+              localized: true,
+              required: true,
+            },
+            {
+              name: "primaryLogo",
+              type: "upload",
+              label: "Primary logo",
+              relationTo: "media",
+            },
+            {
+              name: "footerLogo",
+              type: "upload",
+              label: "Footer logo",
+              relationTo: "media",
+            },
+          ],
+        },
+        {
+          label: "Contact",
+          fields: [
+            {
+              name: "email",
+              type: "email",
+              label: "Public email",
+            },
+            {
+              name: "phones",
+              type: "array",
+              fields: [
+                {
+                  name: "label",
+                  type: "text",
+                  localized: true,
+                  required: true,
+                },
+                {
+                  name: "number",
+                  type: "text",
+                  required: true,
+                  validate: validatePhone,
+                },
+              ],
+              label: "Telephone numbers",
+            },
+            {
+              name: "address",
+              type: "textarea",
+              label: "Corporate address",
+              localized: true,
+            },
+          ],
+        },
+        {
+          label: "Social profiles",
+          fields: [
+            {
+              name: "socialProfiles",
+              type: "array",
+              fields: [
+                {
+                  name: "platform",
+                  type: "select",
+                  options: [
+                    { label: "Facebook", value: "facebook" },
+                    { label: "Instagram", value: "instagram" },
+                    { label: "LinkedIn", value: "linkedin" },
+                    { label: "YouTube", value: "youtube" },
+                  ],
+                  required: true,
+                },
+                {
+                  name: "url",
+                  type: "text",
+                  required: true,
+                  validate: validateHttpsUrl,
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: "Footer",
+          fields: [
+            {
+              name: "footerSummary",
+              type: "textarea",
+              label: "Footer summary",
+              localized: true,
+              maxLength: 320,
+            },
+            {
+              name: "legalNotice",
+              type: "text",
+              admin: {
+                description:
+                  "Do not include the year; the public site supplies it automatically.",
+              },
+              label: "Legal notice",
+              localized: true,
+            },
+          ],
+        },
+        {
+          label: "Default SEO",
+          fields: [
+            {
+              name: "defaultTitle",
+              type: "text",
+              label: "Default title",
+              localized: true,
+              required: true,
+            },
+            {
+              name: "defaultDescription",
+              type: "textarea",
+              label: "Default description",
+              localized: true,
+              maxLength: 160,
+              required: true,
+            },
+            {
+              name: "shareImage",
+              type: "upload",
+              label: "Default share image",
+              relationTo: "media",
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  hooks: {
+    beforeChange: [requireAdministratorToPublishGlobal],
+  },
+  label: "Site settings",
+  versions: {
+    drafts: true,
+    max: 20,
+  },
+};

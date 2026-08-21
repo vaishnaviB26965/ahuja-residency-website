@@ -33,6 +33,11 @@ content ownership, and booking-provider cooperation are confirmed.
 - Define property, room, amenity, offer, dining, event, location, and policy content.
 - Define editor-readable blog and property workflows using representative updates from
   the current agency-operated process.
+- Follow the accepted CMS content and endpoint boundary in
+  [`decisions/0002-cms-content-and-api-boundary.md`](decisions/0002-cms-content-and-api-boundary.md).
+  Before applying the CMS foundation outside local development or importing content,
+  provision separate object storage, review the generated migration, and complete its
+  staging verification gates.
 - Separate required launch features from later ideas.
 - Identify missing, outdated, or low-quality copy and photography.
 
