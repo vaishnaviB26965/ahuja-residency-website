@@ -79,6 +79,20 @@ silently attach to the wrong image, amenity, room, or location. All 41 details m
 have both language records at startup, and runtime reads only the requested localized
 record; it never returns the reconstruction snapshot as a language fallback.
 
+## Booking and property enquiries
+
+The 16 hotel detail pages send `Book Now` to the same provider and property account
+observed on production: 12 use BookMyStay and four use Sabre SynXis. The handoff
+preserves production's dates, occupancy, room handling, campaign parameters,
+Japanese notice, and same-tab navigation. Serviced apartments remain enquiry-only.
+
+Property enquiry fields remain visible but disabled. Do not send guest data to the
+legacy WordPress forms as a migration fallback. The exact production behavior,
+provider map, query contract, responsive measurements, and remaining enquiry launch
+requirements are recorded in
+[`research/public-site/booking-redirects-2026-08-21.md`](research/public-site/booking-redirects-2026-08-21.md)
+and [`ROADMAP.md`](ROADMAP.md).
+
 The News listing and its nine retained articles share one paired
 `src/content/news-posts/` source. Titles, excerpts, article bodies, metadata, image
 alt text, share labels, related-post controls, and dates are locale-aware; slugs,

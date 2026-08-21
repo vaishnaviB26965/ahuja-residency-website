@@ -82,7 +82,11 @@ const approvedInvariantTextValues = new Set([
   "HAYs AIR",
   "HAYs AIR by Ahuja Residences",
   "LimeProp Care",
+  "No. of Adults",
+  "No. of Children",
+  "No. of Rooms",
   "ONE49",
+  "Room Details",
   "Yuhi Hospitality",
 ]);
 
