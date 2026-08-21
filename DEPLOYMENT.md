@@ -76,6 +76,11 @@ user through `/admin` separately in staging and Production.
 
 ## Rollback and recovery
 
+- If Payload reports that the configured database tenant cannot be found, inspect the
+  exact Supabase resource and environment state before changing secrets. With approval,
+  resume the existing environment-specific project and wait for both its HTTP and
+  database endpoints to recover; then check migration status. Do not create a
+  replacement database or rotate working connection values merely to clear a pause.
 - Use `vercel rollback <deployment-url-or-id>` only when the previous application
   is compatible with the current database schema.
 - Vercel rollback does not reverse migrations or restore Supabase data.

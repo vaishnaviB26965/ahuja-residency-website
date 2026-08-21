@@ -259,14 +259,45 @@ content ownership, and booking-provider cooperation are confirmed.
 
 **Do**
 
-- Import and review approved property content and media.
+- Use one auditable vertical slice for each content family: record the source and
+  expected record count; add only the fields required by the current public and
+  editorial workflow; import with stable source identifiers; review drafts in
+  staging; verify record, locale, slug, media, metadata, and route parity; switch
+  that public route family to published Payload queries; then remove its superseded
+  frontend snapshot in the same reviewed slice. Keep the old source available for
+  rollback until the slice passes review, but never leave the frontend and CMS as
+  competing writable sources.
+- Resume and verify the existing staging database before any import rehearsal. Apply
+  every reviewed migration and import to staging first, capture the before/after
+  counts, and apply the same artifacts to Production only after the slice is
+  approved. Never test a new migration or import against Production.
+- Deliver the CMS MVP in this order:
+  1. Add shared Media and Site Settings, least-privilege editor roles, draft/preview,
+     and the approved media-storage boundary.
+  2. Prove the highest-frequency Blog workflow with one current Post, including
+     English/Japanese fields, media, SEO, preview, approval, and publish.
+  3. Complete the structured Property, Room, Amenity, location, FAQ, media, SEO, and
+     booking-identifier model with one representative hotel and one representative
+     serviced apartment. Keep rates, availability, inventory, payments, and channel
+     parity in the certified booking provider.
+  4. Bulk-import and review all 41 published properties only after both pilots pass;
+     then cut over property detail, city/type archives, search listings, homepage
+     property cards, and machine-readable property output to the same records.
+  5. Import the remaining 49 Blog posts and 9 News posts, followed by Gallery, FAQ,
+     Testimonial, Service, Event, and standard-page content required at launch.
+  6. Move homepage and sitewide settings last, once their relationships point only
+     to reviewed records. Rebuild enquiry submission separately after its delivery,
+     privacy, consent, retention, spam, analytics, and failure contracts are approved.
 - Map every indexable legacy URL to keep, redirect, replace, or retire.
 - Add metadata, canonical URLs, schema, sitemap, robots rules, and analytics.
 - Complete any professional copy, photography, legal, or translation work.
 
 **Exit when**
 
-- Launch content is approved and every existing indexed URL has an explicit outcome.
+- Every in-scope route reads approved published Payload content with no hardcoded
+  duplicate, each import has reconciled before/after counts and a reviewed rollback
+  boundary, editors can complete the representative Blog and Property workflows,
+  launch content is approved, and every existing indexed URL has an explicit outcome.
 
 ## 7. Verify and launch
 
