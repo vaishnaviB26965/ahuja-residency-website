@@ -6,7 +6,10 @@ import {
   mapCmsPropertyListing,
   mergePropertyListings,
 } from "../src/cms/property-listing-data.ts";
-import { changesCmsOwnedPropertyIdentity } from "../src/cms/property-ownership.ts";
+import {
+  changesCmsOwnedPropertyIdentity,
+  getUnpublishedCmsPropertyPaths,
+} from "../src/cms/property-ownership.ts";
 import {
   getOwnedPropertyRevalidationPaths,
   getPropertyRevalidationPaths,
@@ -275,6 +278,7 @@ test("revalidates both locales and shared pages for a published Property", () =>
       "/ja/hotels/pune",
       "/ja/blogs/search-listing",
       "/ja",
+      "/sitemap.xml",
     ],
   );
 });
@@ -301,12 +305,13 @@ test("revalidates old and new paths after a published route change", () => {
     property({ _status: "published", slug: "old-route" }),
   );
 
-  assert.equal(paths.length, 30);
+  assert.equal(paths.length, 31);
   assert.equal(new Set(paths).size, paths.length);
   assert.ok(paths.includes("/en/service-apartments/new-route"));
   assert.ok(paths.includes("/ja/service-apartments/ahmedabad"));
   assert.ok(paths.includes("/en/hotels/old-route"));
   assert.ok(paths.includes("/ja/hotels/pune"));
+  assert.ok(paths.includes("/sitemap.xml"));
 });
 
 test("blocks identity changes only for code-owned Properties", () => {
@@ -336,6 +341,32 @@ test("blocks identity changes only for code-owned Properties", () => {
     changesCmsOwnedPropertyIdentity(current, { slug: "new-slug" }, []),
     false,
   );
+});
+
+test("removes only unpublished CMS-owned Properties from the sitemap", () => {
+  const owned = [
+    { propertyType: "hotel", slug: "published-hotel" },
+    { propertyType: "service-apartment", slug: "unpublished-apartment" },
+  ];
+
+  assert.deepEqual(
+    getUnpublishedCmsPropertyPaths(
+      [{ propertyType: "hotel", slug: "published-hotel" }],
+      owned,
+    ),
+    ["/service-apartments/unpublished-apartment/"],
+  );
+  assert.deepEqual(
+    getUnpublishedCmsPropertyPaths(
+      [{ propertyType: "service-apartment", slug: "published-hotel" }],
+      owned,
+    ),
+    [
+      "/hotels/published-hotel/",
+      "/service-apartments/unpublished-apartment/",
+    ],
+  );
+  assert.deepEqual(getUnpublishedCmsPropertyPaths([], []), []);
 });
 
 const ownedPropertyFixtures = [

@@ -44,3 +44,25 @@ export function changesCmsOwnedPropertyIdentity(
         update.propertyType !== current.propertyType))
   );
 }
+
+export function getUnpublishedCmsPropertyPaths(
+  publishedProperties: readonly CmsOwnedProperty[],
+  ownedProperties: readonly CmsOwnedProperty[] = cmsOwnedProperties,
+) {
+  const published = new Set(
+    publishedProperties.map(
+      ({ propertyType, slug }) => `${propertyType}:${slug}`,
+    ),
+  );
+
+  return ownedProperties
+    .filter(
+      ({ propertyType, slug }) =>
+        !published.has(`${propertyType}:${slug}`),
+    )
+    .map(({ propertyType, slug }) => {
+      const directory =
+        propertyType === "hotel" ? "hotels" : "service-apartments";
+      return `/${directory}/${slug}/`;
+    });
+}

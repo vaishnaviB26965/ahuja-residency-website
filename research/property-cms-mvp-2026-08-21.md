@@ -125,6 +125,12 @@ queries, covers nested amenity icons and post-delete hooks, deduplicates shared 
 and is a no-op while the manifest is empty. The standalone draft importer explicitly
 disables these request-bound refresh hooks while it creates local review records.
 
+The sitemap keeps code-owned routes from the reviewed route manifest, but filters a
+manifest-owned Property unless an anonymous published-only Payload query finds the
+same slug and type. Property publish, unpublish and delete events invalidate the
+sitemap alongside guest pages. The empty ownership manifest avoids initializing
+Payload, and a missing CMS record never restores the frontend snapshot.
+
 The schema migration refuses to replace the old city text field if any legacy
 Property rows unexpectedly exist. Its down path refuses to discard imported Property
 content. Before a staging import, capture a database backup as the content rollback

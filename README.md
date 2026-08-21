@@ -116,8 +116,10 @@ indexing or redirect policy. `pnpm route:audit` derives the same inventory from 
 App Router and current property, Blog, and News sources; builds fail if the reviewed
 manifest drifts or a guest page bypasses the shared locale-aware metadata contract.
 The sitemap reads that manifest and includes only indexed routes for released
-locales; robots policy keeps admin/API routes and GPTBot out while allowing search
-and answer-engine crawlers needed for discovery.
+locales. A manifest-owned Property remains listed only while its published Payload
+record exists; unpublishing or deleting it refreshes the sitemap without restoring
+the frontend snapshot. Robots policy keeps admin/API routes and GPTBot out while
+allowing search and answer-engine crawlers needed for discovery.
 
 JSON-LD is rendered from the same localized content guests can see. The homepage
 publishes the organization identity and the FAQ page publishes its visible question

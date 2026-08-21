@@ -46,6 +46,10 @@ export function getPropertyRevalidationPaths(
     addPropertyPaths(paths, previousDocument);
   }
 
+  if (paths.size > 0) {
+    paths.add("/sitemap.xml");
+  }
+
   return [...paths];
 }
 

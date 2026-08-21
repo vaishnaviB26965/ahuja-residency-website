@@ -98,12 +98,12 @@ content ownership, and booking-provider cooperation are confirmed.
   behavior verified in staging. Then publish and switch one Property at a time,
   remove its detail, listing and booking runtime snapshot in the same reviewed slice,
   and verify every consumer. Referenced City, Amenity, FAQ, Testimonial and Media
-  lifecycle hooks now invalidate all CMS-owned Property output. Before the first
-  switch, sitemap membership must follow the CMS publication state. Resolve the
-  recorded amenity/media conflicts before their affected records move. Missing or
-  invalid CMS-owned content must fail visibly, never use the snapshot as a fallback.
-  After Property 41, delete the ownership bridge and all remaining Property snapshot
-  infrastructure.
+  lifecycle hooks now invalidate all CMS-owned Property output. Sitemap membership
+  now follows the published CMS record and is invalidated by its lifecycle. Resolve
+  the recorded amenity/media conflicts before their affected records move. Missing
+  or invalid CMS-owned content must fail visibly, never use the snapshot as a
+  fallback. After Property 41, delete the ownership bridge and all remaining
+  Property snapshot infrastructure.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
