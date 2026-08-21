@@ -8,7 +8,8 @@ Trace the real flow end to end and search before creating new code.
 
 The application shell uses Next.js App Router, strict TypeScript, Tailwind CSS,
 Node.js 24, pnpm, and Payload CMS. Local development PostgreSQL runs through
-Docker Compose. Booking integrations and a test runner have not been added yet.
+Docker Compose. The provider booking handoff and Node unit tests are present.
+Property enquiry delivery and browser-test tooling have not been added.
 
 ## Commands
 

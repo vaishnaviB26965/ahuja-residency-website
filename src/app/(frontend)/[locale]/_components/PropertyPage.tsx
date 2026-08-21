@@ -10,6 +10,7 @@ import {
   siteName,
   siteOrigin,
 } from "@/i18n/public-urls.mjs";
+import { getPropertyBookingConfig } from "../_data/booking";
 import {
   findProperty,
   getPropertyPath,
@@ -212,10 +213,14 @@ export async function PropertyPage({
               ) : null}
             </div>
 
-            <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,2.1fr)_minmax(373px,1fr)] lg:items-start lg:gap-10 lg:pr-10">
+            <div className="mt-10 grid gap-12 xl:grid-cols-[minmax(0,2.1fr)_360px] xl:items-start xl:gap-10 xl:pr-10">
               <PropertyDetailContent property={property} />
               <PropertyActionCard
-                actionMode={property.actionMode}
+                booking={
+                  property.actionMode === "booking"
+                    ? getPropertyBookingConfig(property.slug)
+                    : null
+                }
                 propertyName={property.name}
                 propertyType={property.propertyType}
               />

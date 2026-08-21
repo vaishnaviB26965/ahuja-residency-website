@@ -197,11 +197,14 @@ content ownership, and booking-provider cooperation are confirmed.
   descriptions, reconcile the role of KLJ Square's Revolution Slider layers versus
   its `.ap-slideshow` gallery media, and add an accessible native room-photo
   lightbox rather than porting the production slider plugins. Match the visible
-  production booking and enquiry field layout and responsive states while keeping
-  submission disabled. Inventory the property-specific BookMyStay and SynXis hotel
-  handoffs, and keep both the hotel and serviced-apartment flows unconnected until
-  their provider, destination, privacy, validation, analytics, spam, retention, and
-  failure-state contracts are approved. Confirm whether the production Google Reviews
+  production booking and enquiry field layout and responsive states. The 16 audited
+  hotel handoffs now redirect in the same tab to their property-specific BookMyStay
+  or SynXis destination; retain the validated URL/query contract recorded in
+  `research/public-site/booking-redirects-2026-08-21.md`. Keep property
+  enquiry submission disabled until its destination, privacy, validation, analytics,
+  spam, retention, and failure-state contracts are approved and verified without
+  sending Preview or local traffic to the production WordPress workflow. Confirm
+  whether the production Google Reviews
   badge's static five-star artwork remains approved; keep each badge tied to its
   verified property-specific Google URL and never infer a live rating from the image.
   The noindex `/booking-confirmation/` route must remain a neutral support handoff
