@@ -171,7 +171,7 @@ function NavigationLink({
   const labelFor = useNavigationLabel();
   const className =
     level === 1
-      ? `font-display flex min-h-[58px] items-center border-b border-rule px-[14px] text-[15px] font-normal text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:min-h-0 nav:justify-center nav:border-0 nav:px-1.5 nav:py-2.5 nav:text-center nav:text-[13px] nav:leading-[1.35] ${item.children ? "pr-[60px]" : "pr-[14px]"} nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white wide-nav:px-2.5 wide-nav:text-[15px] wide-nav:leading-[27.2px]`
+      ? `font-display flex min-h-[58px] items-center border-b border-rule px-[14px] text-[15px] font-normal text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:min-h-0 nav:justify-center nav:border-0 nav:px-[clamp(8px,0.833vw,10px)] nav:py-2.5 nav:text-center nav:text-[clamp(13px,calc(0.833vw+5px),15px)] nav:leading-[1.8] ${item.children ? "pr-[60px]" : "pr-[14px]"} nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white`
       : "block px-[15px] py-2.5 text-[14px] leading-[27.2px] text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
   if (!item.href) {
@@ -200,7 +200,7 @@ function NavigationItems({
   const t = useTranslations("navigation");
   const listClassName =
     level === 1
-      ? "flex flex-col p-0 nav:w-full nav:flex-row nav:items-center nav:justify-between nav:gap-0"
+      ? "flex flex-col p-0 nav:flex-row nav:items-center nav:justify-start nav:gap-0"
       : level === 2
         ? "site-nav-submenu border-rule hidden border-t bg-surface px-5 py-2 nav:absolute nav:top-full nav:left-0 nav:min-w-[250px] nav:rounded-[10px] nav:border-0 nav:px-0 nav:py-5 nav:shadow-[0_2px_3px_2px_rgba(0,0,0,0.1)]"
         : "site-nav-submenu border-rule ml-3 hidden border-l px-4 py-1 nav:absolute nav:top-0 nav:left-full nav:ml-0 nav:min-w-[220px] nav:rounded-[10px] nav:border-0 nav:bg-surface nav:px-0 nav:py-2.5 nav:shadow-none";
@@ -237,7 +237,7 @@ function NavigationItems({
                   <summary
                     className={
                       level === 1
-                        ? "site-nav-direct-toggle font-display flex h-[58px] cursor-pointer items-stretch justify-between border-b border-rule pl-[14px] text-[15px] font-normal text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:h-auto nav:min-h-0 nav:items-center nav:justify-center nav:gap-0 nav:border-0 nav:px-1.5 nav:py-2.5 nav:text-center nav:text-[13px] nav:leading-[1.35] nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white wide-nav:px-2.5 wide-nav:text-[15px] wide-nav:leading-[27.2px]"
+                        ? "site-nav-direct-toggle font-display flex h-[58px] cursor-pointer items-stretch justify-between border-b border-rule pl-[14px] text-[15px] font-normal text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:h-auto nav:min-h-0 nav:items-center nav:justify-center nav:gap-0 nav:border-0 nav:px-[clamp(8px,0.833vw,10px)] nav:py-2.5 nav:text-center nav:text-[clamp(13px,calc(0.833vw+5px),15px)] nav:leading-[1.8] nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white"
                         : "flex cursor-pointer items-center justify-between py-2.5 pr-2 text-[15px] leading-5 text-ink hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     }
                   >
@@ -334,10 +334,10 @@ export function SiteHeader() {
     <header
       className={`site-header relative z-50 transition-colors ${
         overlayActive
-          ? "bg-surface shadow-md shadow-black/10 md:absolute md:inset-x-0 md:top-0 md:bg-[linear-gradient(180deg,rgba(0,57,112,0.88)_0%,rgba(0,57,112,0.35)_75%,rgba(0,57,112,0)_100%)] md:shadow-none wide-nav:inset-x-10 wide-nav:top-5 wide-nav:bg-brand/80"
+          ? "bg-surface shadow-md shadow-black/10 md:absolute md:inset-x-0 md:top-0 md:bg-[linear-gradient(180deg,rgba(0,57,112,0.88)_0%,rgba(0,57,112,0.35)_75%,rgba(0,57,112,0)_100%)] md:shadow-none nav:inset-x-10 nav:top-5 nav:bg-none nav:bg-transparent"
           : serviceHeader
             ? "bg-surface shadow-md shadow-black/10 md:fixed md:inset-x-0 md:top-0"
-            : "bg-surface shadow-md shadow-black/10 wide-nav:mx-10 wide-nav:mt-5 wide-nav:mb-5"
+            : "bg-surface shadow-md shadow-black/10 nav:mx-10 nav:mt-5 nav:mb-5"
       }`}
       data-overlay={overlayActive}
     >
@@ -347,7 +347,11 @@ export function SiteHeader() {
       >
         {t("skip")}
       </a>
-      <div className="flex min-h-[100px] w-full items-center gap-5 px-5 md:px-[30px] wide-nav:min-h-[70px] wide-nav:px-0">
+      <div
+        className={`flex min-h-[100px] w-full items-center gap-0 px-5 md:px-[30px] nav:min-h-[70px] ${
+          serviceHeader && !overlayActive ? "nav:px-10" : "nav:px-0"
+        }`}
+      >
         <Link
           aria-label={t("homeLabel")}
           className={`shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${overlayActive ? "focus-visible:outline-brand md:focus-visible:outline-white" : "focus-visible:outline-brand"}`}
@@ -382,15 +386,14 @@ export function SiteHeader() {
           )}
         </Link>
 
-        <nav
-          aria-label={t("primary")}
-          className="site-desktop-nav hidden min-w-0 nav:ml-auto nav:block nav:flex-1"
-          data-overlay={overlayActive}
-        >
-          <NavigationItems groupName="desktop-navigation" items={navigation} />
-        </nav>
-
-        <div className="hidden shrink-0 nav:block">
+        <div className="hidden min-w-0 nav:ml-auto nav:flex nav:flex-1 nav:items-center nav:justify-end nav:pr-2.5 nav:pl-2.5 wide-nav:flex-none wide-nav:pr-[30px]">
+          <nav
+            aria-label={t("primary")}
+            className="site-desktop-nav min-w-0 flex-[0_1_auto]"
+            data-overlay={overlayActive}
+          >
+            <NavigationItems groupName="desktop-navigation" items={navigation} />
+          </nav>
           <Suspense fallback={null}>
             <LanguageSwitcher overlay={overlayActive} />
           </Suspense>
