@@ -1,0 +1,58 @@
+import type { CollectionConfig } from "payload";
+
+import {
+  administrators,
+  authenticated,
+  authenticatedOrPublished,
+  createDraftsOrPublishAsAdministrator,
+  requireAdministratorToPublishCollection,
+} from "@/cms/access";
+import { importSourceField, validateSlug } from "@/cms/fields";
+
+export const Faqs: CollectionConfig = {
+  slug: "faqs",
+  access: {
+    create: createDraftsOrPublishAsAdministrator,
+    delete: administrators,
+    read: authenticatedOrPublished,
+    readVersions: authenticated,
+    update: authenticated,
+  },
+  admin: {
+    defaultColumns: ["question", "key", "_status"],
+    group: "Properties",
+    useAsTitle: "question",
+  },
+  fields: [
+    {
+      name: "question",
+      type: "text",
+      localized: true,
+      required: true,
+    },
+    {
+      name: "answer",
+      type: "textarea",
+      localized: true,
+      required: true,
+    },
+    {
+      name: "key",
+      type: "text",
+      admin: {
+        description:
+          "Stable lowercase identifier used to reconcile imports and relationships.",
+      },
+      required: true,
+      unique: true,
+      validate: validateSlug,
+    },
+    importSourceField(),
+  ],
+  hooks: {
+    beforeChange: [requireAdministratorToPublishCollection],
+  },
+  versions: {
+    drafts: true,
+  },
+};

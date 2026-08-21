@@ -6,8 +6,12 @@ import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 
 import { getMediaStoragePlugin } from "@/cms/storage";
+import { Amenities } from "@/collections/Amenities";
+import { Cities } from "@/collections/Cities";
+import { Faqs } from "@/collections/Faqs";
 import { Media } from "@/collections/Media";
 import { Properties } from "@/collections/Properties";
+import { Testimonials } from "@/collections/Testimonials";
 import { Users } from "@/collections/Users";
 import { SiteSettings } from "@/globals/SiteSettings";
 import { defaultLocale, localeLabels, locales } from "@/i18n/locales";
@@ -51,7 +55,15 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Properties],
+  collections: [
+    Users,
+    Media,
+    Cities,
+    Amenities,
+    Faqs,
+    Testimonials,
+    Properties,
+  ],
   db: postgresAdapter({
     pool: getDatabasePool(),
     push: false,

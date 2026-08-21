@@ -2,11 +2,11 @@ import path from "node:path";
 import type { CollectionConfig, TextFieldSingleValidation } from "payload";
 
 import {
-  administratorField,
   administrators,
   authenticated,
   authenticatedField,
 } from "@/cms/access";
+import { importSourceField } from "@/cms/fields";
 
 const validateAltText: TextFieldSingleValidation = (value, { siblingData }) => {
   if (
@@ -74,41 +74,7 @@ export const Media: CollectionConfig = {
       },
       label: "Rights notes",
     },
-    {
-      name: "importSource",
-      type: "group",
-      access: {
-        create: administratorField,
-        read: administratorField,
-        update: administratorField,
-      },
-      admin: {
-        condition: () => false,
-      },
-      fields: [
-        {
-          name: "system",
-          type: "text",
-        },
-        {
-          name: "recordId",
-          type: "text",
-        },
-        {
-          name: "url",
-          type: "text",
-        },
-        {
-          name: "hash",
-          type: "text",
-        },
-        {
-          name: "importedAt",
-          type: "date",
-        },
-      ],
-      label: "Import source",
-    },
+    importSourceField(),
   ],
   upload: {
     adminThumbnail: "thumbnail",

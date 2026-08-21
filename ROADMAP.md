@@ -279,16 +279,17 @@ content ownership, and booking-provider cooperation are confirmed.
 - Deliver the CMS MVP in this order:
   1. Add shared Media and Site Settings, least-privilege editor roles, draft/preview,
      and the approved media-storage boundary.
-  2. Prove the highest-frequency Blog workflow with one current Post, including
-     English/Japanese fields, media, SEO, preview, approval, and publish.
-  3. Complete the structured Property, Room, Amenity, location, FAQ, media, SEO, and
+  2. Complete the structured Property, Room, Amenity, location, FAQ, media, SEO, and
      booking-identifier model with one representative hotel and one representative
      serviced apartment. Keep rates, availability, inventory, payments, and channel
      parity in the certified booking provider.
-  4. Bulk-import and review all 41 published properties only after both pilots pass;
+  3. Bulk-import and review all 41 published properties only after both pilots pass;
      then cut over property detail, city/type archives, search listings, homepage
      property cards, and machine-readable property output to the same records.
-  5. Import the remaining 49 Blog posts and 9 News posts, followed by Gallery, FAQ,
+  4. Prove the highest-frequency Blog workflow with one current Post, including
+     English/Japanese fields, media, SEO, preview, approval, and publish; then import
+     the remaining 48 Blog posts and 9 News posts.
+  5. Import the remaining Gallery, FAQ,
      Testimonial, Service, Event, and standard-page content required at launch.
   6. Move homepage and sitewide settings last, once their relationships point only
      to reviewed records. Rebuild enquiry submission separately after its delivery,

@@ -138,6 +138,11 @@ pnpm payload migrate
 pnpm dev
 ```
 
+The Property migration utility is dry-run-only by default. With the local schema
+applied, `pnpm cms:import:properties` audits the representative hotel and serviced-
+apartment pilots without writing. Local draft rehearsal additionally requires
+`--apply --target=local`; bulk and non-local apply remain intentionally disabled.
+
 The English guest site is at `http://localhost:3000/`, Japanese is at
 `http://localhost:3000/ja/`, and Payload is at `http://localhost:3000/admin/`.
 
@@ -156,5 +161,8 @@ The English guest site is at `http://localhost:3000/`, Japanese is at
 - [`research/wordpress-current-state-map-2026-07-31.md`](research/wordpress-current-state-map-2026-07-31.md)
   — canonical read-only map of production content, code, media, integrations, and
   migration unknowns
+- [`research/property-cms-mvp-2026-08-21.md`](research/property-cms-mvp-2026-08-21.md)
+  — Property schema boundary, pilot evidence, import guarantees, conflicts and
+  cutover gates
 - [`research/public-site/`](research/public-site/) — dated public-site evidence
 - [`third_party/ponytail/`](third_party/ponytail/) — pinned Ponytail references

@@ -224,8 +224,11 @@ development. The migration has not been applied to staging or Production, no
 WordPress content has been imported, and guest pages still render from the reviewed
 frontend snapshots.
 
-Posts and the one-post editorial pilot form the next slice. The complete Property
-model and versioned public property API follow only after that workflow passes.
+On 2026-08-21 the owner reprioritized the backend migration around the Property
+journey. The complete Property model and one hotel plus one serviced-apartment
+draft pilot now form the next slice. Posts follow after the Property schema,
+media path, localization alignment and repeatable import workflow pass review.
+This changes delivery order, not the accepted model boundaries or publishing gates.
 
 ## Validation still required
 

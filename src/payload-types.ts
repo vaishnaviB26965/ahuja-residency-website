@@ -69,6 +69,10 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    cities: City;
+    amenities: Amenity;
+    faqs: Faq;
+    testimonials: Testimonial;
     properties: Property;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -79,6 +83,10 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    cities: CitiesSelect<false> | CitiesSelect<true>;
+    amenities: AmenitiesSelect<false> | AmenitiesSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     properties: PropertiesSelect<false> | PropertiesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -200,6 +208,117 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cities".
+ */
+export interface City {
+  id: number;
+  name: string;
+  /**
+   * Stable lowercase identifier using letters, numbers, and hyphens only.
+   */
+  slug: string;
+  hotelArchiveSeo?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  serviceApartmentArchiveSeo?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  importSource?: {
+    system?: string | null;
+    recordId?: string | null;
+    url?: string | null;
+    hash?: string | null;
+    importedAt?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "amenities".
+ */
+export interface Amenity {
+  id: number;
+  name: string;
+  /**
+   * Stable lowercase identifier used to reconcile imports and relationships.
+   */
+  key: string;
+  category: 'featured' | 'property' | 'room' | 'safety';
+  /**
+   * Approved raster icon. SVG sources are converted during import rather than served directly.
+   */
+  icon: number | Media;
+  importSource?: {
+    system?: string | null;
+    recordId?: string | null;
+    url?: string | null;
+    hash?: string | null;
+    importedAt?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  answer: string;
+  /**
+   * Stable lowercase identifier used to reconcile imports and relationships.
+   */
+  key: string;
+  importSource?: {
+    system?: string | null;
+    recordId?: string | null;
+    url?: string | null;
+    hash?: string | null;
+    importedAt?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  author: string;
+  quote: string;
+  /**
+   * Optional. Add only when the rating and its public use have an approved source.
+   */
+  rating?: number | null;
+  /**
+   * Internal source and approval notes. Never shown on the public site.
+   */
+  evidenceNotes?: string | null;
+  /**
+   * Stable lowercase identifier used to reconcile imports and relationships.
+   */
+  key: string;
+  importSource?: {
+    system?: string | null;
+    recordId?: string | null;
+    url?: string | null;
+    hash?: string | null;
+    importedAt?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "properties".
  */
 export interface Property {
@@ -210,11 +329,154 @@ export interface Property {
    */
   slug: string;
   propertyType: 'hotel' | 'service-apartment';
-  city: string;
+  city: number | City;
   /**
-   * A short introduction shown near the property name on the public page.
+   * Optional card title when it intentionally differs from the property name.
+   */
+  listingTitle?: string | null;
+  /**
+   * Optional screen-reader label when the visible card title is not sufficiently clear.
+   */
+  listingAccessibleName?: string | null;
+  /**
+   * Lower numbers appear first in the default property listing.
+   */
+  sortOrder: number;
+  /**
+   * The introduction shown near the property name on the public page.
    */
   summary: string;
+  detailBlocks?:
+    | (
+        | {
+            level: '3' | '4';
+            text: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'heading';
+          }
+        | {
+            /**
+             * Optional bold lead-in shown before the paragraph text.
+             */
+            lead?: string | null;
+            text: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'paragraph';
+          }
+        | {
+            ordered?: boolean | null;
+            items: {
+              /**
+               * Optional bold lead-in shown before the item text.
+               */
+              lead?: string | null;
+              text: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'list';
+          }
+      )[]
+    | null;
+  listingImage: number | Media;
+  heroImages: (number | Media)[];
+  /**
+   * Optional approved property gallery beyond the hero slideshow.
+   */
+  galleryImages?: (number | Media)[] | null;
+  featureGroups?:
+    | {
+        title: string;
+        amenities: (number | Amenity)[];
+        id?: string | null;
+      }[]
+    | null;
+  rooms?:
+    | {
+        /**
+         * Stable lowercase identifier for this room within the property.
+         */
+        key: string;
+        name: string;
+        description: string;
+        features?:
+          | {
+              label: string;
+              id?: string | null;
+            }[]
+          | null;
+        images: (number | Media)[];
+        id?: string | null;
+      }[]
+    | null;
+  floorPlans?:
+    | {
+        /**
+         * Stable lowercase identifier for this floor plan within the property.
+         */
+        key: string;
+        name: string;
+        description: string;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional approved street address for display and structured data.
+   */
+  address?: string | null;
+  /**
+   * Optional approved coordinates for structured location data.
+   */
+  coordinates?: {
+    latitude?: number | null;
+    longitude?: number | null;
+  };
+  /**
+   * Approved Google Maps embed URL.
+   */
+  mapEmbedUrl?: string | null;
+  /**
+   * Approved property-specific Google reviews destination.
+   */
+  googleReviewsUrl?: string | null;
+  nearbyGroups?:
+    | {
+        heading: string;
+        places: {
+          name: string;
+          /**
+           * Editorial display text until a verified numeric source is approved.
+           */
+          distance: string;
+          id?: string | null;
+        }[];
+        id?: string | null;
+      }[]
+    | null;
+  faqs?: (number | Faq)[] | null;
+  testimonials?: (number | Testimonial)[] | null;
+  booking: {
+    mode: 'booking' | 'enquiry';
+    provider?: ('bookmystay' | 'synxis') | null;
+    providerPropertyId?: string | null;
+    providerChainId?: string | null;
+  };
+  seo: {
+    title: string;
+    description: string;
+    image: number | Media;
+  };
+  importSource?: {
+    system?: string | null;
+    recordId?: string | null;
+    url?: string | null;
+    hash?: string | null;
+    importedAt?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -250,6 +512,22 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'cities';
+        value: number | City;
+      } | null)
+    | ({
+        relationTo: 'amenities';
+        value: number | Amenity;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: number | Testimonial;
       } | null)
     | ({
         relationTo: 'properties';
@@ -367,6 +645,104 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cities_select".
+ */
+export interface CitiesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  hotelArchiveSeo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  serviceApartmentArchiveSeo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  importSource?:
+    | T
+    | {
+        system?: T;
+        recordId?: T;
+        url?: T;
+        hash?: T;
+        importedAt?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "amenities_select".
+ */
+export interface AmenitiesSelect<T extends boolean = true> {
+  name?: T;
+  key?: T;
+  category?: T;
+  icon?: T;
+  importSource?:
+    | T
+    | {
+        system?: T;
+        recordId?: T;
+        url?: T;
+        hash?: T;
+        importedAt?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  key?: T;
+  importSource?:
+    | T
+    | {
+        system?: T;
+        recordId?: T;
+        url?: T;
+        hash?: T;
+        importedAt?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  author?: T;
+  quote?: T;
+  rating?: T;
+  evidenceNotes?: T;
+  key?: T;
+  importSource?:
+    | T
+    | {
+        system?: T;
+        recordId?: T;
+        url?: T;
+        hash?: T;
+        importedAt?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "properties_select".
  */
 export interface PropertiesSelect<T extends boolean = true> {
@@ -374,7 +750,126 @@ export interface PropertiesSelect<T extends boolean = true> {
   slug?: T;
   propertyType?: T;
   city?: T;
+  listingTitle?: T;
+  listingAccessibleName?: T;
+  sortOrder?: T;
   summary?: T;
+  detailBlocks?:
+    | T
+    | {
+        heading?:
+          | T
+          | {
+              level?: T;
+              text?: T;
+              id?: T;
+              blockName?: T;
+            };
+        paragraph?:
+          | T
+          | {
+              lead?: T;
+              text?: T;
+              id?: T;
+              blockName?: T;
+            };
+        list?:
+          | T
+          | {
+              ordered?: T;
+              items?:
+                | T
+                | {
+                    lead?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  listingImage?: T;
+  heroImages?: T;
+  galleryImages?: T;
+  featureGroups?:
+    | T
+    | {
+        title?: T;
+        amenities?: T;
+        id?: T;
+      };
+  rooms?:
+    | T
+    | {
+        key?: T;
+        name?: T;
+        description?: T;
+        features?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        images?: T;
+        id?: T;
+      };
+  floorPlans?:
+    | T
+    | {
+        key?: T;
+        name?: T;
+        description?: T;
+        image?: T;
+        id?: T;
+      };
+  address?: T;
+  coordinates?:
+    | T
+    | {
+        latitude?: T;
+        longitude?: T;
+      };
+  mapEmbedUrl?: T;
+  googleReviewsUrl?: T;
+  nearbyGroups?:
+    | T
+    | {
+        heading?: T;
+        places?:
+          | T
+          | {
+              name?: T;
+              distance?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  faqs?: T;
+  testimonials?: T;
+  booking?:
+    | T
+    | {
+        mode?: T;
+        provider?: T;
+        providerPropertyId?: T;
+        providerChainId?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  importSource?:
+    | T
+    | {
+        system?: T;
+        recordId?: T;
+        url?: T;
+        hash?: T;
+        importedAt?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

@@ -1,0 +1,104 @@
+# Property CMS MVP evidence — 2026-08-21
+
+## Purpose
+
+This record fixes the source boundary, schema evidence and review gates for moving
+the 41 reconstructed Property pages from frontend snapshots into Payload. It does
+not approve the source claims or media rights, apply an import outside local
+development, publish content, or switch a public route.
+
+## Current source and target boundary
+
+The paired frontend source contains 41 properties: 16 hotels and 25 serviced
+apartments. English and Japanese copy currently live in
+`src/content/property-details/`; invariant page structure, media URLs, property
+types and source provenance live in the generated property snapshot. Listing order,
+listing images and localized card copy are separate reconstructed sources. The
+booking provider identifiers for the 16 hotels are code-owned today.
+
+The target Property record owns:
+
+- localized name, listing title, accessibility label, summary, constrained detail
+  blocks and SEO copy;
+- invariant slug, type, City relationship and explicit listing order;
+- listing, hero, gallery, room, floor-plan and social-image Media relationships;
+- ordered Amenity groups, embedded rooms and floor plans, nearby-place groups, FAQ
+  and Testimonial relationships;
+- booking mode plus the non-secret certified-provider identifiers; and
+- protected import system, record ID, source URL, hash and timestamp.
+
+The frontend continues to own route topology, page layout, fixed interface labels,
+booking-provider URL construction and validation, form behavior, slideshow behavior
+and JSON-LD mapping. Rates, availability, inventory, payments and confirmations do
+not enter Payload.
+
+Image bytes belong in Ahuja-owned Cloudflare R2. Payload Media stores the public file
+location, localized alt text, dimensions, focal point, credit/rights notes and
+relationships; PostgreSQL does not store the image bytes. Local development uses the
+ignored local-media fallback until separate staging and production R2 resources are
+approved and verified.
+
+## Draft pilot selection and dry run
+
+The representative pilots are:
+
+- Hotel: `ahuja-residency-sunder-nagar`, which exercises booking identifiers,
+  four room types, room photography, amenities, FAQs, testimonials and map/review
+  destinations.
+- Serviced apartment: `dlf-crest-sector-54-gurgaon`, which exercises enquiry mode,
+  amenities and 13 floor plans.
+
+The paired pilot dry run resolved two Properties, two Cities, 40 unique Amenities,
+four FAQs, five Testimonials and 65 unique Media records with no structural import
+conflicts. It planned 40 amenity-icon, five hero, two listing, two SEO, 12 room-image
+and 13 floor-plan relationships. Nothing was written by the dry run.
+
+A subsequent local-only apply created exactly those records as drafts and copied the
+65 candidate files into the ignored local Media store. The immediate reconciliation
+run reported every planned City, Amenity, FAQ, Testimonial, Media and Property as
+unchanged, with zero creates or updates. Verification read both Properties in `en`
+and `ja`, matched every expected relationship count, confirmed local Payload Media
+URLs for representative listing, hero and floor-plan files, and returned zero
+Properties through an anonymous published-content read.
+
+The full 41-property dry run found seven Cities, 126 candidate reusable Amenities,
+50 FAQs, 95 Testimonials and 343 unique Media URLs. It also exposed source conflicts
+that intentionally block bulk apply: one Sage amenity has no icon; repeated amenity
+labels map to inconsistent icons or translations; and several reused property images
+have conflicting context-specific alt text. These are source-review work, not values
+for the importer to guess.
+
+## Import guarantees
+
+The Property importer:
+
+1. runs as a dry run unless `--apply` is explicit;
+2. uses stable source-system and source-record keys plus hashes for idempotent
+   upserts;
+3. imports only drafts and contains no publish or delete path;
+4. refuses apply when required relationships or source identities conflict;
+5. allowlists the known HTTPS media hosts, caps downloads at 30 MB, validates images
+   with Sharp, and converts SVG or GIF candidates to a supported raster format rather
+   than serving SVG uploads;
+6. currently refuses non-local databases and bulk apply; and
+7. can be rerun after a partial failure because it creates or updates by provenance
+   instead of inserting duplicates.
+
+The current remote files remain reconstruction candidates, not approved masters.
+Imported local Media records carry an internal rights warning. Staging activation
+requires approved masters/rights, R2 ownership and credentials, a successful upload
+and delivery check, and captured before/after counts.
+
+## Cutover and rollback gate
+
+The frontend snapshots remain the only public runtime source while the pilots are
+reviewed. The entire Property route family switches together only after both pilots
+prove English/Japanese parity, relationships, media delivery, preview, publishing,
+booking/enquiry behavior, SEO and representative responsive pages. The same approved
+slice then removes the superseded frontend Property snapshot so there are not two
+writable sources.
+
+The schema migration refuses to replace the old city text field if any legacy
+Property rows unexpectedly exist. Its down path refuses to discard imported Property
+content. Before a staging import, capture a database backup as the content rollback
+boundary; migration rollback is verified only against the empty pre-import schema.
