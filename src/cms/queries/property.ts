@@ -14,6 +14,33 @@ export type DraftPropertyPageResult =
   | { mode: "inactive" }
   | { data: PropertyPageData | undefined; mode: "preview" };
 
+export async function queryPublishedPropertyPageData(
+  locale: Locale,
+  slug: string,
+  propertyType: PropertyType,
+): Promise<PropertyPageData | undefined> {
+  const payload = await getCmsPayload();
+  const result = await payload.find({
+    collection: "properties",
+    depth: 2,
+    draft: false,
+    fallbackLocale: false,
+    limit: 1,
+    locale,
+    overrideAccess: false,
+    pagination: false,
+    where: {
+      and: [
+        { slug: { equals: slug } },
+        { propertyType: { equals: propertyType } },
+      ],
+    },
+  });
+  const document = result.docs[0];
+
+  return document ? mapCmsPropertyPageData(document) : undefined;
+}
+
 export async function queryDraftPropertyPageData(
   locale: Locale,
   slug: string,

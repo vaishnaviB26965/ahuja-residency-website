@@ -1,12 +1,12 @@
 import { getPropertyListingsContent } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import {
-  localizePropertyListings,
   PropertyListings,
 } from "../_components/PropertyListings";
-import { hotelCities, hotels, type HotelCity } from "./data";
+import { getPropertyListings } from "../_data/propertyListings";
+import { hotelCities, type HotelCity } from "./data";
 
-export function HotelListings({
+export async function HotelListings({
   activeCity,
   locale,
 }: {
@@ -15,7 +15,7 @@ export function HotelListings({
 }) {
   const listingsContent = getPropertyListingsContent(locale);
   const content = listingsContent.hotels;
-  const localizedHotels = localizePropertyListings(hotels, content.listings);
+  const localizedHotels = await getPropertyListings(locale, "hotel");
   const visibleHotels = activeCity
     ? localizedHotels.filter((hotel) => hotel.city === activeCity)
     : localizedHotels;

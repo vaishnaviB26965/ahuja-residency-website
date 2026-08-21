@@ -201,13 +201,16 @@ async function discoverRoutePatterns() {
 }
 
 async function concreteRoutes() {
-  const [patterns, propertySnapshot, blogPreviews, newsContent, hotelData, apartmentData, pagination] =
+  const [patterns, propertySnapshot, propertyOwnership, blogPreviews, newsContent, hotelData, apartmentData, pagination] =
     await Promise.all([
       discoverRoutePatterns(),
       readJson(
         resolve(
           "src/app/(frontend)/[locale]/_data/property-content.generated.json",
         ),
+      ),
+      import(
+        pathToFileURL(resolve("src/cms/property-ownership.ts")).href
       ),
       readJson(
         resolve(
@@ -236,7 +239,10 @@ async function concreteRoutes() {
       ),
     ]);
 
-  const properties = propertySnapshot.properties;
+  const properties = [
+    ...propertySnapshot.properties,
+    ...propertyOwnership.cmsOwnedProperties,
+  ];
   const newsPosts = newsContent.posts;
   if (!Array.isArray(properties) || !Array.isArray(blogPreviews) || !Array.isArray(newsPosts)) {
     throw new Error("A route content source is not an array");

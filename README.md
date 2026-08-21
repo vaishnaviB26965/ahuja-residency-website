@@ -144,9 +144,11 @@ apartment pilots without writing. Local draft rehearsal additionally requires
 `--apply --target=local`; bulk and non-local apply remain intentionally disabled.
 After signing in to Payload, an editor can use a pilot Property's Preview action to
 render that localized draft through the real guest template. Ordinary guest requests
-continue to use the complete reviewed snapshot until the Property family is approved
-for one coordinated cutover. Preview never silently substitutes snapshot content for
-a missing or invalid CMS draft.
+use an explicit migration boundary: a code-owned slug reads published Payload only,
+while every other slug reads the reviewed snapshot only. A slug enters that list only
+after it has durable media, a backup, publication approval and a reviewed cutover.
+Neither path silently substitutes the other when content is missing or invalid. The
+temporary merge is deleted after the final Property moves.
 
 The English guest site is at `http://localhost:3000/`, Japanese is at
 `http://localhost:3000/ja/`, and Payload is at `http://localhost:3000/admin/`.
@@ -161,6 +163,8 @@ The English guest site is at `http://localhost:3000/`, Japanese is at
   platform architecture and validation gates
 - [`decisions/0002-cms-content-and-api-boundary.md`](decisions/0002-cms-content-and-api-boundary.md)
   — accepted minimal CMS model, API boundary, migration contract, and first slice
+- [`decisions/0003-incremental-property-cutover.md`](decisions/0003-incremental-property-cutover.md)
+  — strict record-by-record Property ownership, deletion and rollback boundary
 - [`research/cms-workflow-2026-07-31.md`](research/cms-workflow-2026-07-31.md) —
   dated stakeholder and authenticated CMS workflow evidence
 - [`research/wordpress-current-state-map-2026-07-31.md`](research/wordpress-current-state-map-2026-07-31.md)

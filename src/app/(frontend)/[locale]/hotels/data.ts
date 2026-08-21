@@ -1,4 +1,4 @@
-import type { PropertyListingSource } from "../_components/PropertyListings";
+import type { PropertyListingSource } from "@/content/property-listings";
 
 export const hotelCities = ["Delhi", "Gurugram", "Noida", "Pune"] as const;
 

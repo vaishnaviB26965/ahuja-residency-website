@@ -74,8 +74,8 @@ export default async function Home({ params }: HomeProps) {
         <HomeStayOverview content={content.stayOverview} />
         <HomeStayFeatures content={content.stayFeatures} />
         <HomeProperties
-          listingsContent={listingsContent}
           content={content.properties}
+          locale={locale}
           locationLabels={listingsContent.cities}
         />
         <HomeHospitalityServices content={content.hospitalityServices} />

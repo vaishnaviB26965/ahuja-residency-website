@@ -1,14 +1,11 @@
 import type { HomeContent } from "@/content/home";
-import type {
-  PropertyCityLabels,
-  PropertyListingsContent,
-} from "@/content/property-listings";
-import { hotels } from "../../hotels/data";
-import { serviceApartments } from "../../service-apartments/data";
 import {
-  localizePropertyListings,
+  getPropertyCityLabel,
   type PropertyListing,
-} from "../PropertyListings";
+  type PropertyCityLabels,
+} from "@/content/property-listings";
+import type { Locale } from "@/i18n/locales";
+import { getPropertyListings } from "../../_data/propertyListings";
 import {
   PropertyCarousel,
   type PropertyCard,
@@ -27,7 +24,7 @@ const featuredHotelSlugs = [
   "ar-suites-fontana-bay",
   "ahuja-residency-noida",
   "ahuja-residency-sunder-nagar",
-] as const satisfies readonly (typeof hotels)[number]["slug"][];
+] as const satisfies readonly string[];
 
 const featuredApartmentSlugs = [
   "the-crest-velachery-chennai",
@@ -40,7 +37,7 @@ const featuredApartmentSlugs = [
   "vasant-vihar-delhi",
   "defence-colony-delhi",
   "belgravia-central-park-ii",
-] as const satisfies readonly (typeof serviceApartments)[number]["slug"][];
+] as const satisfies readonly string[];
 
 const homepageHotelImages = {
   "ahuja-residency-noida":
@@ -57,8 +54,8 @@ const homepageHotelImages = {
 
 type CityLabels = PropertyCityLabels;
 
-function selectPropertyCards<City extends keyof CityLabels>(
-  listings: readonly PropertyListing<City>[],
+function selectPropertyCards(
+  listings: readonly PropertyListing[],
   slugs: readonly string[],
   hrefBase: "/hotels" | "/service-apartments",
   cityLabels: CityLabels,
@@ -72,7 +69,7 @@ function selectPropertyCards<City extends keyof CityLabels>(
     }
 
     return {
-      city: cityLabels[listing.city],
+      city: getPropertyCityLabel(cityLabels, listing.city),
       href: `${hrefBase}/${slug}/`,
       image: imageOverrides[slug] ?? listing.image,
       title: listing.accessibleName ?? listing.title,
@@ -80,23 +77,19 @@ function selectPropertyCards<City extends keyof CityLabels>(
   });
 }
 
-export function HomeProperties({
-  listingsContent,
+export async function HomeProperties({
   content,
+  locale,
   locationLabels,
 }: {
-  listingsContent: PropertyListingsContent;
   content: HomeContent["properties"];
+  locale: Locale;
   locationLabels: CityLabels;
 }) {
-  const localizedHotels = localizePropertyListings(
-    hotels,
-    listingsContent.hotels.listings,
-  );
-  const localizedApartments = localizePropertyListings(
-    serviceApartments,
-    listingsContent.serviceApartments.listings,
-  );
+  const [localizedHotels, localizedApartments] = await Promise.all([
+    getPropertyListings(locale, "hotel"),
+    getPropertyListings(locale, "service-apartment"),
+  ]);
   const hotelCards = selectPropertyCards(
     localizedHotels,
     featuredHotelSlugs,

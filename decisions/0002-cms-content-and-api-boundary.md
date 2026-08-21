@@ -1,6 +1,8 @@
 # 0002 — CMS content and API boundary
 
-Status: Accepted for incremental implementation; hosted media activation remains gated
+Status: Accepted for incremental implementation; Property cutover point 6 is
+superseded by [0003](0003-incremental-property-cutover.md); hosted media activation
+remains gated
 
 Date: 2026-08-21
 
@@ -191,8 +193,10 @@ Each importer:
    required relationships or unapproved factual conflicts.
 5. Runs against staging first. The review record captures before/after counts, sample
    URLs, media relationships, locale parity, API output and rollback boundary.
-6. Switches a public route family to Payload only after review, then removes that
-   family's superseded frontend snapshot in the same approved slice.
+6. Switches public content only after review, then removes its superseded frontend
+   snapshot in the same approved slice. Property records follow the explicit
+   record-by-record ownership boundary in
+   [0003](0003-incremental-property-cutover.md).
 
 ## Deliberate MVP exclusions
 

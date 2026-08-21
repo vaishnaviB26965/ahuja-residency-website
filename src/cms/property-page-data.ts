@@ -19,7 +19,7 @@ export type PropertyPageData = {
 };
 
 export function mapCmsPropertyPageData(document: Property): PropertyPageData {
-  const city = requirePopulated(document.city, "City");
+  const city = requireCmsRelationship(document.city, "City");
 
   return {
     booking: mapBooking(document),
@@ -28,7 +28,7 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
       city: city.name,
       detailBlocks: (document.detailBlocks ?? []).map(mapDetailBlock),
       faqs: (document.faqs ?? []).map((faq, index) => {
-        const populated = requirePopulated(faq, `FAQ ${index + 1}`);
+        const populated = requireCmsRelationship(faq, `FAQ ${index + 1}`);
         return {
           answer: populated.answer,
           question: populated.question,
@@ -36,12 +36,12 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
       }),
       featureGroups: (document.featureGroups ?? []).map((group, groupIndex) => ({
         items: group.amenities.map((amenity, amenityIndex) => {
-          const populated = requirePopulated(
+          const populated = requireCmsRelationship(
             amenity,
             `Amenity ${groupIndex + 1}.${amenityIndex + 1}`,
           );
           return {
-            icon: mapImage(populated.icon, `${populated.name} icon`).url,
+            icon: mapCmsImage(populated.icon, `${populated.name} icon`).url,
             label: populated.name,
           };
         }),
@@ -49,12 +49,12 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
       })),
       floorPlans: (document.floorPlans ?? []).map((floorPlan, index) => ({
         description: floorPlan.description,
-        image: mapImage(floorPlan.image, `Floor plan ${index + 1}`).url,
+        image: mapCmsImage(floorPlan.image, `Floor plan ${index + 1}`).url,
         name: floorPlan.name,
       })),
       googleReviewsUrl: document.googleReviewsUrl ?? "",
       heroImages: document.heroImages.map((image, index) =>
-        mapImage(image, `Hero image ${index + 1}`),
+        mapCmsImage(image, `Hero image ${index + 1}`),
       ),
       mapEmbedUrl: document.mapEmbedUrl ?? "",
       name: document.name,
@@ -63,13 +63,13 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
         description: room.description,
         features: (room.features ?? []).map(({ label }) => label),
         images: room.images.map((image, imageIndex) =>
-          mapImage(image, `Room ${roomIndex + 1} image ${imageIndex + 1}`),
+          mapCmsImage(image, `Room ${roomIndex + 1} image ${imageIndex + 1}`),
         ),
         name: room.name,
       })),
       seo: {
         description: document.seo.description,
-        image: mapImage(document.seo.image, "SEO image").url,
+        image: mapCmsImage(document.seo.image, "SEO image").url,
         title: document.seo.title,
       },
       slug: document.slug,
@@ -81,7 +81,7 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
         items: group.places.map(({ distance, name }) => ({ distance, name })),
       })),
       testimonials: (document.testimonials ?? []).map((testimonial, index) => {
-        const populated = requirePopulated(
+        const populated = requireCmsRelationship(
           testimonial,
           `Testimonial ${index + 1}`,
         );
@@ -147,8 +147,11 @@ function mapDetailBlock(
   };
 }
 
-function mapImage(value: number | Media, label: string): PropertyImage {
-  const media = requirePopulated(value, label);
+export function mapCmsImage(
+  value: number | Media,
+  label: string,
+): PropertyImage {
+  const media = requireCmsRelationship(value, label);
   const url = media.url?.trim();
   if (!url) {
     throw new Error(`${label} is missing its public URL`);
@@ -160,7 +163,9 @@ function mapImage(value: number | Media, label: string): PropertyImage {
   };
 }
 
-function requirePopulated<T extends Amenity | City | Faq | Media | Testimonial>(
+export function requireCmsRelationship<
+  T extends Amenity | City | Faq | Media | Testimonial,
+>(
   value: number | T,
   label: string,
 ): T {

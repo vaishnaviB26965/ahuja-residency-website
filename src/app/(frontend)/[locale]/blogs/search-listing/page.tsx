@@ -43,7 +43,7 @@ export default async function SearchPage({
   const listingsContent = getPropertyListingsContent(locale);
   const t = await getTranslations({ locale, namespace: "propertyListings" });
   const filters = resolvePropertySearchFilters(await searchParams);
-  const results = getPropertySearchResults(filters, locale);
+  const results = await getPropertySearchResults(filters, locale);
   const locationLabel = filters.location
     ? getPropertyCityLabel(listingsContent.cities, filters.location)
     : undefined;

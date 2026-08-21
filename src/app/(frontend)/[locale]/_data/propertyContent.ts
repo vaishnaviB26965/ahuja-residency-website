@@ -8,6 +8,7 @@ import {
   getLocalizedContent,
   type LocalizedContent,
 } from "@/i18n/localized-content";
+import { getCmsOwnedPropertySlugs } from "@/cms/property-ownership";
 
 import { localizeProperty } from "./localizeProperty";
 import snapshot from "./property-content.generated.json";
@@ -205,10 +206,17 @@ export function getPropertyPath(property: PropertyContent) {
   return `/${directory}/${property.slug}/`;
 }
 
-export function getPropertyParams(propertyType: PropertyType) {
+export function getSnapshotPropertyParams(propertyType: PropertyType) {
   return properties
     .filter((property) => property.propertyType === propertyType)
     .map(({ slug }) => ({ slug }));
+}
+
+export function getPropertyParams(propertyType: PropertyType) {
+  return [
+    ...getSnapshotPropertyParams(propertyType),
+    ...getCmsOwnedPropertySlugs(propertyType).map((slug) => ({ slug })),
+  ];
 }
 
 function parseActionMode(value: string): PropertyContent["actionMode"] {

@@ -9,7 +9,7 @@ import { hotels } from "@/app/(frontend)/[locale]/hotels/data";
 import { propertyBookingConfigs } from "@/app/(frontend)/[locale]/_data/booking";
 import {
   findProperty,
-  getPropertyParams,
+  getSnapshotPropertyParams,
   type PropertyContent,
   type PropertyType,
 } from "@/app/(frontend)/[locale]/_data/propertyContent";
@@ -226,8 +226,8 @@ function parseArguments(arguments_: string[]): CommandOptions {
 
 function resolveSelectedSlugs(options: CommandOptions) {
   const knownSlugs = new Set([
-    ...getPropertyParams("hotel").map(({ slug }) => slug),
-    ...getPropertyParams("service-apartment").map(({ slug }) => slug),
+    ...getSnapshotPropertyParams("hotel").map(({ slug }) => slug),
+    ...getSnapshotPropertyParams("service-apartment").map(({ slug }) => slug),
   ]);
   const selected = options.all
     ? [...knownSlugs]

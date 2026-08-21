@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { mapCmsPropertyPageData } from "../src/cms/property-page-data.ts";
+import {
+  mapCmsPropertyListing,
+  mergePropertyListings,
+} from "../src/cms/property-listing-data.ts";
 
 const now = "2026-08-21T00:00:00.000Z";
 
@@ -165,5 +169,72 @@ test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
     /Hero image 1 relationship was not populated/,
+  );
+});
+
+test("maps and orders a CMS-owned listing without retaining its snapshot", () => {
+  const cmsListing = mapCmsPropertyListing(
+    property({
+      listingAccessibleName: "Accessible pilot",
+      listingImage: media(4, "/api/media/file/listing.webp", "Listing"),
+      listingTitle: "Listing title",
+      sortOrder: 1,
+    }),
+  );
+  const result = mergePropertyListings(
+    [
+      {
+        city: "Delhi",
+        image: "snapshot-a.webp",
+        slug: "snapshot-a",
+        sortOrder: 0,
+        title: "Snapshot A",
+      },
+      {
+        city: "Delhi",
+        image: "obsolete.webp",
+        slug: "pilot-property",
+        sortOrder: 1,
+        title: "Obsolete snapshot",
+      },
+    ],
+    [cmsListing],
+    ["pilot-property"],
+  );
+
+  assert.deepEqual(result, [
+    {
+      city: "Delhi",
+      image: "snapshot-a.webp",
+      slug: "snapshot-a",
+      title: "Snapshot A",
+    },
+    {
+      accessibleName: "Accessible pilot",
+      city: "Delhi",
+      image: "/api/media/file/listing.webp",
+      slug: "pilot-property",
+      title: "Listing title",
+    },
+  ]);
+});
+
+test("rejects a CMS-owned listing instead of falling back to its snapshot", () => {
+  assert.throws(
+    () =>
+      mergePropertyListings(
+        [
+          {
+            city: "Delhi",
+            image: "obsolete.webp",
+            slug: "pilot-property",
+            sortOrder: 0,
+            title: "Obsolete snapshot",
+          },
+        ],
+        [],
+        ["pilot-property"],
+      ),
+    /Published CMS property listings are missing: pilot-property/,
   );
 });

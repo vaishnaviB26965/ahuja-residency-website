@@ -101,12 +101,15 @@ and delivery check, and captured before/after counts.
 
 ## Cutover and rollback gate
 
-The frontend snapshots remain the only public runtime source while the pilots are
-reviewed. The entire Property route family switches together only after both pilots
-prove English/Japanese parity, relationships, media delivery, preview, publishing,
-booking/enquiry behavior, SEO and representative responsive pages. The same approved
-slice then removes the superseded frontend Property snapshot so there are not two
-writable sources.
+The frontend snapshot remains the public source for every slug not present in the
+code-owned ownership manifest. A manifest-owned slug reads published Payload only;
+it never falls back to the snapshot. Each Property moves only after it proves
+English/Japanese parity, relationships, durable media delivery, preview, publishing,
+booking/enquiry behavior, SEO and responsive behavior. Its runtime snapshot is
+removed in the same approved slice. Detail pages, listings, search, homepage cards,
+route generation and audits share that boundary so a Property cannot appear from two
+sources. The temporary bridge is deleted after the final Property moves, as recorded
+in decision 0003.
 
 The schema migration refuses to replace the old city text field if any legacy
 Property rows unexpectedly exist. Its down path refuses to discard imported Property

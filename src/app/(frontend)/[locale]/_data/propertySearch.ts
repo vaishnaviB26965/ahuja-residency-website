@@ -1,9 +1,8 @@
-import { getPropertyListingsContent } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
-import type { PropertyListing } from "../_components/PropertyListings";
-import { localizePropertyListings } from "../_components/PropertyListings";
-import { hotels } from "../hotels/data";
-import { serviceApartments } from "../service-apartments/data";
+import type { PropertyListing } from "@/content/property-listings";
+import { hotelCities } from "../hotels/data";
+import { serviceApartmentCities } from "../service-apartments/data";
+import { getPropertyListings } from "./propertyListings";
 
 export const stayLengthOptions = [
   "1-day",
@@ -47,9 +46,7 @@ function createSearchListings(
 }
 
 export const propertySearchLocations = Array.from(
-  new Set(
-    [...hotels, ...serviceApartments].map(({ city }) => city),
-  ),
+  new Set([...hotelCities, ...serviceApartmentCities]),
 ).sort((left, right) => left.localeCompare(right));
 
 const stayLengths = new Set<StayLength>(stayLengthOptions);
@@ -82,19 +79,14 @@ export function resolvePropertySearchFilters(
   };
 }
 
-export function getPropertySearchResults(
+export async function getPropertySearchResults(
   { location, stayLength }: PropertySearchFilters,
   locale: Locale,
 ) {
-  const content = getPropertyListingsContent(locale);
-  const localizedHotels = localizePropertyListings(
-    hotels,
-    content.hotels.listings,
-  );
-  const localizedApartments = localizePropertyListings(
-    serviceApartments,
-    content.serviceApartments.listings,
-  );
+  const [localizedHotels, localizedApartments] = await Promise.all([
+    getPropertyListings(locale, "hotel"),
+    getPropertyListings(locale, "service-apartment"),
+  ]);
 
   // Preserve the public search order until Payload provides an explicit sort value.
   const listings: readonly PropertySearchListing[] = [

@@ -1,16 +1,15 @@
 import { getPropertyListingsContent } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import {
-  localizePropertyListings,
   PropertyListings,
 } from "../_components/PropertyListings";
+import { getPropertyListings } from "../_data/propertyListings";
 import {
   serviceApartmentCities,
-  serviceApartments,
   type ServiceApartmentCity,
 } from "./data";
 
-export function ServiceApartmentListings({
+export async function ServiceApartmentListings({
   activeCity,
   locale,
 }: {
@@ -19,9 +18,9 @@ export function ServiceApartmentListings({
 }) {
   const listingsContent = getPropertyListingsContent(locale);
   const content = listingsContent.serviceApartments;
-  const localizedApartments = localizePropertyListings(
-    serviceApartments,
-    content.listings,
+  const localizedApartments = await getPropertyListings(
+    locale,
+    "service-apartment",
   );
   const visibleApartments = activeCity
     ? localizedApartments.filter((apartment) => apartment.city === activeCity)

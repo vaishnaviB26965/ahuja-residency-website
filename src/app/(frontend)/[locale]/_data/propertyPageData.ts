@@ -2,7 +2,11 @@ import "server-only";
 
 import { cache } from "react";
 
-import { queryDraftPropertyPageData } from "@/cms/queries/property";
+import { isCmsOwnedProperty } from "@/cms/property-ownership";
+import {
+  queryDraftPropertyPageData,
+  queryPublishedPropertyPageData,
+} from "@/cms/queries/property";
 import type { Locale } from "@/i18n/locales";
 
 import { getPropertyBookingConfig } from "./booking";
@@ -13,6 +17,10 @@ export const getPropertyPageData = cache(
     const preview = await queryDraftPropertyPageData(locale, slug, propertyType);
     if (preview.mode === "preview") {
       return preview.data;
+    }
+
+    if (isCmsOwnedProperty(slug, propertyType)) {
+      return queryPublishedPropertyPageData(locale, slug, propertyType);
     }
 
     const property = findProperty(locale, slug, propertyType);

@@ -1,42 +1,9 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import type { PropertyListing } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { PropertyCityFilter } from "./PropertyCityFilter";
-
-export type PropertyListingSource<City extends string = string> = {
-  city: City;
-  image: string;
-  slug: string;
-};
-
-export type PropertyListing<City extends string = string> =
-  PropertyListingSource<City> & {
-    accessibleName?: string;
-    title: string;
-  };
-
-type PropertyListingCopy = {
-  accessibleName?: string;
-  title: string;
-};
-
-export function localizePropertyListings<
-  Listing extends PropertyListingSource,
->(
-  listings: readonly Listing[],
-  copyBySlug: Readonly<Record<string, PropertyListingCopy>>,
-) {
-  return listings.map((listing) => {
-    const copy = copyBySlug[listing.slug];
-
-    if (!copy) {
-      throw new Error(`Localized property listing not found: ${listing.slug}`);
-    }
-
-    return { ...listing, ...copy };
-  });
-}
 
 export function resolvePropertyCity<City extends string>(
   cities: readonly City[],
