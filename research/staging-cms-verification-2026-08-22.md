@@ -13,6 +13,13 @@ media rights, a Property publication, or a frontend ownership cutover.
   used Mumbai (`bom1`) functions, matched commit `4418eda`, and had no error or
   fatal runtime logs in the two-hour verification window. Production configuration
   was not changed.
+- Commit `5d4ee7e` then deployed the reviewed hosted-media and rollback hardening as
+  Preview deployment `dpl_5d4QP3wrbg2VFwXDb6ggdPebgP6P`. It reached `READY`, used
+  Node.js 24 functions in Mumbai (`bom1`), and produced no error or fatal runtime
+  logs during the verification window. The English and Japanese DLF routes returned
+  `200`; anonymous Users access returned `403`; GraphQL and the disabled Vercel Blob
+  client-upload route returned `404`. `/admin` returned to the first-user workflow.
+  Production configuration and deployment were not changed.
 - The English and Japanese DLF Crest guest pages rendered from the existing
   frontend snapshot without failed images or browser errors before any CMS
   ownership change.
@@ -50,7 +57,7 @@ media rights, a Property publication, or a frontend ownership cutover.
   table. The Property relationship table and `properties.city_id` exist, and the old
   localized city text column is absent.
 
-## Post-verification local hardening
+## Hosted hardening verification
 
 Before publication, the code review found that the adapter's authenticated direct
 upload token route did not constrain object path, MIME type, or size, and remote-URL
@@ -61,8 +68,10 @@ pre-hook Blob file proxy uninstalled, gives objects unique names, and rejects no
 creates, forged stored file data, hosted file replacement and Media deletion while
 allowing metadata edits. Those destructive actions stay blocked until independent
 Blob object backup and restore is proven. These controls and the migration down-guard
-hardening were added after the `4418eda` Preview verification and still require a
-new Preview deployment and check.
+hardening were added after the `4418eda` verification and deployed in `5d4ee7e`.
+The unauthenticated access and route checks passed; an approved authenticated Media
+create, public Blob delivery and the rejection lifecycle still require the persistent
+staging owner and explicit approval recorded below.
 Only the migration `down` functions changed; the applied `up` SQL and recorded
 checksums are unchanged.
 

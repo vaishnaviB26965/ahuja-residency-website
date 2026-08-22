@@ -93,10 +93,9 @@ content ownership, and booking-provider cooperation are confirmed.
   listings, search and homepage output. The staging foundation and exact remaining
   gates are recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Before the first cutover, deploy the locally hardened Media boundary to Preview,
-  create the approved owner, prove an approved upload/delivery and the blocked
-  destructive paths, obtain approved media and facts, and pass the Property
-  publication lifecycle. A
+  Before the first cutover, create the approved owner, prove an approved
+  upload/delivery and the blocked destructive paths, obtain approved media and facts,
+  and pass the Property publication lifecycle. A
   CMS-owned slug or type is immutable until an approved URL migration updates the
   ownership boundary. The ownership
   manifest remains empty until that proof and until a Property has approved Blob media,
