@@ -1,5 +1,13 @@
 import path from "node:path";
-import type { CollectionConfig, TextFieldSingleValidation } from "payload";
+import type {
+  Access,
+  CollectionBeforeChangeHook,
+  CollectionBeforeDeleteHook,
+  CollectionBeforeOperationHook,
+  CollectionConfig,
+  TextFieldSingleValidation,
+} from "payload";
+import { APIError } from "payload";
 
 import {
   administrators,
@@ -7,6 +15,17 @@ import {
   authenticatedField,
 } from "@/cms/access";
 import { importSourceField } from "@/cms/fields";
+import {
+  getHostedMediaOperationBlockReason,
+  hasHostedMediaClientUploadDescriptor,
+  hasHostedMediaControlledUpdateData,
+  hasHostedMediaUploadEdits,
+  hostedMediaStoragePolicy,
+  isCloudStorageMetadataUpdate,
+  sanitizeHostedMediaCreateData,
+  sanitizeHostedMediaUpdateData,
+  shouldBlockHostedMediaDestruction,
+} from "@/cms/media-storage-policy";
 import {
   revalidateDeletedPropertyMedia,
   revalidatePropertyMedia,
@@ -28,11 +47,129 @@ const validateAltText: TextFieldSingleValidation = (value, { siblingData }) => {
   );
 };
 
+const deleteMedia: Access = (args) => {
+  if (shouldBlockHostedMediaDestruction()) {
+    return false;
+  }
+
+  return administrators(args);
+};
+
+const preventHostedFileReplacement: CollectionBeforeChangeHook = ({
+  data,
+  operation,
+  req,
+}) => {
+  if (
+    operation === "update" &&
+    shouldBlockHostedMediaDestruction() &&
+    req.file
+  ) {
+    throw new APIError(
+      "Hosted media files cannot be replaced until independent Blob backup and restore has been proven. Create a new Media item instead.",
+      409,
+    );
+  }
+
+  return data;
+};
+
+const protectHostedMediaBeforeFileProcessing: CollectionBeforeOperationHook =
+  async ({ args, operation, req }) => {
+    if (
+      !shouldBlockHostedMediaDestruction() ||
+      (operation !== "create" &&
+        operation !== "update" &&
+        operation !== "updateByID")
+    ) {
+      return args;
+    }
+
+    const operationKind = operation === "create" ? "create" : "update";
+
+    if (
+      operationKind === "update" &&
+      isCloudStorageMetadataUpdate(req.context)
+    ) {
+      return args;
+    }
+
+    const blockReason = getHostedMediaOperationBlockReason({
+      hasClientUploadContext: hasHostedMediaClientUploadDescriptor(req.file),
+      hasFile: Boolean(req.file),
+      hasUploadEdits: hasHostedMediaUploadEdits(req.query),
+      operation: operationKind,
+    });
+
+    if (blockReason) {
+      throw new APIError(
+        blockReason === "missing-direct-file"
+          ? "Upload a Media file directly. Remote and derived file creation is disabled."
+          : "Hosted media file replacement and direct client upload are disabled until independent Blob backup and restore has been proven.",
+        409,
+      );
+    }
+
+    const data = args.data as Record<string, unknown>;
+
+    if (operationKind === "create") {
+      return {
+        ...args,
+        data: sanitizeHostedMediaCreateData(data),
+      };
+    }
+
+    if (!hasHostedMediaControlledUpdateData(data)) {
+      return args;
+    }
+
+    if (!("id" in args)) {
+      throw new APIError(
+        "Bulk changes to hosted Media file fields are disabled.",
+        409,
+      );
+    }
+
+    const original = await req.payload.findByID({
+      collection: "media",
+      depth: 0,
+      id: args.id,
+      overrideAccess: true,
+      req,
+      showHiddenFields: true,
+    });
+    const sanitized = sanitizeHostedMediaUpdateData(
+      data,
+      original as unknown as Record<string, unknown>,
+    );
+
+    if (!sanitized) {
+      throw new APIError(
+        "Hosted Media file fields are immutable. Create a new Media item instead.",
+        409,
+      );
+    }
+
+    return {
+      ...args,
+      data: sanitized,
+    };
+  };
+
+const preventHostedMediaDeletion: CollectionBeforeDeleteHook = () => {
+  if (shouldBlockHostedMediaDestruction()) {
+    throw new APIError(
+      "Hosted media cannot be deleted until independent Blob backup and restore has been proven.",
+      409,
+    );
+  }
+};
+
 export const Media: CollectionConfig = {
   slug: "media",
   access: {
     create: authenticated,
-    delete: administrators,
+    delete: deleteMedia,
     read: () => true,
     update: authenticated,
   },
@@ -83,10 +220,14 @@ export const Media: CollectionConfig = {
   hooks: {
     afterChange: [revalidatePropertyMedia],
     afterDelete: [revalidateDeletedPropertyMedia],
+    beforeChange: [preventHostedFileReplacement],
+    beforeDelete: [preventHostedMediaDeletion],
+    beforeOperation: [protectHostedMediaBeforeFileProcessing],
   },
   upload: {
     adminThumbnail: "thumbnail",
     focalPoint: true,
+    hideRemoveFile: shouldBlockHostedMediaDestruction(),
     imageSizes: [
       {
         fit: "cover",
@@ -97,6 +238,7 @@ export const Media: CollectionConfig = {
       },
     ],
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
+    pasteURL: hostedMediaStoragePolicy.pasteURL,
     staticDir: path.resolve(process.cwd(), "media"),
   },
 };

@@ -239,6 +239,21 @@ separate public stores; local development still uses ignored local media. This
 changes the storage provider, not Media ownership, rights approval, durable-backup,
 no-fallback, or incremental cutover requirements.
 
+The 2026-08-22 security review narrowed the hosted MVP boundary. Payload's Vercel
+Blob adapter remains server-mediated because its current direct-upload token route
+does not constrain pathname, MIME type, or size. Remote-URL paste is disabled because
+the MVP does not need it. Because Media is already publicly readable, files use a
+direct public Blob URL and the adapter's pre-hook file proxy is not installed. A
+before-operation policy rejects no-file creates, forged stored file data,
+focal/derived update requests and replacements before file processing begins.
+Browser uploads are capped at 4 MB below the Vercel request limit;
+larger approved masters belong to the reviewed import path. Blob object names receive
+random suffixes. Editors may create Media and edit its metadata, but hosted file
+replacement and document deletion remain disabled until an independent Blob object
+backup and restore has been rehearsed. A replacement is a new Media item, keeping the
+old object and record recoverable. Trusted bulk import remains a separate reviewed
+workflow with its own file, host, rights and size checks.
+
 On 2026-08-21 the owner reprioritized the backend migration around the Property
 journey. The complete Property model and one hotel plus one serviced-apartment
 draft pilot now form the next slice. Posts follow after the Property schema,
@@ -247,8 +262,11 @@ This changes delivery order, not the accepted model boundaries or publishing gat
 
 ## Validation still required
 
-- Prove Preview Blob upload, delivery, replacement and deletion before the first
-  Property cutover; provision and prove a separate Production store before release.
+- Prove an approved Preview Blob upload and public delivery, plus rejection of direct
+  client upload, remote-URL paste, forged stored file data, oversize upload,
+  replacement and deletion, before the first Property cutover. Provision and prove a
+  separate Production store before release. Keep the destructive operations blocked
+  until independent Blob backup and restore is proven.
 - Confirm which Ahuja users hold administrator/publish authority and which agency or
   staff users are draft-only editors.
 - Confirm the authoritative property fields, minimum-stay rules, media masters,

@@ -829,12 +829,21 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   await db.execute(sql`
    DO $$
   BEGIN
-    IF EXISTS (SELECT 1 FROM "cities" LIMIT 1)
+    IF EXISTS (SELECT 1 FROM "users" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "media" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "site_settings" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "_site_settings_v" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "cities" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "_cities_v" LIMIT 1)
       OR EXISTS (SELECT 1 FROM "amenities" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "_amenities_v" LIMIT 1)
       OR EXISTS (SELECT 1 FROM "faqs" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "_faqs_v" LIMIT 1)
       OR EXISTS (SELECT 1 FROM "testimonials" LIMIT 1)
-      OR EXISTS (SELECT 1 FROM "properties" LIMIT 1) THEN
-      RAISE EXCEPTION 'property_mvp rollback would discard imported property content; restore a reviewed database backup instead';
+      OR EXISTS (SELECT 1 FROM "_testimonials_v" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "properties" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "_properties_v" LIMIT 1) THEN
+      RAISE EXCEPTION 'CMS MVP batch rollback would discard User authority, Media, Site Settings, Property content, or versions; use a reviewed corrective migration or restore instead';
     END IF;
   END $$;
   ALTER TABLE "cities" DISABLE ROW LEVEL SECURITY;

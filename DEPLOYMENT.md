@@ -28,6 +28,13 @@ image hostname at build time.
 The application refuses to start on a hosted Vercel deployment when the Blob token
 is missing so uploaded media cannot silently land on an ephemeral filesystem. Local
 development omits the token and uses the ignored `media/` directory instead.
+Hosted browser uploads remain server-mediated and are capped at 4 MB below Vercel's
+request limit. The adapter's unconstrained direct-upload token route and remote-URL
+paste feature are disabled. Public object URLs are served directly, so the adapter's
+pre-hook file proxy is not installed; no-file and forged file-metadata requests are
+rejected before Payload file generation. Larger approved masters require the
+reviewed import workflow. Blob object names receive random suffixes so replacements
+never rely on overwriting a long-cached public URL.
 
 The Supabase Marketplace integration manages its additional `POSTGRES_*` and
 `SUPABASE_*` values. Keep all values in the provider secret stores and inspect only
@@ -75,8 +82,14 @@ Confirm that:
   route.
 - An editor can create and update drafts but cannot publish or manage users; an
   administrator can publish and manage roles.
-- A Media upload succeeds through Payload's authenticated client-upload flow, lands
-  in the environment's Blob store, and its resulting public Blob URL loads.
+- An authenticated Media upload through Payload lands in the environment's Blob
+  store with a unique object name, and its resulting public Blob URL loads. Direct
+  client-token uploads and remote-URL paste are unavailable.
+- A file above 4 MB and a create/update that forges stored file URL, name, prefix,
+  focal or derived-image data are rejected before Payload fetches or processes them.
+- Hosted Media file replacement and deletion are rejected while metadata edits
+  remain available. Keep those destructive operations disabled until an independent
+  Blob object backup and restore has been rehearsed.
 - `/api/graphql` and `/api/graphql-playground` return `404`.
 - Desktop and 390 px mobile views have no overflow, hydration error, framework
   overlay, or console error.
@@ -96,6 +109,12 @@ authority; an approved owner then assigns draft-only editor roles deliberately.
 
 ## Rollback and recovery
 
+- When a staging database has no scheduled provider backup, retain a reviewed,
+  same-project in-database rollback copy of its existing public tables and schema
+  metadata until the migration and validation checks pass, then remove it explicitly.
+  Such a copy protects only against the reviewed staging changes: it is not
+  independent, its restore must be rehearsed before relying on it, and it does not
+  survive project loss or satisfy the Production backup and restore requirement.
 - If Payload reports that the configured database tenant cannot be found, inspect the
   exact Supabase resource and environment state before changing secrets. With approval,
   resume the existing environment-specific project and wait for both its HTTP and
@@ -104,6 +123,9 @@ authority; an approved owner then assigns draft-only editor roles deliberately.
 - Use `vercel rollback <deployment-url-or-id>` only when the previous application
   is compatible with the current database schema.
 - Vercel rollback does not reverse migrations or restore Supabase data.
+- Vercel Blob has no native backup for deleted objects. A database restore can still
+  reference a missing file, so hosted Media replacement and deletion remain disabled
+  until an independent object copy and restore procedure is proven.
 - Use a reviewed corrective migration or a verified database restore plan for
   Production data or schema recovery.
 

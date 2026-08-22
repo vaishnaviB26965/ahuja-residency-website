@@ -6,6 +6,7 @@ import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 
 import { getMediaStoragePlugin } from "@/cms/storage";
+import { mediaBrowserUploadMaxBytes } from "@/cms/media-storage-policy";
 import { Amenities } from "@/collections/Amenities";
 import { Cities } from "@/collections/Cities";
 import { Faqs } from "@/collections/Faqs";
@@ -81,6 +82,14 @@ export default buildConfig({
   secret: requireEnvironmentVariable("PAYLOAD_SECRET"),
   sharp,
   telemetry: false,
+  upload: {
+    abortOnLimit: true,
+    limits: {
+      fileSize: mediaBrowserUploadMaxBytes,
+    },
+    responseOnLimit:
+      "Media uploads are limited to 4 MB. Use an approved import workflow for larger masters.",
+  },
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },

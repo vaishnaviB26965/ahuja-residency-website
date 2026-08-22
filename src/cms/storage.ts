@@ -1,22 +1,38 @@
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 
-import { getVercelBlobStoreId } from "@/cms/vercel-blob";
+import {
+  hostedMediaStoragePolicy,
+  hostedMediaStoragePrefix,
+} from "@/cms/media-storage-policy";
+import {
+  getVercelBlobPublicFileUrl,
+  getVercelBlobStoreId,
+} from "@/cms/vercel-blob";
 
 export function getMediaStoragePlugin() {
   const token = getVercelBlobToken();
 
   return vercelBlobStorage({
     access: "public",
+    addRandomSuffix: hostedMediaStoragePolicy.addRandomSuffix,
     alwaysInsertFields: true,
-    clientUploads: token
-      ? {
-          access: ({ req }) => Boolean(req.user),
-        }
-      : false,
+    clientUploads: hostedMediaStoragePolicy.clientUploads,
     collections: {
       media: {
-        disablePayloadAccessControl: true,
-        prefix: "media",
+        // Public Blob URLs do not need Payload's file proxy. Omitting that proxy
+        // also prevents forged multipart descriptors from fetching Blob objects
+        // before collection hooks run.
+        disablePayloadAccessControl:
+          hostedMediaStoragePolicy.disablePayloadAccessControl,
+        generateFileURL: token
+          ? ({ filename }) =>
+              getVercelBlobPublicFileUrl(
+                token,
+                hostedMediaStoragePrefix,
+                filename,
+              )
+          : undefined,
+        prefix: hostedMediaStoragePrefix,
       },
     },
     enabled: Boolean(token),

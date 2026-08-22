@@ -13,3 +13,11 @@ export function getVercelBlobStoreId(token: string) {
 export function getVercelBlobPublicHostname(token: string) {
   return `${getVercelBlobStoreId(token)}.public.blob.vercel-storage.com`;
 }
+
+export function getVercelBlobPublicFileUrl(
+  token: string,
+  prefix: string,
+  filename: string,
+) {
+  return `https://${getVercelBlobPublicHostname(token)}/${prefix}/${encodeURIComponent(filename)}`;
+}

@@ -132,6 +132,13 @@ sitemap alongside guest pages. The empty ownership manifest avoids initializing
 Payload, and a missing CMS record never restores the frontend snapshot.
 
 The schema migration refuses to replace the old city text field if any legacy
-Property rows unexpectedly exist. Its down path refuses to discard imported Property
-content. Before a staging import, capture a database backup as the content rollback
-boundary; migration rollback is verified only against the empty pre-import schema.
+Property rows unexpectedly exist. Its down path refuses to run when base or version
+rows contain Property-slice content. Because both new migrations share one batch and
+Payload rolls them down separately, that first down step also preflights Users, Media,
+Site Settings and its versions so the later foundation guard cannot leave a partial
+batch rollback. The foundation down path repeats its User-authority, Media and Site
+Settings guard. These down-only guards were hardened after staging received the
+unchanged `up` SQL; the recorded `up` checksums still reproduce. They do not replace
+recovery: once content exists, use a reviewed corrective migration or a rehearsed
+restore. Migration rollback was verified only against the empty pre-import local
+schema.

@@ -198,7 +198,16 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
   await db.execute(sql`
-   ALTER TABLE "media" DISABLE ROW LEVEL SECURITY;
+   DO $$
+  BEGIN
+    IF EXISTS (SELECT 1 FROM "users" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "media" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "site_settings" LIMIT 1)
+      OR EXISTS (SELECT 1 FROM "_site_settings_v" LIMIT 1) THEN
+      RAISE EXCEPTION 'cms_mvp_foundation rollback would discard User authority, Media, or Site Settings state; use a reviewed corrective migration or restore instead';
+    END IF;
+  END $$;
+  ALTER TABLE "media" DISABLE ROW LEVEL SECURITY;
   ALTER TABLE "media_locales" DISABLE ROW LEVEL SECURITY;
   ALTER TABLE "site_settings_phones" DISABLE ROW LEVEL SECURITY;
   ALTER TABLE "site_settings_phones_locales" DISABLE ROW LEVEL SECURITY;
