@@ -41,6 +41,9 @@ const nextConfig: NextConfig = {
   // Keep proxy decisions on the public URL so next-intl's internal `/en`
   // rewrite is not mistaken for an explicit default-locale request.
   outputFileTracingIncludes: {
+    "/*": [
+      "./node_modules/.pnpm/@img+sharp-libvips-linux-x64@*/node_modules/@img/sharp-libvips-linux-x64/**/*",
+    ],
     "/sitemap.xml": ["./src/i18n/public-routes.txt"],
   },
   skipProxyUrlNormalize: true,
