@@ -36,7 +36,7 @@ a general feature-flag system.
 
 Local PostgreSQL and ignored local media are rehearsal targets, not a durable
 deletion boundary. A frontend source record is not deleted until the corresponding
-database backup and R2 objects are verified in the target environment.
+database backup and Blob objects are verified in the target environment.
 
 ## Consequences
 

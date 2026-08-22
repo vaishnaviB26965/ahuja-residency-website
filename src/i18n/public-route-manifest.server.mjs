@@ -1,8 +1,14 @@
 import { readFile } from "node:fs/promises";
+import path from "node:path";
 
 import { canonicalPublicPath } from "./public-urls.mjs";
 
-const manifestUrl = new URL("./public-routes.txt", import.meta.url);
+const manifestPath = path.join(
+  process.cwd(),
+  "src",
+  "i18n",
+  "public-routes.txt",
+);
 const routePolicies = new Set(["index", "noindex", "redirect"]);
 
 /**
@@ -31,5 +37,5 @@ export function parsePublicRouteManifest(source) {
 }
 
 export async function readPublicRouteManifest() {
-  return parsePublicRouteManifest(await readFile(manifestUrl, "utf8"));
+  return parsePublicRouteManifest(await readFile(manifestPath, "utf8"));
 }

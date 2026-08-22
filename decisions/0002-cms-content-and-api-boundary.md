@@ -1,8 +1,8 @@
 # 0002 — CMS content and API boundary
 
 Status: Accepted for incremental implementation; Property cutover point 6 is
-superseded by [0003](0003-incremental-property-cutover.md); hosted media activation
-remains gated
+superseded by [0003](0003-incremental-property-cutover.md); hosted media was revised
+to Vercel Blob before activation and remains gated by staging proof
 
 Date: 2026-08-21
 
@@ -54,7 +54,7 @@ one large migration.
 | Model | Kind | Purpose and boundary |
 | --- | --- | --- |
 | Users | Collection | Authentication plus `administrator` and `editor` roles. Administrators manage users and publishing; editors create and update drafts. |
-| Media | Upload collection | Approved master files, localized alt text, decorative state, credit/rights notes, focal point and protected import provenance. Files live in Ahuja-owned S3-compatible storage, not PostgreSQL or a Vercel filesystem. |
+| Media | Upload collection | Approved master files, localized alt text, decorative state, credit/rights notes, focal point and protected import provenance. Files live in environment-separated public Vercel Blob stores, not PostgreSQL or Vercel's ephemeral application filesystem. |
 | Cities | Collection | Nine reusable city identities with invariant slug, localized display name and archive SEO. Replaces duplicated category/location taxonomies. |
 | Amenities | Collection | Reusable localized label, invariant icon key and a small category enum. Properties select amenities instead of repeating labels and icons. |
 | Properties | Collection | The independently published hotel or serviced-apartment record described below. Rooms, floor plans, nearby places and booking configuration remain embedded because they belong to one property. |
@@ -218,15 +218,26 @@ The local foundation implemented on 2026-08-21 includes:
    restrictions.
 3. Authenticated Draft Mode enter/exit handlers and a server-only Payload query
    boundary.
-4. Official S3-compatible storage configuration for Cloudflare R2, with an ignored
-   local-disk fallback only for local development.
+4. A hosted-storage boundary with an ignored local-disk fallback only for local
+   development. The initial R2 adapter was replaced by the official Vercel Blob
+   adapter before hosted uploads began.
 5. Generated types and one migration whose up and down paths were verified locally.
 
-Separate staging and production R2 resources, credentials, CORS rules and a real
-upload check remain required before this migration is applied outside local
-development. The migration has not been applied to staging or Production, no
-WordPress content has been imported, and guest pages still render from the reviewed
-frontend snapshots.
+Separate Preview and Production Blob stores and a real upload check remain required
+before each environment can own migrated media. The migration has not been applied
+to Production, no WordPress content has been imported there, and guest pages still
+render from the reviewed frontend snapshots.
+
+### Hosted media revision — 2026-08-21
+
+Before any hosted Property media was published, the owner selected Vercel Blob in
+place of the R2 candidate. Vercel already owns application hosting and Preview
+environment isolation, Payload provides an official Blob adapter, and a connected
+store supplies one environment-scoped token instead of a separate account, five
+credentials and custom CORS configuration. Preview and Production still require
+separate public stores; local development still uses ignored local media. This
+changes the storage provider, not Media ownership, rights approval, durable-backup,
+no-fallback, or incremental cutover requirements.
 
 On 2026-08-21 the owner reprioritized the backend migration around the Property
 journey. The complete Property model and one hotel plus one serviced-apartment
@@ -236,8 +247,8 @@ This changes delivery order, not the accepted model boundaries or publishing gat
 
 ## Validation still required
 
-- Confirm Cloudflare R2 or revise the accepted storage candidate before uploads are
-  enabled outside local development.
+- Prove Preview Blob upload, delivery, replacement and deletion before the first
+  Property cutover; provision and prove a separate Production store before release.
 - Confirm which Ahuja users hold administrator/publish authority and which agency or
   staff users are draft-only editors.
 - Confirm the authoritative property fields, minimum-stay rules, media masters,

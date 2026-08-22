@@ -93,7 +93,7 @@ content ownership, and booking-provider cooperation are confirmed.
   listings, search and homepage output; staging still must prove that lifecycle. A
   CMS-owned slug or type is immutable until an approved URL migration updates the
   ownership boundary. The ownership
-  manifest remains empty until that proof and until a Property has approved R2 media,
+  manifest remains empty until that proof and until a Property has approved Blob media,
   a database backup, both locales, editing, booking/enquiry, SEO and responsive
   behavior verified in staging. Then publish and switch one Property at a time,
   remove its detail, listing and booking runtime snapshot in the same reviewed slice,

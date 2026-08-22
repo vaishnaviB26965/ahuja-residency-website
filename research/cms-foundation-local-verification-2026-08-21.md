@@ -46,7 +46,8 @@ checked-in migrations applied to the local database.
 
 ## Remaining gate
 
-The R2 integration is configured in code but was not exercised because separate
-staging and production buckets, credentials, public media origins, and CORS policies
-have not been provisioned. Do not apply this migration outside local development or
-import content until the staging storage and upload checks in `DEPLOYMENT.md` pass.
+At the time of this local verification, the R2 integration was configured but not
+exercised. The hosted-media revision later recorded in decision 0002 replaced it
+with Vercel Blob before any hosted upload or public cutover. Do not deploy the
+migration or import content until the current staging storage and upload checks in
+`DEPLOYMENT.md` pass.

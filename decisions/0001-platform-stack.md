@@ -24,7 +24,7 @@ services before they are needed.
 | Web application | Next.js App Router on the latest patched release supported by Payload |
 | CMS and admin | Payload CMS in the same Next.js application |
 | Content database | Managed PostgreSQL in an Ahuja-owned account |
-| Media | Ahuja-owned S3-compatible object storage, with Cloudflare R2 as the default candidate |
+| Media | Environment-separated public Vercel Blob stores, integrated through Payload's official adapter |
 | Styling | Tailwind CSS with brand tokens and project-owned components; no general UI kit by default |
 | Hosting | Vercel for CDN delivery, application runtime, preview deployments, and production |
 | Languages | Locale-prefixed Next.js routes and Payload field localization; English first, Japanese when ownership is confirmed |

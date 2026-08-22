@@ -2,28 +2,24 @@ import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+import { getVercelBlobPublicHostname } from "./src/cms/vercel-blob.ts";
+
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 type RemotePattern = NonNullable<
   NonNullable<NextConfig["images"]>["remotePatterns"]
 >[number];
 
-function getR2ImagePatterns(): RemotePattern[] {
-  const value = process.env.R2_PUBLIC_URL?.trim();
-  if (!value) {
+function getVercelBlobImagePatterns(): RemotePattern[] {
+  const token = process.env.BLOB_READ_WRITE_TOKEN?.trim();
+  if (!token) {
     return [];
-  }
-
-  const url = new URL(value);
-  if (url.protocol !== "https:") {
-    throw new Error("R2_PUBLIC_URL must use HTTPS");
   }
 
   return [
     {
-      hostname: url.hostname,
-      pathname: `${url.pathname.replace(/\/+$/, "")}/**`,
-      port: url.port,
+      hostname: getVercelBlobPublicHostname(token),
+      pathname: "/**",
       protocol: "https",
     },
   ];
@@ -44,6 +40,9 @@ function redirectWithSlashVariants(
 const nextConfig: NextConfig = {
   // Keep proxy decisions on the public URL so next-intl's internal `/en`
   // rewrite is not mistaken for an explicit default-locale request.
+  outputFileTracingIncludes: {
+    "/sitemap.xml": ["./src/i18n/public-routes.txt"],
+  },
   skipProxyUrlNormalize: true,
   skipTrailingSlashRedirect: true,
   async redirects() {
@@ -96,7 +95,7 @@ const nextConfig: NextConfig = {
         pathname: "/clients/ahuja/wp-content/uploads/**",
         protocol: "https",
       },
-      ...getR2ImagePatterns(),
+      ...getVercelBlobImagePatterns(),
     ],
   },
   turbopack: {

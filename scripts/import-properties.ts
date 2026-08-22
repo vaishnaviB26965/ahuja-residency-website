@@ -27,13 +27,6 @@ const allowedMediaHosts = new Set([
   "www.digitactix.co.in",
 ]);
 const maximumMediaBytes = 30 * 1024 * 1024;
-const r2EnvironmentVariables = [
-  "R2_BUCKET",
-  "R2_ACCESS_KEY_ID",
-  "R2_SECRET_ACCESS_KEY",
-  "R2_ENDPOINT",
-  "R2_PUBLIC_URL",
-] as const;
 
 type Id = number | string;
 type ImportableCollection = Extract<
@@ -730,12 +723,9 @@ function assertLocalTarget(options: CommandOptions) {
     );
   }
 
-  const configuredR2 = r2EnvironmentVariables.filter((name) =>
-    process.env[name]?.trim(),
-  );
-  if (configuredR2.length > 0) {
+  if (process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
     throw new Error(
-      "The local pilot importer refuses hosted R2 configuration. Use the ignored local Media store.",
+      "The local pilot importer refuses hosted Vercel Blob configuration. Use the ignored local Media store.",
     );
   }
 }

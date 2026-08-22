@@ -32,11 +32,11 @@ booking-provider URL construction and validation, form behavior, slideshow behav
 and JSON-LD mapping. Rates, availability, inventory, payments and confirmations do
 not enter Payload.
 
-Image bytes belong in Ahuja-owned Cloudflare R2. Payload Media stores the public file
-location, localized alt text, dimensions, focal point, credit/rights notes and
-relationships; PostgreSQL does not store the image bytes. Local development uses the
-ignored local-media fallback until separate staging and production R2 resources are
-approved and verified.
+Image bytes belong in environment-separated public Vercel Blob stores. Payload Media
+stores the public file location, localized alt text, dimensions, focal point,
+credit/rights notes and relationships; PostgreSQL does not store the image bytes.
+Local development uses the ignored local-media fallback. Preview and Production use
+separate Blob stores so rehearsal objects and credentials never cross environments.
 
 ## Draft pilot selection and dry run
 
@@ -96,7 +96,7 @@ The Property importer:
 
 The current remote files remain reconstruction candidates, not approved masters.
 Imported local Media records carry an internal rights warning. Staging activation
-requires approved masters/rights, R2 ownership and credentials, a successful upload
+requires approved masters/rights, Blob ownership and credentials, a successful upload
 and delivery check, and captured before/after counts.
 
 ## Cutover and rollback gate

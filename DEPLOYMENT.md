@@ -19,17 +19,15 @@ Never add credentials, connection strings, database exports, or guest data.
 
 ## Environment contract
 
-Each Vercel environment requires server-only `DATABASE_URL`, `PAYLOAD_SECRET`,
-`R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `R2_ENDPOINT` values,
-plus the public HTTPS `R2_PUBLIC_URL`. Preview and Production use separate R2
-buckets and credentials. Configure each bucket's CORS policy for authenticated
-browser uploads from its exact admin origins. `R2_ENDPOINT` is the S3-compatible API
-endpoint; `R2_PUBLIC_URL` is the guest-facing media origin and is added to the
-Next.js image allowlist at build time.
+Each Vercel environment requires server-only `DATABASE_URL`, `PAYLOAD_SECRET`, and
+`BLOB_READ_WRITE_TOKEN` values. Preview and Production use separate public Vercel
+Blob stores and tokens. Connect each store only to its intended environment; Vercel
+adds the token automatically and the application derives that store's exact public
+image hostname at build time.
 
-The application refuses to start on Vercel when any R2 value is missing so uploaded
-media cannot silently land on an ephemeral filesystem. Local development may omit
-the R2 values and uses the ignored `media/` directory instead.
+The application refuses to start on a hosted Vercel deployment when the Blob token
+is missing so uploaded media cannot silently land on an ephemeral filesystem. Local
+development omits the token and uses the ignored `media/` directory instead.
 
 The Supabase Marketplace integration manages its additional `POSTGRES_*` and
 `SUPABASE_*` values. Keep all values in the provider secret stores and inspect only
@@ -45,8 +43,8 @@ vercel env ls production
 1. Review the intended commit and `git status --short --branch`. Exclude secrets,
    local tooling, and unrelated work.
 2. Run the install and verification commands in [`AGENTS.md`](AGENTS.md).
-3. Before the CMS foundation deploys, provision the environment's R2 bucket,
-   credentials, public media origin, and exact-origin CORS rules.
+3. Before the CMS foundation deploys, provision a public Vercel Blob store in the
+   environment's region and connect it only to that Vercel environment.
 4. Push a non-production branch and verify its protected Preview against the
    staging database.
 5. Review new Payload migrations, apply them to staging, and confirm their status.
@@ -77,8 +75,8 @@ Confirm that:
   route.
 - An editor can create and update drafts but cannot publish or manage users; an
   administrator can publish and manage roles.
-- A Media upload succeeds, its browser upload targets the environment's R2 bucket,
-  and its resulting public URL loads from `R2_PUBLIC_URL`.
+- A Media upload succeeds through Payload's authenticated client-upload flow, lands
+  in the environment's Blob store, and its resulting public Blob URL loads.
 - `/api/graphql` and `/api/graphql-playground` return `404`.
 - Desktop and 390 px mobile views have no overflow, hydration error, framework
   overlay, or console error.
