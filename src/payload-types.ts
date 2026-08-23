@@ -195,16 +195,6 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
-  sizes?: {
-    thumbnail?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -457,6 +447,19 @@ export interface Property {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Choose up to three public properties, in the order guests should see them. The cards use each property's canonical listing data during the migration.
+   */
+  relatedProperties?:
+    | {
+        propertyType: 'hotel' | 'service-apartment';
+        /**
+         * The property's existing lowercase URL slug.
+         */
+        slug: string;
+        id?: string | null;
+      }[]
+    | null;
   faqs?: (number | Faq)[] | null;
   testimonials?: (number | Testimonial)[] | null;
   booking: {
@@ -628,20 +631,6 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
-  sizes?:
-    | T
-    | {
-        thumbnail?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -842,6 +831,13 @@ export interface PropertiesSelect<T extends boolean = true> {
               distance?: T;
               id?: T;
             };
+        id?: T;
+      };
+  relatedProperties?:
+    | T
+    | {
+        propertyType?: T;
+        slug?: T;
         id?: T;
       };
   faqs?: T;

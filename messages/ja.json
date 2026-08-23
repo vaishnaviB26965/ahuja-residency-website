@@ -72,6 +72,7 @@
     "mapTitle": "{propertyName}の位置を示す地図",
     "surroundings": "周辺情報",
     "nearby": "周辺施設",
+    "relatedProperties": "関連施設",
     "floorPlans": "間取り図",
     "floorPlanAlt": "{propertyName} {planName}の間取り図",
     "faqs": "よくあるご質問",

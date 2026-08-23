@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { localizeProperty } from "../src/app/(frontend)/[locale]/_data/localizeProperty.ts";
+import { serviceApartments } from "../src/app/(frontend)/[locale]/service-apartments/data.ts";
+import { cmsOwnedProperties } from "../src/cms/property-ownership.ts";
 
 const facts = {
   actionMode: "booking",
@@ -103,6 +105,7 @@ test("assembles localized text and shared property facts", () => {
     mapEmbedUrl: "https://example.com/map",
     name: "Localized property",
     propertyType: "hotel",
+    relatedProperties: [],
     roomTypes: [
       {
         description: "Localized room description",
@@ -254,7 +257,7 @@ function readJson(url) {
   return JSON.parse(readFileSync(url, "utf8"));
 }
 
-test("assembles every English and Japanese property from matching facts", () => {
+test("keeps snapshot and CMS-owned Property identities complete and disjoint", () => {
   const snapshot = readJson(
     new URL(
       "../src/app/(frontend)/[locale]/_data/property-content.generated.json",
@@ -270,9 +273,20 @@ test("assembles every English and Japanese property from matching facts", () => 
     ),
   };
   const factSlugs = snapshot.properties.map((property) => property.slug);
+  const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
+  const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 41);
+  assert.equal(factSlugs.length, 40);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
+  assert.equal(cmsOwnedProperties.length, 1);
+  assert.deepEqual(cmsOwnedProperties, [
+    {
+      propertyType: "service-apartment",
+      slug: "dlf-crest-sector-54-gurgaon",
+    },
+  ]);
+  assert.equal(allSlugs.length, 41);
+  assert.equal(new Set(allSlugs).size, allSlugs.length);
   assert.equal(
     snapshot.properties.filter(({ propertyType }) => propertyType === "hotel")
       .length,
@@ -282,8 +296,12 @@ test("assembles every English and Japanese property from matching facts", () => 
     snapshot.properties.filter(
       ({ propertyType }) => propertyType === "service-apartment",
     ).length,
-    25,
+    24,
   );
+  assert.equal(serviceApartments.length, 24);
+  assert.equal(serviceApartments[0].slug, "mahindra-luminare");
+  assert.equal(serviceApartments[0].sortOrder, 1);
+  assert.ok(!serviceApartments.some(({ slug }) => ownedSlugs.includes(slug)));
 
   for (const [locale, properties] of Object.entries(localized)) {
     assert.deepEqual(
@@ -291,6 +309,7 @@ test("assembles every English and Japanese property from matching facts", () => 
       [...factSlugs].sort(),
       `${locale} property slugs must match the facts snapshot`,
     );
+    assert.ok(!properties.some(({ slug }) => ownedSlugs.includes(slug)));
 
     const contentBySlug = new Map(
       properties.map((property) => [property.slug, property]),
@@ -300,5 +319,17 @@ test("assembles every English and Japanese property from matching facts", () => 
         localizeProperty(property, contentBySlug.get(property.slug)),
       );
     }
+  }
+
+  for (const locale of ["en", "ja"]) {
+    const listings = readJson(
+      new URL(`../src/content/property-listings/${locale}.json`, import.meta.url),
+    );
+    assert.ok(
+      !Object.hasOwn(
+        listings.serviceApartments.listings,
+        "dlf-crest-sector-54-gurgaon",
+      ),
+    );
   }
 });

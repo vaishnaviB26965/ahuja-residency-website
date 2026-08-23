@@ -59,6 +59,9 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
       mapEmbedUrl: document.mapEmbedUrl ?? "",
       name: document.name,
       propertyType: document.propertyType,
+      relatedProperties: (document.relatedProperties ?? []).map(
+        ({ propertyType, slug }) => ({ propertyType, slug }),
+      ),
       roomTypes: (document.rooms ?? []).map((room, roomIndex) => ({
         description: room.description,
         features: (room.features ?? []).map(({ label }) => label),

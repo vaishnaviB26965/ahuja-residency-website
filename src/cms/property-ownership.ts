@@ -6,7 +6,12 @@ export type CmsOwnedProperty = {
 type PropertyIdentityUpdate = Partial<CmsOwnedProperty>;
 
 // Add a property only after its published CMS record and durable media are verified.
-export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [];
+export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
+  {
+    propertyType: "service-apartment",
+    slug: "dlf-crest-sector-54-gurgaon",
+  },
+];
 
 export function getCmsOwnedPropertySlugs(
   propertyType: CmsOwnedProperty["propertyType"],

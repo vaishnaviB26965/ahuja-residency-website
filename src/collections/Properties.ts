@@ -536,6 +536,41 @@ export const Properties: CollectionConfig = {
         {
           fields: [
             {
+              name: "relatedProperties",
+              type: "array",
+              admin: {
+                description:
+                  "Choose up to three public properties, in the order guests should see them. The cards use each property's canonical listing data during the migration.",
+              },
+              fields: [
+                {
+                  name: "propertyType",
+                  type: "select",
+                  label: "Property type",
+                  options: [
+                    { label: "Hotel", value: "hotel" },
+                    {
+                      label: "Serviced apartment",
+                      value: "service-apartment",
+                    },
+                  ],
+                  required: true,
+                },
+                {
+                  name: "slug",
+                  type: "text",
+                  admin: {
+                    description:
+                      "The property's existing lowercase URL slug.",
+                  },
+                  required: true,
+                  validate: validateSlug,
+                },
+              ],
+              label: "Related properties",
+              maxRows: 3,
+            },
+            {
               name: "faqs",
               type: "relationship",
               hasMany: true,

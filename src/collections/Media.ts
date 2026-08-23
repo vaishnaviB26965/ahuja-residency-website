@@ -225,18 +225,8 @@ export const Media: CollectionConfig = {
     beforeOperation: [protectHostedMediaBeforeFileProcessing],
   },
   upload: {
-    adminThumbnail: "thumbnail",
     focalPoint: true,
     hideRemoveFile: shouldBlockHostedMediaDestruction(),
-    imageSizes: [
-      {
-        fit: "cover",
-        height: 320,
-        name: "thumbnail",
-        width: 480,
-        withoutEnlargement: true,
-      },
-    ],
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
     pasteURL: hostedMediaStoragePolicy.pasteURL,
     staticDir: path.resolve(process.cwd(), "media"),

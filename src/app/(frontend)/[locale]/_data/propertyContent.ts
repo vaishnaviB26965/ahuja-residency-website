@@ -20,6 +20,11 @@ export type PropertyImage = {
   url: string;
 };
 
+export type RelatedPropertyIdentity = {
+  propertyType: PropertyType;
+  slug: string;
+};
+
 export type { PropertyDetailBlock };
 
 export type PropertyDetailBlockShape =
@@ -89,6 +94,7 @@ export type PropertyContent = {
   mapEmbedUrl: string;
   name: string;
   propertyType: PropertyType;
+  relatedProperties: RelatedPropertyIdentity[];
   roomTypes: Array<{
     description: string;
     features: string[];

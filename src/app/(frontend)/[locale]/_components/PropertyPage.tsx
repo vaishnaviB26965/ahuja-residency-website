@@ -16,9 +16,14 @@ import {
   type PropertyType,
 } from "../_data/propertyContent";
 import { getPropertyPageData } from "../_data/propertyPageData";
+import { getRelatedPropertyListings } from "../_data/propertyListings";
 import { PropertyActionCard } from "./property/PropertyActionCard";
-import { PropertyDetailContent } from "./property/PropertyDetailContent";
+import {
+  PropertyDetailContent,
+  PropertySupplementaryContent,
+} from "./property/PropertyDetailContent";
 import { PropertyHero } from "./property/PropertyHero";
+import { PropertyRelatedProperties } from "./property/PropertyRelatedProperties";
 import { StructuredData } from "./StructuredData";
 
 function getPropertyStructuredData({
@@ -156,10 +161,11 @@ export async function PropertyPage({
   }
   const { booking, property } = data;
 
-  const [messages, t, navigationT] = await Promise.all([
+  const [messages, t, navigationT, relatedListings] = await Promise.all([
     getMessages({ locale }),
     getTranslations({ locale, namespace: "propertyTemplate" }),
     getTranslations({ locale, namespace: "navigation" }),
+    getRelatedPropertyListings(locale, property.relatedProperties),
   ]);
   const categoryLabel = navigationT(
     property.propertyType === "hotel" ? "hotels" : "apartments",
@@ -222,6 +228,8 @@ export async function PropertyPage({
                 propertyType={property.propertyType}
               />
             </div>
+            <PropertyRelatedProperties listings={relatedListings} />
+            <PropertySupplementaryContent property={property} />
           </div>
         </div>
       </main>

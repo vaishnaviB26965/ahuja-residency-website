@@ -33,8 +33,10 @@ request limit. The adapter's unconstrained direct-upload token route and remote-
 paste feature are disabled. Public object URLs are served directly, so the adapter's
 pre-hook file proxy is not installed; no-file and forged file-metadata requests are
 rejected before Payload file generation. Larger approved masters require the
-reviewed import workflow. Blob object names receive random suffixes so replacements
-never rely on overwriting a long-cached public URL.
+reviewed import workflow. Payload reserves a unique filename before each upload and
+Vercel Blob adds a random suffix so replacements never overwrite a long-cached public
+URL. Generated upload sizes stay disabled because adapter v3.86 does not persist their
+randomized filenames; the CMS and guest UI use the stored original instead.
 
 The Supabase Marketplace integration manages its additional `POSTGRES_*` and
 `SUPABASE_*` values. Keep all values in the provider secret stores and inspect only
@@ -44,6 +46,17 @@ names and scopes with:
 vercel env ls preview
 vercel env ls production
 ```
+
+Use the Supabase transaction-pooler connection for the hosted application's
+`DATABASE_URL`; the Marketplace `POSTGRES_URL` is the source for that runtime value.
+Keep Preview branch scoping and Production scoping separate. Migration, backup and
+restore tools instead use the non-pooling connection because those operations need a
+stable session. Do not reuse the application pooler URL for them.
+
+This split is also required for prerendering: the session pooler's 15-client limit was
+exhausted by a 286-page parallel build, while the same build completed through the
+transaction pooler. Treat a successful direct-connection migration check as database
+evidence, not as approval to use that URL for the application runtime.
 
 ## Release
 
@@ -60,8 +73,8 @@ vercel env ls production
 7. Push the approved commit to `main`, wait for the Git-triggered Production
    deployment, and complete the checks below.
 
-Run migrations from a trusted shell with the target Supabase non-pooling URL
-provided as `DATABASE_URL` and a strong ephemeral `PAYLOAD_SECRET`:
+Run migrations from a trusted shell with the target Supabase non-pooling URL provided
+as `DATABASE_URL` and a strong ephemeral `PAYLOAD_SECRET`:
 
 ```bash
 pnpm payload migrate
@@ -115,6 +128,9 @@ authority; an approved owner then assigns draft-only editor roles deliberately.
   Such a copy protects only against the reviewed staging changes: it is not
   independent, its restore must be rehearsed before relying on it, and it does not
   survive project loss or satisfy the Production backup and restore requirement.
+  A schema copied with table defaults can still depend on live public sequences;
+  remove that reviewed copy before a clean logical restore and rehearse the exact
+  command against the real schema topology.
 - If Payload reports that the configured database tenant cannot be found, inspect the
   exact Supabase resource and environment state before changing secrets. With approval,
   resume the existing environment-specific project and wait for both its HTTP and

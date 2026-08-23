@@ -14,6 +14,7 @@ export type PropertyListingSource<City extends string = string> = {
   city: City;
   image: string;
   slug: string;
+  sortOrder?: number;
 };
 export type PropertyListing<City extends string = string> =
   PropertyListingSource<City> & {

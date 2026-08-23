@@ -70,14 +70,16 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
-Property-detail URLs, media, map/review destinations, provider modes, ratings, and
-other non-translatable facts remain in one shared reconstruction snapshot. Displayed
-property text lives in exact-shape `src/content/property-details/en.json` and
-`ja.json` pairs. The loader validates every paired array and editorial-block shape
-before combining localized text with those shared facts, so translated labels cannot
-silently attach to the wrong image, amenity, room, or location. All 41 details must
-have both language records at startup, and runtime reads only the requested localized
-record; it never returns the reconstruction snapshot as a language fallback.
+Forty Property details still use the shared reconstruction snapshot and exact-shape
+`src/content/property-details/en.json` and `ja.json` pairs. DLF Crest is the first
+explicitly CMS-owned Property: its localized text, facts, relationships and media are
+read server-side from published Payload data instead. Its related-property choices
+also live in Payload and resolve through the same canonical listing source used by
+the listing and search pages while those destinations are migrated. The loaders validate paired
+arrays and editorial-block shapes before combining localized text with shared facts,
+so translated labels cannot silently attach to the wrong image, amenity, room, or
+location. Runtime reads only the requested locale, and a CMS-owned Property never
+falls back to its deleted reconstruction record when Payload content is missing.
 
 ## Booking and property enquiries
 
@@ -143,12 +145,14 @@ pnpm dev
 The Property migration utility is dry-run-only by default. With the local schema
 applied, `pnpm cms:import:properties` audits the representative hotel and serviced-
 apartment pilots without writing. Local draft rehearsal additionally requires
-`--apply --target=local`; bulk and non-local apply remain intentionally disabled.
+`--apply --target=local`; Production and bulk apply remain disabled. The one-time,
+exact Preview import path used for the DLF Crest pilot was removed after the source
+record moved, so it cannot be reused as a general hosted writer.
 After signing in to Payload, an editor can use a pilot Property's Preview action to
 render that localized draft through the real guest template. Ordinary guest requests
-use an explicit migration boundary: a code-owned slug reads published Payload only,
-while every other slug reads the reviewed snapshot only. A slug enters that list only
-after it has durable media, a backup, publication approval and a reviewed cutover.
+use an explicit migration boundary: DLF Crest reads published Payload only, while the
+remaining 40 slugs read the reviewed snapshot only. A slug enters that list only after
+it has durable media, a recovery point, publication approval and a reviewed cutover.
 Neither path silently substitutes the other when content is missing or invalid. The
 temporary merge is deleted after the final Property moves.
 

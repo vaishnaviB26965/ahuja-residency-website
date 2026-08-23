@@ -5,6 +5,7 @@ import { mapCmsPropertyPageData } from "../src/cms/property-page-data.ts";
 import {
   mapCmsPropertyListing,
   mergePropertyListings,
+  resolveRelatedPropertyListings,
 } from "../src/cms/property-listing-data.ts";
 import {
   changesCmsOwnedPropertyIdentity,
@@ -109,6 +110,13 @@ function property(overrides = {}) {
       },
     ],
     propertyType: "hotel",
+    relatedProperties: [
+      { propertyType: "hotel", slug: "related-hotel" },
+      {
+        propertyType: "service-apartment",
+        slug: "related-apartment",
+      },
+    ],
     rooms: [
       {
         description: "Room description",
@@ -161,6 +169,13 @@ test("maps a populated Payload Property into the public page contract", () => {
     alt: "Localized hero",
     url: "/api/media/file/hero.webp",
   });
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "related-hotel" },
+    {
+      propertyType: "service-apartment",
+      slug: "related-apartment",
+    },
+  ]);
   assert.equal(result.property.roomTypes[0].features[0], "Desk");
   assert.equal(result.property.testimonials[0].rating, null);
 });
@@ -245,6 +260,114 @@ test("rejects a CMS-owned listing instead of falling back to its snapshot", () =
         ["pilot-property"],
       ),
     /Published CMS property listings are missing: pilot-property/,
+  );
+});
+
+test("keeps DLF first after its snapshot listing is physically removed", () => {
+  const result = mergePropertyListings(
+    [
+      {
+        city: "Gurugram",
+        image: "mahindra.webp",
+        slug: "mahindra-luminare",
+        sortOrder: 1,
+        title: "Mahindra Luminare",
+      },
+      {
+        city: "Gurugram",
+        image: "central-park.webp",
+        slug: "central-park",
+        sortOrder: 2,
+        title: "Central Park",
+      },
+    ],
+    [
+      {
+        city: "Gurugram",
+        image: "dlf-crest.webp",
+        slug: "dlf-crest-sector-54-gurgaon",
+        sortOrder: 0,
+        title: "DLF Crest",
+      },
+    ],
+    ["dlf-crest-sector-54-gurgaon"],
+  );
+
+  assert.deepEqual(
+    result.map(({ slug }) => slug),
+    [
+      "dlf-crest-sector-54-gurgaon",
+      "mahindra-luminare",
+      "central-park",
+    ],
+  );
+});
+
+test("resolves related cards from the canonical listing sources in editorial order", () => {
+  const result = resolveRelatedPropertyListings(
+    [
+      { propertyType: "hotel", slug: "hotel-b" },
+      { propertyType: "service-apartment", slug: "apartment-a" },
+      { propertyType: "hotel", slug: "hotel-a" },
+    ],
+    new Map([
+      [
+        "hotel",
+        [
+          { city: "Delhi", image: "a.webp", slug: "hotel-a", title: "A" },
+          { city: "Delhi", image: "b.webp", slug: "hotel-b", title: "B" },
+        ],
+      ],
+      [
+        "service-apartment",
+        [
+          {
+            city: "Gurugram",
+            image: "c.webp",
+            slug: "apartment-a",
+            title: "C",
+          },
+        ],
+      ],
+    ]),
+  );
+
+  assert.deepEqual(
+    result.map(({ propertyType, slug }) => `${propertyType}:${slug}`),
+    [
+      "hotel:hotel-b",
+      "service-apartment:apartment-a",
+      "hotel:hotel-a",
+    ],
+  );
+});
+
+test("rejects duplicate or missing related property identities", () => {
+  const listings = new Map([
+    [
+      "hotel",
+      [{ city: "Delhi", image: "a.webp", slug: "hotel-a", title: "A" }],
+    ],
+  ]);
+
+  assert.throws(
+    () =>
+      resolveRelatedPropertyListings(
+        [
+          { propertyType: "hotel", slug: "hotel-a" },
+          { propertyType: "hotel", slug: "hotel-a" },
+        ],
+        listings,
+      ),
+    /duplicate identities: hotel:hotel-a/,
+  );
+  assert.throws(
+    () =>
+      resolveRelatedPropertyListings(
+        [{ propertyType: "hotel", slug: "missing" }],
+        listings,
+      ),
+    /Related property listing is missing: hotel:missing/,
   );
 });
 

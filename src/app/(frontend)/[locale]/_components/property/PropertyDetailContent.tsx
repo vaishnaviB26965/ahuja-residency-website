@@ -111,7 +111,19 @@ export async function PropertyDetailContent({
           </div>
         </PropertySection>
       ) : null}
+    </div>
+  );
+}
 
+export async function PropertySupplementaryContent({
+  property,
+}: {
+  property: PropertyContent;
+}) {
+  const t = await getTranslations("propertyTemplate");
+
+  return (
+    <div>
       {property.floorPlans.length > 0 ? (
         <PropertySection id="floor-plans" title={t("floorPlans")}>
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -211,7 +223,7 @@ function FeatureGroup({
   );
 }
 
-function PropertySection({
+export function PropertySection({
   children,
   id,
   title,

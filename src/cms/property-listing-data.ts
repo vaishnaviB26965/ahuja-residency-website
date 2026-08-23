@@ -1,4 +1,8 @@
 import type { PropertyListing } from "@/content/property-listings";
+import type {
+  PropertyType,
+  RelatedPropertyIdentity,
+} from "@/app/(frontend)/[locale]/_data/propertyContent";
 import type { Property } from "@/payload-types";
 
 import {
@@ -8,6 +12,10 @@ import {
 
 export type OrderedPropertyListing = PropertyListing & {
   sortOrder: number;
+};
+
+export type RelatedPropertyListing = PropertyListing & {
+  propertyType: PropertyType;
 };
 
 type ListingProperty = Pick<
@@ -59,4 +67,34 @@ export function mergePropertyListings(
       slug,
       title,
     }));
+}
+
+export function resolveRelatedPropertyListings(
+  relatedProperties: readonly RelatedPropertyIdentity[],
+  listingsByType: ReadonlyMap<PropertyType, readonly PropertyListing[]>,
+): RelatedPropertyListing[] {
+  const keys = relatedProperties.map(
+    ({ propertyType, slug }) => `${propertyType}:${slug}`,
+  );
+  const duplicateKeys = keys.filter(
+    (key, index) => keys.indexOf(key) !== index,
+  );
+  if (duplicateKeys.length > 0) {
+    throw new Error(
+      `Related properties contain duplicate identities: ${[...new Set(duplicateKeys)].join(", ")}`,
+    );
+  }
+
+  return relatedProperties.map(({ propertyType, slug }) => {
+    const listing = listingsByType
+      .get(propertyType)
+      ?.find((candidate) => candidate.slug === slug);
+    if (!listing) {
+      throw new Error(
+        `Related property listing is missing: ${propertyType}:${slug}`,
+      );
+    }
+
+    return { ...listing, propertyType };
+  });
 }

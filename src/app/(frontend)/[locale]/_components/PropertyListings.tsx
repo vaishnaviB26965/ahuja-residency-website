@@ -22,13 +22,19 @@ export function PropertyListingCard({
   href,
   listing,
   eager,
+  headingLevel = "h2",
   sizes = "(min-width: 60rem) 31vw, (min-width: 40rem) 44vw, 100vw",
+  unoptimized = false,
 }: {
   href: string;
   listing: PropertyListing;
   eager: boolean;
+  headingLevel?: "h2" | "h3";
   sizes?: string;
+  unoptimized?: boolean;
 }) {
+  const Heading = headingLevel;
+
   return (
     <article className="content-scroll-reveal sm:pl-[30px] [contain-intrinsic-block-size:auto_390px] [content-visibility:auto]">
       <Link
@@ -44,13 +50,14 @@ export function PropertyListingCard({
             loading={eager ? "eager" : "lazy"}
             sizes={sizes}
             src={listing.image}
+            unoptimized={unoptimized}
           />
         </div>
         <div className="px-[15px] pb-[15px]">
           <div className="pt-[25px] pb-[10px]">
-            <h2 className="font-display mb-[10px] text-[22px] leading-[1.1] font-normal text-[#0d324d] nav:text-2xl">
+            <Heading className="font-display mb-[10px] text-[22px] leading-[1.1] font-normal text-[#0d324d] nav:text-2xl">
               {listing.title}
-            </h2>
+            </Heading>
           </div>
         </div>
       </Link>

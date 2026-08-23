@@ -3,6 +3,7 @@ import * as migration_20260726_054606_property_foundation from './20260726_05460
 import * as migration_20260814_174407_property_localization from './20260814_174407_property_localization';
 import * as migration_20260821_202224_cms_mvp_foundation from './20260821_202224_cms_mvp_foundation';
 import * as migration_20260821_212030_property_mvp from './20260821_212030_property_mvp';
+import * as migration_20260823_225038_property_related_cards from './20260823_225038_property_related_cards';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20260821_212030_property_mvp.up,
     down: migration_20260821_212030_property_mvp.down,
-    name: '20260821_212030_property_mvp'
+    name: '20260821_212030_property_mvp',
+  },
+  {
+    up: migration_20260823_225038_property_related_cards.up,
+    down: migration_20260823_225038_property_related_cards.down,
+    name: '20260823_225038_property_related_cards'
   },
 ];

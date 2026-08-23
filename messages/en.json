@@ -72,6 +72,7 @@
     "mapTitle": "Map showing {propertyName}",
     "surroundings": "Surroundings",
     "nearby": "Nearby",
+    "relatedProperties": "Related Properties",
     "floorPlans": "Floor Plans",
     "floorPlanAlt": "{propertyName} {planName} floor plan",
     "faqs": "FAQ's",

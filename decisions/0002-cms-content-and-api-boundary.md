@@ -8,10 +8,10 @@ Date: 2026-08-21
 
 ## Context
 
-The reconstructed public site currently renders from typed JSON and TypeScript
-snapshots. Payload contains Users and a minimal Properties collection with only a
+At the time of this decision, the reconstructed public site rendered from typed JSON
+and TypeScript snapshots. Payload contained Users and a minimal Properties collection with only a
 localized name, invariant slug and property type, localized city, and localized
-summary. Production and staging contain no Property records.
+summary. Production and staging contained no Property records.
 
 The launch scope includes 41 properties, 49 Blog posts, 9 News posts, 24 standard
 pages, shared FAQs and testimonials, gallery media, services, dining and event
@@ -223,10 +223,10 @@ The local foundation implemented on 2026-08-21 includes:
    adapter before hosted uploads began.
 5. Generated types and one migration whose up and down paths were verified locally.
 
-Separate Preview and Production Blob stores and a real upload check remain required
-before each environment can own migrated media. The migration has not been applied
-to Production, no WordPress content has been imported there, and guest pages still
-render from the reviewed frontend snapshots.
+Separate Preview and Production Blob stores remain required before each environment
+can own migrated media. The Preview DLF import proved delivery from the isolated
+Preview store; the Production store and Production migration remain unactivated.
+Production guest pages still render from the reviewed frontend snapshots.
 
 ### Hosted media revision — 2026-08-21
 
@@ -248,11 +248,13 @@ before-operation policy rejects no-file creates, forged stored file data,
 focal/derived update requests and replacements before file processing begins.
 Browser uploads are capped at 4 MB below the Vercel request limit;
 larger approved masters belong to the reviewed import path. Blob object names receive
-random suffixes. Editors may create Media and edit its metadata, but hosted file
-replacement and document deletion remain disabled until an independent Blob object
-backup and restore has been rehearsed. A replacement is a new Media item, keeping the
-old object and record recoverable. Trusted bulk import remains a separate reviewed
-workflow with its own file, host, rights and size checks.
+random suffixes. Generated upload sizes are disabled because adapter v3.86 persists a
+randomized main filename but not randomized generated-image filenames, leaving those
+derived URLs stale; the stored original is used instead. Editors may create Media and
+edit its metadata, but hosted file replacement and document deletion remain disabled
+until an independent Blob object backup and restore has been rehearsed. A replacement
+is a new Media item, keeping the old object and record recoverable. Trusted bulk import
+remains a separate reviewed workflow with its own file, host, rights and size checks.
 
 On 2026-08-21 the owner reprioritized the backend migration around the Property
 journey. The complete Property model and one hotel plus one serviced-apartment
@@ -260,13 +262,27 @@ draft pilot now form the next slice. Posts follow after the Property schema,
 media path, localization alignment and repeatable import workflow pass review.
 This changes delivery order, not the accepted model boundaries or publishing gates.
 
+On 2026-08-23 DLF Crest became the first Preview-backed ownership slice. Its published
+Payload record is the only source for that slug, while the remaining 40 Properties
+stay snapshot-owned. The one-time hosted importer was retired after the DLF source
+record was removed. This validates the incremental boundary without approving the
+candidate media or reconstructed facts for Production.
+
+DLF's three related-property selections are stable type-and-slug identities stored on
+the Property, not self-referential Payload relationships. During the incremental
+cutover, their cards resolve through the canonical merged listing source, so editors
+can preserve the public order without creating incomplete duplicate Property records.
+The identity remains valid when a destination later changes from snapshot ownership
+to Payload ownership, and the temporary merged resolver is removed with the final
+Property snapshot.
+
 ## Validation still required
 
-- Prove an approved Preview Blob upload and public delivery, plus rejection of direct
-  client upload, remote-URL paste, forged stored file data, oversize upload,
-  replacement and deletion, before the first Property cutover. Provision and prove a
-  separate Production store before release. Keep the destructive operations blocked
-  until independent Blob backup and restore is proven.
+- Complete the authenticated Preview-admin Media lifecycle proof, including rejection
+  of direct client upload, remote-URL paste, forged stored file data, oversize upload,
+  replacement and deletion. Provision and prove a separate Production store before
+  release. Keep destructive operations blocked until independent Blob backup and
+  restore is proven.
 - Confirm which Ahuja users hold administrator/publish authority and which agency or
   staff users are draft-only editors.
 - Confirm the authoritative property fields, minimum-stay rules, media masters,

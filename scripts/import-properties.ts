@@ -3,7 +3,10 @@ import path from "node:path";
 import type { CollectionSlug, File, Payload, Where } from "payload";
 import sharp from "sharp";
 
-import { getPropertyListingsContent } from "@/content/property-listings";
+import {
+  getPropertyListingsContent,
+  type PropertyListingSource,
+} from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import { hotels } from "@/app/(frontend)/[locale]/hotels/data";
 import { propertyBookingConfigs } from "@/app/(frontend)/[locale]/_data/booking";
@@ -18,7 +21,6 @@ import { serviceApartments } from "@/app/(frontend)/[locale]/service-apartments/
 const sourceSystem = "frontend-property-snapshot";
 const pilotSlugs = [
   "ahuja-residency-sunder-nagar",
-  "dlf-crest-sector-54-gurgaon",
 ] as const;
 const allowedMediaHosts = new Set([
   "ahujaresidences.com",
@@ -423,7 +425,7 @@ function buildSourceListings() {
     listings.set(listing.slug, {
       ...listing,
       propertyType: "hotel",
-      sortOrder: index,
+      sortOrder: getSourceSortOrder(listing, index),
     });
   }
 
@@ -431,11 +433,18 @@ function buildSourceListings() {
     listings.set(listing.slug, {
       ...listing,
       propertyType: "service-apartment",
-      sortOrder: index,
+      sortOrder: getSourceSortOrder(listing, index),
     });
   }
 
   return listings;
+}
+
+function getSourceSortOrder(
+  listing: PropertyListingSource,
+  fallback: number,
+) {
+  return listing.sortOrder ?? fallback;
 }
 
 function getListingCopy(
@@ -913,8 +922,27 @@ async function upsertMedia(
       hash: `pending:${hash}`,
     },
     rightsNotes:
-      "Imported from the reconstructed production source for local draft review. Replace with an approved Ahuja master and confirm rights before hosted publication.",
+      "Imported from the current Ahuja public property page on owner instruction as an unpublished migration candidate. Confirm durable rights and credit before public cutover.",
   };
+  if (existing && getImportHash(existing) === `pending:${hash}`) {
+    if (typeof existing.url !== "string" || existing.url === plan.url) {
+      throw new Error(`${plan.url}: pending Media is missing its stored file`);
+    }
+    const id = getDocumentId(existing);
+    await updateDocument(
+      payload,
+      "media",
+      id,
+      {
+        alt: plan.alt.ja,
+        decorative: plan.decorative,
+        importSource,
+      },
+      { locale: "ja" },
+    );
+    counts.media.updated += 1;
+    return id;
+  }
   const english = existing
     ? await updateDocument(payload, "media", getDocumentId(existing), data, {
         file: prepared.file,
@@ -1076,7 +1104,10 @@ async function findDocuments(
   return result.docs.map(asDocument);
 }
 
-async function verifyAppliedImport(payload: Payload, plan: ImportPlan) {
+async function verifyAppliedImport(
+  payload: Payload,
+  plan: ImportPlan,
+) {
   const properties: Array<Record<string, unknown>> = [];
 
   for (const property of plan.properties) {
@@ -1172,18 +1203,11 @@ async function verifyAppliedImport(payload: Payload, plan: ImportPlan) {
     throw new Error("Draft pilot Properties are visible to anonymous reads");
   }
 
-  const sampleMediaUrls = [
-    ...new Set(
-      plan.properties.flatMap(({ localized, listing }) => [
-        listing.image,
-        localized.en.heroImages[0]?.url,
-        localized.en.floorPlans[0]?.image,
-      ]),
-    ),
-  ].filter((url): url is string => typeof url === "string");
-  const mediaSamples: Array<Record<string, unknown>> = [];
-  for (const sourceUrl of sampleMediaUrls) {
-    const recordId = hashText(normalizeMediaUrl(sourceUrl)).slice(0, 24);
+  const importedMedia = new Map<string, Record<string, unknown>>();
+  const storedUrls = new Set<string>();
+  for (const plannedMedia of plan.media) {
+    const sourceUrl = normalizeMediaUrl(plannedMedia.url);
+    const recordId = hashText(sourceUrl).slice(0, 24);
     const media = (
       await findDocuments(payload, "media", {
         and: [
@@ -1195,14 +1219,22 @@ async function verifyAppliedImport(payload: Payload, plan: ImportPlan) {
     if (!media || typeof media.url !== "string" || media.url === sourceUrl) {
       throw new Error(`${sourceUrl}: imported Media URL is missing`);
     }
-    mediaSamples.push({
-      filename: media.filename,
-      storedUrl: media.url,
-    });
+    if (storedUrls.has(media.url)) {
+      throw new Error(`${sourceUrl}: imported Media URL is not unique`);
+    }
+    storedUrls.add(media.url);
+    importedMedia.set(sourceUrl, media);
+
   }
+
+  const mediaSamples = [...importedMedia.values()].slice(0, 3).map((media) => ({
+    filename: media.filename,
+    storedUrl: media.url,
+  }));
 
   return {
     anonymousPublishedProperties: anonymousDocuments.length,
+    importedMedia: importedMedia.size,
     mediaSamples,
     properties,
   };
