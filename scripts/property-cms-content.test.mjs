@@ -270,6 +270,64 @@ test("maps AIR's complete media, related-card, and SynXis contracts from Payload
   ]);
 });
 
+test("maps KLJ's complete media, related-card, and SynXis contracts from Payload", () => {
+  const base = property();
+  const heroImages = Array.from({ length: 14 }, (_, index) =>
+    media(400 + index, `/api/media/file/klj-hero-${index + 1}.webp`, `Hero ${index + 1}`),
+  );
+  const galleryImages = Array.from({ length: 4 }, (_, index) =>
+    media(500 + index, `/api/media/file/klj-gallery-${index + 1}.webp`, `Gallery ${index + 1}`),
+  );
+  const rooms = Array.from({ length: 3 }, (_, roomIndex) => ({
+    ...base.rooms[0],
+    images: Array.from({ length: 3 }, (_, imageIndex) =>
+      media(
+        600 + roomIndex * 3 + imageIndex,
+        `/api/media/file/klj-room-${roomIndex + 1}-${imageIndex + 1}.webp`,
+        `Room ${roomIndex + 1} image ${imageIndex + 1}`,
+      ),
+    ),
+    key: `klj-room-${roomIndex + 1}`,
+    name: `KLJ room ${roomIndex + 1}`,
+  }));
+  const result = mapCmsPropertyPageData(
+    property({
+      booking: {
+        mode: "booking",
+        provider: "synxis",
+        providerChainId: "34682",
+        providerPropertyId: "96786",
+      },
+      galleryImages,
+      heroImages,
+      relatedProperties: [
+        { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+        { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+        { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+      ],
+      rooms,
+      slug: "ar-suites-klj-square",
+    }),
+  );
+
+  assert.deepEqual(result.booking, {
+    chainId: "34682",
+    hotelId: "96786",
+    provider: "synxis",
+  });
+  assert.equal(result.property.heroImages.length, 14);
+  assert.equal(result.property.galleryImages.length, 4);
+  assert.deepEqual(
+    result.property.roomTypes.map(({ images }) => images.length),
+    [3, 3, 3],
+  );
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -401,16 +459,9 @@ test("keeps DLF first after its snapshot listing is physically removed", () => {
   );
 });
 
-test("keeps AIR first, Sunder fifth and Noida sixth after their snapshots are removed", () => {
+test("keeps AIR, KLJ, Sunder and Noida ordered after their snapshots are removed", () => {
   const result = mergePropertyListings(
     [
-      {
-        city: "Gurugram",
-        image: "klj.webp",
-        slug: "ar-suites-klj-square",
-        sortOrder: 1,
-        title: "KLJ",
-      },
       {
         city: "Gurugram",
         image: "parklane.webp",
@@ -435,6 +486,13 @@ test("keeps AIR first, Sunder fifth and Noida sixth after their snapshots are re
         title: "AIR",
       },
       {
+        city: "Gurugram",
+        image: "klj.webp",
+        slug: "ar-suites-klj-square",
+        sortOrder: 1,
+        title: "KLJ",
+      },
+      {
         city: "Delhi",
         homepageImage: "sunder-home.webp",
         image: "sunder-listing.webp",
@@ -453,6 +511,7 @@ test("keeps AIR first, Sunder fifth and Noida sixth after their snapshots are re
     ],
     [
       "air-by-ahuja-residences",
+      "ar-suites-klj-square",
       "ahuja-residency-sunder-nagar",
       "ahuja-residency-noida",
     ],
@@ -571,7 +630,6 @@ test("revalidates both locales and shared pages for a published Property", () =>
       "/ja/hotels/pune",
       "/ja/blogs/search-listing",
       "/ja",
-      "/sitemap.xml",
     ],
   );
 });
@@ -598,13 +656,13 @@ test("revalidates old and new paths after a published route change", () => {
     property({ _status: "published", slug: "old-route" }),
   );
 
-  assert.equal(paths.length, 31);
+  assert.equal(paths.length, 30);
   assert.equal(new Set(paths).size, paths.length);
   assert.ok(paths.includes("/en/service-apartments/new-route"));
   assert.ok(paths.includes("/ja/service-apartments/ahmedabad"));
   assert.ok(paths.includes("/en/hotels/old-route"));
   assert.ok(paths.includes("/ja/hotels/pune"));
-  assert.ok(paths.includes("/sitemap.xml"));
+  assert.ok(!paths.includes("/sitemap.xml"));
 });
 
 test("blocks identity changes only for code-owned Properties", () => {

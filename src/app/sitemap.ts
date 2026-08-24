@@ -9,6 +9,10 @@ import {
   localizedAlternates,
 } from "@/i18n/public-urls.mjs";
 
+// Metadata routes are cached by default. Publication changes must be reflected
+// immediately, and on-demand path revalidation does not purge this route on Vercel.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [routes, publishedCmsProperties] = await Promise.all([
     readPublicRouteManifest(),

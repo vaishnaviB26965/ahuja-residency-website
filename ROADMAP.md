@@ -87,13 +87,14 @@ content ownership, and booking-provider cooperation are confirmed.
 **Current reconstruction cleanup ledger**
 
 - [ ] Complete the incremental Property cutover defined in decision 0003.
-  DLF Crest, Sunder Nagar, Ahuja Residency Noida and AIR by Ahuja Residences are
-  published in English and Japanese against the exact Preview backend, their
-  frontend runtime records are deleted, and the ownership manifest contains exactly
-  those four Properties. The other 37 Properties remain snapshot-owned.
-  Current-public media and reconstructed
-  facts are approved for this Preview migration only; Production still requires
-  explicit rights, credit and fact decisions. The 56 unreferenced Blob artifacts from
+  DLF Crest, Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences and AR
+  Suites KLJ Square are published in English and Japanese against the exact Preview
+  backend, their frontend runtime records are deleted, and the ownership manifest
+  contains exactly those five Properties. The other 36 Properties remain
+  snapshot-owned.
+  Current-public media and reconstructed facts are approved for this Preview
+  migration only; Production still requires explicit rights, credit and fact
+  decisions. The 56 unreferenced Blob artifacts from
   the corrected DLF attempt still need separately approved cleanup.
   Authenticated Draft Mode previews render imported pilots through the real guest
   template and Payload relationships. Property publish, unpublish and delete
@@ -109,18 +110,22 @@ content ownership, and booking-provider cooperation are confirmed.
   they never restore deleted snapshot content. Resolve recorded dependency conflicts
   before their affected records move. After Property 41, delete the ownership bridge
   and all remaining Property snapshot infrastructure.
-  The branch still needs deployment to protected Preview plus hosted visual, cache
-  and runtime-log checks. Create the approved staging owner and prove the browser
-  Media boundary before editor review. AIR passed automated 390 px English and
-  Japanese local checks against the exact Preview database and Blob store; repeat
-  the narrow-viewport pass on the hosted deployment. Before Production,
-  prove independent Blob recovery and approve each migrated Property's content and
-  media for that environment. Exact dated import, backup, lifecycle and QA evidence
-  is recorded in
+  The protected Preview deployment has passed hosted detail, listing, search,
+  sitemap, cache and runtime-log checks for KLJ in both locales. Replace the retained
+  migration-only staging administrator with an approved owner account before routine
+  editor use, and prove the browser Media boundary before editor uploads. AIR and KLJ
+  passed automated 390 px English and Japanese local checks against the exact Preview
+  database and Blob store; repeat the narrow-viewport pass on a hosted deployment
+  before Production. Also prove independent Blob recovery and approve each migrated
+  Property's content and media for that environment. Exact dated import, backup,
+  lifecycle and QA evidence is recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Rotate the Preview database password before the next remote operation because it
-  appeared in local terminal output during backup-process inspection, then refresh
-  the approved Preview environment without committing the replacement value.
+  The remaining 36 Properties may be imported together only as unpublished Preview
+  drafts after one complete read-only conflict/media preflight and a fresh recovery
+  point. Publication, ownership-manifest entry, public cutover, bilingual QA and
+  frontend-source deletion remain one Property per reviewed commit. No batch publish
+  or batch public cutover is allowed. Rotate the retained staging database password
+  once the Property migration is complete, before routine editor or Production use.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
@@ -227,7 +232,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining 37-property reconstruction snapshot in
+- [ ] Replace the remaining 36-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies
@@ -318,9 +323,11 @@ content ownership, and booking-provider cooperation are confirmed.
      booking-identifier model with one representative hotel and one representative
      serviced apartment. Keep rates, availability, inventory, payments, and channel
      parity in the certified booking provider.
-  3. Bulk-import and review all 41 published properties only after both pilots pass;
-     then cut over property detail, city/type archives, search listings, homepage
-     property cards, and machine-readable property output to the same records.
+  3. Batch-stage the remaining Properties only as unpublished Preview drafts after
+     the representative slices pass. Then review, publish and cut over detail,
+     city/type archives, search listings, homepage property cards and machine-readable
+     property output one Property at a time, deleting that Property's superseded
+     frontend source in the same reviewed commit.
   4. Prove the highest-frequency Blog workflow with one current Post, including
      English/Japanese fields, media, SEO, preview, approval, and publish; then import
      the remaining 48 Blog posts and 9 News posts.

@@ -529,3 +529,198 @@ balconies, views, Alexa, touch panels, dining, rooftop, banquet and meeting clai
 need confirmation; two nearby distances are missing; and all 12 testimonial quotes
 and attributions require public-use approval. Durable rights and credits are also
 required for the current Ahuja and digitactix media candidates.
+
+## AR Suites KLJ Square local preflight — 2026-08-24
+
+During this initial local preflight, no Preview write was attempted. The Preview
+database credential had appeared in terminal process output during the prior backup
+check, so the hosted operation was gated on rotating that password and refreshing
+the reviewed Preview environment. The later Preview section records how that gate
+was cleared before import.
+
+A read-only configuration audit rechecked the boundary before rotation. Supabase
+project `qxxilaxnebqulmqqlrpd` is still named `ahuja-residences-staging`; the
+separate Production project was opened only long enough to detect the mismatch and
+was not changed. The branch-scoped Vercel Preview environment retains a sensitive
+`DATABASE_URL` override, while `POSTGRES_URL`, `POSTGRES_PRISMA_URL`,
+`POSTGRES_URL_NON_POOLING`, `POSTGRES_HOST` and `POSTGRES_PASSWORD` all identify the
+staging project and share one current database-password generation. Their values
+were inspected only through a mode-`0600` temporary file, which was deleted after
+the sanitized identity check. The required rotation therefore covered the staging
+password plus both Preview `DATABASE_URL` scopes and the four password-bearing
+`POSTGRES_*` bindings before any import or deployment. Production bindings remained
+out of scope.
+
+The dated frontend capture was stale at the media boundary. It treated four March
+gallery photographs as the complete hero set and had no gallery. A fresh read-only
+desktop and 390 px production audit found 14 ordered manual Revolution Slider
+slides, a separate four-image gallery source, and three room types with three
+lightbox images each. The 27 Property photographs were downloaded and visually
+reviewed. The source now preserves the exact 14-slide order, keeps the four gallery
+images separate, and uses scene-specific English and Japanese alt text for the hero,
+gallery and room photographs. The production related-card order is AR Suites Sohna
+Road, HAYs AIR and Ahuja Residences GCR. Production has no horizontal overflow at
+390 px; its room lightboxes use two columns on mobile and three from 640 px. The
+local shared gallery retains the reviewed accessible native-dialog behavior instead
+of carrying forward the WordPress slider plugins.
+
+Six Japanese labels for shared Amenities were normalized to the already-published
+canonical copy: power backup, daily housekeeping, trained staff, doctor on call,
+electronic safes and the in-room tea/coffee maker. This makes reuse mutation-free.
+The corrected one-slug plan contains one Property, the existing Gurugram City, 28
+Amenities, five FAQs, four Testimonials and 49 unique Media. Its role graph covers
+14 heroes, four gallery images, nine room images, 28 Amenity icons, and listing and
+SEO images.
+
+The verified post-AIR database copy was restored into a disposable PostgreSQL 17
+database before any hosted operation. The first local apply reused 20 Media, 26
+Amenities and the Gurugram City; it created 29 Media, the Lawn Facing and 24/7
+Operational CCTV Amenities, five FAQs, four Testimonials and one KLJ draft. It made
+no updates. The rehearsal totals became 171 Media, three Cities, 50 Amenities, 17
+FAQs, 25 Testimonials and five Properties, with only KLJ still draft. An immediate
+second run reported all 49 Media, 28 Amenities, the City, five FAQs, four
+Testimonials and the Property unchanged.
+
+Local publication traversed 38 dependencies, published KLJ plus its 11 new
+versioned records and reused 27 published dependencies. The verified names were
+`AR Suites KLJ SQUARE – Gurugram` and `AR Suites KLJ Square – グルグラム`. A full
+unpublish and republish rehearsal then changed only KLJ; all dependencies remained
+published.
+
+The full code cutover was then rehearsed against a second disposable restore. KLJ
+was added to the ownership manifest and physically removed from the generated
+facts, paired detail source, Hotel listing source, paired listing copy and frontend
+SynXis configuration. Both detail locales returned 200 from Payload; the English
+and Japanese Hotel roots and Gurugram listings kept AIR, KLJ and Parklane in that
+order; search included KLJ; the curated homepages remained unchanged; and the
+sitemap contained both canonical KLJ routes. With KLJ unpublished and a fresh
+generated cache, both detail locales returned 404 and every listing, search,
+homepage and sitemap consumer omitted KLJ instead of restoring the deleted
+snapshot. Republish restored the single Property while all 38 dependencies remained
+unchanged.
+
+Local browser QA covered desktop and 390 px Japanese mobile layouts, all 14 manual
+hero slides, the separate four-image gallery, two-column mobile room grids, native
+dialog lightbox open and Escape close, exact related-card order, metadata and JSON-LD,
+zero horizontal overflow, and an automated WCAG 2 A/AA scan with zero violations.
+The complete 102-test suite, lint, strict typecheck, locale audit (150 messages and
+9,769 paired content values), 140-route audit and canonical Turbopack production
+build passed; the build generated all 286 static pages. A local restore cannot serve
+the 20 reused Blob objects from its filesystem, so only the 29 newly downloaded KLJ
+objects rendered locally. Those expected missing shared icons are recovery-boundary
+evidence, not hosted delivery evidence.
+
+At this stage, the evidence covered local recovery, cutover and idempotency only. It
+did not replace the fresh Preview backup, all-49 Blob delivery verification, hosted
+lifecycle, deployed cutover or final Preview QA recorded below.
+
+Known Production approval items remain: the public page markets the Sector 83
+property as a Manesar hotel; Japanese Production says 300 square feet for Studio and
+Premium Studio while English says 380, and both pair that value with 35 square
+metres; every structured room says one adult and lists both single and double beds;
+Kartomania has `Go Karting` where a distance is expected; the minibar, satellite TV,
+rain shower, restaurant, café, Japanese restaurant and bar, fitness, banquet,
+meeting, balcony, kitchenette, security, medical, travel-desk and Oasis 100-person
+claims need confirmation; all nine surrounding distances and all four testimonial
+quotes and attributions need approval. Durable rights and credits are required for
+all current public media candidates, particularly the ten digitactix-hosted hero
+assets, before Production use.
+
+## AR Suites KLJ Square Preview migration and cutover — 2026-08-24
+
+The staging database password was rotated before the hosted import. Both the
+branch-scoped and general Preview `DATABASE_URL` bindings plus `POSTGRES_URL`,
+`POSTGRES_PRISMA_URL`, `POSTGRES_URL_NON_POOLING` and `POSTGRES_PASSWORD` were
+updated without changing Production. The exact staging connection then reported
+all seven checked-in migrations as run. No credential value was committed.
+
+Before the first KLJ write, a mode-`0600` custom-format database archive was created
+at
+`/Users/akshay/Desktop/akshay-os-code/projects/.ahuja-private-backups/preview-pre-klj-content-20260824.dump`.
+Its SHA-256 is
+`2521c2d1e574a9a1c289758ed41f056511cf73b58e60729bd76ffade2f239c0a`,
+and its 471,641-byte catalog restored into an isolated PostgreSQL 17 database. The
+restore reproduced seven migrations, 142 Media, three Cities, 48 Amenities, 12
+FAQs, 21 Testimonials and four published Properties, with no KLJ record. The
+disposable database was deleted.
+
+The first hosted apply attempt stopped during the all-media download preflight after
+16 of 49 sources because a source connection closed. The importer made zero writes;
+the database remained at 142 Media, four Properties and no KLJ record. The retry
+completed from the exact reviewed one-slug source: 29 Media, two Amenities, five
+FAQs, four Testimonials and one draft Property were created; 20 Media, 26
+Amenities and the Gurugram City were reused without mutation. It verified all 49
+stored Media deliveries, both Property locales and zero anonymous published KLJ
+records. The immediate second run reported all 49 Media, 28 Amenities, one City,
+five FAQs, four Testimonials and the Property unchanged.
+
+The guarded publication traversed 38 dependencies, published KLJ plus its 11 new
+versioned records and retained 27 already-published dependencies. Staging totals
+became 171 Media, three Cities, 50 Amenities, 17 FAQs, 25 Testimonials and five
+published Properties. The latest KLJ version has 14 ordered heroes, four gallery
+images, three rooms with three images each, 28 ordered Amenities, five FAQs, four
+Testimonials, three related Properties, two locales and 49 distinct linked Media.
+The prior four Property import hashes remained unchanged.
+
+The first protected Preview deployment,
+`dpl_FVyDCPpkca2764eUMPpgsFLPey2a`, passed its 102 tests, paired locale and route
+audits, strict TypeScript check and production build. Hosted English and Japanese
+detail pages used Payload text and all 49 delivered Media; the exact root, Gurugram,
+search, homepage and related-card ordering matched the reviewed source. Both pages
+had one H1 and JSON-LD block, correct canonical metadata, no broken images or
+horizontal overflow, and the manual hero, separate gallery and lightbox controls
+worked. Local 390 px QA against the same staging data had already proved the
+two-column room grid, lightbox Escape behavior and zero automated WCAG 2 A/AA
+violations.
+
+Hosted unpublish correctly made both detail locales return 404 and removed KLJ from
+the English and Japanese root listings, Gurugram listings and search without
+restoring snapshot content. It exposed one cache defect: the special metadata
+`/sitemap.xml` route stayed cached even though the Property hook called
+`revalidatePath`. The smallest reliable fix makes the publication-aware sitemap a
+request-time metadata route and removes the ineffective sitemap invalidation entry.
+The focused regression test now asserts this route boundary.
+
+The fixed protected Preview deployment,
+`dpl_AfqWDpkFz6V879tQ25NoAWvoTE9M`, passed 103 tests, locale audit (150 messages and
+9,769 paired content values), the 140-route audit, strict TypeScript and a complete
+production build; its route table identifies `/sitemap.xml` as dynamic. A second
+hosted lifecycle rehearsal proved both detail locales at 404 while unpublished,
+zero KLJ property entries across all six EN/JA root, Gurugram and search consumers,
+and no KLJ Property `<loc>` in a fresh sitemap. Republish restored both 200 detail
+routes, every consumer and both canonical sitemap entries. The sitemap response
+reported `age: 0`, `cache-control: public, max-age=0, must-revalidate` and
+`x-vercel-cache: MISS`. Runtime logs recorded both EN/JA refresh sets and no errors.
+Final hosted EN/JA checks found 51 images, zero broken images, zero missing `alt`
+attributes, one H1, one JSON-LD block, correct locale/canonical metadata, zero
+duplicate IDs, zero visibly unnamed links or buttons and no horizontal overflow.
+
+The random lifecycle account remains the only staging administrator. Payload
+correctly refused to delete the final administrator, so the protected account is
+retained for the remaining migrations instead of leaving staging inaccessible. An
+approved owner account must replace it before routine editor use; only then may the
+migration account be deleted.
+
+A post-KLJ archive is not yet recorded. Version-matched PostgreSQL clients could not
+complete a new pooler session during the final recovery check; the hung read-only
+attempts were stopped and their zero-byte placeholders were deleted. The verified
+pre-KLJ archive remains the clean rollback boundary for this slice. A fresh logical
+archive and isolated restore are required before any batch staging of the remaining
+36 Properties. Until that archive exists, the exact corrected KLJ import source is
+retained privately at
+`/Users/akshay/Desktop/akshay-os-code/projects/.ahuja-private-backups/klj-import-source-20260824.tgz`.
+The mode-`0600`, 953,326-byte archive contains 435 entries and has SHA-256
+`990c9b5746b3e1c0c4fb79f0c44dd650a3f4bfaf0d285214498928e505369f45`.
+A diagnostic process listing also exposed the current staging-only
+database password. The operator accepted retaining that credential through the
+remaining migration; rotate it once after the Property migration is complete and
+before routine editor or Production work. These database archives still cannot
+independently restore Vercel Blob objects, so hosted Media replacement and deletion
+remain disabled.
+
+The final local verification reran all 103 tests, lint, strict typecheck, the paired
+locale audit and the route audit successfully under Node 24. A local production build
+compiled and typechecked, but static generation of the ten CMS-owned locale routes
+timed out on the same unavailable local-to-Supabase pooler session. It was stopped
+instead of spending two more retries. The exact protected Vercel build above remains
+the complete 285-page production-build proof for this tree.

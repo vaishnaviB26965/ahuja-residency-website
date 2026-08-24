@@ -59,11 +59,6 @@ export const propertyBookingConfigs = {
     hotelId: "96787",
     provider: "synxis",
   },
-  "ar-suites-klj-square": {
-    chainId: "34682",
-    hotelId: "96786",
-    provider: "synxis",
-  },
   "ar-suites-sohna-road": {
     hotelId: "41421",
     provider: "bookmystay",
