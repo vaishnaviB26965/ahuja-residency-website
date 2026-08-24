@@ -292,9 +292,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 35);
+  assert.equal(factSlugs.length, 34);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 6);
+  assert.equal(cmsOwnedProperties.length, 7);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -317,6 +317,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       slug: "ahuja-residency-sage",
     },
     {
+      propertyType: "hotel",
+      slug: "ahuja-residences-gcr",
+    },
+    {
       propertyType: "service-apartment",
       slug: "dlf-crest-sector-54-gurgaon",
     },
@@ -326,7 +330,7 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(
     snapshot.properties.filter(({ propertyType }) => propertyType === "hotel")
       .length,
-    11,
+    10,
   );
   assert.equal(
     snapshot.properties.filter(
@@ -337,10 +341,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(serviceApartments.length, 24);
   assert.equal(serviceApartments[0].slug, "mahindra-luminare");
   assert.equal(serviceApartments[0].sortOrder, 1);
-  assert.equal(hotels.length, 11);
+  assert.equal(hotels.length, 10);
   assert.deepEqual(
     hotels.map(({ sortOrder }) => sortOrder),
-    [2, 3, 6, 7, 8, 9, 10, 11, 13, 14, 15],
+    [2, 3, 6, 7, 8, 9, 10, 11, 14, 15],
   );
   assert.ok(!hotels.some(({ slug }) => ownedSlugs.includes(slug)));
   assert.ok(!serviceApartments.some(({ slug }) => ownedSlugs.includes(slug)));
@@ -393,5 +397,6 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     assert.ok(
       !Object.hasOwn(listings.hotels.listings, "ahuja-residency-sage"),
     );
+    assert.ok(!Object.hasOwn(listings.hotels.listings, "ahuja-residences-gcr"));
   }
 });

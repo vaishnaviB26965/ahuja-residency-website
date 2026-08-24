@@ -10,6 +10,7 @@ import {
   mapCmsImage,
   requireCmsRelationship,
 } from "./property-page-data.ts";
+import { isCmsOwnedProperty } from "./property-ownership.ts";
 
 export type OrderedPropertyListing = PropertyListing & {
   sortOrder: number;
@@ -89,16 +90,21 @@ export function resolveRelatedPropertyListings(
     );
   }
 
-  return relatedProperties.map(({ propertyType, slug }) => {
+  const resolved: RelatedPropertyListing[] = [];
+  for (const { propertyType, slug } of relatedProperties) {
     const listing = listingsByType
       .get(propertyType)
       ?.find((candidate) => candidate.slug === slug);
     if (!listing) {
+      if (isCmsOwnedProperty(slug, propertyType)) {
+        continue;
+      }
       throw new Error(
         `Related property listing is missing: ${propertyType}:${slug}`,
       );
     }
 
-    return { ...listing, propertyType };
-  });
+    resolved.push({ ...listing, propertyType });
+  }
+  return resolved;
 }

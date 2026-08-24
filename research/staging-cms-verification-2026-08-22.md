@@ -803,3 +803,121 @@ nearby distances; and complete a non-booking BookMyStay `41418` live-read check.
 Durable rights and credits are still required for the current Ahuja and digitactix
 media candidates. The database archive still cannot independently restore Vercel
 Blob objects, so hosted Media replacement and deletion remain disabled.
+
+## Ahuja Residences GCR Preview migration and cutover — 2026-08-24
+
+The owner directed that the current staging database password remain unchanged
+through the remaining Property migration and be rotated once at the end. No
+credential value is committed, and Production was not changed.
+
+Before the first GCR write, the private custom-format archive
+`preview-post-sage-publication-20260824.dump` was created under
+`/Users/akshay/Desktop/akshay-os-code/projects/.ahuja-private-backups/`. The
+521,335-byte mode-`0600` archive has SHA-256
+`68446e2b5162026178ed234f8bf528ec5cd4e2d0ec636583e46fd51abf907a43` and 888
+catalog entries. An isolated PostgreSQL 17 restore reproduced seven migrations,
+203 Media, three Cities, 52 Amenities, 17 FAQs, 25 Testimonials, six published
+Properties and one User. The disposable database was deleted.
+
+The live desktop page and dated media evidence were rechecked before import. The
+current GCR boundary is six ordered manual hero images plus a separate 13-image
+gallery; the reconstructed source had incorrectly treated those 13 gallery files as
+the hero. All 19 files were downloaded to private temporary storage and visually
+inspected. The corrected bilingual source uses the exact live role and order with
+scene-specific alternatives. GCR has 17 Hotel Amenities, no Rooms, FAQs,
+Testimonials or related cards, one Galleria Market distance, sort order 13 and the
+BookMyStay Property ID `41419`. Current-public facts and media remain Preview
+migration candidates, not Production rights or factual approval.
+
+Five Japanese shared-Amenity labels were normalized to the already-published
+canonical records without changing those dependencies. The first apply then stopped
+with zero writes because the 13 gallery files already used by SAGE had
+property-specific SAGE alt metadata. Those shared files were byte-compared against
+their existing Preview Blob objects and all matched. Only their bilingual alt
+metadata and provenance hashes were normalized to property-neutral scene
+descriptions; zero files were replaced and zero records were deleted. Exact evidence
+afterward is 13 Media, 26 locale rows and zero SAGE- or GCR-named alt rows.
+
+The corrected one-slug plan contained one Property, the existing Gurugram City, 17
+Amenities and 36 distinct Media. The guarded apply created ten Media, three
+Amenities and one draft Property while reusing 26 Media, 14 published Amenities and
+the City without mutation. It verified all 36 Blob deliveries, both locales and zero
+anonymous published GCR records. The immediate second run reported all 36 Media, 17
+Amenities, the City and the Property unchanged. Publication traversed 18
+dependencies, published only the three new Amenities plus GCR, and retained 15
+already-published records.
+
+Staging then contained 213 Media, three Cities, 55 Amenities, 17 FAQs, 25
+Testimonials, seven published Properties and one User. GCR is published at sort
+order 13 with six hero and 13 gallery relationships, both base and latest-version
+locale rows, BookMyStay `41419`, and no frontend fallback record. It was added to the
+ownership manifest and physically removed from the generated facts, paired detail
+source, Hotel listing row, paired listing copy and frontend booking configuration.
+The remaining snapshot contains 34 Properties, including ten Hotels, while the
+combined snapshot and CMS identities remain exactly 41 and disjoint.
+
+Local browser QA against the exact Preview database proved both detail locales,
+metadata, six-slide order, 13-image gallery order, desktop two-up gallery, dialog
+lightbox, 17 ordered Amenities, booking form, root and Gurugram order, search,
+homepage Blob listing image and both sitemap entries. The page reads Payload data;
+the deleted snapshot and booking configuration contain no GCR identity. Local Next
+image optimization cannot fetch the public Blob store through this machine's NAT64
+private-address guard, so hosted delivery is the visual image authority and no
+application bypass was added.
+
+Protected deployment `dpl_D9mZsLfj2SHC16VmnTynQokhA46z` completed all 107 tests,
+strict TypeScript, the paired locale audit (150 messages and 9,596 content values),
+the 140-route audit and its complete production build with 285 generated pages and
+a dynamic sitemap. After the operator opened the protected hostname once, hosted
+English and Japanese detail QA found one H1, one JSON-LD block, correct language,
+canonical and alternate metadata, 27 images with no failed request or missing `alt`,
+20 delivered Preview Blob images, no duplicate IDs, no horizontal overflow and no
+unlabelled visible control. The six-slide manual hero, separate 13-image gallery,
+dialog lightbox and exact bilingual content worked at the in-app browser's 589 px
+narrow viewport. English and Japanese Hotel roots, Gurugram archives, search and
+homepage carousels all rendered the GCR card in the retained order; the request-time
+sitemap retained both locale URLs.
+
+The hosted no-fallback rehearsal used a short-lived random administrator and the
+real Payload REST update path. A first attempt used Payload's draft-read query and
+therefore created a draft version without changing the published base record; it
+was rejected as an invalid unpublish proof, restored exactly and cleaned up. A
+second run genuinely unpublished the base record. During that hold, both detail
+locales returned 404 and browser checks proved that the English and Japanese Hotel
+roots, Gurugram archives, search and homepage omitted GCR; a protected request also
+proved the dynamic sitemap omitted it. The visual hold exceeded the harness's
+three-minute signal window by a few seconds, so its `finally` recovery republished
+GCR and deleted the temporary account. Both detail locales, all eight HTML consumers,
+both homepage carousel cards and the sitemap were then observed restored.
+
+Runtime-error review found an additional boundary that the aggregate-page checks did
+not cover: while GCR was unpublished, already-migrated detail pages whose related-card
+lists referenced GCR threw instead of omitting only that unavailable card. The local
+fix keeps missing snapshot relationships as hard errors, omits only a missing
+CMS-owned related card without fallback, and adds every CMS-owned detail route to
+the bounded publication revalidation set.
+
+Follow-up protected deployment `dpl_hjfMzQEiVQR4ddi1ZgoE3dH6KTZN` passed all 108
+tests, strict TypeScript, the paired locale and route audits, and a complete 285-page
+production build. Its final REST lifecycle checked 17 consumers in each state. While
+GCR was unpublished, both detail locales were revalidated 404s; both Hotel roots,
+both Gurugram archives, both search pages, both homepages and the dynamic sitemap
+returned 200 without GCR. AIR, KLJ, Noida and SAGE detail pages in both locales also
+remained revalidated 200s and omitted only the unavailable GCR related card. Republish
+restored both 200 detail pages and all 17 consumers with GCR present. The exact final
+record is published with its original listing title and 12 versions, the temporary
+administrator was deleted in cleanup, and Vercel reported no runtime-error group in
+the final ten-minute window. Local lint, strict TypeScript, the paired locale audit,
+the route audit and all 108 tests passed again under Node 24.
+
+After GCR publication, the private custom-format archive
+`preview-post-gcr-publication-20260824.dump` was created from the exact Preview
+application schema. The mode-`0600`, 529,421-byte archive has SHA-256
+`5d6c962a37f9ed80136e8c0b37e3b1ea319f212d9f07ce545ccc6e5cbc57cebe` and 903
+catalog entries. An isolated PostgreSQL 17 restore reproduced seven migrations,
+213 Media, three Cities, 55 Amenities, 17 FAQs, 25 Testimonials, seven published
+Properties and one User. The restored GCR record is published at sort order 13 with
+BookMyStay `41419` and three versions. The disposable restore cluster was stopped
+and deleted. As with the earlier database archives, this recovery point does not
+independently restore Vercel Blob objects, so hosted Media replacement and deletion
+remain disabled.

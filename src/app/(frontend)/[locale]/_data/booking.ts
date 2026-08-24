@@ -18,10 +18,6 @@ export type BookingSelection = {
 };
 
 export const propertyBookingConfigs = {
-  "ahuja-residences-gcr": {
-    hotelId: "41419",
-    provider: "bookmystay",
-  },
   "ahuja-residency-city-centre": {
     hotelId: "69869",
     provider: "bookmystay",

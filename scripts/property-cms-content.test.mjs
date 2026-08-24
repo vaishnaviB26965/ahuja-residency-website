@@ -396,6 +396,46 @@ test("maps SAGE's complete media, related-card, and BookMyStay contracts from Pa
   ]);
 });
 
+test("maps GCR's complete media and BookMyStay contract from Payload", () => {
+  const heroImages = Array.from({ length: 6 }, (_, index) =>
+    media(
+      1000 + index,
+      `/api/media/file/gcr-hero-${index + 1}.webp`,
+      `Hero ${index + 1}`,
+    ),
+  );
+  const galleryImages = Array.from({ length: 13 }, (_, index) =>
+    media(
+      1100 + index,
+      `/api/media/file/gcr-gallery-${index + 1}.webp`,
+      `Gallery ${index + 1}`,
+    ),
+  );
+  const result = mapCmsPropertyPageData(
+    property({
+      booking: {
+        mode: "booking",
+        provider: "bookmystay",
+        providerPropertyId: "41419",
+      },
+      galleryImages,
+      heroImages,
+      relatedProperties: [],
+      rooms: [],
+      slug: "ahuja-residences-gcr",
+    }),
+  );
+
+  assert.deepEqual(result.booking, {
+    hotelId: "41419",
+    provider: "bookmystay",
+  });
+  assert.equal(result.property.heroImages.length, 6);
+  assert.equal(result.property.galleryImages.length, 13);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.deepEqual(result.property.roomTypes, []);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -600,7 +640,7 @@ test("keeps AIR, KLJ, Sunder and Noida ordered after their snapshots are removed
   assert.equal(result[5].homepageImage, "noida-home.webp");
 });
 
-test("keeps SAGE between Cyber City 1 and GCR after its snapshot is removed", () => {
+test("keeps SAGE and GCR ordered after both snapshots are removed", () => {
   const result = mergePropertyListings(
     [
       {
@@ -612,10 +652,10 @@ test("keeps SAGE between Cyber City 1 and GCR after its snapshot is removed", ()
       },
       {
         city: "Gurugram",
-        image: "gcr.webp",
-        slug: "ahuja-residences-gcr",
-        sortOrder: 13,
-        title: "GCR",
+        image: "hays.webp",
+        slug: "hays-air-by-ahuja-residences",
+        sortOrder: 14,
+        title: "HAYs AIR",
       },
     ],
     [
@@ -626,8 +666,15 @@ test("keeps SAGE between Cyber City 1 and GCR after its snapshot is removed", ()
         sortOrder: 12,
         title: "SAGE",
       },
+      {
+        city: "Gurugram",
+        image: "gcr.webp",
+        slug: "ahuja-residences-gcr",
+        sortOrder: 13,
+        title: "GCR",
+      },
     ],
-    ["ahuja-residency-sage"],
+    ["ahuja-residency-sage", "ahuja-residences-gcr"],
   );
 
   assert.deepEqual(
@@ -636,6 +683,7 @@ test("keeps SAGE between Cyber City 1 and GCR after its snapshot is removed", ()
       "ahuja-residency-cyber-city-1",
       "ahuja-residency-sage",
       "ahuja-residences-gcr",
+      "hays-air-by-ahuja-residences",
     ],
   );
 });
@@ -679,7 +727,7 @@ test("resolves related cards from the canonical listing sources in editorial ord
   );
 });
 
-test("rejects duplicate or missing related property identities", () => {
+test("rejects duplicate or missing snapshot related property identities", () => {
   const listings = new Map([
     [
       "hotel",
@@ -708,6 +756,26 @@ test("rejects duplicate or missing related property identities", () => {
   );
 });
 
+test("omits an unpublished CMS-owned related property without snapshot fallback", () => {
+  const listings = new Map([
+    [
+      "hotel",
+      [{ city: "Delhi", image: "a.webp", slug: "hotel-a", title: "A" }],
+    ],
+  ]);
+
+  assert.deepEqual(
+    resolveRelatedPropertyListings(
+      [
+        { propertyType: "hotel", slug: "hotel-a" },
+        { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+      ],
+      listings,
+    ).map(({ slug }) => slug),
+    ["hotel-a"],
+  );
+});
+
 test("does not revalidate public pages for draft-only Property saves", () => {
   assert.deepEqual(
     getPropertyRevalidationPaths(
@@ -719,27 +787,22 @@ test("does not revalidate public pages for draft-only Property saves", () => {
 });
 
 test("revalidates both locales and shared pages for a published Property", () => {
-  assert.deepEqual(
-    getPropertyRevalidationPaths(property({ _status: "published" })),
-    [
-      "/en/hotels/pilot-property",
-      "/en/hotels",
-      "/en/hotels/delhi",
-      "/en/hotels/gurugram",
-      "/en/hotels/noida",
-      "/en/hotels/pune",
-      "/en/blogs/search-listing",
-      "/en",
-      "/ja/hotels/pilot-property",
-      "/ja/hotels",
-      "/ja/hotels/delhi",
-      "/ja/hotels/gurugram",
-      "/ja/hotels/noida",
-      "/ja/hotels/pune",
-      "/ja/blogs/search-listing",
-      "/ja",
-    ],
+  const paths = getPropertyRevalidationPaths(
+    property({ _status: "published" }),
   );
+
+  assert.ok(paths.includes("/en/hotels/pilot-property"));
+  assert.ok(paths.includes("/ja/hotels/pilot-property"));
+  assert.ok(paths.includes("/en/hotels"));
+  assert.ok(paths.includes("/ja/hotels/gurugram"));
+  assert.ok(paths.includes("/en/blogs/search-listing"));
+  assert.ok(paths.includes("/ja"));
+  assert.ok(paths.includes("/en/hotels/ahuja-residency-sage"));
+  assert.ok(paths.includes("/ja/hotels/ahuja-residences-gcr"));
+  assert.ok(
+    paths.includes("/en/service-apartments/dlf-crest-sector-54-gurgaon"),
+  );
+  assert.equal(new Set(paths).size, paths.length);
 });
 
 test("revalidates the previous published paths when a Property is unpublished", () => {
@@ -764,7 +827,6 @@ test("revalidates old and new paths after a published route change", () => {
     property({ _status: "published", slug: "old-route" }),
   );
 
-  assert.equal(paths.length, 30);
   assert.equal(new Set(paths).size, paths.length);
   assert.ok(paths.includes("/en/service-apartments/new-route"));
   assert.ok(paths.includes("/ja/service-apartments/ahmedabad"));

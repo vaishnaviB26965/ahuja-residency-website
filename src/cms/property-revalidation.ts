@@ -34,6 +34,16 @@ function addPropertyPaths(
   }
 }
 
+function addOwnedPropertyDetailPaths(paths: Set<string>) {
+  for (const property of cmsOwnedProperties) {
+    const directory =
+      property.propertyType === "hotel" ? "hotels" : "service-apartments";
+    for (const locale of publicLocales) {
+      paths.add(`/${locale}/${directory}/${property.slug}`);
+    }
+  }
+}
+
 export function getPropertyRevalidationPaths(
   document: RevalidatableProperty,
   previousDocument?: RevalidatableProperty,
@@ -46,6 +56,16 @@ export function getPropertyRevalidationPaths(
 
   if (previousDocument?._status === "published") {
     addPropertyPaths(paths, previousDocument);
+  }
+
+  if (
+    document._status === "published" ||
+    previousDocument?._status === "published"
+  ) {
+    // Related-property cards are resolved from the published listing set. Refresh
+    // every owned detail route so an unpublish omits that card instead of serving a
+    // stale relationship or failing the referring page.
+    addOwnedPropertyDetailPaths(paths);
   }
 
   return [...paths];
