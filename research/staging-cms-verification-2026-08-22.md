@@ -432,3 +432,100 @@ Amenities, eight FAQs, nine Testimonials and all three Properties published,
 including Noida. The disposable restore database was deleted. These database copies
 do not independently restore Blob objects, so hosted Media replacement and deletion
 remain disabled.
+
+## AIR by Ahuja Residences Preview cutover — 2026-08-24
+
+The owner approved the current public AIR content and media candidates for this
+incremental Preview migration only. This does not approve Production rights,
+credits, testimonial use or the unresolved factual claims below.
+
+The dated source snapshot had confused two independent media systems: it stored four
+March gallery images as the complete hero set and exposed no gallery. A fresh
+read-only production audit found 13 ordered manual banner slides, a separate
+four-image manual gallery, and three room types with three lightbox images each. All
+26 Property photographs were downloaded and visually reviewed. English and Japanese
+scene-specific alt text replaced filename-like room labels. The shared Property
+template now keeps the hero manual, renders the secondary gallery one-up below 960 px
+and two-up from 960 px, and renders room images two-up on mobile and three-up from
+640 px. Both galleries use the same keyboard-accessible native dialog lightbox. AIR's
+production related-card order is AR Suites Sohna Road, HAYs AIR and Ahuja Residences
+GCR; AIR remains intentionally absent from the curated homepage list.
+
+AIR overlapped 23 already-published Amenities. Six Japanese labels differed despite
+matching stable keys, categories and icon identities, so the AIR source was
+normalized to the already-published canonical Japanese copy before import. The
+shared records were then reused without creating drafts or changing DLF Crest,
+Sunder Nagar or Noida. The corrected one-slug plan contained one Property, one City,
+31 Amenities, four FAQs, 12 Testimonials and 54 unique Media. Its role graph covers
+13 heroes, four gallery images, nine room images, 31 Amenity icons, and listing and
+SEO images; repeated source URLs are deduplicated.
+
+Before the first AIR write, the public schema was captured outside the repository as
+`preview-pre-air-content-20260823.dump` at 430,080 bytes with mode `0600` and
+SHA-256 `f8ce3cfa134934b9fb96fb446060cd7c3d816b1715c6749b185445dd3eed4c71`.
+PostgreSQL 17 listed 888 archive entries. An isolated restore reproduced seven
+migrations, 107 Media, three Cities, 40 Amenities, eight FAQs, nine Testimonials and
+the three prior Properties published, with no AIR record.
+
+The guarded Preview import reused 19 existing Media, 23 Amenities and the Gurugram
+City; it created 35 Media, eight Amenities, four FAQs, 12 Testimonials and one AIR
+draft. It performed no updates. All 54 public Blob originals returned image content,
+both locales were present, and anonymous Property reads returned zero while AIR was
+draft. An immediate second run reported all 54 Media, 31 Amenities, the City, four
+FAQs, 12 Testimonials and the Property unchanged, with zero creates or updates.
+Direct relationship checks found 13 heroes, four gallery images, 22 hotel Amenities,
+nine room Amenities, three rooms with three images each, four FAQs, 12 Testimonials,
+three nearby groups with 12 places, and three related cards. The booking contract is
+Sabre SynXis Hotel `96784`, Chain `34682`.
+
+First publication promoted AIR plus 24 new dependencies and reused 24 already-
+published dependencies. The verified English name is `AIR By Ahuja Residences –
+Gurugram`; the Japanese name is `AIR by Ahuja Residences – グルグラム`. A complete
+unpublish and republish rehearsal then changed only AIR, leaving all 48 dependencies
+published. Preview now holds 142 Media, three Cities, 48 Amenities, 12 FAQs, 21
+Testimonials and four published Properties. Hashes for the DLF Crest, Sunder Nagar
+and Noida Property base and version rows remained unchanged across the import.
+
+After publication, AIR's shared facts, paired detail copy, localized listing copy,
+hotel listing row and frontend booking configuration were physically deleted. The
+ownership manifest now contains DLF Crest, Sunder Nagar, Noida and AIR only, leaving
+37 snapshot-owned Properties. AIR's text, media relationships, listing sort order
+zero and SynXis configuration now come from Payload. English and Japanese root and
+Gurugram Hotel listings keep AIR first; search contains AIR; the curated homepages
+remain unchanged; and both sitemap locales contain the canonical AIR route.
+
+The post-cutover lifecycle used a fresh generated cache while AIR was unpublished.
+Both detail locales returned 404. English and Japanese Hotel roots, Gurugram
+listing, search, homepage and sitemap stayed 200 and contained no AIR identity; no
+deleted snapshot content returned. Republish restored the single Property while all
+48 dependencies remained unchanged. Browser QA against the exact Preview database
+and Blob store found zero broken images, correct desktop and 390 px layouts, no
+horizontal overflow, a working Japanese lightbox and Escape close, and the audited
+related-card order. A restored database paired with a local filesystem cannot serve
+reused hosted Media by itself; the exact Preview Blob adapter was therefore used for
+the final media check.
+
+The final 101-test suite, lint, strict typecheck, locale audit (150 messages and
+9,912 paired content values), 140-route audit and clean production build all passed
+against Preview. The build generated all 286 static pages and included both AIR
+detail locales from Payload.
+
+The final post-publication public-schema copy,
+`preview-post-air-publication-20260824.dump`, was captured outside the repository at
+471,641 bytes with mode `0600` and SHA-256
+`f2c44a46a4c1da8617ad40fdb9b10ad69e4c72d9bccefcc23c7329e87bf035b4`.
+PostgreSQL 17 listed 888 archive entries. A clean isolated restore reproduced seven
+migrations, 142 Media, three Cities, 48 Amenities, 12 FAQs, 21 Testimonials and four
+published Properties, including AIR. These database copies still do not independently
+restore Blob objects, so hosted Media replacement and deletion remain disabled. The
+three disposable AIR rehearsal databases were deleted after verification.
+
+Known Production approval items remain: AQI Index has no value; Green Building and
+sustainability claims are unsupported; Deluxe is structured as 255 square feet but
+body copy says 253; all structured rooms say one adult and list both single and
+double beds while the body says queen or king; airport distance differs between body
+and nearby copy; air purifiers, blackout curtains, smart TVs, soundproofing,
+balconies, views, Alexa, touch panels, dining, rooftop, banquet and meeting claims
+need confirmation; two nearby distances are missing; and all 12 testimonial quotes
+and attributions require public-use approval. Durable rights and credits are also
+required for the current Ahuja and digitactix media candidates.

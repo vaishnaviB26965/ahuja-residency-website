@@ -2,10 +2,8 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { PropertyImage } from "../../_data/propertyContent";
-
-const slideDurationMilliseconds = 7_000;
 
 export function PropertyHero({
   images,
@@ -18,33 +16,7 @@ export function PropertyHero({
 }) {
   const t = useTranslations("propertyTemplate");
   const [activeSlide, setActiveSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(false);
   const hasSlideshow = images.length > 1;
-  const playing = hasSlideshow && !paused && !reduceMotion;
-
-  useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotionPreference = () => setReduceMotion(motionQuery.matches);
-
-    updateMotionPreference();
-    motionQuery.addEventListener("change", updateMotionPreference);
-
-    return () =>
-      motionQuery.removeEventListener("change", updateMotionPreference);
-  }, []);
-
-  useEffect(() => {
-    if (!playing) {
-      return;
-    }
-
-    const interval = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % images.length);
-    }, slideDurationMilliseconds);
-
-    return () => window.clearInterval(interval);
-  }, [images.length, playing]);
 
   const image = images[activeSlide];
   const imageAlt = image
@@ -92,20 +64,6 @@ export function PropertyHero({
             }
           >
             <ArrowIcon direction="left" />
-          </SlideButton>
-          <SlideButton
-            label={playing ? t("pauseSlideshow") : t("playSlideshow")}
-            onClick={() => {
-              if (reduceMotion) {
-                setReduceMotion(false);
-                setPaused(false);
-                return;
-              }
-
-              setPaused((current) => !current);
-            }}
-          >
-            {playing ? <PauseIcon /> : <PlayIcon />}
           </SlideButton>
           <SlideButton
             label={t("nextImage")}
@@ -171,22 +129,6 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
         strokeLinejoin="round"
         strokeWidth="1.5"
       />
-    </svg>
-  );
-}
-
-function PauseIcon() {
-  return (
-    <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 16 16">
-      <path d="M4 3h3v10H4zm5 0h3v10H9z" fill="currentColor" />
-    </svg>
-  );
-}
-
-function PlayIcon() {
-  return (
-    <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 16 16">
-      <path d="m4 2 9 6-9 6z" fill="currentColor" />
     </svg>
   );
 }

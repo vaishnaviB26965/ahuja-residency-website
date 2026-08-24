@@ -87,10 +87,11 @@ content ownership, and booking-provider cooperation are confirmed.
 **Current reconstruction cleanup ledger**
 
 - [ ] Complete the incremental Property cutover defined in decision 0003.
-  DLF Crest, Sunder Nagar and Ahuja Residency Noida are published in English and
-  Japanese against the exact Preview backend, their frontend runtime records are
-  deleted, and the ownership manifest contains exactly those three Properties. The
-  other 38 Properties remain snapshot-owned. Current-public media and reconstructed
+  DLF Crest, Sunder Nagar, Ahuja Residency Noida and AIR by Ahuja Residences are
+  published in English and Japanese against the exact Preview backend, their
+  frontend runtime records are deleted, and the ownership manifest contains exactly
+  those four Properties. The other 37 Properties remain snapshot-owned.
+  Current-public media and reconstructed
   facts are approved for this Preview migration only; Production still requires
   explicit rights, credit and fact decisions. The 56 unreferenced Blob artifacts from
   the corrected DLF attempt still need separately approved cleanup.
@@ -110,12 +111,16 @@ content ownership, and booking-provider cooperation are confirmed.
   and all remaining Property snapshot infrastructure.
   The branch still needs deployment to protected Preview plus hosted visual, cache
   and runtime-log checks. Create the approved staging owner and prove the browser
-  Media boundary before editor review. Complete a manual narrow-viewport pass there;
-  the in-app browser does not expose a 390 px viewport harness. Before Production,
+  Media boundary before editor review. AIR passed automated 390 px English and
+  Japanese local checks against the exact Preview database and Blob store; repeat
+  the narrow-viewport pass on the hosted deployment. Before Production,
   prove independent Blob recovery and approve each migrated Property's content and
   media for that environment. Exact dated import, backup, lifecycle and QA evidence
   is recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
+  Rotate the Preview database password before the next remote operation because it
+  appeared in local terminal output during backup-process inspection, then refresh
+  the approved Preview environment without committing the replacement value.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
@@ -222,7 +227,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining 38-property reconstruction snapshot in
+- [ ] Replace the remaining 37-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies
@@ -230,7 +235,7 @@ content ownership, and booking-provider cooperation are confirmed.
   approved media masters and alt text; then prove that all 41 local detail URLs still
   render from the CMS. Restore the 23 currently blank surrounding-location
   descriptions, reconcile the role of KLJ Square's Revolution Slider layers versus
-  its `.ap-slideshow` gallery media, and add an accessible native room-photo
+  its `.ap-slideshow` gallery media, and preserve the accessible native room-photo
   lightbox rather than porting the production slider plugins. Match the visible
   production booking and enquiry field layout and responsive states. The 16 audited
   hotel handoffs now redirect in the same tab to their property-specific BookMyStay

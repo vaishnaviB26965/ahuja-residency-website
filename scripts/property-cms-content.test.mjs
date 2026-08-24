@@ -212,6 +212,64 @@ test("maps Noida's BookMyStay contract from Payload", () => {
   });
 });
 
+test("maps AIR's complete media, related-card, and SynXis contracts from Payload", () => {
+  const base = property();
+  const heroImages = Array.from({ length: 13 }, (_, index) =>
+    media(100 + index, `/api/media/file/air-hero-${index + 1}.webp`, `Hero ${index + 1}`),
+  );
+  const galleryImages = Array.from({ length: 4 }, (_, index) =>
+    media(200 + index, `/api/media/file/air-gallery-${index + 1}.webp`, `Gallery ${index + 1}`),
+  );
+  const rooms = Array.from({ length: 3 }, (_, roomIndex) => ({
+    ...base.rooms[0],
+    images: Array.from({ length: 3 }, (_, imageIndex) =>
+      media(
+        300 + roomIndex * 3 + imageIndex,
+        `/api/media/file/air-room-${roomIndex + 1}-${imageIndex + 1}.webp`,
+        `Room ${roomIndex + 1} image ${imageIndex + 1}`,
+      ),
+    ),
+    key: `air-room-${roomIndex + 1}`,
+    name: `AIR room ${roomIndex + 1}`,
+  }));
+  const result = mapCmsPropertyPageData(
+    property({
+      booking: {
+        mode: "booking",
+        provider: "synxis",
+        providerChainId: "34682",
+        providerPropertyId: "96784",
+      },
+      galleryImages,
+      heroImages,
+      relatedProperties: [
+        { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+        { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+        { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+      ],
+      rooms,
+      slug: "air-by-ahuja-residences",
+    }),
+  );
+
+  assert.deepEqual(result.booking, {
+    chainId: "34682",
+    hotelId: "96784",
+    provider: "synxis",
+  });
+  assert.equal(result.property.heroImages.length, 13);
+  assert.equal(result.property.galleryImages.length, 4);
+  assert.deepEqual(
+    result.property.roomTypes.map(({ images }) => images.length),
+    [3, 3, 3],
+  );
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -343,16 +401,9 @@ test("keeps DLF first after its snapshot listing is physically removed", () => {
   );
 });
 
-test("keeps Sunder fifth and Noida sixth after both snapshots are removed", () => {
+test("keeps AIR first, Sunder fifth and Noida sixth after their snapshots are removed", () => {
   const result = mergePropertyListings(
     [
-      {
-        city: "Gurugram",
-        image: "air.webp",
-        slug: "air-by-ahuja-residences",
-        sortOrder: 0,
-        title: "AIR",
-      },
       {
         city: "Gurugram",
         image: "klj.webp",
@@ -377,6 +428,13 @@ test("keeps Sunder fifth and Noida sixth after both snapshots are removed", () =
     ],
     [
       {
+        city: "Gurugram",
+        image: "air.webp",
+        slug: "air-by-ahuja-residences",
+        sortOrder: 0,
+        title: "AIR",
+      },
+      {
         city: "Delhi",
         homepageImage: "sunder-home.webp",
         image: "sunder-listing.webp",
@@ -393,7 +451,11 @@ test("keeps Sunder fifth and Noida sixth after both snapshots are removed", () =
         title: "Noida",
       },
     ],
-    ["ahuja-residency-sunder-nagar", "ahuja-residency-noida"],
+    [
+      "air-by-ahuja-residences",
+      "ahuja-residency-sunder-nagar",
+      "ahuja-residency-noida",
+    ],
   );
 
   assert.deepEqual(

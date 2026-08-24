@@ -23,6 +23,7 @@ import {
   PropertySupplementaryContent,
 } from "./property/PropertyDetailContent";
 import { PropertyHero } from "./property/PropertyHero";
+import { PropertyGallery } from "./property/PropertyImageGallery";
 import { PropertyRelatedProperties } from "./property/PropertyRelatedProperties";
 import { StructuredData } from "./StructuredData";
 
@@ -196,6 +197,15 @@ export async function PropertyPage({
 
         <div className="bg-page px-5 py-10 sm:px-10">
           <div className="mx-auto max-w-[1360px]">
+            {property.galleryImages.length > 0 ? (
+              <div className="mb-10 overflow-hidden">
+                <PropertyGallery
+                  images={property.galleryImages}
+                  title={property.name}
+                />
+              </div>
+            ) : null}
+
             <div className="flex min-h-[60px] flex-col items-start justify-between gap-5 sm:flex-row sm:items-center sm:gap-8">
               <h1 className="font-display text-brand max-w-5xl text-3xl leading-[1.1] font-bold sm:text-[2.5rem]">
                 {property.name}
@@ -220,17 +230,6 @@ export async function PropertyPage({
                 </a>
               ) : null}
             </div>
-
-            {property.galleryImages.length > 0 ? (
-              <div className="mt-10 overflow-hidden">
-                <PropertyHero
-                  images={property.galleryImages}
-                  key={`${property.slug}-gallery`}
-                  priority={false}
-                  title={property.name}
-                />
-              </div>
-            ) : null}
 
             <div className="mt-10 grid gap-12 xl:grid-cols-[minmax(0,2.1fr)_360px] xl:items-start xl:gap-10 xl:pr-10">
               <div>

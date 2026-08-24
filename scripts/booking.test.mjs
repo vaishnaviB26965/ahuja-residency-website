@@ -15,7 +15,7 @@ const selection = {
   rooms: 3,
 };
 
-test("keeps the audited provider configuration for the 14 snapshot-owned hotels", () => {
+test("keeps the audited provider configuration for the 13 snapshot-owned hotels", () => {
   assert.deepEqual(propertyBookingConfigs, {
     "ahuja-residences-gcr": {
       hotelId: "41419",
@@ -49,11 +49,6 @@ test("keeps the audited provider configuration for the 14 snapshot-owned hotels"
       hotelId: "41418",
       provider: "bookmystay",
     },
-    "air-by-ahuja-residences": {
-      chainId: "34682",
-      hotelId: "96784",
-      provider: "synxis",
-    },
     "ar-suites-fontana-bay": {
       hotelId: "41411",
       provider: "bookmystay",
@@ -79,6 +74,7 @@ test("keeps the audited provider configuration for the 14 snapshot-owned hotels"
   });
   assert.equal(getPropertyBookingConfig("ahuja-residency-sunder-nagar"), null);
   assert.equal(getPropertyBookingConfig("ahuja-residency-noida"), null);
+  assert.equal(getPropertyBookingConfig("air-by-ahuja-residences"), null);
   assert.equal(getPropertyBookingConfig("service-apartment"), null);
   assert.equal(getPropertyBookingConfig("__proto__"), null);
 });
@@ -135,11 +131,11 @@ test("forwards only audited tracking parameters in WordPress order", () => {
 });
 
 test("builds the production SynXis first-hop redirect", () => {
-  const booking = getPropertyBookingConfig("air-by-ahuja-residences");
+  const booking = getPropertyBookingConfig("ar-suites-klj-square");
 
   assert.equal(
     buildBookingUrl(booking, selection),
-    "https://be.synxis.com/?Hotel=96784&Chain=34682&arrive=08%2F25%2F2026&depart=08%2F28%2F2026&adult=2&child=1&rooms=2&locale=en-US&utm_source=AhujaResidences",
+    "https://be.synxis.com/?Hotel=96786&Chain=34682&arrive=08%2F25%2F2026&depart=08%2F28%2F2026&adult=2&child=1&rooms=2&locale=en-US&utm_source=AhujaResidences",
   );
   assert.equal(
     buildBookingUrl(
@@ -147,7 +143,7 @@ test("builds the production SynXis first-hop redirect", () => {
       { ...selection, rooms: 1 },
       new URLSearchParams({ gclid: "gX" }),
     ),
-    "https://be.synxis.com/?Hotel=96784&Chain=34682&arrive=08%2F25%2F2026&depart=08%2F28%2F2026&adult=2&child=1&rooms=1&locale=en-US&gclid=gX",
+    "https://be.synxis.com/?Hotel=96786&Chain=34682&arrive=08%2F25%2F2026&depart=08%2F28%2F2026&adult=2&child=1&rooms=1&locale=en-US&gclid=gX",
   );
 });
 

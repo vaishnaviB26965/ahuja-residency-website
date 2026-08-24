@@ -3,12 +3,9 @@ import { getTranslations } from "next-intl/server";
 import type {
   PropertyContent,
   PropertyDetailBlock,
-  PropertyImage,
 } from "../../_data/propertyContent";
+import { PropertyImageGrid } from "./PropertyImageGallery";
 import { PropertyTestimonials } from "./PropertyTestimonials";
-
-const fileLikeImageAltPattern =
-  /\.(jpe?g|png|webp|svg)$|^(dsc|img|copy of|\d)[-_\s\d]/i;
 
 export async function PropertyDetailContent({
   property,
@@ -46,7 +43,7 @@ export async function PropertyDetailContent({
                   </ul>
                 ) : null}
                 {room.images.length > 0 ? (
-                  <ImageRow
+                  <PropertyImageGrid
                     fallbackAlts={room.images.map((_, imageIndex) =>
                       t("contentImageAlt", {
                         index: imageIndex + 1,
@@ -54,6 +51,7 @@ export async function PropertyDetailContent({
                       }),
                     )}
                     images={room.images}
+                    title={`${property.name} ${room.name}`}
                   />
                 ) : null}
               </article>
@@ -249,33 +247,6 @@ export function PropertySection({
   );
 }
 
-function ImageRow({
-  fallbackAlts,
-  images,
-}: {
-  fallbackAlts: string[];
-  images: PropertyImage[];
-}) {
-  return (
-    <div className="mt-7 grid gap-3 sm:grid-cols-3">
-      {images.map((image, imageIndex) => (
-        <div
-          className="relative aspect-[4/3] overflow-hidden bg-[#e7e9e5]"
-          key={`${image.url}-${imageIndex}`}
-        >
-          <Image
-            alt={getImageAlt(image.alt, fallbackAlts[imageIndex] ?? "")}
-            className="object-cover"
-            fill
-            sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, calc(100vw - 40px)"
-            src={image.url}
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function PropertyDetails({ blocks }: { blocks: PropertyDetailBlock[] }) {
   return (
     <div className="text-muted space-y-5 text-base leading-7 font-medium">
@@ -325,12 +296,4 @@ function PropertyDetails({ blocks }: { blocks: PropertyDetailBlock[] }) {
       })}
     </div>
   );
-}
-
-function getImageAlt(sourceAlt: string, fallback: string) {
-  const normalized = sourceAlt.trim();
-
-  return !normalized || fileLikeImageAltPattern.test(normalized)
-    ? fallback
-    : normalized;
 }

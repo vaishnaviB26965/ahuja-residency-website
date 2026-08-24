@@ -50,11 +50,6 @@ export const propertyBookingConfigs = {
     hotelId: "41418",
     provider: "bookmystay",
   },
-  "air-by-ahuja-residences": {
-    chainId: "34682",
-    hotelId: "96784",
-    provider: "synxis",
-  },
   "ar-suites-fontana-bay": {
     hotelId: "41411",
     provider: "bookmystay",
