@@ -264,17 +264,27 @@ This changes delivery order, not the accepted model boundaries or publishing gat
 
 On 2026-08-23 DLF Crest became the first Preview-backed ownership slice. Its published
 Payload record is the only source for that slug, while Properties not yet claimed by
-the ownership manifest stay snapshot-owned. The one-time hosted importer was retired
-after the DLF source record was removed. This validates the incremental boundary
-without approving the candidate media or reconstructed facts for Production.
+the ownership manifest stay snapshot-owned. The guarded importer remains limited to
+one explicitly selected Property and the exact approved Preview database and Blob
+store; Production, bulk apply, replacement, deletion and automatic publication stay
+disabled. This validates the incremental boundary without approving candidate media
+or reconstructed facts for Production. Sunder Nagar and Ahuja Residency Noida then
+passed the same import, publication, no-fallback and source-removal boundary.
 
-DLF's three related-property selections are stable type-and-slug identities stored on
-the Property, not self-referential Payload relationships. During the incremental
-cutover, their cards resolve through the canonical merged listing source, so editors
-can preserve the public order without creating incomplete duplicate Property records.
-The identity remains valid when a destination later changes from snapshot ownership
-to Payload ownership, and the temporary merged resolver is removed with the final
-Property snapshot.
+DLF and Noida's related-property selections are stable type-and-slug identities
+stored on the Property, not self-referential Payload relationships. During the
+incremental cutover, their cards resolve through the canonical merged listing source,
+so editors can preserve the public order without creating incomplete duplicate
+Property records. The identity remains valid when a destination later changes from
+snapshot ownership to Payload ownership, and the temporary merged resolver is removed
+with the final Property snapshot.
+
+Shared City and Amenity dependencies retain stable import identities. Before any
+hosted write, the importer now requires an existing dependency's source hash to match
+the selected Property's normalized source, either finalized or as its exact pending
+resume marker. A mismatch is a hard preflight conflict, preventing a later Property
+from silently drafting or publishing copy changes into an already-live shared
+dependency.
 
 ## Validation still required
 

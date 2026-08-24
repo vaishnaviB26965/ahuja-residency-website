@@ -283,13 +283,17 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 39);
+  assert.equal(factSlugs.length, 38);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 2);
+  assert.equal(cmsOwnedProperties.length, 3);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
       slug: "ahuja-residency-sunder-nagar",
+    },
+    {
+      propertyType: "hotel",
+      slug: "ahuja-residency-noida",
     },
     {
       propertyType: "service-apartment",
@@ -301,7 +305,7 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(
     snapshot.properties.filter(({ propertyType }) => propertyType === "hotel")
       .length,
-    15,
+    14,
   );
   assert.equal(
     snapshot.properties.filter(
@@ -312,14 +316,15 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(serviceApartments.length, 24);
   assert.equal(serviceApartments[0].slug, "mahindra-luminare");
   assert.equal(serviceApartments[0].sortOrder, 1);
-  assert.equal(hotels.length, 15);
+  assert.equal(hotels.length, 14);
   assert.deepEqual(
     hotels.map(({ sortOrder }) => sortOrder),
-    [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
   );
   assert.ok(!hotels.some(({ slug }) => ownedSlugs.includes(slug)));
   assert.ok(!serviceApartments.some(({ slug }) => ownedSlugs.includes(slug)));
   assert.ok(!Object.hasOwn(propertyHomepageImages, "ahuja-residency-sunder-nagar"));
+  assert.ok(!Object.hasOwn(propertyHomepageImages, "ahuja-residency-noida"));
 
   for (const [locale, properties] of Object.entries(localized)) {
     assert.deepEqual(
@@ -354,6 +359,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
         listings.hotels.listings,
         "ahuja-residency-sunder-nagar",
       ),
+    );
+    assert.ok(
+      !Object.hasOwn(listings.hotels.listings, "ahuja-residency-noida"),
     );
   }
 });

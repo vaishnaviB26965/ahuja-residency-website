@@ -77,7 +77,7 @@ export function localizeProperty(
     mapEmbedUrl: property.mapEmbedUrl,
     name: content.name,
     propertyType: property.propertyType,
-    relatedProperties: [],
+    relatedProperties: property.relatedProperties ?? [],
     roomTypes: mergeItems(
       property.roomTypes,
       content.roomTypes,

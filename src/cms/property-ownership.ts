@@ -12,6 +12,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     slug: "ahuja-residency-sunder-nagar",
   },
   {
+    propertyType: "hotel",
+    slug: "ahuja-residency-noida",
+  },
+  {
     propertyType: "service-apartment",
     slug: "dlf-crest-sector-54-gurgaon",
   },

@@ -9,9 +9,11 @@ const slideDurationMilliseconds = 7_000;
 
 export function PropertyHero({
   images,
+  priority = true,
   title,
 }: {
   images: PropertyImage[];
+  priority?: boolean;
   title: string;
 }) {
   const t = useTranslations("propertyTemplate");
@@ -68,7 +70,7 @@ export function PropertyHero({
           className="property-hero-image object-cover"
           fill
           key={image.url}
-          priority
+          priority={priority}
           sizes="100vw"
           src={image.url}
         />

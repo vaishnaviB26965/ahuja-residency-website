@@ -160,6 +160,7 @@ export async function PropertyPage({
     notFound();
   }
   const { booking, property } = data;
+  const supplementaryAlongsideAction = property.floorPlans.length === 0;
 
   const [messages, t, navigationT, relatedListings] = await Promise.all([
     getMessages({ locale }),
@@ -220,16 +221,39 @@ export async function PropertyPage({
               ) : null}
             </div>
 
+            {property.galleryImages.length > 0 ? (
+              <div className="mt-10 overflow-hidden">
+                <PropertyHero
+                  images={property.galleryImages}
+                  key={`${property.slug}-gallery`}
+                  priority={false}
+                  title={property.name}
+                />
+              </div>
+            ) : null}
+
             <div className="mt-10 grid gap-12 xl:grid-cols-[minmax(0,2.1fr)_360px] xl:items-start xl:gap-10 xl:pr-10">
-              <PropertyDetailContent property={property} />
+              <div>
+                <PropertyDetailContent property={property} />
+                {supplementaryAlongsideAction ? (
+                  <PropertySupplementaryContent property={property} />
+                ) : null}
+              </div>
               <PropertyActionCard
                 booking={booking}
                 propertyName={property.name}
                 propertyType={property.propertyType}
               />
             </div>
-            <PropertyRelatedProperties listings={relatedListings} />
-            <PropertySupplementaryContent property={property} />
+            {!supplementaryAlongsideAction ? (
+              <PropertyRelatedProperties listings={relatedListings} />
+            ) : null}
+            {!supplementaryAlongsideAction ? (
+              <PropertySupplementaryContent property={property} />
+            ) : null}
+            {supplementaryAlongsideAction ? (
+              <PropertyRelatedProperties listings={relatedListings} />
+            ) : null}
           </div>
         </div>
       </main>

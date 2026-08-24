@@ -87,13 +87,13 @@ content ownership, and booking-provider cooperation are confirmed.
 **Current reconstruction cleanup ledger**
 
 - [ ] Complete the incremental Property cutover defined in decision 0003.
-  DLF Crest and Sunder Nagar are published in English and Japanese against the exact
-  Preview backend, their frontend runtime records are deleted, and the ownership
-  manifest contains exactly those two Properties. The other 39 Properties remain
-  snapshot-owned. Current-public media and reconstructed facts are approved for this
-  Preview migration only; Production still requires explicit rights, credit and fact
-  decisions. The 56 unreferenced Blob artifacts from the corrected DLF attempt still
-  need separately approved cleanup.
+  DLF Crest, Sunder Nagar and Ahuja Residency Noida are published in English and
+  Japanese against the exact Preview backend, their frontend runtime records are
+  deleted, and the ownership manifest contains exactly those three Properties. The
+  other 38 Properties remain snapshot-owned. Current-public media and reconstructed
+  facts are approved for this Preview migration only; Production still requires
+  explicit rights, credit and fact decisions. The 56 unreferenced Blob artifacts from
+  the corrected DLF attempt still need separately approved cleanup.
   Authenticated Draft Mode previews render imported pilots through the real guest
   template and Payload relationships. Property publish, unpublish and delete
   now invalidate both internal locale routes for the detail, root and city-filtered
@@ -222,7 +222,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining 39-property reconstruction snapshot in
+- [ ] Replace the remaining 38-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies

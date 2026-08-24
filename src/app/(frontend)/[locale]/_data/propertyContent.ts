@@ -56,6 +56,7 @@ export type PropertyFacts = {
   heroImageUrls: string[];
   mapEmbedUrl: string;
   propertyType: PropertyType;
+  relatedProperties?: RelatedPropertyIdentity[];
   roomTypes: Array<{
     featureCount: number;
     imageUrls: string[];
@@ -126,34 +127,40 @@ export type PropertyContent = {
   }>;
 };
 
-const properties: PropertyFacts[] = snapshot.properties.map((property) => ({
-  ...property,
-  actionMode: parseActionMode(property.actionMode),
-  contentShape: {
-    detailBlocks: property.contentShape.detailBlocks.map(
-      parsePropertyDetailBlockShape,
-    ),
-    faqCount: parseItemCount(
-      property.contentShape.faqCount,
-      `${property.slug} FAQs`,
-    ),
-    surroundingsItemCounts:
-      property.contentShape.surroundingsItemCounts.map((count, index) =>
-        parseItemCount(
-          count,
-          `${property.slug} surroundings group ${index + 1}`,
-        ),
+const properties: PropertyFacts[] = snapshot.properties.map((property) => {
+  return {
+    ...property,
+    actionMode: parseActionMode(property.actionMode),
+    contentShape: {
+      detailBlocks: property.contentShape.detailBlocks.map(
+        parsePropertyDetailBlockShape,
       ),
-  },
-  propertyType: parsePropertyType(property.propertyType),
-  roomTypes: property.roomTypes.map((room, index) => ({
-    ...room,
-    featureCount: parseItemCount(
-      room.featureCount,
-      `${property.slug} room type ${index + 1} features`,
+      faqCount: parseItemCount(
+        property.contentShape.faqCount,
+        `${property.slug} FAQs`,
+      ),
+      surroundingsItemCounts:
+        property.contentShape.surroundingsItemCounts.map((count, index) =>
+          parseItemCount(
+            count,
+            `${property.slug} surroundings group ${index + 1}`,
+          ),
+        ),
+    },
+    propertyType: parsePropertyType(property.propertyType),
+    relatedProperties: parseRelatedProperties(
+      "relatedProperties" in property ? property.relatedProperties : undefined,
+      property.slug,
     ),
-  })),
-}));
+    roomTypes: property.roomTypes.map((room, index) => ({
+      ...room,
+      featureCount: parseItemCount(
+        room.featureCount,
+        `${property.slug} room type ${index + 1} features`,
+      ),
+    })),
+  };
+});
 
 const propertyBySlug = new Map(
   properties.map((property) => [property.slug, property]),
@@ -241,6 +248,36 @@ function parsePropertyType(value: string): PropertyType {
   }
 
   throw new Error(`Unknown property type: ${value}`);
+}
+
+function parseRelatedProperties(
+  value: unknown,
+  slug: string,
+): RelatedPropertyIdentity[] {
+  if (value === undefined) {
+    return [];
+  }
+
+  if (!Array.isArray(value)) {
+    throw new Error(`${slug} related properties must be an array`);
+  }
+
+  return value.map((related, index) => {
+    if (!isRecord(related) || typeof related.slug !== "string") {
+      throw new Error(`${slug} related property ${index + 1} is invalid`);
+    }
+
+    if (typeof related.propertyType !== "string") {
+      throw new Error(
+        `${slug} related property ${index + 1} type is invalid`,
+      );
+    }
+
+    return {
+      propertyType: parsePropertyType(related.propertyType),
+      slug: related.slug,
+    };
+  });
 }
 
 function parsePropertyDetailBlockShape(

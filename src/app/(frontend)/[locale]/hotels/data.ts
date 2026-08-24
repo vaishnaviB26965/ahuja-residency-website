@@ -36,13 +36,6 @@ export const hotels = [
     sortOrder: 3,
   },
   {
-    city: "Noida",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/6759.jpg",
-    slug: "ahuja-residency-noida",
-    sortOrder: 5,
-  },
-  {
     city: "Pune",
     image:
       "https://ahujaresidences.com/wp-content/uploads/2025/03/32709.png",

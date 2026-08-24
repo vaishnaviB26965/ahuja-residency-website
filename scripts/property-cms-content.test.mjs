@@ -194,6 +194,24 @@ test("maps enquiry mode without inventing a booking provider", () => {
   assert.equal(result.property.actionMode, "enquiry");
 });
 
+test("maps Noida's BookMyStay contract from Payload", () => {
+  const result = mapCmsPropertyPageData(
+    property({
+      booking: {
+        mode: "booking",
+        provider: "bookmystay",
+        providerPropertyId: "41408",
+      },
+      slug: "ahuja-residency-noida",
+    }),
+  );
+
+  assert.deepEqual(result.booking, {
+    hotelId: "41408",
+    provider: "bookmystay",
+  });
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -325,7 +343,7 @@ test("keeps DLF first after its snapshot listing is physically removed", () => {
   );
 });
 
-test("keeps Sunder fifth after its snapshot listing is physically removed", () => {
+test("keeps Sunder fifth and Noida sixth after both snapshots are removed", () => {
   const result = mergePropertyListings(
     [
       {
@@ -356,13 +374,6 @@ test("keeps Sunder fifth after its snapshot listing is physically removed", () =
         sortOrder: 3,
         title: "City Centre",
       },
-      {
-        city: "Noida",
-        image: "noida.webp",
-        slug: "ahuja-residency-noida",
-        sortOrder: 5,
-        title: "Noida",
-      },
     ],
     [
       {
@@ -373,8 +384,16 @@ test("keeps Sunder fifth after its snapshot listing is physically removed", () =
         sortOrder: 4,
         title: "Sunder Nagar",
       },
+      {
+        city: "Noida",
+        homepageImage: "noida-home.webp",
+        image: "noida-listing.webp",
+        slug: "ahuja-residency-noida",
+        sortOrder: 5,
+        title: "Noida",
+      },
     ],
-    ["ahuja-residency-sunder-nagar"],
+    ["ahuja-residency-sunder-nagar", "ahuja-residency-noida"],
   );
 
   assert.deepEqual(
@@ -389,6 +408,7 @@ test("keeps Sunder fifth after its snapshot listing is physically removed", () =
     ],
   );
   assert.equal(result[4].homepageImage, "sunder-home.webp");
+  assert.equal(result[5].homepageImage, "noida-home.webp");
 });
 
 test("resolves related cards from the canonical listing sources in editorial order", () => {

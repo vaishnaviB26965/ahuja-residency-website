@@ -3,9 +3,9 @@
 ## Scope
 
 This record captures the non-production verification performed for the Payload CMS,
-Supabase and Vercel Blob foundation, including the first DLF Crest Preview-backed
-cutover trial on 2026-08-23. It does not approve Production deployment, media rights,
-or the reconstructed DLF facts as Production content.
+Supabase and Vercel Blob foundation, including the first three Preview-backed
+Property cutovers on 2026-08-23. It does not approve Production deployment, media
+rights, or reconstructed Property facts as Production content.
 
 ## Deployment and database evidence
 
@@ -336,3 +336,99 @@ mode `0600` and SHA-256
 PostgreSQL 17 listed 903 archive entries; a clean isolated restore reproduced all
 seven migrations, all 84 Media and both published Properties. The disposable restore
 database was deleted after verification.
+
+## Ahuja Residency Noida Preview cutover — 2026-08-23
+
+The owner approved using the current public Noida content and media candidates for
+the incremental Preview migration only. This authorizes staging review, not
+Production rights, credits, testimonial use or final fact approval.
+
+The dated source snapshot was stale at the media boundary: it treated four gallery
+images as the complete hero set and exposed no gallery. A fresh read-only production
+audit found 11 ordered hero images plus the separate four-image gallery. All 15 were
+downloaded and visually inspected; localized hero, gallery and room-photo alt text was
+made descriptive. The shared Property template now renders the gallery with the same
+accessible slider implementation as the hero, without adding another carousel
+system. For Properties without floor plans, FAQs and Testimonials stay in the main
+content column and the related cards follow the action card, preserving Noida's
+production section order. The related-card order is stored on the Property as AR
+Suites Sohna Road, HAYs AIR and Ahuja Residences GCR.
+
+Noida originally overlapped 25 published Sunder Nagar Amenities. Six Japanese labels
+differed even though their stable keys, categories and icons represented the same
+Amenities. Those labels were normalized to the already-published canonical Japanese
+copy, and the duplicate `24 hrs power backup` row plus its matching icon slot were
+removed in both locales. This is an approved Preview normalization rather than an
+exact reproduction of the duplicated production row. The importer now treats a
+different import hash on an existing City or Amenity as a hard preflight conflict, so
+another Property cannot silently create a draft mutation of a shared published
+dependency.
+
+Before the first write, `preview-pre-noida-content-20260823.dump` was captured at
+657,173 bytes with mode `0600` and SHA-256
+`6de0408d085c9187038f3624bd5c765243a55d62e0a2ef864322680a812fd4ce`.
+Its 1,348-entry archive and public-schema restore were rehearsed and reproduced all
+seven migrations, 84 Media and the two previously published Properties. After the
+draft import and before publication,
+`preview-pre-noida-publication-20260823.dump` was captured at 428,455 bytes with mode
+`0600` and SHA-256
+`76d0d42713cf23069fbb410db41f1e760dec33c63a69043ae291f38e4687fd3c`;
+an isolated restore reproduced 107 Media, three Properties, and Noida still draft.
+
+The corrected one-slug plan contained one Property, one City, 26 Amenities, four
+FAQs, four Testimonials and 42 unique Media. The Media graph covers 11 heroes, four
+gallery images, six room images, 26 Amenity icons, and the listing, homepage and SEO
+roles; repeated role use is intentionally deduplicated. The guarded Preview import
+reused 19 existing Media and 25 canonical Amenities, created 23 Media, one Amenity,
+one City, four FAQs, four Testimonials and the Noida Property, and did not update DLF
+Crest or Sunder Nagar. An interrupted first process was safely resumed through the
+stored pending-import marker. A final rerun reported all 42 Media, 26 Amenities, one
+City, four FAQs, four Testimonials and the Property unchanged, with zero creates or
+updates and all 42 public Blob originals delivered as images.
+
+Publication promoted the 35 referenced versioned dependencies before Noida and
+verified the English name `Ahuja Residency NOIDA` and Japanese name
+`Ahuja Residency ノイダ`. A second publication attempt was a no-op. Preview then held
+107 Media, three Cities, 40 Amenities, eight FAQs, nine Testimonials and three
+published Properties. The ownership manifest now contains DLF Crest, Sunder Nagar
+and Noida only. Noida's shared facts, paired detail copy, localized listing copy,
+hotel listing row, booking configuration and homepage override were physically
+removed from the frontend. Its BookMyStay property identifier `41408`, localized
+content and media now come from Payload; explicit sort orders preserve Noida as the
+sixth Hotel after Sunder Nagar.
+
+The unpublish rehearsal left DLF and Sunder published and changed Noida to draft.
+After a clean generated build, both Noida detail locales returned 404, while English
+and Japanese root listings, Noida city listings, search, homepages and sitemap stayed
+200 and contained zero Noida identities. No deleted snapshot content returned. The
+first ordinary rebuild exposed the prior published listing data cache because the
+guarded CLI deliberately disables request-bound revalidation; moving the generated
+cache aside proved the underlying unpublished query behavior. The actual admin
+workflow remains covered by the Property and dependency invalidation hooks. Republish
+restored Noida to every surface and both sitemap locales.
+
+The final clean local production build rendered both Noida detail locales and every
+aggregate surface with 200 responses. The serialized page data contained all 11 hero
+and four gallery Media records from the exact Preview Blob store, the audited booking
+identifier, and the production related-card order. The root Hotel listing kept Noida
+sixth in both locales; the Noida city filter and search each returned one result.
+The 100-test suite, lint, strict typecheck, locale audit (147 messages and 10,055
+paired content values), 140-route audit and all 286 production pages passed against
+Preview. A hosted narrow-viewport visual pass remains part of the protected Preview
+deployment gate.
+
+Known Production approval items remain: reconcile hotel versus serviced-apartment SEO
+wording, Studio kitchenette copy versus appliances shown for every room, one-adult
+occupancy versus single-and-double-bed copy, the car-rental promise, the New Delhi
+FAQ wording, five missing attraction distances, all four testimonial attributions,
+and durable rights and credits for the current public media candidates.
+
+After the republish lifecycle, `preview-post-noida-publication-20260823.dump` was
+captured outside the repository at 686,138 bytes with mode `0600` and SHA-256
+`15c0b6f3c472c09c26c758ffaa42ef3fa9f84cf6a313e8d69a0cb1b7d45b00c0`.
+PostgreSQL 17 listed 1,348 archive entries. A public-schema restore in an isolated
+PostgreSQL 17 database reproduced seven migrations, 107 Media, three Cities, 40
+Amenities, eight FAQs, nine Testimonials and all three Properties published,
+including Noida. The disposable restore database was deleted. These database copies
+do not independently restore Blob objects, so hosted Media replacement and deletion
+remain disabled.

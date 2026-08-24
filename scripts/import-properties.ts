@@ -18,7 +18,10 @@ import {
   type PropertyType,
 } from "@/app/(frontend)/[locale]/_data/propertyContent";
 import { serviceApartments } from "@/app/(frontend)/[locale]/service-apartments/data";
-import { assertPreviewImportEnvironment } from "@/cms/property-import-target";
+import {
+  assertPreviewImportEnvironment,
+  matchesImportHash,
+} from "@/cms/property-import-target";
 import {
   getVercelBlobPublicHostname,
 } from "@/cms/vercel-blob";
@@ -32,6 +35,7 @@ const allowedMediaHosts = new Set([
 ]);
 const maximumMediaBytes = 30 * 1024 * 1024;
 const maximumPreparedMediaBytes = 250 * 1024 * 1024;
+const mediaPreflightConcurrency = 4;
 
 type Id = number | string;
 type ImportableCollection = Extract<
@@ -973,22 +977,29 @@ async function preflightImport(
     );
   }
   for (const city of plan.cities) {
-    await findExisting({
+    const existing = await findExisting({
       collection: "cities",
       payload,
       recordId: city.slug,
       uniqueField: "slug",
       uniqueValue: city.slug,
     });
+    assertSharedDependencyHash("cities", city.slug, existing, city.hash);
   }
   for (const amenity of plan.amenities) {
-    await findExisting({
+    const existing = await findExisting({
       collection: "amenities",
       payload,
       recordId: amenity.key,
       uniqueField: "key",
       uniqueValue: amenity.key,
     });
+    assertSharedDependencyHash(
+      "amenities",
+      amenity.key,
+      existing,
+      amenity.hash,
+    );
   }
   for (const faq of plan.faqs) {
     await findExisting({
@@ -1020,27 +1031,58 @@ async function preflightImport(
 
   const preparedFiles = new Map<string, PreparedFile>();
   let totalBytes = 0;
-  for (const media of plan.media) {
-    const prepared = await prepareMediaFile(media.url);
-    totalBytes += prepared.file.size;
-    if (totalBytes > maximumPreparedMediaBytes) {
-      throw new Error("Prepared Media exceeds the 250 MB single-property limit.");
-    }
-    preparedFiles.set(media.url, prepared);
+  for (
+    let offset = 0;
+    offset < plan.media.length;
+    offset += mediaPreflightConcurrency
+  ) {
+    const batch = await Promise.all(
+      plan.media
+        .slice(offset, offset + mediaPreflightConcurrency)
+        .map(async (media) => ({
+          media,
+          prepared: await prepareMediaFile(media.url),
+        })),
+    );
 
-    const existing = existingMedia.get(media.url);
-    if (existing && target === "preview") {
-      const hash = getMediaImportHash(media, prepared);
-      const existingHash = getImportHash(existing);
-      if (existingHash !== hash && existingHash !== `pending:${hash}`) {
-        throw new Error(
-          `${media.url}: hosted Media changed after import; replacement requires a separate reviewed migration.`,
-        );
+    for (const { media, prepared } of batch) {
+      totalBytes += prepared.file.size;
+      if (totalBytes > maximumPreparedMediaBytes) {
+        throw new Error("Prepared Media exceeds the 250 MB single-property limit.");
+      }
+      preparedFiles.set(media.url, prepared);
+
+      const existing = existingMedia.get(media.url);
+      if (existing && target === "preview") {
+        const hash = getMediaImportHash(media, prepared);
+        const existingHash = getImportHash(existing);
+        if (!matchesImportHash(existingHash, hash)) {
+          throw new Error(
+            `${media.url}: hosted Media changed after import; replacement requires a separate reviewed migration.`,
+          );
+        }
       }
     }
+
+    process.stderr.write(
+      `Prepared Media ${Math.min(offset + batch.length, plan.media.length)}/${plan.media.length}\n`,
+    );
   }
 
   return preparedFiles;
+}
+
+function assertSharedDependencyHash(
+  collection: "amenities" | "cities",
+  recordId: string,
+  existing: Record<string, unknown> | undefined,
+  expectedHash: string,
+) {
+  if (existing && !matchesImportHash(getImportHash(existing), expectedHash)) {
+    throw new Error(
+      `${collection}/${recordId}: shared dependency differs from its canonical imported content; normalize the source before applying.`,
+    );
+  }
 }
 
 function requirePreparedFile(
@@ -1340,6 +1382,7 @@ async function verifyAppliedImport(
       ["galleryImages", property.localized.en.galleryImages.length],
       ["heroImages", property.localized.en.heroImages.length],
       ["nearbyGroups", property.localized.en.surroundings.length],
+      ["relatedProperties", property.localized.en.relatedProperties.length],
       ["rooms", property.localized.en.roomTypes.length],
       ["faqs", property.faqKeys.length],
       ["testimonials", property.testimonialKeys.length],
@@ -1525,6 +1568,9 @@ function assertLocalizedPropertyRows(
       name,
     })),
   }));
+  const actualRelatedProperties = getRows(document, "relatedProperties").map(
+    ({ propertyType, slug }) => ({ propertyType, slug }),
+  );
   const expectedRows = {
     detailBlocks: expected.detailBlocks,
     featureGroups: expected.featureGroups.map((group) => ({
@@ -1539,6 +1585,7 @@ function assertLocalizedPropertyRows(
       heading: group.heading,
       places: group.items,
     })),
+    relatedProperties: expected.relatedProperties,
     rooms: expected.roomTypes.map((room) => ({
       description: room.description,
       features: room.features,
@@ -1551,6 +1598,7 @@ function assertLocalizedPropertyRows(
     featureGroups: actualFeatureGroups,
     floorPlans: actualFloorPlans,
     nearbyGroups: actualNearbyGroups,
+    relatedProperties: actualRelatedProperties,
     rooms: actualRooms,
   };
 
@@ -1661,6 +1709,7 @@ function buildPropertyData(
   const roomRows = getRows(existing, "rooms");
   const floorPlanRows = getRows(existing, "floorPlans");
   const nearbyRows = getRows(existing, "nearbyGroups");
+  const relatedPropertyRows = getRows(existing, "relatedProperties");
 
   return {
     booking: plan.booking,
@@ -1774,6 +1823,9 @@ function buildPropertyData(
       );
     }),
     propertyType: content.propertyType,
+    relatedProperties: content.relatedProperties.map((property, index) =>
+      withExistingId(property, relatedPropertyRows[index]),
+    ),
     rooms: content.roomTypes.map((room, index) => {
       const featureRows = getRows(roomRows[index], "features");
       return withExistingId(

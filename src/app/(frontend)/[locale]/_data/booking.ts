@@ -42,10 +42,6 @@ export const propertyBookingConfigs = {
     hotelId: "41416",
     provider: "bookmystay",
   },
-  "ahuja-residency-noida": {
-    hotelId: "41408",
-    provider: "bookmystay",
-  },
   "ahuja-residency-parklane": {
     hotelId: "41405",
     provider: "bookmystay",

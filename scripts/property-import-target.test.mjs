@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   assertPreviewImportEnvironment,
   getSupabaseProjectRef,
+  matchesImportHash,
   previewSupabaseProjectRef,
   previewVercelBlobStoreId,
 } from "../src/cms/property-import-target.ts";
@@ -60,4 +61,11 @@ test("recognizes direct and pooled Supabase identities", () => {
     ),
     previewSupabaseProjectRef,
   );
+});
+
+test("accepts only finalized or resumable matching import hashes", () => {
+  assert.equal(matchesImportHash("expected", "expected"), true);
+  assert.equal(matchesImportHash("pending:expected", "expected"), true);
+  assert.equal(matchesImportHash("different", "expected"), false);
+  assert.equal(matchesImportHash(undefined, "expected"), false);
 });

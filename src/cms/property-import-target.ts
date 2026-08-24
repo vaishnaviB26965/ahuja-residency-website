@@ -3,6 +3,15 @@ import { getVercelBlobStoreId } from "./vercel-blob.ts";
 export const previewSupabaseProjectRef = "qxxilaxnebqulmqqlrpd";
 export const previewVercelBlobStoreId = "szzzqg36h065fkow";
 
+export function matchesImportHash(
+  existingHash: string | undefined,
+  expectedHash: string,
+) {
+  return (
+    existingHash === expectedHash || existingHash === `pending:${expectedHash}`
+  );
+}
+
 export function assertPreviewImportEnvironment(
   environment: NodeJS.ProcessEnv = process.env,
 ) {
