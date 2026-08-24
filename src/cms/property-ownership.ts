@@ -8,6 +8,10 @@ type PropertyIdentityUpdate = Partial<CmsOwnedProperty>;
 // Add a property only after its published CMS record and durable media are verified.
 export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
   {
+    propertyType: "hotel",
+    slug: "ahuja-residency-sunder-nagar",
+  },
+  {
     propertyType: "service-apartment",
     slug: "dlf-crest-sector-54-gurgaon",
   },

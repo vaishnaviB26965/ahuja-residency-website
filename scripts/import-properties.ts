@@ -10,6 +10,7 @@ import {
 import type { Locale } from "@/i18n/locales";
 import { hotels } from "@/app/(frontend)/[locale]/hotels/data";
 import { propertyBookingConfigs } from "@/app/(frontend)/[locale]/_data/booking";
+import { propertyHomepageImages } from "@/app/(frontend)/[locale]/_data/propertyHomepageImages";
 import {
   findProperty,
   getSnapshotPropertyParams,
@@ -17,11 +18,12 @@ import {
   type PropertyType,
 } from "@/app/(frontend)/[locale]/_data/propertyContent";
 import { serviceApartments } from "@/app/(frontend)/[locale]/service-apartments/data";
+import { assertPreviewImportEnvironment } from "@/cms/property-import-target";
+import {
+  getVercelBlobPublicHostname,
+} from "@/cms/vercel-blob";
 
 const sourceSystem = "frontend-property-snapshot";
-const pilotSlugs = [
-  "ahuja-residency-sunder-nagar",
-] as const;
 const allowedMediaHosts = new Set([
   "ahujaresidences.com",
   "www.ahujaresidences.com",
@@ -29,6 +31,7 @@ const allowedMediaHosts = new Set([
   "www.digitactix.co.in",
 ]);
 const maximumMediaBytes = 30 * 1024 * 1024;
+const maximumPreparedMediaBytes = 250 * 1024 * 1024;
 
 type Id = number | string;
 type ImportableCollection = Extract<
@@ -124,6 +127,7 @@ type PropertyPlan = {
   citySlug: string;
   faqKeys: string[];
   hash: string;
+  homepageImageUrl?: string;
   listing: SourceListing;
   listingCopy: LocalizedPair<ListingCopy>;
   localized: LocalizedPair<PropertyContent>;
@@ -152,7 +156,7 @@ type CommandOptions = {
   all: boolean;
   apply: boolean;
   slugs: string[];
-  target?: "local";
+  target?: "local" | "preview";
 };
 
 type PreparedFile = {
@@ -171,8 +175,8 @@ if (plan.conflicts.length > 0) {
     throw new Error("Resolve every reported source conflict before applying.");
   }
 } else if (options.apply) {
-  assertLocalTarget(options);
-  await applyImport(plan);
+  assertApplyTarget(options);
+  await applyImport(plan, options.target);
 }
 
 function parseArguments(arguments_: string[]): CommandOptions {
@@ -191,6 +195,8 @@ function parseArguments(arguments_: string[]): CommandOptions {
       continue;
     } else if (argument === "--target=local") {
       options.target = "local";
+    } else if (argument === "--target=preview") {
+      options.target = "preview";
     } else if (argument.startsWith("--slug=")) {
       const slug = argument.slice("--slug=".length).trim();
       if (!slug) {
@@ -212,8 +218,16 @@ function parseArguments(arguments_: string[]): CommandOptions {
     );
   }
 
-  if (options.apply && options.target !== "local") {
-    throw new Error("Local apply requires the explicit --target=local flag.");
+  if (options.apply && !options.target) {
+    throw new Error("Apply requires an explicit --target=local or --target=preview flag.");
+  }
+
+  if (
+    options.apply &&
+    options.target === "preview" &&
+    (options.all || options.slugs.length !== 1)
+  ) {
+    throw new Error("Preview apply requires exactly one explicit --slug.");
   }
 
   return options;
@@ -226,9 +240,10 @@ function resolveSelectedSlugs(options: CommandOptions) {
   ]);
   const selected = options.all
     ? [...knownSlugs]
-    : options.slugs.length > 0
-      ? options.slugs
-      : [...pilotSlugs];
+    : options.slugs;
+  if (selected.length === 0) {
+    throw new Error("Choose one or more --slug values, or use --all for a dry-run audit.");
+  }
   const unknown = selected.filter((slug) => !knownSlugs.has(slug));
 
   if (unknown.length > 0) {
@@ -382,12 +397,40 @@ function buildImportPlan(selectedSlugs: string[]): ImportPlan {
       return key;
     });
     const booking = getBookingPlan(en, conflicts);
+    const homepageImageUrl = Object.hasOwn(propertyHomepageImages, slug)
+      ? propertyHomepageImages[
+          slug as keyof typeof propertyHomepageImages
+        ]
+      : undefined;
+    if (homepageImageUrl) {
+      addMediaCandidate(mediaCandidates, homepageImageUrl, {
+        alt: { en: en.name, ja: ja.name },
+        decorative: false,
+        priority: 50,
+        role: `${slug}:homepage`,
+      });
+    }
+
+    for (const [index, image] of en.galleryImages.entries()) {
+      const japaneseImage = ja.galleryImages[index];
+      if (!japaneseImage || japaneseImage.url !== image.url) {
+        conflicts.push(`${slug}: gallery image ${index + 1} differs by locale`);
+        continue;
+      }
+      addMediaCandidate(mediaCandidates, image.url, {
+        alt: { en: image.alt, ja: japaneseImage.alt },
+        decorative: false,
+        priority: 90,
+        role: `${slug}:gallery:${index + 1}`,
+      });
+    }
     const hash = hashValue({
       amenityKeys,
       booking,
       listing,
       listingCopy,
       localized,
+      homepageImageUrl,
     });
 
     properties.push({
@@ -396,6 +439,7 @@ function buildImportPlan(selectedSlugs: string[]): ImportPlan {
       citySlug,
       faqKeys,
       hash,
+      ...(homepageImageUrl ? { homepageImageUrl } : {}),
       listing,
       listingCopy,
       localized,
@@ -715,31 +759,37 @@ function printPlan(plan: ImportPlan, options: CommandOptions) {
   );
 }
 
-function assertLocalTarget(options: CommandOptions) {
-  if (options.target !== "local") {
-    throw new Error("Only the local pilot target is enabled in this slice.");
-  }
-
+function assertApplyTarget(
+  options: CommandOptions,
+): asserts options is CommandOptions & { target: "local" | "preview" } {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     throw new Error("DATABASE_URL must be set for an apply run.");
   }
 
-  const hostname = new URL(connectionString).hostname;
-  if (hostname !== "localhost" && hostname !== "127.0.0.1") {
-    throw new Error(
-      "The local pilot importer refuses non-local databases. Staging remains gated.",
-    );
+  if (options.target === "local") {
+    const hostname = new URL(connectionString).hostname;
+    if (hostname !== "localhost" && hostname !== "127.0.0.1") {
+      throw new Error("The local importer refuses non-local databases.");
+    }
+    if (process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
+      throw new Error(
+        "The local importer refuses hosted Vercel Blob configuration. Use the ignored local Media store.",
+      );
+    }
+    return;
   }
 
-  if (process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
-    throw new Error(
-      "The local pilot importer refuses hosted Vercel Blob configuration. Use the ignored local Media store.",
-    );
+  if (options.target !== "preview") {
+    throw new Error("Apply target is missing or unsupported.");
   }
+  assertPreviewImportEnvironment();
 }
 
-async function applyImport(plan: ImportPlan) {
+async function applyImport(
+  plan: ImportPlan,
+  target: NonNullable<CommandOptions["target"]>,
+) {
   const [{ default: config }, { getPayload }] = await Promise.all([
     import("@/payload.config"),
     import("payload"),
@@ -755,10 +805,18 @@ async function applyImport(plan: ImportPlan) {
   };
 
   try {
+    const preparedFiles = await preflightImport(payload, plan, target);
+
     for (const media of plan.media) {
       references.media.set(
         media.url,
-        await upsertMedia(payload, media, counts),
+        await upsertMedia(
+          payload,
+          media,
+          requirePreparedFile(preparedFiles, media.url),
+          counts,
+          target,
+        ),
       );
     }
 
@@ -875,26 +933,143 @@ async function applyImport(plan: ImportPlan) {
       });
     }
 
-    const verification = await verifyAppliedImport(payload, plan);
+    const verification = await verifyAppliedImport(payload, plan, target);
     process.stdout.write(
       `${JSON.stringify({ applied: counts, verification }, null, 2)}\n`,
     );
+  } catch (error) {
+    process.stderr.write(
+      `${JSON.stringify(
+        {
+          failed: true,
+          partial: counts,
+          reason: error instanceof Error ? error.message : String(error),
+        },
+        null,
+        2,
+      )}\n`,
+    );
+    throw error;
   } finally {
     await payload.destroy();
   }
 }
 
-async function upsertMedia(
+async function preflightImport(
   payload: Payload,
-  plan: MediaPlan,
-  counts: ImportCounts,
+  plan: ImportPlan,
+  target: NonNullable<CommandOptions["target"]>,
 ) {
-  const prepared = await prepareMediaFile(plan.url);
-  const hash = hashValue({
+  const existingMedia = new Map<string, Record<string, unknown> | undefined>();
+
+  for (const media of plan.media) {
+    existingMedia.set(
+      media.url,
+      await findExisting({
+        collection: "media",
+        payload,
+        recordId: media.recordId,
+      }),
+    );
+  }
+  for (const city of plan.cities) {
+    await findExisting({
+      collection: "cities",
+      payload,
+      recordId: city.slug,
+      uniqueField: "slug",
+      uniqueValue: city.slug,
+    });
+  }
+  for (const amenity of plan.amenities) {
+    await findExisting({
+      collection: "amenities",
+      payload,
+      recordId: amenity.key,
+      uniqueField: "key",
+      uniqueValue: amenity.key,
+    });
+  }
+  for (const faq of plan.faqs) {
+    await findExisting({
+      collection: "faqs",
+      payload,
+      recordId: faq.key,
+      uniqueField: "key",
+      uniqueValue: faq.key,
+    });
+  }
+  for (const testimonial of plan.testimonials) {
+    await findExisting({
+      collection: "testimonials",
+      payload,
+      recordId: testimonial.key,
+      uniqueField: "key",
+      uniqueValue: testimonial.key,
+    });
+  }
+  for (const property of plan.properties) {
+    await findExisting({
+      collection: "properties",
+      payload,
+      recordId: property.listing.slug,
+      uniqueField: "slug",
+      uniqueValue: property.listing.slug,
+    });
+  }
+
+  const preparedFiles = new Map<string, PreparedFile>();
+  let totalBytes = 0;
+  for (const media of plan.media) {
+    const prepared = await prepareMediaFile(media.url);
+    totalBytes += prepared.file.size;
+    if (totalBytes > maximumPreparedMediaBytes) {
+      throw new Error("Prepared Media exceeds the 250 MB single-property limit.");
+    }
+    preparedFiles.set(media.url, prepared);
+
+    const existing = existingMedia.get(media.url);
+    if (existing && target === "preview") {
+      const hash = getMediaImportHash(media, prepared);
+      const existingHash = getImportHash(existing);
+      if (existingHash !== hash && existingHash !== `pending:${hash}`) {
+        throw new Error(
+          `${media.url}: hosted Media changed after import; replacement requires a separate reviewed migration.`,
+        );
+      }
+    }
+  }
+
+  return preparedFiles;
+}
+
+function requirePreparedFile(
+  preparedFiles: ReadonlyMap<string, PreparedFile>,
+  sourceUrl: string,
+) {
+  const prepared = preparedFiles.get(sourceUrl);
+  if (!prepared) {
+    throw new Error(`${sourceUrl}: prepared Media is missing`);
+  }
+  return prepared;
+}
+
+function getMediaImportHash(plan: MediaPlan, prepared: PreparedFile) {
+  return hashValue({
     alt: plan.alt,
     decorative: plan.decorative,
     sourceHash: prepared.sourceHash,
   });
+}
+
+async function upsertMedia(
+  payload: Payload,
+  plan: MediaPlan,
+  prepared: PreparedFile,
+  counts: ImportCounts,
+  target: NonNullable<CommandOptions["target"]>,
+) {
+  const hash = getMediaImportHash(plan, prepared);
   const existing = await findExisting({
     collection: "media",
     payload,
@@ -942,6 +1117,11 @@ async function upsertMedia(
     );
     counts.media.updated += 1;
     return id;
+  }
+  if (existing && target === "preview") {
+    throw new Error(
+      `${plan.url}: hosted Media replacement requires a separate reviewed migration.`,
+    );
   }
   const english = existing
     ? await updateDocument(payload, "media", getDocumentId(existing), data, {
@@ -1107,6 +1287,7 @@ async function findDocuments(
 async function verifyAppliedImport(
   payload: Payload,
   plan: ImportPlan,
+  target: NonNullable<CommandOptions["target"]>,
 ) {
   const properties: Array<Record<string, unknown>> = [];
 
@@ -1156,6 +1337,7 @@ async function verifyAppliedImport(
       ["detailBlocks", property.localized.en.detailBlocks.length],
       ["featureGroups", property.localized.en.featureGroups.length],
       ["floorPlans", property.localized.en.floorPlans.length],
+      ["galleryImages", property.localized.en.galleryImages.length],
       ["heroImages", property.localized.en.heroImages.length],
       ["nearbyGroups", property.localized.en.surroundings.length],
       ["rooms", property.localized.en.roomTypes.length],
@@ -1205,6 +1387,13 @@ async function verifyAppliedImport(
 
   const importedMedia = new Map<string, Record<string, unknown>>();
   const storedUrls = new Set<string>();
+  let deliveredMedia = 0;
+  const expectedBlobHostname =
+    target === "preview"
+      ? getVercelBlobPublicHostname(
+          requireEnvironmentValue("BLOB_READ_WRITE_TOKEN"),
+        )
+      : undefined;
   for (const plannedMedia of plan.media) {
     const sourceUrl = normalizeMediaUrl(plannedMedia.url);
     const recordId = hashText(sourceUrl).slice(0, 24);
@@ -1222,6 +1411,14 @@ async function verifyAppliedImport(
     if (storedUrls.has(media.url)) {
       throw new Error(`${sourceUrl}: imported Media URL is not unique`);
     }
+    if (expectedBlobHostname) {
+      const storedUrl = new URL(media.url);
+      if (storedUrl.protocol !== "https:" || storedUrl.hostname !== expectedBlobHostname) {
+        throw new Error(`${sourceUrl}: imported Media is outside Preview Blob`);
+      }
+      await assertImageDelivery(media.url, sourceUrl);
+      deliveredMedia += 1;
+    }
     storedUrls.add(media.url);
     importedMedia.set(sourceUrl, media);
 
@@ -1234,10 +1431,41 @@ async function verifyAppliedImport(
 
   return {
     anonymousPublishedProperties: anonymousDocuments.length,
+    deliveredMedia,
     importedMedia: importedMedia.size,
     mediaSamples,
     properties,
   };
+}
+
+function requireEnvironmentValue(name: string) {
+  const value = process.env[name]?.trim();
+  if (!value) {
+    throw new Error(`${name} is required`);
+  }
+  return value;
+}
+
+async function assertImageDelivery(storedUrl: string, sourceUrl: string) {
+  const response = await fetch(storedUrl, {
+    redirect: "error",
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (response.status !== 200) {
+    throw new Error(`${sourceUrl}: Preview Blob returned ${response.status}`);
+  }
+  if (!response.headers.get("content-type")?.startsWith("image/")) {
+    throw new Error(`${sourceUrl}: Preview Blob did not return an image`);
+  }
+  const reader = response.body?.getReader();
+  if (!reader) {
+    throw new Error(`${sourceUrl}: Preview Blob returned no body`);
+  }
+  const first = await reader.read();
+  await reader.cancel();
+  if (first.done || !first.value?.byteLength) {
+    throw new Error(`${sourceUrl}: Preview Blob returned an empty image`);
+  }
 }
 
 function assertLocalizedPropertyRows(
@@ -1504,9 +1732,21 @@ function buildPropertyData(
       ),
     ),
     googleReviewsUrl: content.googleReviewsUrl || undefined,
+    galleryImages: content.galleryImages.map(({ url }) =>
+      requireReference(references.media, url, "media"),
+    ),
     heroImages: content.heroImages.map(({ url }) =>
       requireReference(references.media, url, "media"),
     ),
+    ...(plan.homepageImageUrl
+      ? {
+          homepageImage: requireReference(
+            references.media,
+            plan.homepageImageUrl,
+            "media",
+          ),
+        }
+      : {}),
     importSource: createImportSource(
       plan.listing.slug,
       plan.hash,

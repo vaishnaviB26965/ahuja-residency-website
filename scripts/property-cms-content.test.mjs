@@ -97,6 +97,7 @@ function property(overrides = {}) {
         name: "Plan",
       },
     ],
+    galleryImages: [hero],
     googleReviewsUrl: "https://www.google.com/maps/example",
     heroImages: [hero],
     id: 1,
@@ -169,6 +170,10 @@ test("maps a populated Payload Property into the public page contract", () => {
     alt: "Localized hero",
     url: "/api/media/file/hero.webp",
   });
+  assert.deepEqual(result.property.galleryImages[0], {
+    alt: "Localized hero",
+    url: "/api/media/file/hero.webp",
+  });
   assert.deepEqual(result.property.relatedProperties, [
     { propertyType: "hotel", slug: "related-hotel" },
     {
@@ -199,6 +204,7 @@ test("rejects a relationship when the query depth did not populate it", () => {
 test("maps and orders a CMS-owned listing without retaining its snapshot", () => {
   const cmsListing = mapCmsPropertyListing(
     property({
+      homepageImage: media(5, "/api/media/file/home.webp", "Homepage"),
       listingAccessibleName: "Accessible pilot",
       listingImage: media(4, "/api/media/file/listing.webp", "Listing"),
       listingTitle: "Listing title",
@@ -236,6 +242,7 @@ test("maps and orders a CMS-owned listing without retaining its snapshot", () =>
     {
       accessibleName: "Accessible pilot",
       city: "Delhi",
+      homepageImage: "/api/media/file/home.webp",
       image: "/api/media/file/listing.webp",
       slug: "pilot-property",
       title: "Listing title",
@@ -243,24 +250,39 @@ test("maps and orders a CMS-owned listing without retaining its snapshot", () =>
   ]);
 });
 
-test("rejects a CMS-owned listing instead of falling back to its snapshot", () => {
-  assert.throws(
-    () =>
-      mergePropertyListings(
-        [
-          {
-            city: "Delhi",
-            image: "obsolete.webp",
-            slug: "pilot-property",
-            sortOrder: 0,
-            title: "Obsolete snapshot",
-          },
-        ],
-        [],
-        ["pilot-property"],
-      ),
-    /Published CMS property listings are missing: pilot-property/,
+test("maps a localized CMS City through its stable slug", () => {
+  const listing = mapCmsPropertyListing(
+    property({
+      city: {
+        _status: "published",
+        createdAt: now,
+        id: 1,
+        name: "デリー",
+        slug: "delhi",
+        updatedAt: now,
+      },
+    }),
   );
+
+  assert.equal(listing.city, "Delhi");
+});
+
+test("omits an unpublished CMS-owned listing without restoring its snapshot", () => {
+  const result = mergePropertyListings(
+    [
+      {
+        city: "Delhi",
+        image: "obsolete.webp",
+        slug: "pilot-property",
+        sortOrder: 0,
+        title: "Obsolete snapshot",
+      },
+    ],
+    [],
+    ["pilot-property"],
+  );
+
+  assert.deepEqual(result, []);
 });
 
 test("keeps DLF first after its snapshot listing is physically removed", () => {
@@ -301,6 +323,72 @@ test("keeps DLF first after its snapshot listing is physically removed", () => {
       "central-park",
     ],
   );
+});
+
+test("keeps Sunder fifth after its snapshot listing is physically removed", () => {
+  const result = mergePropertyListings(
+    [
+      {
+        city: "Gurugram",
+        image: "air.webp",
+        slug: "air-by-ahuja-residences",
+        sortOrder: 0,
+        title: "AIR",
+      },
+      {
+        city: "Gurugram",
+        image: "klj.webp",
+        slug: "ar-suites-klj-square",
+        sortOrder: 1,
+        title: "KLJ",
+      },
+      {
+        city: "Gurugram",
+        image: "parklane.webp",
+        slug: "ahuja-residency-parklane",
+        sortOrder: 2,
+        title: "Parklane",
+      },
+      {
+        city: "Gurugram",
+        image: "city-centre.webp",
+        slug: "ahuja-residency-city-centre",
+        sortOrder: 3,
+        title: "City Centre",
+      },
+      {
+        city: "Noida",
+        image: "noida.webp",
+        slug: "ahuja-residency-noida",
+        sortOrder: 5,
+        title: "Noida",
+      },
+    ],
+    [
+      {
+        city: "Delhi",
+        homepageImage: "sunder-home.webp",
+        image: "sunder-listing.webp",
+        slug: "ahuja-residency-sunder-nagar",
+        sortOrder: 4,
+        title: "Sunder Nagar",
+      },
+    ],
+    ["ahuja-residency-sunder-nagar"],
+  );
+
+  assert.deepEqual(
+    result.map(({ slug }) => slug),
+    [
+      "air-by-ahuja-residences",
+      "ar-suites-klj-square",
+      "ahuja-residency-parklane",
+      "ahuja-residency-city-centre",
+      "ahuja-residency-sunder-nagar",
+      "ahuja-residency-noida",
+    ],
+  );
+  assert.equal(result[4].homepageImage, "sunder-home.webp");
 });
 
 test("resolves related cards from the canonical listing sources in editorial order", () => {

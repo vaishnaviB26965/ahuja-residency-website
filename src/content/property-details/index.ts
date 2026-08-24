@@ -40,6 +40,7 @@ export type PropertyDetailsContent = {
     description: string;
     name: string;
   }>;
+  galleryImageAlts?: string[];
   heroImageAlts: string[];
   name: string;
   roomTypes: Array<{

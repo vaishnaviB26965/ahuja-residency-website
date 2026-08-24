@@ -193,7 +193,7 @@ sequence.
 
 ## Remaining staging gates
 
-1. Review and commit this slice, deploy that exact commit to protected Preview, and
+1. Review and commit the two-Property slice, deploy that exact commit to protected Preview, and
    repeat the guest, cache, sitemap and runtime-log checks on the hosted deployment.
 2. An approved owner creates the persistent staging administrator separately from
    Production. Use it to prove browser Media create/public delivery and rejection of
@@ -201,12 +201,138 @@ sequence.
    replacement and Media deletion.
 3. Explicitly approve and remove only the 56 recorded unreferenced failed-attempt Blob
    objects.
-4. Before Production, replace or approve the current DLF media candidates with credit,
-   rights and localized alt-text decisions. Approve the flagged floor-plan labels,
-   areas, amenities, view, transport, distance and SEO claims.
-5. Run the hosted publish, edit, unpublish, republish and cache-refresh lifecycle. If
-   the trial must be reversed, unpublish DLF and deploy the matching reviewed snapshot
-   rollback together; never revive a hidden fallback.
+4. Before Production, replace or approve the current DLF and Sunder media candidates
+   with credit, rights and localized alt-text decisions. Approve their flagged facts,
+   facility, distance, review and SEO claims.
+5. Run the hosted publish, edit, unpublish, republish and cache-refresh lifecycle for
+   both owned Properties. If a trial must be reversed, unpublish that Property and
+   deploy the matching reviewed snapshot rollback together; never revive a hidden
+   fallback.
 6. Remove `cms_backup_20260821_pre_mvp` after staging validation and rehearse a clean
    logical restore against the real schema topology. Prove independent Blob backup and
    restore before Production content work or destructive Media operations.
+
+## Sunder Nagar schema preparation — 2026-08-23
+
+Before the second Property import, a 361,759-byte custom-format Preview public-schema
+dump was captured outside the repository at
+`/Users/akshay/Desktop/akshay-os-code/projects/.ahuja-private-backups/preview-pre-sunder-schema-20260823.dump`
+with mode `0600` and SHA-256
+`a6d1a462a9d7804960272d932f78b7b4de039dc36f182fd9d944bea9763bedd3`.
+PostgreSQL 17 parsed 899 archive-list lines. A clean restore into an isolated local
+database reproduced six unique migrations, 35 Media records, one published DLF
+Property and the related-card tables; the isolated restore database was then removed.
+This recovery point still cannot restore Vercel Blob objects.
+
+Migration `20260823_235009_property_homepage_media` adds one optional Media
+relationship to Property base and version tables for the curated homepage card image.
+Its clean seven-migration down/up path passed in an isolated database, and a synthetic
+version-only homepage selection blocked rollback while leaving all seven ledger rows
+and the schema intact. The exact Preview database then ran only this migration as
+batch 5; canonical status reports seven of seven. No Property or Media content was
+created, changed, published or deleted by this schema step.
+
+The Sunder Nagar dry run now has zero structural conflicts and plans 50 unique Media,
+one City, 27 Amenities, four FAQs, five Testimonials and one Property. Its current
+public source claims, review attributions and media rights/credits remain unapproved,
+so no Sunder Nagar record or Blob object has been written to Preview and the ownership
+manifest remains unchanged.
+
+The configured SynXis hotel `96788` / chain `34682` was inspected read-only for
+September 15, 2026 and January 15, 2027 stays. Across the available results it lists
+all four public room types with one king bed and capacity for two: Deluxe at 220–225
+sq ft, Premium at 225–255 sq ft, Executive Suite at 275–300 sq ft and Maharani Suite
+at 375 sq ft. These provider-owned values replace the contradictory reconstructed
+“1 Adult”, single-bed/double-bed and smaller room-size copy in both locales. No rate
+was copied into CMS content and no booking was started.
+
+The source also repeated power backup twice with the same icon under equivalent
+labels. That duplicate was removed in both locales. SynXis independently records 25
+climate-controlled rooms, free Wi-Fi, soundproofing, minibars, flat-screen TVs, rain
+showers and work desks; those observations support existing claims but do not prove
+the broader facility list. The remaining uncorroborated amenities stay in the owner
+approval gate rather than being silently removed.
+
+The same plan was applied twice to a disposable local database after all seven
+migrations ran cleanly. The current run created exactly 50 Media, 27 Amenities, five
+Testimonials, four FAQs, one City and one draft Property; the second run reported
+every record unchanged and created or updated nothing. Direct SQL then confirmed two
+draft versions per versioned record (one per locale write), zero published versions,
+English and Japanese rows for the latest Property, 100 localized Media rows, and all
+50 distinct Media linked through the Property, room or Amenity graph. Anonymous
+published Property reads returned zero. The 50 local files and the disposable
+database were removed after verification. This proves importer completeness and
+resume behavior locally; it is not evidence of a hosted Blob upload or publication.
+
+A second disposable test restored the verified pre-Sunder Preview dump, applied the
+seventh migration and then imported Sunder. It preserved the existing published DLF
+Property and every existing dependency without updates, reused one identical Media
+record, and created 49 new Media plus the Sunder-only draft dependency graph. The
+clone ended with both Property records, DLF still published, Sunder still draft and
+84 total Media. The clone, its 49 local files and the temporary in-container dump
+copy were removed. This closes the shared-dependency regression case without writing
+to Preview.
+
+## Sunder Nagar Preview cutover — 2026-08-23
+
+The owner approved the current public Sunder content and media candidates for the
+Preview migration only. This covered copying the candidate files into the public
+Preview Blob store and using reconstructed claims for staging QA; it did not approve
+Production rights, credits or final facts.
+
+Before content import, the 612,556-byte custom-format database recovery copy
+`preview-pre-sunder-content-20260823.dump` was stored outside the repository with
+mode `0600` and SHA-256
+`ecb9c3099d867f0975ac8e0eb577a64336b0afac974a801987de7afc79b8009d`.
+Its full archive and public-schema restore were rehearsed. After the idempotent draft
+import and before publication, `preview-pre-sunder-publication-20260823.dump` was
+captured at 644,412 bytes with mode `0600` and SHA-256
+`0fb9be25a7ab0f7385c6bcefc7571419eaf7b6df5867a6674bac1f5d702dc76d`;
+an isolated PostgreSQL 17 restore reproduced DLF published, Sunder draft, 84 Media
+and seven unique migrations. These database copies do not independently restore Blob
+objects, so Media replacement and deletion remain disabled.
+
+The guarded one-slug Preview import created 49 new Media and reused one identical DLF
+Media record. It created one City, 27 Amenities, four FAQs, five Testimonials and one
+draft Property, then reported every record unchanged on an immediate rerun. All 50
+linked originals resolved from the exact Preview Blob hostname and returned image
+responses. Publication promoted the 37 referenced versioned dependencies before the
+Property and preserved English and Japanese localized rows. A second publish changed
+nothing. The final Preview database has seven unique migrations, 84 Media, two
+published Properties, and the latest Sunder version links 50 distinct Media, 27
+Amenities, four FAQs and five Testimonials.
+
+The cutover manifest now contains Sunder Nagar and DLF Crest only. Sunder's shared
+facts, English and Japanese detail copy, hotel listing row and localized listing copy,
+frontend booking configuration and homepage image override were physically removed.
+Explicit sort orders preserve Sunder as the fifth hotel between City Centre and
+Noida. Its SynXis booking contract now comes from Payload. During a real Preview
+unpublish rehearsal, both detail locales returned 404 while root and city listings,
+search, English and Japanese homepages and sitemap stayed 200 and omitted Sunder; no
+deleted snapshot text returned. Republish restored every surface and both sitemap
+URLs.
+
+Local browser checks passed the English and Japanese detail pages with 12 hero images,
+four gallery images, four room types and 12 room images, 27 feature relationships,
+four FAQs, five Testimonials, booking controls, exact Preview Blob sources and no
+broken images. Root and Delhi hotel listings, search, homepages and sitemap passed.
+The build first caught and fixed localized CMS City names being used as unstable
+listing identifiers; listings now map the stable City slug to the canonical filter
+key. The lifecycle also caught and fixed aggregate pages crashing on an unpublished
+owned Property; those surfaces now omit it without fallback.
+
+Published listing reads were initially request-only memoized and took 3–6.6 seconds
+against remote Preview. They now use one tagged Next data-cache entry invalidated by
+the same Property and dependency hooks as the affected paths. In the rebuilt local
+production server, the first English Hotels response was 0.30 seconds and subsequent
+English and Japanese listing and search responses were 0.01–0.03 seconds. The full
+98-test suite, lint, strict typecheck, locale audit, 140-route audit and all 286
+production pages passed against Preview.
+
+After publication, a third private recovery copy,
+`preview-post-sunder-publication-20260823.dump`, was captured at 405,635 bytes with
+mode `0600` and SHA-256
+`568ab15ce2fa26443e52f334e6c1052950c1f2281d6312727e04dbe588b46957`.
+PostgreSQL 17 listed 903 archive entries; a clean isolated restore reproduced all
+seven migrations, all 84 Media and both published Properties. The disposable restore
+database was deleted after verification.

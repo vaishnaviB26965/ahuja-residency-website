@@ -15,7 +15,7 @@ const selection = {
   rooms: 3,
 };
 
-test("keeps the audited provider configuration for all 16 hotels", () => {
+test("keeps the audited provider configuration for the 15 snapshot-owned hotels", () => {
   assert.deepEqual(propertyBookingConfigs, {
     "ahuja-residences-gcr": {
       hotelId: "41419",
@@ -53,11 +53,6 @@ test("keeps the audited provider configuration for all 16 hotels", () => {
       hotelId: "41418",
       provider: "bookmystay",
     },
-    "ahuja-residency-sunder-nagar": {
-      chainId: "34682",
-      hotelId: "96788",
-      provider: "synxis",
-    },
     "air-by-ahuja-residences": {
       chainId: "34682",
       hotelId: "96784",
@@ -86,6 +81,7 @@ test("keeps the audited provider configuration for all 16 hotels", () => {
       provider: "bookmystay",
     },
   });
+  assert.equal(getPropertyBookingConfig("ahuja-residency-sunder-nagar"), null);
   assert.equal(getPropertyBookingConfig("service-apartment"), null);
   assert.equal(getPropertyBookingConfig("__proto__"), null);
 });
@@ -142,11 +138,11 @@ test("forwards only audited tracking parameters in WordPress order", () => {
 });
 
 test("builds the production SynXis first-hop redirect", () => {
-  const booking = getPropertyBookingConfig("ahuja-residency-sunder-nagar");
+  const booking = getPropertyBookingConfig("air-by-ahuja-residences");
 
   assert.equal(
     buildBookingUrl(booking, selection),
-    "https://be.synxis.com/?Hotel=96788&Chain=34682&arrive=08%2F25%2F2026&depart=08%2F28%2F2026&adult=2&child=1&rooms=2&locale=en-US&utm_source=AhujaResidences",
+    "https://be.synxis.com/?Hotel=96784&Chain=34682&arrive=08%2F25%2F2026&depart=08%2F28%2F2026&adult=2&child=1&rooms=2&locale=en-US&utm_source=AhujaResidences",
   );
   assert.equal(
     buildBookingUrl(
@@ -154,7 +150,7 @@ test("builds the production SynXis first-hop redirect", () => {
       { ...selection, rooms: 1 },
       new URLSearchParams({ gclid: "gX" }),
     ),
-    "https://be.synxis.com/?Hotel=96788&Chain=34682&arrive=08%2F25%2F2026&depart=08%2F28%2F2026&adult=2&child=1&rooms=1&locale=en-US&gclid=gX",
+    "https://be.synxis.com/?Hotel=96784&Chain=34682&arrive=08%2F25%2F2026&depart=08%2F28%2F2026&adult=2&child=1&rooms=1&locale=en-US&gclid=gX",
   );
 });
 

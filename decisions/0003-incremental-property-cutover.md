@@ -19,8 +19,8 @@ only slug and property type. It is migration control, not an editor-facing field
 a general feature-flag system.
 
 - A manifest-owned Property reads published Payload content only. Missing, invalid,
-  unpublished, or incomplete CMS content fails visibly; the application never tries
-  the frontend snapshot as a fallback.
+  unpublished, or incomplete CMS content never restores the frontend snapshot. Its
+  detail route returns 404 and aggregate surfaces omit it while it is unpublished.
 - A Property absent from the manifest reads the existing reviewed snapshot only.
 - Detail pages, listings, search, homepage cards, route generation and audits use
   the same ownership boundary so one Property cannot appear from two sources.

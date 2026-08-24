@@ -303,6 +303,16 @@ export const Properties: CollectionConfig = {
               required: true,
             },
             {
+              name: "homepageImage",
+              type: "upload",
+              admin: {
+                description:
+                  "Optional image used when this property appears on the homepage.",
+              },
+              label: "Homepage card image",
+              relationTo: "media",
+            },
+            {
               name: "heroImages",
               type: "upload",
               hasMany: true,

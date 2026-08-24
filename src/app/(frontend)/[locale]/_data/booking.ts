@@ -54,11 +54,6 @@ export const propertyBookingConfigs = {
     hotelId: "41418",
     provider: "bookmystay",
   },
-  "ahuja-residency-sunder-nagar": {
-    chainId: "34682",
-    hotelId: "96788",
-    provider: "synxis",
-  },
   "air-by-ahuja-residences": {
     chainId: "34682",
     hotelId: "96784",

@@ -263,10 +263,10 @@ media path, localization alignment and repeatable import workflow pass review.
 This changes delivery order, not the accepted model boundaries or publishing gates.
 
 On 2026-08-23 DLF Crest became the first Preview-backed ownership slice. Its published
-Payload record is the only source for that slug, while the remaining 40 Properties
-stay snapshot-owned. The one-time hosted importer was retired after the DLF source
-record was removed. This validates the incremental boundary without approving the
-candidate media or reconstructed facts for Production.
+Payload record is the only source for that slug, while Properties not yet claimed by
+the ownership manifest stay snapshot-owned. The one-time hosted importer was retired
+after the DLF source record was removed. This validates the incremental boundary
+without approving the candidate media or reconstructed facts for Production.
 
 DLF's three related-property selections are stable type-and-slug identities stored on
 the Property, not self-referential Payload relationships. During the incremental

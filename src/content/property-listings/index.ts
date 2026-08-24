@@ -19,6 +19,7 @@ export type PropertyListingSource<City extends string = string> = {
 export type PropertyListing<City extends string = string> =
   PropertyListingSource<City> & {
     accessibleName?: string;
+    homepageImage?: string;
     title: string;
   };
 

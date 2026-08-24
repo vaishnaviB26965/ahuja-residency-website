@@ -1,11 +1,14 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import type {
   CollectionAfterChangeHook,
   CollectionAfterDeleteHook,
   Payload,
 } from "payload";
 
-import { getPropertyRevalidationPaths } from "@/cms/property-revalidation";
+import {
+  getPropertyRevalidationPaths,
+  PROPERTY_LISTINGS_CACHE_TAG,
+} from "@/cms/property-revalidation";
 import type { Property } from "@/payload-types";
 
 export function revalidatePropertyPaths(
@@ -14,6 +17,7 @@ export function revalidatePropertyPaths(
 ) {
   if (paths.length > 0) {
     payload.logger.info(`Revalidating Property output: ${paths.join(", ")}`);
+    revalidateTag(PROPERTY_LISTINGS_CACHE_TAG, { expire: 0 });
   }
 
   for (const path of paths) {

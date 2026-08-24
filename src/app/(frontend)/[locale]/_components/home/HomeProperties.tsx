@@ -6,6 +6,7 @@ import {
 } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import { getPropertyListings } from "../../_data/propertyListings";
+import { propertyHomepageImages } from "../../_data/propertyHomepageImages";
 import {
   PropertyCarousel,
   type PropertyCard,
@@ -39,19 +40,6 @@ const featuredApartmentSlugs = [
   "belgravia-central-park-ii",
 ] as const satisfies readonly string[];
 
-const homepageHotelImages = {
-  "ahuja-residency-noida":
-    "https://ahujaresidences.com/wp-content/uploads/2025/03/Noida-Deluxe-room-1-scaled.jpg",
-  "ahuja-residency-sunder-nagar":
-    "https://ahujaresidences.com/wp-content/uploads/2025/03/Sunder-Nagar-Deluxe-room-3-scaled.jpg",
-  "ar-suites-fontana-bay":
-    "https://ahujaresidences.com/wp-content/uploads/2025/03/Fontana-Bay-Deluxe-room-1-scaled.jpg",
-  "ar-suites-jewels-royale":
-    "https://ahujaresidences.com/wp-content/uploads/2025/03/studio-room-3.jpg",
-} as const satisfies Partial<
-  Record<(typeof featuredHotelSlugs)[number], string>
->;
-
 type CityLabels = PropertyCityLabels;
 
 function selectPropertyCards(
@@ -61,19 +49,21 @@ function selectPropertyCards(
   cityLabels: CityLabels,
   imageOverrides: Readonly<Partial<Record<string, string>>> = {},
 ): readonly PropertyCard[] {
-  return slugs.map((slug) => {
+  return slugs.flatMap((slug) => {
     const listing = listings.find((candidate) => candidate.slug === slug);
 
     if (!listing) {
-      throw new Error(`Featured property not found: ${slug}`);
+      return [];
     }
 
-    return {
-      city: getPropertyCityLabel(cityLabels, listing.city),
-      href: `${hrefBase}/${slug}/`,
-      image: imageOverrides[slug] ?? listing.image,
-      title: listing.accessibleName ?? listing.title,
-    };
+    return [
+      {
+        city: getPropertyCityLabel(cityLabels, listing.city),
+        href: `${hrefBase}/${slug}/`,
+        image: listing.homepageImage ?? imageOverrides[slug] ?? listing.image,
+        title: listing.accessibleName ?? listing.title,
+      },
+    ];
   });
 }
 
@@ -95,7 +85,7 @@ export async function HomeProperties({
     featuredHotelSlugs,
     "/hotels",
     locationLabels,
-    homepageHotelImages,
+    propertyHomepageImages,
   );
   const apartmentCards = selectPropertyCards(
     localizedApartments,

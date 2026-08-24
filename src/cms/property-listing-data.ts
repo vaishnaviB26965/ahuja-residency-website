@@ -5,6 +5,7 @@ import type {
 } from "@/app/(frontend)/[locale]/_data/propertyContent";
 import type { Property } from "@/payload-types";
 
+import { getPropertyCityFromSlug } from "../content/property-cities.ts";
 import {
   mapCmsImage,
   requireCmsRelationship,
@@ -21,6 +22,7 @@ export type RelatedPropertyListing = PropertyListing & {
 type ListingProperty = Pick<
   Property,
   | "city"
+  | "homepageImage"
   | "listingAccessibleName"
   | "listingImage"
   | "listingTitle"
@@ -37,7 +39,15 @@ export function mapCmsPropertyListing(
 
   return {
     ...(accessibleName ? { accessibleName } : {}),
-    city: city.name,
+    city: getPropertyCityFromSlug(city.slug),
+    ...(document.homepageImage
+      ? {
+          homepageImage: mapCmsImage(
+            document.homepageImage,
+            "Homepage image",
+          ).url,
+        }
+      : {}),
     image: mapCmsImage(document.listingImage, "Listing image").url,
     slug: document.slug,
     sortOrder: document.sortOrder,
@@ -50,19 +60,13 @@ export function mergePropertyListings(
   cmsListings: readonly OrderedPropertyListing[],
   cmsOwnedSlugs: readonly string[],
 ): PropertyListing[] {
-  const cmsBySlug = new Map(cmsListings.map((listing) => [listing.slug, listing]));
-  const missing = cmsOwnedSlugs.filter((slug) => !cmsBySlug.has(slug));
-
-  if (missing.length > 0) {
-    throw new Error(`Published CMS property listings are missing: ${missing.join(", ")}`);
-  }
-
   const owned = new Set(cmsOwnedSlugs);
   return [...snapshotListings.filter(({ slug }) => !owned.has(slug)), ...cmsListings]
     .sort((left, right) => left.sortOrder - right.sortOrder)
-    .map(({ accessibleName, city, image, slug, title }) => ({
+    .map(({ accessibleName, city, homepageImage, image, slug, title }) => ({
       ...(accessibleName ? { accessibleName } : {}),
       city,
+      ...(homepageImage ? { homepageImage } : {}),
       image,
       slug,
       title,

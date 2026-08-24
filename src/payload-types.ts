@@ -372,6 +372,10 @@ export interface Property {
       )[]
     | null;
   listingImage: number | Media;
+  /**
+   * Optional image used when this property appears on the homepage.
+   */
+  homepageImage?: (number | null) | Media;
   heroImages: (number | Media)[];
   /**
    * Optional approved property gallery beyond the hero slideshow.
@@ -778,6 +782,7 @@ export interface PropertiesSelect<T extends boolean = true> {
             };
       };
   listingImage?: T;
+  homepageImage?: T;
   heroImages?: T;
   galleryImages?: T;
   featureGroups?:

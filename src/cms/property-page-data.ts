@@ -53,6 +53,9 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
         name: floorPlan.name,
       })),
       googleReviewsUrl: document.googleReviewsUrl ?? "",
+      galleryImages: (document.galleryImages ?? []).map((image, index) =>
+        mapCmsImage(image, `Gallery image ${index + 1}`),
+      ),
       heroImages: document.heroImages.map((image, index) =>
         mapCmsImage(image, `Hero image ${index + 1}`),
       ),

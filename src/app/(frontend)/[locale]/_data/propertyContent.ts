@@ -51,6 +51,7 @@ export type PropertyFacts = {
   };
   featureGroupItemIcons: string[][];
   floorPlanImages: string[];
+  galleryImageUrls?: string[];
   googleReviewsUrl: string;
   heroImageUrls: string[];
   mapEmbedUrl: string;
@@ -90,6 +91,7 @@ export type PropertyContent = {
     name: string;
   }>;
   googleReviewsUrl: string;
+  galleryImages: PropertyImage[];
   heroImages: PropertyImage[];
   mapEmbedUrl: string;
   name: string;

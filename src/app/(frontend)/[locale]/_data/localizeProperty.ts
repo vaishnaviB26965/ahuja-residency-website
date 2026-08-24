@@ -60,6 +60,13 @@ export function localizeProperty(
       }),
     ),
     googleReviewsUrl: property.googleReviewsUrl,
+    galleryImages: mergeItems(
+      property.galleryImageUrls ?? [],
+      content.galleryImageAlts ?? [],
+      property.slug,
+      "gallery images",
+      (url, alt) => ({ alt, url }),
+    ),
     heroImages: mergeItems(
       property.heroImageUrls,
       content.heroImageAlts,

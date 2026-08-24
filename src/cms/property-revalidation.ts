@@ -12,6 +12,8 @@ import {
 type PropertyRoute = Pick<Property, "propertyType" | "slug">;
 type RevalidatableProperty = PropertyRoute & Pick<Property, "_status">;
 
+export const PROPERTY_LISTINGS_CACHE_TAG = "published-property-listings";
+
 function addPropertyPaths(
   paths: Set<string>,
   property: PropertyRoute,

@@ -87,40 +87,35 @@ content ownership, and booking-provider cooperation are confirmed.
 **Current reconstruction cleanup ledger**
 
 - [ ] Complete the incremental Property cutover defined in decision 0003.
-  DLF Crest is the first local cutover against the Preview backend: one City, 12
-  Amenities and the Property are published in English and Japanese, its 35 referenced
-  Media records use the Preview Blob store, its seven-image hero and three related
-  Property choices match the current public page, its frontend runtime records are deleted,
-  and the ownership manifest contains exactly that one serviced apartment. The other
-  40 Properties remain snapshot-owned. The cutover branch still needs deployment to
-  protected Preview before this is a hosted Preview result. Its current-public media
-  and reconstructed facts remain review candidates for Production, and the 56
-  unreferenced Blob artifacts from the corrected first attempt need explicitly
-  approved cleanup.
+  DLF Crest and Sunder Nagar are published in English and Japanese against the exact
+  Preview backend, their frontend runtime records are deleted, and the ownership
+  manifest contains exactly those two Properties. The other 39 Properties remain
+  snapshot-owned. Current-public media and reconstructed facts are approved for this
+  Preview migration only; Production still requires explicit rights, credit and fact
+  decisions. The 56 unreferenced Blob artifacts from the corrected DLF attempt still
+  need separately approved cleanup.
   Authenticated Draft Mode previews render imported pilots through the real guest
   template and Payload relationships. Property publish, unpublish and delete
   now invalidate both internal locale routes for the detail, root and city-filtered
   listings, search and homepage output. The staging foundation and exact remaining
   gates are recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Before Production or a second Property cutover, create the approved owner, deploy
-  and prove the corrected upload boundary and blocked destructive paths, obtain
-  approved media and facts, and pass the full Property publication lifecycle. A
-  CMS-owned slug or type is immutable until an approved URL migration updates the
-  ownership boundary. Continue to publish and switch one Property at a time, remove
-  its detail, listing and booking runtime snapshot in the same reviewed slice, and
-  verify every consumer. Referenced City, Amenity, FAQ, Testimonial and Media
-  lifecycle hooks now invalidate all CMS-owned Property output. Sitemap membership
-  now follows the published CMS record and is invalidated by its lifecycle. Resolve
-  the recorded amenity/media conflicts before their affected records move. Missing
-  or invalid CMS-owned content must fail visibly, never use the snapshot as a
-  fallback. After Property 41, delete the ownership bridge and all remaining
-  Property snapshot infrastructure.
-  The DLF desktop and Japanese browser passes, slideshow interaction, card ordering,
-  shared listing/search consumers and generated sitemap passed locally. Complete one
-  manual narrow-viewport visual pass on the protected Preview deployment; the in-app
-  browser blocked the automated 390 px harness, while the responsive source order and
-  existing breakpoint behavior remain covered by the built page.
+  Continue to publish and switch one Property at a time, remove its detail, listing,
+  booking and homepage runtime snapshot in the same reviewed commit, and verify every
+  consumer in both locales. A CMS-owned slug or type is immutable until an approved
+  URL migration updates the ownership boundary. Unpublished owned Properties return
+  404 at detail URLs and are omitted from listings, search, homepage and sitemap;
+  they never restore deleted snapshot content. Resolve recorded dependency conflicts
+  before their affected records move. After Property 41, delete the ownership bridge
+  and all remaining Property snapshot infrastructure.
+  The branch still needs deployment to protected Preview plus hosted visual, cache
+  and runtime-log checks. Create the approved staging owner and prove the browser
+  Media boundary before editor review. Complete a manual narrow-viewport pass there;
+  the in-app browser does not expose a 390 px viewport harness. Before Production,
+  prove independent Blob recovery and approve each migrated Property's content and
+  media for that environment. Exact dated import, backup, lifecycle and QA evidence
+  is recorded in
+  [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
@@ -227,7 +222,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining 40-property reconstruction snapshot in
+- [ ] Replace the remaining 39-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies
