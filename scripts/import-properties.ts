@@ -96,7 +96,7 @@ type ListingSeo = {
 type AmenityPlan = {
   category: AmenityCategory;
   hash: string;
-  iconUrl: string;
+  iconUrl?: string;
   key: string;
   name: LocalizedPair<string>;
 };
@@ -577,16 +577,9 @@ function buildPropertyAmenities(
         );
         return key;
       }
-      if (!item.icon) {
-        conflicts.push(
-          `${localized.en.slug}: amenity ${groupIndex + 1}.${itemIndex + 1} has no icon source`,
-        );
-        return key;
-      }
-
       const record = {
         category,
-        iconUrl: item.icon,
+        ...(item.icon ? { iconUrl: item.icon } : {}),
         key,
         name: { en: item.label, ja: japaneseItem.label },
       };
@@ -602,12 +595,14 @@ function buildPropertyAmenities(
         amenities.set(key, { ...record, hash: hashValue(record) });
       }
 
-      addMediaCandidate(mediaCandidates, item.icon, {
-        alt: { en: "", ja: "" },
-        decorative: true,
-        priority: 0,
-        role: `${localized.en.slug}:amenity:${key}`,
-      });
+      if (item.icon) {
+        addMediaCandidate(mediaCandidates, item.icon, {
+          alt: { en: "", ja: "" },
+          decorative: true,
+          priority: 0,
+          role: `${localized.en.slug}:amenity:${key}`,
+        });
+      }
       return key;
     });
   });
@@ -850,7 +845,15 @@ async function applyImport(
         await upsertLocalizedDraft({
           buildData: (locale) => ({
             category: amenity.category,
-            icon: requireReference(references.media, amenity.iconUrl, "media"),
+            ...(amenity.iconUrl
+              ? {
+                  icon: requireReference(
+                    references.media,
+                    amenity.iconUrl,
+                    "media",
+                  ),
+                }
+              : {}),
             importSource: createImportSource(
               amenity.key,
               amenity.hash,

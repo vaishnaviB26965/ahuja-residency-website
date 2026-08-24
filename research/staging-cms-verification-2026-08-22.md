@@ -701,13 +701,17 @@ retained for the remaining migrations instead of leaving staging inaccessible. A
 approved owner account must replace it before routine editor use; only then may the
 migration account be deleted.
 
-A post-KLJ archive is not yet recorded. Version-matched PostgreSQL clients could not
-complete a new pooler session during the final recovery check; the hung read-only
-attempts were stopped and their zero-byte placeholders were deleted. The verified
-pre-KLJ archive remains the clean rollback boundary for this slice. A fresh logical
-archive and isolated restore are required before any batch staging of the remaining
-36 Properties. Until that archive exists, the exact corrected KLJ import source is
-retained privately at
+A post-KLJ archive could not be recorded during the initial KLJ recovery check
+because version-matched PostgreSQL clients could not complete a pooler session; the
+hung read-only attempts were stopped and their zero-byte placeholders were deleted.
+That gate was later cleared before SAGE: the private custom-format
+`preview-post-klj-publication-20260824.dump` is 750,766 bytes, mode `0600`, and has
+SHA-256
+`eeef4816295d4f4a0e84be4426a1019135a344603f7d0ed7492a26669b353713`.
+PostgreSQL 17 listed 1,339 archive entries, and an isolated restore reproduced seven
+migrations, 171 Media, three Cities, 50 Amenities, 17 FAQs, 25 Testimonials, five
+published Properties and one User. The disposable cluster was deleted. The exact
+corrected KLJ import source is also retained privately at
 `/Users/akshay/Desktop/akshay-os-code/projects/.ahuja-private-backups/klj-import-source-20260824.tgz`.
 The mode-`0600`, 953,326-byte archive contains 435 entries and has SHA-256
 `990c9b5746b3e1c0c4fb79f0c44dd650a3f4bfaf0d285214498928e505369f45`.
@@ -724,3 +728,78 @@ compiled and typechecked, but static generation of the ten CMS-owned locale rout
 timed out on the same unavailable local-to-Supabase pooler session. It was stopped
 instead of spending two more retries. The exact protected Vercel build above remains
 the complete 285-page production-build proof for this tree.
+
+## Ahuja Residency SAGE Preview migration and cutover — 2026-08-24
+
+The owner directed that the current staging database password remain unchanged for
+the rest of the Property migration and be rotated once at the end. The six Preview
+database bindings updated for KLJ remain in use; no Production binding was changed,
+and no credential value is committed. The verified post-KLJ archive above was the
+fresh recovery point before SAGE.
+
+The dated production evidence was rechecked before import. SAGE has eight ordered
+manual hero images, a separate 13-image gallery, and three room types with three
+images each. The frontend source now keeps those roles separate and supplies
+scene-specific English and Japanese alternatives. Its exact related-card order is
+AR Suites Sohna Road, HAYs AIR and Ahuja Residences GCR. The intentionally iconless
+Wake-Up Service row is preserved as text instead of receiving an invented image;
+the minimal schema and mapper change permits that current editorial case while
+keeping icons optional for editors.
+
+The corrected one-slug plan contains one Property, the existing Delhi City, 33
+Amenities, 57 distinct Media, no FAQs and no Testimonials. The first guarded apply
+stopped before writes on a Japanese `Green Building` label that differed from the
+already-published canonical Amenity. SAGE was normalized to the retained canonical
+`環境配慮型建築` value. The successful apply then created 32 Media, two Amenities and
+one draft Property, while reusing 25 Media, 31 published Amenities and the Delhi City
+without mutation. All 57 Blob originals delivered image content. An immediate
+second run reported all 57 Media, 33 Amenities, the City and the Property unchanged,
+with zero creates or updates.
+
+The draft graph had both locales, eight heroes, 13 gallery images, 25 Hotel
+Amenities, eight Room Amenities, three rooms with three images each, three related
+Properties and 57 distinct linked Media. Publication traversed 34 dependencies,
+published only the two new Amenities plus SAGE, and left the 32 shared published
+dependencies unchanged. Staging totals became 203 Media, three Cities, 52
+Amenities, 17 FAQs, 25 Testimonials and six published Properties.
+
+After publication, SAGE was added to the ownership manifest and its generated facts,
+paired detail source, Hotel listing row, paired listing copy and frontend BookMyStay
+configuration were physically deleted. The BookMyStay contract remains Property ID
+`41418`, now read from Payload. English and Japanese detail pages, Hotel roots,
+Delhi listings, search and homepage use the published CMS record. The global Hotel
+order keeps SAGE between Cyber City 1 and GCR, the Delhi archive keeps Sunder Nagar
+before SAGE, and both sitemap locales retain the canonical route.
+
+Protected deployment `dpl_HqesMZU4yF7ZTEV4jkXfPGzG2M6j` passed 106 tests, strict
+TypeScript, the paired locale and 140-route audits, and its production build generated
+285 pages with a dynamic sitemap. Hosted English and Japanese detail QA found 54
+images with no failed requests, no missing `alt` attributes, one H1, one JSON-LD
+block, correct language and canonical metadata, no horizontal overflow, and no
+unlabelled image control. The eight-slide manual hero, separate gallery dialog,
+Escape close, three three-image room grids and exact related-card order worked.
+Local desktop and 390 px Japanese checks against the same Preview data covered the
+narrow layout; local Next image optimization cannot fetch the Blob store through
+this machine's NAT64 private-address guard, so direct delivered Blob URLs were used
+only for that local visual check. No application bypass was added.
+
+The hosted no-fallback lifecycle used a short-lived random administrator and the
+real Payload REST update path so the deployed hooks—not a CLI substitute—performed
+cache invalidation. One initial harness assertion expected the update document at
+the wrong JSON level; the authenticated mutation had already made SAGE draft. The
+corrected run immediately recovered it to published, then completed a fresh
+unpublish and republish. While unpublished, both detail locales returned 404 and all
+nine English/Japanese root, Delhi, search, homepage and sitemap consumers omitted
+the SAGE slug. The first republish check restored both 200 details and all nine
+consumers. Runtime logs recorded the full English and Japanese detail, archive,
+city, search and homepage revalidation set with no error. The temporary account was
+deleted; final database evidence is one User, six published Properties, SAGE
+published, and seven SAGE versions.
+
+Production approval remains separate. Define and substantiate the blank AQI value
+and Green Building claim; verify the three one-adult room sizes and their
+single-and-double-bed labels, all 33 Amenity rows, nine detail statements and 12
+nearby distances; and complete a non-booking BookMyStay `41418` live-read check.
+Durable rights and credits are still required for the current Ahuja and digitactix
+media candidates. The database archive still cannot independently restore Vercel
+Blob objects, so hosted Media replacement and deletion remain disabled.

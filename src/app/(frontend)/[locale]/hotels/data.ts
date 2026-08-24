@@ -64,13 +64,6 @@ export const hotels = [
     sortOrder: 11,
   },
   {
-    city: "Delhi",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/04/DSC01819-scaled.jpg",
-    slug: "ahuja-residency-sage",
-    sortOrder: 12,
-  },
-  {
     city: "Gurugram",
     image:
       "https://ahujaresidences.com/wp-content/uploads/2025/10/Ahuja-Residency-GCR-8-scaled.webp",

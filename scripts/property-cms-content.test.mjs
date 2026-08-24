@@ -185,6 +185,18 @@ test("maps a populated Payload Property into the public page contract", () => {
   assert.equal(result.property.testimonials[0].rating, null);
 });
 
+test("preserves an amenity that intentionally has no icon", () => {
+  const source = property();
+  source.featureGroups[0].amenities[0].icon = null;
+
+  const result = mapCmsPropertyPageData(source);
+
+  assert.deepEqual(result.property.featureGroups[0].items[0], {
+    icon: "",
+    label: "Wi-Fi",
+  });
+});
+
 test("maps enquiry mode without inventing a booking provider", () => {
   const result = mapCmsPropertyPageData(
     property({ booking: { mode: "enquiry" }, propertyType: "service-apartment" }),
@@ -317,6 +329,62 @@ test("maps KLJ's complete media, related-card, and SynXis contracts from Payload
   });
   assert.equal(result.property.heroImages.length, 14);
   assert.equal(result.property.galleryImages.length, 4);
+  assert.deepEqual(
+    result.property.roomTypes.map(({ images }) => images.length),
+    [3, 3, 3],
+  );
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+});
+
+test("maps SAGE's complete media, related-card, and BookMyStay contracts from Payload", () => {
+  const base = property();
+  const heroImages = Array.from({ length: 8 }, (_, index) =>
+    media(700 + index, `/api/media/file/sage-hero-${index + 1}.webp`, `Hero ${index + 1}`),
+  );
+  const galleryImages = Array.from({ length: 13 }, (_, index) =>
+    media(800 + index, `/api/media/file/sage-gallery-${index + 1}.webp`, `Gallery ${index + 1}`),
+  );
+  const rooms = Array.from({ length: 3 }, (_, roomIndex) => ({
+    ...base.rooms[0],
+    images: Array.from({ length: 3 }, (_, imageIndex) =>
+      media(
+        900 + roomIndex * 3 + imageIndex,
+        `/api/media/file/sage-room-${roomIndex + 1}-${imageIndex + 1}.webp`,
+        `Room ${roomIndex + 1} image ${imageIndex + 1}`,
+      ),
+    ),
+    key: `sage-room-${roomIndex + 1}`,
+    name: `SAGE room ${roomIndex + 1}`,
+  }));
+  const result = mapCmsPropertyPageData(
+    property({
+      booking: {
+        mode: "booking",
+        provider: "bookmystay",
+        providerPropertyId: "41418",
+      },
+      galleryImages,
+      heroImages,
+      relatedProperties: [
+        { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+        { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+        { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+      ],
+      rooms,
+      slug: "ahuja-residency-sage",
+    }),
+  );
+
+  assert.deepEqual(result.booking, {
+    hotelId: "41418",
+    provider: "bookmystay",
+  });
+  assert.equal(result.property.heroImages.length, 8);
+  assert.equal(result.property.galleryImages.length, 13);
   assert.deepEqual(
     result.property.roomTypes.map(({ images }) => images.length),
     [3, 3, 3],
@@ -530,6 +598,46 @@ test("keeps AIR, KLJ, Sunder and Noida ordered after their snapshots are removed
   );
   assert.equal(result[4].homepageImage, "sunder-home.webp");
   assert.equal(result[5].homepageImage, "noida-home.webp");
+});
+
+test("keeps SAGE between Cyber City 1 and GCR after its snapshot is removed", () => {
+  const result = mergePropertyListings(
+    [
+      {
+        city: "Gurugram",
+        image: "cyber-city-1.webp",
+        slug: "ahuja-residency-cyber-city-1",
+        sortOrder: 11,
+        title: "Cyber City 1",
+      },
+      {
+        city: "Gurugram",
+        image: "gcr.webp",
+        slug: "ahuja-residences-gcr",
+        sortOrder: 13,
+        title: "GCR",
+      },
+    ],
+    [
+      {
+        city: "Delhi",
+        image: "sage.webp",
+        slug: "ahuja-residency-sage",
+        sortOrder: 12,
+        title: "SAGE",
+      },
+    ],
+    ["ahuja-residency-sage"],
+  );
+
+  assert.deepEqual(
+    result.map(({ slug }) => slug),
+    [
+      "ahuja-residency-cyber-city-1",
+      "ahuja-residency-sage",
+      "ahuja-residences-gcr",
+    ],
+  );
 });
 
 test("resolves related cards from the canonical listing sources in editorial order", () => {

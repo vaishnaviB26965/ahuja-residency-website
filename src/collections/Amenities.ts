@@ -62,10 +62,9 @@ export const Amenities: CollectionConfig = {
       type: "upload",
       admin: {
         description:
-          "Approved raster icon. SVG sources are converted during import rather than served directly.",
+          "Optional approved raster icon. SVG sources are converted during import rather than served directly.",
       },
       relationTo: "media",
-      required: true,
     },
     importSourceField(),
   ],

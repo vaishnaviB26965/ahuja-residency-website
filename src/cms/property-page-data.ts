@@ -41,7 +41,10 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
             `Amenity ${groupIndex + 1}.${amenityIndex + 1}`,
           );
           return {
-            icon: mapCmsImage(populated.icon, `${populated.name} icon`).url,
+            icon:
+              populated.icon === null || populated.icon === undefined
+                ? ""
+                : mapCmsImage(populated.icon, `${populated.name} icon`).url,
             label: populated.name,
           };
         }),

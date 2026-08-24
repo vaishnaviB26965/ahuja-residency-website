@@ -46,10 +46,6 @@ export const propertyBookingConfigs = {
     hotelId: "41405",
     provider: "bookmystay",
   },
-  "ahuja-residency-sage": {
-    hotelId: "41418",
-    provider: "bookmystay",
-  },
   "ar-suites-fontana-bay": {
     hotelId: "41411",
     provider: "bookmystay",

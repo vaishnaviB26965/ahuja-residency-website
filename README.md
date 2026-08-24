@@ -70,15 +70,16 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
-Thirty-six Property details still use the shared reconstruction snapshot and
+Thirty-five Property details still use the shared reconstruction snapshot and
 exact-shape `src/content/property-details/en.json` and `ja.json` pairs. DLF Crest,
-Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences and AR Suites KLJ Square
-are explicitly CMS-owned: their localized text, facts, relationships, booking
-configuration and media are read server-side from published Payload data instead.
-Related-property choices for DLF, Noida, AIR and KLJ also live in Payload and
-resolve through the same canonical listing source used by the listing and search
-pages while those destinations are migrated. The loaders validate paired arrays
-and editorial-block shapes before combining localized text with shared facts, so
+Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR Suites KLJ Square
+and Ahuja Residency SAGE are explicitly CMS-owned: their localized text, facts,
+relationships, booking configuration and media are read server-side from published
+Payload data instead. Related-property choices for DLF, Noida, AIR, KLJ and SAGE
+live in Payload and resolve through the same canonical listing source used by the
+listing and search pages while those destinations are migrated. The loaders
+validate paired arrays and editorial-block shapes before combining localized text
+with shared facts, so
 translated labels
 cannot silently attach to the wrong image, amenity, room, or location. Runtime reads
 only the requested locale, and a CMS-owned Property never falls back to its deleted
@@ -157,10 +158,10 @@ its referenced versioned dependencies.
 After signing in to Payload, an editor can use a pilot Property's Preview action to
 render that localized draft through the real guest template. Ordinary guest requests
 use an explicit migration boundary: DLF Crest, Sunder Nagar, Ahuja Residency Noida,
-AIR by Ahuja Residences and AR Suites KLJ Square read published Payload only, while
-the remaining 36 slugs read the reviewed snapshot only. A slug enters that list only
-after it has durable media, a recovery point, publication approval and a reviewed
-cutover.
+AIR by Ahuja Residences, AR Suites KLJ Square and Ahuja Residency SAGE read published
+Payload only, while the remaining 35 slugs read the reviewed snapshot only. A slug
+enters that list only after it has durable media, a recovery point, publication
+approval and a reviewed cutover.
 Neither path silently substitutes the other when content is missing or invalid. The
 temporary merge is deleted after the final Property moves.
 

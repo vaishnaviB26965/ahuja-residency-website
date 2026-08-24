@@ -87,11 +87,11 @@ content ownership, and booking-provider cooperation are confirmed.
 **Current reconstruction cleanup ledger**
 
 - [ ] Complete the incremental Property cutover defined in decision 0003.
-  DLF Crest, Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences and AR
-  Suites KLJ Square are published in English and Japanese against the exact Preview
-  backend, their frontend runtime records are deleted, and the ownership manifest
-  contains exactly those five Properties. The other 36 Properties remain
-  snapshot-owned.
+  DLF Crest, Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR
+  Suites KLJ Square and Ahuja Residency SAGE are published in English and Japanese
+  against the exact Preview backend, their frontend runtime records are deleted,
+  and the ownership manifest contains exactly those six Properties. The other 35
+  Properties remain snapshot-owned.
   Current-public media and reconstructed facts are approved for this Preview
   migration only; Production still requires explicit rights, credit and fact
   decisions. The 56 unreferenced Blob artifacts from
@@ -111,16 +111,17 @@ content ownership, and booking-provider cooperation are confirmed.
   before their affected records move. After Property 41, delete the ownership bridge
   and all remaining Property snapshot infrastructure.
   The protected Preview deployment has passed hosted detail, listing, search,
-  sitemap, cache and runtime-log checks for KLJ in both locales. Replace the retained
-  migration-only staging administrator with an approved owner account before routine
-  editor use, and prove the browser Media boundary before editor uploads. AIR and KLJ
-  passed automated 390 px English and Japanese local checks against the exact Preview
-  database and Blob store; repeat the narrow-viewport pass on a hosted deployment
-  before Production. Also prove independent Blob recovery and approve each migrated
-  Property's content and media for that environment. Exact dated import, backup,
-  lifecycle and QA evidence is recorded in
+  homepage, sitemap, cache and runtime-log checks for KLJ and SAGE in both locales.
+  Replace the retained migration-only staging administrator with an approved owner
+  account before routine editor use, and prove the browser Media boundary before
+  editor uploads. AIR, KLJ and SAGE passed narrow-viewport English and Japanese
+  local checks against the exact Preview database and Blob store; repeat the
+  narrow-viewport pass on a hosted deployment before Production. Also prove
+  independent Blob recovery and approve each migrated Property's content and media
+  for that environment. Exact dated import, backup, lifecycle and QA evidence is
+  recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  The remaining 36 Properties may be imported together only as unpublished Preview
+  The remaining 35 Properties may be imported together only as unpublished Preview
   drafts after one complete read-only conflict/media preflight and a fresh recovery
   point. Publication, ownership-manifest entry, public cutover, bilingual QA and
   frontend-source deletion remain one Property per reviewed commit. No batch publish
@@ -232,7 +233,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining 36-property reconstruction snapshot in
+- [ ] Replace the remaining 35-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies

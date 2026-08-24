@@ -239,9 +239,9 @@ export interface Amenity {
   key: string;
   category: 'featured' | 'property' | 'room' | 'safety';
   /**
-   * Approved raster icon. SVG sources are converted during import rather than served directly.
+   * Optional approved raster icon. SVG sources are converted during import rather than served directly.
    */
-  icon: number | Media;
+  icon?: (number | null) | Media;
   importSource?: {
     system?: string | null;
     recordId?: string | null;
