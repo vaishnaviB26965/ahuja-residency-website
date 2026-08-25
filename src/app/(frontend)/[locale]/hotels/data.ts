@@ -24,13 +24,6 @@ export const hotels = [
   {
     city: "Pune",
     image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/32709.png",
-    slug: "ar-suites-fontana-bay",
-    sortOrder: 6,
-  },
-  {
-    city: "Pune",
-    image:
       "https://ahujaresidences.com/wp-content/uploads/2025/03/28693.jpg",
     slug: "ar-suites-jewels-royale",
     sortOrder: 7,

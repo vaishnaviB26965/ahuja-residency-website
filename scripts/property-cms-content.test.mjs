@@ -490,6 +490,79 @@ test("maps HAYs AIR's complete media, related-card, and BookMyStay contracts fro
   assert.deepEqual(result.property.roomTypes, []);
 });
 
+test("maps Fontana Bay's complete media, room, related-card, and BookMyStay contracts from Payload", () => {
+  const heroImages = Array.from({ length: 10 }, (_, index) =>
+    media(
+      1400 + index,
+      `/api/media/file/fontana-hero-${index + 1}.webp`,
+      `Hero ${index + 1}`,
+    ),
+  );
+  const galleryImages = Array.from({ length: 4 }, (_, index) =>
+    media(
+      1500 + index,
+      `/api/media/file/fontana-gallery-${index + 1}.webp`,
+      `Gallery ${index + 1}`,
+    ),
+  );
+  const roomImages = Array.from({ length: 6 }, (_, index) =>
+    media(
+      1600 + index,
+      `/api/media/file/fontana-room-${index + 1}.webp`,
+      `Room ${index + 1}`,
+    ),
+  );
+  const result = mapCmsPropertyPageData(
+    property({
+      booking: {
+        mode: "booking",
+        provider: "bookmystay",
+        providerPropertyId: "41411",
+      },
+      galleryImages,
+      heroImages,
+      relatedProperties: [
+        { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+        { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+        { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+      ],
+      rooms: [
+        {
+          description: "285 sq ft",
+          features: [{ label: "Double Bed" }],
+          images: roomImages.slice(0, 3),
+          key: "room-1",
+          name: "Deluxe Room",
+        },
+        {
+          description: "468 sq ft",
+          features: [{ label: "Double Bed" }],
+          images: roomImages.slice(3),
+          key: "room-2",
+          name: "Suite Room",
+        },
+      ],
+      slug: "ar-suites-fontana-bay",
+    }),
+  );
+
+  assert.deepEqual(result.booking, {
+    hotelId: "41411",
+    provider: "bookmystay",
+  });
+  assert.equal(result.property.heroImages.length, 10);
+  assert.equal(result.property.galleryImages.length, 4);
+  assert.deepEqual(
+    result.property.roomTypes.map(({ images }) => images.length),
+    [3, 3],
+  );
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -752,6 +825,48 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
       "ar-suites-sohna-road",
     ],
   );
+});
+
+test("keeps Fontana Bay between City Centre and Jewels after its snapshot is removed", () => {
+  const result = mergePropertyListings(
+    [
+      {
+        city: "Gurugram",
+        image: "city-centre.webp",
+        slug: "ahuja-residency-city-centre",
+        sortOrder: 3,
+        title: "City Centre",
+      },
+      {
+        city: "Pune",
+        image: "jewels.webp",
+        slug: "ar-suites-jewels-royale",
+        sortOrder: 7,
+        title: "Jewels Royale",
+      },
+    ],
+    [
+      {
+        city: "Pune",
+        homepageImage: "fontana-home.webp",
+        image: "fontana-listing.webp",
+        slug: "ar-suites-fontana-bay",
+        sortOrder: 6,
+        title: "Fontana Bay",
+      },
+    ],
+    ["ar-suites-fontana-bay"],
+  );
+
+  assert.deepEqual(
+    result.map(({ slug }) => slug),
+    [
+      "ahuja-residency-city-centre",
+      "ar-suites-fontana-bay",
+      "ar-suites-jewels-royale",
+    ],
+  );
+  assert.equal(result[1].homepageImage, "fontana-home.webp");
 });
 
 test("resolves related cards from the canonical listing sources in editorial order", () => {

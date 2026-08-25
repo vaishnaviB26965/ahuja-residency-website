@@ -1022,3 +1022,103 @@ indoor-pool, outdoor-splash-pool, terrace-dining and all 15 Amenity claims, then
 a non-booking live-read check of BookMyStay `41420`. Database archives still cannot
 independently restore Vercel Blob objects, so hosted Media replacement and deletion
 remain disabled until that recovery boundary is proven.
+
+## Fontana Bay Preview import and cutover — 2026-08-24
+
+The current English and Japanese Production pages were inspected at desktop and
+390-pixel mobile widths before import. The live Revolution Slider contains ten
+ordered hero images and the separate property gallery contains four ordered images;
+the old reconstruction source incorrectly treated those four gallery images as the
+only heroes. The corrected source preserves all ten heroes and four gallery images,
+two rooms with three images each, and the Production related-card order AR Suites
+Sohna Road, HAYs AIR and Ahuja Residences GCR. BookMyStay Property ID `41411`
+matches the repository and WordPress evidence. The duplicate `24 hrs power backup`
+row and matching duplicate icon were removed, and shared Japanese Amenity labels
+were normalized to the already-published canonical records.
+
+The ten hero, four gallery and six room originals were downloaded together to
+private temporary storage and inspected before upload. Scene-specific English and
+Japanese alternatives replaced the old numeric and filename-like text. The exact
+one-slug plan contained one Property, the new Pune City, 26 Amenities, five FAQs,
+four Testimonials and 41 distinct Media: ten hero, four gallery, six room, 26
+Amenity-icon roles, one listing image, one SEO image and one homepage image with
+URL-based reuse.
+
+Before the first Fontana write, the private mode-`0600` public-schema archive
+`preview-pre-fontana-content-20260824.dump` was created outside the repository. An
+initial zero-byte attempt was detected before any write and replaced; the retained
+542,994-byte archive has SHA-256
+`05c5dbe1bbae0dd6fb31ac01752cd931689ceb41319e5953fd6861dc37e79184` and 903 catalog
+entries. A clean isolated PostgreSQL 17 restore reproduced seven migrations, 226
+Media, three Cities, 57 Amenities, 17 FAQs, 25 Testimonials, eight Properties, one
+User and no Fontana record. The disposable restore cluster was stopped and deleted.
+
+The guarded apply created 22 Media, the Pune City, one Amenity, five FAQs, four
+Testimonials and one draft Property while reusing 19 Media and 25 published
+Amenities without mutation. All 41 Blob deliveries returned images, both Property
+locales were present and anonymous published reads returned zero. The immediate
+second run reported all 41 Media, 26 Amenities, the City, five FAQs, four
+Testimonials and the Property unchanged, with zero creates or updates.
+
+Before publication, the separate private mode-`0600` archive
+`preview-pre-fontana-publication-20260824.dump` was captured at 560,672 bytes with
+SHA-256 `cee03d91c2ef8fad4ade6ae4b6744333ebbf8f85d37ea2ce8398f8d74b561369` and 903
+catalog entries. Its isolated PostgreSQL 17 restore reproduced 248 Media, four
+Cities, 58 Amenities, 22 FAQs, 29 Testimonials, nine Properties, one User and
+Fontana exactly in draft state. The disposable cluster was stopped and deleted.
+Publication traversed 36 dependencies, promoted 11 new dependencies plus Fontana,
+and left 25 already-published shared dependencies unchanged.
+
+After publication, Fontana was added to the ownership manifest and its generated
+facts, paired detail source, Hotel listing row, paired listing copy, frontend
+BookMyStay configuration and homepage image override were physically deleted. The
+remaining snapshot contains 32 Properties; the CMS owns nine; the combined 41
+identities remain exact and disjoint. Fontana remains at Hotel sort order six,
+between AR Suites City Centre and AR Suites Jewels, and its curated homepage image
+now comes from the CMS relationship. No snapshot, booking or homepage-media fallback
+exists for Fontana.
+
+All 111 unit tests, lint, strict TypeScript, the paired locale audit (150 messages and
+9,422 content values), the 140-route audit and a complete 285-page production build
+passed under Node 24. Local English desktop and Japanese 390-pixel checks used the
+exact Preview database and Blob store. Both locales had one H1, one JSON-LD block,
+46 image elements with zero failures or missing `alt` attributes, no horizontal
+overflow, correct language and canonical metadata, hero count ten, gallery count
+four, the exact three-card related order, and working hero advance and gallery-dialog
+open/close controls. Both detail routes, both Hotel roots, both Pune archives, both
+search pages, both homepages and the dynamic sitemap returned 200 and contained
+Fontana.
+
+Protected deployment `dpl_6MwaRKekCsRmrSZLU5GPuw9RgKJi` passed the same 111 tests,
+audits, strict TypeScript and 285-page build; Production was not promoted. Vercel's
+authenticated Preview request path confirmed the deployed Fontana page and all
+public consumers behind deployment protection. The hosted no-fallback lifecycle
+used a short-lived random administrator and the real Payload REST update path so the
+deployed hooks performed cache invalidation. While Fontana was unpublished, both
+detail locales returned 404 and the English and Japanese Hotel roots, Pune archives,
+search pages, homepages and dynamic sitemap remained 200 while omitting Fontana.
+No published Property currently relates to Fontana, so there were no referring
+detail consumers for this slice. Republish restored both detail pages and all nine
+aggregate consumers on the first check. Fontana finished published with five
+versions, staging retained exactly one User, and the final 30-minute deployment-log
+window contained no error or fatal entries.
+
+The private post-publication archive
+`preview-post-fontana-publication-20260824.dump` is 567,157 bytes, mode `0600`, has
+SHA-256 `712ef9656b5750708bfda24b591eac2a58c1cf54322036f3e5fe73546436b073`, and
+contains 903 catalog entries. A clean isolated PostgreSQL 17 application-schema
+restore reproduced seven migrations, 248 Media, four Cities, 58 Amenities, 22 FAQs,
+29 Testimonials, nine Properties and one User. The restored Fontana record was
+published at sort order six with BookMyStay `41411`. The live latest version retained
+ten hero, four gallery, six room-image, 26 Amenity, five FAQ and four Testimonial
+relationships. The disposable cluster was stopped and deleted.
+
+Production approval remains separate. Durable rights and credits are required for
+the current media candidates. Reconcile the body copy's 19 one-bedroom and five
+two-bedroom suites with the structured Deluxe/Suite rooms; verify one-adult
+occupancy, bed types, room sizes, kitchenette scope, restaurant and all 26 retained
+Amenity claims; verify the duplicate Bund Garden distances and all other nearby
+distances; approve the four testimonial quotes and attributions; and make a
+non-booking live-read check of BookMyStay `41411`. Database archives still cannot
+independently restore Vercel Blob objects, so hosted Media replacement and deletion
+remain disabled until that recovery boundary is proven.

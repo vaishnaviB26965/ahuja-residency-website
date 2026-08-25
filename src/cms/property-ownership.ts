@@ -36,6 +36,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     slug: "hays-air-by-ahuja-residences",
   },
   {
+    propertyType: "hotel",
+    slug: "ar-suites-fontana-bay",
+  },
+  {
     propertyType: "service-apartment",
     slug: "dlf-crest-sector-54-gurgaon",
   },

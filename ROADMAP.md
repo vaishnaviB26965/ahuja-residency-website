@@ -88,11 +88,11 @@ content ownership, and booking-provider cooperation are confirmed.
 
 - [ ] Complete the incremental Property cutover defined in decision 0003.
   DLF Crest, Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR
-  Suites KLJ Square, Ahuja Residency SAGE, Ahuja Residences GCR and HAYs AIR by
-  Ahuja Residences are published in English and Japanese against the exact Preview
-  backend, their frontend runtime records are deleted, and the ownership manifest
-  contains exactly those eight Properties. The other 33 Properties remain
-  snapshot-owned.
+  Suites KLJ Square, Ahuja Residency SAGE, Ahuja Residences GCR, HAYs AIR by
+  Ahuja Residences and AR Suites Fontana Bay are published in English and Japanese
+  against the exact Preview backend, their frontend runtime records are deleted,
+  and the ownership manifest contains exactly those nine Properties. The other 32
+  Properties remain snapshot-owned.
   Current-public media and reconstructed facts are approved for this Preview
   migration only; Production still requires explicit rights, credit and fact
   decisions. The 56 unreferenced Blob artifacts from
@@ -112,8 +112,8 @@ content ownership, and booking-provider cooperation are confirmed.
   before their affected records move. After Property 41, delete the ownership bridge
   and all remaining Property snapshot infrastructure.
   The protected Preview deployment has passed hosted detail, listing, search,
-  homepage, sitemap, cache, related-card and runtime-log checks for KLJ, SAGE and
-  GCR in both locales. GCR's lifecycle rehearsal exposed and fixed a related-card
+  homepage, sitemap, cache, related-card and runtime-log checks through Fontana in
+  both locales. GCR's lifecycle rehearsal exposed and fixed a related-card
   edge while the referenced Property is unpublished; the final hosted rehearsal
   proved every affected referring page remains available without a fallback card.
   Replace the retained migration-only staging administrator with an approved owner
@@ -125,11 +125,11 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  The remaining 33 Properties may be imported together only as unpublished Preview
-  drafts after one complete read-only conflict/media preflight and a fresh recovery
-  point. Publication, ownership-manifest entry, public cutover, bilingual QA and
-  frontend-source deletion remain one Property per reviewed commit. No batch publish
-  or batch public cutover is allowed. Rotate the retained staging database password
+  Continue the remaining 32 Properties one at a time. Media for one Property may be
+  downloaded, verified and uploaded as a batch after its complete read-only preflight
+  and fresh recovery point; cross-Property batch import, publication and public cutover
+  remain disabled. Ownership-manifest entry, bilingual QA and frontend-source deletion
+  remain one Property per reviewed commit. Rotate the retained staging database password
   once the Property migration is complete, before routine editor or Production use.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
@@ -237,7 +237,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining 33-property reconstruction snapshot in
+- [ ] Replace the remaining 32-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies
