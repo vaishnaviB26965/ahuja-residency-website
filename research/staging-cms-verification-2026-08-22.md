@@ -1527,3 +1527,100 @@ identity and SEO copy remain editorial approval items. Property enquiry delivery
 remains disabled. Database archives still cannot restore Vercel Blob objects
 independently, so hosted Media replacement and deletion remain disabled until that
 recovery boundary is proven.
+
+## Ahuja Residency Mayfield Garden Preview import and cutover — 2026-08-25
+
+The current English and Japanese Production pages were inspected before import.
+The stale reconstruction's four March images were moved from the hero into their
+actual gallery role, and the live eight-image Revolution Slider order was restored
+from current Ahuja-hosted originals. The Superior Room retains its three inspected
+images in source order. The original `68549.jpg` serves gallery, listing and SEO
+roles instead of adding a generated rendition. Paired scene alternatives replace
+blank, numeric and filename-only source text, and the related-card order remains AR
+Suites Sohna Road, HAYs AIR and Ahuja Residences GCR.
+
+Six Japanese shared-Amenity labels were normalized to their already-published
+records. The corrected one-slug plan contained one Property, the existing Gurugram
+City, 31 Amenities, no FAQs, four Testimonials and 40 distinct Media: eight hero,
+four gallery, three Room and 25 unique Amenity-icon files, with listing and SEO
+reuse. The guarded apply created 16 Media, the new Clothes Rack Amenity, four
+Testimonials and one draft Property while reusing 24 Media, 30 published Amenities
+and Gurugram without mutation. All 40 Blob deliveries and paired locale records
+passed, anonymous published reads returned zero while draft, and the immediate
+rerun reported every selected record unchanged. Publication traversed 36
+dependencies, promoted the five new dependencies plus Mayfield Garden, and retained
+31 published dependencies.
+
+The exact post-DLF archive was the pre-Mayfield recovery point because authoritative
+Preview counts still matched. The final private archive
+`preview-post-mayfield-publication-20260825.dump` is 688,794 bytes, mode `0600`, has
+SHA-256
+`bdf9f0b7ca76dbcfb4374e77f0b6d79060873c08f377bfa421a4483c78a47cc4`
+and contains 903 PostgreSQL 17 catalog entries. The scheduled five-Property batch
+rehearsal restored that archive into an isolated PostgreSQL 17 instance and
+reproduced all seven migrations, the exact collection counts and the published
+Mayfield record with sort order ten and BookMyStay `41416`.
+
+Mayfield Garden was added to the ownership manifest and its generated facts, paired
+detail source, Hotel listing row, paired listing copy and frontend BookMyStay
+configuration were physically deleted. The remaining snapshot has 26 Properties;
+Payload owns 15; the combined 41 identities remain exact and disjoint. Explicit sort
+order ten keeps Mayfield after DLF Phase 2 and before Cyber City 1. The curated
+homepage continues to include Mayfield from the published CMS listing. The
+independent Gurugram event page and bilingual festival Blog article retain their
+editorial Mayfield references rather than becoming Property fallbacks.
+
+Local Preview-backed English desktop and Japanese 390-pixel review found one H1 and
+one JSON-LD block, correct localized metadata, no horizontal overflow, no missing
+alternatives and no delivered-image failures. All eight hero, four gallery and three
+Room images render in the audited order; hero advance, gallery advance and the
+gallery dialog passed. The page retains Amenity groups 21/10, one Room record, no
+FAQs, four Testimonials, nearby groups 8/4/2, the exact related order and a visible
+mobile booking action. The BookMyStay handoff reached the verified `41416` property
+with dates, occupancy and the default campaign source without starting a
+transaction. Both Hotel roots, Gurugram archives, normal and ten-day searches,
+homepages, the sitemap and the independent event and Blog consumers passed in both
+locales.
+
+The focused no-fallback rehearsal used the persistent staging administrator and
+Payload's real all-locale unpublish operation. Both detail locales became 404 and
+Hotel roots, Gurugram archives, search, home and sitemap omitted Mayfield while the
+independent event and Blog pages remained available; no deleted snapshot content
+returned. Payload's generic REST publish request could not satisfy all localized
+required fields from a status-only body, so the verified guarded publication command
+restored the already-retained bilingual record without rewriting content. A clean
+development process then confirmed both details and every aggregate consumer were
+restored. The first restarted process exposed a malformed disposable `.next` cache
+left by the interrupted server; repository JSON validation passed, moving the cache
+aside and recompiling restored all routes, confirming that neither the database nor
+the content was damaged.
+
+The five-Property batch boundary then passed all 119 Node tests, lint, strict
+TypeScript, the 150-message/8,762-value paired-locale audit and all 140 route
+identities under Node 24. The full production build generated all 285 pages. The
+protected Preview deployment `dpl_GBgvSArQJQxM4XXne6ofFnuyRD1R` reached Ready after
+repeating the test, locale, route, type and build gates. Authenticated hosted review
+passed the English desktop and Japanese 390-pixel Mayfield details, both Hotel roots,
+both Gurugram archives, both searches and both homepages; the protected sitemap
+contained both canonical Mayfield URLs. The deployment had no error-level runtime
+logs after those requests. The batch's full hosted edit/unpublish/republish sweep was
+already completed at Parklane, its first Property; the focused Mayfield lifecycle,
+fresh deployment-scoped cache and successful isolated restore close the remaining
+batch evidence without repeating that destructive sweep.
+
+The authoritative final Preview state is seven migrations, 371 Media, four Cities,
+77 Amenities, 37 FAQs, 55 Testimonials, 15 Properties and one User. Mayfield is
+published at sort order ten with BookMyStay `41416`, four retained versions, paired
+latest locale rows, eight hero, four gallery, 31 Amenity, four Testimonial, three
+Room-image and three related-Property relationships.
+
+Production approval remains separate. Confirm durable rights and credits for the
+15 Property photos and 25 icon candidates, especially the three hero files formerly
+served by Digitactix; reconcile the single structured Superior Room with Premium
+and Studio claims, its one-adult and simultaneous Single/Double Bed labels, and the
+hotel route with SEO that says “premium serviced apartments”; verify all 31 Amenity
+claims and 14 nearby facts; and approve the four testimonial quotes, attributions
+and Japanese translations. Localized Japanese identity and SEO remain editorial
+approval items. Property enquiry delivery remains disabled. Database archives still
+cannot restore Vercel Blob objects independently, so hosted Media replacement and
+deletion remain disabled until that recovery boundary is proven.

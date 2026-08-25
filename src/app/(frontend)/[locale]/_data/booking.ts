@@ -22,10 +22,6 @@ export const propertyBookingConfigs = {
     hotelId: "41417",
     provider: "bookmystay",
   },
-  "ahuja-residency-mayfield-garden": {
-    hotelId: "41416",
-    provider: "bookmystay",
-  },
   "ar-suites-sohna-road": {
     hotelId: "41421",
     provider: "bookmystay",

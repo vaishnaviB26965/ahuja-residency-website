@@ -70,18 +70,19 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
-Twenty-seven Property details still use the shared reconstruction snapshot and
+Twenty-six Property details still use the shared reconstruction snapshot and
 exact-shape `src/content/property-details/en.json` and `ja.json` pairs. DLF Crest,
 Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR Suites KLJ Square,
 Ahuja Residency SAGE, Ahuja Residences GCR, HAYs AIR by Ahuja Residences and AR
 Suites Fontana Bay, AR Suites Jewels Royale, Ahuja Residency PARKLANE, Ahuja
-Residency CITY CENTRE, Ahuja Residency CYBERCITY-2 and Ahuja Residency DLF PHASE-2
+Residency CITY CENTRE, Ahuja Residency CYBERCITY-2, Ahuja Residency DLF PHASE-2
+and Ahuja Residency Mayfield Garden
 are explicitly CMS-owned:
 their
 localized text, facts, relationships, booking configuration and media are read
 server-side from published Payload data instead. Related-property choices for DLF,
 Noida, AIR, KLJ, SAGE, HAYs AIR, Fontana Bay, Jewels Royale, Parklane, City Centre,
-Cybercity 2 and DLF Phase 2 live in Payload. They resolve through
+Cybercity 2, DLF Phase 2 and Mayfield Garden live in Payload. They resolve through
 the canonical listing source used by listing and search pages while those
 destinations are migrated. The loaders
 validate paired arrays and editorial-block shapes before combining localized text
@@ -167,8 +168,8 @@ use an explicit migration boundary: DLF Crest, Sunder Nagar, Ahuja Residency Noi
 AIR by Ahuja Residences, AR Suites KLJ Square, Ahuja Residency SAGE and Ahuja
 Residences GCR, plus HAYs AIR by Ahuja Residences, AR Suites Fontana Bay and AR
 Suites Jewels Royale, Ahuja Residency PARKLANE, Ahuja Residency CITY CENTRE and
-Ahuja Residency CYBERCITY-2, plus Ahuja Residency DLF PHASE-2, read published
-Payload only, while the remaining 27
+Ahuja Residency CYBERCITY-2, plus Ahuja Residency DLF PHASE-2 and Ahuja Residency
+Mayfield Garden, read published Payload only, while the remaining 26
 slugs read the reviewed snapshot only. A slug enters that list only after it has durable media,
 a recovery point, publication approval and a reviewed cutover.
 Neither path silently substitutes the other when content is missing or invalid. The

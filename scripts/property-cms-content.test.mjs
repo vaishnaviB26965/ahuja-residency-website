@@ -32,6 +32,19 @@ function media(id, url, alt) {
   };
 }
 
+function amenity(id, key) {
+  return {
+    _status: "published",
+    category: "featured",
+    createdAt: now,
+    icon: media(10_000 + id, `/api/media/file/${key}.svg`, ""),
+    id,
+    key,
+    name: key,
+    updatedAt: now,
+  };
+}
+
 function property(overrides = {}) {
   const hero = media(1, "/api/media/file/hero.webp", "Localized hero");
   const icon = media(2, "/api/media/file/icon.webp", "");
@@ -936,6 +949,136 @@ test("maps DLF Phase 2's complete media, room, related-card, and BookMyStay cont
   assert.equal(listing.sortOrder, 9);
 });
 
+test("maps Mayfield's complete media, amenity, room, related-card, and BookMyStay contracts from Payload", () => {
+  const heroImages = Array.from({ length: 8 }, (_, index) =>
+    media(
+      3500 + index,
+      `/api/media/file/mayfield-hero-${index + 1}.webp`,
+      `Hero ${index + 1}`,
+    ),
+  );
+  const galleryImages = Array.from({ length: 4 }, (_, index) =>
+    media(
+      3600 + index,
+      `/api/media/file/mayfield-gallery-${index + 1}.webp`,
+      `Gallery ${index + 1}`,
+    ),
+  );
+  const roomImages = Array.from({ length: 3 }, (_, index) =>
+    media(
+      3700 + index,
+      `/api/media/file/mayfield-room-${index + 1}.webp`,
+      `Room ${index + 1}`,
+    ),
+  );
+  const document = property({
+    booking: {
+      mode: "booking",
+      provider: "bookmystay",
+      providerPropertyId: "41416",
+    },
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 21 }, (_, index) =>
+          amenity(3800 + index, `mayfield-hotel-${index + 1}`),
+        ),
+        title: "Hotel Amenities",
+      },
+      {
+        amenities: Array.from({ length: 10 }, (_, index) =>
+          amenity(3900 + index, `mayfield-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages,
+    heroImages,
+    listingImage: media(4000, "/api/media/file/mayfield-listing.webp", "Listing"),
+    listingTitle: "Ahuja Residency Mayfield Garden – Gurugram",
+    nearbyGroups: [
+      {
+        heading: "Top Attractions",
+        places: Array.from({ length: 8 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Attraction ${index + 1}`,
+        })),
+      },
+      {
+        heading: "Public Transport",
+        places: Array.from({ length: 4 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Transport ${index + 1}`,
+        })),
+      },
+      {
+        heading: "Nearest Airports",
+        places: Array.from({ length: 2 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Airport ${index + 1}`,
+        })),
+      },
+    ],
+    relatedProperties: [
+      { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+      { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+      { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+    ],
+    rooms: [
+      {
+        description: "275 sq ft",
+        features: [{ label: "Single Bed" }, { label: "Double Bed" }],
+        images: roomImages,
+        key: "superior-room",
+        name: "Superior Room",
+      },
+    ],
+    slug: "ahuja-residency-mayfield-garden",
+    sortOrder: 10,
+    testimonials: Array.from({ length: 4 }, (_, index) => ({
+      _status: "published",
+      author: `Guest ${index + 1}`,
+      createdAt: now,
+      id: 4100 + index,
+      key: `mayfield-guest-${index + 1}`,
+      quote: `Quote ${index + 1}`,
+      rating: 5,
+      updatedAt: now,
+    })),
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.deepEqual(result.booking, {
+    hotelId: "41416",
+    provider: "bookmystay",
+  });
+  assert.equal(result.property.heroImages.length, 8);
+  assert.equal(result.property.galleryImages.length, 4);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ items }) => items.length),
+    [21, 10],
+  );
+  assert.deepEqual(
+    result.property.roomTypes.map(({ images }) => images.length),
+    [3],
+  );
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [8, 4, 2],
+  );
+  assert.equal(result.property.faqs.length, 0);
+  assert.equal(result.property.testimonials.length, 4);
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+  assert.equal(listing.slug, "ahuja-residency-mayfield-garden");
+  assert.equal(listing.sortOrder, 10);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -1201,16 +1344,9 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
   );
 });
 
-test("keeps CMS Fontana Bay, Jewels, Cybercity 2 and DLF Phase 2 before remaining snapshot hotels", () => {
+test("keeps CMS Fontana Bay, Jewels, Cybercity 2, DLF Phase 2 and Mayfield before remaining snapshot hotels", () => {
   const result = mergePropertyListings(
     [
-      {
-        city: "Gurugram",
-        image: "mayfield.webp",
-        slug: "ahuja-residency-mayfield-garden",
-        sortOrder: 10,
-        title: "Mayfield Garden",
-      },
       {
         city: "Gurugram",
         image: "cyber-city-1.webp",
@@ -1257,12 +1393,20 @@ test("keeps CMS Fontana Bay, Jewels, Cybercity 2 and DLF Phase 2 before remainin
         sortOrder: 9,
         title: "DLF Phase 2",
       },
+      {
+        city: "Gurugram",
+        image: "mayfield.webp",
+        slug: "ahuja-residency-mayfield-garden",
+        sortOrder: 10,
+        title: "Mayfield Garden",
+      },
     ],
     [
       "ar-suites-fontana-bay",
       "ar-suites-jewels-royale",
       "ahuja-residency-cybercity-2",
       "ahuja-residency-dlf-phase-2",
+      "ahuja-residency-mayfield-garden",
     ],
   );
 

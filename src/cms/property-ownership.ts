@@ -60,6 +60,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     slug: "ahuja-residency-dlf-phase-2",
   },
   {
+    propertyType: "hotel",
+    slug: "ahuja-residency-mayfield-garden",
+  },
+  {
     propertyType: "service-apartment",
     slug: "dlf-crest-sector-54-gurgaon",
   },
