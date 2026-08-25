@@ -640,6 +640,88 @@ test("maps Jewels Royale's complete media, room, related-card, and SynXis contra
   ]);
 });
 
+test("maps Parklane's complete media, room, related-card, and BookMyStay contracts from Payload", () => {
+  const heroImages = Array.from({ length: 10 }, (_, index) =>
+    media(
+      2000 + index,
+      `/api/media/file/parklane-hero-${index + 1}.webp`,
+      `Hero ${index + 1}`,
+    ),
+  );
+  const galleryImages = Array.from({ length: 4 }, (_, index) =>
+    media(
+      2100 + index,
+      `/api/media/file/parklane-gallery-${index + 1}.webp`,
+      `Gallery ${index + 1}`,
+    ),
+  );
+  const roomImages = Array.from({ length: 6 }, (_, index) =>
+    media(
+      2200 + index,
+      `/api/media/file/parklane-room-${index + 1}.webp`,
+      `Room ${index + 1}`,
+    ),
+  );
+  const document = property({
+    booking: {
+      mode: "booking",
+      provider: "bookmystay",
+      providerPropertyId: "41405",
+    },
+    galleryImages,
+    heroImages,
+    listingImage: media(
+      2300,
+      "/api/media/file/parklane-listing.webp",
+      "Listing",
+    ),
+    listingTitle: "Ahuja Residency PARKLANE – Gurugram",
+    relatedProperties: [
+      { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+      { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+      { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+    ],
+    rooms: [
+      {
+        description: "300 sq ft",
+        features: [{ label: "Double Bed" }],
+        images: roomImages.slice(0, 3),
+        key: "room-1",
+        name: "Deluxe Room",
+      },
+      {
+        description: "520 sq ft",
+        features: [{ label: "Double Bed" }],
+        images: roomImages.slice(3),
+        key: "room-2",
+        name: "Suite Room",
+      },
+    ],
+    slug: "ahuja-residency-parklane",
+    sortOrder: 2,
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.deepEqual(result.booking, {
+    hotelId: "41405",
+    provider: "bookmystay",
+  });
+  assert.equal(result.property.heroImages.length, 10);
+  assert.equal(result.property.galleryImages.length, 4);
+  assert.deepEqual(
+    result.property.roomTypes.map(({ images }) => images.length),
+    [3, 3],
+  );
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+  assert.equal(listing.slug, "ahuja-residency-parklane");
+  assert.equal(listing.sortOrder, 2);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -771,16 +853,9 @@ test("keeps DLF first after its snapshot listing is physically removed", () => {
   );
 });
 
-test("keeps AIR, KLJ, Sunder and Noida ordered after their snapshots are removed", () => {
+test("keeps AIR, KLJ, Parklane, Sunder and Noida ordered after their snapshots are removed", () => {
   const result = mergePropertyListings(
     [
-      {
-        city: "Gurugram",
-        image: "parklane.webp",
-        slug: "ahuja-residency-parklane",
-        sortOrder: 2,
-        title: "Parklane",
-      },
       {
         city: "Gurugram",
         image: "city-centre.webp",
@@ -805,6 +880,13 @@ test("keeps AIR, KLJ, Sunder and Noida ordered after their snapshots are removed
         title: "KLJ",
       },
       {
+        city: "Gurugram",
+        image: "parklane.webp",
+        slug: "ahuja-residency-parklane",
+        sortOrder: 2,
+        title: "Parklane",
+      },
+      {
         city: "Delhi",
         homepageImage: "sunder-home.webp",
         image: "sunder-listing.webp",
@@ -824,6 +906,7 @@ test("keeps AIR, KLJ, Sunder and Noida ordered after their snapshots are removed
     [
       "air-by-ahuja-residences",
       "ar-suites-klj-square",
+      "ahuja-residency-parklane",
       "ahuja-residency-sunder-nagar",
       "ahuja-residency-noida",
     ],

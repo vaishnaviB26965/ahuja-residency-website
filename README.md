@@ -70,16 +70,17 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
-Thirty-one Property details still use the shared reconstruction snapshot and
+Thirty Property details still use the shared reconstruction snapshot and
 exact-shape `src/content/property-details/en.json` and `ja.json` pairs. DLF Crest,
 Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR Suites KLJ Square,
 Ahuja Residency SAGE, Ahuja Residences GCR, HAYs AIR by Ahuja Residences and AR
-Suites Fontana Bay, plus AR Suites Jewels Royale, are explicitly CMS-owned: their
+Suites Fontana Bay, AR Suites Jewels Royale and Ahuja Residency PARKLANE are
+explicitly CMS-owned: their
 localized text, facts, relationships, booking configuration and media are read
 server-side from published Payload data instead. Related-property choices for DLF,
-Noida, AIR, KLJ, SAGE, HAYs AIR, Fontana Bay and Jewels Royale live in Payload and
-resolve through the same canonical listing source used by the listing and search
-pages while those destinations are migrated. The loaders
+Noida, AIR, KLJ, SAGE, HAYs AIR, Fontana Bay, Jewels Royale and Parklane live in
+Payload and resolve through the same canonical listing source used by the listing
+and search pages while those destinations are migrated. The loaders
 validate paired arrays and editorial-block shapes before combining localized text
 with shared facts, so
 translated labels
@@ -162,8 +163,9 @@ render that localized draft through the real guest template. Ordinary guest requ
 use an explicit migration boundary: DLF Crest, Sunder Nagar, Ahuja Residency Noida,
 AIR by Ahuja Residences, AR Suites KLJ Square, Ahuja Residency SAGE and Ahuja
 Residences GCR, plus HAYs AIR by Ahuja Residences, AR Suites Fontana Bay and AR
-Suites Jewels Royale, read published Payload only, while the remaining 31 slugs read
-the reviewed snapshot only. A slug enters that list only after it has durable media,
+Suites Jewels Royale and Ahuja Residency PARKLANE, read published Payload only,
+while the remaining 30 slugs read the reviewed snapshot only. A slug enters that
+list only after it has durable media,
 a recovery point, publication approval and a reviewed cutover.
 Neither path silently substitutes the other when content is missing or invalid. The
 temporary merge is deleted after the final Property moves.

@@ -15,7 +15,7 @@ const selection = {
   rooms: 3,
 };
 
-test("keeps the audited provider configuration for the 7 snapshot-owned hotels", () => {
+test("keeps the audited provider configuration for the 6 snapshot-owned hotels", () => {
   assert.deepEqual(propertyBookingConfigs, {
     "ahuja-residency-city-centre": {
       hotelId: "69869",
@@ -37,10 +37,6 @@ test("keeps the audited provider configuration for the 7 snapshot-owned hotels",
       hotelId: "41416",
       provider: "bookmystay",
     },
-    "ahuja-residency-parklane": {
-      hotelId: "41405",
-      provider: "bookmystay",
-    },
     "ar-suites-sohna-road": {
       hotelId: "41421",
       provider: "bookmystay",
@@ -55,6 +51,7 @@ test("keeps the audited provider configuration for the 7 snapshot-owned hotels",
   assert.equal(getPropertyBookingConfig("hays-air-by-ahuja-residences"), null);
   assert.equal(getPropertyBookingConfig("ar-suites-fontana-bay"), null);
   assert.equal(getPropertyBookingConfig("ar-suites-jewels-royale"), null);
+  assert.equal(getPropertyBookingConfig("ahuja-residency-parklane"), null);
   assert.equal(getPropertyBookingConfig("service-apartment"), null);
   assert.equal(getPropertyBookingConfig("__proto__"), null);
 });

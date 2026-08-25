@@ -1205,3 +1205,85 @@ distances, the five FAQ answers, and all four testimonial quotes and attribution
 Perform a non-booking live-read of SynXis `96787` / `34682`. Database archives still
 cannot independently restore Vercel Blob objects, so hosted Media replacement and
 deletion remain disabled until that recovery boundary is proven.
+
+## Ahuja Residency PARKLANE Preview import and cutover — 2026-08-24
+
+The current English and Japanese Production pages were inspected at desktop and
+390-pixel mobile widths before import. The corrected source preserves ten ordered
+Revolution Slider heroes, the separate four-image gallery, Deluxe and Suite rooms
+with three images each, the related-card order AR Suites Sohna Road, HAYs AIR and
+Ahuja Residences GCR, and BookMyStay Property `41405`. The four old numeric hero
+records were moved to their actual gallery role, a separate Closest Airports group
+was restored, filename-like media alternatives were replaced with paired scene text,
+and six shared Japanese Amenity labels were normalized to the already-published
+canonical records.
+
+The one-slug plan contained one Property, the existing Gurugram City, 31 Amenities,
+no FAQs, four Testimonials and 46 distinct Media: ten hero, four gallery, six room,
+31 Amenity-icon, listing and SEO roles with URL-based reuse. The guarded apply
+created 23 Media, two Amenities, four Testimonials and one draft Property while
+reusing 23 Media, 29 published Amenities and the City without mutation. A later
+source-redownload retry lost its upstream socket before writes; direct database and
+Blob verification instead proved both locale rows, the exact relationship graph and
+all 46 public image deliveries. Publication traversed 36 dependencies, promoted six
+new dependencies plus Parklane, and retained 30 already-published dependencies.
+
+Before Parklane, the private post-Jewels archive
+`preview-post-jewels-publication-20260824.dump` was captured at 594,848 bytes with
+mode `0600`, SHA-256
+`5d8a50bc7562d48806315169d6ae605189ed142ab1649d6086d855729458ab59`
+and 903 catalog entries. Its clean PostgreSQL 17 restore reproduced seven migrations,
+270 Media, four Cities, 59 Amenities, 27 FAQs, 33 Testimonials, ten Properties and
+one User, with Jewels published at sort order seven. This is the first full restore
+rehearsal for the current batch.
+
+Parklane was then added to the ownership manifest and its generated facts, paired
+detail source, Hotel listing row, paired listing copy and frontend BookMyStay
+configuration were physically deleted. The remaining snapshot has 30 Properties;
+Payload owns 11; the combined 41 identities remain exact and disjoint. Parklane stays
+at Hotel sort order two, remains intentionally excluded from ten-day search results
+and the curated homepage, and now obtains all detail, listing, media, related-card
+and booking data from Payload without a frontend fallback.
+
+Local Preview-backed English desktop and Japanese mobile review found one H1 and one
+JSON-LD block, no horizontal overflow, correct localized metadata, all ten heroes,
+four gallery images, both rooms and six room images, 31 Amenities, four Testimonials
+and the exact three-card related order. Hero advance, gallery navigation and dialog
+open/close, testimonial advance, both detail locales, both Hotel roots, both Gurugram
+archives, both search pages, both homepages, the ten-day exception and the sitemap
+passed. All 115 unit tests, lint, strict TypeScript, the paired locale audit (150
+messages and 9,179 content values), the 140-route audit and a complete 285-page
+production build passed under Node 24 locally and in protected Preview deployment
+`dpl_GYi694KN31SEeJvzFqz8GMqTRnWu`; Production was not promoted.
+
+The hosted first-of-batch lifecycle used the persistent staging administrator and
+Payload's real REST operations. A reversible English listing-title marker appeared
+only on the English Hotel root, Gurugram archive and search, then the exact original
+title was restored. The clean `unpublishAllLocales` action made both detail locales
+404 and removed Parklane from both Hotel roots, Gurugram archives, searches and the
+sitemap while every aggregate remained 200 and no snapshot content returned. The
+general Gurugram venue page intentionally retained its editorial Parklane link to the
+404 route; that separate cross-page content dependency is not a Property fallback.
+Republish restored both details and all expected consumers on the first check.
+
+The authoritative final Preview state is seven migrations, 293 Media, four Cities,
+61 Amenities, 27 FAQs, 37 Testimonials, 11 Properties and one User. Parklane is
+published at sort order two with BookMyStay `41405`, eight retained versions, paired
+latest locale rows, ten hero, four gallery, six room-image, 31 Amenity and four
+Testimonial relationships. The private post-publication archive
+`preview-post-parklane-publication-20260824.dump` is 617,342 bytes, mode `0600`, has
+SHA-256 `4f4d91d40f44966caa775b3aecfb3022e4a758c11e042aa93bdfda256094fd02`
+and contains 903 PostgreSQL 17 catalog entries. Under the approved batch policy this
+intervening checkpoint was verified without another redundant restore; the next full
+restore is due by the end of the five-Property batch or immediately after a shared
+contract change or suspicious result.
+
+Production approval remains separate. Confirm durable media rights and credits and
+the four testimonial attributions; reconcile Deluxe/Suite structured rooms with the
+body's Deluxe/Studio wording and verify occupancy, bed types and sizes; verify
+Strawn Park, balcony/view, linen, bathroom, solar-water, restaurant, banquet and
+event claims; resolve the venue name `Pavillion` versus `Cafe Breeze`; and correct or
+approve the malformed, duplicated and unverified nearby entries. Perform a
+non-booking live-read of BookMyStay `41405`. Database archives still cannot restore
+Vercel Blob objects independently, so hosted Media replacement and deletion remain
+disabled until that recovery boundary is proven.
