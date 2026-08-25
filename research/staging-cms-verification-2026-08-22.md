@@ -1441,3 +1441,89 @@ identity continues to rely on the captured WordPress mapping. Property enquiry
 delivery remains disabled. Database archives still cannot restore Vercel Blob
 objects independently, so hosted Media replacement and deletion remain disabled
 until that recovery boundary is proven.
+
+## Ahuja Residency DLF PHASE-2 Preview import and cutover — 2026-08-25
+
+The current English and Japanese Production pages were inspected before import.
+The stale reconstruction's four March images were moved from the hero into their
+actual gallery role, and the live eleven-image Revolution Slider order was restored
+from current Ahuja-hosted originals. Both Room records retain three inspected images
+in their source order. The original `5905.jpg` now serves gallery, listing and SEO
+roles instead of importing the stale resized rendition. Paired scene alternatives
+replace blank, numeric and filename-only source text, and the exact related-card
+order remains AR Suites Sohna Road, HAYs AIR and Ahuja Residences GCR.
+
+Six Japanese shared-Amenity labels were normalized to their already-published
+records. The corrected one-slug plan contained one Property, the existing Gurugram
+City, 25 Amenities, five FAQs, six Testimonials and 40 distinct Media: eleven hero,
+four gallery, six Room and 19 unique Amenity-icon files, with listing and SEO reuse.
+The guarded apply created 21 Media, five FAQs, six Testimonials and one draft
+Property while reusing 19 Media, all 25 published Amenities and Gurugram without
+mutation. All 40 Blob deliveries and paired locale records passed, anonymous
+published reads returned zero while draft, and the immediate rerun reported every
+selected record unchanged. Publication traversed 37 dependencies, promoted the
+eleven new dependencies plus DLF Phase 2, and retained 26 published dependencies.
+
+Before the first write, the private mode-`0600` archive
+`preview-pre-dlf-phase-2-20260825.dump` was captured at 656,797 bytes with SHA-256
+`3feaeec9b3f5085243fded9ac5d696bb959f8a9a9919c484d2db041b967e9f2e`
+and 903 PostgreSQL 17 catalog entries. The final private archive
+`preview-post-dlf-phase-2-publication-20260825.dump` is 674,889 bytes, mode `0600`,
+has SHA-256
+`ae292b6abd464fe1d11f5c60ccc52ac8d1aa1d81260ff358187ab93e77a8423f`
+and contains 903 catalog entries. Under the approved batch policy these archives
+were verified without another restore. The current batch's full restore baseline
+remains the post-Jewels rehearsal; another full rehearsal is due after the next
+Property, the fifth in this batch, or immediately after a suspicious result or
+shared-contract change.
+
+DLF Phase 2 was added to the ownership manifest and its generated facts, paired
+detail source, Hotel listing row, paired listing copy and frontend BookMyStay
+configuration were physically deleted. The remaining snapshot has 27 Properties;
+Payload owns 14; the combined 41 identities remain exact and disjoint. Explicit sort
+order nine keeps DLF Phase 2 after Cybercity 2 and before Mayfield Garden. The
+curated homepage continues to include the Property from its published CMS listing.
+Two bilingual Blog articles retain independent editorial links; during unpublish
+those articles remain available while the Property link correctly resolves to 404.
+
+Local Preview-backed English desktop and Japanese 390-pixel review found one H1 and
+one JSON-LD block, correct localized metadata, no horizontal overflow, no missing
+alternatives and no delivered-image failures. All eleven hero, four gallery and six
+Room images render in the audited order; hero advance, gallery advance and the
+gallery dialog passed. The page retains Amenity groups 18/7, two Room records, five
+FAQs, six Testimonials, nearby groups 7/3/2, the exact related order and a visible
+mobile booking action. The BookMyStay handoff carried Property `41415`, dates,
+occupancy and the default campaign source without starting a transaction.
+
+The focused no-fallback rehearsal used the persistent staging administrator and
+Payload's real REST operations. A first request saved a draft version without
+unpublishing the public base record; public checks caught and rejected that result.
+The actual all-locale unpublish made both detail locales 404. The long-running Next
+development process retained its pre-unpublish in-memory listing query until a clean
+restart, matching the previously recorded local development cache limitation; the
+fresh process omitted DLF Phase 2 from both Hotel roots, Gurugram archives and search
+pages with no snapshot fallback. Republish restored both details and every aggregate
+consumer on the first clean-process check, including normal and ten-day searches,
+the homepage carousel and both sitemap URLs. Ninety-nine focused tests, strict
+TypeScript and diff checks passed under Node 24. The complete suite, build, protected
+deployment and hosted cache lifecycle remain consolidated at the next Property's
+five-Property batch boundary because this slice changed no shared runtime, schema or
+cache path.
+
+The authoritative final Preview state is seven migrations, 355 Media, four Cities,
+76 Amenities, 37 FAQs, 51 Testimonials, 14 Properties and one User. DLF Phase 2 is
+published at sort order nine with BookMyStay `41415`, six retained versions, paired
+latest locale rows, eleven hero, four gallery, 25 Amenity, five FAQ, six Testimonial,
+six Room-image and three related-Property relationships.
+
+Production approval remains separate. Confirm durable rights and credits for the
+21 Property photos and 19 icon candidates, especially the three hero files formerly
+served by Digitactix; verify both one-adult Room records and their simultaneous
+Single and Double Bed labels, all 25 Amenity claims and 12 nearby facts; reconcile
+the FAQ's Deluxe-only inventory and serviced-apartment, equipped-kitchen, CCTV and
+three-to-four-star comparisons with the structured Hotel record; and approve the six
+testimonial quotes, attributions and Japanese translations. The localized Japanese
+identity and SEO copy remain editorial approval items. Property enquiry delivery
+remains disabled. Database archives still cannot restore Vercel Blob objects
+independently, so hosted Media replacement and deletion remain disabled until that
+recovery boundary is proven.

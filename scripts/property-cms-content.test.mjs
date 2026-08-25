@@ -854,6 +854,88 @@ test("maps Cybercity 2's complete media, room, related-card, and BookMyStay cont
   assert.equal(listing.sortOrder, 8);
 });
 
+test("maps DLF Phase 2's complete media, room, related-card, and BookMyStay contracts from Payload", () => {
+  const heroImages = Array.from({ length: 11 }, (_, index) =>
+    media(
+      3100 + index,
+      `/api/media/file/dlf-phase-2-hero-${index + 1}.webp`,
+      `Hero ${index + 1}`,
+    ),
+  );
+  const galleryImages = Array.from({ length: 4 }, (_, index) =>
+    media(
+      3200 + index,
+      `/api/media/file/dlf-phase-2-gallery-${index + 1}.webp`,
+      `Gallery ${index + 1}`,
+    ),
+  );
+  const roomImages = Array.from({ length: 6 }, (_, index) =>
+    media(
+      3300 + index,
+      `/api/media/file/dlf-phase-2-room-${index + 1}.webp`,
+      `Room ${index + 1}`,
+    ),
+  );
+  const document = property({
+    booking: {
+      mode: "booking",
+      provider: "bookmystay",
+      providerPropertyId: "41415",
+    },
+    galleryImages,
+    heroImages,
+    listingImage: media(
+      3400,
+      "/api/media/file/dlf-phase-2-listing.webp",
+      "Listing",
+    ),
+    listingTitle: "Ahuja Residency DLF PHASE-2 – Gurugram",
+    relatedProperties: [
+      { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+      { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+      { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+    ],
+    rooms: [
+      {
+        description: "240 sq ft",
+        features: [{ label: "Single Bed" }, { label: "Double Bed" }],
+        images: roomImages.slice(0, 3),
+        key: "deluxe-room",
+        name: "Deluxe Room",
+      },
+      {
+        description: "400 sq ft",
+        features: [{ label: "Single Bed" }, { label: "Double Bed" }],
+        images: roomImages.slice(3),
+        key: "executive-suite",
+        name: "Executive Suite",
+      },
+    ],
+    slug: "ahuja-residency-dlf-phase-2",
+    sortOrder: 9,
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.deepEqual(result.booking, {
+    hotelId: "41415",
+    provider: "bookmystay",
+  });
+  assert.equal(result.property.heroImages.length, 11);
+  assert.equal(result.property.galleryImages.length, 4);
+  assert.deepEqual(
+    result.property.roomTypes.map(({ images }) => images.length),
+    [3, 3],
+  );
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+  assert.equal(listing.slug, "ahuja-residency-dlf-phase-2");
+  assert.equal(listing.sortOrder, 9);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -1119,16 +1201,9 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
   );
 });
 
-test("keeps CMS Fontana Bay, Jewels and Cybercity 2 before remaining snapshot hotels", () => {
+test("keeps CMS Fontana Bay, Jewels, Cybercity 2 and DLF Phase 2 before remaining snapshot hotels", () => {
   const result = mergePropertyListings(
     [
-      {
-        city: "Gurugram",
-        image: "dlf-phase-2.webp",
-        slug: "ahuja-residency-dlf-phase-2",
-        sortOrder: 9,
-        title: "DLF Phase 2",
-      },
       {
         city: "Gurugram",
         image: "mayfield.webp",
@@ -1175,11 +1250,19 @@ test("keeps CMS Fontana Bay, Jewels and Cybercity 2 before remaining snapshot ho
         sortOrder: 8,
         title: "Cybercity 2",
       },
+      {
+        city: "Gurugram",
+        image: "dlf-phase-2.webp",
+        slug: "ahuja-residency-dlf-phase-2",
+        sortOrder: 9,
+        title: "DLF Phase 2",
+      },
     ],
     [
       "ar-suites-fontana-bay",
       "ar-suites-jewels-royale",
       "ahuja-residency-cybercity-2",
+      "ahuja-residency-dlf-phase-2",
     ],
   );
 

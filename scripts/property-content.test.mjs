@@ -292,9 +292,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 28);
+  assert.equal(factSlugs.length, 27);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 13);
+  assert.equal(cmsOwnedProperties.length, 14);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -345,6 +345,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       slug: "ahuja-residency-cybercity-2",
     },
     {
+      propertyType: "hotel",
+      slug: "ahuja-residency-dlf-phase-2",
+    },
+    {
       propertyType: "service-apartment",
       slug: "dlf-crest-sector-54-gurgaon",
     },
@@ -354,7 +358,7 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(
     snapshot.properties.filter(({ propertyType }) => propertyType === "hotel")
       .length,
-    4,
+    3,
   );
   assert.equal(
     snapshot.properties.filter(
@@ -365,10 +369,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(serviceApartments.length, 24);
   assert.equal(serviceApartments[0].slug, "mahindra-luminare");
   assert.equal(serviceApartments[0].sortOrder, 1);
-  assert.equal(hotels.length, 4);
+  assert.equal(hotels.length, 3);
   assert.deepEqual(
     hotels.map(({ sortOrder }) => sortOrder),
-    [9, 10, 11, 15],
+    [10, 11, 15],
   );
   assert.ok(!hotels.some(({ slug }) => ownedSlugs.includes(slug)));
   assert.ok(!serviceApartments.some(({ slug }) => ownedSlugs.includes(slug)));
@@ -445,6 +449,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     );
     assert.ok(
       !Object.hasOwn(listings.hotels.listings, "ahuja-residency-cybercity-2"),
+    );
+    assert.ok(
+      !Object.hasOwn(listings.hotels.listings, "ahuja-residency-dlf-phase-2"),
     );
   }
 });
