@@ -1205,6 +1205,103 @@ test("maps Cyber City 1's complete media, content, related-card, and BookMyStay 
   assert.equal(listing.sortOrder, 11);
 });
 
+test("maps AR Suites Sohna Road's complete media, related-card, and BookMyStay contracts from Payload", () => {
+  const listingImage = media(
+    5000,
+    "/api/media/file/ar-suites-sohna-road-4.webp",
+    "AR Suites Sohna Road",
+  );
+  const heroImages = Array.from({ length: 6 }, (_, index) =>
+    media(
+      5300 + index,
+      `/api/media/file/sohna-road-hero-${index + 1}.webp`,
+      `Hero ${index + 1}`,
+    ),
+  );
+  heroImages[1] = listingImage;
+  const document = property({
+    booking: {
+      mode: "booking",
+      provider: "bookmystay",
+      providerPropertyId: "41421",
+    },
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 14 }, (_, index) =>
+          amenity(5100 + index, `sohna-road-hotel-${index + 1}`),
+        ),
+        title: "Hotel Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: Array.from({ length: 13 }, (_, index) =>
+      media(
+        5200 + index,
+        `/api/media/file/sohna-road-gallery-${index + 1}.webp`,
+        `Gallery ${index + 1}`,
+      ),
+    ),
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage,
+    listingTitle: "AR Suites Sohna Road",
+    mapEmbedUrl: "https://www.google.com/maps/embed/sohna-road",
+    nearbyGroups: [],
+    relatedProperties: [
+      { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+      { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+      {
+        propertyType: "service-apartment",
+        slug: "the-crest-velachery-chennai",
+      },
+    ],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: listingImage,
+      title: "AR Suites Sohna Road - Ahuja Residences",
+    },
+    slug: "ar-suites-sohna-road",
+    sortOrder: 15,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.deepEqual(result.booking, {
+    hotelId: "41421",
+    provider: "bookmystay",
+  });
+  assert.equal(result.property.heroImages.length, 6);
+  assert.equal(
+    result.property.heroImages[1].url,
+    "/api/media/file/ar-suites-sohna-road-4.webp",
+  );
+  assert.equal(result.property.heroImages[1].url, listing.image);
+  assert.equal(result.property.heroImages[1].url, result.property.seo.image);
+  assert.equal(result.property.galleryImages.length, 13);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ items }) => items.length),
+    [14],
+  );
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.surroundings, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+    {
+      propertyType: "service-apartment",
+      slug: "the-crest-velachery-chennai",
+    },
+  ]);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.slug, "ar-suites-sohna-road");
+  assert.equal(listing.sortOrder, 15);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -1410,17 +1507,9 @@ test("keeps AIR, KLJ, Parklane, City Centre, Sunder and Noida ordered after thei
   assert.equal(result[5].homepageImage, "noida-home.webp");
 });
 
-test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", () => {
+test("keeps SAGE through Sohna Road ordered after every Hotel snapshot is removed", () => {
   const result = mergePropertyListings(
-    [
-      {
-        city: "Gurugram",
-        image: "sohna-road.webp",
-        slug: "ar-suites-sohna-road",
-        sortOrder: 15,
-        title: "Sohna Road",
-      },
-    ],
+    [],
     [
       {
         city: "Gurugram",
@@ -1450,12 +1539,20 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
         sortOrder: 14,
         title: "HAYs AIR",
       },
+      {
+        city: "Gurugram",
+        image: "sohna-road.webp",
+        slug: "ar-suites-sohna-road",
+        sortOrder: 15,
+        title: "Sohna Road",
+      },
     ],
     [
       "ahuja-residency-sage",
       "ahuja-residences-gcr",
       "hays-air-by-ahuja-residences",
       "ahuja-residency-cyber-city-1",
+      "ar-suites-sohna-road",
     ],
   );
 
@@ -1471,17 +1568,9 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
   );
 });
 
-test("keeps CMS Fontana Bay through Cyber City 1 before the remaining snapshot hotel", () => {
+test("keeps CMS Fontana Bay through Sohna Road after every Hotel snapshot is removed", () => {
   const result = mergePropertyListings(
-    [
-      {
-        city: "Gurugram",
-        image: "sohna.webp",
-        slug: "ar-suites-sohna-road",
-        sortOrder: 15,
-        title: "Sohna Road",
-      },
-    ],
+    [],
     [
       {
         city: "Pune",
@@ -1527,6 +1616,13 @@ test("keeps CMS Fontana Bay through Cyber City 1 before the remaining snapshot h
         sortOrder: 11,
         title: "Cyber City 1",
       },
+      {
+        city: "Gurugram",
+        image: "sohna.webp",
+        slug: "ar-suites-sohna-road",
+        sortOrder: 15,
+        title: "Sohna Road",
+      },
     ],
     [
       "ar-suites-fontana-bay",
@@ -1535,6 +1631,7 @@ test("keeps CMS Fontana Bay through Cyber City 1 before the remaining snapshot h
       "ahuja-residency-dlf-phase-2",
       "ahuja-residency-mayfield-garden",
       "ahuja-residency-cyber-city-1",
+      "ar-suites-sohna-road",
     ],
   );
 

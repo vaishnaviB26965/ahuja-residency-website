@@ -17,12 +17,8 @@ export type BookingSelection = {
   rooms: number;
 };
 
-export const propertyBookingConfigs = {
-  "ar-suites-sohna-road": {
-    hotelId: "41421",
-    provider: "bookmystay",
-  },
-} as const satisfies Record<string, BookingConfig>;
+export const propertyBookingConfigs: Readonly<Record<string, BookingConfig>> =
+  {};
 
 const trackingParameterNames = [
   "utm_source",

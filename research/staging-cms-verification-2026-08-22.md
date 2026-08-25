@@ -1719,3 +1719,95 @@ translations. Localized Japanese identity and SEO remain editorial approval item
 Property enquiry delivery remains disabled. Database archives still cannot restore
 Vercel Blob objects independently, so hosted Media replacement and deletion remain
 disabled until that recovery boundary is proven.
+
+## AR Suites Sohna Road Preview import and cutover — 2026-08-25
+
+The current English and Japanese Production pages were inspected before import.
+The six property-specific October banner images now form the hero in their live
+order. The thirteen April images that the reconstruction had mislabeled as the hero
+remain as the separate gallery in their audited order and reuse the existing
+property-neutral Media records shared by SAGE and HAYs AIR without mutation. The
+original `AR-Suites-Sohna-Road-4-scaled.webp` is reused for hero, listing and SEO.
+The duplicate `24 hrs power backup` row was removed, retained Japanese Amenity
+labels were normalized to their already-published records, and related cards retain
+the live HAYs AIR, Ahuja Residences GCR and The Crest Velachery order.
+
+The corrected one-slug plan contained one Property, Gurugram, 14 Amenities, no
+rooms, floor plans, nearby groups, FAQs or Testimonials, and 33 distinct Media:
+six hero, thirteen gallery and fourteen Amenity-icon files with listing and SEO
+reuse. The guarded apply created six Media and one draft Property while reusing 27
+Media, all 14 published Amenities and Gurugram without mutation. All 33 Blob
+deliveries and paired locale records passed, anonymous published reads returned
+zero while draft, and the immediate rerun reported every selected record unchanged.
+Publication traversed 15 dependencies, promoted only AR Suites Sohna Road, and
+retained all 15 published dependencies.
+
+The exact post-Cyber City 1 archive was the pre-Sohna recovery point because the
+authoritative Preview counts still matched. The private mode-`0600` archive is
+710,569 bytes, has SHA-256
+`30e0f7790aedd2c5294b83837141a3416dd30c45dcbfad984d046ae9ed7d5183`,
+contains 903 PostgreSQL 17 catalog entries and follows the successfully restored
+post-Mayfield batch checkpoint. A post-Sohna `pg_dump` attempt did not produce a
+valid archive after the Preview snapshot connection stalled; the zero-byte output
+is explicitly not a checkpoint. A fresh verified archive is therefore mandatory
+before the next Property write. No database or Blob deletion was attempted.
+
+AR Suites Sohna Road was added to the ownership manifest and its generated facts,
+paired detail source, final Hotel listing row, paired listing copy and frontend
+BookMyStay configuration were physically deleted. The remaining snapshot has 24
+Properties; Payload owns 17; the combined 41 identities remain exact and disjoint.
+All 16 Hotels are now CMS-owned and keep their original zero-through-fifteen sort
+order. The Hotel reconstruction array and frontend booking map are intentionally
+empty, while the typed bridge stays in place until the remaining serviced
+apartments migrate. The curated homepage continues to begin with Sohna Road from
+its published CMS listing.
+
+Local Preview-backed English desktop and Japanese 390-pixel review found one H1 and
+one JSON-LD block, correct localized metadata, no horizontal overflow, no missing
+alternatives and no delivered-image failures. All six hero and thirteen gallery
+images render in the audited order; hero and gallery advance and gallery-dialog
+open/close passed. The page retains 14 Amenities, the audited details and map, no
+empty data sections, the exact mixed Hotel/service-apartment related order and a
+visible mobile booking action. The anonymous API returned BookMyStay `41421` with
+no chain ID. Both Hotel roots, Gurugram archives, ten-day searches, homepages and
+the sitemap were checked in both locales; Sohna Road remained last in the complete
+Hotel order and first in the curated homepage order.
+
+The focused all-locale unpublish made both detail routes 404 and removed Sohna Road
+from both Hotel roots, Gurugram archives, ten-day searches, homepages and the
+sitemap without restoring frontend content. HAYs AIR, an actual related-card
+referrer, remained 200 and omitted only Sohna Road. The authoritative database
+contains fourteen published referrers; attempting to exercise all 28 localized
+pages concurrently overloaded the disposable local/Preview connection pool, so the
+run was stopped rather than repeated. The saved referrer manifest, the focused HAYs
+check and the resolver regression test cover that boundary, and this limitation is
+not represented as exhaustive browser proof. Republish restored both details and
+every sampled aggregate on the first clean-process check. A malformed disposable
+`.next` cache created by the overloaded development processes was moved aside;
+fresh compilation proved that repository content and Preview data were intact.
+The final clean Node 24 process returned HTTP 200 for both localized detail routes
+and the Hotel root, whose response contained the canonical Sohna Road link exactly
+once; this supersedes the earlier saved 500 from the discarded cache.
+The final Node 24 gate passed 103 focused tests, strict TypeScript, targeted lint,
+JSON validation, diff checks and an added-line secret scan. The complete suite,
+build and protected deployment remain consolidated at Cyber City 1, the first
+Property in this batch, because Sohna Road changed no shared runtime, schema or
+cache contract.
+
+The authoritative final Preview state is seven migrations, 388 Media, four Cities,
+77 Amenities, 40 FAQs, 59 Testimonials, 17 Properties and one User. AR Suites Sohna
+Road is published at sort order 15 with BookMyStay `41421`, paired latest locale
+rows, six hero, thirteen gallery, 14 Amenity and three related-Property
+relationships.
+
+Production approval remains separate. Confirm durable rights and credits for the
+six banner photos, thirteen shared gallery photos and fourteen icon candidates;
+confirm that the cross-Property SAGE/HAYs gallery truthfully represents Sohna Road;
+verify the 33-suite count, Café Breeze, the five-minute Aria/Airia and Ellan mall
+claim, named-road connectivity, free Wi-Fi and secure parking claims, and the
+overlapping Room Service/In Room Dining and CCTV records. Production has no meta
+description, so the reconstructed bilingual descriptions and Japanese localization
+remain editorial approval items. BookMyStay `41421` still needs a named non-booking
+identity check, and Property enquiry delivery remains disabled. Database archives
+still cannot restore Vercel Blob objects independently, so hosted Media replacement
+and deletion remain disabled until that recovery boundary is proven.

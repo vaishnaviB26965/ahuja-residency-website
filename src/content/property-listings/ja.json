@@ -34,11 +34,7 @@
         "description": "プネーでホテルの客室をお探しですか？Ahuja Residencesでは、ビジネスにもレジャーにも快適な滞在を分かりやすくご予約いただけます。"
       }
     },
-    "listings": {
-      "ar-suites-sohna-road": {
-        "title": "AR Suites Sohna Road（グルグラム）"
-      }
-    }
+    "listings": {}
   },
   "serviceApartments": {
     "metadata": {

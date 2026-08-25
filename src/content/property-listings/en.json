@@ -34,11 +34,7 @@
         "description": "Looking for hotel rooms in Pune? Enjoy seamless hotel booking in Pune with Ahuja Residences, offering comfortable stays for business and leisure travelers."
       }
     },
-    "listings": {
-      "ar-suites-sohna-road": {
-        "title": "AR Suites Sohna Road"
-      }
-    }
+    "listings": {}
   },
   "serviceApartments": {
     "metadata": {

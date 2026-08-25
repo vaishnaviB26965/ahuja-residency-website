@@ -91,11 +91,13 @@ content ownership, and booking-provider cooperation are confirmed.
   Suites KLJ Square, Ahuja Residency SAGE, Ahuja Residences GCR, HAYs AIR by
   Ahuja Residences, AR Suites Fontana Bay, AR Suites Jewels Royale and Ahuja
   Residency PARKLANE, Ahuja Residency CITY CENTRE, Ahuja Residency CYBERCITY-2,
-  Ahuja Residency DLF PHASE-2, Ahuja Residency Mayfield Garden and Ahuja Residency
-  CYBERCITY-1 are published
+  Ahuja Residency DLF PHASE-2, Ahuja Residency Mayfield Garden, Ahuja Residency
+  CYBERCITY-1 and AR Suites Sohna Road are published
   in English and Japanese against the exact Preview backend, their frontend runtime
-  records are deleted, and the ownership manifest contains exactly those 16
-  Properties. The other 25 Properties remain snapshot-owned.
+  records are deleted, and the ownership manifest contains exactly those 17
+  Properties. The other 24 Properties remain snapshot-owned. All 16 Hotels are now
+  CMS-owned; the remaining snapshot and frontend booking map contain no Hotel
+  records.
   Current-public media and reconstructed facts are approved for this Preview
   migration only; Production still requires explicit rights, credit and fact
   decisions. The 56 unreferenced Blob artifacts from
@@ -133,7 +135,7 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining 25 Properties one at a time. Media for one Property may be
+  Continue the remaining 24 Properties one at a time. Media for one Property may be
   downloaded, verified and uploaded as a batch after its complete read-only preflight
   and fresh recovery point; cross-Property batch import, publication and public cutover
   remain disabled. Ownership-manifest entry, bilingual QA and frontend-source deletion
@@ -144,7 +146,11 @@ content ownership, and booking-provider cooperation are confirmed.
   infrastructure proof in batches of at most five: keep a fresh verified checkpoint per
   Property, rehearse restore and the complete build/deployment/lifecycle suite once per
   batch, and repeat immediately after a shared contract change or any suspicious result.
-  The post-Cyber City 1 archive is the current verified checkpoint. The preceding
+  The exact post-Cyber City 1 archive is the recovery point immediately before AR
+  Suites Sohna Road. The attempted post-Sohna archive did not establish a valid
+  PostgreSQL artifact after the Preview snapshot connection stalled, so it is not a
+  checkpoint; capture a fresh verified archive before the next Property write. The
+  preceding
   post-Mayfield archive was restored successfully into an isolated PostgreSQL 17
   instance at the five-Property batch boundary, so the current batch starts from a
   recovery-proven state.
