@@ -10,13 +10,6 @@ export const serviceApartments = [
   {
     city: "Gurugram",
     image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/luminare.webp",
-    slug: "mahindra-luminare",
-    sortOrder: 1,
-  },
-  {
-    city: "Gurugram",
-    image:
       "https://ahujaresidences.com/wp-content/uploads/2025/03/57346-2.jpg",
     slug: "central-park",
     sortOrder: 2,

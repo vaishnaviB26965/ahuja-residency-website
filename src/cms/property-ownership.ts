@@ -75,6 +75,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "dlf-crest-sector-54-gurgaon",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "mahindra-luminare",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(

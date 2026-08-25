@@ -1747,10 +1747,14 @@ authoritative Preview counts still matched. The private mode-`0600` archive is
 710,569 bytes, has SHA-256
 `30e0f7790aedd2c5294b83837141a3416dd30c45dcbfad984d046ae9ed7d5183`,
 contains 903 PostgreSQL 17 catalog entries and follows the successfully restored
-post-Mayfield batch checkpoint. A post-Sohna `pg_dump` attempt did not produce a
-valid archive after the Preview snapshot connection stalled; the zero-byte output
-is explicitly not a checkpoint. A fresh verified archive is therefore mandatory
-before the next Property write. No database or Blob deletion was attempted.
+post-Mayfield batch checkpoint. The final public-schema archive
+`preview-post-sohna-road-publication-20260825.dump` is 718,502 bytes, mode `0600`,
+has SHA-256
+`7c7375c2be2677040bfe5d6d9a955abcf2e308c5f63325032242abe3255df40d`
+and contains the same 903 PostgreSQL 17 catalog entries. The first unrestricted
+attempt was rejected and deleted because it included Supabase-managed auth and
+storage schemas outside the approved CMS recovery boundary. No live database or
+Blob deletion was attempted.
 
 AR Suites Sohna Road was added to the ownership manifest and its generated facts,
 paired detail source, final Hotel listing row, paired listing copy and frontend
@@ -1811,3 +1815,85 @@ remain editorial approval items. BookMyStay `41421` still needs a named non-book
 identity check, and Property enquiry delivery remains disabled. Database archives
 still cannot restore Vercel Blob objects independently, so hosted Media replacement
 and deletion remain disabled until that recovery boundary is proven.
+
+## Mahindra Luminare Preview import and cutover — 2026-08-25
+
+The current English and Japanese Production pages were inspected at desktop and
+390-pixel widths before import. The stale reconstruction's single `14375.jpg`
+image was replaced by the live five-image hero order: `PQ1.webp`, `rest-1.webp`,
+`Club.webp`, `room-1.webp` and `Bedroom-1.webp`. The legacy `14375.jpg` gallery
+asset is hidden on Production and visibly depicts The Room at Central Park II, so it
+was neither uploaded nor attached. Production's related-card wrapper is also hidden;
+the CMS relation remains empty rather than exposing previously invisible content.
+The original `luminare.webp` is one Media record reused for listing and SEO.
+
+The corrected one-slug plan contained one Property, Gurugram, 12 Amenities and 17
+distinct Media: five hero, one listing/SEO file and eleven Amenity icons. It has no
+rooms, floor plans, map, FAQs, Testimonials or related records. Japanese labels for
+Children's Play Area, Gated Community and Fire Fighting Systems were normalized to
+the already-published shared records without mutation. The guarded apply created
+seven Media, three Amenities and one draft Property while reusing ten Media, nine
+Amenities and Gurugram. All 17 Blob deliveries and both locale records passed;
+anonymous published reads returned zero while draft. The immediate rerun reported
+all selected records unchanged. Publication traversed 13 dependencies, promoted the
+three new Amenities plus Mahindra, and retained ten published dependencies.
+
+The private public-schema archive
+`preview-post-sohna-road-publication-20260825.dump` was the exact pre-Mahindra
+checkpoint: 718,502 bytes, mode `0600`, SHA-256
+`7c7375c2be2677040bfe5d6d9a955abcf2e308c5f63325032242abe3255df40d`
+and 903 PostgreSQL 17 catalog entries. Authoritative pre-write counts were seven
+migrations, 388 Media, four Cities, 77 Amenities, 40 FAQs, 59 Testimonials, 17
+Properties and one User.
+
+Mahindra was then added to the ownership manifest and its generated facts, paired
+detail source, service-apartment listing row and paired listing copy were physically
+deleted. It never had a frontend booking configuration. The remaining snapshot has
+23 Properties; Payload owns 18; the combined 41 identities remain exact and
+disjoint. Sort order one keeps the service-apartment sequence DLF Crest, Mahindra,
+then Central Park, while Mahindra remains intentionally absent from the homepage.
+
+Local Preview-backed English desktop and Japanese 390-pixel review found one H1,
+one JSON-LD block, no horizontal overflow and all five inspected hero alternatives.
+Hero navigation advanced in order. Both pages retain Amenity groups 8/4, all nine
+detail blocks and nearby groups 6/1; the deferred nearby section rendered all seven
+rows after scrolling. No hidden gallery, related cards or empty data sections were
+introduced. The enquiry-only action exposes no provider IDs and retains the explicit
+disabled-delivery notice. English and Japanese root and Gurugram listings, one-month
+search and the sitemap all contained Mahindra in the expected order; both homepages
+continued to omit it.
+
+The focused all-locale lifecycle made both detail routes 404 and removed Mahindra
+from both service-apartment roots, Gurugram filters, one-month searches and the
+sitemap while DLF Crest and Central Park remained available and no frontend
+snapshot returned. Republish restored both details and every aggregate consumer on
+the first clean-process check. The local development listing cache is process-local,
+so each lifecycle state used a fresh cache namespace; the database and sitemap state
+changed immediately.
+
+The final Node 24 gate passed all 104 focused importer, CMS mapping, content,
+booking, locale and route tests, strict TypeScript, targeted lint, JSON parsing,
+semantic source-removal comparison, diff checks and an added-line secret scan. The
+complete suite, build and protected deployment remain consolidated at Cyber City 1,
+the first Property in this batch, because Mahindra changed no shared runtime,
+schema or cache contract.
+
+The authoritative final Preview state is seven migrations, 395 Media, four Cities,
+80 Amenities, 40 FAQs, 59 Testimonials, 18 Properties and one User. Mahindra is
+published at sort order one in enquiry mode with null provider IDs, three retained
+versions, paired latest locale rows, five hero, 12 Amenity and seven nearby-place
+relationships. The attempted post-Mahindra archive was not usable: one pooler
+connection stalled and another was dropped during catalog inspection. The zero-byte
+artifact is marked `.failed-zero`; the valid pre-Mahindra archive is unchanged. No
+next Property write may begin until a fresh public-schema archive passes mode,
+nonzero size, checksum, 903-entry catalog and authoritative count verification.
+
+Production approval remains separate. Replace the Medanta-focused SEO with approved
+Sector 59 copy; verify the 3/4 BHK, 2,900–6,000-square-foot, Aravalli-view, private
+lift, spa, sports, rainwater and all seven nearby claims; approve the polished
+Japanese identity and copy; and confirm durable rights and credits for the five
+Property photos, `luminare.webp` and eleven icon candidates. The hidden Central Park
+gallery asset and hidden related cards remain recorded source evidence, not
+published CMS content. Property enquiry delivery remains disabled. Database
+archives still cannot restore Vercel Blob objects independently, so hosted Media
+replacement and deletion remain disabled until that recovery boundary is proven.

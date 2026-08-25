@@ -1302,6 +1302,112 @@ test("maps AR Suites Sohna Road's complete media, related-card, and BookMyStay c
   assert.equal(listing.sortOrder, 15);
 });
 
+test("maps Mahindra Luminare's complete media, content, and enquiry contracts from Payload", () => {
+  const listingImage = media(
+    5400,
+    "/api/media/file/luminare.webp",
+    "Mahindra Luminare",
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 5401,
+      name: "Gurugram",
+      slug: "gurugram",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "paragraph", text: "Location" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Living spaces" },
+      { blockType: "paragraph", text: "Amenities" },
+      { blockType: "heading", level: "4", text: "Exclusivity" },
+      { blockType: "paragraph", text: "Balconies" },
+      { blockType: "paragraph", text: "Community" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 8 }, (_, index) =>
+          amenity(5500 + index, `mahindra-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 4 }, (_, index) =>
+          amenity(5600 + index, `mahindra-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages: Array.from({ length: 5 }, (_, index) =>
+      media(
+        5700 + index,
+        `/api/media/file/mahindra-hero-${index + 1}.webp`,
+        `Mahindra hero ${index + 1}`,
+      ),
+    ),
+    listingImage,
+    listingTitle: "Mahindra Luminare – Gurugram",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 6 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+      {
+        heading: "Nearest Airports",
+        places: [{ distance: "21 km", name: "Airport" }],
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: listingImage,
+      title: "Mahindra Luminare",
+    },
+    slug: "mahindra-luminare",
+    sortOrder: 1,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.equal(result.property.heroImages.length, 5);
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ items }) => items.length),
+    [8, 4],
+  );
+  assert.equal(result.property.detailBlocks.length, 9);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [6, 1],
+  );
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(listing.image, result.property.seo.image);
+  assert.equal(listing.slug, "mahindra-luminare");
+  assert.equal(listing.sortOrder, 1);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -1393,16 +1499,9 @@ test("omits an unpublished CMS-owned listing without restoring its snapshot", ()
   assert.deepEqual(result, []);
 });
 
-test("keeps DLF first after its snapshot listing is physically removed", () => {
+test("keeps DLF and Mahindra first after both snapshot listings are physically removed", () => {
   const result = mergePropertyListings(
     [
-      {
-        city: "Gurugram",
-        image: "mahindra.webp",
-        slug: "mahindra-luminare",
-        sortOrder: 1,
-        title: "Mahindra Luminare",
-      },
       {
         city: "Gurugram",
         image: "central-park.webp",
@@ -1419,8 +1518,15 @@ test("keeps DLF first after its snapshot listing is physically removed", () => {
         sortOrder: 0,
         title: "DLF Crest",
       },
+      {
+        city: "Gurugram",
+        image: "mahindra.webp",
+        slug: "mahindra-luminare",
+        sortOrder: 1,
+        title: "Mahindra Luminare",
+      },
     ],
-    ["dlf-crest-sector-54-gurgaon"],
+    ["dlf-crest-sector-54-gurgaon", "mahindra-luminare"],
   );
 
   assert.deepEqual(
