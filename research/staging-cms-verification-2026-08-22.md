@@ -1287,3 +1287,75 @@ approve the malformed, duplicated and unverified nearby entries. Perform a
 non-booking live-read of BookMyStay `41405`. Database archives still cannot restore
 Vercel Blob objects independently, so hosted Media replacement and deletion remain
 disabled until that recovery boundary is proven.
+
+## Ahuja Residency CITY CENTRE Preview import and cutover — 2026-08-25
+
+The current English and Japanese Production pages were inspected at desktop and
+mobile widths before import. The stale four-image hero reconstruction was corrected
+to the live ten-image Revolution Slider order, and the four March images were moved
+to their separate gallery role. Fourteen originals were downloaded and inspected;
+paired scene alternatives replaced generic media text. Five shared Japanese Amenity
+labels were normalized to their already-published records, and the related-card order
+AR Suites Sohna Road, HAYs AIR and Ahuja Residences GCR was restored. The source
+retains BookMyStay Property `69869`, sort order three and no room or FAQ records.
+
+The exact one-slug plan contained one Property, the existing Gurugram City, 34
+Amenities, no FAQs, four Testimonials and 45 distinct Media: ten hero, four gallery,
+31 unique Amenity-icon, listing and SEO roles with URL reuse. The guarded apply
+created 27 Media, 15 Amenities, four Testimonials and one draft Property while
+reusing 18 Media, 19 published Amenities and Gurugram without mutation. All 45 Blob
+deliveries and both locale records passed, anonymous published reads returned zero
+while draft, and the immediate rerun reported every selected record unchanged.
+Publication traversed 39 dependencies, promoted 19 new dependencies plus City
+Centre, and retained 20 already-published dependencies.
+
+Before the first write, the private mode-`0600` archive
+`preview-pre-city-centre-20260825.dump` was captured at 617,342 bytes with SHA-256
+`afbe6249c993b870d309ee5f176a1c8ff483cadbbc8cb0a76f33217dc1092ecd`
+and 903 PostgreSQL 17 catalog entries. The final private archive
+`preview-post-city-centre-publication-20260825.dump` is 638,739 bytes, mode `0600`,
+has SHA-256
+`03b13e215cf41a9f800034196d165ddb31a38e71275f99afbcd5cbe3601d73d5`
+and contains 903 catalog entries. Under the approved batch policy these intervening
+archives were verified without another restore; the current batch's full restore
+baseline remains the post-Jewels rehearsal, and another full rehearsal is due by the
+end of five Properties or after any shared-contract change or suspicious result.
+
+City Centre was added to the ownership manifest and its generated facts, paired
+detail source, Hotel listing row, paired listing copy and frontend BookMyStay
+configuration were physically deleted. The remaining snapshot has 29 Properties;
+Payload owns 12; the combined 41 identities remain exact and disjoint. City Centre
+stays fourth in Hotel order after AIR, KLJ and Parklane. It remains intentionally
+absent from the rebuilt curated homepage. The existing bilingual Blog article about
+the property retains its editorial link; during an unpublish that article remains
+available while the property link correctly resolves to 404.
+
+Local Preview-backed English desktop and Japanese 390-pixel review found one H1 and
+one JSON-LD block, correct canonical and alternate metadata, no horizontal overflow,
+no missing alternatives or delivered-image failures, all ten heroes, four gallery
+images, Amenity groups 22/2/10, four Testimonials and the exact related order. Hero
+and gallery navigation plus gallery-dialog open/close passed. Both details, Hotel
+roots, Gurugram archives, normal and ten-day searches, homepages, sitemap and both
+Blog article locales returned the expected results. The focused unpublish made both
+details 404 and removed City Centre from listings, searches and sitemap without a
+snapshot fallback; republish restored every expected consumer on the first check.
+Ninety-seven focused tests, strict TypeScript and diff checks passed under Node 24.
+The full suite, build and hosted deployment remain consolidated at the five-Property
+batch boundary because this slice changed no shared runtime, schema or cache path.
+
+The authoritative final Preview state is seven migrations, 320 Media, four Cities,
+76 Amenities, 27 FAQs, 41 Testimonials, 12 Properties and one User. City Centre is
+published at sort order three with BookMyStay `69869`, five retained versions, paired
+latest locale rows, ten hero, four gallery, 34 Amenity, four Testimonial and three
+related-Property relationships.
+
+Production approval remains separate. Resolve the body copy's MG Road Metro Station
+at 400 metres against the structured HUDA City Centre Metro entry at the same
+distance; verify all 34 Amenity claims and 11 nearby distances; approve the neutral
+English and Japanese descriptions and localized Japanese identity; confirm durable
+rights and credits for the 14 property photos and 31 icon candidates; approve all
+four testimonial quotes, attributions and Japanese translations; and perform a
+non-booking live-read of BookMyStay `69869`. Property enquiry delivery remains
+disabled and outside this content cutover. Database archives still cannot restore
+Vercel Blob objects independently, so hosted Media replacement and deletion remain
+disabled until that recovery boundary is proven.

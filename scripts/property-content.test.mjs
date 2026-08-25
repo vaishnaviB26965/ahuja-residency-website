@@ -292,9 +292,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 30);
+  assert.equal(factSlugs.length, 29);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 11);
+  assert.equal(cmsOwnedProperties.length, 12);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -337,6 +337,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       slug: "ahuja-residency-parklane",
     },
     {
+      propertyType: "hotel",
+      slug: "ahuja-residency-city-centre",
+    },
+    {
       propertyType: "service-apartment",
       slug: "dlf-crest-sector-54-gurgaon",
     },
@@ -346,7 +350,7 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(
     snapshot.properties.filter(({ propertyType }) => propertyType === "hotel")
       .length,
-    6,
+    5,
   );
   assert.equal(
     snapshot.properties.filter(
@@ -357,10 +361,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(serviceApartments.length, 24);
   assert.equal(serviceApartments[0].slug, "mahindra-luminare");
   assert.equal(serviceApartments[0].sortOrder, 1);
-  assert.equal(hotels.length, 6);
+  assert.equal(hotels.length, 5);
   assert.deepEqual(
     hotels.map(({ sortOrder }) => sortOrder),
-    [3, 8, 9, 10, 11, 15],
+    [8, 9, 10, 11, 15],
   );
   assert.ok(!hotels.some(({ slug }) => ownedSlugs.includes(slug)));
   assert.ok(!serviceApartments.some(({ slug }) => ownedSlugs.includes(slug)));
@@ -430,6 +434,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     );
     assert.ok(
       !Object.hasOwn(listings.hotels.listings, "ahuja-residency-parklane"),
+    );
+    assert.ok(
+      !Object.hasOwn(listings.hotels.listings, "ahuja-residency-city-centre"),
     );
   }
 });

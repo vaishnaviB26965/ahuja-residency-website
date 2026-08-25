@@ -722,6 +722,63 @@ test("maps Parklane's complete media, room, related-card, and BookMyStay contrac
   assert.equal(listing.sortOrder, 2);
 });
 
+test("maps City Centre's complete media, related-card, and BookMyStay contracts from Payload", () => {
+  const heroImages = Array.from({ length: 10 }, (_, index) =>
+    media(
+      2400 + index,
+      `/api/media/file/city-centre-hero-${index + 1}.webp`,
+      `Hero ${index + 1}`,
+    ),
+  );
+  const galleryImages = Array.from({ length: 4 }, (_, index) =>
+    media(
+      2500 + index,
+      `/api/media/file/city-centre-gallery-${index + 1}.webp`,
+      `Gallery ${index + 1}`,
+    ),
+  );
+  const document = property({
+    booking: {
+      mode: "booking",
+      provider: "bookmystay",
+      providerPropertyId: "69869",
+    },
+    galleryImages,
+    heroImages,
+    listingImage: media(
+      2600,
+      "/api/media/file/city-centre-listing.webp",
+      "Listing",
+    ),
+    listingTitle: "Ahuja Residency CITY CENTRE – Gurugram",
+    relatedProperties: [
+      { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+      { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+      { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+    ],
+    rooms: [],
+    slug: "ahuja-residency-city-centre",
+    sortOrder: 3,
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.deepEqual(result.booking, {
+    hotelId: "69869",
+    provider: "bookmystay",
+  });
+  assert.equal(result.property.heroImages.length, 10);
+  assert.equal(result.property.galleryImages.length, 4);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+  assert.equal(listing.slug, "ahuja-residency-city-centre");
+  assert.equal(listing.sortOrder, 3);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -853,17 +910,9 @@ test("keeps DLF first after its snapshot listing is physically removed", () => {
   );
 });
 
-test("keeps AIR, KLJ, Parklane, Sunder and Noida ordered after their snapshots are removed", () => {
+test("keeps AIR, KLJ, Parklane, City Centre, Sunder and Noida ordered after their snapshots are removed", () => {
   const result = mergePropertyListings(
-    [
-      {
-        city: "Gurugram",
-        image: "city-centre.webp",
-        slug: "ahuja-residency-city-centre",
-        sortOrder: 3,
-        title: "City Centre",
-      },
-    ],
+    [],
     [
       {
         city: "Gurugram",
@@ -887,6 +936,13 @@ test("keeps AIR, KLJ, Parklane, Sunder and Noida ordered after their snapshots a
         title: "Parklane",
       },
       {
+        city: "Gurugram",
+        image: "city-centre.webp",
+        slug: "ahuja-residency-city-centre",
+        sortOrder: 3,
+        title: "City Centre",
+      },
+      {
         city: "Delhi",
         homepageImage: "sunder-home.webp",
         image: "sunder-listing.webp",
@@ -907,6 +963,7 @@ test("keeps AIR, KLJ, Parklane, Sunder and Noida ordered after their snapshots a
       "air-by-ahuja-residences",
       "ar-suites-klj-square",
       "ahuja-residency-parklane",
+      "ahuja-residency-city-centre",
       "ahuja-residency-sunder-nagar",
       "ahuja-residency-noida",
     ],
@@ -989,15 +1046,7 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
 
 test("keeps CMS Fontana Bay before CMS Jewels after both snapshots are removed", () => {
   const result = mergePropertyListings(
-    [
-      {
-        city: "Gurugram",
-        image: "city-centre.webp",
-        slug: "ahuja-residency-city-centre",
-        sortOrder: 3,
-        title: "City Centre",
-      },
-    ],
+    [],
     [
       {
         city: "Pune",
@@ -1021,13 +1070,9 @@ test("keeps CMS Fontana Bay before CMS Jewels after both snapshots are removed",
 
   assert.deepEqual(
     result.map(({ slug }) => slug),
-    [
-      "ahuja-residency-city-centre",
-      "ar-suites-fontana-bay",
-      "ar-suites-jewels-royale",
-    ],
+    ["ar-suites-fontana-bay", "ar-suites-jewels-royale"],
   );
-  assert.equal(result[1].homepageImage, "fontana-home.webp");
+  assert.equal(result[0].homepageImage, "fontana-home.webp");
 });
 
 test("resolves related cards from the canonical listing sources in editorial order", () => {
