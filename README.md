@@ -70,13 +70,14 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
-Thirty-four Property details still use the shared reconstruction snapshot and
+Thirty-three Property details still use the shared reconstruction snapshot and
 exact-shape `src/content/property-details/en.json` and `ja.json` pairs. DLF Crest,
 Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR Suites KLJ Square,
-Ahuja Residency SAGE and Ahuja Residences GCR are explicitly CMS-owned: their
-localized text, facts, relationships, booking configuration and media are read
-server-side from published Payload data instead. Related-property choices for DLF,
-Noida, AIR, KLJ and SAGE live in Payload and resolve through the same canonical
+Ahuja Residency SAGE, Ahuja Residences GCR and HAYs AIR by Ahuja Residences are
+explicitly CMS-owned: their localized text, facts, relationships, booking
+configuration and media are read server-side from published Payload data instead.
+Related-property choices for DLF, Noida, AIR, KLJ, SAGE and HAYs AIR live in Payload
+and resolve through the same canonical
 listing source used by the listing and search pages while those destinations are
 migrated. The loaders
 validate paired arrays and editorial-block shapes before combining localized text
@@ -160,8 +161,8 @@ After signing in to Payload, an editor can use a pilot Property's Preview action
 render that localized draft through the real guest template. Ordinary guest requests
 use an explicit migration boundary: DLF Crest, Sunder Nagar, Ahuja Residency Noida,
 AIR by Ahuja Residences, AR Suites KLJ Square, Ahuja Residency SAGE and Ahuja
-Residences GCR read published Payload only, while the remaining 34 slugs read the
-reviewed snapshot only. A slug
+Residences GCR, plus HAYs AIR by Ahuja Residences, read published Payload only,
+while the remaining 33 slugs read the reviewed snapshot only. A slug
 enters that list only after it has durable media, a recovery point, publication
 approval and a reviewed cutover.
 Neither path silently substitutes the other when content is missing or invalid. The

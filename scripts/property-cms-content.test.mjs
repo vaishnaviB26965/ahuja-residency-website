@@ -436,6 +436,60 @@ test("maps GCR's complete media and BookMyStay contract from Payload", () => {
   assert.deepEqual(result.property.roomTypes, []);
 });
 
+test("maps HAYs AIR's complete media, related-card, and BookMyStay contracts from Payload", () => {
+  const heroImages = Array.from({ length: 9 }, (_, index) =>
+    media(
+      1200 + index,
+      `/api/media/file/hays-hero-${index + 1}.webp`,
+      `Hero ${index + 1}`,
+    ),
+  );
+  const galleryImages = Array.from({ length: 13 }, (_, index) =>
+    media(
+      1300 + index,
+      `/api/media/file/hays-gallery-${index + 1}.webp`,
+      `Gallery ${index + 1}`,
+    ),
+  );
+  const result = mapCmsPropertyPageData(
+    property({
+      booking: {
+        mode: "booking",
+        provider: "bookmystay",
+        providerPropertyId: "41420",
+      },
+      galleryImages,
+      heroImages,
+      relatedProperties: [
+        { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+        { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+        {
+          propertyType: "service-apartment",
+          slug: "the-crest-velachery-chennai",
+        },
+      ],
+      rooms: [],
+      slug: "hays-air-by-ahuja-residences",
+    }),
+  );
+
+  assert.deepEqual(result.booking, {
+    hotelId: "41420",
+    provider: "bookmystay",
+  });
+  assert.equal(result.property.heroImages.length, 9);
+  assert.equal(result.property.galleryImages.length, 13);
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+    {
+      propertyType: "service-apartment",
+      slug: "the-crest-velachery-chennai",
+    },
+  ]);
+  assert.deepEqual(result.property.roomTypes, []);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -640,7 +694,7 @@ test("keeps AIR, KLJ, Sunder and Noida ordered after their snapshots are removed
   assert.equal(result[5].homepageImage, "noida-home.webp");
 });
 
-test("keeps SAGE and GCR ordered after both snapshots are removed", () => {
+test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", () => {
   const result = mergePropertyListings(
     [
       {
@@ -652,10 +706,10 @@ test("keeps SAGE and GCR ordered after both snapshots are removed", () => {
       },
       {
         city: "Gurugram",
-        image: "hays.webp",
-        slug: "hays-air-by-ahuja-residences",
-        sortOrder: 14,
-        title: "HAYs AIR",
+        image: "sohna-road.webp",
+        slug: "ar-suites-sohna-road",
+        sortOrder: 15,
+        title: "Sohna Road",
       },
     ],
     [
@@ -673,8 +727,19 @@ test("keeps SAGE and GCR ordered after both snapshots are removed", () => {
         sortOrder: 13,
         title: "GCR",
       },
+      {
+        city: "Gurugram",
+        image: "hays.webp",
+        slug: "hays-air-by-ahuja-residences",
+        sortOrder: 14,
+        title: "HAYs AIR",
+      },
     ],
-    ["ahuja-residency-sage", "ahuja-residences-gcr"],
+    [
+      "ahuja-residency-sage",
+      "ahuja-residences-gcr",
+      "hays-air-by-ahuja-residences",
+    ],
   );
 
   assert.deepEqual(
@@ -684,6 +749,7 @@ test("keeps SAGE and GCR ordered after both snapshots are removed", () => {
       "ahuja-residency-sage",
       "ahuja-residences-gcr",
       "hays-air-by-ahuja-residences",
+      "ar-suites-sohna-road",
     ],
   );
 });

@@ -88,10 +88,11 @@ content ownership, and booking-provider cooperation are confirmed.
 
 - [ ] Complete the incremental Property cutover defined in decision 0003.
   DLF Crest, Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR
-  Suites KLJ Square, Ahuja Residency SAGE and Ahuja Residences GCR are published in
-  English and Japanese against the exact Preview backend, their frontend runtime
-  records are deleted, and the ownership manifest contains exactly those seven
-  Properties. The other 34 Properties remain snapshot-owned.
+  Suites KLJ Square, Ahuja Residency SAGE, Ahuja Residences GCR and HAYs AIR by
+  Ahuja Residences are published in English and Japanese against the exact Preview
+  backend, their frontend runtime records are deleted, and the ownership manifest
+  contains exactly those eight Properties. The other 33 Properties remain
+  snapshot-owned.
   Current-public media and reconstructed facts are approved for this Preview
   migration only; Production still requires explicit rights, credit and fact
   decisions. The 56 unreferenced Blob artifacts from
@@ -124,7 +125,7 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  The remaining 34 Properties may be imported together only as unpublished Preview
+  The remaining 33 Properties may be imported together only as unpublished Preview
   drafts after one complete read-only conflict/media preflight and a fresh recovery
   point. Publication, ownership-manifest entry, public cutover, bilingual QA and
   frontend-source deletion remain one Property per reviewed commit. No batch publish
@@ -236,7 +237,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining 34-property reconstruction snapshot in
+- [ ] Replace the remaining 33-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies

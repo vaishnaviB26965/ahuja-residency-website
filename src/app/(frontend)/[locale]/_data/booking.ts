@@ -55,10 +55,6 @@ export const propertyBookingConfigs = {
     hotelId: "41421",
     provider: "bookmystay",
   },
-  "hays-air-by-ahuja-residences": {
-    hotelId: "41420",
-    provider: "bookmystay",
-  },
 } as const satisfies Record<string, BookingConfig>;
 
 const trackingParameterNames = [

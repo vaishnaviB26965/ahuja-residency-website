@@ -66,13 +66,6 @@ export const hotels = [
   {
     city: "Gurugram",
     image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/10/Ahuja-Residency-Hays-10-scaled.webp",
-    slug: "hays-air-by-ahuja-residences",
-    sortOrder: 14,
-  },
-  {
-    city: "Gurugram",
-    image:
       "https://ahujaresidences.com/wp-content/uploads/2025/10/AR-Suites-Sohna-Road-4-scaled.webp",
     slug: "ar-suites-sohna-road",
     sortOrder: 15,

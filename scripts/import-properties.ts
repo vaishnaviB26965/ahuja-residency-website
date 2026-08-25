@@ -1033,6 +1033,7 @@ async function preflightImport(
   }
 
   const preparedFiles = new Map<string, PreparedFile>();
+  const hostedMediaConflicts: string[] = [];
   let totalBytes = 0;
   for (
     let offset = 0;
@@ -1060,15 +1061,19 @@ async function preflightImport(
         const hash = getMediaImportHash(media, prepared);
         const existingHash = getImportHash(existing);
         if (!matchesImportHash(existingHash, hash)) {
-          throw new Error(
-            `${media.url}: hosted Media changed after import; replacement requires a separate reviewed migration.`,
-          );
+          hostedMediaConflicts.push(media.url);
         }
       }
     }
 
     process.stderr.write(
       `Prepared Media ${Math.min(offset + batch.length, plan.media.length)}/${plan.media.length}\n`,
+    );
+  }
+
+  if (hostedMediaConflicts.length > 0) {
+    throw new Error(
+      `${hostedMediaConflicts.length} hosted Media source${hostedMediaConflicts.length === 1 ? " has" : "s have"} changed after import; replacement requires a separate reviewed migration:\n${hostedMediaConflicts.join("\n")}`,
     );
   }
 

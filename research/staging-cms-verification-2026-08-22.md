@@ -3,9 +3,9 @@
 ## Scope
 
 This record captures the non-production verification performed for the Payload CMS,
-Supabase and Vercel Blob foundation, including the first three Preview-backed
-Property cutovers on 2026-08-23. It does not approve Production deployment, media
-rights, or reconstructed Property facts as Production content.
+Supabase and Vercel Blob foundation, including the first eight Preview-backed
+Property cutovers on 2026-08-23 and 2026-08-24. It does not approve Production
+deployment, media rights, or reconstructed Property facts as Production content.
 
 ## Deployment and database evidence
 
@@ -921,3 +921,104 @@ BookMyStay `41419` and three versions. The disposable restore cluster was stoppe
 and deleted. As with the earlier database archives, this recovery point does not
 independently restore Vercel Blob objects, so hosted Media replacement and deletion
 remain disabled.
+
+## HAYs AIR by Ahuja Residences Preview migration and cutover — 2026-08-24
+
+The owner authorized batching the HAYs media download and upload against Preview.
+Production was not changed, the current staging password was retained as directed,
+and no credential value is committed. The live desktop page and dated media evidence
+were rechecked before import. HAYs has nine unique ordered manual hero images (the
+tenth live slide repeats the ninth), a separate ordered 13-image gallery, 15 retained
+Amenities, three related Properties in the order AR Suites Sohna Road, Ahuja
+Residences GCR and The Crest Velachery, and BookMyStay Property ID `41420`. The
+duplicate `24 hrs power backup` row and its duplicate icon were removed. Production's
+global stylesheet hides the gallery even though its slideshow exists in the document;
+the rebuilt page intentionally renders that recoverable guest content.
+
+All 22 HAYs-specific hero and gallery candidates were downloaded together to private
+temporary storage and inspected before upload. The exact one-slug plan contained one
+Property, the existing Gurugram City, 15 Amenities and 39 distinct Media: nine hero,
+13 gallery, 15 Amenity icons, one listing image and one SEO image. A first full
+hosted-media preflight reported all 13 shared gallery metadata conflicts together
+instead of stopping at the first one. Those files were already byte-identical to
+published bilingual Media used by earlier Properties, so HAYs retained the existing
+property-neutral English and Japanese scene descriptions without changing or
+replacing any shared Media. The importer now aggregates every hosted Media conflict
+in that read-only phase so later one-Property runs can resolve a complete batch before
+the first write.
+
+The guarded apply created 13 Media, two Amenities and one draft Property while
+reusing 26 Media, 13 published Amenities and the Gurugram City without mutation. It
+verified all 39 stored Blob deliveries, both locales and zero anonymous published
+HAYs records. The immediate second run reported all 39 Media, 15 Amenities, the City
+and the Property unchanged, with zero creates or updates. Publication traversed 16
+dependencies, published only the two new Amenities plus HAYs, and retained the 14
+already-published records.
+
+Before the first HAYs write, the private mode-`0600` public-schema archive
+`preview-pre-hays-content-20260824.dump` was created outside the repository. Its
+782,426 bytes have SHA-256
+`93a8bab85d5c7e0ceae0fe0137c5a8d3a40557e1c0c013577c4e40b1dd191f49`; an isolated
+PostgreSQL 17 restore reproduced seven migrations, 213 Media and seven published
+Properties with no HAYs record. Before publication, the separate 788,741-byte archive
+`preview-pre-hays-publication-20260824.dump` was captured with SHA-256
+`10cf656fedfca9ca5e9e87365b162bf4a4dfbf8694fc524b57755fd90e7ad5c3`; its isolated
+restore reproduced the 226-Media, eight-Property state with HAYs still draft. The
+disposable restore databases were deleted.
+
+After publication, HAYs was added to the ownership manifest and its generated facts,
+paired detail source, Hotel listing row, paired listing copy and frontend BookMyStay
+configuration were physically deleted. The record is published at sort order 14 with
+nine hero, 13 gallery, 15 Amenity and three related-Property relationships. The
+remaining snapshot contains 33 Properties; the CMS owns eight; the combined 41
+identities remain exact and disjoint. Ordering remains intentionally distinct: the
+Hotel root, Gurugram archive and search retain GCR before HAYs before AR Suites Sohna
+Road, while the curated homepage retains HAYs before GCR. No snapshot or booking
+fallback exists for HAYs.
+
+All 109 unit tests, lint, strict TypeScript, the paired locale audit (150 messages and
+9,547 content values), and the 140-route audit passed under Node 24. A local build
+through Supabase session mode hit its 15-session cap; the same tree completed the
+production build through the configured transaction pool with 285 generated pages.
+Protected deployment `dpl_8QRXwfyfBeUVYEVBxj8fVKnXd88z` then passed the same 109
+tests, audits, strict TypeScript and 285-page build. Production was not promoted.
+
+Local and protected Preview checks covered English and Japanese detail pages, Hotel
+roots, Gurugram archives, search, homepage, sitemap, all 39 delivered Blob Media,
+booking ID `41420`, hero and gallery order, and related-card order. The final in-app
+browser pass at 1,440 px English and 390 px Japanese found one H1, one JSON-LD block,
+28 rendered images with zero failures or missing `alt` attributes, no duplicate IDs
+or horizontal overflow, correct language and canonical metadata, and working hero
+advance plus open/close gallery-dialog controls. The Japanese booking provider fields
+remain in English to match the documented current provider boundary; the page warns
+that booking continues in English.
+
+The hosted no-fallback lifecycle used a short-lived random administrator and the real
+Payload REST update path so the deployed hooks performed cache invalidation. One
+initial harness assertion expected the update status at the wrong JSON level after
+the API had already made HAYs draft. An immediate database check caught the state;
+HAYs was republished through the same authenticated API and the temporary account was
+deleted before the corrected run. The final rehearsal checked 21 public surfaces in
+each state. While unpublished, both detail locales returned 404 and the English and
+Japanese Hotel roots, Gurugram archives, search, homepages, dynamic sitemap, and five
+already-migrated related-property pages remained 200 while omitting HAYs. Republish
+restored both detail pages and all 19 consumers on the first check. HAYs finished
+published with seven versions, staging retained exactly one User, and the final
+30-minute deployment log window contained no error entries.
+
+The private post-publication archive
+`preview-post-hays-publication-20260824.dump` is 603,204 bytes, mode `0600`, has
+SHA-256 `5e37e4d2e7beae33c0c35085eb57dcaecdec5526a536acbf8ae686b4cbe41926`, and contains
+1,060 catalog entries. A clean isolated PostgreSQL 17 application-schema restore,
+excluding only Supabase-specific ownership and ACL replay, reproduced seven
+migrations, 226 Media, three Cities, 57 Amenities, 17 FAQs, 25 Testimonials, eight
+Properties, one User, published HAYs, nine hero relationships and 13 gallery
+relationships. The disposable cluster was stopped and deleted.
+
+Production approval remains separate. Durable rights and credits are required for
+the current media candidates. Verify the 38-room breakdown, wellness and
+sustainability wording, 100-person banquet capacity, meeting-room, gym, sauna,
+indoor-pool, outdoor-splash-pool, terrace-dining and all 15 Amenity claims, then make
+a non-booking live-read check of BookMyStay `41420`. Database archives still cannot
+independently restore Vercel Blob objects, so hosted Media replacement and deletion
+remain disabled until that recovery boundary is proven.
