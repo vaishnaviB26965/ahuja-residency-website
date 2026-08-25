@@ -779,6 +779,81 @@ test("maps City Centre's complete media, related-card, and BookMyStay contracts 
   assert.equal(listing.sortOrder, 3);
 });
 
+test("maps Cybercity 2's complete media, room, related-card, and BookMyStay contracts from Payload", () => {
+  const heroImages = Array.from({ length: 7 }, (_, index) =>
+    media(
+      2700 + index,
+      `/api/media/file/cybercity-2-hero-${index + 1}.webp`,
+      `Hero ${index + 1}`,
+    ),
+  );
+  const galleryImages = Array.from({ length: 4 }, (_, index) =>
+    media(
+      2800 + index,
+      `/api/media/file/cybercity-2-gallery-${index + 1}.webp`,
+      `Gallery ${index + 1}`,
+    ),
+  );
+  const roomImages = Array.from({ length: 3 }, (_, index) =>
+    media(
+      2900 + index,
+      `/api/media/file/cybercity-2-room-${index + 1}.webp`,
+      `Room ${index + 1}`,
+    ),
+  );
+  const document = property({
+    booking: {
+      mode: "booking",
+      provider: "bookmystay",
+      providerPropertyId: "41413",
+    },
+    galleryImages,
+    heroImages,
+    listingImage: media(
+      3000,
+      "/api/media/file/cybercity-2-listing.webp",
+      "Listing",
+    ),
+    listingTitle: "Ahuja Residency CYBERCITY-2 – Gurugram",
+    relatedProperties: [
+      { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+      { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+      { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+    ],
+    rooms: [
+      {
+        description: "290 sq ft",
+        features: [{ label: "Single Bed" }, { label: "Double Bed" }],
+        images: roomImages,
+        key: "deluxe-room",
+        name: "Deluxe Room",
+      },
+    ],
+    slug: "ahuja-residency-cybercity-2",
+    sortOrder: 8,
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.deepEqual(result.booking, {
+    hotelId: "41413",
+    provider: "bookmystay",
+  });
+  assert.equal(result.property.heroImages.length, 7);
+  assert.equal(result.property.galleryImages.length, 4);
+  assert.deepEqual(
+    result.property.roomTypes.map(({ images }) => images.length),
+    [3],
+  );
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+  assert.equal(listing.slug, "ahuja-residency-cybercity-2");
+  assert.equal(listing.sortOrder, 8);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -1044,9 +1119,38 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
   );
 });
 
-test("keeps CMS Fontana Bay before CMS Jewels after both snapshots are removed", () => {
+test("keeps CMS Fontana Bay, Jewels and Cybercity 2 before remaining snapshot hotels", () => {
   const result = mergePropertyListings(
-    [],
+    [
+      {
+        city: "Gurugram",
+        image: "dlf-phase-2.webp",
+        slug: "ahuja-residency-dlf-phase-2",
+        sortOrder: 9,
+        title: "DLF Phase 2",
+      },
+      {
+        city: "Gurugram",
+        image: "mayfield.webp",
+        slug: "ahuja-residency-mayfield-garden",
+        sortOrder: 10,
+        title: "Mayfield Garden",
+      },
+      {
+        city: "Gurugram",
+        image: "cyber-city-1.webp",
+        slug: "ahuja-residency-cyber-city-1",
+        sortOrder: 11,
+        title: "Cyber City 1",
+      },
+      {
+        city: "Gurugram",
+        image: "sohna.webp",
+        slug: "ar-suites-sohna-road",
+        sortOrder: 15,
+        title: "Sohna Road",
+      },
+    ],
     [
       {
         city: "Pune",
@@ -1064,13 +1168,32 @@ test("keeps CMS Fontana Bay before CMS Jewels after both snapshots are removed",
         sortOrder: 7,
         title: "Jewels Royale",
       },
+      {
+        city: "Gurugram",
+        image: "cybercity-2-listing.webp",
+        slug: "ahuja-residency-cybercity-2",
+        sortOrder: 8,
+        title: "Cybercity 2",
+      },
     ],
-    ["ar-suites-fontana-bay", "ar-suites-jewels-royale"],
+    [
+      "ar-suites-fontana-bay",
+      "ar-suites-jewels-royale",
+      "ahuja-residency-cybercity-2",
+    ],
   );
 
   assert.deepEqual(
     result.map(({ slug }) => slug),
-    ["ar-suites-fontana-bay", "ar-suites-jewels-royale"],
+    [
+      "ar-suites-fontana-bay",
+      "ar-suites-jewels-royale",
+      "ahuja-residency-cybercity-2",
+      "ahuja-residency-dlf-phase-2",
+      "ahuja-residency-mayfield-garden",
+      "ahuja-residency-cyber-city-1",
+      "ar-suites-sohna-road",
+    ],
   );
   assert.equal(result[0].homepageImage, "fontana-home.webp");
 });

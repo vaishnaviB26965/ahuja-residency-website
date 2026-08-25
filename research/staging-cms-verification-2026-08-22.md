@@ -1359,3 +1359,85 @@ non-booking live-read of BookMyStay `69869`. Property enquiry delivery remains
 disabled and outside this content cutover. Database archives still cannot restore
 Vercel Blob objects independently, so hosted Media replacement and deletion remain
 disabled until that recovery boundary is proven.
+
+## Ahuja Residency CYBERCITY-2 Preview import and cutover — 2026-08-25
+
+The current English and Japanese Production pages were inspected before import.
+The stale reconstruction's four March images were moved from the hero into their
+actual gallery role, and the live seven-image Revolution Slider order was restored
+from the current Ahuja-hosted originals. The one Deluxe Room retains its three
+lightbox originals. All 14 Property photos were downloaded, checksummed and
+visually inspected; paired scene alternatives replace blank, numeric and
+filename-only source text. The current original `52690.jpg` now serves gallery,
+listing and SEO roles instead of importing the stale resized derivative. The exact
+related-card order is AR Suites Sohna Road, HAYs AIR and Ahuja Residences GCR.
+
+The duplicated `24 hrs power backup` row and relationship were removed while the
+single `24/7 Power Backup` record was retained. Six Japanese labels plus the Room
+tea-and-coffee label were normalized to their already-published shared records.
+The corrected one-slug plan contained one Property, the existing Gurugram City, 28
+Amenities, five FAQs, four Testimonials and 36 distinct Media: seven hero, four
+gallery, three Room and 22 unique Amenity-icon files, with listing and SEO reuse.
+The guarded apply created 14 Media, five FAQs, four Testimonials and one draft
+Property while reusing 22 Media, all 28 published Amenities and Gurugram without
+mutation. All 36 Blob deliveries and paired locale records passed, anonymous
+published reads returned zero while draft, and the immediate rerun reported every
+selected record unchanged. Publication traversed 38 dependencies, promoted the
+nine new dependencies plus Cybercity 2, and retained 29 published dependencies.
+
+Before the first write, the private mode-`0600` archive
+`preview-pre-cybercity-2-20260825.dump` was captured at 638,739 bytes with SHA-256
+`6e36d08ecc2747bf0768754bdf8dc5a614388055d96b56a6c57f4e13ef75fde6`
+and 903 PostgreSQL 17 catalog entries. The final private archive
+`preview-post-cybercity-2-publication-20260825.dump` is 656,797 bytes, mode `0600`,
+has SHA-256
+`e8c6dfe597a6e7e0cb590f9880e2cf5218f5dd24ab223d425f938ab534415a70`
+and contains 903 catalog entries. Under the approved batch policy these archives
+were verified without another restore. The current batch's full restore baseline
+remains the post-Jewels rehearsal; another full rehearsal remains due by the end of
+five Properties or after any shared-contract change or suspicious result.
+
+Cybercity 2 was added to the ownership manifest and its generated facts, paired
+detail source, Hotel listing row, paired listing copy and frontend BookMyStay
+configuration were physically deleted. The remaining snapshot has 28 Properties;
+Payload owns 13; the combined 41 identities remain exact and disjoint. Explicit
+sort order eight keeps Cybercity 2 after Jewels Royale and before DLF Phase 2. The
+curated homepage continues to include the Property from the CMS listing. The
+bilingual Gurugram venue content and Workation Blog article retain their independent
+links; during unpublish those pages remain available while the Property link
+correctly resolves to 404.
+
+Local Preview-backed English desktop and Japanese 390-pixel review found one H1 and
+one JSON-LD block, correct canonical metadata, no horizontal overflow, no browser
+errors, no missing alternatives and no delivered-image failures. All seven hero,
+four gallery and three Room images render in the audited order; hero and gallery
+navigation plus the gallery dialog passed. The page retains Amenity groups 21/7,
+five FAQs, four Testimonials, nearby groups 10/4/2, the exact related order and a
+visible mobile booking action. Both details, Hotel roots, Gurugram listings, normal
+and ten-day searches, homepages and sitemap returned the expected results. The
+focused unpublish made both details 404 and removed Cybercity 2 from every aggregate
+consumer without a snapshot fallback; republish restored every expected consumer on
+the first check. The independent Gurugram and Blog pages remained 200 throughout.
+Ninety-eight focused tests, strict TypeScript and diff checks passed under Node 24.
+The full suite, build and hosted deployment remain consolidated at the five-Property
+batch boundary because this slice changed no shared runtime, schema or cache path.
+
+The authoritative final Preview state is seven migrations, 334 Media, four Cities,
+76 Amenities, 32 FAQs, 45 Testimonials, 13 Properties and one User. Cybercity 2 is
+published at sort order eight with BookMyStay `41413`, five retained versions,
+paired latest locale rows, seven hero, four gallery, 28 Amenity, five FAQ, four
+Testimonial, three Room-image and three related-Property relationships.
+
+Production approval remains separate. Confirm durable rights and credits for the
+14 Property photos and 22 icon candidates, especially the five hero files formerly
+served by Digitactix; verify all 28 Amenity claims and 16 nearby labels/distances;
+resolve one-adult occupancy against both Single and Double Bed; and substantiate the
+premium-suite, city-view, family and long-stay FAQ claims against the one structured
+Deluxe Room. Approve the first three testimonial quotes and translations and replace
+or explicitly approve the fourth record whose quote contains only `Ujjesh Sinha`.
+The localized Japanese identity and SEO copy remain an editorial approval item.
+BookMyStay `41413` returned a successful non-booking read, while its exact Property
+identity continues to rely on the captured WordPress mapping. Property enquiry
+delivery remains disabled. Database archives still cannot restore Vercel Blob
+objects independently, so hosted Media replacement and deletion remain disabled
+until that recovery boundary is proven.
