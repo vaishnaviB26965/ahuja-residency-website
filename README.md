@@ -70,14 +70,14 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
-Twenty-three Property details still use the shared reconstruction snapshot and
+Twenty-two Property details still use the shared reconstruction snapshot and
 exact-shape `src/content/property-details/en.json` and `ja.json` pairs. DLF Crest,
 Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR Suites KLJ Square,
 Ahuja Residency SAGE, Ahuja Residences GCR, HAYs AIR by Ahuja Residences and AR
 Suites Fontana Bay, AR Suites Jewels Royale, Ahuja Residency PARKLANE, Ahuja
 Residency CITY CENTRE, Ahuja Residency CYBERCITY-2, Ahuja Residency DLF PHASE-2,
-Ahuja Residency Mayfield Garden, Ahuja Residency CYBERCITY-1, AR Suites Sohna Road
-and Mahindra Luminare
+Ahuja Residency Mayfield Garden, Ahuja Residency CYBERCITY-1, AR Suites Sohna Road,
+Mahindra Luminare and The Room – Central Park II
 are explicitly CMS-owned:
 their
 localized text, facts, relationships, booking configuration and media are read
@@ -172,10 +172,11 @@ AIR by Ahuja Residences, AR Suites KLJ Square, Ahuja Residency SAGE and Ahuja
 Residences GCR, plus HAYs AIR by Ahuja Residences, AR Suites Fontana Bay and AR
 Suites Jewels Royale, Ahuja Residency PARKLANE, Ahuja Residency CITY CENTRE and
 Ahuja Residency CYBERCITY-2, plus Ahuja Residency DLF PHASE-2, Ahuja Residency
-Mayfield Garden, Ahuja Residency CYBERCITY-1, AR Suites Sohna Road and Mahindra
-Luminare, read published Payload only, while the remaining 23
-slugs read the reviewed snapshot only. A slug enters that list only after it has durable media,
-a recovery point, publication approval and a reviewed cutover.
+Mayfield Garden, Ahuja Residency CYBERCITY-1, AR Suites Sohna Road, Mahindra
+Luminare and The Room – Central Park II, read published Payload only, while the
+remaining 22 slugs read the reviewed snapshot only. A slug enters that list only
+after it has durable media, a recovery point, publication approval and a reviewed
+cutover.
 Neither path silently substitutes the other when content is missing or invalid. The
 temporary merge is deleted after the final Property moves.
 

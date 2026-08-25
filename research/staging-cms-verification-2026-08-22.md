@@ -1880,13 +1880,28 @@ schema or cache contract.
 
 The authoritative final Preview state is seven migrations, 395 Media, four Cities,
 80 Amenities, 40 FAQs, 59 Testimonials, 18 Properties and one User. Mahindra is
-published at sort order one in enquiry mode with null provider IDs, three retained
+published at sort order one in enquiry mode with null provider IDs, four retained
 versions, paired latest locale rows, five hero, 12 Amenity and seven nearby-place
 relationships. The attempted post-Mahindra archive was not usable: one pooler
 connection stalled and another was dropped during catalog inspection. The zero-byte
-artifact is marked `.failed-zero`; the valid pre-Mahindra archive is unchanged. No
-next Property write may begin until a fresh public-schema archive passes mode,
-nonzero size, checksum, 903-entry catalog and authoritative count verification.
+artifact is marked `.failed-zero`; a later monitored attempt that hit a local
+two-minute cutoff is marked `.failed-timeout` and was likewise rejected. The valid
+pre-Mahindra archive remains unchanged.
+
+After explicit retry approval, a fresh supported session-pooler connection first
+proved the authoritative counts and confirmed zero waiting locks and zero long
+transactions. The monitored PostgreSQL 17 public-schema dump then completed past
+the previously failing catalog phase. The private custom archive
+`preview-post-mahindra-publication-20260825.dump` is 729,818 bytes, mode `0600`, has
+SHA-256
+`d2be251d8d1de4ea8b110a11871260043b4aa6906a1f1863145140dbfb074f79`
+and exactly 903 listing lines. A clean isolated PostgreSQL 17.6 restore reproduced
+all seven migration names, 395 Media, four Cities, 80 Amenities, 40 FAQs, 59
+Testimonials, 18 Properties and one User. The restored Mahindra record is published
+at sort order one in enquiry mode with null provider IDs, paired English and
+Japanese names, four versions, five hero relationships, Amenity groups 8/4 and two
+nearby groups with seven places. The disposable cluster and temporary credential
+files were removed. This closes the post-Mahindra no-write recovery gate.
 
 Production approval remains separate. Replace the Medanta-focused SEO with approved
 Sector 59 copy; verify the 3/4 BHK, 2,900–6,000-square-foot, Aravalli-view, private
@@ -1897,3 +1912,99 @@ gallery asset and hidden related cards remain recorded source evidence, not
 published CMS content. Property enquiry delivery remains disabled. Database
 archives still cannot restore Vercel Blob objects independently, so hosted Media
 replacement and deletion remain disabled until that recovery boundary is proven.
+
+## The Room – Central Park II read-only preflight — 2026-08-25
+
+The current English and Japanese Production pages were inspected at desktop and
+390-pixel widths before any Preview write. The visible page has one portrait
+`The-Rooms-.webp` hero, three Amenity groups with 13, 10 and six rows, eight detail
+blocks and one five-row nearby group. It has no gallery, rooms, floor plans, map,
+FAQs or Testimonials. The original is reused for the listing and SEO image; the
+paired replacement alt describes the exterior behind a palm tree. Production's
+one-row Hotel Amenities group and its related-card slider exist only as hidden DOM
+artifacts at every audited viewport, so both are omitted rather than newly exposed.
+
+The corrected local source dry run contains one Property, Gurugram, 29 Amenities
+and 29 distinct Media with no conflicts or writes. Intercom remains in Room
+Amenities only. Both Japanese 24/7 Power Backup labels use the immutable shared CMS
+wording `24時間・週7日の予備電源`. Local EN and JA at 390 pixels have one H1, no
+horizontal overflow, the exact visible Amenity groups, the paired hero alt and no
+related section. Fourteen Media are expected to reuse and 15 to be created. The
+source's April `meeting-150x150.png` remains separate from the existing May file:
+both are 150-pixel PNGs, but their hashes and visible designs differ. Forty-eight
+focused tests and strict TypeScript pass.
+
+A read-only private source freeze fetched all 29 selected assets and recorded their
+URL and content hashes before any hosted operation. Every file is nonzero: 27 PNGs,
+one SVG and one WebP, totaling 287,127 bytes. This evidence detects later source
+drift but does not authorize publication or replace the importer's guarded download
+and delivery checks.
+
+The recovery-proven post-Mahindra checkpoint above was the exact pre-write state.
+The guarded one-slug Preview apply created 15 Media, 15 Amenities and one draft
+Property; it reused 14 Media, 14 Amenities and Gurugram without updating any shared
+record. All 29 selected Media were imported and publicly delivered, both locale rows
+were present, and anonymous published reads returned zero. The immediate idempotent
+apply created or updated nothing and reused all 29 Media, 29 Amenities, the City and
+the draft Property.
+
+The first publication process was interrupted after promoting 14 of the 15 new
+Amenities. A process and database-state check proved that writer had exited and that
+The Room itself was still draft before the same idempotent publication graph resumed.
+The resumed command published the remaining Amenity and Property, left 29 already
+published dependencies unchanged, and reported 30 dependencies. No second writer
+ran concurrently and Production was never addressed.
+
+Only after publication, The Room was added to the CMS ownership manifest and its
+generated facts, paired detail records, service-apartment listing row and paired
+listing copy were physically deleted. It never had a frontend booking record. The
+snapshot now contains 22 Properties, Payload owns 19, and the combined 41 identities
+remain exact and disjoint. Sort order ten keeps The Room between DLF Primus and La
+Lagune; the homepage still omits it.
+
+The anonymous EN and JA API rows are published in enquiry mode with null provider
+IDs, one shared hero/listing/SEO Media, Amenity groups 13/10/6, eight detail blocks,
+one five-place nearby group and zero gallery, room, floor-plan, FAQ, Testimonial,
+map, review and related relationships. Both detail routes, both service-apartment
+roots, Gurugram filters, one-month searches and the sitemap returned 200 with the
+Property present; both homepages remained intentionally unchanged. Each detail had
+one H1 and the exact localized hero alternative.
+
+The focused lifecycle unpublished exactly one Property. Both localized details then
+returned 404, the dynamic sitemap omitted both URLs, and fresh-cache aggregate reads
+omitted the card from both roots, Gurugram filters and one-month searches while DLF
+Primus and La Lagune remained healthy. The first local aggregate check intentionally
+exposed the known process-local `local` cache namespace; restarting with a new
+deployment-scoped lifecycle key removed that stale result. Republish promoted only
+the Property, left all 30 dependencies unchanged, and restored both details and all
+aggregate consumers on the first fresh-cache check.
+
+The final Node 24 gate passed 106 focused importer, CMS mapping, content, booking,
+locale and route tests, strict TypeScript and targeted lint. The explicit locale
+audit covered 150 messages and 8,472 content values across 26 pairs and 74 localized
+source files; the route audit covered 140 identities. JSON parsing and diff checks
+also pass. The complete suite, build and protected deployment remain consolidated at
+the fifth Property in this batch because this fourth Property changed no shared
+runtime, schema or cache contract.
+
+The authoritative final Preview state is seven migrations, 410 Media, four Cities,
+95 Amenities, 40 FAQs, 59 Testimonials, 19 Properties and one User. Publication
+approval remains separate: confirm rights and credit for the exterior and new icon
+candidates; approve the reconstructed Japanese identity and SEO; verify the
+291-unit, unit-mix, retail, facility, five-star and travel-time claims; and resolve
+the malformed first nearby distance. Enquiry stays explicitly unavailable until a
+real delivery path is implemented. Database recovery still does not restore Vercel
+Blob objects independently, so hosted Media replacement and deletion remain
+disabled.
+
+The fresh private post-publication archive
+`preview-post-the-room-publication-20260825.dump` is 739,881 bytes, mode `0600`,
+has SHA-256
+`0e10f17a574ad65c45da3285c9951ffe07cb4c67bc621a36d4b88e76d85ca391`, and has
+903 PostgreSQL 17 listing lines. It is a gzip-compressed custom archive dumped from
+database 17.6 by `pg_dump` 17.6. A post-dump authoritative read confirmed the exact
+counts above, all 95 Amenities published, and The Room published at sort order ten
+with four retained versions. The archive is the pre-La Lagune recovery point. It was
+not redundantly restored because the immediately preceding post-Mahindra archive was
+fully restore-proven before this Property and neither schema nor storage contract
+changed; the full isolated restore is due at the fifth Property batch boundary.

@@ -1408,6 +1408,109 @@ test("maps Mahindra Luminare's complete media, content, and enquiry contracts fr
   assert.equal(listing.sortOrder, 1);
 });
 
+test("maps The Room's visible media, content, and enquiry contracts from Payload", () => {
+  const listingImage = media(
+    5800,
+    "/api/media/file/The-Rooms-.webp",
+    "Exterior of The Room at Central Park II behind a palm tree in Gurugram",
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 5801,
+      name: "Gurugram",
+      slug: "gurugram",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "paragraph", text: "Facilities" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Apartments" },
+      { blockType: "paragraph", text: "Location" },
+      { blockType: "heading", level: "4", text: "Why stay" },
+      { blockType: "paragraph", text: "Retail and dining" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 13 }, (_, index) =>
+          amenity(5900 + index, `the-room-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 10 }, (_, index) =>
+          amenity(6000 + index, `the-room-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(6100 + index, `the-room-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages: [listingImage],
+    listingImage,
+    listingTitle: "The Room – Central Park II – Gurugram",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 5 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: listingImage,
+      title: "The Room",
+    },
+    slug: "the-room-central-park-ii",
+    sortOrder: 10,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.equal(result.property.heroImages.length, 1);
+  assert.equal(result.property.heroImages[0].url, listing.image);
+  assert.equal(result.property.heroImages[0].url, result.property.seo.image);
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ items }) => items.length),
+    [13, 10, 6],
+  );
+  assert.equal(result.property.detailBlocks.length, 8);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [5],
+  );
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.slug, "the-room-central-park-ii");
+  assert.equal(listing.sortOrder, 10);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -1536,6 +1639,42 @@ test("keeps DLF and Mahindra first after both snapshot listings are physically r
       "mahindra-luminare",
       "central-park",
     ],
+  );
+});
+
+test("keeps The Room between DLF Primus and La Lagune after its snapshot is removed", () => {
+  const result = mergePropertyListings(
+    [
+      {
+        city: "Gurugram",
+        image: "dlf-primus.webp",
+        slug: "dlf-primus-gurgaon",
+        sortOrder: 9,
+        title: "DLF Primus",
+      },
+      {
+        city: "Gurugram",
+        image: "la-lagune.webp",
+        slug: "la-lagune-gurugram",
+        sortOrder: 11,
+        title: "La Lagune",
+      },
+    ],
+    [
+      {
+        city: "Gurugram",
+        image: "the-room.webp",
+        slug: "the-room-central-park-ii",
+        sortOrder: 10,
+        title: "The Room",
+      },
+    ],
+    ["the-room-central-park-ii"],
+  );
+
+  assert.deepEqual(
+    result.map(({ slug }) => slug),
+    ["dlf-primus-gurgaon", "the-room-central-park-ii", "la-lagune-gurugram"],
   );
 });
 

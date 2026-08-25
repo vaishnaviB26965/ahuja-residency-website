@@ -79,6 +79,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "mahindra-luminare",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "the-room-central-park-ii",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(

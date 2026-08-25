@@ -92,10 +92,11 @@ content ownership, and booking-provider cooperation are confirmed.
   Ahuja Residences, AR Suites Fontana Bay, AR Suites Jewels Royale and Ahuja
   Residency PARKLANE, Ahuja Residency CITY CENTRE, Ahuja Residency CYBERCITY-2,
   Ahuja Residency DLF PHASE-2, Ahuja Residency Mayfield Garden, Ahuja Residency
-  CYBERCITY-1, AR Suites Sohna Road and Mahindra Luminare are published
+  CYBERCITY-1, AR Suites Sohna Road, Mahindra Luminare and The Room – Central
+  Park II are published
   in English and Japanese against the exact Preview backend, their frontend runtime
-  records are deleted, and the ownership manifest contains exactly those 18
-  Properties. The other 23 Properties remain snapshot-owned. All 16 Hotels are now
+  records are deleted, and the ownership manifest contains exactly those 19
+  Properties. The other 22 Properties remain snapshot-owned. All 16 Hotels are now
   CMS-owned; the remaining snapshot and frontend booking map contain no Hotel
   records.
   Current-public media and reconstructed facts are approved for this Preview
@@ -135,7 +136,7 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining 23 Properties one at a time. Media for one Property may be
+  Continue the remaining 22 Properties one at a time. Media for one Property may be
   downloaded, verified and uploaded as a batch after its complete read-only preflight
   and fresh recovery point; cross-Property batch import, publication and public cutover
   remain disabled. Ownership-manifest entry, bilingual QA and frontend-source deletion
@@ -146,16 +147,16 @@ content ownership, and booking-provider cooperation are confirmed.
   infrastructure proof in batches of at most five: keep a fresh verified checkpoint per
   Property, rehearse restore and the complete build/deployment/lifecycle suite once per
   batch, and repeat immediately after a shared contract change or any suspicious result.
-  The verified public-schema post-Sohna Road archive was the exact pre-Mahindra
-  recovery point. It has the same 903-entry PostgreSQL 17 scope as the preceding
-  checkpoints; an over-broad first attempt was rejected because it included
-  Supabase-managed schemas. The post-Mahindra dump connection was dropped and did
-  not produce a usable archive, so no further Property write may start until a fresh
-  public-schema checkpoint passes the same size, hash, catalog and count checks.
-  The preceding
-  post-Mayfield archive was restored successfully into an isolated PostgreSQL 17
-  instance at the five-Property batch boundary, so the current batch starts from a
-  recovery-proven state.
+  The fresh public-schema post-The Room archive is the current checkpoint. It is a
+  739,881-byte mode-`0600` PostgreSQL 17 custom archive with SHA-256
+  `0e10f17a574ad65c45da3285c9951ffe07cb4c67bc621a36d4b88e76d85ca391` and the
+  same 903-line catalog scope as the preceding checkpoints. Authoritative counts are
+  seven migrations, 410 Media, four Cities, 95 Amenities, 40 FAQs, 59 Testimonials,
+  19 Properties and one User. The immediately preceding post-Mahindra archive was
+  fully restored in isolation before The Room import and reproduced its complete
+  bilingual graph. Earlier failed pooler artifacts were never accepted as
+  checkpoints. The post-Mayfield archive was also restored successfully at the
+  prior five-Property batch boundary, so the current batch remains recovery-proven.
   Repeat the full isolated restore by the end of the next five-Property batch, and sooner
   after any shared contract change or suspicious archive.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
@@ -264,7 +265,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining 23-property reconstruction snapshot in
+- [ ] Replace the remaining 22-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies
