@@ -89,18 +89,20 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Complete the incremental Property cutover defined in decision 0003.
   DLF Crest, Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR
   Suites KLJ Square, Ahuja Residency SAGE, Ahuja Residences GCR, HAYs AIR by
-  Ahuja Residences and AR Suites Fontana Bay are published in English and Japanese
-  against the exact Preview backend, their frontend runtime records are deleted,
-  and the ownership manifest contains exactly those nine Properties. The other 32
-  Properties remain snapshot-owned.
+  Ahuja Residences, AR Suites Fontana Bay and AR Suites Jewels Royale are published
+  in English and Japanese against the exact Preview backend, their frontend runtime
+  records are deleted, and the ownership manifest contains exactly those ten
+  Properties. The other 31 Properties remain snapshot-owned.
   Current-public media and reconstructed facts are approved for this Preview
   migration only; Production still requires explicit rights, credit and fact
   decisions. The 56 unreferenced Blob artifacts from
   the corrected DLF attempt still need separately approved cleanup.
   Authenticated Draft Mode previews render imported pilots through the real guest
-  template and Payload relationships. Property publish, unpublish and delete
-  now invalidate both internal locale routes for the detail, root and city-filtered
-  listings, search and homepage output. The staging foundation and exact remaining
+  template and Payload relationships. Property publish, unpublish and delete now
+  invalidate the concrete localized outputs plus both dynamic Property-detail route
+  patterns. The published-listing cache is deployment-scoped and tag-invalidated
+  after edits, so a new deployment cannot inherit a previous deployment's CMS
+  result. The staging foundation and exact remaining
   gates are recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
   Continue to publish and switch one Property at a time, remove its detail, listing,
@@ -112,7 +114,7 @@ content ownership, and booking-provider cooperation are confirmed.
   before their affected records move. After Property 41, delete the ownership bridge
   and all remaining Property snapshot infrastructure.
   The protected Preview deployment has passed hosted detail, listing, search,
-  homepage, sitemap, cache, related-card and runtime-log checks through Fontana in
+  homepage, sitemap, cache, related-card and runtime-log checks through Jewels Royale in
   both locales. GCR's lifecycle rehearsal exposed and fixed a related-card
   edge while the referenced Property is unpublished; the final hosted rehearsal
   proved every affected referring page remains available without a fallback card.
@@ -125,12 +127,21 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining 32 Properties one at a time. Media for one Property may be
+  Continue the remaining 31 Properties one at a time. Media for one Property may be
   downloaded, verified and uploaded as a batch after its complete read-only preflight
   and fresh recovery point; cross-Property batch import, publication and public cutover
   remain disabled. Ownership-manifest entry, bilingual QA and frontend-source deletion
   remain one Property per reviewed commit. Rotate the retained staging database password
   once the Property migration is complete, before routine editor or Production use.
+  For the remaining migration, keep one remote-state writer and one commit per Property,
+  while read-only agents prepare up to the next three Properties. Consolidate unchanged
+  infrastructure proof in batches of at most five: keep a fresh verified checkpoint per
+  Property, rehearse restore and the complete build/deployment/lifecycle suite once per
+  batch, and repeat immediately after a shared contract change or any suspicious result.
+  Jewels retains restore-tested pre-content and pre-publication checkpoints; capture
+  and rehearse a post-Jewels archive before the next Preview content write because
+  all three final local dump transports stalled and their incomplete outputs were
+  rejected rather than retained as recovery points.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.

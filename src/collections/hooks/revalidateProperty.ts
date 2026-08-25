@@ -6,6 +6,7 @@ import type {
 } from "payload";
 
 import {
+  PROPERTY_DETAIL_REVALIDATION_PATTERNS,
   getPropertyRevalidationPaths,
   PROPERTY_LISTINGS_CACHE_TAG,
 } from "@/cms/property-revalidation";
@@ -15,13 +16,22 @@ export function revalidatePropertyPaths(
   paths: readonly string[],
   payload: Payload,
 ) {
-  if (paths.length > 0) {
-    payload.logger.info(`Revalidating Property output: ${paths.join(", ")}`);
-    revalidateTag(PROPERTY_LISTINGS_CACHE_TAG, { expire: 0 });
+  if (paths.length === 0) {
+    return;
   }
+
+  payload.logger.info(`Revalidating Property output: ${paths.join(", ")}`);
+  revalidateTag(PROPERTY_LISTINGS_CACHE_TAG, { expire: 0 });
 
   for (const path of paths) {
     revalidatePath(path);
+  }
+
+  // Concrete URLs refresh listing, search, home, and city output. The route
+  // patterns also expire every pre-rendered property-detail variant, including
+  // locale paths reached through the public English rewrite.
+  for (const pattern of PROPERTY_DETAIL_REVALIDATION_PATTERNS) {
+    revalidatePath(pattern, "page");
   }
 }
 

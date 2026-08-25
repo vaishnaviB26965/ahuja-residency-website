@@ -14,6 +14,19 @@ type RevalidatableProperty = PropertyRoute & Pick<Property, "_status">;
 
 export const PROPERTY_LISTINGS_CACHE_TAG = "published-property-listings";
 
+export const PROPERTY_DETAIL_REVALIDATION_PATTERNS = [
+  "/(frontend)/[locale]/hotels/[slug]",
+  "/(frontend)/[locale]/service-apartments/[slug]",
+] as const;
+
+export function getPropertyListingsCacheScope(
+  environment: Readonly<Record<string, string | undefined>> = process.env,
+) {
+  return (
+    environment.VERCEL_DEPLOYMENT_ID ?? environment.VERCEL_URL ?? "local"
+  );
+}
+
 function addPropertyPaths(
   paths: Set<string>,
   property: PropertyRoute,

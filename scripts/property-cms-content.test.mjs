@@ -13,8 +13,10 @@ import {
 } from "../src/cms/property-ownership.ts";
 import {
   getOwnedPropertyRevalidationPaths,
+  getPropertyListingsCacheScope,
   getPropertyRevalidationPaths,
   getVersionedDependencyRevalidationPaths,
+  PROPERTY_DETAIL_REVALIDATION_PATTERNS,
 } from "../src/cms/property-revalidation.ts";
 
 const now = "2026-08-21T00:00:00.000Z";
@@ -563,6 +565,81 @@ test("maps Fontana Bay's complete media, room, related-card, and BookMyStay cont
   ]);
 });
 
+test("maps Jewels Royale's complete media, room, related-card, and SynXis contracts from Payload", () => {
+  const heroImages = Array.from({ length: 11 }, (_, index) =>
+    media(
+      1700 + index,
+      `/api/media/file/jewels-hero-${index + 1}.webp`,
+      `Hero ${index + 1}`,
+    ),
+  );
+  const galleryImages = Array.from({ length: 4 }, (_, index) =>
+    media(
+      1800 + index,
+      `/api/media/file/jewels-gallery-${index + 1}.webp`,
+      `Gallery ${index + 1}`,
+    ),
+  );
+  const roomImages = Array.from({ length: 6 }, (_, index) =>
+    media(
+      1900 + index,
+      `/api/media/file/jewels-room-${index + 1}.webp`,
+      `Room ${index + 1}`,
+    ),
+  );
+  const result = mapCmsPropertyPageData(
+    property({
+      booking: {
+        mode: "booking",
+        provider: "synxis",
+        providerChainId: "34682",
+        providerPropertyId: "96787",
+      },
+      galleryImages,
+      heroImages,
+      relatedProperties: [
+        { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+        { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+        { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+      ],
+      rooms: [
+        {
+          description: "250 sq ft",
+          features: [{ label: "Double Bed" }],
+          images: roomImages.slice(0, 3),
+          key: "room-1",
+          name: "Studio Room",
+        },
+        {
+          description: "450 sq ft",
+          features: [{ label: "Double Bed" }],
+          images: roomImages.slice(3),
+          key: "room-2",
+          name: "Suite Room",
+        },
+      ],
+      slug: "ar-suites-jewels-royale",
+    }),
+  );
+
+  assert.deepEqual(result.booking, {
+    chainId: "34682",
+    hotelId: "96787",
+    provider: "synxis",
+  });
+  assert.equal(result.property.heroImages.length, 11);
+  assert.equal(result.property.galleryImages.length, 4);
+  assert.deepEqual(
+    result.property.roomTypes.map(({ images }) => images.length),
+    [3, 3],
+  );
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -827,7 +904,7 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
   );
 });
 
-test("keeps Fontana Bay between City Centre and Jewels after its snapshot is removed", () => {
+test("keeps CMS Fontana Bay before CMS Jewels after both snapshots are removed", () => {
   const result = mergePropertyListings(
     [
       {
@@ -836,13 +913,6 @@ test("keeps Fontana Bay between City Centre and Jewels after its snapshot is rem
         slug: "ahuja-residency-city-centre",
         sortOrder: 3,
         title: "City Centre",
-      },
-      {
-        city: "Pune",
-        image: "jewels.webp",
-        slug: "ar-suites-jewels-royale",
-        sortOrder: 7,
-        title: "Jewels Royale",
       },
     ],
     [
@@ -854,8 +924,16 @@ test("keeps Fontana Bay between City Centre and Jewels after its snapshot is rem
         sortOrder: 6,
         title: "Fontana Bay",
       },
+      {
+        city: "Pune",
+        homepageImage: "jewels-home.webp",
+        image: "jewels-listing.webp",
+        slug: "ar-suites-jewels-royale",
+        sortOrder: 7,
+        title: "Jewels Royale",
+      },
     ],
-    ["ar-suites-fontana-bay"],
+    ["ar-suites-fontana-bay", "ar-suites-jewels-royale"],
   );
 
   assert.deepEqual(
@@ -1014,6 +1092,28 @@ test("revalidates old and new paths after a published route change", () => {
   assert.ok(paths.includes("/en/hotels/old-route"));
   assert.ok(paths.includes("/ja/hotels/pune"));
   assert.ok(!paths.includes("/sitemap.xml"));
+});
+
+test("revalidates both property-detail route patterns", () => {
+  assert.deepEqual(PROPERTY_DETAIL_REVALIDATION_PATTERNS, [
+    "/(frontend)/[locale]/hotels/[slug]",
+    "/(frontend)/[locale]/service-apartments/[slug]",
+  ]);
+});
+
+test("scopes the listing cache to one hosted deployment", () => {
+  assert.equal(
+    getPropertyListingsCacheScope({
+      VERCEL_DEPLOYMENT_ID: "dpl_current",
+      VERCEL_URL: "preview.example.com",
+    }),
+    "dpl_current",
+  );
+  assert.equal(
+    getPropertyListingsCacheScope({ VERCEL_URL: "preview.example.com" }),
+    "preview.example.com",
+  );
+  assert.equal(getPropertyListingsCacheScope({}), "local");
 });
 
 test("blocks identity changes only for code-owned Properties", () => {

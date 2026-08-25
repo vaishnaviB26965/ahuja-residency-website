@@ -1122,3 +1122,86 @@ distances; approve the four testimonial quotes and attributions; and make a
 non-booking live-read check of BookMyStay `41411`. Database archives still cannot
 independently restore Vercel Blob objects, so hosted Media replacement and deletion
 remain disabled until that recovery boundary is proven.
+
+## AR Suites Jewels Royale Preview import and cutover — 2026-08-24
+
+The current English and Japanese Production pages were inspected at desktop and
+390-pixel mobile widths before import. The corrected source preserves the live order
+of 11 Revolution Slider heroes, four gallery images and two rooms with three images
+each. It also preserves the related-card order AR Suites Sohna Road, HAYs AIR and
+Ahuja Residences GCR, and the SynXis contract Hotel `96787` / Chain `34682`. The
+duplicate `24 hrs power backup` row and icon were removed, shared Japanese Amenity
+labels were normalized to the published canonical records, and 21 current originals
+were inspected before scene-specific English and Japanese alternatives replaced the
+old numeric or filename-like text.
+
+The exact one-slug plan contained one Property, the existing Pune City, 29 Amenities,
+five FAQs, four Testimonials and 43 distinct Media. A dropped direct database session
+after the first 18 Media writes was resumed safely through the transaction pool; the
+idempotent importer reused those finalized records and completed the graph without
+replacement or deletion. Across both attempts the import created 22 Media, one
+Amenity, five FAQs, four Testimonials and one draft Property while reusing 21 Media,
+28 published Amenities and Pune. All 43 Blob deliveries and both locales passed, the
+anonymous published result was zero while draft, and the immediate rerun reported all
+selected records unchanged with zero creates or updates.
+
+Before the first write, the private mode-`0600` archive
+`preview-pre-jewels-content-20260824.dump` was captured at 567,157 bytes with SHA-256
+`c052fb9c5da033e7db143a8823479c18ced48e1122f144b09e4a9e6eb6bac8b8` and 903
+catalog entries. Its isolated PostgreSQL 17 restore reproduced seven migrations, 248
+Media, four Cities, 58 Amenities, 22 FAQs, 29 Testimonials, nine Properties, one User
+and no Jewels record. The separate pre-publication archive
+`preview-pre-jewels-publication-20260824.dump` is 582,527 bytes with SHA-256
+`437490b656c778add0a46e780b90007be73ec04feb65070f525b58c03d9b862b`; its isolated
+restore reproduced the complete imported graph with Jewels still draft. Both
+disposable restore clusters were deleted.
+
+Publication traversed 39 referenced dependencies, promoted the ten new dependencies
+plus Jewels, and retained 29 already-published shared dependencies. The ownership
+manifest now includes Jewels and its generated facts, paired detail source, Hotel
+listing row, paired listing copy, frontend SynXis configuration and homepage override
+are physically deleted. The remaining snapshot has 31 Properties; Payload owns ten;
+the combined 41 identities remain exact and disjoint. Jewels remains at Hotel sort
+order seven and its listing, detail, media, related cards and booking contract come
+from Payload only.
+
+The hosted lifecycle exposed two shared cache boundaries before commit. Concrete
+localized `revalidatePath` calls marked the pre-rendered detail responses for
+regeneration but did not replace the dynamic route variants reliably, so both
+Property-detail route patterns are now invalidated as pages. Next's published-listing
+data cache also persisted a previous deployment's result by design, so its key now
+includes the Vercel deployment identity while the existing tag refreshes edits within
+that deployment. Protected deployment `dpl_74AQNddEGGk5wmj5BpNJSc87FnKs` started
+with Jewels unpublished: both details were 404, both Hotel roots omitted it and the
+sitemap omitted it. The same authenticated Payload REST path then proved publish,
+unpublish and republish. Each localized detail transition reported
+`x-vercel-cache: REVALIDATED`; unpublished details were 404, all root/Pune/search/home
+consumers remained 200 without a Jewels card, and republish restored details,
+root/Pune/search cards and sitemap on the first check. No error or fatal runtime logs
+were present.
+
+All 114 unit tests, lint, strict TypeScript, the paired locale audit (150 messages and
+9,296 content values), the 140-route audit and the complete 285-page build passed
+under Node 24 locally and in the protected deployment. Local Preview-backed English
+desktop plus English/Japanese 390-pixel checks found one H1 and one JSON-LD block,
+49 images with zero failures or missing `alt` attributes, no horizontal overflow,
+correct language/canonical metadata, all 11 heroes and four gallery images, the exact
+related order, and working hero advance plus gallery-dialog open/close controls.
+
+The authoritative final Preview state is seven migrations, 270 Media, four Cities,
+59 Amenities, 27 FAQs, 33 Testimonials, ten Properties and one User. Jewels is
+published at sort order seven with ten retained versions from import and lifecycle
+proof, 11 hero, four gallery, six room-image, 29 Amenity, five FAQ, four Testimonial,
+two room and three related-Property relationships. Three final post-publication dump
+transports stalled locally; each incomplete archive was detected and removed, and no
+canonical post archive is claimed. The two earlier
+restore-tested checkpoints remain valid recovery points, but a fresh post-Jewels
+archive and restore rehearsal is required before the next Preview content write.
+
+Production approval remains separate. Confirm durable media rights and credits,
+official four-star wording, Studio/Suite occupancy, bed types, sizes and kitchenette
+claims, all 29 Amenities, the 6.7 km versus 8 km airport discrepancy and other nearby
+distances, the five FAQ answers, and all four testimonial quotes and attributions.
+Perform a non-booking live-read of SynXis `96787` / `34682`. Database archives still
+cannot independently restore Vercel Blob objects, so hosted Media replacement and
+deletion remain disabled until that recovery boundary is proven.

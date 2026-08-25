@@ -292,9 +292,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 32);
+  assert.equal(factSlugs.length, 31);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 9);
+  assert.equal(cmsOwnedProperties.length, 10);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -329,6 +329,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       slug: "ar-suites-fontana-bay",
     },
     {
+      propertyType: "hotel",
+      slug: "ar-suites-jewels-royale",
+    },
+    {
       propertyType: "service-apartment",
       slug: "dlf-crest-sector-54-gurgaon",
     },
@@ -338,7 +342,7 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(
     snapshot.properties.filter(({ propertyType }) => propertyType === "hotel")
       .length,
-    8,
+    7,
   );
   assert.equal(
     snapshot.properties.filter(
@@ -349,16 +353,17 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(serviceApartments.length, 24);
   assert.equal(serviceApartments[0].slug, "mahindra-luminare");
   assert.equal(serviceApartments[0].sortOrder, 1);
-  assert.equal(hotels.length, 8);
+  assert.equal(hotels.length, 7);
   assert.deepEqual(
     hotels.map(({ sortOrder }) => sortOrder),
-    [2, 3, 7, 8, 9, 10, 11, 15],
+    [2, 3, 8, 9, 10, 11, 15],
   );
   assert.ok(!hotels.some(({ slug }) => ownedSlugs.includes(slug)));
   assert.ok(!serviceApartments.some(({ slug }) => ownedSlugs.includes(slug)));
   assert.ok(!Object.hasOwn(propertyHomepageImages, "ahuja-residency-sunder-nagar"));
   assert.ok(!Object.hasOwn(propertyHomepageImages, "ahuja-residency-noida"));
   assert.ok(!Object.hasOwn(propertyHomepageImages, "ar-suites-fontana-bay"));
+  assert.ok(!Object.hasOwn(propertyHomepageImages, "ar-suites-jewels-royale"));
 
   for (const [locale, properties] of Object.entries(localized)) {
     assert.deepEqual(
@@ -412,6 +417,12 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
         listings.hotels.listings,
         "hays-air-by-ahuja-residences",
       ),
+    );
+    assert.ok(
+      !Object.hasOwn(listings.hotels.listings, "ar-suites-fontana-bay"),
+    );
+    assert.ok(
+      !Object.hasOwn(listings.hotels.listings, "ar-suites-jewels-royale"),
     );
   }
 });

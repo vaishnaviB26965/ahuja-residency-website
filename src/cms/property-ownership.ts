@@ -40,6 +40,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     slug: "ar-suites-fontana-bay",
   },
   {
+    propertyType: "hotel",
+    slug: "ar-suites-jewels-royale",
+  },
+  {
     propertyType: "service-apartment",
     slug: "dlf-crest-sector-54-gurgaon",
   },

@@ -22,13 +22,6 @@ export const hotels = [
     sortOrder: 3,
   },
   {
-    city: "Pune",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/28693.jpg",
-    slug: "ar-suites-jewels-royale",
-    sortOrder: 7,
-  },
-  {
     city: "Gurugram",
     image:
       "https://ahujaresidences.com/wp-content/uploads/2025/03/52690.jpg",

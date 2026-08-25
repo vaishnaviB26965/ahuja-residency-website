@@ -42,11 +42,6 @@ export const propertyBookingConfigs = {
     hotelId: "41405",
     provider: "bookmystay",
   },
-  "ar-suites-jewels-royale": {
-    chainId: "34682",
-    hotelId: "96787",
-    provider: "synxis",
-  },
   "ar-suites-sohna-road": {
     hotelId: "41421",
     provider: "bookmystay",

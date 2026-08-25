@@ -9,7 +9,9 @@ import {
 } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import { hotels } from "@/app/(frontend)/[locale]/hotels/data";
-import { propertyBookingConfigs } from "@/app/(frontend)/[locale]/_data/booking";
+import {
+  getPropertyBookingConfig,
+} from "@/app/(frontend)/[locale]/_data/booking";
 import { propertyHomepageImages } from "@/app/(frontend)/[locale]/_data/propertyHomepageImages";
 import {
   findProperty,
@@ -627,11 +629,7 @@ function getBookingPlan(property: PropertyContent, conflicts: string[]) {
     return { mode: "enquiry" } as const;
   }
 
-  const config = Object.hasOwn(propertyBookingConfigs, property.slug)
-    ? propertyBookingConfigs[
-        property.slug as keyof typeof propertyBookingConfigs
-      ]
-    : undefined;
+  const config = getPropertyBookingConfig(property.slug);
   if (!config) {
     conflicts.push(`${property.slug}: booking provider configuration is missing`);
     return { mode: "booking" } as const;

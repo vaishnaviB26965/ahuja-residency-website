@@ -8,7 +8,10 @@ import {
   mapCmsPropertyListing,
   type OrderedPropertyListing,
 } from "@/cms/property-listing-data";
-import { PROPERTY_LISTINGS_CACHE_TAG } from "@/cms/property-revalidation";
+import {
+  getPropertyListingsCacheScope,
+  PROPERTY_LISTINGS_CACHE_TAG,
+} from "@/cms/property-revalidation";
 import type { Locale } from "@/i18n/locales";
 
 const queryCachedPublishedPropertyListings = unstable_cache(
@@ -48,7 +51,7 @@ const queryCachedPublishedPropertyListings = unstable_cache(
 
     return result.docs.map(mapCmsPropertyListing);
   },
-  [PROPERTY_LISTINGS_CACHE_TAG],
+  [PROPERTY_LISTINGS_CACHE_TAG, getPropertyListingsCacheScope()],
   {
     revalidate: false,
     tags: [PROPERTY_LISTINGS_CACHE_TAG],
