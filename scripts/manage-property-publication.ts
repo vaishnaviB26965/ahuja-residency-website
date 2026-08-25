@@ -310,6 +310,7 @@ async function unpublishProperty(payload: Payload, graph: PublicationGraph) {
     locale: "en",
     overrideAccess: true,
     showHiddenFields: true,
+    unpublishAllLocales: true,
     user: migrationAdministrator,
   } as never);
 

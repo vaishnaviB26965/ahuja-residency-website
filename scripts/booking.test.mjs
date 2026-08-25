@@ -15,12 +15,8 @@ const selection = {
   rooms: 3,
 };
 
-test("keeps the audited provider configuration for the 2 snapshot-owned hotels", () => {
+test("keeps the audited provider configuration for the remaining snapshot-owned hotel", () => {
   assert.deepEqual(propertyBookingConfigs, {
-    "ahuja-residency-cyber-city-1": {
-      hotelId: "41417",
-      provider: "bookmystay",
-    },
     "ar-suites-sohna-road": {
       hotelId: "41421",
       provider: "bookmystay",
@@ -40,16 +36,17 @@ test("keeps the audited provider configuration for the 2 snapshot-owned hotels",
   assert.equal(getPropertyBookingConfig("ahuja-residency-cybercity-2"), null);
   assert.equal(getPropertyBookingConfig("ahuja-residency-dlf-phase-2"), null);
   assert.equal(getPropertyBookingConfig("ahuja-residency-mayfield-garden"), null);
+  assert.equal(getPropertyBookingConfig("ahuja-residency-cyber-city-1"), null);
   assert.equal(getPropertyBookingConfig("service-apartment"), null);
   assert.equal(getPropertyBookingConfig("__proto__"), null);
 });
 
 test("builds the production BookMyStay handoff", () => {
-  const booking = getPropertyBookingConfig("ahuja-residency-cyber-city-1");
+  const booking = getPropertyBookingConfig("ar-suites-sohna-road");
 
   assert.equal(
     buildBookingUrl(booking, selection),
-    "https://bookmystay.io/rooms/41417/2026-08-25/2026-08-28/2/1?utm_source=brandWebsite",
+    "https://bookmystay.io/rooms/41421/2026-08-25/2026-08-28/2/1?utm_source=brandWebsite",
   );
   assert.equal(
     buildBookingUrl(booking, { ...selection, rooms: 1 }),
@@ -59,7 +56,7 @@ test("builds the production BookMyStay handoff", () => {
 });
 
 test("forwards only audited tracking parameters in WordPress order", () => {
-  const booking = getPropertyBookingConfig("ahuja-residency-cyber-city-1");
+  const booking = getPropertyBookingConfig("ar-suites-sohna-road");
   const source = new URLSearchParams({
     fbclid: "fbX",
     gclid: "gX",
@@ -73,7 +70,7 @@ test("forwards only audited tracking parameters in WordPress order", () => {
 
   assert.equal(
     buildBookingUrl(booking, selection, source),
-    "https://bookmystay.io/rooms/41417/2026-08-25/2026-08-28/2/1?utm_source=sourceX&utm_medium=mediumX&utm_campaign=campaignX&utm_term=termX&utm_content=contentX&gclid=gX&fbclid=fbX",
+    "https://bookmystay.io/rooms/41421/2026-08-25/2026-08-28/2/1?utm_source=sourceX&utm_medium=mediumX&utm_campaign=campaignX&utm_term=termX&utm_content=contentX&gclid=gX&fbclid=fbX",
   );
   assert.equal(
     buildBookingUrl(
@@ -81,7 +78,7 @@ test("forwards only audited tracking parameters in WordPress order", () => {
       selection,
       new URLSearchParams({ utm_medium: "mediumX" }),
     ),
-    "https://bookmystay.io/rooms/41417/2026-08-25/2026-08-28/2/1?utm_medium=mediumX",
+    "https://bookmystay.io/rooms/41421/2026-08-25/2026-08-28/2/1?utm_medium=mediumX",
     "production adds a default source only when every tracking field is empty",
   );
   assert.equal(
@@ -90,7 +87,7 @@ test("forwards only audited tracking parameters in WordPress order", () => {
       selection,
       new URLSearchParams("utm_source=old&utm_source=new"),
     ),
-    "https://bookmystay.io/rooms/41417/2026-08-25/2026-08-28/2/1?utm_source=old",
+    "https://bookmystay.io/rooms/41421/2026-08-25/2026-08-28/2/1?utm_source=old",
     "the production browser redirect keeps the first repeated value",
   );
 });
@@ -117,7 +114,7 @@ test("builds the production SynXis first-hop redirect", () => {
 });
 
 test("rejects an invalid booking selection", () => {
-  const booking = getPropertyBookingConfig("ahuja-residency-cyber-city-1");
+  const booking = getPropertyBookingConfig("ar-suites-sohna-road");
 
   assert.throws(
     () =>

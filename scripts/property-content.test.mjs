@@ -292,9 +292,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 26);
+  assert.equal(factSlugs.length, 25);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 15);
+  assert.equal(cmsOwnedProperties.length, 16);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -353,6 +353,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       slug: "ahuja-residency-mayfield-garden",
     },
     {
+      propertyType: "hotel",
+      slug: "ahuja-residency-cyber-city-1",
+    },
+    {
       propertyType: "service-apartment",
       slug: "dlf-crest-sector-54-gurgaon",
     },
@@ -362,7 +366,7 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(
     snapshot.properties.filter(({ propertyType }) => propertyType === "hotel")
       .length,
-    2,
+    1,
   );
   assert.equal(
     snapshot.properties.filter(
@@ -373,10 +377,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.equal(serviceApartments.length, 24);
   assert.equal(serviceApartments[0].slug, "mahindra-luminare");
   assert.equal(serviceApartments[0].sortOrder, 1);
-  assert.equal(hotels.length, 2);
+  assert.equal(hotels.length, 1);
   assert.deepEqual(
     hotels.map(({ sortOrder }) => sortOrder),
-    [11, 15],
+    [15],
   );
   assert.ok(!hotels.some(({ slug }) => ownedSlugs.includes(slug)));
   assert.ok(!serviceApartments.some(({ slug }) => ownedSlugs.includes(slug)));
@@ -387,6 +391,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.ok(!Object.hasOwn(propertyHomepageImages, "ahuja-residency-cybercity-2"));
   assert.ok(
     !Object.hasOwn(propertyHomepageImages, "ahuja-residency-mayfield-garden"),
+  );
+  assert.ok(
+    !Object.hasOwn(propertyHomepageImages, "ahuja-residency-cyber-city-1"),
   );
 
   for (const [locale, properties] of Object.entries(localized)) {
@@ -464,6 +471,12 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       !Object.hasOwn(
         listings.hotels.listings,
         "ahuja-residency-mayfield-garden",
+      ),
+    );
+    assert.ok(
+      !Object.hasOwn(
+        listings.hotels.listings,
+        "ahuja-residency-cyber-city-1",
       ),
     );
   }

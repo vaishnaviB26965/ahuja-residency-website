@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import {
@@ -68,4 +69,16 @@ test("accepts only finalized or resumable matching import hashes", () => {
   assert.equal(matchesImportHash("pending:expected", "expected"), true);
   assert.equal(matchesImportHash("different", "expected"), false);
   assert.equal(matchesImportHash(undefined, "expected"), false);
+});
+
+test("unpublishes localized Property status across all locales", async () => {
+  const publicationSource = await readFile(
+    new URL("./manage-property-publication.ts", import.meta.url),
+    "utf8",
+  );
+
+  assert.equal(
+    publicationSource.match(/unpublishAllLocales: true/g)?.length,
+    1,
+  );
 });

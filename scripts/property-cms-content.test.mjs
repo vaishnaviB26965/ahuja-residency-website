@@ -1079,6 +1079,132 @@ test("maps Mayfield's complete media, amenity, room, related-card, and BookMySta
   assert.equal(listing.sortOrder, 10);
 });
 
+test("maps Cyber City 1's complete media, content, related-card, and BookMyStay contracts from Payload", () => {
+  const heroImages = Array.from({ length: 9 }, (_, index) =>
+    media(
+      4200 + index,
+      `/api/media/file/cyber-city-1-hero-${index + 1}.webp`,
+      `Hero ${index + 1}`,
+    ),
+  );
+  const galleryImages = Array.from({ length: 4 }, (_, index) =>
+    media(
+      4300 + index,
+      `/api/media/file/cyber-city-1-gallery-${index + 1}.webp`,
+      `Gallery ${index + 1}`,
+    ),
+  );
+  const roomImages = Array.from({ length: 3 }, (_, index) =>
+    media(
+      4400 + index,
+      `/api/media/file/cyber-city-1-room-${index + 1}.webp`,
+      `Room ${index + 1}`,
+    ),
+  );
+  const document = property({
+    booking: {
+      mode: "booking",
+      provider: "bookmystay",
+      providerPropertyId: "41417",
+    },
+    faqs: Array.from({ length: 3 }, (_, index) => ({
+      _status: "published",
+      answer: `Answer ${index + 1}`,
+      createdAt: now,
+      id: 4500 + index,
+      key: `cyber-city-1-faq-${index + 1}`,
+      question: `Question ${index + 1}`,
+      updatedAt: now,
+    })),
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 16 }, (_, index) =>
+          amenity(4600 + index, `cyber-city-1-hotel-${index + 1}`),
+        ),
+        title: "Hotel Amenities",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(4700 + index, `cyber-city-1-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages,
+    heroImages,
+    listingImage: media(
+      4800,
+      "/api/media/file/cyber-city-1-listing.webp",
+      "Listing",
+    ),
+    listingTitle: "Ahuja Residency CYBERCITY-1 – Gurugram",
+    nearbyGroups: [5, 5, 4, 2].map((count, groupIndex) => ({
+        heading: `Nearby ${groupIndex + 1}`,
+        places: Array.from({ length: count }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Place ${groupIndex + 1}-${index + 1}`,
+        })),
+      })),
+    relatedProperties: [
+      { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+      { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+      { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+    ],
+    rooms: [
+      {
+        description: "500 sq ft",
+        features: [{ label: "Single Bed" }, { label: "Double Bed" }],
+        images: roomImages,
+        key: "superior-room",
+        name: "Superior Room",
+      },
+    ],
+    slug: "ahuja-residency-cyber-city-1",
+    sortOrder: 11,
+    testimonials: Array.from({ length: 4 }, (_, index) => ({
+      _status: "published",
+      author: `Guest ${index + 1}`,
+      createdAt: now,
+      id: 4900 + index,
+      key: `cyber-city-1-guest-${index + 1}`,
+      quote: `Quote ${index + 1}`,
+      rating: 5,
+      updatedAt: now,
+    })),
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.deepEqual(result.booking, {
+    hotelId: "41417",
+    provider: "bookmystay",
+  });
+  assert.equal(result.property.heroImages.length, 9);
+  assert.equal(result.property.galleryImages.length, 4);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ items }) => items.length),
+    [16, 6],
+  );
+  assert.deepEqual(
+    result.property.roomTypes.map(({ images }) => images.length),
+    [3],
+  );
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [5, 5, 4, 2],
+  );
+  assert.equal(result.property.faqs.length, 3);
+  assert.equal(result.property.testimonials.length, 4);
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+  assert.equal(listing.slug, "ahuja-residency-cyber-city-1");
+  assert.equal(listing.sortOrder, 11);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -1289,13 +1415,6 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
     [
       {
         city: "Gurugram",
-        image: "cyber-city-1.webp",
-        slug: "ahuja-residency-cyber-city-1",
-        sortOrder: 11,
-        title: "Cyber City 1",
-      },
-      {
-        city: "Gurugram",
         image: "sohna-road.webp",
         slug: "ar-suites-sohna-road",
         sortOrder: 15,
@@ -1303,6 +1422,13 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
       },
     ],
     [
+      {
+        city: "Gurugram",
+        image: "cyber-city-1.webp",
+        slug: "ahuja-residency-cyber-city-1",
+        sortOrder: 11,
+        title: "Cyber City 1",
+      },
       {
         city: "Delhi",
         image: "sage.webp",
@@ -1329,6 +1455,7 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
       "ahuja-residency-sage",
       "ahuja-residences-gcr",
       "hays-air-by-ahuja-residences",
+      "ahuja-residency-cyber-city-1",
     ],
   );
 
@@ -1344,16 +1471,9 @@ test("keeps SAGE, GCR and HAYs AIR ordered after their snapshots are removed", (
   );
 });
 
-test("keeps CMS Fontana Bay, Jewels, Cybercity 2, DLF Phase 2 and Mayfield before remaining snapshot hotels", () => {
+test("keeps CMS Fontana Bay through Cyber City 1 before the remaining snapshot hotel", () => {
   const result = mergePropertyListings(
     [
-      {
-        city: "Gurugram",
-        image: "cyber-city-1.webp",
-        slug: "ahuja-residency-cyber-city-1",
-        sortOrder: 11,
-        title: "Cyber City 1",
-      },
       {
         city: "Gurugram",
         image: "sohna.webp",
@@ -1400,6 +1520,13 @@ test("keeps CMS Fontana Bay, Jewels, Cybercity 2, DLF Phase 2 and Mayfield befor
         sortOrder: 10,
         title: "Mayfield Garden",
       },
+      {
+        city: "Gurugram",
+        image: "cyber-city-1.webp",
+        slug: "ahuja-residency-cyber-city-1",
+        sortOrder: 11,
+        title: "Cyber City 1",
+      },
     ],
     [
       "ar-suites-fontana-bay",
@@ -1407,6 +1534,7 @@ test("keeps CMS Fontana Bay, Jewels, Cybercity 2, DLF Phase 2 and Mayfield befor
       "ahuja-residency-cybercity-2",
       "ahuja-residency-dlf-phase-2",
       "ahuja-residency-mayfield-garden",
+      "ahuja-residency-cyber-city-1",
     ],
   );
 

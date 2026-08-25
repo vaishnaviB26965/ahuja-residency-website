@@ -18,10 +18,6 @@ export type BookingSelection = {
 };
 
 export const propertyBookingConfigs = {
-  "ahuja-residency-cyber-city-1": {
-    hotelId: "41417",
-    provider: "bookmystay",
-  },
   "ar-suites-sohna-road": {
     hotelId: "41421",
     provider: "bookmystay",

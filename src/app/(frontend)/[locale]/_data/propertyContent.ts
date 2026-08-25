@@ -152,13 +152,15 @@ const properties: PropertyFacts[] = snapshot.properties.map((property) => {
       "relatedProperties" in property ? property.relatedProperties : undefined,
       property.slug,
     ),
-    roomTypes: property.roomTypes.map((room, index) => ({
-      ...room,
-      featureCount: parseItemCount(
-        room.featureCount,
-        `${property.slug} room type ${index + 1} features`,
-      ),
-    })),
+    roomTypes: property.roomTypes.map(
+      (room: PropertyFacts["roomTypes"][number], index) => ({
+        ...room,
+        featureCount: parseItemCount(
+          room.featureCount,
+          `${property.slug} room type ${index + 1} features`,
+        ),
+      }),
+    ),
   };
 });
 

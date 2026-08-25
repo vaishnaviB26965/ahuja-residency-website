@@ -1624,3 +1624,98 @@ and Japanese translations. Localized Japanese identity and SEO remain editorial
 approval items. Property enquiry delivery remains disabled. Database archives still
 cannot restore Vercel Blob objects independently, so hosted Media replacement and
 deletion remain disabled until that recovery boundary is proven.
+
+## Ahuja Residency Cyber City 1 Preview import and cutover — 2026-08-25
+
+The current English and Japanese Production pages were inspected before import.
+The stale reconstruction's four March images were moved from the hero into their
+actual gallery role, and the live nine-image Revolution Slider order was restored
+from current Ahuja-hosted originals. The Superior Room retains its three inspected
+images in source order. The original `4028-1.jpg` serves gallery, listing and SEO
+roles. Paired scene alternatives replace blank, numeric and filename-only source
+text. Five hero files intentionally reuse the exact published City Centre Media
+records and their existing bilingual alternatives without mutation. Consequently,
+those five relationships currently render alternatives that name City Centre on
+the Cyber City 1 page. This known accessibility and SEO mismatch cannot be fixed
+per relationship in the current Media model: resolution requires confirming the
+image identity and then either approving context-neutral shared alternatives or
+separate Cyber City 1 Media records. The related order remains AR Suites Sohna
+Road, HAYs AIR and Ahuja Residences GCR.
+
+The duplicate `24 hrs power backup` row was removed and retained shared Japanese
+Amenity labels were normalized to their already-published records. The corrected
+one-slug plan contained one Property, Gurugram, 22 Amenities, three FAQs, four
+Testimonials and 33 distinct Media: nine hero, four gallery, three Room and 17
+unique Amenity-icon files, with listing and SEO reuse. The guarded apply created 11
+Media, three FAQs, four Testimonials and one draft Property while reusing 22 Media,
+all 22 published Amenities and Gurugram without mutation. All 33 Blob deliveries and
+paired locale records passed, anonymous published reads returned zero while draft,
+and the immediate rerun reported every selected record unchanged. Publication
+traversed 30 dependencies, promoted the seven new dependencies plus Cyber City 1,
+and retained 23 published dependencies.
+
+Cyber City 1 was added to the ownership manifest and its generated facts, paired
+detail source, Hotel listing row, paired listing copy and frontend BookMyStay
+configuration were physically deleted. The remaining snapshot has 25 Properties;
+Payload owns 16; the combined 41 identities remain exact and disjoint. Explicit sort
+order 11 keeps Cyber City 1 after Mayfield Garden and before SAGE. The curated
+homepage continues to include it from the published CMS listing. Both root and
+Gurugram Hotel archives, normal and ten-day search, home and sitemap use the same
+published record without a frontend fallback.
+
+Local Preview-backed English desktop and Japanese 390-pixel review found one H1 and
+one JSON-LD block, correct localized metadata, no horizontal overflow, no missing
+alternatives and no delivered-image failures. All nine hero, four gallery and three
+Room images render in the audited order; hero advance and gallery dialog open/close
+passed. The page retains Amenity groups 16/6, one Room record, three FAQs, four
+Testimonials, nearby groups 5/5/4/2, the exact related order and a visible mobile
+booking action. The anonymous API returned BookMyStay `41417` with no chain ID and
+the complete English and Japanese graph.
+
+The first Property in this batch repeated the complete gate: all 121 Node tests,
+lint, strict TypeScript, the 150-message/8,650-value paired-locale audit and all 140
+route identities passed under Node 24, and the full production build generated all
+285 pages. Protected Preview deployment
+`dpl_8A8AMShytS8jG7jZs7ZrpDZdZyxo` reached Ready after repeating 121 tests, the
+locale and route audits, TypeScript and the 285-page build. Hosted checks returned
+both detail locales and every Hotel root, Gurugram archive, normal and ten-day
+search, homepage and sitemap consumer with Cyber City 1 present. The deployment had
+no error- or fatal-level runtime logs after those requests.
+
+The hosted first-of-batch lifecycle used the retained staging administrator and
+Payload's real REST operations. A reversible English listing-title marker appeared
+only on the English Hotel roots, Gurugram archive, searches and homepage; the exact
+original title was restored and Japanese remained unchanged. The initial guarded
+CLI unpublish exposed a tooling defect before any guest outage: it created a draft
+version without requesting Payload's localized all-locale unpublish mode. The helper
+now sets `unpublishAllLocales: true` and a regression check protects that contract.
+The deployed all-locale operation then made both details 404 and removed Cyber City
+1 from both Hotel roots, Gurugram archives, searches, homepages and the sitemap while
+every aggregate remained 200 and no snapshot content returned. Republish restored
+both details and every aggregate consumer on the first check with the exact title.
+
+The authoritative final Preview state is seven migrations, 382 Media, four Cities,
+77 Amenities, 40 FAQs, 59 Testimonials, 16 Properties and one User. Cyber City 1 is
+published at sort order 11 with BookMyStay `41417`, ten retained versions, paired
+latest locale rows, nine hero, four gallery, three Room-image, 22 Amenity, three FAQ,
+four Testimonial and three related-Property relationships. The private final archive
+`preview-post-cyber-city-1-publication-20260825.dump` is 710,569 bytes, mode `0600`,
+has SHA-256
+`30e0f7790aedd2c5294b83837141a3416dd30c45dcbfad984d046ae9ed7d5183`
+and contains 903 PostgreSQL 17 catalog entries. The post-Mayfield archive already
+passed the scheduled isolated restore at the preceding five-Property boundary, so
+this intervening checkpoint does not repeat that restore without a suspicious
+result or shared database/storage contract change.
+
+Production approval remains separate. Confirm whether the five exact City
+Centre-shared images intentionally depict Cyber City 1, resolve their currently
+incorrect cross-property alternatives, and approve durable rights and credits for
+all 16 Property photos and 17 icons. Reconcile the one structured
+Superior Room with Deluxe-room prose and FAQs, its one-adult and simultaneous
+Single/Double Bed labels, and the 500-square-foot size; verify kitchenettes, the
+park-facing open restaurant, conference/business facilities, every Amenity and all
+16 nearby facts; and approve the four testimonial quotes, attributions and Japanese
+translations. Localized Japanese identity and SEO remain editorial approval items.
+Property enquiry delivery remains disabled. Database archives still cannot restore
+Vercel Blob objects independently, so hosted Media replacement and deletion remain
+disabled until that recovery boundary is proven.

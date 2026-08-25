@@ -91,10 +91,11 @@ content ownership, and booking-provider cooperation are confirmed.
   Suites KLJ Square, Ahuja Residency SAGE, Ahuja Residences GCR, HAYs AIR by
   Ahuja Residences, AR Suites Fontana Bay, AR Suites Jewels Royale and Ahuja
   Residency PARKLANE, Ahuja Residency CITY CENTRE, Ahuja Residency CYBERCITY-2,
-  Ahuja Residency DLF PHASE-2 and Ahuja Residency Mayfield Garden are published
+  Ahuja Residency DLF PHASE-2, Ahuja Residency Mayfield Garden and Ahuja Residency
+  CYBERCITY-1 are published
   in English and Japanese against the exact Preview backend, their frontend runtime
-  records are deleted, and the ownership manifest contains exactly those 15
-  Properties. The other 26 Properties remain snapshot-owned.
+  records are deleted, and the ownership manifest contains exactly those 16
+  Properties. The other 25 Properties remain snapshot-owned.
   Current-public media and reconstructed facts are approved for this Preview
   migration only; Production still requires explicit rights, credit and fact
   decisions. The 56 unreferenced Blob artifacts from
@@ -116,10 +117,11 @@ content ownership, and booking-provider cooperation are confirmed.
   before their affected records move. After Property 41, delete the ownership bridge
   and all remaining Property snapshot infrastructure.
   The protected Preview deployment has passed hosted detail, listing, search,
-  homepage, sitemap, cache, related-card and runtime-log checks through Mayfield in
-  both locales. The batch's full hosted edit/unpublish/republish sweep ran at
-  Parklane, its first Property, and the later Properties passed focused lifecycle
-  checks. GCR's lifecycle rehearsal exposed and fixed a related-card
+  homepage, sitemap, cache, related-card and runtime-log checks through Cyber City 1 in
+  both locales. The preceding batch's full hosted edit/unpublish/republish sweep ran
+  at Parklane, its first Property, and the current batch repeated it at Cyber City 1.
+  The intervening Properties passed focused lifecycle checks. GCR's lifecycle
+  rehearsal exposed and fixed a related-card
   edge while the referenced Property is unpublished; the final hosted rehearsal
   proved every affected referring page remains available without a fallback card.
   Replace the retained migration-only staging administrator with an approved owner
@@ -131,7 +133,7 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining 26 Properties one at a time. Media for one Property may be
+  Continue the remaining 25 Properties one at a time. Media for one Property may be
   downloaded, verified and uploaded as a batch after its complete read-only preflight
   and fresh recovery point; cross-Property batch import, publication and public cutover
   remain disabled. Ownership-manifest entry, bilingual QA and frontend-source deletion
@@ -142,9 +144,10 @@ content ownership, and booking-provider cooperation are confirmed.
   infrastructure proof in batches of at most five: keep a fresh verified checkpoint per
   Property, rehearse restore and the complete build/deployment/lifecycle suite once per
   batch, and repeat immediately after a shared contract change or any suspicious result.
-  The post-Mayfield archive is the current verified checkpoint and was restored
-  successfully into an isolated PostgreSQL 17 instance at the five-Property batch
-  boundary. The next batch starts from that recovery-proven state.
+  The post-Cyber City 1 archive is the current verified checkpoint. The preceding
+  post-Mayfield archive was restored successfully into an isolated PostgreSQL 17
+  instance at the five-Property batch boundary, so the current batch starts from a
+  recovery-proven state.
   Repeat the full isolated restore by the end of the next five-Property batch, and sooner
   after any shared contract change or suspicious archive.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage

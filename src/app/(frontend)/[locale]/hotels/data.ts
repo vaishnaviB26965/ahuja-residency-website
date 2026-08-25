@@ -10,13 +10,6 @@ export const hotels = [
   {
     city: "Gurugram",
     image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/4028-1.jpg",
-    slug: "ahuja-residency-cyber-city-1",
-    sortOrder: 11,
-  },
-  {
-    city: "Gurugram",
-    image:
       "https://ahujaresidences.com/wp-content/uploads/2025/10/AR-Suites-Sohna-Road-4-scaled.webp",
     slug: "ar-suites-sohna-road",
     sortOrder: 15,
