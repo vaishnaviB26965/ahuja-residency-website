@@ -64,13 +64,6 @@ export const serviceApartments = [
     sortOrder: 9,
   },
   {
-    city: "Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/Copy-of-DSC01129-1-1536x1024.jpg",
-    slug: "la-lagune-gurugram",
-    sortOrder: 11,
-  },
-  {
     city: "Mumbai",
     image:
       "https://ahujaresidences.com/wp-content/uploads/2025/05/banner-1.webp",

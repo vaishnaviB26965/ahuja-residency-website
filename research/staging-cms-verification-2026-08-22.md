@@ -2008,3 +2008,97 @@ with four retained versions. The archive is the pre-La Lagune recovery point. It
 not redundantly restored because the immediately preceding post-Mahindra archive was
 fully restore-proven before this Property and neither schema nor storage contract
 changed; the full isolated restore is due at the fifth Property batch boundary.
+
+## La-Lagune Gurugram Preview migration and five-Property batch boundary — 2026-08-25
+
+Current Production was rechecked in English and Japanese at 1440 and 390 pixels
+before the Preview write. The visible Revolution Slider has 16 ordered May 2025
+interior originals; the separate template image is hidden and is not a seventeenth
+slide. The Hotel Amenities source group and the Sohna Road/HAYs AIR/GCR related
+slider are also `display:none` with zero layout dimensions at both audited widths,
+so neither is newly exposed in the CMS graph. The visible Property has Amenity
+groups 14/10/6, eleven detail blocks, one eight-place nearby group and no gallery,
+rooms, floor plans, map, FAQs, Testimonials, reviews or related cards. The original
+`Copy-of-DSC01129-1-scaled.jpg` is reused for listing and SEO roles. Both Japanese
+Power Backup relationships use the immutable shared wording
+`24時間・週7日の予備電源`.
+
+The corrected one-slug dry run reported one Property, Gurugram, 30 Amenities and
+46 distinct Media, with role counts Amenity 30, hero 16, listing one and SEO one.
+It found no conflicts or writes. The recovery-proven post-The Room archive was the
+exact pre-write checkpoint. The guarded Preview apply created 25 Media, eight
+Amenities and one draft Property; it reused 21 Media, 22 Amenities and Gurugram
+without updating shared records. All 46 selected files were delivered publicly and
+both anonymous locale reads remained empty while draft. The immediate idempotent
+rerun created or updated nothing and reused the complete graph.
+
+Publication promoted the eight new Amenities and Property, leaving the 23 already
+published dependencies unchanged across a 31-dependency graph. Only after that
+proof, La Lagune entered the CMS ownership manifest and its generated facts, paired
+detail records, service-apartment listing row and paired listing copy were
+physically deleted. It never had a frontend booking configuration. The boundary is
+now 21 snapshot Properties and 20 Payload-owned Properties, with all 41 identities
+exact and disjoint. Sort order eleven keeps La Lagune between The Room and Castle
+Rock; the homepage continues to omit it.
+
+The anonymous English and Japanese API rows expose the exact 16-image sequence,
+localized neutral scene alternatives, feature groups 14/10/6, eleven detail blocks,
+one eight-place nearby group, enquiry mode with null provider IDs and empty optional
+relationships. Direct EN desktop and JA mobile checks found one H1, no horizontal
+overflow, the correct initial media and counter, a disabled enquiry notice and no
+hidden Hotel or related section. Japanese next/previous controls advanced to the
+localized second alt and restored the first image. Both localized detail routes,
+service-apartment roots, Gurugram filters and one-month searches contained the
+Property once; ten-day hotel search and the homepage omitted it; the dynamic sitemap
+contained both canonical locales.
+
+The focused lifecycle unpublished exactly La Lagune. Both detail locales returned
+404, fresh deployment-scoped aggregate reads removed it from both roots, the city
+listing, one-month search and sitemap, and DLF Crest, The Room and Castle Rock stayed
+healthy. No snapshot fallback appeared. Republish promoted only the Property, left
+all 31 dependencies unchanged and restored both details and every checked aggregate
+consumer on the first fresh-cache read.
+
+The five-Property boundary passed 126 Node 24 tests, full lint, strict TypeScript,
+the locale audit covering 150 messages and 8,387 values across 26 pairs and 74
+localized source files, the 140-identity route audit and a 285-page production build.
+Pinned Vercel CLI 59.5.0 also produced a successful local Preview build artifact
+after repeating the 126 tests, locale and route audits and 285-page build. With
+explicit approval for the prebuilt artifact only, the first file-by-file upload hit
+Vercel's 5,000-item free-tier upload limit before creating a deployment. Retrying the
+same `.vercel/output` as the CLI-recommended compressed archive succeeded without a
+remote rebuild. Protected Preview deployment
+`dpl_4ncDfUTbZuTQ7kwNN9WibLA69TR5` reached Ready at
+`https://ahuja-residences-website-qj14r5ek5-akshaypatelys-projects.vercel.app`;
+no Production flag, promotion or Production mutation was used.
+
+Codex Browser then verified the canonical English and Japanese La Lagune detail
+routes, both service-apartment roots, both Gurugram listings and both Gurugram
+one-month searches. The Property appeared in each intended aggregate and remained
+absent from the homepage. The English gallery advanced to the audited second scene;
+the Japanese 390-by-844 viewport rendered the localized H1 and first alternative,
+kept the next control visible, had no horizontal overflow and retained the disabled
+enquiry submission. Neither locale exposed the Production-hidden related section.
+The protected sitemap contained both canonical La Lagune locale URLs, and the
+browser error log was empty across the hosted checks.
+
+The authoritative Preview state is seven migrations, 435 Media, four Cities,
+103 Amenities, 40 FAQs, 59 Testimonials, 20 Properties and one User. The canonical
+private recovery archive
+`preview-post-la-lagune-publication-20260825-recovery.dump` is 757,865 bytes, mode
+`0600`, has SHA-256
+`54396f531f4d23b07263f120626f41392b5e12398bf4cf44035c0a74557e6f7d`, and has
+903 PostgreSQL 17 catalog lines. A full isolated PostgreSQL 17 restore reproduced
+all counts and La Lagune as published at sort order eleven with four versions. A
+same-state 818,075-byte archive retaining 157 Supabase ACL/default-ACL entries was
+kept out of the canonical recovery evidence; the ACL-neutral archive matches the
+established recovery format.
+
+Production approval remains separate. Confirm durable rights and credits for the
+17 Property images and 29 icon candidates; approve the reconstructed Japanese
+identity, SEO and copy; verify the 4/5-BHK, 3,160–4,160-square-foot, attached-balcony,
+service-room/lift, architect, landscape, concierge, amenity and all eight nearby
+claims; and approve corrected English SEO for the malformed `Gurugram, Guru` and
+singular `Ahuja Residence` source wording. Enquiry stays explicitly disabled until
+a real delivery path exists. Database recovery still cannot recreate Vercel Blob
+objects independently, so hosted Media replacement and deletion remain disabled.

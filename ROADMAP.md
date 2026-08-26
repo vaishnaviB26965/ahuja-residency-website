@@ -92,11 +92,11 @@ content ownership, and booking-provider cooperation are confirmed.
   Ahuja Residences, AR Suites Fontana Bay, AR Suites Jewels Royale and Ahuja
   Residency PARKLANE, Ahuja Residency CITY CENTRE, Ahuja Residency CYBERCITY-2,
   Ahuja Residency DLF PHASE-2, Ahuja Residency Mayfield Garden, Ahuja Residency
-  CYBERCITY-1, AR Suites Sohna Road, Mahindra Luminare and The Room – Central
-  Park II are published
+  CYBERCITY-1, AR Suites Sohna Road, Mahindra Luminare, The Room – Central
+  Park II and La-Lagune Gurugram are published
   in English and Japanese against the exact Preview backend, their frontend runtime
-  records are deleted, and the ownership manifest contains exactly those 19
-  Properties. The other 22 Properties remain snapshot-owned. All 16 Hotels are now
+  records are deleted, and the ownership manifest contains exactly those 20
+  Properties. The other 21 Properties remain snapshot-owned. All 16 Hotels are now
   CMS-owned; the remaining snapshot and frontend booking map contain no Hotel
   records.
   Current-public media and reconstructed facts are approved for this Preview
@@ -136,7 +136,7 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining 22 Properties one at a time. Media for one Property may be
+  Continue the remaining 21 Properties one at a time. Media for one Property may be
   downloaded, verified and uploaded as a batch after its complete read-only preflight
   and fresh recovery point; cross-Property batch import, publication and public cutover
   remain disabled. Ownership-manifest entry, bilingual QA and frontend-source deletion
@@ -147,18 +147,23 @@ content ownership, and booking-provider cooperation are confirmed.
   infrastructure proof in batches of at most five: keep a fresh verified checkpoint per
   Property, rehearse restore and the complete build/deployment/lifecycle suite once per
   batch, and repeat immediately after a shared contract change or any suspicious result.
-  The fresh public-schema post-The Room archive is the current checkpoint. It is a
-  739,881-byte mode-`0600` PostgreSQL 17 custom archive with SHA-256
-  `0e10f17a574ad65c45da3285c9951ffe07cb4c67bc621a36d4b88e76d85ca391` and the
-  same 903-line catalog scope as the preceding checkpoints. Authoritative counts are
-  seven migrations, 410 Media, four Cities, 95 Amenities, 40 FAQs, 59 Testimonials,
-  19 Properties and one User. The immediately preceding post-Mahindra archive was
-  fully restored in isolation before The Room import and reproduced its complete
-  bilingual graph. Earlier failed pooler artifacts were never accepted as
-  checkpoints. The post-Mayfield archive was also restored successfully at the
-  prior five-Property batch boundary, so the current batch remains recovery-proven.
-  Repeat the full isolated restore by the end of the next five-Property batch, and sooner
-  after any shared contract change or suspicious archive.
+  The fresh public-schema post-La Lagune archive is the current checkpoint. The
+  recovery-neutral archive is 757,865 bytes, mode `0600`, has SHA-256
+  `54396f531f4d23b07263f120626f41392b5e12398bf4cf44035c0a74557e6f7d` and the
+  same 903-line catalog scope as the preceding checkpoints. Its isolated PostgreSQL
+  17 restore reproduced seven migrations, 435 Media, four Cities, 103 Amenities,
+  40 FAQs, 59 Testimonials, 20 Properties and one User, including the published
+  La Lagune record at sort order eleven with four versions. An earlier same-state
+  archive retaining Supabase ACL entries is not the canonical recovery artifact.
+  The restored archive closes this five-Property batch's recovery gate. Repeat the
+  full isolated restore by the end of the next five-Property batch, and sooner after
+  any shared contract change or suspicious archive.
+  Protected Preview deployment `dpl_4ncDfUTbZuTQ7kwNN9WibLA69TR5` closed the
+  La Lagune five-Property batch deployment gate from the locally verified prebuilt
+  artifact. Hosted English and Japanese detail, root, Gurugram, one-month search,
+  homepage-exclusion and sitemap checks passed; the Japanese 390px detail had one
+  localized H1, no horizontal overflow, working media controls and the disabled
+  enquiry boundary. No Production deployment or promotion occurred.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
@@ -265,7 +270,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining 22-property reconstruction snapshot in
+- [ ] Replace the remaining 21-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies

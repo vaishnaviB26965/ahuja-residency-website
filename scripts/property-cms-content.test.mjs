@@ -1511,6 +1511,134 @@ test("maps The Room's visible media, content, and enquiry contracts from Payload
   assert.equal(listing.sortOrder, 10);
 });
 
+test("maps La Lagune's visible media, content, and enquiry contracts from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/Copy-of-DSC00520-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00569-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00585-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00515-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00485-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00437-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00425-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00414-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00395-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00379-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00366-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00338-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00293-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00277-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00260-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00252-copy-scaled.jpg",
+  ];
+  const listingImage = media(
+    6200,
+    "/api/media/file/Copy-of-DSC01129-1-scaled.jpg",
+    "Living room with beige seating, a coffee table and television",
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 6201,
+      name: "Gurugram",
+      slug: "gurugram",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "paragraph", text: "Location" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Living spaces" },
+      { blockType: "paragraph", text: "Amenities" },
+      { blockType: "paragraph", text: "Convenience" },
+      { blockType: "paragraph", text: "Long stays" },
+      { blockType: "heading", level: "4", text: "Design" },
+      { blockType: "paragraph", text: "Architecture" },
+      { blockType: "paragraph", text: "Wellness" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 14 }, (_, index) =>
+          amenity(6300 + index, `la-lagune-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 10 }, (_, index) =>
+          amenity(6400 + index, `la-lagune-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(6500 + index, `la-lagune-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages: heroUrls.map((url, index) =>
+      media(6600 + index, url, `La Lagune hero ${index + 1}`),
+    ),
+    listingImage,
+    listingTitle: "La-Lagune Gurugram",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 8 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: listingImage,
+      title: "La Lagune",
+    },
+    slug: "la-lagune-gurugram",
+    sortOrder: 11,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ items }) => items.length),
+    [14, 10, 6],
+  );
+  assert.equal(result.property.detailBlocks.length, 11);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [8],
+  );
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.image, result.property.seo.image);
+  assert.equal(listing.slug, "la-lagune-gurugram");
+  assert.equal(listing.sortOrder, 11);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -1642,7 +1770,7 @@ test("keeps DLF and Mahindra first after both snapshot listings are physically r
   );
 });
 
-test("keeps The Room between DLF Primus and La Lagune after its snapshot is removed", () => {
+test("keeps The Room and La Lagune between DLF Primus and Castle after their snapshots are removed", () => {
   const result = mergePropertyListings(
     [
       {
@@ -1653,11 +1781,11 @@ test("keeps The Room between DLF Primus and La Lagune after its snapshot is remo
         title: "DLF Primus",
       },
       {
-        city: "Gurugram",
-        image: "la-lagune.webp",
-        slug: "la-lagune-gurugram",
-        sortOrder: 11,
-        title: "La Lagune",
+        city: "Mumbai",
+        image: "castle-rock.webp",
+        slug: "castle-rock-hiranandani-mumbai",
+        sortOrder: 12,
+        title: "Castle Rock",
       },
     ],
     [
@@ -1668,13 +1796,25 @@ test("keeps The Room between DLF Primus and La Lagune after its snapshot is remo
         sortOrder: 10,
         title: "The Room",
       },
+      {
+        city: "Gurugram",
+        image: "la-lagune.webp",
+        slug: "la-lagune-gurugram",
+        sortOrder: 11,
+        title: "La Lagune",
+      },
     ],
-    ["the-room-central-park-ii"],
+    ["the-room-central-park-ii", "la-lagune-gurugram"],
   );
 
   assert.deepEqual(
     result.map(({ slug }) => slug),
-    ["dlf-primus-gurgaon", "the-room-central-park-ii", "la-lagune-gurugram"],
+    [
+      "dlf-primus-gurgaon",
+      "the-room-central-park-ii",
+      "la-lagune-gurugram",
+      "castle-rock-hiranandani-mumbai",
+    ],
   );
 });
 

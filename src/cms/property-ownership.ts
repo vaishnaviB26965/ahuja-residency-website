@@ -83,6 +83,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "the-room-central-park-ii",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "la-lagune-gurugram",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(
