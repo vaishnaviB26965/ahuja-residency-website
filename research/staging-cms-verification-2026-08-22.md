@@ -2387,3 +2387,119 @@ intended first media and responsive content flow. Vercel's authenticated deploym
 request confirmed both locale sitemap identities for all three Properties after the
 browser client blocked direct raw-XML navigation. The deployment had no error-level
 runtime logs during the hosted sweep.
+
+## Defence Colony, Vasant Vihar and 78@Gokuldham Preview batch — 2026-08-29
+
+This three-Property batch retained the sequential remote-write boundary. Read-only
+Production and dependency audits ran ahead, but the main session alone corrected
+one source, captured its recovery point, imported and verified it, published it,
+cut over ownership and removed its frontend source before moving to the next.
+Production was never addressed. The completed slice adds no schema, runtime or
+booking-provider contract; all three Properties remain enquiry-only with null
+provider IDs and the explicit disabled-delivery notice.
+
+Defence Colony Delhi was reconstructed at service-apartment sort order 16. Its
+visible graph reuses the exact sixteen-image, scene-neutral La-Lagune sequence and
+the already-hosted bilingual Media metadata; hero image one also supplies listing
+and SEO roles. Production-hidden Hotel and related markup remains absent. The
+published record exposes only Safety and Room groups 8/6, six detail blocks and five
+nearby places, with no gallery, rooms, floor plans, map, FAQs, Testimonials or
+reviews. The corrected dry run reported 30 Media and 14 Amenities without conflicts.
+All Media, Amenities and Delhi already existed, so guarded apply and its idempotent
+rerun created only the draft Property and changed no shared record.
+
+Vasant Vihar Delhi was reconstructed at sort order 17 with the same immutable
+sixteen-image shared sequence; hero image 13 supplies listing and SEO. The visible
+graph has Safety and Room groups 9/6, fourteen detail blocks and four nearby places;
+hidden Hotel, related and empty optional sections remain absent. The corrected dry
+run reported 31 Media and 15 Amenities without conflicts. Every dependency already
+existed after Defence, so apply created only the draft Property and the immediate
+rerun reused the complete graph. Property-neutral alternatives are intentional:
+Production itself exposes this image family on multiple serviced-apartment pages,
+and relabelling shared Media for Vasant would corrupt La-Lagune and Defence.
+
+78@Gokuldham Ahmedabad was reconstructed at sort order 19 with six ordered originals:
+`facad.jpg`, `poolarea.jpg`, `1-1.jpg`, `living.jpg`, `bedroom-1.jpg` and
+`kitchen.jpg`; the first image also supplies listing and SEO. Its visible graph has
+Top, Safety and Room groups 9/9/6, nine detail blocks and seven nearby places, with
+all optional and hidden sections empty. The corrected dry run reported 29 Media and
+24 Amenities without conflicts. All 24 Amenities and 23 icon Media reused; six
+Property Media, Ahmedabad and the draft Property were new. Two direct database
+sessions ended at the pooler's idle boundary: the first wrote nothing and the second
+retained five verified Media before disconnecting. No record was manually removed.
+The established pooled, idempotent importer then reconciled that retained state,
+created only the sixth Media, City and Property, and an immediate rerun reported the
+entire graph unchanged. This is recorded as a recoverable interrupted-apply case,
+not represented as an atomic direct-session success.
+
+Publication promoted only each Property and any genuinely new dependency. Defence
+published one Property with 15 dependencies unchanged; Vasant published one with 16
+unchanged; 78@Gokuldham promoted Ahmedabad plus the Property while leaving all 24
+Amenities unchanged. Anonymous English and Japanese reads then exposed the exact
+media and relationship counts. Only after those checks, the three identities were
+added to the ownership manifest and exactly their generated facts, paired detail
+records, service-apartment listing rows and paired listing copy were physically
+deleted. None had a frontend booking mapping. The resulting boundary is 28 Payload
+Properties and 13 disjoint snapshot Properties, still exactly 41 identities.
+
+The integrated Node 24 gate passed all 137 tests, full source lint, strict
+TypeScript, the locale audit covering 150 messages and 7,783 content values across
+26 pairs and 74 localized files, the 140-identity route audit and a 285-page
+production build. Generated Vercel output from an earlier run was moved intact to a
+private temporary location before lint, preventing generated JavaScript from being
+misreported as source. Vercel CLI 54.17.1 then built the same Preview artifact
+locally, repeating the complete prebuild gate and all 285 pages. Its compressed
+prebuilt upload created protected Preview deployment
+`dpl_FYkds297vqx8K9MeWNLxmNpJGfbu`, Ready at
+`https://ahuja-residences-website-nw39n2eu0-akshaypatelys-projects.vercel.app`,
+without a remote rebuild, Production flag, promotion or Production mutation.
+
+Codex Browser verified all six protected EN/JA detail routes. The English desktop
+and Japanese 390-by-844 pages had one localized H1, exact initial media alternative,
+one JSON-LD graph, disabled enquiry, no horizontal overflow and the intended visible
+groups; multi-image controls advanced Defence and 78@Gokuldham in audited order.
+Both locale service-apartment roots retained global positions 16, 17 and 19. Delhi
+and Ahmedabad archives, property searches, the homepage signature-apartment
+carousel and all six sitemap identities contained exactly the intended records.
+Authenticated Vercel requests supplied raw-sitemap evidence after the browser client
+correctly blocked direct XML navigation. The hosted sweep produced no error-level
+runtime logs.
+
+Each Property then passed a reversible no-fallback lifecycle in its own fresh
+deployment-scoped local cache namespace against the exact Preview database. While
+unpublished, both localized detail routes returned 404 and the Property disappeared
+from both roots, its city archives, property searches, both homepages and the dynamic
+sitemap; no deleted snapshot record returned. Codex Browser directly confirmed the
+404/empty-H1 state and zero card links on the service-apartment root. Republish
+promoted only the Property, left Defence's 15, Vasant's 16 and 78@Gokuldham's 25
+dependencies unchanged, and restored every checked consumer on the first clean read.
+The initial `next start` Defence check intentionally demonstrated that the existing
+prebuilt output retained its published prerender; it was not accepted as lifecycle
+evidence. Fresh development/generated-cache namespaces supplied the authoritative
+state transitions, matching the established lifecycle method.
+
+The authoritative final Preview state is seven migrations, 473 Media, seven Cities,
+117 Amenities, 40 FAQs, 59 Testimonials, 28 Properties and one User. The final
+public-schema-only archive
+`preview-post-defence-vasant-gokuldham-lifecycle-20260829.dump` is 851,096 bytes,
+mode `0600`, SHA-256
+`72142b3ca3f537d36397ad16e2861afab8a3793f61b9c650e4b4a908c0fecfbb` and has the
+canonical 903 nonblank PostgreSQL 17 catalog lines. A clean isolated PostgreSQL 17
+restore reproduced the exact collection counts, all three published sort orders and
+relationship groups 8/6/16, 9/6/16 and 9/9/6/6 respectively; the disposable cluster
+was removed. An earlier full-cluster dump that omitted the public-schema selector was
+preserved with an `.invalid.dump` suffix and never treated as a checkpoint.
+
+Read-only preflight continued to reject rather than weaken property-specific gates.
+DLF Primus contradicts its structured Fitness Centre with copy stating there is no
+gym. Central Park Belgravia's required hero/listing/SEO/home image embeds a third-party
+Central Park wordmark. Emaar MGF The Villas conflicts on Delhi versus Gurugram,
+`Vilas` versus `Villas`, and an incomplete nearby identity. Kalhar/Kalhaar conflicts
+on canonical name, school-distance claims, map ownership, shared Japanese Amenity
+hashes and four required noncentral hero focal positions. These remain snapshot-owned.
+ONE49 Ahmedabad and Shanti Niketan are eligible next only after their locked source
+corrections and fresh per-Property recovery points. Production approval remains
+separate for the migrated Properties' shared-photo applicability, image/icon rights,
+facts, Japanese editorial reconstruction and enquiry delivery. Database recovery
+still cannot recreate Blob objects independently, so hosted Media replacement and
+deletion remain disabled.

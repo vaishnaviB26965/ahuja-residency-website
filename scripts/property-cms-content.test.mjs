@@ -2011,6 +2011,357 @@ test("maps Suncity Platinum Towers' visible media, content, and enquiry contract
   assert.equal(listing.sortOrder, 8);
 });
 
+test("maps Defence Colony's shared hero media and visible enquiry content from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/Copy-of-DSC00520-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00569-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00585-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00515-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00485-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00437-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00425-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00414-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00395-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00379-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00366-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00338-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00293-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00277-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00260-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00252-copy-scaled.jpg",
+  ];
+  const heroImages = heroUrls.map((url, index) =>
+    media(9300 + index, url, `Defence Colony hero ${index + 1}`),
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 9400,
+      name: "Delhi",
+      slug: "delhi",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "heading", level: "4", text: "Independent homes" },
+      { blockType: "paragraph", text: "Bungalows" },
+      { blockType: "heading", level: "4", text: "Builder floors" },
+      { blockType: "paragraph", text: "Apartments" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 8 }, (_, index) =>
+          amenity(9500 + index, `defence-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(9600 + index, `defence-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage: heroImages[0],
+    listingTitle: "DEFENCE COLONY – DELHI",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 5 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: heroImages[0],
+      title: "Defence Colony",
+    },
+    slug: "defence-colony-delhi",
+    sortOrder: 16,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.equal(result.property.heroImages[0].url, listing.image);
+  assert.equal(result.property.heroImages[0].url, result.property.seo.image);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Safety & Infrastructure", 8],
+      ["Room Amenities", 6],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 6);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [5],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.city, "Delhi");
+  assert.equal(listing.slug, "defence-colony-delhi");
+  assert.equal(listing.sortOrder, 16);
+});
+
+test("maps Vasant Vihar's shared hero media and visible enquiry content from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/Copy-of-DSC00520-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00569-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00585-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00515-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00485-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00437-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00425-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00414-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00395-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00379-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00366-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00338-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00293-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00277-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00260-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00252-copy-scaled.jpg",
+  ];
+  const heroImages = heroUrls.map((url, index) =>
+    media(9700 + index, url, `Vasant Vihar hero ${index + 1}`),
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 9800,
+      name: "Delhi",
+      slug: "delhi",
+      updatedAt: now,
+    },
+    detailBlocks: Array.from({ length: 14 }, (_, index) =>
+      index % 2 === 0
+        ? { blockType: "heading", level: index === 0 || index === 8 ? "3" : "4", text: `Heading ${index}` }
+        : { blockType: "paragraph", text: `Paragraph ${index}` },
+    ),
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 9 }, (_, index) =>
+          amenity(9900 + index, `vasant-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(10000 + index, `vasant-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage: heroImages[12],
+    listingTitle: "VASANT VIHAR – DELHI",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 4 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: heroImages[12],
+      title: "Vasant Vihar",
+    },
+    slug: "vasant-vihar-delhi",
+    sortOrder: 17,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.equal(result.property.heroImages[12].url, listing.image);
+  assert.equal(result.property.heroImages[12].url, result.property.seo.image);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Safety & Infrastructure", 9],
+      ["Room Amenities", 6],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 14);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [4],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.city, "Delhi");
+  assert.equal(listing.slug, "vasant-vihar-delhi");
+  assert.equal(listing.sortOrder, 17);
+});
+
+test("maps 78@Gokuldham's six-image hero and visible enquiry content from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/facad.jpg",
+    "/api/media/file/poolarea.jpg",
+    "/api/media/file/1-1.jpg",
+    "/api/media/file/living.jpg",
+    "/api/media/file/bedroom-1.jpg",
+    "/api/media/file/kitchen.jpg",
+  ];
+  const heroImages = heroUrls.map((url, index) =>
+    media(10100 + index, url, `78@Gokuldham hero ${index + 1}`),
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 10200,
+      name: "Ahmedabad",
+      slug: "ahmedabad",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Apartments" },
+      { blockType: "paragraph", text: "Amenities" },
+      { blockType: "paragraph", text: "Services" },
+      { blockType: "paragraph", text: "Stays" },
+      { blockType: "heading", level: "4", text: "Why stay" },
+      { blockType: "paragraph", text: "Welcome" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 9 }, (_, index) =>
+          amenity(10300 + index, `gokuldham-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 9 }, (_, index) =>
+          amenity(10400 + index, `gokuldham-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(10500 + index, `gokuldham-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage: heroImages[0],
+    listingTitle: "78@Gokuldham – Ahmedabad",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 7 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: heroImages[0],
+      title: "78@Gokuldham",
+    },
+    slug: "78gokuldham-ahmedabad",
+    sortOrder: 19,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.equal(result.property.heroImages[0].url, listing.image);
+  assert.equal(result.property.heroImages[0].url, result.property.seo.image);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Top Amenities", 9],
+      ["Safety & Infrastructure", 9],
+      ["Room Amenities", 6],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 9);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [7],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.city, "Ahmedabad");
+  assert.equal(listing.slug, "78gokuldham-ahmedabad");
+  assert.equal(listing.sortOrder, 19);
+});
+
 test("maps Hines Elevate's visible media, content, and enquiry contracts from Payload", () => {
   const heroUrls = [
     "/api/media/file/Elevate_Rendering_Exterior_Themed-landscape_hres.webp",
@@ -2483,6 +2834,86 @@ test("keeps Hines, Ireo and Suncity ordered around the remaining Gurugram snapsh
       "hines-elevate",
       "ireo-grand-arch",
       "suncity-platinum-towers",
+    ],
+  );
+});
+
+test("keeps CMS-owned Defence Colony and Vasant Vihar ordered before the remaining Emaar snapshot", () => {
+  const result = mergePropertyListings(
+    [
+      {
+        city: "Gurugram",
+        image: "emaar.webp",
+        slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
+        sortOrder: 18,
+        title: "Emaar",
+      },
+    ],
+    [
+      {
+        city: "Delhi",
+        image: "defence.webp",
+        slug: "defence-colony-delhi",
+        sortOrder: 16,
+        title: "Defence Colony",
+      },
+      {
+        city: "Delhi",
+        image: "vasant.webp",
+        slug: "vasant-vihar-delhi",
+        sortOrder: 17,
+        title: "Vasant Vihar",
+      },
+    ],
+    ["defence-colony-delhi", "vasant-vihar-delhi"],
+  );
+
+  assert.deepEqual(
+    result.map(({ slug }) => slug),
+    [
+      "defence-colony-delhi",
+      "vasant-vihar-delhi",
+      "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
+    ],
+  );
+});
+
+test("keeps CMS-owned 78@Gokuldham between the remaining Emaar and Kalhar snapshots", () => {
+  const result = mergePropertyListings(
+    [
+      {
+        city: "Gurugram",
+        image: "emaar.webp",
+        slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
+        sortOrder: 18,
+        title: "Emaar",
+      },
+      {
+        city: "Ahmedabad",
+        image: "kalhar.webp",
+        slug: "kalhar-blues-greens-ahmedabad",
+        sortOrder: 20,
+        title: "Kalhar",
+      },
+    ],
+    [
+      {
+        city: "Ahmedabad",
+        image: "gokuldham.webp",
+        slug: "78gokuldham-ahmedabad",
+        sortOrder: 19,
+        title: "78@Gokuldham",
+      },
+    ],
+    ["78gokuldham-ahmedabad"],
+  );
+
+  assert.deepEqual(
+    result.map(({ slug }) => slug),
+    [
+      "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
+      "78gokuldham-ahmedabad",
+      "kalhar-blues-greens-ahmedabad",
     ],
   );
 });

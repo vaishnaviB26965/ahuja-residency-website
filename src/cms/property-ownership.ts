@@ -107,6 +107,18 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "suncity-platinum-towers",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "defence-colony-delhi",
+  },
+  {
+    propertyType: "service-apartment",
+    slug: "vasant-vihar-delhi",
+  },
+  {
+    propertyType: "service-apartment",
+    slug: "78gokuldham-ahmedabad",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(

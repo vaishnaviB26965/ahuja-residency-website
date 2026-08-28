@@ -57,32 +57,11 @@ export const serviceApartments = [
     sortOrder: 15,
   },
   {
-    city: "Delhi",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/Copy-of-DSC00520-scaled.jpg",
-    slug: "defence-colony-delhi",
-    sortOrder: 16,
-  },
-  {
-    city: "Delhi",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/Copy-of-DSC00293-copy-scaled.jpg",
-    slug: "vasant-vihar-delhi",
-    sortOrder: 17,
-  },
-  {
     city: "Gurugram",
     image:
       "https://ahujaresidences.com/wp-content/uploads/2025/05/7-2.jpg",
     slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
     sortOrder: 18,
-  },
-  {
-    city: "Ahmedabad",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/facad.jpg",
-    slug: "78gokuldham-ahmedabad",
-    sortOrder: 19,
   },
   {
     city: "Ahmedabad",
