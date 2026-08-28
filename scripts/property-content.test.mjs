@@ -292,9 +292,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 20);
+  assert.equal(factSlugs.length, 19);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 21);
+  assert.equal(cmsOwnedProperties.length, 22);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -380,6 +380,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       propertyType: "service-apartment",
       slug: "castle-rock-hiranandani-mumbai",
     },
+    {
+      propertyType: "service-apartment",
+      slug: "the-metrozone-by-ozone-group-chennai",
+    },
   ]);
   assert.equal(allSlugs.length, 41);
   assert.equal(new Set(allSlugs).size, allSlugs.length);
@@ -392,9 +396,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     snapshot.properties.filter(
       ({ propertyType }) => propertyType === "service-apartment",
     ).length,
-    20,
+    19,
   );
-  assert.equal(serviceApartments.length, 20);
+  assert.equal(serviceApartments.length, 19);
   assert.equal(serviceApartments[0].slug, "central-park");
   assert.equal(serviceApartments[0].sortOrder, 2);
   assert.equal(hotels.length, 0);
@@ -422,6 +426,12 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     !Object.hasOwn(
       propertyHomepageImages,
       "castle-rock-hiranandani-mumbai",
+    ),
+  );
+  assert.ok(
+    !Object.hasOwn(
+      propertyHomepageImages,
+      "the-metrozone-by-ozone-group-chennai",
     ),
   );
 
@@ -475,6 +485,12 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       !Object.hasOwn(
         listings.serviceApartments.listings,
         "castle-rock-hiranandani-mumbai",
+      ),
+    );
+    assert.ok(
+      !Object.hasOwn(
+        listings.serviceApartments.listings,
+        "the-metrozone-by-ozone-group-chennai",
       ),
     );
     assert.ok(

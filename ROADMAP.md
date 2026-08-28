@@ -93,10 +93,11 @@ content ownership, and booking-provider cooperation are confirmed.
   Residency PARKLANE, Ahuja Residency CITY CENTRE, Ahuja Residency CYBERCITY-2,
   Ahuja Residency DLF PHASE-2, Ahuja Residency Mayfield Garden, Ahuja Residency
   CYBERCITY-1, AR Suites Sohna Road, Mahindra Luminare, The Room – Central
-  Park II, La-Lagune Gurugram and Castle Rock Hiranandani Mumbai are published
-  in English and Japanese against the exact Preview backend, their frontend runtime
-  records are deleted, and the ownership manifest contains exactly those 21
-  Properties. The other 20 Properties remain snapshot-owned. All 16 Hotels are now
+  Park II, La-Lagune Gurugram, Castle Rock Hiranandani Mumbai and The Metrozone by
+  Ozone Group Chennai are published in English and Japanese against the exact Preview
+  backend, their frontend runtime
+  records are deleted, and the ownership manifest contains exactly those 22
+  Properties. The other 19 Properties remain snapshot-owned. All 16 Hotels are now
   CMS-owned; the remaining snapshot and frontend booking map contain no Hotel
   records.
   Current-public media and reconstructed facts are approved for this Preview
@@ -120,10 +121,10 @@ content ownership, and booking-provider cooperation are confirmed.
   before their affected records move. After Property 41, delete the ownership bridge
   and all remaining Property snapshot infrastructure.
   The protected Preview deployment has passed hosted detail, listing, search,
-  homepage, sitemap, cache, related-card and runtime-log checks through Cyber City 1 in
+  homepage, sitemap, cache, related-card and runtime-log checks through Castle Rock in
   both locales. The preceding batch's full hosted edit/unpublish/republish sweep ran
-  at Parklane, its first Property, and the current batch repeated it at Cyber City 1.
-  The intervening Properties passed focused lifecycle checks. GCR's lifecycle
+  at Cyber City 1, its first Property, and the current batch repeated it at Castle
+  Rock. Metrozone passed the focused local lifecycle check. GCR's lifecycle
   rehearsal exposed and fixed a related-card
   edge while the referenced Property is unpublished; the final hosted rehearsal
   proved every affected referring page remains available without a fallback card.
@@ -136,7 +137,7 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining 20 Properties one at a time. Media for one Property may be
+  Continue the remaining 19 Properties one at a time. Media for one Property may be
   downloaded, verified and uploaded as a batch after its complete read-only preflight
   and fresh recovery point; cross-Property batch import, publication and public cutover
   remain disabled. Ownership-manifest entry, bilingual QA and frontend-source deletion
@@ -147,12 +148,12 @@ content ownership, and booking-provider cooperation are confirmed.
   infrastructure proof in batches of at most five: keep a fresh verified checkpoint per
   Property, rehearse restore and the complete build/deployment/lifecycle suite once per
   batch, and repeat immediately after a shared contract change or any suspicious result.
-  The fresh public-schema post-Castle Rock archive is the current checkpoint. It is
-  783,068 bytes, mode `0600`, has SHA-256
-  `c56ce2d40e390a140fb674ecd2794f75252cee7849e51bdb08e12c93ffe18460` and the
+  The fresh public-schema post-Metrozone archive is the current checkpoint. It is
+  792,752 bytes, mode `0600`, has SHA-256
+  `ec51116ac63b01c0d799d72546fe7fbc8e1643eb7aa7c80cc99ddc57dc829d46` and the
   established 903-line PostgreSQL 17 catalog scope. The authoritative state is
-  seven migrations, 449 Media, five Cities, 111 Amenities, 40 FAQs,
-  59 Testimonials, 21 Properties and one User. La Lagune's immediately preceding
+  seven migrations, 456 Media, six Cities, 112 Amenities, 40 FAQs,
+  59 Testimonials, 22 Properties and one User. La Lagune's earlier
   recovery-neutral archive remains the fully isolated-restore-proven batch
   boundary. Repeat the full isolated restore by the end of the current five-Property
   batch, and sooner after any shared contract change or suspicious archive.

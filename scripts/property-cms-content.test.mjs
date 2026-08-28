@@ -1763,6 +1763,148 @@ test("maps Castle Rock's visible media, content, and enquiry contracts from Payl
   assert.equal(listing.sortOrder, 12);
 });
 
+test("maps Metrozone's live media, related-card, content, and enquiry contracts from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/Banner.jpg",
+    "/api/media/file/2-1.jpg",
+    "/api/media/file/8.jpg",
+    "/api/media/file/7.jpg",
+    "/api/media/file/6.jpg",
+    "/api/media/file/4.jpg",
+  ];
+  const heroAlts = [
+    "Apartment towers surrounding a landscaped courtyard at The Metrozone in Chennai",
+    "Curved apartment tower with balconies at The Metrozone in Chennai",
+    "Gym with treadmills and weight-training equipment at The Metrozone in Chennai",
+    "Dining lounge with rows of tables and chairs at The Metrozone in Chennai",
+    "Living room with white sofas, dining table and large windows at The Metrozone in Chennai",
+    "Bright living room with cream sofas and floor-to-ceiling windows at The Metrozone in Chennai",
+  ];
+  const listingImage = media(7200, heroUrls[0], heroAlts[0]);
+  const heroImages = [
+    listingImage,
+    ...heroUrls
+      .slice(1)
+      .map((url, index) => media(7201 + index, url, heroAlts[index + 1])),
+  ];
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 7300,
+      name: "Chennai",
+      slug: "chennai",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "paragraph", text: "Finishes" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Location" },
+      { blockType: "paragraph", text: "Units" },
+      { blockType: "paragraph", lead: "Address –", text: "Address" },
+      { blockType: "heading", level: "4", text: "Why stay" },
+      { blockType: "paragraph", text: "Amenities" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 15 }, (_, index) =>
+          amenity(7400 + index, `metrozone-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 11 }, (_, index) =>
+          amenity(7500 + index, `metrozone-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 8 }, (_, index) =>
+          amenity(7600 + index, `metrozone-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage,
+    listingTitle: "The Metrozone by Ozone Group Chennai",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 4 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [
+      { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+      { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+      { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+    ],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: listingImage,
+      title: "Metrozone",
+    },
+    slug: "the-metrozone-by-ozone-group-chennai",
+    sortOrder: 14,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.deepEqual(
+    result.property.heroImages.map(({ alt }) => alt),
+    heroAlts,
+  );
+  assert.equal(result.property.heroImages[0].url, listing.image);
+  assert.equal(result.property.heroImages[0].url, result.property.seo.image);
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Top Amenities", 15],
+      ["Safety & Infrastructure", 11],
+      ["Room Amenities", 8],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 9);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [4],
+  );
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, [
+    { propertyType: "hotel", slug: "ar-suites-sohna-road" },
+    { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
+    { propertyType: "hotel", slug: "ahuja-residences-gcr" },
+  ]);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.city, "Chennai");
+  assert.equal(listing.slug, "the-metrozone-by-ozone-group-chennai");
+  assert.equal(listing.sortOrder, 14);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -1894,7 +2036,7 @@ test("keeps DLF and Mahindra first after both snapshot listings are physically r
   );
 });
 
-test("keeps The Room, La Lagune and Castle between DLF Primus and M3M after their snapshots are removed", () => {
+test("keeps The Room, La Lagune, Castle and Metrozone ordered across the snapshot seam", () => {
   const result = mergePropertyListings(
     [
       {
@@ -1910,6 +2052,13 @@ test("keeps The Room, La Lagune and Castle between DLF Primus and M3M after thei
         slug: "m3m-golf-estate",
         sortOrder: 13,
         title: "M3M",
+      },
+      {
+        city: "Gurugram",
+        image: "belgravia.webp",
+        slug: "belgravia-central-park-ii",
+        sortOrder: 15,
+        title: "Belgravia",
       },
     ],
     [
@@ -1934,11 +2083,19 @@ test("keeps The Room, La Lagune and Castle between DLF Primus and M3M after thei
         sortOrder: 12,
         title: "Castle Rock",
       },
+      {
+        city: "Chennai",
+        image: "metrozone.webp",
+        slug: "the-metrozone-by-ozone-group-chennai",
+        sortOrder: 14,
+        title: "Metrozone",
+      },
     ],
     [
       "the-room-central-park-ii",
       "la-lagune-gurugram",
       "castle-rock-hiranandani-mumbai",
+      "the-metrozone-by-ozone-group-chennai",
     ],
   );
 
@@ -1950,6 +2107,8 @@ test("keeps The Room, La Lagune and Castle between DLF Primus and M3M after thei
       "la-lagune-gurugram",
       "castle-rock-hiranandani-mumbai",
       "m3m-golf-estate",
+      "the-metrozone-by-ozone-group-chennai",
+      "belgravia-central-park-ii",
     ],
   );
 });

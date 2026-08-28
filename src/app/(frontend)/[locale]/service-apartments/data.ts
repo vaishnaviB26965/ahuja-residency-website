@@ -71,13 +71,6 @@ export const serviceApartments = [
     sortOrder: 13,
   },
   {
-    city: "Chennai",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/Banner.jpg",
-    slug: "the-metrozone-by-ozone-group-chennai",
-    sortOrder: 14,
-  },
-  {
     city: "Gurugram",
     image:
       "https://ahujaresidences.com/wp-content/uploads/2025/05/459783172_26984363651210250_4159123579693746025_n.jpg",

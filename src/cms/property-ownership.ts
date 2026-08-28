@@ -91,6 +91,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "castle-rock-hiranandani-mumbai",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "the-metrozone-by-ozone-group-chennai",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(

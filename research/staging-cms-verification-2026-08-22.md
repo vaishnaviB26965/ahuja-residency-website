@@ -2195,3 +2195,90 @@ Japanese identity, SEO and copy before Production. Enquiry stays explicitly
 disabled until a real delivery path exists. Database recovery still cannot recreate
 Vercel Blob objects independently, so hosted Media replacement and deletion remain
 disabled.
+
+## The Metrozone by Ozone Group Chennai Preview migration — 2026-08-28
+
+Current English and Japanese Production were inspected before the Preview write.
+The visible Revolution Slider has six ordered official-host images: `Banner.jpg`,
+`2-1.jpg`, `8.jpg`, `7.jpg`, `6.jpg` and `4.jpg`; the following Global Layers record
+has no image and was excluded. `Banner.jpg` is also the listing and SEO image. The
+six files are byte-distinct and contain no visible watermark, person or private
+information. Production globally hides its five-row Hotel Amenities group, so the
+visible CMS graph retains only Top, Safety and Room groups with 15, 11 and eight
+relationships. The visible related-card order is AR Suites Sohna Road, HAYs AIR and
+Ahuja Residences GCR. The Property has nine detail blocks, one four-place nearby
+group, enquiry mode with null provider IDs and no gallery, rooms, floor plans, map,
+FAQs, Testimonials or reviews.
+
+The paired import source replaced the stale single-image hero with the exact six
+scenes and localized alternatives, omitted the hidden Hotel group and normalized
+both Japanese 24/7 Power Backup relationships to the immutable shared wording
+`24時間・週7日の予備電源`. The corrected one-slug dry run reported one Property,
+one City, 34 Amenities and 39 distinct Media, with role counts Amenity 34, hero six,
+listing one and SEO one. It found no conflicts, writes, deletes or publication.
+Focused source tests and strict TypeScript passed before the first write.
+
+The mode-`0600`, 783,068-byte post-Castle Rock archive remained the exact pre-write
+checkpoint because authoritative Preview counts still matched seven migrations,
+449 Media, five Cities, 111 Amenities, 40 FAQs, 59 Testimonials, 21 Properties and
+one User. The guarded apply created seven Media, Chennai, one Amenity and one draft
+Property; it reused 32 Media and 33 Amenities and updated no shared record. All 39
+selected files were delivered publicly. An immediate idempotent rerun reported all
+39 Media, 34 Amenities, Chennai and the Property unchanged, with both anonymous
+locale reads still empty while draft. Publication promoted Chennai, the one new
+Amenity and Metrozone while leaving 33 dependencies unchanged across the
+35-dependency graph.
+
+Only after that proof, Metrozone entered the CMS ownership manifest and its
+generated facts, paired detail records, service-apartment listing row and paired
+listing copy were physically deleted. It never had a frontend booking
+configuration. The boundary is now 19 snapshot Properties and 22 Payload-owned
+Properties, with all 41 identities exact and disjoint. Sort order fourteen keeps
+Metrozone between M3M Golf Estate and Belgravia, and the homepage continues to omit
+it.
+
+The published local Preview-backed pages returned 200 in both locales and exposed
+the exact six-image sequence, localized alternatives, feature groups 15/11/8, nine
+detail blocks, four nearby places and the three related cards in order. A
+390-by-844 browser pass had one localized H1, no horizontal overflow, working hero
+advance from image one to image two and the disabled enquiry notice. Both
+service-apartment roots, Chennai listings and Metrozone searches contained the
+Property; both homepages omitted it and the dynamic sitemap contained both locale
+URLs. The browser error log was empty.
+
+The focused lifecycle unpublished Metrozone without touching its dependencies.
+Both detail locales returned 404; clean generated-cache reads omitted it from both
+service-apartment roots, both Chennai listings, both searches and the sitemap while
+home remained unchanged. The external publication command cannot invalidate a
+separate running local development cache, so each lifecycle state used a clean
+generated-cache namespace rather than treating a stale local cache entry as source
+fallback. Republish promoted only the Property, left all 35 dependencies unchanged
+and restored both details and every aggregate on the first clean read.
+
+The final Node 24 gate passed 109 focused importer, CMS mapping, content, booking,
+locale and route tests, strict TypeScript, targeted lint, JSON parsing and diff
+checks. This is the second migrated Property in the Castle Rock batch; no shared
+runtime, schema or
+storage contract changed, so the complete suite, build, protected deployment and
+isolated restore remain consolidated at the batch boundary under the approved
+five-Property cadence.
+
+The authoritative final Preview state is seven migrations, 456 Media, six Cities,
+112 Amenities, 40 FAQs, 59 Testimonials, 22 Properties and one User. The private
+recovery archive `preview-post-metrozone-publication-20260828.dump` is 792,752 bytes,
+mode `0600`, has SHA-256
+`ec51116ac63b01c0d799d72546fe7fbc8e1643eb7aa7c80cc99ddc57dc829d46`, and has
+903 PostgreSQL 17 catalog lines. A post-dump read confirmed those exact counts and
+Metrozone published at sort order fourteen in enquiry mode with null provider IDs,
+four retained versions, six hero relationships and feature groups 15/11/8. It was
+not redundantly restored because the post-La Lagune archive remains the current
+fully restore-proven batch boundary and this archive is not suspicious.
+
+Production approval remains separate. Confirm durable rights and credits for the
+six Property photos and 33 icon candidates. Reconcile under-construction wording
+with any occupancy certificate, verify the 1–4-BHK and penthouse inventory, 29
+towers, 40 acres, RERA identity, every amenity and all nearby claims, and approve the
+reconstructed Japanese identity, SEO and copy. Enquiry stays explicitly disabled
+until a real delivery path exists. Database recovery still cannot recreate Vercel
+Blob objects independently, so hosted Media replacement and deletion remain
+disabled.
