@@ -64,13 +64,6 @@ export const serviceApartments = [
     sortOrder: 9,
   },
   {
-    city: "Mumbai",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/banner-1.webp",
-    slug: "castle-rock-hiranandani-mumbai",
-    sortOrder: 12,
-  },
-  {
     city: "Gurugram",
     image:
       "https://ahujaresidences.com/wp-content/uploads/2025/05/desktop-banner.jpg",

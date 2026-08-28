@@ -87,6 +87,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "la-lagune-gurugram",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "castle-rock-hiranandani-mumbai",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(

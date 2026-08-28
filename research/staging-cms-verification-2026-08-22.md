@@ -2102,3 +2102,96 @@ claims; and approve corrected English SEO for the malformed `Gurugram, Guru` and
 singular `Ahuja Residence` source wording. Enquiry stays explicitly disabled until
 a real delivery path exists. Database recovery still cannot recreate Vercel Blob
 objects independently, so hosted Media replacement and deletion remain disabled.
+
+## Castle Rock Hiranandani Mumbai Preview migration — 2026-08-28
+
+Current English and Japanese Production were audited at desktop and mobile widths
+before the Preview write. The visible Property has six ordered hero images, with
+`banner-1.webp` reused for the first hero, listing and SEO roles; Amenity groups
+14/12/7; seven detail blocks; one nine-place nearby group; and no gallery, rooms,
+floor plans, map, FAQs, Testimonials, reviews or related cards. Production hides
+the separate Hotel Amenities and related-card markup at both widths, so neither is
+newly exposed in Payload. The first heading no longer incorrectly names DLF, and
+the Mumbai copy does not reproduce the false Jaipur airport fragment. Both Japanese
+Power Backup relationships use the immutable shared wording
+`24時間・週7日の予備電源`.
+
+The corrected one-slug dry run reported one Property, one City, 33 Amenities and
+38 distinct Media, with role counts Amenity 33, hero six, listing one and SEO one.
+It found no conflicts or writes. The restore-proven post-La Lagune archive matched
+the exact pre-write counts. The guarded Preview apply created 14 Media, eight
+Amenities, Mumbai and one draft Property; it reused 24 Media, 25 Amenities and
+updated no shared record. All 38 selected files were delivered publicly and both
+anonymous locale reads remained empty while draft. Three immediate rerun attempts
+were stopped before writes by repeated Ahuja source-host timeouts and one transient
+database interruption; every attempt reported zero partial changes. Under the
+approved no-repeat rule, a direct authoritative graph audit replaced another
+identical retry and verified the complete draft, both locale versions, six-image
+order and alternatives, 14/12/7 relationships, listing/SEO reuse and empty optional
+relationships.
+
+Publication promoted Mumbai, the eight new Amenities and the Property, leaving the
+25 already published dependencies unchanged across a 34-dependency graph. Only
+after that proof, Castle Rock entered the CMS ownership manifest and its generated
+facts, paired detail records, service-apartment listing row and paired listing copy
+were physically deleted. It never had a frontend booking configuration. The
+boundary is now 20 snapshot Properties and 21 Payload-owned Properties, with all 41
+identities exact and disjoint. Sort order twelve keeps Castle Rock between La Lagune
+and M3M Golf Estate; the homepage continues to omit it.
+
+The published English and Japanese rows expose the exact hero sequence, localized
+neutral scene alternatives, feature groups 14/12/7, seven detail blocks, one
+nine-place nearby group, enquiry mode with null provider IDs and empty optional
+relationships. Codex Browser verified the protected Preview at desktop and
+390-by-844 mobile widths: one localized H1, one JSON-LD graph, the intended canonical
+and metadata, no horizontal overflow, Blob-delivered media, working controls and a
+disabled enquiry notice. The portrait fifth hero remained within the mobile
+viewport. Both detail locales, service-apartment roots, Mumbai filters and Mumbai
+searches contained the Property once; both homepages omitted it. The protected
+sitemap contained both canonical locale URLs and the browser error logs stayed
+empty.
+
+The first-of-batch hosted lifecycle used a short-lived Preview-only administrator.
+An English listing marker appeared on English aggregate consumers without changing
+Japanese, then the exact original was restored. Unpublishing the Property made both
+details return 404 and removed Castle Rock from both roots, Mumbai listings,
+searches and sitemap while La Lagune remained healthy and no snapshot fallback
+appeared. Republish restored both details and every checked aggregate on the first
+fresh read. The temporary administrator and its mode-0600 credential file were then
+deleted; the authoritative User count returned to one.
+
+The focused Node 24 gate passed 108 importer, CMS mapping, content, booking, locale
+and route tests, strict TypeScript, targeted lint, JSON parsing and diff checks. The
+first-of-batch prebuilt Preview gate passed 127 Node tests, the locale audit covering
+150 messages and 8,304 values across 26 pairs and 74 localized source files, the
+140-identity route audit, strict TypeScript and a 285-page production build. Source
+lint passed with the generated `.vercel/output` artifact excluded; running the same
+lint after the build without that exclusion only inspected generated launcher and
+minified files and produced no source finding. Protected Preview deployment
+`dpl_3TCghc3oJ8LEjSLcGspa3qFoahif` reached Ready at
+`https://ahuja-residences-website-g3jb7hvgk-akshaypatelys-projects.vercel.app` from
+that exact compressed prebuilt artifact. No Production flag, promotion or
+Production mutation was used.
+
+The authoritative Preview state is seven migrations, 449 Media, five Cities,
+111 Amenities, 40 FAQs, 59 Testimonials, 21 Properties and one User. The private
+recovery archive `preview-post-castle-rock-publication-20260828.dump` is 783,068
+bytes, mode `0600`, has SHA-256
+`c56ce2d40e390a140fb674ecd2794f75252cee7849e51bdb08e12c93ffe18460`, and has
+903 PostgreSQL 17 catalog lines. A post-dump read confirmed those exact counts and
+Castle Rock published. It was not redundantly restored because the immediately
+preceding post-La Lagune archive closed the five-Property batch with a full isolated
+PostgreSQL 17 restore and no schema or storage contract changed; the next full
+restore remains due by this batch's fifth Property or immediately after a suspicious
+archive.
+
+Production approval remains separate. Confirm durable rights and credits for the
+six Property images and 32 icon candidates, including whether low-resolution
+`banner-1.webp` truthfully represents Castle Rock rather than the wider Hiranandani
+township. Reconcile the source's 1/2/3/4-BHK summary with the official 2-BHK Castle
+Rock identity, the undefined 2017/2022 timeline, every amenity and nearby claim,
+Powai Hills/lake views and the time-sensitive Metro wording. Approve the rebuilt
+Japanese identity, SEO and copy before Production. Enquiry stays explicitly
+disabled until a real delivery path exists. Database recovery still cannot recreate
+Vercel Blob objects independently, so hosted Media replacement and deletion remain
+disabled.

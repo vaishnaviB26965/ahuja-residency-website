@@ -1639,6 +1639,130 @@ test("maps La Lagune's visible media, content, and enquiry contracts from Payloa
   assert.equal(listing.sortOrder, 11);
 });
 
+test("maps Castle Rock's visible media, content, and enquiry contracts from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/banner-1.webp",
+    "/api/media/file/dr1.jpeg",
+    "/api/media/file/WhatsApp-Image-2025-01-16-at-11.00.57-2.jpeg",
+    "/api/media/file/WhatsApp-Image-2025-01-16-at-10.59.38.jpeg",
+    "/api/media/file/WhatsApp-Image-2025-01-16-at-11.00.56.jpeg",
+    "/api/media/file/BR1.jpeg",
+  ];
+  const listingImage = media(
+    6700,
+    heroUrls[0],
+    "Hiranandani Gardens towers with Powai Hills in the background",
+  );
+  const heroImages = [
+    listingImage,
+    ...heroUrls
+      .slice(1)
+      .map((url, index) => media(6701 + index, url, `Castle hero ${index + 2}`)),
+  ];
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 6800,
+      name: "Mumbai",
+      slug: "mumbai",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "paragraph", text: "Location" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Apartments" },
+      { blockType: "heading", level: "4", text: "Why stay" },
+      { blockType: "paragraph", text: "Amenities" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 14 }, (_, index) =>
+          amenity(6900 + index, `castle-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 12 }, (_, index) =>
+          amenity(7000 + index, `castle-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 7 }, (_, index) =>
+          amenity(7100 + index, `castle-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage,
+    listingTitle: "Castle Rock Hiranandani Mumbai",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 9 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: listingImage,
+      title: "Castle Rock",
+    },
+    slug: "castle-rock-hiranandani-mumbai",
+    sortOrder: 12,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.equal(result.property.heroImages[0].url, listing.image);
+  assert.equal(result.property.heroImages[0].url, result.property.seo.image);
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Top Amenities", 14],
+      ["Safety & Infrastructure", 12],
+      ["Room Amenities", 7],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 7);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [9],
+  );
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.city, "Mumbai");
+  assert.equal(listing.slug, "castle-rock-hiranandani-mumbai");
+  assert.equal(listing.sortOrder, 12);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -1770,7 +1894,7 @@ test("keeps DLF and Mahindra first after both snapshot listings are physically r
   );
 });
 
-test("keeps The Room and La Lagune between DLF Primus and Castle after their snapshots are removed", () => {
+test("keeps The Room, La Lagune and Castle between DLF Primus and M3M after their snapshots are removed", () => {
   const result = mergePropertyListings(
     [
       {
@@ -1781,11 +1905,11 @@ test("keeps The Room and La Lagune between DLF Primus and Castle after their sna
         title: "DLF Primus",
       },
       {
-        city: "Mumbai",
-        image: "castle-rock.webp",
-        slug: "castle-rock-hiranandani-mumbai",
-        sortOrder: 12,
-        title: "Castle Rock",
+        city: "Gurugram",
+        image: "m3m.webp",
+        slug: "m3m-golf-estate",
+        sortOrder: 13,
+        title: "M3M",
       },
     ],
     [
@@ -1803,8 +1927,19 @@ test("keeps The Room and La Lagune between DLF Primus and Castle after their sna
         sortOrder: 11,
         title: "La Lagune",
       },
+      {
+        city: "Mumbai",
+        image: "castle-rock.webp",
+        slug: "castle-rock-hiranandani-mumbai",
+        sortOrder: 12,
+        title: "Castle Rock",
+      },
     ],
-    ["the-room-central-park-ii", "la-lagune-gurugram"],
+    [
+      "the-room-central-park-ii",
+      "la-lagune-gurugram",
+      "castle-rock-hiranandani-mumbai",
+    ],
   );
 
   assert.deepEqual(
@@ -1814,6 +1949,7 @@ test("keeps The Room and La Lagune between DLF Primus and Castle after their sna
       "the-room-central-park-ii",
       "la-lagune-gurugram",
       "castle-rock-hiranandani-mumbai",
+      "m3m-golf-estate",
     ],
   );
 });

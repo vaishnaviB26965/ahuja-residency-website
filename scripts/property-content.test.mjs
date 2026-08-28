@@ -292,9 +292,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 21);
+  assert.equal(factSlugs.length, 20);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 20);
+  assert.equal(cmsOwnedProperties.length, 21);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -376,6 +376,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       propertyType: "service-apartment",
       slug: "la-lagune-gurugram",
     },
+    {
+      propertyType: "service-apartment",
+      slug: "castle-rock-hiranandani-mumbai",
+    },
   ]);
   assert.equal(allSlugs.length, 41);
   assert.equal(new Set(allSlugs).size, allSlugs.length);
@@ -388,9 +392,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     snapshot.properties.filter(
       ({ propertyType }) => propertyType === "service-apartment",
     ).length,
-    21,
+    20,
   );
-  assert.equal(serviceApartments.length, 21);
+  assert.equal(serviceApartments.length, 20);
   assert.equal(serviceApartments[0].slug, "central-park");
   assert.equal(serviceApartments[0].sortOrder, 2);
   assert.equal(hotels.length, 0);
@@ -414,6 +418,12 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     !Object.hasOwn(propertyHomepageImages, "the-room-central-park-ii"),
   );
   assert.ok(!Object.hasOwn(propertyHomepageImages, "la-lagune-gurugram"));
+  assert.ok(
+    !Object.hasOwn(
+      propertyHomepageImages,
+      "castle-rock-hiranandani-mumbai",
+    ),
+  );
 
   for (const [locale, properties] of Object.entries(localized)) {
     assert.deepEqual(
@@ -459,6 +469,12 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       !Object.hasOwn(
         listings.serviceApartments.listings,
         "la-lagune-gurugram",
+      ),
+    );
+    assert.ok(
+      !Object.hasOwn(
+        listings.serviceApartments.listings,
+        "castle-rock-hiranandani-mumbai",
       ),
     );
     assert.ok(
