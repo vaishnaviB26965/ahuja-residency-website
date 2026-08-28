@@ -38,27 +38,6 @@ export const serviceApartments = [
   {
     city: "Gurugram",
     image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/Hines-Elevate-.webp",
-    slug: "hines-elevate",
-    sortOrder: 6,
-  },
-  {
-    city: "Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/Ireo-Grand-Arc.jpg",
-    slug: "ireo-grand-arch",
-    sortOrder: 7,
-  },
-  {
-    city: "Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/Platinum-Tower-.jpg",
-    slug: "suncity-platinum-towers",
-    sortOrder: 8,
-  },
-  {
-    city: "Gurugram",
-    image:
       "https://ahujaresidences.com/wp-content/uploads/2025/05/DLF-Primus-1536x720.jpg",
     slug: "dlf-primus-gurgaon",
     sortOrder: 9,

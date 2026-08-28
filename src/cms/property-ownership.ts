@@ -95,6 +95,18 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "the-metrozone-by-ozone-group-chennai",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "ireo-grand-arch",
+  },
+  {
+    propertyType: "service-apartment",
+    slug: "hines-elevate",
+  },
+  {
+    propertyType: "service-apartment",
+    slug: "suncity-platinum-towers",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(

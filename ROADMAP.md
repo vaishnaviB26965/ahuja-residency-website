@@ -93,11 +93,12 @@ content ownership, and booking-provider cooperation are confirmed.
   Residency PARKLANE, Ahuja Residency CITY CENTRE, Ahuja Residency CYBERCITY-2,
   Ahuja Residency DLF PHASE-2, Ahuja Residency Mayfield Garden, Ahuja Residency
   CYBERCITY-1, AR Suites Sohna Road, Mahindra Luminare, The Room – Central
-  Park II, La-Lagune Gurugram, Castle Rock Hiranandani Mumbai and The Metrozone by
-  Ozone Group Chennai are published in English and Japanese against the exact Preview
+  Park II, La-Lagune Gurugram, Castle Rock Hiranandani Mumbai, The Metrozone by
+  Ozone Group Chennai, Hines Elevate, IREO Grand Arch and Suncity Platinum Towers
+  are published in English and Japanese against the exact Preview
   backend, their frontend runtime
-  records are deleted, and the ownership manifest contains exactly those 22
-  Properties. The other 19 Properties remain snapshot-owned. All 16 Hotels are now
+  records are deleted, and the ownership manifest contains exactly those 25
+  Properties. The other 16 Properties remain snapshot-owned. All 16 Hotels are now
   CMS-owned; the remaining snapshot and frontend booking map contain no Hotel
   records.
   Current-public media and reconstructed facts are approved for this Preview
@@ -112,9 +113,10 @@ content ownership, and booking-provider cooperation are confirmed.
   result. The staging foundation and exact remaining
   gates are recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue to publish and switch one Property at a time, remove its detail, listing,
-  booking and homepage runtime snapshot in the same reviewed commit, and verify every
-  consumer in both locales. A CMS-owned slug or type is immutable until an approved
+  Continue to publish and switch shared Preview state one Property at a time, remove
+  each completed Property's detail, listing, booking and homepage runtime snapshot in
+  the same reviewed batch, and verify every consumer in both locales. A CMS-owned slug
+  or type is immutable until an approved
   URL migration updates the ownership boundary. Unpublished owned Properties return
   404 at detail URLs and are omitted from listings, search, homepage and sitemap;
   they never restore deleted snapshot content. Resolve recorded dependency conflicts
@@ -137,32 +139,32 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining 19 Properties one at a time. Media for one Property may be
+  Continue the remaining 16 Properties one at a time. Media for one Property may be
   downloaded, verified and uploaded as a batch after its complete read-only preflight
-  and fresh recovery point; cross-Property batch import, publication and public cutover
-  remain disabled. Ownership-manifest entry, bilingual QA and frontend-source deletion
-  remain one Property per reviewed commit. Rotate the retained staging database password
+  and fresh recovery point; concurrent or bulk cross-Property import, publication and
+  public cutover remain disabled. Ownership entry, bilingual QA and frontend-source
+  deletion stay property-specific, while up to three independently complete Properties
+  may share one coherent reviewed batch commit. Rotate the retained staging database password
   once the Property migration is complete, before routine editor or Production use.
-  For the remaining migration, keep one remote-state writer and one commit per Property,
-  while read-only agents prepare up to the next three Properties. Consolidate unchanged
-  infrastructure proof in batches of at most five: keep a fresh verified checkpoint per
-  Property, rehearse restore and the complete build/deployment/lifecycle suite once per
-  batch, and repeat immediately after a shared contract change or any suspicious result.
-  The fresh public-schema post-Metrozone archive is the current checkpoint. It is
-  792,752 bytes, mode `0600`, has SHA-256
-  `ec51116ac63b01c0d799d72546fe7fbc8e1643eb7aa7c80cc99ddc57dc829d46` and the
-  established 903-line PostgreSQL 17 catalog scope. The authoritative state is
-  seven migrations, 456 Media, six Cities, 112 Amenities, 40 FAQs,
-  59 Testimonials, 22 Properties and one User. La Lagune's earlier
-  recovery-neutral archive remains the fully isolated-restore-proven batch
-  boundary. Repeat the full isolated restore by the end of the current five-Property
-  batch, and sooner after any shared contract change or suspicious archive.
-  Protected Preview deployment `dpl_3TCghc3oJ8LEjSLcGspa3qFoahif` is Ready from
-  the locally verified prebuilt artifact. Hosted English and Japanese detail,
-  root, Mumbai, one-month search, homepage-exclusion, sitemap and reversible
-  edit/unpublish/republish checks passed; the Japanese 390px detail had one
-  localized H1, no horizontal overflow, working media controls and the disabled
-  enquiry boundary. No Production deployment or promotion occurred.
+  For the remaining migration, keep one remote-state writer while read-only agents
+  prepare up to the next three Properties. Keep a fresh verified checkpoint per
+  Property, then close every batch of at most three with the complete test, lint,
+  typecheck, locale, route, build, protected-deployment and isolated-restore gate.
+  Repeat the full gate immediately after a shared contract change or suspicious
+  result. The fresh public-schema post-Suncity archive is the current checkpoint. It
+  is 822,839 bytes, mode `0600`, has SHA-256
+  `9cf49ab29455b7993ce0187ce5e6ffdbff949db22002463f41b41d76cc745524` and the
+  established 903-line PostgreSQL 17 catalog scope. An isolated PostgreSQL 17 restore
+  reproduced seven migrations, 467 Media, six Cities, 117 Amenities, 40 FAQs, 59
+  Testimonials, 25 Properties and one User, with Hines, IREO and Suncity published
+  at sort orders six through eight.
+  Protected Preview deployment `dpl_5kqUQxWK3iPXDfG7PLpJ4HmFxymt` is Ready from
+  the locally verified compressed prebuilt artifact. Hosted English and Japanese
+  Hines, IREO and Suncity details, service-apartment roots, Gurugram listings,
+  one-month searches and sitemap entries passed. The three Japanese 390px details
+  each had one localized H1, exact localized media alternatives, no horizontal
+  overflow and the disabled enquiry boundary; error-level runtime logs were empty.
+  No Production deployment or promotion occurred.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
@@ -269,7 +271,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining 20-property reconstruction snapshot in
+- [ ] Replace the remaining 16-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies

@@ -1905,6 +1905,332 @@ test("maps Metrozone's live media, related-card, content, and enquiry contracts 
   assert.equal(listing.sortOrder, 14);
 });
 
+test("maps Suncity Platinum Towers' visible media, content, and enquiry contracts from Payload", () => {
+  const heroImage = media(
+    8800,
+    "/api/media/file/Platinum-Tower-.jpg",
+    "Marble-lined entrance lobby at Suncity Platinum Towers in Gurugram",
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 8900,
+      name: "Gurugram",
+      slug: "gurugram",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", lead: "Suncity", text: "Introduction" },
+      { blockType: "paragraph", text: "Apartments" },
+      { blockType: "paragraph", text: "Location" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Clubhouse" },
+      { blockType: "paragraph", text: "Amenities" },
+      { blockType: "paragraph", text: "Infrastructure" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 21 }, (_, index) =>
+          amenity(9000 + index, `suncity-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 11 }, (_, index) =>
+          amenity(9100 + index, `suncity-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 7 }, (_, index) =>
+          amenity(9200 + index, `suncity-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages: [heroImage],
+    listingImage: heroImage,
+    listingTitle: "Suncity Platinum Towers – Gurugram",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "Walking Distance From Iffco Chowk",
+        places: Array.from({ length: 7 }, (_, index) => ({
+          distance: `${index + 1} min`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: heroImage,
+      title: "Suncity Platinum Towers",
+    },
+    slug: "suncity-platinum-towers",
+    sortOrder: 8,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.equal(result.property.heroImages[0].url, listing.image);
+  assert.equal(result.property.heroImages[0].url, result.property.seo.image);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Top Amenities", 21],
+      ["Safety & Infrastructure", 11],
+      ["Room Amenities", 7],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 8);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [7],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.slug, "suncity-platinum-towers");
+  assert.equal(listing.sortOrder, 8);
+});
+
+test("maps Hines Elevate's visible media, content, and enquiry contracts from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/Elevate_Rendering_Exterior_Themed-landscape_hres.webp",
+    "/api/media/file/elevate_rendering-ariel-view-2_hres.webp",
+    "/api/media/file/Elevate_Rendering_Interior_V08_03-Pool-view_hres.webp",
+    "/api/media/file/Elevate_Rendering_Interior_Livingroom_07_hres.webp",
+  ];
+  const heroImages = heroUrls.map((url, index) =>
+    media(8200 + index, url, `Hines hero ${index + 1}`),
+  );
+  const listingImage = media(
+    8300,
+    "/api/media/file/Hines-Elevate-.webp",
+    "Hines Elevate",
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 8400,
+      name: "Gurugram",
+      slug: "gurugram",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Amenities" },
+      { blockType: "heading", level: "4", text: "Why stay" },
+      { blockType: "paragraph", text: "Welcome" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 14 }, (_, index) =>
+          amenity(8500 + index, `hines-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 10 }, (_, index) =>
+          amenity(8600 + index, `hines-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(8700 + index, `hines-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage,
+    listingTitle: "Hines Elevate – Gurugram",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 6 }, (_, index) => ({
+          distance: `${index + 1} min`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: listingImage,
+      title: "Hines Elevate",
+    },
+    slug: "hines-elevate",
+    sortOrder: 6,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.equal(listing.image, result.property.seo.image);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Top Amenities", 14],
+      ["Safety & Infrastructure", 10],
+      ["Room Amenities", 6],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 6);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [6],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.slug, "hines-elevate");
+  assert.equal(listing.sortOrder, 6);
+});
+
+test("maps Ireo Grand Arch's visible media, content, and enquiry contracts from Payload", () => {
+  const heroImage = media(
+    7700,
+    "/api/media/file/Ireo-Grand-Arc.jpg",
+    "Exterior of the IREO Grand Arch residential towers in Gurugram",
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 7800,
+      name: "Gurugram",
+      slug: "gurugram",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "paragraph", text: "Design" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Amenities" },
+      { blockType: "paragraph", text: "Welcome" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 23 }, (_, index) =>
+          amenity(7900 + index, `ireo-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 10 }, (_, index) =>
+          amenity(8000 + index, `ireo-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(8100 + index, `ireo-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages: [heroImage],
+    listingImage: heroImage,
+    listingTitle: "IREO GRAND ARCH – Gurugram",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 7 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: heroImage,
+      title: "IREO Grand Arch",
+    },
+    slug: "ireo-grand-arch",
+    sortOrder: 7,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.equal(result.property.heroImages[0].url, listing.image);
+  assert.equal(result.property.heroImages[0].url, result.property.seo.image);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Top Amenities", 23],
+      ["Safety & Infrastructure", 10],
+      ["Room Amenities", 6],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 6);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [7],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.slug, "ireo-grand-arch");
+  assert.equal(listing.sortOrder, 7);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -2109,6 +2435,54 @@ test("keeps The Room, La Lagune, Castle and Metrozone ordered across the snapsho
       "m3m-golf-estate",
       "the-metrozone-by-ozone-group-chennai",
       "belgravia-central-park-ii",
+    ],
+  );
+});
+
+test("keeps Hines, Ireo and Suncity ordered around the remaining Gurugram snapshot listing", () => {
+  const result = mergePropertyListings(
+    [
+      {
+        city: "Gurugram",
+        image: "emaar.webp",
+        slug: "emaar-digi-home",
+        sortOrder: 5,
+        title: "Emaar",
+      },
+    ],
+    [
+      {
+        city: "Gurugram",
+        image: "hines.webp",
+        slug: "hines-elevate",
+        sortOrder: 6,
+        title: "Hines",
+      },
+      {
+        city: "Gurugram",
+        image: "ireo.webp",
+        slug: "ireo-grand-arch",
+        sortOrder: 7,
+        title: "Ireo",
+      },
+      {
+        city: "Gurugram",
+        image: "suncity.webp",
+        slug: "suncity-platinum-towers",
+        sortOrder: 8,
+        title: "Suncity",
+      },
+    ],
+    ["hines-elevate", "ireo-grand-arch", "suncity-platinum-towers"],
+  );
+
+  assert.deepEqual(
+    result.map(({ slug }) => slug),
+    [
+      "emaar-digi-home",
+      "hines-elevate",
+      "ireo-grand-arch",
+      "suncity-platinum-towers",
     ],
   );
 });

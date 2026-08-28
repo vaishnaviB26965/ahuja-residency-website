@@ -70,7 +70,7 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
-Nineteen Property details still use the shared reconstruction snapshot and
+Sixteen Property details still use the shared reconstruction snapshot and
 exact-shape `src/content/property-details/en.json` and `ja.json` pairs. DLF Crest,
 Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR Suites KLJ Square,
 Ahuja Residency SAGE, Ahuja Residences GCR, HAYs AIR by Ahuja Residences and AR
@@ -78,7 +78,8 @@ Suites Fontana Bay, AR Suites Jewels Royale, Ahuja Residency PARKLANE, Ahuja
 Residency CITY CENTRE, Ahuja Residency CYBERCITY-2, Ahuja Residency DLF PHASE-2,
 Ahuja Residency Mayfield Garden, Ahuja Residency CYBERCITY-1, AR Suites Sohna Road,
 Mahindra Luminare, The Room – Central Park II, La-Lagune Gurugram, Castle Rock
-Hiranandani Mumbai and The Metrozone by Ozone Group Chennai are explicitly
+Hiranandani Mumbai, The Metrozone by Ozone Group Chennai, Hines Elevate, IREO
+Grand Arch and Suncity Platinum Towers are explicitly
 CMS-owned: their localized text, facts, relationships, booking configuration and
 media are read
 server-side from published Payload data instead. Related-property choices for DLF,
@@ -173,8 +174,9 @@ Suites Jewels Royale, Ahuja Residency PARKLANE, Ahuja Residency CITY CENTRE and
 Ahuja Residency CYBERCITY-2, plus Ahuja Residency DLF PHASE-2, Ahuja Residency
 Mayfield Garden, Ahuja Residency CYBERCITY-1, AR Suites Sohna Road, Mahindra
 Luminare, The Room – Central Park II, La-Lagune Gurugram, Castle Rock Hiranandani
-Mumbai and The Metrozone by Ozone Group Chennai, read published Payload only, while
-the remaining 19 slugs read the reviewed snapshot only. A slug
+Mumbai, The Metrozone by Ozone Group Chennai, Hines Elevate, IREO Grand Arch and
+Suncity Platinum Towers, read published Payload only, while the remaining 16 slugs
+read the reviewed snapshot only. A slug
 enters that list only after it has durable media, a recovery point, publication
 approval and a reviewed cutover.
 Neither path silently substitutes the other when content is missing or invalid. The

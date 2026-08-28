@@ -2282,3 +2282,108 @@ reconstructed Japanese identity, SEO and copy. Enquiry stays explicitly disabled
 until a real delivery path exists. Database recovery still cannot recreate Vercel
 Blob objects independently, so hosted Media replacement and deletion remain
 disabled.
+
+## IREO Grand Arch, Hines Elevate and Suncity Platinum Towers Preview batch — 2026-08-28
+
+This batch uses the reviewed three-Property cadence: read-only candidates may be
+prepared in parallel, but Preview database, Blob, publication, cache and repository
+ownership changes remain strictly sequential, one Property at a time. Every included
+Property completed its own Production desktop/mobile audit, recovery checkpoint,
+guarded import, publication, bilingual direct and aggregate QA, reversible
+unpublish/republish lifecycle and no-fallback cutover before the integrated batch
+gate. The three completed Properties share one reviewed commit; no bulk import or
+concurrent remote writer was used.
+
+IREO Grand Arch was reconstructed as a Gurugram enquiry-only service apartment at
+sort order seven. One clean `Ireo-Grand-Arc.jpg` record supplies hero, listing and
+SEO roles. The visible graph contains feature groups 23/10/6, six detail blocks and
+seven nearby places, with no gallery, rooms, floor plans, map, FAQs, Testimonials,
+reviews or related cards. The corrected dry run reported 39 Media and 39 Amenities
+without conflicts. Against the post-Metrozone state, apply created three Media, two
+Amenities and one draft Property while reusing 36 Media, 37 Amenities and Gurugram;
+publication promoted those two dependencies and the Property. Direct EN desktop and
+JA 390-by-844 checks verified the localized identity and alternative, one H1, one
+JSON-LD graph, no horizontal overflow, the exact visible groups and the disabled
+enquiry boundary. Unpublish removed both details, roots, city results, one-month
+search and sitemap entries without a snapshot fallback; republish restored them on
+the first clean read. The post-IREO archive is 801,349 bytes, mode `0600`, SHA-256
+`abc2ecb00bf38e94a734d4162e96d455b749a08588bd59439bbea63d1c6ac5f7` and has 903
+PostgreSQL 17 catalog lines.
+
+Hines Elevate was reconstructed at sort order six with four ordered May 2025
+architectural GIF sources, deliberately converted by the importer to animated WebP,
+and one `Hines-Elevate-.webp` record shared by listing and SEO. The visible graph has
+feature groups 14/10/6, six detail blocks and six nearby places; Production-hidden
+Hotel, floor-plan and related markup stays absent. The corrected dry run reported 34
+Media and 30 Amenities without conflicts. Apply created seven Media, three Amenities
+and one draft Property while reusing 27 Media, 27 Amenities and Gurugram; publication
+promoted the three new dependencies and Property. EN desktop and JA mobile checks
+verified the four-image order and localized scene alternatives, one H1, no overflow,
+empty hidden sections and disabled enquiry. Its unpublish/republish cycle removed and
+restored both details and every intended aggregate/sitemap consumer with no snapshot
+return. The post-Hines archive is 814,542 bytes, mode `0600`, SHA-256
+`232f8526c40502182ef61f02a0b8d3f4af51dc667a3ef388d3a236f25bfb5feb` and has 903
+catalog lines.
+
+Suncity Platinum Towers was reconstructed at sort order eight with the single
+`Platinum-Tower-.jpg` lobby image shared by hero, listing and SEO. The visible graph
+has feature groups 21/11/7, eight detail blocks and seven nearby places; the hidden
+Hotel group, empty floor-plan shell and zero-size related cards remain absent. The
+corrected dry run reported 39 Media and 39 Amenities without conflicts. Because all
+dependencies already existed after Hines, apply created only the Property image and
+draft Property while reusing 38 Media, all 39 Amenities and Gurugram; publication
+promoted only the Property. EN desktop and JA 390-by-844 checks verified the single
+localized H1, image alternative, groups, disabled enquiry, no overflow and no browser
+errors. The focused lifecycle made both details 404 and removed Suncity from roots,
+Gurugram results, one-month search and sitemap without fallback, then restored every
+surface while leaving all 40 dependencies unchanged.
+
+After all three source cutovers, the ownership boundary is 25 Payload Properties and
+16 disjoint snapshot Properties, still exactly 41 identities. The final private
+archive `preview-post-suncity-publication-20260828.dump` is 822,839 bytes, mode
+`0600`, SHA-256
+`9cf49ab29455b7993ce0187ce5e6ffdbff949db22002463f41b41d76cc745524` and has the
+canonical 903-line PostgreSQL 17 catalog. A clean isolated PostgreSQL 17 restore of
+that exact archive reproduced seven migrations, 467 Media, six Cities, 117
+Amenities, 40 FAQs, 59 Testimonials, 25 Properties and one User; Hines, IREO and
+Suncity were published at sort orders six, seven and eight. The disposable cluster
+was removed. Database recovery still cannot recreate Vercel Blob objects
+independently, so hosted Media replacement and deletion remain disabled.
+
+The same read-only preflight excluded four candidates rather than weakening the
+property-specific gates. DLF Park Place's seven visible floor plans are documents
+for Park Heights, Park Towers and The Belaire and carry third-party branding. DLF
+Belaire's seven visible floor plans have large PropTiger watermarks and DLF branding.
+Emaar Digi Home's live twelve Testimonials are generic hotel/cross-property reviews
+without property-specific provenance, and its source still has one hero where live
+Production has eighteen. M3M Golf Estate's twelve visible hero files embed `Actual
+Project Images`; several contain people, and no explicit redistribution approval is
+recorded. These Properties remain snapshot-owned until approved masters,
+rights/credits and content provenance resolve their blockers. Production approval
+also remains separate for the included Properties' image/icon rights, Japanese
+editorial reconstruction, service-apartment eligibility, claims and nearby facts;
+all three enquiry actions remain explicitly disabled until a real delivery path is
+implemented.
+
+The integrated Node 24 gate passed 132 tests, source lint, strict TypeScript, the
+locale audit covering 150 messages and 7,981 content values across 26 pairs and 74
+localized source files, the 140-identity route audit and a 285-page production
+build. The first direct-session build attempt compiled and typechecked but reached
+Supabase's expected 15-session cap during parallel generation; the approved pooled
+Preview connection then generated all 285 pages cleanly. Vercel CLI 54.17.1 built
+the same Preview artifact locally, repeating the 132 tests, locale/route audits,
+TypeScript and 285-page generation. Its compressed prebuilt upload created protected
+deployment `dpl_5kqUQxWK3iPXDfG7PLpJ4HmFxymt`, Ready at
+`https://ahuja-residences-website-ieyu78lv2-akshaypatelys-projects.vercel.app` with
+no remote rebuild, Production flag, promotion or Production mutation.
+
+Codex Browser verified all six hosted EN/JA detail routes and the six localized
+service-apartment root, Gurugram and one-month-search aggregates. Every detail had
+one localized H1, the exact first media alternative, one JSON-LD graph, no hidden
+Hotel group, no horizontal overflow and a disabled submit action. Hines, IREO and
+Suncity appeared once and in sort order six, seven and eight on every aggregate.
+The three 390-by-844 Japanese layouts were visually reviewed and retained their
+intended first media and responsive content flow. Vercel's authenticated deployment
+request confirmed both locale sitemap identities for all three Properties after the
+browser client blocked direct raw-XML navigation. The deployment had no error-level
+runtime logs during the hosted sweep.
