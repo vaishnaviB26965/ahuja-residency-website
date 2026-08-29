@@ -119,6 +119,18 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "78gokuldham-ahmedabad",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "one49-ahmedabad",
+  },
+  {
+    propertyType: "service-apartment",
+    slug: "shanti-niketan",
+  },
+  {
+    propertyType: "service-apartment",
+    slug: "the-crest-velachery-chennai",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(

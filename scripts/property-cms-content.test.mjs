@@ -2362,6 +2362,385 @@ test("maps 78@Gokuldham's six-image hero and visible enquiry content from Payloa
   assert.equal(listing.sortOrder, 19);
 });
 
+test("maps ONE49's three-image hero and visible enquiry content from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/ONE49-road-view-top.jpg",
+    "/api/media/file/ONE49-deck-view-render.jpg",
+    "/api/media/file/ONE49-pool-view-render.jpg",
+  ];
+  const heroImages = heroUrls.map((url, index) =>
+    media(10700 + index, url, `ONE49 hero ${index + 1}`),
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 10800,
+      name: "Ahmedabad",
+      slug: "ahmedabad",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Apartments" },
+      { blockType: "paragraph", text: "Amenities" },
+      { blockType: "heading", level: "4", text: "Why stay" },
+      { blockType: "paragraph", text: "Comforts" },
+      { blockType: "paragraph", text: "Services" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 5 }, (_, index) =>
+          amenity(10900 + index, `one49-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 12 }, (_, index) =>
+          amenity(11000 + index, `one49-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(11100 + index, `one49-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage: heroImages[0],
+    listingTitle: "ONE49 – Ahmedabad",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "Top International Schools",
+        places: Array.from({ length: 3 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `School ${index + 1}`,
+        })),
+      },
+      {
+        heading: "Healthcare",
+        places: [{ distance: "4 km", name: "Hospital" }],
+      },
+      {
+        heading: "Shopping",
+        places: Array.from({ length: 2 }, (_, index) => ({
+          distance: `${index + 5} km`,
+          name: `Mall ${index + 1}`,
+        })),
+      },
+      {
+        heading: "Groceries",
+        places: [{ distance: "7 km", name: "Groceries" }],
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: heroImages[0],
+      title: "ONE49",
+    },
+    slug: "one49-ahmedabad",
+    sortOrder: 21,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.equal(result.property.heroImages[0].url, listing.image);
+  assert.equal(result.property.heroImages[0].url, result.property.seo.image);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Top Amenities", 5],
+      ["Safety & Infrastructure", 12],
+      ["Room Amenities", 6],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 8);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [3, 1, 2, 1],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.city, "Ahmedabad");
+  assert.equal(listing.slug, "one49-ahmedabad");
+  assert.equal(listing.sortOrder, 21);
+});
+
+test("maps Shanti Niketan's shared hero, content, and enquiry contracts from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/Copy-of-DSC00520-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00569-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00585-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00515-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00485-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00437-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00425-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00414-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00395-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00379-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00366-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00338-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00293-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00277-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00260-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00252-copy-scaled.jpg",
+  ];
+  const heroImages = heroUrls.map((url, index) =>
+    media(11200 + index, url, `Shanti hero ${index + 1}`),
+  );
+  const listingImage = media(
+    11300,
+    "/api/media/file/Copy-of-DSC01219-1-scaled.jpg",
+    "Shanti Niketan living and dining room",
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 11400,
+      name: "Delhi",
+      slug: "delhi",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "paragraph", lead: "Demographics", text: "Residents" },
+      { blockType: "paragraph", lead: "Community", text: "Community" },
+      { blockType: "paragraph", lead: "Culture", text: "Culture" },
+      { blockType: "heading", level: "3", text: "Housing" },
+      { blockType: "paragraph", text: "Overview" },
+      { blockType: "paragraph", lead: "Homes", text: "Homes" },
+      { blockType: "paragraph", lead: "Floors", text: "Floors" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: [amenity(11500, "shanti-hotel-intercom")],
+        title: "Hotel Amenities",
+      },
+      {
+        amenities: Array.from({ length: 9 }, (_, index) =>
+          amenity(11600 + index, `shanti-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(11700 + index, `shanti-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage,
+    listingTitle: "Shanti Niketan – Delhi",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 4 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Nearby place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: listingImage,
+      title: "Shanti Niketan",
+    },
+    slug: "shanti-niketan",
+    sortOrder: 22,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.equal(listing.image, result.property.seo.image);
+  assert.notEqual(listing.image, result.property.heroImages[0].url);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Hotel Amenities", 1],
+      ["Safety & Infrastructure", 9],
+      ["Room Amenities", 6],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 9);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [4],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.city, "Delhi");
+  assert.equal(listing.slug, "shanti-niketan");
+  assert.equal(listing.sortOrder, 22);
+});
+
+test("maps The Crest's five-image hero and visible enquiry content from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/Banner.jpg",
+    "/api/media/file/CrestTowers.jpeg",
+    "/api/media/file/Picture2.jpg",
+    "/api/media/file/Picture5.jpg",
+    "/api/media/file/Picture6.jpg",
+  ];
+  const heroImages = heroUrls.map((url, index) =>
+    media(11800 + index, url, `The Crest hero ${index + 1}`),
+  );
+  const listingImage = heroImages[0];
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 11900,
+      name: "Chennai",
+      slug: "chennai",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About" },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "paragraph", text: "Community" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Location" },
+      { blockType: "paragraph", text: "Amenities" },
+      { blockType: "heading", level: "4", text: "Why stay" },
+      { blockType: "paragraph", text: "Connectivity" },
+      { blockType: "paragraph", text: "Social infrastructure" },
+      { blockType: "paragraph", text: "Daily living" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 13 }, (_, index) =>
+          amenity(12000 + index, `crest-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 11 }, (_, index) =>
+          amenity(12100 + index, `crest-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 7 }, (_, index) =>
+          amenity(12200 + index, `crest-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage,
+    listingTitle: "The Crest – Velachery, Chennai",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 6 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Nearby place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: listingImage,
+      title: "The Crest",
+    },
+    slug: "the-crest-velachery-chennai",
+    sortOrder: 24,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.equal(result.property.heroImages[0].url, listing.image);
+  assert.equal(result.property.heroImages[0].url, result.property.seo.image);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Top Amenities", 13],
+      ["Safety & Infrastructure", 11],
+      ["Room Amenities", 7],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 10);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [6],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.city, "Chennai");
+  assert.equal(listing.slug, "the-crest-velachery-chennai");
+  assert.equal(listing.sortOrder, 24);
+});
+
 test("maps Hines Elevate's visible media, content, and enquiry contracts from Payload", () => {
   const heroUrls = [
     "/api/media/file/Elevate_Rendering_Exterior_Themed-landscape_hres.webp",
@@ -2878,7 +3257,7 @@ test("keeps CMS-owned Defence Colony and Vasant Vihar ordered before the remaini
   );
 });
 
-test("keeps CMS-owned 78@Gokuldham between the remaining Emaar and Kalhar snapshots", () => {
+test("keeps CMS-owned Gokuldham, ONE49, Shanti and The Crest around the remaining snapshots", () => {
   const result = mergePropertyListings(
     [
       {
@@ -2895,6 +3274,13 @@ test("keeps CMS-owned 78@Gokuldham between the remaining Emaar and Kalhar snapsh
         sortOrder: 20,
         title: "Kalhar",
       },
+      {
+        city: "Delhi",
+        image: "anand.webp",
+        slug: "anand-niketan",
+        sortOrder: 23,
+        title: "Anand Niketan",
+      },
     ],
     [
       {
@@ -2904,8 +3290,34 @@ test("keeps CMS-owned 78@Gokuldham between the remaining Emaar and Kalhar snapsh
         sortOrder: 19,
         title: "78@Gokuldham",
       },
+      {
+        city: "Ahmedabad",
+        image: "one49.webp",
+        slug: "one49-ahmedabad",
+        sortOrder: 21,
+        title: "ONE49",
+      },
+      {
+        city: "Delhi",
+        image: "shanti.webp",
+        slug: "shanti-niketan",
+        sortOrder: 22,
+        title: "Shanti Niketan",
+      },
+      {
+        city: "Chennai",
+        image: "crest.webp",
+        slug: "the-crest-velachery-chennai",
+        sortOrder: 24,
+        title: "The Crest",
+      },
     ],
-    ["78gokuldham-ahmedabad"],
+    [
+      "78gokuldham-ahmedabad",
+      "one49-ahmedabad",
+      "shanti-niketan",
+      "the-crest-velachery-chennai",
+    ],
   );
 
   assert.deepEqual(
@@ -2914,6 +3326,10 @@ test("keeps CMS-owned 78@Gokuldham between the remaining Emaar and Kalhar snapsh
       "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
       "78gokuldham-ahmedabad",
       "kalhar-blues-greens-ahmedabad",
+      "one49-ahmedabad",
+      "shanti-niketan",
+      "anand-niketan",
+      "the-crest-velachery-chennai",
     ],
   );
 });

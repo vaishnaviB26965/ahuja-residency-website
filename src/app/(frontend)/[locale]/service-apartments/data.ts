@@ -71,31 +71,10 @@ export const serviceApartments = [
     sortOrder: 20,
   },
   {
-    city: "Ahmedabad",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/ONE49-road-view-top.jpg",
-    slug: "one49-ahmedabad",
-    sortOrder: 21,
-  },
-  {
-    city: "Delhi",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/Copy-of-DSC01219-1-scaled.jpg",
-    slug: "shanti-niketan",
-    sortOrder: 22,
-  },
-  {
     city: "Delhi",
     image:
       "https://ahujaresidences.com/wp-content/uploads/2025/06/Copy-of-DSC00825-1-scaled.jpg",
     slug: "anand-niketan",
     sortOrder: 23,
-  },
-  {
-    city: "Chennai",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/Banner.jpg",
-    slug: "the-crest-velachery-chennai",
-    sortOrder: 24,
   },
 ] as const satisfies readonly PropertyListingSource<ServiceApartmentCity>[];

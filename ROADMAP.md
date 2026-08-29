@@ -95,11 +95,12 @@ content ownership, and booking-provider cooperation are confirmed.
   CYBERCITY-1, AR Suites Sohna Road, Mahindra Luminare, The Room – Central
   Park II, La-Lagune Gurugram, Castle Rock Hiranandani Mumbai, The Metrozone by
   Ozone Group Chennai, Hines Elevate, IREO Grand Arch, Suncity Platinum Towers,
-  Defence Colony Delhi, Vasant Vihar Delhi and 78@Gokuldham Ahmedabad
+  Defence Colony Delhi, Vasant Vihar Delhi, 78@Gokuldham Ahmedabad, ONE49
+  Ahmedabad, Shanti Niketan Delhi and The Crest – Velachery, Chennai
   are published in English and Japanese against the exact Preview
   backend, their frontend runtime
-  records are deleted, and the ownership manifest contains exactly those 28
-  Properties. The other 13 Properties remain snapshot-owned. All 16 Hotels are now
+  records are deleted, and the ownership manifest contains exactly those 31
+  Properties. The other 10 Properties remain snapshot-owned. All 16 Hotels are now
   CMS-owned; the remaining snapshot and frontend booking map contain no Hotel
   records.
   Current-public media and reconstructed facts are approved for this Preview
@@ -124,10 +125,9 @@ content ownership, and booking-provider cooperation are confirmed.
   before their affected records move. After Property 41, delete the ownership bridge
   and all remaining Property snapshot infrastructure.
   The protected Preview deployment has passed hosted detail, listing, search,
-  homepage, sitemap, cache, related-card and runtime-log checks through Castle Rock in
-  both locales. The preceding batch's full hosted edit/unpublish/republish sweep ran
-  at Cyber City 1, its first Property, and the current batch repeated it at Castle
-  Rock. Metrozone passed the focused local lifecycle check. GCR's lifecycle
+  homepage, sitemap, cache, related-card and runtime-log checks through The Crest in
+  both locales. Each completed Property has a reversible unpublish/republish
+  no-fallback proof at its approved batch cadence. GCR's lifecycle
   rehearsal exposed and fixed a related-card
   edge while the referenced Property is unpublished; the final hosted rehearsal
   proved every affected referring page remains available without a fallback card.
@@ -140,7 +140,7 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining 13 Properties one at a time. Media for one Property may be
+  Continue the remaining 10 Properties one at a time. Media for one Property may be
   downloaded, verified and uploaded as a batch after its complete read-only preflight
   and fresh recovery point; concurrent or bulk cross-Property import, publication and
   public cutover remain disabled. Ownership entry, bilingual QA and frontend-source
@@ -152,17 +152,17 @@ content ownership, and booking-provider cooperation are confirmed.
   Property, then close every batch of at most three with the complete test, lint,
   typecheck, locale, route, build, protected-deployment and isolated-restore gate.
   Repeat the full gate immediately after a shared contract change or suspicious
-  result. The fresh public-schema post-lifecycle Defence/Vasant/Gokuldham archive is
-  the current checkpoint. It is 851,096 bytes, mode `0600`, has SHA-256
-  `72142b3ca3f537d36397ad16e2861afab8a3793f61b9c650e4b4a908c0fecfbb` and the
+  result. The fresh public-schema post-lifecycle ONE49/Shanti/Crest archive is
+  the current checkpoint. It is 872,315 bytes, mode `0600`, has SHA-256
+  `a5f3a2fec3437ca56121e4f9d2a74528c97ddfb8106590336c66f982763a3d60` and the
   established 903-line PostgreSQL 17 catalog scope. An isolated PostgreSQL 17 restore
-  reproduced seven migrations, 473 Media, seven Cities, 117 Amenities, 40 FAQs, 59
-  Testimonials, 28 Properties and one User, with Defence, Vasant and 78@Gokuldham
-  published at sort orders 16, 17 and 19.
-  Protected Preview deployment `dpl_FYkds297vqx8K9MeWNLxmNpJGfbu` is Ready from
+  reproduced seven migrations, 488 Media, seven Cities, 124 Amenities, 40 FAQs, 59
+  Testimonials, 31 Properties and one User, with ONE49, Shanti and The Crest
+  published at sort orders 21, 22 and 24.
+  Protected Preview deployment `dpl_3poqN6KBE6MjXEDjqDM8Qta4Cfe7` is Ready from
   the locally verified compressed prebuilt artifact. Hosted English and Japanese
-  Defence, Vasant and 78@Gokuldham details, service-apartment roots, Delhi and
-  Ahmedabad listings, one-month searches, home cards and sitemap entries passed.
+  ONE49, Shanti and The Crest details, service-apartment roots, Ahmedabad, Delhi and
+  Chennai listings, one-month searches, home cards and sitemap entries passed.
   The three Japanese 390px details
   each had one localized H1, exact localized media alternatives, no horizontal
   overflow and the disabled enquiry boundary; error-level runtime logs were empty.

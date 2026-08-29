@@ -2503,3 +2503,116 @@ separate for the migrated Properties' shared-photo applicability, image/icon rig
 facts, Japanese editorial reconstruction and enquiry delivery. Database recovery
 still cannot recreate Blob objects independently, so hosted Media replacement and
 deletion remain disabled.
+
+## ONE49 Ahmedabad, Shanti Niketan and The Crest Velachery Preview batch — 2026-08-29
+
+This three-Property batch kept Preview writes sequential. Each Property received a
+fresh private recovery point, guarded one-slug import, hosted-Media verification,
+idempotent rerun, dependency publication, bilingual direct and aggregate QA,
+no-fallback lifecycle, and frontend ownership cutover before the next Property was
+written. Production was never addressed. All three remain enquiry-only with null
+provider IDs and the explicit disabled-delivery notice.
+
+ONE49 Ahmedabad was reconstructed at service-apartment sort order 21. The visible
+hero is the exact three-image road, sky-deck and pool rendering sequence, with the
+road original shared by hero, listing and SEO. Its visible feature groups are
+5/12/6, followed by eight detail blocks and four nearby groups containing seven
+places; hidden Hotel, floor-plan and related markup remains absent. Both Japanese
+Power Backup relationships were normalized to the immutable shared value before
+import. The corrected dry run reported 25 distinct Media and 23 Amenities without
+conflicts. Apply created four Media, one Amenity and the draft Property while
+reusing 21 Media, 22 Amenities and Ahmedabad; publication promoted the new Amenity
+and Property while leaving the other 23 dependencies unchanged. The post-lifecycle
+archive `preview-post-one49-lifecycle-20260829.dump` is 860,759 bytes, mode `0600`,
+has SHA-256
+`d3288dcdf9a13f806503a16901bc8067beed1d7a45f8c44073030bdb9866f855`, and its
+isolated restore reproduced seven migrations, 477 Media, seven Cities, 118
+Amenities, 40 FAQs, 59 Testimonials, 29 Properties and one User.
+
+Shanti Niketan Delhi was reconstructed at sort order 22 with the exact sixteen
+scene-neutral images already shared by La-Lagune and Defence Colony. Those immutable
+bilingual Media records were reused without metadata changes; a separate
+`Copy-of-DSC01219-1-scaled.jpg` record supplies listing and SEO. The visible graph
+contains Hotel, Safety and Room groups 1/9/6, nine detail blocks and four nearby
+places, with empty optional and hidden related sections omitted. The corrected dry
+run reported 33 distinct Media and 16 Amenities without conflicts. Apply created
+only the listing/SEO Media and draft Property, reusing the other 32 Media, all 16
+Amenities and Delhi. Publication promoted only the Property and left all 17
+dependencies unchanged. The post-lifecycle archive
+`preview-post-shanti-lifecycle-20260829.dump` is 859,315 bytes, mode `0600`, has
+SHA-256 `d9c8f05a00b212d5613ccbb5216ccdd3a68842ebf3cc56a5b340561922db2c13`, and its
+isolated restore reproduced seven migrations, 478 Media, seven Cities, 118
+Amenities, 40 FAQs, 59 Testimonials, 30 Properties and one User.
+
+The Crest – Velachery, Chennai was reconstructed at sort order 24 with five ordered
+originals: `Banner.jpg`, `CrestTowers.jpeg`, `Picture2.jpg`, `Picture5.jpg` and
+`Picture6.jpg`; `Banner.jpg` also supplies listing and SEO. The visible graph has
+Top, Safety and Room groups 13/11/7, ten detail blocks and six nearby places, with
+gallery, rooms, floor plans, FAQs, Testimonials, map, reviews and related cards
+empty. Japanese shared labels were normalized without mutating existing records.
+The corrected dry run reported 35 distinct Media and 31 Amenities without conflicts.
+A first apply ended at a transient database socket boundary before any write; the
+guarded retry created ten Media, six Amenities and the draft Property while reusing
+25 Media, 25 Amenities and Chennai, and the immediate rerun reported the complete
+graph unchanged. Publication promoted the six new Amenities and Property, leaving
+26 dependencies unchanged. All three cutovers then removed exactly their generated
+facts, paired detail records, service-apartment listing rows and paired listing copy
+after published proof, producing 31 Payload Properties and 10 disjoint snapshot
+Properties, still exactly 41 identities.
+
+Each Property passed a reversible no-fallback lifecycle against a fresh
+deployment-scoped cache namespace. While unpublished, both localized details
+returned 404 and the card disappeared from service-apartment roots, its city
+archive, one-month search, homepage where curated, and dynamic sitemap; deleted
+snapshot content never returned. Republish promoted only the Property, retained all
+dependencies unchanged and restored every intended consumer on the first fresh
+read.
+
+The integrated Node 24 gate passed all 140 tests, full source lint, strict
+TypeScript, the locale audit covering 150 messages and 7,567 content values across
+26 pairs and 74 localized files, the 140-identity route audit and a 285-page
+production build. Supabase's direct-session 15-connection limit rejected parallel
+static generation at 13 and three workers; the same direct binding passed all 285
+pages with the build constrained to one worker. Vercel CLI repeated the tests,
+audits, typecheck and 285-page build for the prebuilt artifact.
+
+The first protected upload, deployment `dpl_CUudJK5UdVVZeLmExzWuQVRzCnnZ`, reached
+Ready but dynamic listing routes returned 500 because the macOS-built function
+bundle lacked Sharp's Linux ARM64 runtime. This was a deployment-packaging failure,
+not a content or database failure. A temporary pnpm cross-platform build setting
+installed the lockfile-pinned Linux ARM64 Sharp and libvips optional packages for
+artifact assembly; the setting was removed before commit and neither workspace nor
+lockfile retains a dependency change. The corrected compressed prebuilt upload
+created protected Preview deployment `dpl_3poqN6KBE6MjXEDjqDM8Qta4Cfe7`, Ready at
+`https://ahuja-residences-website-m4clpbvkr-akshaypatelys-projects.vercel.app`
+without remote rebuild, Production flag, promotion or Production mutation.
+
+Codex Browser verified all six protected EN/JA detail routes at English desktop and
+Japanese 390-by-844 viewports. Each page had one localized H1, exact initial image
+alternative, one JSON-LD graph, accessible manual image advancement, disabled
+enquiry and no horizontal overflow. Both localized service-apartment roots and the
+Ahmedabad, Delhi and Chennai archives contained the intended Property once; paired
+one-month searches did the same. The homepage carousel retained Shanti and The Crest
+and exposed ONE49 on its next page in both locales. Authenticated deployment reads
+confirmed all six sitemap identities after the browser client declined raw XML.
+The corrected deployment produced no error-level runtime logs during the sweep.
+
+The final public-schema-only archive
+`preview-post-one49-shanti-crest-lifecycle-20260829.dump` is 872,315 bytes, mode
+`0600`, has SHA-256
+`a5f3a2fec3437ca56121e4f9d2a74528c97ddfb8106590336c66f982763a3d60`, and contains
+903 nonblank PostgreSQL 17 catalog entries. A clean isolated PostgreSQL 17 restore
+reproduced seven migrations, 488 Media, seven Cities, 124 Amenities, 40 FAQs, 59
+Testimonials, 31 Properties and one User. ONE49, Shanti and The Crest restored as
+published at sort orders 21, 22 and 24 with hero counts 3/16/5 and feature groups
+5/12/6, 1/9/6 and 13/11/7. The disposable cluster was stopped and removed. Database
+recovery still cannot recreate Vercel Blob objects independently, so hosted Media
+replacement and deletion remain disabled.
+
+Read-only preflight continued to reject rather than weaken property-specific gates.
+Anand Niketan's visible About opening paragraph is Golf Links content, so it remains
+snapshot-owned until the property-specific copy is approved. Earlier recorded DLF
+Primus, Belgravia, Emaar MGF The Villas and Kalhar/Kalhaar blockers also remain. For
+the migrated batch, Production approval is still separate for media rights and
+credits, cross-property photo applicability, rendering disclosure, factual and
+nearby claims, Japanese editorial reconstruction and enquiry delivery.
