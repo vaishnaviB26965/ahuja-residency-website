@@ -4,15 +4,15 @@ import test from "node:test";
 import { mapCmsPropertyPageData } from "../src/cms/property-page-data.ts";
 import {
   mapCmsPropertyListing,
-  mergePropertyListings,
   resolveRelatedPropertyListings,
 } from "../src/cms/property-listing-data.ts";
 import {
-  changesCmsOwnedPropertyIdentity,
-  getUnpublishedCmsPropertyPaths,
-} from "../src/cms/property-ownership.ts";
+  changesPropertyIdentity,
+  getPropertyIdentityFromPath,
+  getUnpublishedPropertyPaths,
+} from "../src/cms/property-routes.ts";
 import {
-  getOwnedPropertyRevalidationPaths,
+  getAllPropertyRevalidationPaths,
   getPropertyListingsCacheScope,
   getPropertyRevalidationPaths,
   getVersionedDependencyRevalidationPaths,
@@ -3785,8 +3785,8 @@ test("rejects a relationship when the query depth did not populate it", () => {
   );
 });
 
-test("maps and orders a CMS-owned listing without retaining its snapshot", () => {
-  const cmsListing = mapCmsPropertyListing(
+test("maps a published CMS listing into the public card contract", () => {
+  const listing = mapCmsPropertyListing(
     property({
       homepageImage: media(5, "/api/media/file/home.webp", "Homepage"),
       listingAccessibleName: "Accessible pilot",
@@ -3795,43 +3795,15 @@ test("maps and orders a CMS-owned listing without retaining its snapshot", () =>
       sortOrder: 1,
     }),
   );
-  const result = mergePropertyListings(
-    [
-      {
-        city: "Delhi",
-        image: "snapshot-a.webp",
-        slug: "snapshot-a",
-        sortOrder: 0,
-        title: "Snapshot A",
-      },
-      {
-        city: "Delhi",
-        image: "obsolete.webp",
-        slug: "pilot-property",
-        sortOrder: 1,
-        title: "Obsolete snapshot",
-      },
-    ],
-    [cmsListing],
-    ["pilot-property"],
-  );
-
-  assert.deepEqual(result, [
-    {
-      city: "Delhi",
-      image: "snapshot-a.webp",
-      slug: "snapshot-a",
-      title: "Snapshot A",
-    },
-    {
-      accessibleName: "Accessible pilot",
-      city: "Delhi",
-      homepageImage: "/api/media/file/home.webp",
-      image: "/api/media/file/listing.webp",
-      slug: "pilot-property",
-      title: "Listing title",
-    },
-  ]);
+  assert.deepEqual(listing, {
+    accessibleName: "Accessible pilot",
+    city: "Delhi",
+    homepageImage: "/api/media/file/home.webp",
+    image: "/api/media/file/listing.webp",
+    slug: "pilot-property",
+    sortOrder: 1,
+    title: "Listing title",
+  });
 });
 
 test("maps a localized CMS City through its stable slug", () => {
@@ -3849,555 +3821,6 @@ test("maps a localized CMS City through its stable slug", () => {
   );
 
   assert.equal(listing.city, "Delhi");
-});
-
-test("omits an unpublished CMS-owned listing without restoring its snapshot", () => {
-  const result = mergePropertyListings(
-    [
-      {
-        city: "Delhi",
-        image: "obsolete.webp",
-        slug: "pilot-property",
-        sortOrder: 0,
-        title: "Obsolete snapshot",
-      },
-    ],
-    [],
-    ["pilot-property"],
-  );
-
-  assert.deepEqual(result, []);
-});
-
-test("keeps DLF, Mahindra and Central Park first after the snapshot bridge is empty", () => {
-  const result = mergePropertyListings(
-    [],
-    [
-      {
-        city: "Gurugram",
-        image: "dlf-crest.webp",
-        slug: "dlf-crest-sector-54-gurgaon",
-        sortOrder: 0,
-        title: "DLF Crest",
-      },
-      {
-        city: "Gurugram",
-        image: "mahindra.webp",
-        slug: "mahindra-luminare",
-        sortOrder: 1,
-        title: "Mahindra Luminare",
-      },
-      {
-        city: "Gurugram",
-        image: "central-park.webp",
-        slug: "central-park",
-        sortOrder: 2,
-        title: "Central Park",
-      },
-    ],
-    [
-      "dlf-crest-sector-54-gurgaon",
-      "mahindra-luminare",
-      "central-park",
-    ],
-  );
-
-  assert.deepEqual(
-    result.map(({ slug }) => slug),
-    [
-      "dlf-crest-sector-54-gurgaon",
-      "mahindra-luminare",
-      "central-park",
-    ],
-  );
-});
-
-test("keeps the final CMS-owned service apartments ordered with an empty snapshot", () => {
-  const result = mergePropertyListings(
-    [],
-    [
-      {
-        city: "Gurugram",
-        image: "park-place.webp",
-        slug: "dlf-park-place",
-        sortOrder: 3,
-        title: "Park Place",
-      },
-      {
-        city: "Gurugram",
-        image: "belaire.webp",
-        slug: "dlf-belaire-sector-54-gurugram",
-        sortOrder: 4,
-        title: "The Belaire",
-      },
-      {
-        city: "Gurugram",
-        image: "dlf-primus.webp",
-        slug: "dlf-primus-gurgaon",
-        sortOrder: 9,
-        title: "DLF Primus",
-      },
-      {
-        city: "Gurugram",
-        image: "the-room.webp",
-        slug: "the-room-central-park-ii",
-        sortOrder: 10,
-        title: "The Room",
-      },
-      {
-        city: "Gurugram",
-        image: "la-lagune.webp",
-        slug: "la-lagune-gurugram",
-        sortOrder: 11,
-        title: "La Lagune",
-      },
-      {
-        city: "Mumbai",
-        image: "castle-rock.webp",
-        slug: "castle-rock-hiranandani-mumbai",
-        sortOrder: 12,
-        title: "Castle Rock",
-      },
-      {
-        city: "Gurugram",
-        image: "m3m.webp",
-        slug: "m3m-golf-estate",
-        sortOrder: 13,
-        title: "M3M",
-      },
-      {
-        city: "Chennai",
-        image: "metrozone.webp",
-        slug: "the-metrozone-by-ozone-group-chennai",
-        sortOrder: 14,
-        title: "Metrozone",
-      },
-      {
-        city: "Gurugram",
-        image: "belgravia.webp",
-        slug: "belgravia-central-park-ii",
-        sortOrder: 15,
-        title: "Belgravia",
-      },
-    ],
-    [
-      "dlf-park-place",
-      "dlf-belaire-sector-54-gurugram",
-      "dlf-primus-gurgaon",
-      "the-room-central-park-ii",
-      "la-lagune-gurugram",
-      "castle-rock-hiranandani-mumbai",
-      "m3m-golf-estate",
-      "the-metrozone-by-ozone-group-chennai",
-      "belgravia-central-park-ii",
-    ],
-  );
-
-  assert.deepEqual(
-    result.map(({ slug }) => slug),
-    [
-      "dlf-park-place",
-      "dlf-belaire-sector-54-gurugram",
-      "dlf-primus-gurgaon",
-      "the-room-central-park-ii",
-      "la-lagune-gurugram",
-      "castle-rock-hiranandani-mumbai",
-      "m3m-golf-estate",
-      "the-metrozone-by-ozone-group-chennai",
-      "belgravia-central-park-ii",
-    ],
-  );
-});
-
-test("keeps CMS-owned Emaar, Hines, Ireo and Suncity ordered together", () => {
-  const result = mergePropertyListings(
-    [],
-    [
-      {
-        city: "Gurugram",
-        image: "emaar.webp",
-        slug: "emaar-digi-home",
-        sortOrder: 5,
-        title: "Emaar",
-      },
-      {
-        city: "Gurugram",
-        image: "hines.webp",
-        slug: "hines-elevate",
-        sortOrder: 6,
-        title: "Hines",
-      },
-      {
-        city: "Gurugram",
-        image: "ireo.webp",
-        slug: "ireo-grand-arch",
-        sortOrder: 7,
-        title: "Ireo",
-      },
-      {
-        city: "Gurugram",
-        image: "suncity.webp",
-        slug: "suncity-platinum-towers",
-        sortOrder: 8,
-        title: "Suncity",
-      },
-    ],
-    [
-      "emaar-digi-home",
-      "hines-elevate",
-      "ireo-grand-arch",
-      "suncity-platinum-towers",
-    ],
-  );
-
-  assert.deepEqual(
-    result.map(({ slug }) => slug),
-    [
-      "emaar-digi-home",
-      "hines-elevate",
-      "ireo-grand-arch",
-      "suncity-platinum-towers",
-    ],
-  );
-});
-
-test("keeps CMS-owned Defence Colony, Vasant Vihar and The Vilas ordered together", () => {
-  const result = mergePropertyListings(
-    [],
-    [
-      {
-        city: "Delhi",
-        image: "defence.webp",
-        slug: "defence-colony-delhi",
-        sortOrder: 16,
-        title: "Defence Colony",
-      },
-      {
-        city: "Delhi",
-        image: "vasant.webp",
-        slug: "vasant-vihar-delhi",
-        sortOrder: 17,
-        title: "Vasant Vihar",
-      },
-      {
-        city: "Gurugram",
-        image: "emaar.webp",
-        slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
-        sortOrder: 18,
-        title: "The Vilas",
-      },
-    ],
-    [
-      "defence-colony-delhi",
-      "vasant-vihar-delhi",
-      "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
-    ],
-  );
-
-  assert.deepEqual(
-    result.map(({ slug }) => slug),
-    [
-      "defence-colony-delhi",
-      "vasant-vihar-delhi",
-      "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
-    ],
-  );
-});
-
-test("keeps CMS-owned The Vilas through Gokuldham, Kalhaar, ONE49, Shanti, Anand and The Crest ordered together", () => {
-  const result = mergePropertyListings(
-    [],
-    [
-      {
-        city: "Gurugram",
-        image: "emaar.webp",
-        slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
-        sortOrder: 18,
-        title: "The Vilas",
-      },
-      {
-        city: "Ahmedabad",
-        image: "gokuldham.webp",
-        slug: "78gokuldham-ahmedabad",
-        sortOrder: 19,
-        title: "78@Gokuldham",
-      },
-      {
-        city: "Ahmedabad",
-        image: "kalhaar.webp",
-        slug: "kalhar-blues-greens-ahmedabad",
-        sortOrder: 20,
-        title: "Kalhaar",
-      },
-      {
-        city: "Ahmedabad",
-        image: "one49.webp",
-        slug: "one49-ahmedabad",
-        sortOrder: 21,
-        title: "ONE49",
-      },
-      {
-        city: "Delhi",
-        image: "shanti.webp",
-        slug: "shanti-niketan",
-        sortOrder: 22,
-        title: "Shanti Niketan",
-      },
-      {
-        city: "Delhi",
-        image: "anand.webp",
-        slug: "anand-niketan",
-        sortOrder: 23,
-        title: "Anand Niketan",
-      },
-      {
-        city: "Chennai",
-        image: "crest.webp",
-        slug: "the-crest-velachery-chennai",
-        sortOrder: 24,
-        title: "The Crest",
-      },
-    ],
-    [
-      "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
-      "78gokuldham-ahmedabad",
-      "kalhar-blues-greens-ahmedabad",
-      "one49-ahmedabad",
-      "shanti-niketan",
-      "anand-niketan",
-      "the-crest-velachery-chennai",
-    ],
-  );
-
-  assert.deepEqual(
-    result.map(({ slug }) => slug),
-    [
-      "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
-      "78gokuldham-ahmedabad",
-      "kalhar-blues-greens-ahmedabad",
-      "one49-ahmedabad",
-      "shanti-niketan",
-      "anand-niketan",
-      "the-crest-velachery-chennai",
-    ],
-  );
-});
-
-test("keeps AIR, KLJ, Parklane, City Centre, Sunder and Noida ordered after their snapshots are removed", () => {
-  const result = mergePropertyListings(
-    [],
-    [
-      {
-        city: "Gurugram",
-        image: "air.webp",
-        slug: "air-by-ahuja-residences",
-        sortOrder: 0,
-        title: "AIR",
-      },
-      {
-        city: "Gurugram",
-        image: "klj.webp",
-        slug: "ar-suites-klj-square",
-        sortOrder: 1,
-        title: "KLJ",
-      },
-      {
-        city: "Gurugram",
-        image: "parklane.webp",
-        slug: "ahuja-residency-parklane",
-        sortOrder: 2,
-        title: "Parklane",
-      },
-      {
-        city: "Gurugram",
-        image: "city-centre.webp",
-        slug: "ahuja-residency-city-centre",
-        sortOrder: 3,
-        title: "City Centre",
-      },
-      {
-        city: "Delhi",
-        homepageImage: "sunder-home.webp",
-        image: "sunder-listing.webp",
-        slug: "ahuja-residency-sunder-nagar",
-        sortOrder: 4,
-        title: "Sunder Nagar",
-      },
-      {
-        city: "Noida",
-        homepageImage: "noida-home.webp",
-        image: "noida-listing.webp",
-        slug: "ahuja-residency-noida",
-        sortOrder: 5,
-        title: "Noida",
-      },
-    ],
-    [
-      "air-by-ahuja-residences",
-      "ar-suites-klj-square",
-      "ahuja-residency-parklane",
-      "ahuja-residency-city-centre",
-      "ahuja-residency-sunder-nagar",
-      "ahuja-residency-noida",
-    ],
-  );
-
-  assert.deepEqual(
-    result.map(({ slug }) => slug),
-    [
-      "air-by-ahuja-residences",
-      "ar-suites-klj-square",
-      "ahuja-residency-parklane",
-      "ahuja-residency-city-centre",
-      "ahuja-residency-sunder-nagar",
-      "ahuja-residency-noida",
-    ],
-  );
-  assert.equal(result[4].homepageImage, "sunder-home.webp");
-  assert.equal(result[5].homepageImage, "noida-home.webp");
-});
-
-test("keeps SAGE through Sohna Road ordered after every Hotel snapshot is removed", () => {
-  const result = mergePropertyListings(
-    [],
-    [
-      {
-        city: "Gurugram",
-        image: "cyber-city-1.webp",
-        slug: "ahuja-residency-cyber-city-1",
-        sortOrder: 11,
-        title: "Cyber City 1",
-      },
-      {
-        city: "Delhi",
-        image: "sage.webp",
-        slug: "ahuja-residency-sage",
-        sortOrder: 12,
-        title: "SAGE",
-      },
-      {
-        city: "Gurugram",
-        image: "gcr.webp",
-        slug: "ahuja-residences-gcr",
-        sortOrder: 13,
-        title: "GCR",
-      },
-      {
-        city: "Gurugram",
-        image: "hays.webp",
-        slug: "hays-air-by-ahuja-residences",
-        sortOrder: 14,
-        title: "HAYs AIR",
-      },
-      {
-        city: "Gurugram",
-        image: "sohna-road.webp",
-        slug: "ar-suites-sohna-road",
-        sortOrder: 15,
-        title: "Sohna Road",
-      },
-    ],
-    [
-      "ahuja-residency-sage",
-      "ahuja-residences-gcr",
-      "hays-air-by-ahuja-residences",
-      "ahuja-residency-cyber-city-1",
-      "ar-suites-sohna-road",
-    ],
-  );
-
-  assert.deepEqual(
-    result.map(({ slug }) => slug),
-    [
-      "ahuja-residency-cyber-city-1",
-      "ahuja-residency-sage",
-      "ahuja-residences-gcr",
-      "hays-air-by-ahuja-residences",
-      "ar-suites-sohna-road",
-    ],
-  );
-});
-
-test("keeps CMS Fontana Bay through Sohna Road after every Hotel snapshot is removed", () => {
-  const result = mergePropertyListings(
-    [],
-    [
-      {
-        city: "Pune",
-        homepageImage: "fontana-home.webp",
-        image: "fontana-listing.webp",
-        slug: "ar-suites-fontana-bay",
-        sortOrder: 6,
-        title: "Fontana Bay",
-      },
-      {
-        city: "Pune",
-        homepageImage: "jewels-home.webp",
-        image: "jewels-listing.webp",
-        slug: "ar-suites-jewels-royale",
-        sortOrder: 7,
-        title: "Jewels Royale",
-      },
-      {
-        city: "Gurugram",
-        image: "cybercity-2-listing.webp",
-        slug: "ahuja-residency-cybercity-2",
-        sortOrder: 8,
-        title: "Cybercity 2",
-      },
-      {
-        city: "Gurugram",
-        image: "dlf-phase-2.webp",
-        slug: "ahuja-residency-dlf-phase-2",
-        sortOrder: 9,
-        title: "DLF Phase 2",
-      },
-      {
-        city: "Gurugram",
-        image: "mayfield.webp",
-        slug: "ahuja-residency-mayfield-garden",
-        sortOrder: 10,
-        title: "Mayfield Garden",
-      },
-      {
-        city: "Gurugram",
-        image: "cyber-city-1.webp",
-        slug: "ahuja-residency-cyber-city-1",
-        sortOrder: 11,
-        title: "Cyber City 1",
-      },
-      {
-        city: "Gurugram",
-        image: "sohna.webp",
-        slug: "ar-suites-sohna-road",
-        sortOrder: 15,
-        title: "Sohna Road",
-      },
-    ],
-    [
-      "ar-suites-fontana-bay",
-      "ar-suites-jewels-royale",
-      "ahuja-residency-cybercity-2",
-      "ahuja-residency-dlf-phase-2",
-      "ahuja-residency-mayfield-garden",
-      "ahuja-residency-cyber-city-1",
-      "ar-suites-sohna-road",
-    ],
-  );
-
-  assert.deepEqual(
-    result.map(({ slug }) => slug),
-    [
-      "ar-suites-fontana-bay",
-      "ar-suites-jewels-royale",
-      "ahuja-residency-cybercity-2",
-      "ahuja-residency-dlf-phase-2",
-      "ahuja-residency-mayfield-garden",
-      "ahuja-residency-cyber-city-1",
-      "ar-suites-sohna-road",
-    ],
-  );
-  assert.equal(result[0].homepageImage, "fontana-home.webp");
 });
 
 test("resolves related cards from the canonical listing sources in editorial order", () => {
@@ -4439,7 +3862,7 @@ test("resolves related cards from the canonical listing sources in editorial ord
   );
 });
 
-test("rejects duplicate or missing snapshot related property identities", () => {
+test("rejects duplicate related identities and omits unpublished cards", () => {
   const listings = new Map([
     [
       "hotel",
@@ -4458,17 +3881,16 @@ test("rejects duplicate or missing snapshot related property identities", () => 
       ),
     /duplicate identities: hotel:hotel-a/,
   );
-  assert.throws(
-    () =>
-      resolveRelatedPropertyListings(
-        [{ propertyType: "hotel", slug: "missing" }],
-        listings,
-      ),
-    /Related property listing is missing: hotel:missing/,
+  assert.deepEqual(
+    resolveRelatedPropertyListings(
+      [{ propertyType: "hotel", slug: "missing" }],
+      listings,
+    ),
+    [],
   );
 });
 
-test("omits an unpublished CMS-owned related property without snapshot fallback", () => {
+test("omits an unpublished related Property", () => {
   const listings = new Map([
     [
       "hotel",
@@ -4509,11 +3931,6 @@ test("revalidates both locales and shared pages for a published Property", () =>
   assert.ok(paths.includes("/ja/hotels/gurugram"));
   assert.ok(paths.includes("/en/blogs/search-listing"));
   assert.ok(paths.includes("/ja"));
-  assert.ok(paths.includes("/en/hotels/ahuja-residency-sage"));
-  assert.ok(paths.includes("/ja/hotels/ahuja-residences-gcr"));
-  assert.ok(
-    paths.includes("/en/service-apartments/dlf-crest-sector-54-gurgaon"),
-  );
   assert.equal(new Set(paths).size, paths.length);
 });
 
@@ -4569,74 +3986,66 @@ test("scopes the listing cache to one hosted deployment", () => {
   assert.equal(getPropertyListingsCacheScope({}), "local");
 });
 
-test("blocks identity changes only for code-owned Properties", () => {
+test("blocks identity changes for every persisted Property", () => {
   const current = {
     propertyType: "hotel",
-    slug: "owned-property",
+    slug: "persisted-property",
   };
-  const owned = [current];
 
   assert.equal(
-    changesCmsOwnedPropertyIdentity(current, { slug: "new-slug" }, owned),
+    changesPropertyIdentity(current, { slug: "new-slug" }),
     true,
   );
   assert.equal(
-    changesCmsOwnedPropertyIdentity(
-      current,
-      { propertyType: "service-apartment" },
-      owned,
-    ),
+    changesPropertyIdentity(current, { propertyType: "service-apartment" }),
     true,
   );
   assert.equal(
-    changesCmsOwnedPropertyIdentity(current, { slug: current.slug }, owned),
-    false,
-  );
-  assert.equal(
-    changesCmsOwnedPropertyIdentity(current, { slug: "new-slug" }, []),
+    changesPropertyIdentity(current, { slug: current.slug }),
     false,
   );
 });
 
-test("removes only unpublished CMS-owned Properties from the sitemap", () => {
-  const owned = [
-    { propertyType: "hotel", slug: "published-hotel" },
-    { propertyType: "service-apartment", slug: "unpublished-apartment" },
+test("removes only unpublished Property detail routes from the sitemap", () => {
+  const routes = [
+    { path: "/hotels/" },
+    { path: "/hotels/gurugram/" },
+    { path: "/hotels/published-hotel/" },
+    { path: "/service-apartments/unpublished-apartment/" },
   ];
 
   assert.deepEqual(
-    getUnpublishedCmsPropertyPaths(
+    getUnpublishedPropertyPaths(
+      routes,
       [{ propertyType: "hotel", slug: "published-hotel" }],
-      owned,
     ),
     ["/service-apartments/unpublished-apartment/"],
   );
   assert.deepEqual(
-    getUnpublishedCmsPropertyPaths(
+    getUnpublishedPropertyPaths(
+      routes,
       [{ propertyType: "service-apartment", slug: "published-hotel" }],
-      owned,
     ),
     [
       "/hotels/published-hotel/",
       "/service-apartments/unpublished-apartment/",
     ],
   );
-  assert.deepEqual(getUnpublishedCmsPropertyPaths([], []), []);
+  assert.deepEqual(getUnpublishedPropertyPaths([], []), []);
 });
 
-const ownedPropertyFixtures = [
-  { propertyType: "hotel", slug: "owned-hotel" },
-  { propertyType: "service-apartment", slug: "owned-apartment" },
-  { propertyType: "hotel", slug: "owned-hotel" },
-];
-
-test("skips dependency refresh when no Property has moved to the CMS", () => {
-  assert.deepEqual(getOwnedPropertyRevalidationPaths([]), []);
+test("skips dependency refresh for draft-only changes", () => {
   assert.deepEqual(
     getVersionedDependencyRevalidationPaths(
       { _status: "published" },
-      undefined,
-      [],
+      { _status: "draft" },
+    ),
+    getAllPropertyRevalidationPaths(),
+  );
+  assert.deepEqual(
+    getVersionedDependencyRevalidationPaths(
+      { _status: "draft" },
+      { _status: "draft" },
     ),
     [],
   );
@@ -4647,7 +4056,6 @@ test("refreshes versioned dependencies only across a published lifecycle", () =>
     getVersionedDependencyRevalidationPaths(
       { _status: "draft" },
       { _status: "draft" },
-      ownedPropertyFixtures,
     ),
     [],
   );
@@ -4662,9 +4070,8 @@ test("refreshes versioned dependencies only across a published lifecycle", () =>
       getVersionedDependencyRevalidationPaths(
         document,
         previousDocument,
-        ownedPropertyFixtures,
       ),
-      getOwnedPropertyRevalidationPaths(ownedPropertyFixtures),
+      getAllPropertyRevalidationPaths(),
     );
   }
 
@@ -4672,19 +4079,17 @@ test("refreshes versioned dependencies only across a published lifecycle", () =>
     getVersionedDependencyRevalidationPaths(
       { _status: "draft" },
       undefined,
-      ownedPropertyFixtures,
     ),
     [],
   );
 });
 
-test("deduplicates all CMS-owned Property paths for Media changes", () => {
-  const paths = getOwnedPropertyRevalidationPaths(ownedPropertyFixtures);
+test("deduplicates all aggregate Property paths for dependency changes", () => {
+  const paths = getAllPropertyRevalidationPaths();
 
-  assert.equal(paths.length, 30);
+  assert.equal(paths.length, 26);
   assert.equal(new Set(paths).size, paths.length);
   assert.deepEqual(paths, [
-    "/en/hotels/owned-hotel",
     "/en/hotels",
     "/en/hotels/delhi",
     "/en/hotels/gurugram",
@@ -4692,7 +4097,6 @@ test("deduplicates all CMS-owned Property paths for Media changes", () => {
     "/en/hotels/pune",
     "/en/blogs/search-listing",
     "/en",
-    "/ja/hotels/owned-hotel",
     "/ja/hotels",
     "/ja/hotels/delhi",
     "/ja/hotels/gurugram",
@@ -4700,14 +4104,12 @@ test("deduplicates all CMS-owned Property paths for Media changes", () => {
     "/ja/hotels/pune",
     "/ja/blogs/search-listing",
     "/ja",
-    "/en/service-apartments/owned-apartment",
     "/en/service-apartments",
     "/en/service-apartments/ahmedabad",
     "/en/service-apartments/chennai",
     "/en/service-apartments/delhi",
     "/en/service-apartments/gurugram",
     "/en/service-apartments/mumbai",
-    "/ja/service-apartments/owned-apartment",
     "/ja/service-apartments",
     "/ja/service-apartments/ahmedabad",
     "/ja/service-apartments/chennai",
@@ -4715,4 +4117,21 @@ test("deduplicates all CMS-owned Property paths for Media changes", () => {
     "/ja/service-apartments/gurugram",
     "/ja/service-apartments/mumbai",
   ]);
+});
+
+test("reads only Property detail identities from the public route manifest", () => {
+  assert.deepEqual(getPropertyIdentityFromPath("/hotels/pilot-property/"), {
+    propertyType: "hotel",
+    slug: "pilot-property",
+  });
+  assert.deepEqual(
+    getPropertyIdentityFromPath("/service-apartments/pilot-apartment/"),
+    { propertyType: "service-apartment", slug: "pilot-apartment" },
+  );
+  assert.equal(getPropertyIdentityFromPath("/hotels/"), undefined);
+  assert.equal(getPropertyIdentityFromPath("/hotels/gurugram/"), undefined);
+  assert.equal(
+    getPropertyIdentityFromPath("/service-apartments/delhi/"),
+    undefined,
+  );
 });

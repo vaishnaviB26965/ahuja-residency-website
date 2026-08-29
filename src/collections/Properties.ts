@@ -15,7 +15,7 @@ import {
 import { importSourceField, validateSlug } from "@/cms/fields";
 import { getPreviewUrl } from "@/cms/preview-url";
 import { validateGoogleMapsUrl } from "@/cms/google-maps-url";
-import { protectCmsOwnedPropertyIdentity } from "@/collections/hooks/protectPropertyIdentity";
+import { protectPropertyIdentity } from "@/collections/hooks/protectPropertyIdentity";
 import {
   revalidateDeletedProperty,
   revalidateProperty,
@@ -694,7 +694,7 @@ export const Properties: CollectionConfig = {
     afterDelete: [revalidateDeletedProperty],
     beforeChange: [
       requireAdministratorToPublishCollection,
-      protectCmsOwnedPropertyIdentity,
+      protectPropertyIdentity,
     ],
   },
   versions: {

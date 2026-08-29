@@ -1,4 +1,6 @@
 import { getPropertyListingsContent } from "@/content/property-listings";
+import { serviceApartmentCities } from "@/content/property-cities";
+import { getPublicPropertySlugs } from "@/i18n/public-property-routes";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import {
@@ -6,13 +8,13 @@ import {
   PropertyPage,
 } from "../../_components/PropertyPage";
 import { resolvePropertyCity } from "../../_components/PropertyListings";
-import { getPropertyParams } from "../../_data/propertyContent";
-import { serviceApartmentCities } from "../data";
 import { ServiceApartmentListings } from "../ServiceApartmentListings";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   return [
-    ...getPropertyParams("service-apartment"),
+    ...(await getPublicPropertySlugs("service-apartment")).map((slug) => ({
+      slug,
+    })),
     ...serviceApartmentCities.map((city) => ({ slug: city.toLowerCase() })),
   ];
 }

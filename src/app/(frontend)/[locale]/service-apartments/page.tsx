@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { getPropertyListingsContent } from "@/content/property-listings";
+import { serviceApartmentCities } from "@/content/property-cities";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { resolvePropertyCity } from "../_components/PropertyListings";
-import { serviceApartmentCities } from "./data";
 import { ServiceApartmentListings } from "./ServiceApartmentListings";
 
 type ServiceApartmentsPageProps = {

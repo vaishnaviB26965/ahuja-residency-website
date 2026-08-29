@@ -17,9 +17,6 @@ export type BookingSelection = {
   rooms: number;
 };
 
-export const propertyBookingConfigs: Readonly<Record<string, BookingConfig>> =
-  {};
-
 const trackingParameterNames = [
   "utm_source",
   "utm_medium",
@@ -32,12 +29,6 @@ const trackingParameterNames = [
 
 type TrackingParameter = (typeof trackingParameterNames)[number];
 type TrackingParameters = Partial<Record<TrackingParameter, string>>;
-
-export function getPropertyBookingConfig(slug: string): BookingConfig | null {
-  return Object.hasOwn(propertyBookingConfigs, slug)
-    ? propertyBookingConfigs[slug as keyof typeof propertyBookingConfigs]
-    : null;
-}
 
 export function buildBookingUrl(
   booking: BookingConfig,

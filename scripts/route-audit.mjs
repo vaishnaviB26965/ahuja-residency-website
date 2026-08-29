@@ -2,6 +2,12 @@ import { glob, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { getPropertyIdentityFromPath } from "../src/cms/property-routes.ts";
+import {
+  hotelCities,
+  serviceApartmentCities,
+} from "../src/content/property-cities.ts";
+import { parsePublicRouteManifest } from "../src/i18n/public-route-manifest.server.mjs";
 import { localizedPath } from "../src/i18n/public-urls.mjs";
 
 const frontendRoot = resolve("src/app/(frontend)/[locale]");
@@ -201,17 +207,10 @@ async function discoverRoutePatterns() {
 }
 
 async function concreteRoutes() {
-  const [patterns, propertySnapshot, propertyOwnership, blogPreviews, newsContent, hotelData, apartmentData, pagination] =
+  const [patterns, retainedManifest, blogPreviews, newsContent, pagination] =
     await Promise.all([
       discoverRoutePatterns(),
-      readJson(
-        resolve(
-          "src/app/(frontend)/[locale]/_data/property-content.generated.json",
-        ),
-      ),
-      import(
-        pathToFileURL(resolve("src/cms/property-ownership.ts")).href
-      ),
+      readFile(manifestPath, "utf8"),
       readJson(
         resolve(
           "src/content/blog-previews/en.json",
@@ -224,25 +223,18 @@ async function concreteRoutes() {
       ),
       import(
         pathToFileURL(
-          resolve("src/app/(frontend)/[locale]/hotels/data.ts"),
-        ).href
-      ),
-      import(
-        pathToFileURL(
-          resolve("src/app/(frontend)/[locale]/service-apartments/data.ts"),
-        ).href
-      ),
-      import(
-        pathToFileURL(
           resolve("src/app/(frontend)/[locale]/blogs/pagination.ts"),
         ).href
       ),
     ]);
 
-  const properties = [
-    ...propertySnapshot.properties,
-    ...propertyOwnership.cmsOwnedProperties,
-  ];
+  const properties = parsePublicRouteManifest(retainedManifest).flatMap(
+    ({ path, policy }) => {
+      const property =
+        policy === "index" ? getPropertyIdentityFromPath(path) : undefined;
+      return property ? [property] : [];
+    },
+  );
   const newsPosts = newsContent.posts;
   if (!Array.isArray(properties) || !Array.isArray(blogPreviews) || !Array.isArray(newsPosts)) {
     throw new Error("A route content source is not an array");
@@ -255,7 +247,7 @@ async function concreteRoutes() {
         ...properties
           .filter(({ propertyType }) => propertyType === "hotel")
           .map(({ slug }) => `/hotels/${slug}/`),
-        ...hotelData.hotelCities.map(
+        ...hotelCities.map(
           (city) => `/hotels/${city.toLowerCase()}/`,
         ),
       ],
@@ -266,7 +258,7 @@ async function concreteRoutes() {
         ...properties
           .filter(({ propertyType }) => propertyType === "service-apartment")
           .map(({ slug }) => `/service-apartments/${slug}/`),
-        ...apartmentData.serviceApartmentCities.map(
+        ...serviceApartmentCities.map(
           (city) => `/service-apartments/${city.toLowerCase()}/`,
         ),
       ],

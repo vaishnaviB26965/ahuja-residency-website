@@ -10,21 +10,12 @@ import japaneseContentJson from "./ja.json";
 
 export type PropertyListingsContent = LocalizedShape<typeof englishContent>;
 export type PropertyCityLabels = PropertyListingsContent["cities"];
-export type PropertyListingSource<City extends string = string> = {
+export type PropertyListing<City extends string = string> = {
+  accessibleName?: string;
   city: City;
+  homepageImage?: string;
   image: string;
   slug: string;
-  sortOrder?: number;
-};
-export type PropertyListing<City extends string = string> =
-  PropertyListingSource<City> & {
-    accessibleName?: string;
-    homepageImage?: string;
-    title: string;
-  };
-
-type PropertyListingCopy = {
-  accessibleName?: string;
   title: string;
 };
 
@@ -36,23 +27,6 @@ const contentByLocale: LocalizedContent<PropertyListingsContent> = {
 
 export function getPropertyListingsContent(locale: Locale) {
   return getLocalizedContent(contentByLocale, locale);
-}
-
-export function localizePropertyListings<
-  Listing extends PropertyListingSource,
->(
-  listings: readonly Listing[],
-  copyBySlug: Readonly<Record<string, PropertyListingCopy>>,
-) {
-  return listings.map((listing) => {
-    const copy = copyBySlug[listing.slug];
-
-    if (!copy) {
-      throw new Error(`Localized property listing not found: ${listing.slug}`);
-    }
-
-    return { ...listing, ...copy };
-  });
 }
 
 export function getPropertyCityLabel(

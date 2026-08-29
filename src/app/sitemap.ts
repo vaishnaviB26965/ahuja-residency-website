@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 
-import { getUnpublishedCmsPropertyPaths } from "@/cms/property-ownership";
-import { queryPublishedCmsOwnedProperties } from "@/cms/queries/property-publication";
+import { queryPublishedProperties } from "@/cms/queries/property-publication";
+import { getUnpublishedPropertyPaths } from "@/cms/property-routes";
 import { publicLocales } from "@/i18n/locales";
+import { readPublicPropertyIdentities } from "@/i18n/public-property-routes";
 import { readPublicRouteManifest } from "@/i18n/public-route-manifest.server.mjs";
 import {
   localizedAbsoluteUrl,
@@ -14,18 +15,19 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [routes, publishedCmsProperties] = await Promise.all([
+  const [routes, publicProperties] = await Promise.all([
     readPublicRouteManifest(),
-    queryPublishedCmsOwnedProperties(),
+    readPublicPropertyIdentities(),
   ]);
-  const unpublishedCmsPaths = new Set(
-    getUnpublishedCmsPropertyPaths(publishedCmsProperties),
+  const publishedProperties = await queryPublishedProperties(publicProperties);
+  const unpublishedPropertyPaths = new Set(
+    getUnpublishedPropertyPaths(routes, publishedProperties),
   );
 
   return routes
     .filter(
       ({ path, policy }) =>
-        policy === "index" && !unpublishedCmsPaths.has(path),
+        policy === "index" && !unpublishedPropertyPaths.has(path),
     )
     .flatMap(({ path }) =>
       publicLocales.map((locale) => ({

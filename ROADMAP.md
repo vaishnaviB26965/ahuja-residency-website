@@ -106,15 +106,19 @@ content ownership, and booking-provider cooperation are confirmed.
   `ddd2e4bba03f32329e217dff8d5166e3b1e6a3851e780106a5d9a597eb0614f2`;
   904 PostgreSQL 17 catalog entries). Its disposable loopback-only restore
   reproduced the exact counts and all five published sort positions.
+  The follow-up cleanup deleted the empty Property snapshot, paired detail and card
+  sources, ownership manifest, merge/localization bridge and one-time
+  import/publication commands. `src/i18n/public-routes.txt` now preserves the 41
+  reviewed route identities while published Payload is the only content and
+  visibility source. The certified booking URL builder, editor draft/preview/
+  publication controls, immutable Property identity guard, publication-aware
+  sitemap and all-consumer revalidation remain in place.
   Current-public media and reconstructed facts remain Preview-only approval:
   Production still requires the recorded rights, credit, factual, translation
   and enquiry-delivery decisions. Database recovery does not independently
   recreate Blob objects. Rotate the retained staging credentials, replace the
   migration-only administrator with an approved owner, and prove independent
-  Blob recovery before routine editor or Production use. The next separately
-  reviewed cleanup removes the now-empty Property snapshot/ownership bridge and
-  migration-only importer surfaces; it must preserve indexed routes, dynamic
-  publication filtering and the certified booking handoff.
+  Blob recovery before routine editor or Production use.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.

@@ -3,8 +3,6 @@ import test from "node:test";
 
 import {
   buildBookingUrl,
-  getPropertyBookingConfig,
-  propertyBookingConfigs,
 } from "../src/app/(frontend)/[locale]/_data/booking.ts";
 
 const selection = {
@@ -19,28 +17,6 @@ const bookMyStayBooking = {
   hotelId: "41421",
   provider: "bookmystay",
 };
-
-test("keeps every migrated provider configuration out of the frontend snapshot", () => {
-  assert.deepEqual(propertyBookingConfigs, {});
-  assert.equal(getPropertyBookingConfig("ahuja-residency-sunder-nagar"), null);
-  assert.equal(getPropertyBookingConfig("ahuja-residency-noida"), null);
-  assert.equal(getPropertyBookingConfig("air-by-ahuja-residences"), null);
-  assert.equal(getPropertyBookingConfig("ar-suites-klj-square"), null);
-  assert.equal(getPropertyBookingConfig("ahuja-residency-sage"), null);
-  assert.equal(getPropertyBookingConfig("ahuja-residences-gcr"), null);
-  assert.equal(getPropertyBookingConfig("hays-air-by-ahuja-residences"), null);
-  assert.equal(getPropertyBookingConfig("ar-suites-fontana-bay"), null);
-  assert.equal(getPropertyBookingConfig("ar-suites-jewels-royale"), null);
-  assert.equal(getPropertyBookingConfig("ahuja-residency-parklane"), null);
-  assert.equal(getPropertyBookingConfig("ahuja-residency-city-centre"), null);
-  assert.equal(getPropertyBookingConfig("ahuja-residency-cybercity-2"), null);
-  assert.equal(getPropertyBookingConfig("ahuja-residency-dlf-phase-2"), null);
-  assert.equal(getPropertyBookingConfig("ahuja-residency-mayfield-garden"), null);
-  assert.equal(getPropertyBookingConfig("ahuja-residency-cyber-city-1"), null);
-  assert.equal(getPropertyBookingConfig("ar-suites-sohna-road"), null);
-  assert.equal(getPropertyBookingConfig("service-apartment"), null);
-  assert.equal(getPropertyBookingConfig("__proto__"), null);
-});
 
 test("builds the production BookMyStay handoff", () => {
   assert.equal(

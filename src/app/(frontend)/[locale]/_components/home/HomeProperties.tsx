@@ -6,7 +6,6 @@ import {
 } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import { getPropertyListings } from "../../_data/propertyListings";
-import { propertyHomepageImages } from "../../_data/propertyHomepageImages";
 import {
   PropertyCarousel,
   type PropertyCard,
@@ -47,7 +46,6 @@ function selectPropertyCards(
   slugs: readonly string[],
   hrefBase: "/hotels" | "/service-apartments",
   cityLabels: CityLabels,
-  imageOverrides: Readonly<Partial<Record<string, string>>> = {},
 ): readonly PropertyCard[] {
   return slugs.flatMap((slug) => {
     const listing = listings.find((candidate) => candidate.slug === slug);
@@ -60,7 +58,7 @@ function selectPropertyCards(
       {
         city: getPropertyCityLabel(cityLabels, listing.city),
         href: `${hrefBase}/${slug}/`,
-        image: listing.homepageImage ?? imageOverrides[slug] ?? listing.image,
+        image: listing.homepageImage ?? listing.image,
         title: listing.accessibleName ?? listing.title,
       },
     ];
@@ -85,7 +83,6 @@ export async function HomeProperties({
     featuredHotelSlugs,
     "/hotels",
     locationLabels,
-    propertyHomepageImages,
   );
   const apartmentCards = selectPropertyCards(
     localizedApartments,

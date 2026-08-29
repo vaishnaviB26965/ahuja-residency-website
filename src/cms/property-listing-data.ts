@@ -10,7 +10,6 @@ import {
   mapCmsImage,
   requireCmsRelationship,
 } from "./property-page-data.ts";
-import { isCmsOwnedProperty } from "./property-ownership.ts";
 
 export type OrderedPropertyListing = PropertyListing & {
   sortOrder: number;
@@ -56,24 +55,6 @@ export function mapCmsPropertyListing(
   };
 }
 
-export function mergePropertyListings(
-  snapshotListings: readonly OrderedPropertyListing[],
-  cmsListings: readonly OrderedPropertyListing[],
-  cmsOwnedSlugs: readonly string[],
-): PropertyListing[] {
-  const owned = new Set(cmsOwnedSlugs);
-  return [...snapshotListings.filter(({ slug }) => !owned.has(slug)), ...cmsListings]
-    .sort((left, right) => left.sortOrder - right.sortOrder)
-    .map(({ accessibleName, city, homepageImage, image, slug, title }) => ({
-      ...(accessibleName ? { accessibleName } : {}),
-      city,
-      ...(homepageImage ? { homepageImage } : {}),
-      image,
-      slug,
-      title,
-    }));
-}
-
 export function resolveRelatedPropertyListings(
   relatedProperties: readonly RelatedPropertyIdentity[],
   listingsByType: ReadonlyMap<PropertyType, readonly PropertyListing[]>,
@@ -96,12 +77,7 @@ export function resolveRelatedPropertyListings(
       .get(propertyType)
       ?.find((candidate) => candidate.slug === slug);
     if (!listing) {
-      if (isCmsOwnedProperty(slug, propertyType)) {
-        continue;
-      }
-      throw new Error(
-        `Related property listing is missing: ${propertyType}:${slug}`,
-      );
+      continue;
     }
 
     resolved.push({ ...listing, propertyType });

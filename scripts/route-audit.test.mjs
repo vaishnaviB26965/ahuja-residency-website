@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import nextConfig from "../next.config.ts";
+import { getPropertyIdentityFromPath } from "../src/cms/property-routes.ts";
 import {
   canonicalPublicPath,
   localizedAbsoluteUrl,
@@ -143,4 +145,41 @@ test("parses only canonical public route manifest entries", () => {
   );
   assert.throws(() => parsePublicRouteManifest("draft\t/example/\n"));
   assert.throws(() => parsePublicRouteManifest("index\t/ja/example/\n"));
+});
+
+test("retains all 41 reviewed Property route identities", () => {
+  const routes = parsePublicRouteManifest(
+    readFileSync(
+      new URL("../src/i18n/public-routes.txt", import.meta.url),
+      "utf8",
+    ),
+  );
+  const properties = routes.flatMap(({ path, policy }) => {
+    const property =
+      policy === "index" ? getPropertyIdentityFromPath(path) : undefined;
+    return property ? [property] : [];
+  });
+
+  assert.equal(properties.length, 41);
+  assert.equal(
+    properties.filter(({ propertyType }) => propertyType === "hotel").length,
+    16,
+  );
+  assert.equal(
+    properties.filter(
+      ({ propertyType }) => propertyType === "service-apartment",
+    ).length,
+    25,
+  );
+});
+
+test("serves the publication-aware sitemap at request time", () => {
+  const source = readFileSync(
+    new URL("../src/app/sitemap.ts", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(source, /export const dynamic = "force-dynamic";/);
+  assert.match(source, /queryPublishedProperties/);
+  assert.match(source, /getUnpublishedPropertyPaths/);
 });

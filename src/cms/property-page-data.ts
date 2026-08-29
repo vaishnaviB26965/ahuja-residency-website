@@ -95,8 +95,6 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
         title: document.seo.title,
       },
       slug: document.slug,
-      sourceName: "Payload CMS",
-      sourceUrl: "",
       summary: document.summary,
       surroundings: (document.nearbyGroups ?? []).map((group) => ({
         heading: group.heading,

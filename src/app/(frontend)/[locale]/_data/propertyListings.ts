@@ -3,50 +3,21 @@ import "server-only";
 import { cache } from "react";
 
 import {
-  getPropertyListingsContent,
-  localizePropertyListings,
-  type PropertyListingSource,
-} from "@/content/property-listings";
-import { getCmsOwnedPropertySlugs } from "@/cms/property-ownership";
-import {
-  mergePropertyListings,
-  type OrderedPropertyListing,
   type RelatedPropertyListing,
   resolveRelatedPropertyListings,
 } from "@/cms/property-listing-data";
 import { queryPublishedPropertyListings } from "@/cms/queries/property-listings";
 import type { Locale } from "@/i18n/locales";
+import { getPublicPropertySlugs } from "@/i18n/public-property-routes";
 
-import { hotels } from "../hotels/data";
-import { serviceApartments } from "../service-apartments/data";
 import type { PropertyType, RelatedPropertyIdentity } from "./propertyContent";
 
 export const getPropertyListings = cache(
   async (locale: Locale, propertyType: PropertyType) => {
-    const source = propertyType === "hotel" ? hotels : serviceApartments;
-    const copy = getPropertyListingsContent(locale);
-    const localizedCopy =
-      propertyType === "hotel"
-        ? copy.hotels.listings
-        : copy.serviceApartments.listings;
-    const snapshotListings: OrderedPropertyListing[] = localizePropertyListings(
-      source.map((listing, index) => ({
-        ...listing,
-        sortOrder: getSourceSortOrder(listing, index),
-      })),
-      localizedCopy,
-    );
-    const cmsOwnedSlugs = getCmsOwnedPropertySlugs(propertyType);
-    const cmsListings = await queryPublishedPropertyListings(
+    return queryPublishedPropertyListings(
       locale,
       propertyType,
-      cmsOwnedSlugs,
-    );
-
-    return mergePropertyListings(
-      snapshotListings,
-      cmsListings,
-      cmsOwnedSlugs,
+      await getPublicPropertySlugs(propertyType),
     );
   },
 );
@@ -72,11 +43,4 @@ export async function getRelatedPropertyListings(
   );
 
   return resolveRelatedPropertyListings(relatedProperties, listingsByType);
-}
-
-function getSourceSortOrder(
-  listing: PropertyListingSource,
-  fallback: number,
-) {
-  return listing.sortOrder ?? fallback;
 }

@@ -1,13 +1,13 @@
 import { getPropertyListingsContent } from "@/content/property-listings";
+import {
+  serviceApartmentCities,
+  type ServiceApartmentCity,
+} from "@/content/property-cities";
 import type { Locale } from "@/i18n/locales";
 import {
   PropertyListings,
 } from "../_components/PropertyListings";
 import { getPropertyListings } from "../_data/propertyListings";
-import {
-  serviceApartmentCities,
-  type ServiceApartmentCity,
-} from "./data";
 
 export async function ServiceApartmentListings({
   activeCity,

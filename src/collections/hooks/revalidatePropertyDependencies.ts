@@ -4,7 +4,7 @@ import type {
 } from "payload";
 
 import {
-  getOwnedPropertyRevalidationPaths,
+  getAllPropertyRevalidationPaths,
   getVersionedDependencyRevalidationPaths,
 } from "@/cms/property-revalidation";
 import { revalidatePropertyPaths } from "@/collections/hooks/revalidateProperty";
@@ -43,7 +43,7 @@ export const revalidatePropertyMedia: CollectionAfterChangeHook<Media> = ({
   req: { context, payload },
 }) => {
   if (!context.disableRevalidate) {
-    revalidatePropertyPaths(getOwnedPropertyRevalidationPaths(), payload);
+    revalidatePropertyPaths(getAllPropertyRevalidationPaths(), payload);
   }
 
   return doc;
@@ -52,7 +52,7 @@ export const revalidatePropertyMedia: CollectionAfterChangeHook<Media> = ({
 export const revalidateDeletedPropertyMedia: CollectionAfterDeleteHook<Media> =
   ({ doc, req: { context, payload } }) => {
     if (!context.disableRevalidate) {
-      revalidatePropertyPaths(getOwnedPropertyRevalidationPaths(), payload);
+      revalidatePropertyPaths(getAllPropertyRevalidationPaths(), payload);
     }
 
     return doc;

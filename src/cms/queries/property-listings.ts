@@ -26,7 +26,7 @@ const queryCachedPublishedPropertyListings = unstable_cache(
       depth: 1,
       draft: false,
       fallbackLocale: false,
-      limit: slugs.length,
+      limit: 1000,
       locale,
       overrideAccess: false,
       pagination: false,
@@ -43,8 +43,8 @@ const queryCachedPublishedPropertyListings = unstable_cache(
       sort: "sortOrder",
       where: {
         and: [
-          { slug: { in: slugs } },
           { propertyType: { equals: propertyType } },
+          { slug: { in: slugs } },
         ],
       },
     });

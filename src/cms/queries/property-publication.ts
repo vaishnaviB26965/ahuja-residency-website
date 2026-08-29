@@ -1,15 +1,12 @@
 import "server-only";
 
 import { getCmsPayload } from "@/cms/get-payload";
-import {
-  cmsOwnedProperties,
-  type CmsOwnedProperty,
-} from "@/cms/property-ownership";
+import type { PropertyIdentity } from "@/cms/property-routes";
 
-export async function queryPublishedCmsOwnedProperties(): Promise<
-  CmsOwnedProperty[]
-> {
-  if (cmsOwnedProperties.length === 0) {
+export async function queryPublishedProperties(
+  publicProperties: readonly PropertyIdentity[],
+): Promise<PropertyIdentity[]> {
+  if (publicProperties.length === 0) {
     return [];
   }
 
@@ -18,7 +15,7 @@ export async function queryPublishedCmsOwnedProperties(): Promise<
     collection: "properties",
     depth: 0,
     draft: false,
-    limit: cmsOwnedProperties.length,
+    limit: publicProperties.length,
     overrideAccess: false,
     pagination: false,
     select: {
@@ -27,7 +24,7 @@ export async function queryPublishedCmsOwnedProperties(): Promise<
     },
     where: {
       slug: {
-        in: cmsOwnedProperties.map(({ slug }) => slug),
+        in: publicProperties.map(({ slug }) => slug),
       },
     },
   });

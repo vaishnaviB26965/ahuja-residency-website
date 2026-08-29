@@ -3046,3 +3046,61 @@ recorded rights, credit, factual, Japanese editorial and enquiry-delivery approv
 remain open, as does independent Blob recovery. The next separately reviewed code
 cleanup removes the empty snapshot/ownership bridge and migration-only importer
 surfaces without changing indexed routes or publication behavior.
+
+## Post-migration Property bridge cleanup — 2026-08-29
+
+The separately reviewed cleanup removes the now-empty frontend Property facts,
+paired detail JSON, listing arrays, homepage image map, localizer, ownership manifest,
+importer, publication CLI and Preview import-target helper. Published Payload is now
+the sole content and visibility source for Property detail, listing, search, homepage,
+related-card and sitemap consumers. The checked-in public-route manifest remains the
+sole stable inventory of the 41 indexed Property identities, and the Property identity
+hook now protects every persisted record rather than consulting a migration allowlist.
+The provider booking URL builder, localized archive/city/search copy, all Payload
+migrations, draft Preview access, revalidation hooks, import provenance and protected
+Media storage guards remain because they are permanent product or recovery contracts.
+
+The cleanup deletes 5,432 lines while adding only the route-registry and CMS-only
+plumbing needed to preserve those contracts. It does not retain a compatibility
+fallback, a migration command, a fake publication administrator, a snapshot merge or
+an empty Property data file. The route manifest remains exactly 140 identities and
+the full build remains 285 pages.
+
+The complete cleanup gate passed 121 Node 24 tests, lint, strict TypeScript, the
+151-message/6,719-value locale audit, the 140-identity route audit and a 285-page
+production build against the restored final Preview dataset. Vercel CLI 54.17.1
+uploaded the exact prebuilt output as one supported `tgz` archive. Protected Preview
+deployment `dpl_Ro9gg37VrupWvyWf2Zocikziuj9z` reached Ready at
+`https://ahuja-residences-website-l4e0d6yxy-akshaypatelys-projects.vercel.app`.
+No Production flag, promotion or Production mutation occurred.
+
+Codex Browser verified Belgravia in English desktop and Japanese 390-by-844, AR
+Suites Sohna Road in English desktop, both aggregate roots and the dynamic sitemap.
+The details retain one localized H1, no horizontal overflow and zero broken images;
+the Hotel action card remains present, the roots contain exactly 16 Hotels and 25
+service apartments, and the browser console produced no error-level messages. The
+authenticated sitemap contained 272 localized locations, representing 136 indexed
+routes in both locales.
+
+The actual Preview lifecycle first unpublished Belgravia. The dynamic sitemap changed
+from 272 to 270 locations and omitted both localized Belgravia URLs, then returned to
+272 after republishing the Property while leaving all 35 dependencies unchanged. The
+already-built protected deployment correctly retained its immutable prerendered detail
+page and was not accepted as no-fallback detail evidence. Authoritative lifecycle proof
+therefore restored the final archive into a disposable loopback-only PostgreSQL 17
+cluster and used fresh unpublished and republished builds. While unpublished, both
+localized details returned HTTP 404 and Belgravia was absent from both roots, homepage,
+search and sitemap; after republish, both details and all consumers returned HTTP 200
+and restored the Property. No snapshot source existed to supply a fallback. The
+temporary database cluster, extracted historical CLI, prebuilt output and response
+captures were removed after verification.
+
+The final restored Preview state is eight migrations, 596 Media, seven Cities, 127
+Amenities, 50 FAQs, 83 Testimonials, 41 Properties, 41 published Properties and one
+User. The existing final archive
+`preview-post-final-five-lifecycle-20260829.dump` remains the current recovery point;
+the cleanup changes no schema or content and therefore did not create a redundant
+database archive. This closes the temporary Property migration infrastructure. Open
+Production gates remain the recorded rights, credit, factual and Japanese editorial
+approvals, operational enquiry delivery, credential rotation and Blob-independent
+recovery.

@@ -1,7 +1,9 @@
 import type { Locale } from "@/i18n/locales";
 import type { PropertyListing } from "@/content/property-listings";
-import { hotelCities } from "../hotels/data";
-import { serviceApartmentCities } from "../service-apartments/data";
+import {
+  hotelCities,
+  serviceApartmentCities,
+} from "@/content/property-cities";
 import { getPropertyListings } from "./propertyListings";
 
 export const stayLengthOptions = [

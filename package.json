@@ -12,8 +12,6 @@
     "dev": "next dev",
     "prebuild": "pnpm test && pnpm locale:audit",
     "build": "next build",
-    "cms:import:properties": "payload run scripts/import-properties.ts",
-    "cms:publication:property": "payload run scripts/manage-property-publication.ts",
     "start": "next start",
     "lint": "eslint",
     "locale:audit": "node scripts/locale-audit.mjs && node scripts/route-audit.mjs",

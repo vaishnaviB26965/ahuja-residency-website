@@ -50,3 +50,19 @@ or CMS migration-status field is introduced.
 Rollback removes the slug from the ownership manifest and restores its deleted
 runtime source from the same reviewed commit, while the Payload record remains an
 unpublished or separately recoverable content copy.
+
+## Final state — 2026-08-29
+
+The temporary boundary completed its job and was removed after Property 41. Payload
+is now the only Property content and publication source. The checked-in public route
+manifest retains the 41 reviewed URL identities independently of publication, so an
+unpublished Property returns 404 and disappears from aggregates and the dynamic
+sitemap without losing its indexed-route contract or restoring frontend data.
+
+The final cleanup also removed the empty facts/detail/card sources, merge and
+localization bridge, ownership manifest and one-time import/publication commands.
+Payload draft preview, editor publication and version history remain the operating
+workflow. Identity protection now applies to every persisted Property, and route
+changes still require an approved URL migration. The booking handoff, publication
+filtering, aggregate/detail revalidation, staged migrations, import provenance and
+Media replacement/deletion guards remain permanent controls.

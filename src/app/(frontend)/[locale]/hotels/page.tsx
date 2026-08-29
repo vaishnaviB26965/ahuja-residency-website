@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { getPropertyListingsContent } from "@/content/property-listings";
+import { hotelCities } from "@/content/property-cities";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { resolvePropertyCity } from "../_components/PropertyListings";
-import { hotelCities } from "./data";
 import { HotelListings } from "./HotelListings";
 
 type HotelsPageProps = {

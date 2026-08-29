@@ -2,15 +2,14 @@ import "server-only";
 
 import { cache } from "react";
 
-import { isCmsOwnedProperty } from "@/cms/property-ownership";
 import {
   queryDraftPropertyPageData,
   queryPublishedPropertyPageData,
 } from "@/cms/queries/property";
 import type { Locale } from "@/i18n/locales";
+import { isPublicPropertyIdentity } from "@/i18n/public-property-routes";
 
-import { getPropertyBookingConfig } from "./booking";
-import { findProperty, type PropertyType } from "./propertyContent";
+import type { PropertyType } from "./propertyContent";
 
 export const getPropertyPageData = cache(
   async (locale: Locale, slug: string, propertyType: PropertyType) => {
@@ -19,21 +18,10 @@ export const getPropertyPageData = cache(
       return preview.data;
     }
 
-    if (isCmsOwnedProperty(slug, propertyType)) {
-      return queryPublishedPropertyPageData(locale, slug, propertyType);
-    }
-
-    const property = findProperty(locale, slug, propertyType);
-    if (!property) {
+    if (!(await isPublicPropertyIdentity(slug, propertyType))) {
       return;
     }
 
-    return {
-      booking:
-        property.actionMode === "booking"
-          ? getPropertyBookingConfig(property.slug)
-          : null,
-      property,
-    };
+    return queryPublishedPropertyPageData(locale, slug, propertyType);
   },
 );

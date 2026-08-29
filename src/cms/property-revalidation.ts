@@ -4,12 +4,9 @@ import {
   serviceApartmentCities,
 } from "../content/property-cities.ts";
 import { publicLocales } from "../i18n/locales.ts";
-import {
-  cmsOwnedProperties,
-  type CmsOwnedProperty,
-} from "./property-ownership.ts";
+import type { PropertyIdentity, PropertyType } from "./property-routes.ts";
 
-type PropertyRoute = Pick<Property, "propertyType" | "slug">;
+type PropertyRoute = PropertyIdentity;
 type RevalidatableProperty = PropertyRoute & Pick<Property, "_status">;
 
 export const PROPERTY_LISTINGS_CACHE_TAG = "published-property-listings";
@@ -33,27 +30,29 @@ function addPropertyPaths(
 ) {
   const directory =
     property.propertyType === "hotel" ? "hotels" : "service-apartments";
-  const cities =
-    property.propertyType === "hotel" ? hotelCities : serviceApartmentCities;
+  addPropertyAggregatePaths(paths, property.propertyType);
 
   for (const locale of publicLocales) {
     paths.add(`/${locale}/${directory}/${property.slug}`);
+  }
+}
+
+function addPropertyAggregatePaths(
+  paths: Set<string>,
+  propertyType: PropertyType,
+) {
+  const directory =
+    propertyType === "hotel" ? "hotels" : "service-apartments";
+  const cities =
+    propertyType === "hotel" ? hotelCities : serviceApartmentCities;
+
+  for (const locale of publicLocales) {
     paths.add(`/${locale}/${directory}`);
     for (const city of cities) {
       paths.add(`/${locale}/${directory}/${city.toLowerCase()}`);
     }
     paths.add(`/${locale}/blogs/search-listing`);
     paths.add(`/${locale}`);
-  }
-}
-
-function addOwnedPropertyDetailPaths(paths: Set<string>) {
-  for (const property of cmsOwnedProperties) {
-    const directory =
-      property.propertyType === "hotel" ? "hotels" : "service-apartments";
-    for (const locale of publicLocales) {
-      paths.add(`/${locale}/${directory}/${property.slug}`);
-    }
   }
 }
 
@@ -71,27 +70,16 @@ export function getPropertyRevalidationPaths(
     addPropertyPaths(paths, previousDocument);
   }
 
-  if (
-    document._status === "published" ||
-    previousDocument?._status === "published"
-  ) {
-    // Related-property cards are resolved from the published listing set. Refresh
-    // every owned detail route so an unpublish omits that card instead of serving a
-    // stale relationship or failing the referring page.
-    addOwnedPropertyDetailPaths(paths);
-  }
-
+  // `revalidatePropertyPaths` also expires both dynamic detail route patterns,
+  // so every related-card consumer refreshes against the published listing set.
   return [...paths];
 }
 
-export function getOwnedPropertyRevalidationPaths(
-  ownedProperties: readonly CmsOwnedProperty[] = cmsOwnedProperties,
-) {
+export function getAllPropertyRevalidationPaths() {
   const paths = new Set<string>();
 
-  for (const property of ownedProperties) {
-    addPropertyPaths(paths, property);
-  }
+  addPropertyAggregatePaths(paths, "hotel");
+  addPropertyAggregatePaths(paths, "service-apartment");
 
   return [...paths];
 }
@@ -101,10 +89,9 @@ type VersionedDependency = Pick<Property, "_status">;
 export function getVersionedDependencyRevalidationPaths(
   document: VersionedDependency,
   previousDocument?: VersionedDependency,
-  ownedProperties: readonly CmsOwnedProperty[] = cmsOwnedProperties,
 ) {
   return document._status === "published" ||
     previousDocument?._status === "published"
-    ? getOwnedPropertyRevalidationPaths(ownedProperties)
+    ? getAllPropertyRevalidationPaths()
     : [];
 }

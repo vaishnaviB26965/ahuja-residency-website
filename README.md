@@ -70,12 +70,12 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
-All 41 Property details are explicitly CMS-owned. Their localized text, facts,
-relationships, booking configuration and media are read server-side from published
-Payload data. Related-property choices resolve through the same published listing
-source used by listing and search pages. The former reconstruction snapshot and
-paired listing/detail sources are intentionally empty, so missing or unpublished
-CMS content cannot silently fall back to stale frontend data.
+All 41 Property details are CMS-owned. Their localized text, facts, relationships,
+booking configuration and media are read server-side from published Payload data.
+Related-property choices resolve through the same published listing source used by
+listing and search pages. The retired reconstruction snapshot and ownership bridge
+have been deleted, so missing or unpublished CMS content returns the explicit guest
+state instead of falling back to stale frontend data.
 
 ## Booking and property enquiries
 
@@ -110,9 +110,11 @@ Files, components, types, and message groups use plain guest-facing terms such a
 “archive” in code names unless the code truly implements that technical concept.
 
 `src/i18n/public-routes.txt` freezes every retained public route identity and its
-indexing or redirect policy. `pnpm route:audit` derives the same inventory from the
-App Router and current property, Blog, and News sources; builds fail if the reviewed
-manifest drifts or a guest page bypasses the shared locale-aware metadata contract.
+indexing or redirect policy. It is also the code-owned route registry for the 41
+Payload Properties; it owns URLs, not their content or publication state.
+`pnpm route:audit` derives the same inventory from the App Router, reviewed Property
+routes, Blog and News sources; builds fail if the manifest drifts or a guest page
+bypasses the shared locale-aware metadata contract.
 The sitemap reads that manifest and includes only indexed routes for released
 locales. A manifest-owned Property remains listed only while its published Payload
 record exists; unpublishing or deleting it refreshes the sitemap without restoring
@@ -138,19 +140,11 @@ pnpm payload migrate
 pnpm dev
 ```
 
-The Property migration utility is dry-run-only by default and requires an explicit
-`--slug` or `--all` audit. Local draft rehearsal additionally requires `--apply
---target=local`. A Preview apply requires one explicit `--slug`,
-`--target=preview`, the reviewed branch-scoped environment and exact approved
-Supabase and Blob identities. It completes database conflict and media-download
-preflight before the first write, verifies every hosted image afterward, and refuses
-hosted file replacement. Production, bulk apply and deletion remain disabled; a
-separate guarded command publishes or unpublishes exactly one imported Property and
-its referenced versioned dependencies.
 After signing in to Payload, an editor can use a Property's Preview action to render
 that localized draft through the real guest template. Ordinary guest requests read
-published Payload only for every Property. The structurally empty snapshot bridge is
-retained only until the dedicated shared-bridge cleanup; it cannot serve guest data.
+published Payload only for every Property. Publishing, unpublishing and version
+history remain editor actions in Payload; the completed one-time import and
+publication command surfaces have been removed.
 
 The English guest site is at `http://localhost:3000/`, Japanese is at
 `http://localhost:3000/ja/`, and Payload is at `http://localhost:3000/admin/`.

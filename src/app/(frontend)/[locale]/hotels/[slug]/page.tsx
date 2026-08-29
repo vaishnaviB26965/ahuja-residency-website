@@ -1,4 +1,6 @@
 import { getPropertyListingsContent } from "@/content/property-listings";
+import { hotelCities } from "@/content/property-cities";
+import { getPublicPropertySlugs } from "@/i18n/public-property-routes";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import {
@@ -6,13 +8,11 @@ import {
   PropertyPage,
 } from "../../_components/PropertyPage";
 import { resolvePropertyCity } from "../../_components/PropertyListings";
-import { getPropertyParams } from "../../_data/propertyContent";
-import { hotelCities } from "../data";
 import { HotelListings } from "../HotelListings";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   return [
-    ...getPropertyParams("hotel"),
+    ...(await getPublicPropertySlugs("hotel")).map((slug) => ({ slug })),
     ...hotelCities.map((city) => ({ slug: city.toLowerCase() })),
   ];
 }
