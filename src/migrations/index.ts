@@ -7,6 +7,8 @@ import * as migration_20260823_225038_property_related_cards from './20260823_22
 import * as migration_20260823_235009_property_homepage_media from './20260823_235009_property_homepage_media';
 import * as migration_20260829_084538_property_hero_focal_points from './20260829_084538_property_hero_focal_points';
 import * as migration_20260829_195616_add_posts from './20260829_195616_add_posts';
+import * as migration_20260829_220704_resource_pages from './20260829_220704_resource_pages';
+import * as migration_20260829_222034_resource_page_contact_cta_cleanup from './20260829_222034_resource_page_contact_cta_cleanup';
 
 export const migrations = [
   {
@@ -52,6 +54,16 @@ export const migrations = [
   {
     up: migration_20260829_195616_add_posts.up,
     down: migration_20260829_195616_add_posts.down,
-    name: '20260829_195616_add_posts'
+    name: '20260829_195616_add_posts',
+  },
+  {
+    up: migration_20260829_220704_resource_pages.up,
+    down: migration_20260829_220704_resource_pages.down,
+    name: '20260829_220704_resource_pages',
+  },
+  {
+    up: migration_20260829_222034_resource_page_contact_cta_cleanup.up,
+    down: migration_20260829_222034_resource_page_contact_cta_cleanup.down,
+    name: '20260829_222034_resource_page_contact_cta_cleanup'
   },
 ];

@@ -131,6 +131,13 @@ content ownership, and booking-provider cooperation are confirmed.
   41 Properties, 62 Posts and one User. Protected Preview deployment, reversible
   unpublish/republish proof, exact before/after counts and restore-tested archives are
   recorded in `research/staging-cms-verification-2026-08-22.md`.
+- [x] Replace the Gallery, FAQ, and Testimonials reconstruction snapshots with three
+  fixed localized Payload Page records, reusable Media/FAQ/Testimonial relationships,
+  and the shared Site Settings contact call-to-action. Published Payload is the only
+  guest source; the superseded FAQ/Testimonial JSON and Gallery media data are deleted.
+  The protected Preview deployment, complete EN/JA desktop/mobile checks, exact
+  sitemap behavior, reversible unpublish/republish proof, and restore-tested recovery
+  point are recorded in `research/staging-cms-verification-2026-08-22.md`.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
@@ -246,31 +253,28 @@ content ownership, and booking-provider cooperation are confirmed.
   booking-confirmation verification. Preview and local enquiry submission stays
   disabled until its privacy, validation, spam, analytics, retention and failure
   contracts are approved.
-- [ ] Replace the remaining hardcoded Resources snapshots in `our-gallery/data.ts`,
-  plus the audited paired FAQ, Gallery, Testimonial, and
-  Whistleblower Policy copy in `src/content/`, with the approved
-  Payload Post, News, Gallery, FAQ, Testimonial, and standard page records. Obtain
-  responsible legal and Japanese-language review of the paired Whistleblower Policy
-  before release. Verify the FAQ snapshot's booking, account, credit-card, visitor,
-  pet, tax-invoice, and cancellation claims against the certified provider and
-  approved operating policies, and correct its legacy English copy errors before
-  release. Keep these models structured and editor-readable; do not introduce a
-  generic page builder.
+- [ ] Move the audited paired Whistleblower Policy copy into a fixed localized
+  standard-page record. Obtain responsible legal and Japanese-language review before
+  release, preserve the reviewed indexed URL, and keep the model structured and
+  editor-readable rather than introducing a generic page builder. The Gallery, FAQ,
+  and Testimonials Resource snapshots are already retired; their operating-policy
+  and editorial claims remain part of the owner approval gate before Production.
 - [x] Import all 53 current Production Blog posts into the localized Payload Post
   collection, preserve six archive pages and every current Blog URL, and delete the
   superseded frontend snapshot after protected Preview publication and lifecycle proof.
 - [x] Import all nine Production News posts into the same localized Post collection,
   retain their local detail routes and links, and delete the superseded News snapshot
   after the same protected Preview proof.
-- [ ] Import approved production media into Ahuja-owned storage and replace temporary
+- [ ] Import the remaining approved production media into Ahuja-owned storage and
+  replace temporary
   `wp-content` asset URLs without changing the verified visual baseline. First
   inventory each remote asset by page and role, match generated thumbnails to their
   source attachments or approved masters, confirm ownership and usage rights, and
   avoid importing WordPress or Elementor derivatives when a suitable original
   exists. Manage the approved files through Payload Media backed by Ahuja-owned
-  object storage. Replace the Whistleblower Policy's theme-demo hero dependency and
-  add meaningful editorial alt text to gallery records before treating the Resources
-  migration as complete.
+  object storage. The Gallery now uses Ahuja-owned Payload Media with reviewed scene
+  alternatives. Replace the Whistleblower Policy's theme-demo hero dependency before
+  treating that standard-page migration as complete.
 - [ ] Confirm Ahuja owns and approves the Zoho Recruit board currently reached through
   local `/careers/`, then decide whether the temporary redirect remains the launch
   outcome. The production PeopleStrong navigation destination currently returns 404;

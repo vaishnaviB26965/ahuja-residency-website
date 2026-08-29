@@ -8,6 +8,7 @@ import {
   requireAdministratorToPublishGlobal,
 } from "@/cms/access";
 import { getPreviewUrl } from "@/cms/preview-url";
+import { revalidateResourceSiteSettings } from "@/collections/hooks/revalidateResourcePage";
 import type { Locale } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/public-urls.mjs";
 
@@ -115,6 +116,57 @@ export const SiteSettings: GlobalConfig = {
               label: "Corporate address",
               localized: true,
             },
+            {
+              name: "contactCta",
+              type: "group",
+              label: "Shared contact call to action",
+              fields: [
+                {
+                  name: "overline",
+                  type: "text",
+                  localized: true,
+                },
+                {
+                  name: "title",
+                  type: "text",
+                  localized: true,
+                },
+                {
+                  name: "description",
+                  type: "textarea",
+                  localized: true,
+                },
+                {
+                  name: "contactLabel",
+                  type: "text",
+                  localized: true,
+                },
+                {
+                  name: "expertLabel",
+                  type: "text",
+                  localized: true,
+                },
+                {
+                  name: "phoneNumber",
+                  type: "text",
+                  validate: validatePhone,
+                },
+                {
+                  name: "phoneDisplay",
+                  type: "text",
+                },
+                {
+                  name: "backgroundImage",
+                  type: "upload",
+                  relationTo: "media",
+                },
+                {
+                  name: "image",
+                  type: "upload",
+                  relationTo: "media",
+                },
+              ],
+            },
           ],
         },
         {
@@ -197,6 +249,7 @@ export const SiteSettings: GlobalConfig = {
     },
   ],
   hooks: {
+    afterChange: [revalidateResourceSiteSettings],
     beforeChange: [requireAdministratorToPublishGlobal],
   },
   label: "Site settings",

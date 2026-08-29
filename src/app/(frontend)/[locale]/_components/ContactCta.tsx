@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { PublicImage } from "@/cms/media-data";
 import { Link } from "@/i18n/navigation";
 import { primaryLinkClassName } from "./linkStyles";
 import { SectionHeading } from "./SectionHeading";
@@ -7,20 +8,28 @@ const defaultDescription =
   "Whether you’re planning a business trip, looking for long-stay solutions, or exploring our serviced residences, our team is here to help. From booking the right room to guiding you through extended stays or customized housing, we ensure clarity at every step.";
 
 export function ContactCta({
+  backgroundImage,
   contactLabel = "Contact Us",
   description = defaultDescription,
   expertLabel = "Need Help? Talk To An Expert",
   imageAlt = "Ahuja Residences courtyard seating",
+  image,
   overline = "Contact Us",
   title = "Let’s Make Your Next Stay Effortless",
+  phoneDisplay = "+91 8899770770",
+  phoneNumber = "+918899770770",
   variant = "default",
 }: {
+  backgroundImage?: PublicImage;
   contactLabel?: string;
   description?: string;
   expertLabel?: string;
   imageAlt?: string;
+  image?: PublicImage;
   overline?: string;
   title?: string;
+  phoneDisplay?: string;
+  phoneNumber?: string;
   variant?: "default" | "partner" | "service";
 }) {
   const serviceLayout = variant !== "default";
@@ -38,7 +47,10 @@ export function ContactCta({
         className="-z-10 object-cover"
         fill
         sizes="100vw"
-        src="https://ahujaresidences.com/wp-content/uploads/2025/03/74871-1.png"
+        src={
+          backgroundImage?.url ??
+          "https://ahujaresidences.com/wp-content/uploads/2025/03/74871-1.png"
+        }
       />
       <div className="content-scroll-reveal relative mx-auto grid max-w-[1320px] overflow-hidden lg:grid-cols-[35%_65%]">
         <div
@@ -49,11 +61,14 @@ export function ContactCta({
           }`}
         >
           <Image
-            alt={imageAlt}
+            alt={image?.alt ?? imageAlt}
             className="object-cover"
             fill
             sizes="(min-width: 1024px) 35vw, calc(100vw - 40px)"
-            src="https://ahujaresidences.com/wp-content/uploads/2025/03/75513.jpg.jpeg"
+            src={
+              image?.url ??
+              "https://ahujaresidences.com/wp-content/uploads/2025/03/75513.jpg.jpeg"
+            }
           />
         </div>
         <div
@@ -80,12 +95,12 @@ export function ContactCta({
             </Link>
             <a
               className="text-brand flex items-center gap-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-              href="tel:+918899770770"
+              href={`tel:${phoneNumber}`}
             >
               <PhoneIcon />
               <span>
                 <span className="block text-lg">{expertLabel}</span>
-                <strong className="block text-2xl">+91 8899770770</strong>
+                <strong className="block text-2xl">{phoneDisplay}</strong>
               </span>
             </a>
           </div>

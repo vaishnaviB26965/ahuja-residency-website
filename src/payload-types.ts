@@ -75,6 +75,7 @@ export interface Config {
     testimonials: Testimonial;
     properties: Property;
     posts: Post;
+    pages: Page;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +91,7 @@ export interface Config {
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     properties: PropertiesSelect<false> | PropertiesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -286,6 +288,10 @@ export interface Testimonial {
   id: number;
   author: string;
   quote: string;
+  /**
+   * Optional public location shown with the attribution.
+   */
+  location?: string | null;
   /**
    * Optional. Add only when the rating and its public use have an approved source.
    */
@@ -603,6 +609,56 @@ export interface Post {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  /**
+   * The public route and template. Change only through an approved URL migration.
+   */
+  pageKey: 'our-gallery' | 'faqs' | 'testimonials';
+  title: string;
+  heroImage: number | Media;
+  galleryGroups?:
+    | {
+        key: 'hotels' | 'apartments';
+        title: string;
+        images: (number | Media)[];
+        id?: string | null;
+      }[]
+    | null;
+  faqGroups?:
+    | {
+        key: 'hotel-suites' | 'service-apartments';
+        title: string;
+        openFirst?: boolean | null;
+        items: (number | Faq)[];
+        id?: string | null;
+      }[]
+    | null;
+  introduction?: {
+    overline: string;
+    title: string;
+  };
+  sideImage?: (number | null) | Media;
+  testimonialItems?: (number | Testimonial)[] | null;
+  seo: {
+    title: string;
+    description: string;
+  };
+  importSource?: {
+    system?: string | null;
+    recordId?: string | null;
+    url?: string | null;
+    hash?: string | null;
+    importedAt?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -656,6 +712,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'posts';
         value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -835,6 +895,7 @@ export interface FaqsSelect<T extends boolean = true> {
 export interface TestimonialsSelect<T extends boolean = true> {
   author?: T;
   quote?: T;
+  location?: T;
   rating?: T;
   evidenceNotes?: T;
   key?: T;
@@ -1119,6 +1180,58 @@ export interface PostsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  pageKey?: T;
+  title?: T;
+  heroImage?: T;
+  galleryGroups?:
+    | T
+    | {
+        key?: T;
+        title?: T;
+        images?: T;
+        id?: T;
+      };
+  faqGroups?:
+    | T
+    | {
+        key?: T;
+        title?: T;
+        openFirst?: T;
+        items?: T;
+        id?: T;
+      };
+  introduction?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+      };
+  sideImage?: T;
+  testimonialItems?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  importSource?:
+    | T
+    | {
+        system?: T;
+        recordId?: T;
+        url?: T;
+        hash?: T;
+        importedAt?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -1176,6 +1289,17 @@ export interface SiteSetting {
       }[]
     | null;
   address?: string | null;
+  contactCta?: {
+    overline?: string | null;
+    title?: string | null;
+    description?: string | null;
+    contactLabel?: string | null;
+    expertLabel?: string | null;
+    phoneNumber?: string | null;
+    phoneDisplay?: string | null;
+    backgroundImage?: (number | null) | Media;
+    image?: (number | null) | Media;
+  };
   socialProfiles?:
     | {
         platform: 'facebook' | 'instagram' | 'linkedin' | 'youtube';
@@ -1213,6 +1337,19 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   address?: T;
+  contactCta?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        description?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+        phoneNumber?: T;
+        phoneDisplay?: T;
+        backgroundImage?: T;
+        image?: T;
+      };
   socialProfiles?:
     | T
     | {

@@ -13,6 +13,10 @@ import {
   revalidateDeletedPropertyDependency,
   revalidatePropertyDependency,
 } from "@/collections/hooks/revalidatePropertyDependencies";
+import {
+  revalidateDeletedResourceDependency,
+  revalidateResourceDependency,
+} from "@/collections/hooks/revalidateResourcePage";
 
 export const Testimonials: CollectionConfig = {
   slug: "testimonials",
@@ -40,6 +44,14 @@ export const Testimonials: CollectionConfig = {
       type: "textarea",
       localized: true,
       required: true,
+    },
+    {
+      name: "location",
+      type: "text",
+      admin: {
+        description: "Optional public location shown with the attribution.",
+      },
+      localized: true,
     },
     {
       name: "rating",
@@ -77,8 +89,11 @@ export const Testimonials: CollectionConfig = {
     importSourceField(),
   ],
   hooks: {
-    afterChange: [revalidatePropertyDependency],
-    afterDelete: [revalidateDeletedPropertyDependency],
+    afterChange: [revalidatePropertyDependency, revalidateResourceDependency],
+    afterDelete: [
+      revalidateDeletedPropertyDependency,
+      revalidateDeletedResourceDependency,
+    ],
     beforeChange: [requireAdministratorToPublishCollection],
   },
   versions: {

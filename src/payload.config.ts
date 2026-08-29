@@ -11,6 +11,7 @@ import { Amenities } from "@/collections/Amenities";
 import { Cities } from "@/collections/Cities";
 import { Faqs } from "@/collections/Faqs";
 import { Media } from "@/collections/Media";
+import { Pages } from "@/collections/Pages";
 import { Posts } from "@/collections/Posts";
 import { Properties } from "@/collections/Properties";
 import { Testimonials } from "@/collections/Testimonials";
@@ -66,6 +67,7 @@ export default buildConfig({
     Testimonials,
     Properties,
     Posts,
+    Pages,
   ],
   db: postgresAdapter({
     pool: getDatabasePool(),

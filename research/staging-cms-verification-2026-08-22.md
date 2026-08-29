@@ -3171,3 +3171,65 @@ durable rights and credit approval for the 62 Post images, factual and Japanese
 editorial approval for the retained articles, and final author/SEO approval. Database
 recovery still does not recreate Blob objects independently, so Blob replacement and
 deletion remain protected until that recovery contract is proven.
+
+## Gallery, FAQ and Testimonials CMS migration — 2026-08-30
+
+Migrations `20260829_220704_resource_pages` and
+`20260829_222034_resource_page_contact_cta_cleanup` add three fixed localized Page
+records for Gallery, FAQ and Testimonials, their ordered reusable relationships, and
+the shared Site Settings contact call-to-action. Persisted Page keys and slugs cannot
+change without an approved route migration. Anonymous reads use published records
+only; editor Preview may read localized drafts; Page, dependency or shared-Media
+publication changes revalidate the exact localized routes and sitemap consumers.
+Destructive rollback refuses to drop populated Page or version tables.
+
+The pre-write public-schema archive `preview-pre-resources-20260830.dump` is
+2,147,594 bytes, mode `0600`, has SHA-256
+`7e695e68cc3d6e080513cf19341c5ee997b0b354ef9acef5207e50c39130240a`
+and 1,254 PostgreSQL 17 catalog entries. Its isolated restore reproduced the
+post-Blog/News baseline exactly. The guarded Preview import created 61 Media, 19
+FAQs, six Testimonials and three draft Pages, then updated the one Site Settings
+record. All 61 public Blob deliveries succeeded, anonymous draft reads returned no
+Page content, and the immediate rerun created or updated nothing. Dependency-first
+publication promoted the three Pages and left all 25 reusable FAQ/Testimonial
+dependencies unchanged.
+
+The complete local gate passed 139 Node 24 tests, lint, strict TypeScript, the
+151-message/1,367-value locale audit across 21 content pairs and 74 localized source
+files, the 144-route audit and a 293-page Turbopack production build. Protected
+Preview deployment `dpl_89tCzkLoouPybfMg941bhDTozmQ9` first proved the complete
+published state. Codex Browser verified Gallery in English desktop and Japanese
+390-by-844, including 48 Hotel and 11 serviced-apartment media, tab changes,
+scene-specific alternatives, lightbox wrap and keyboard controls; FAQ in both locales
+with 19 grouped questions and matching FAQ JSON-LD; and six localized Testimonials
+with absent locations omitted rather than fabricated. Every page retained one H1,
+zero horizontal overflow and its exact localized metadata.
+
+The real Preview lifecycle unpublished all three Pages while retaining their 25
+published dependencies and the published Site Settings record. Fresh protected
+deployment `dpl_FRUvQebiTrn8HLKChkVL548ssU3u` made all six EN/JA detail routes return
+HTTP 404 in Codex Browser and removed all six canonical locations from the dynamic
+sitemap. No frontend snapshot existed to restore them. Republish promoted only the
+three Pages and left all dependencies unchanged. Final protected deployment
+`dpl_D2idtGr7Z71EBLXcTCDEi6EtQhNU` restored every localized route and all six sitemap
+locations, with no error-level runtime logs.
+
+The authoritative final state is eleven migrations, 719 Media, seven Cities, 127
+Amenities, 69 FAQs, 89 Testimonials, 41 Properties, 62 Posts, three published Pages,
+one Site Settings record with two localized rows, and one User. Final public-schema
+archive `preview-post-resources-public-20260830.dump` is 2,254,746 bytes, mode `0600`,
+has SHA-256
+`19aa9b06970cc0797fa3ae560a4812e00a9156784780778575354b35dfc6d0cc`
+and 1,445 PostgreSQL 17 catalog entries. A fresh disposable loopback-only PostgreSQL
+17 restore reproduced every listed count exactly before the temporary database was
+removed.
+
+After recovery and hosted proof, the superseded FAQ/Testimonial JSON, Gallery media
+snapshot, one-time importer and publication helper were deleted. The paired Gallery
+files now own interface labels only. No temporary media copy, response capture,
+credential, or generated deployment artifact is part of the reviewed source slice.
+This completes these three Resource pages for isolated Preview, not Production.
+Production still requires owner approval of FAQ operating-policy claims, Testimonial
+quote attribution and translations, durable Media rights and credit, and the shared
+contact details. Database recovery still does not independently recreate Blob
+objects, so hosted Media replacement and deletion remain protected.

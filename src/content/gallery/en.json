@@ -1,11 +1,4 @@
 {
-  "metadata": {
-    "title": "Our Gallery - Ahuja Residences",
-    "description": "Explore Ahuja Residences hotels, suites, and serviced apartments."
-  },
-  "hero": {
-    "title": "Our Gallery"
-  },
   "gallery": {
     "title": "Our Gallery",
     "categoriesLabel": "Gallery categories",
@@ -17,14 +10,9 @@
     "imageLabel": "{category} gallery image {number}",
     "openImageLabel": "Open {category} gallery image {number}",
     "genericImageLabel": "Gallery image",
-    "closeImageLabel": "Close gallery image"
-  },
-  "contact": {
-    "overline": "Contact Us",
-    "title": "Let’s Make Your Next Stay Effortless",
-    "description": "Whether you’re planning a business trip, looking for long-stay solutions, or exploring our serviced residences, our team is here to help. From booking the right room to guiding you through extended stays or customized housing, we ensure clarity at every step.",
-    "contactLabel": "Contact Us",
-    "expertLabel": "Need Help? Talk To An Expert",
-    "imageAlt": "Ahuja Residences courtyard seating"
+    "closeImageLabel": "Close gallery image",
+    "previousImageLabel": "Previous gallery image",
+    "nextImageLabel": "Next gallery image",
+    "imageCountLabel": "Image {number} of {total}"
   }
 }

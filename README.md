@@ -54,14 +54,13 @@ form controls, contact details, and visible copy must remain complete in both
 languages. Careers is an intentional language-neutral redirect to the approved
 external recruitment handoff; it has no local copy to translate.
 
-The standalone FAQ page follows the same paired-content rule. FAQ groups,
-questions, answers, metadata, and its contact call-to-action are selected by an
-explicit locale, while stable group identifiers and referenced domains are audited
-as invariants.
-
-The Gallery and Testimonials follow that rule for metadata, headings, guest copy,
-interactive labels, and their contact calls-to-action. Reviewed image URLs remain
-locale-invariant, so they are not duplicated or used as translated copy.
+The Gallery, FAQ, and Testimonials routes are CMS-owned. Three fixed localized Page
+records own their metadata, headings, copy, and ordered relationships to reusable
+Media, FAQ, and Testimonial records. Site Settings owns their shared contact
+call-to-action. Published guest queries have no frontend fallback: unpublishing one
+of these Pages removes both localized routes and both sitemap entries while leaving
+its reusable dependencies intact. The paired Gallery content files retain only
+interface labels for tabs, lightbox controls, and announcements.
 
 Hotel and service-apartment listing pages use one shared `PropertyListings`
 component.

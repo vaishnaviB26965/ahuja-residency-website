@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { getFaqsContent, type FaqsContent } from "@/content/faqs";
+import { notFound } from "next/navigation";
+import type { PublicFaqPage } from "@/cms/resource-page-data";
+import { queryResourcePage } from "@/cms/queries/resource-pages";
+import { querySiteSettings } from "@/cms/queries/site-settings";
+import { mapCmsContactCta } from "@/cms/site-settings-data";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../_components/ContactCta";
@@ -10,30 +14,28 @@ type FaqsPageProps = {
   params: Promise<{ locale: Locale }>;
 };
 
-type FaqGroupContent = FaqsContent["groups"][number];
+type FaqGroupContent = PublicFaqPage["faqGroups"][number];
 
 export async function generateMetadata({
   params,
 }: FaqsPageProps): Promise<Metadata> {
   const { locale } = await params;
+  const page = await queryResourcePage(locale, "faqs");
+  if (!page || page.pageKey !== "faqs") notFound();
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getFaqsContent(locale).metadata,
+    metadata: { description: page.seoDescription, title: page.seoTitle },
     path: "/faqs/",
   });
 }
 
-function FaqGroup({
-  content,
-}: {
-  content: FaqGroupContent;
-}) {
+function FaqGroup({ content }: { content: FaqGroupContent }) {
   return (
-    <section aria-labelledby={`${content.id}-title`}>
+    <section aria-labelledby={`${content.key}-title`}>
       <h2
         className="font-display mb-3 text-[1.75rem] leading-[1.2] font-normal text-brand sm:text-[2rem]"
-        id={`${content.id}-title`}
+        id={`${content.key}-title`}
       >
         {content.title}
       </h2>
@@ -42,7 +44,7 @@ function FaqGroup({
           <details
             className="group border-x border-b border-[#d5d5ce] bg-page"
             key={faq.question}
-            name={`${content.id}-faq`}
+            name="resource-faq"
             open={content.openFirst && index === 0}
           >
             <summary className="flex cursor-pointer list-none items-center gap-3 px-2.5 py-2.5 text-base leading-[1.7] font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
@@ -61,7 +63,12 @@ function FaqGroup({
 
 export default async function FaqsPage({ params }: FaqsPageProps) {
   const { locale } = await params;
-  const content = getFaqsContent(locale);
+  const [page, settings] = await Promise.all([
+    queryResourcePage(locale, "faqs"),
+    querySiteSettings(locale),
+  ]);
+  if (!page || page.pageKey !== "faqs") notFound();
+  const contact = mapCmsContactCta(settings);
 
   return (
     <>
@@ -69,7 +76,7 @@ export default async function FaqsPage({ params }: FaqsPageProps) {
         data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: content.groups.flatMap((group) =>
+          mainEntity: page.faqGroups.flatMap((group) =>
             group.items.map((faq) => ({
               "@type": "Question",
               acceptedAnswer: {
@@ -84,23 +91,16 @@ export default async function FaqsPage({ params }: FaqsPageProps) {
       <main id="main-content">
         <PageHero
           heightClassName="h-[378px] nav:h-[340px]"
-          image={content.hero.image}
-          title={content.hero.title}
+          image={page.heroImage.url}
+          title={page.title}
           titleClassName="text-[1.875rem] leading-[1.3] sm:text-[2.5rem] sm:leading-none"
         />
         <div className="mx-auto max-w-[1340px] space-y-14 px-5 py-[60px] lg:px-0">
-          {content.groups.map((group) => (
-            <FaqGroup content={group} key={group.id} />
+          {page.faqGroups.map((group) => (
+            <FaqGroup content={group} key={group.key} />
           ))}
         </div>
-        <ContactCta
-          contactLabel={content.contact.contactLabel}
-          description={content.contact.description}
-          expertLabel={content.contact.expertLabel}
-          imageAlt={content.contact.imageAlt}
-          overline={content.contact.overline}
-          title={content.contact.title}
-        />
+        <ContactCta {...contact} />
       </main>
     </>
   );

@@ -12,6 +12,10 @@ import {
   revalidateDeletedPropertyDependency,
   revalidatePropertyDependency,
 } from "@/collections/hooks/revalidatePropertyDependencies";
+import {
+  revalidateDeletedResourceDependency,
+  revalidateResourceDependency,
+} from "@/collections/hooks/revalidateResourcePage";
 
 export const Faqs: CollectionConfig = {
   slug: "faqs",
@@ -54,8 +58,11 @@ export const Faqs: CollectionConfig = {
     importSourceField(),
   ],
   hooks: {
-    afterChange: [revalidatePropertyDependency],
-    afterDelete: [revalidateDeletedPropertyDependency],
+    afterChange: [revalidatePropertyDependency, revalidateResourceDependency],
+    afterDelete: [
+      revalidateDeletedPropertyDependency,
+      revalidateDeletedResourceDependency,
+    ],
     beforeChange: [requireAdministratorToPublishCollection],
   },
   versions: {
