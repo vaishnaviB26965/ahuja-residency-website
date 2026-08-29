@@ -54,7 +54,7 @@ one large migration.
 | Model | Kind | Purpose and boundary |
 | --- | --- | --- |
 | Users | Collection | Authentication plus `administrator` and `editor` roles. Administrators manage users and publishing; editors create and update drafts. |
-| Media | Upload collection | Approved master files, localized alt text, decorative state, credit/rights notes, focal point and protected import provenance. Files live in environment-separated public Vercel Blob stores, not PostgreSQL or Vercel's ephemeral application filesystem. |
+| Media | Upload collection | Approved master files, localized alt text, decorative state, credit/rights notes, a reusable default focal point and protected import provenance. Files live in environment-separated public Vercel Blob stores, not PostgreSQL or Vercel's ephemeral application filesystem. |
 | Cities | Collection | Nine reusable city identities with invariant slug, localized display name and archive SEO. Replaces duplicated category/location taxonomies. |
 | Amenities | Collection | Reusable localized label, invariant icon key and a small category enum. Properties select amenities instead of repeating labels and icons. |
 | Properties | Collection | The independently published hotel or serviced-apartment record described below. Rooms, floor plans, nearby places and booking configuration remain embedded because they belong to one property. |
@@ -81,7 +81,10 @@ Properties contain these editor-facing groups:
 - **Place:** structured address, coordinates, approved map destination and localized
   nearby-place groups. Displayed distance text remains editorial until an approved
   numeric source exists.
-- **Media:** hero and gallery Media relationships with explicit ordering.
+- **Media:** hero and gallery Media relationships with explicit ordering. A hero
+  relationship may override the reusable Media focal point when the same file needs
+  a different truthful crop on one Property; the override belongs to the ordered
+  relationship rather than mutating every consumer of that Media record.
 - **Amenities:** reusable Amenity relationships grouped by their category.
 - **Rooms:** an embedded ordered array with stable key, localized name and
   description, Media relationships and localized feature labels. Rooms are not a
@@ -102,6 +105,12 @@ Unverified prices, room counts, classifications, ratings, sustainability claims,
 minimum stays and venue capacities are not made required merely because WordPress
 contains a field or a page mentions them. They enter the CMS only after source-owner
 approval.
+
+Map destinations remain constrained data rather than arbitrary embeds. A Property
+may store an approved HTTPS Google Maps embed URL or the exact `maps.app.goo.gl`
+destination exposed by the current public page. The guest template renders only a
+validated embed as an iframe; an approved short destination renders as an accessible
+external Google Maps link. Other hosts, schemes and executable markup remain invalid.
 
 ### Standard-page boundary
 

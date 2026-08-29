@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { isGoogleMapsEmbedUrl } from "@/cms/google-maps-url";
 import type {
   PropertyContent,
   PropertyDetailBlock,
@@ -72,14 +73,25 @@ export async function PropertyDetailContent({
 
       {property.mapEmbedUrl ? (
         <PropertySection id="location-map" title={t("locationMap")}>
-          <iframe
-            allowFullScreen
-            className="h-[420px] w-full border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            src={property.mapEmbedUrl}
-            title={t("mapTitle", { propertyName: property.name })}
-          />
+          {isGoogleMapsEmbedUrl(property.mapEmbedUrl) ? (
+            <iframe
+              allowFullScreen
+              className="h-[420px] w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              src={property.mapEmbedUrl}
+              title={t("mapTitle", { propertyName: property.name })}
+            />
+          ) : (
+            <a
+              className="border-brand text-brand inline-flex min-h-11 items-center border px-5 py-3 font-semibold transition-colors hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              href={property.mapEmbedUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              {t("viewOnGoogleMaps", { propertyName: property.name })}
+            </a>
+          )}
         </PropertySection>
       ) : null}
 

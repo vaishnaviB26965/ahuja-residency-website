@@ -20,6 +20,15 @@ export type PropertyPageData = {
 
 export function mapCmsPropertyPageData(document: Property): PropertyPageData {
   const city = requireCmsRelationship(document.city, "City");
+  const heroImageFocalPoints = document.heroImageFocalPoints ?? [];
+  if (
+    heroImageFocalPoints.length > 0 &&
+    heroImageFocalPoints.length !== document.heroImages.length
+  ) {
+    throw new Error(
+      `${document.slug}: hero crop positions must match its hero images`,
+    );
+  }
 
   return {
     booking: mapBooking(document),
@@ -59,9 +68,13 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
       galleryImages: (document.galleryImages ?? []).map((image, index) =>
         mapCmsImage(image, `Gallery image ${index + 1}`),
       ),
-      heroImages: document.heroImages.map((image, index) =>
-        mapCmsImage(image, `Hero image ${index + 1}`),
-      ),
+      heroImages: document.heroImages.map((image, index) => {
+        const mapped = mapCmsImage(image, `Hero image ${index + 1}`);
+        const focalPoint = heroImageFocalPoints[index];
+        return focalPoint
+          ? { ...mapped, focalX: focalPoint.x, focalY: focalPoint.y }
+          : mapped;
+      }),
       mapEmbedUrl: document.mapEmbedUrl ?? "",
       name: document.name,
       propertyType: document.propertyType,
@@ -168,6 +181,9 @@ export function mapCmsImage(
 
   return {
     alt: media.decorative ? "" : (media.alt?.trim() ?? ""),
+    ...(typeof media.focalX === "number" && typeof media.focalY === "number"
+      ? { focalX: media.focalX, focalY: media.focalY }
+      : {}),
     url,
   };
 }

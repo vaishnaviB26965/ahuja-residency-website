@@ -45,6 +45,11 @@ export function PropertyHero({
           priority={priority}
           sizes="100vw"
           src={image.url}
+          style={
+            image.focalX === undefined || image.focalY === undefined
+              ? undefined
+              : { objectPosition: `${image.focalX}% ${image.focalY}%` }
+          }
         />
       ) : null}
       {hasSlideshow ? (

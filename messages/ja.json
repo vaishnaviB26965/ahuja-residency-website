@@ -73,6 +73,7 @@
     "moreDetails": "施設の詳細",
     "locationMap": "周辺地図",
     "mapTitle": "{propertyName}の位置を示す地図",
+    "viewOnGoogleMaps": "Google マップで{propertyName}を見る",
     "surroundings": "周辺情報",
     "nearby": "周辺施設",
     "relatedProperties": "関連施設",

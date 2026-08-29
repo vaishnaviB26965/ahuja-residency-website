@@ -135,12 +135,17 @@ editorial review. Known defects include:
   owner still needs to verify the five-block layout, 217, 325, and 1,000 sq. yd. plot
   claims, the assertion that few independent houses remain, the full amenity list,
   and all five surrounding-place distances.
-- Kalhar Blues & Greens encoded four surroundings categories as place rows with empty
-  distances; the local snapshot now models them as four named groups without changing
-  their wording or entries. Its "within 7 km" school heading conflicts with the listed
-  18.6, 35, and 26 km distances. Verify that conflict along with the 500-acre and
-  15-minute claims, golf-course views, pool, gym, sports lounge, café, Japanese TV,
-  service commitments, and every nearby-place description.
+- Kalhaar Blues & Greens encoded four surroundings categories as place rows with
+  empty distances. Preview now uses the developer's official `Kalhaar` identity,
+  models the rows as four named groups, removes the false "within 7 km" qualifier
+  from the school heading, and retains the listed 18.6, 35, and 26 km distances for
+  explicit later verification. Its six Production hero originals use ordered
+  relationship crop points `50/50, 50/50, 0/50, 0/50, 0/50, 0/50`, so shared Media
+  metadata remains immutable. The public `maps.app.goo.gl` destination is preserved
+  as a validated external map link rather than treated as an iframe. Before
+  Production, verify rights and credits plus the nearly 500-acre and 15-minute
+  claims, golf-course views, pool, gym, sports lounge, café, Japanese TV, service
+  commitments, and every nearby-place description and distance.
 - The 2026-08-17 production recapture of 78@Gokuldham supplied seven surroundings
   descriptions that were blank in the earlier local snapshot. The English and Japanese
   pages agree on their 3–7 km distances. Verify those values along with the 7-acre,

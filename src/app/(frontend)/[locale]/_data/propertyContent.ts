@@ -17,6 +17,8 @@ export type PropertyType = "hotel" | "service-apartment";
 
 export type PropertyImage = {
   alt: string;
+  focalX?: number;
+  focalY?: number;
   url: string;
 };
 
@@ -53,6 +55,10 @@ export type PropertyFacts = {
   floorPlanImages: string[];
   galleryImageUrls?: string[];
   googleReviewsUrl: string;
+  heroImageFocalPoints?: Array<{
+    x: number;
+    y: number;
+  }>;
   heroImageUrls: string[];
   mapEmbedUrl: string;
   propertyType: PropertyType;
@@ -148,6 +154,13 @@ const properties: PropertyFacts[] = snapshot.properties.map((property) => {
         ),
     },
     propertyType: parsePropertyType(property.propertyType),
+    heroImageFocalPoints: parseHeroImageFocalPoints(
+      "heroImageFocalPoints" in property
+        ? property.heroImageFocalPoints
+        : undefined,
+      property.heroImageUrls.length,
+      property.slug,
+    ),
     relatedProperties: parseRelatedProperties(
       "relatedProperties" in property ? property.relatedProperties : undefined,
       property.slug,
@@ -331,6 +344,36 @@ function parseItemCount(value: unknown, field: string) {
   }
 
   return value;
+}
+
+function parseHeroImageFocalPoints(
+  value: unknown,
+  imageCount: number,
+  slug: string,
+) {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (!Array.isArray(value) || value.length !== imageCount) {
+    throw new Error(`${slug} hero focal points must match its hero images`);
+  }
+
+  return value.map((point, index) => {
+    if (
+      !isRecord(point) ||
+      typeof point.x !== "number" ||
+      typeof point.y !== "number" ||
+      point.x < 0 ||
+      point.x > 100 ||
+      point.y < 0 ||
+      point.y > 100
+    ) {
+      throw new Error(`${slug} hero focal point ${index + 1} is invalid`);
+    }
+
+    return { x: point.x, y: point.y };
+  });
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

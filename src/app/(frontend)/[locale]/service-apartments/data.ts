@@ -49,11 +49,4 @@ export const serviceApartments = [
     slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
     sortOrder: 18,
   },
-  {
-    city: "Ahmedabad",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/kalhaar_blues_greens_12.jpg",
-    slug: "kalhar-blues-greens-ahmedabad",
-    sortOrder: 20,
-  },
 ] as const satisfies readonly PropertyListingSource<ServiceApartmentCity>[];

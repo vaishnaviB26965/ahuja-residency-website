@@ -221,6 +221,60 @@ test("maps enquiry mode without inventing a booking provider", () => {
   assert.equal(result.property.actionMode, "enquiry");
 });
 
+test("preserves CMS media focal points when a Property has no relationship crop", () => {
+  const hero = {
+    ...media(11, "/api/media/file/positioned.webp", "Positioned hero"),
+    focalX: 0,
+    focalY: 50,
+  };
+  const result = mapCmsPropertyPageData(property({ heroImages: [hero] }));
+
+  assert.deepEqual(result.property.heroImages[0], {
+    alt: "Positioned hero",
+    focalX: 0,
+    focalY: 50,
+    url: "/api/media/file/positioned.webp",
+  });
+});
+
+test("prefers the Property relationship crop over shared Media focal metadata", () => {
+  const hero = {
+    ...media(12, "/api/media/file/shared-positioned.webp", "Shared hero"),
+    focalX: 75,
+    focalY: 25,
+  };
+  const result = mapCmsPropertyPageData(
+    property({
+      heroImageFocalPoints: [{ x: 0, y: 50 }],
+      heroImages: [hero],
+    }),
+  );
+
+  assert.deepEqual(result.property.heroImages[0], {
+    alt: "Shared hero",
+    focalX: 0,
+    focalY: 50,
+    url: "/api/media/file/shared-positioned.webp",
+  });
+});
+
+test("rejects a partial Property hero-crop contract", () => {
+  assert.throws(
+    () =>
+      mapCmsPropertyPageData(
+        property({
+          heroImageFocalPoints: [{ x: 0, y: 50 }],
+          heroImages: [
+            media(13, "/api/media/file/hero-one.webp", "Hero one"),
+            media(14, "/api/media/file/hero-two.webp", "Hero two"),
+          ],
+          slug: "partial-hero-crops",
+        }),
+      ),
+    /partial-hero-crops: hero crop positions must match its hero images/,
+  );
+});
+
 test("maps Noida's BookMyStay contract from Payload", () => {
   const result = mapCmsPropertyPageData(
     property({
@@ -3365,6 +3419,134 @@ test("maps DLF Primus's corrected visible content and enquiry contract from Payl
   assert.equal(listing.sortOrder, 9);
 });
 
+test("maps Kalhaar's six-image focal, map, and visible enquiry contracts from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/kalhaar_blues_greens_12.jpg",
+    "/api/media/file/kalhaar_blues_greens_10.jpg",
+    "/api/media/file/kalhaar_blues_greens_7.jpg",
+    "/api/media/file/kalhaar_blues_and_greens_5.jpg",
+    "/api/media/file/kalhaar_blues_and_greens_4.jpg",
+    "/api/media/file/kalhaar_blues_and_greens_3.jpg",
+  ];
+  const heroImages = heroUrls.map((url, index) =>
+    media(12800 + index, url, `Kalhaar hero ${index + 1}`),
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 12900,
+      name: "Ahmedabad",
+      slug: "ahmedabad",
+      updatedAt: now,
+    },
+    detailBlocks: Array.from({ length: 8 }, (_, index) =>
+      index === 0 || index === 2 || index === 5
+        ? { blockType: "heading", level: "3", text: `Heading ${index + 1}` }
+        : { blockType: "paragraph", text: `Paragraph ${index + 1}` },
+    ),
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: [amenity(13000, "kalhaar-featured-club-house")],
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(13100 + index, `kalhaar-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 5 }, (_, index) =>
+          amenity(13200 + index, `kalhaar-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImageFocalPoints: [
+      { x: 50, y: 50 },
+      { x: 50, y: 50 },
+      { x: 0, y: 50 },
+      { x: 0, y: 50 },
+      { x: 0, y: 50 },
+      { x: 0, y: 50 },
+    ],
+    heroImages,
+    listingImage: heroImages[0],
+    listingTitle: "Kalhaar Blues & Greens – Ahmedabad",
+    mapEmbedUrl: "https://maps.app.goo.gl/6E32H7MQPePkSWtc6",
+    nearbyGroups: [3, 1, 2, 1].map((count, groupIndex) => ({
+      heading: `Nearby ${groupIndex + 1}`,
+      places: Array.from({ length: count }, (_, index) => ({
+        distance: `${index + 1} km`,
+        name: `Place ${groupIndex + 1}.${index + 1}`,
+      })),
+    })),
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: heroImages[0],
+      title: "Kalhaar Blues & Greens",
+    },
+    slug: "kalhar-blues-greens-ahmedabad",
+    sortOrder: 20,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ focalX, focalY, url }) => ({
+      focalX,
+      focalY,
+      url,
+    })),
+    heroUrls.map((url, index) => ({
+      focalX: index < 2 ? 50 : 0,
+      focalY: 50,
+      url,
+    })),
+  );
+  assert.equal(result.property.heroImages[0].url, listing.image);
+  assert.equal(result.property.heroImages[0].url, result.property.seo.image);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Top Amenities", 1],
+      ["Safety & Infrastructure", 6],
+      ["Room Amenities", 5],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 8);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [3, 1, 2, 1],
+  );
+  assert.equal(
+    result.property.mapEmbedUrl,
+    "https://maps.app.goo.gl/6E32H7MQPePkSWtc6",
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.city, "Ahmedabad");
+  assert.equal(listing.slug, "kalhar-blues-greens-ahmedabad");
+  assert.equal(listing.sortOrder, 20);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -3666,7 +3848,7 @@ test("keeps CMS-owned Defence Colony and Vasant Vihar ordered before the remaini
   );
 });
 
-test("keeps CMS-owned Gokuldham, ONE49, Shanti, Anand and The Crest around the remaining snapshots", () => {
+test("keeps CMS-owned Gokuldham through Kalhaar, ONE49, Shanti, Anand and The Crest around the remaining snapshots", () => {
   const result = mergePropertyListings(
     [
       {
@@ -3676,13 +3858,6 @@ test("keeps CMS-owned Gokuldham, ONE49, Shanti, Anand and The Crest around the r
         sortOrder: 18,
         title: "Emaar",
       },
-      {
-        city: "Ahmedabad",
-        image: "kalhar.webp",
-        slug: "kalhar-blues-greens-ahmedabad",
-        sortOrder: 20,
-        title: "Kalhar",
-      },
     ],
     [
       {
@@ -3691,6 +3866,13 @@ test("keeps CMS-owned Gokuldham, ONE49, Shanti, Anand and The Crest around the r
         slug: "78gokuldham-ahmedabad",
         sortOrder: 19,
         title: "78@Gokuldham",
+      },
+      {
+        city: "Ahmedabad",
+        image: "kalhaar.webp",
+        slug: "kalhar-blues-greens-ahmedabad",
+        sortOrder: 20,
+        title: "Kalhaar",
       },
       {
         city: "Ahmedabad",
@@ -3723,6 +3905,7 @@ test("keeps CMS-owned Gokuldham, ONE49, Shanti, Anand and The Crest around the r
     ],
     [
       "78gokuldham-ahmedabad",
+      "kalhar-blues-greens-ahmedabad",
       "one49-ahmedabad",
       "shanti-niketan",
       "anand-niketan",

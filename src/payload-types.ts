@@ -378,6 +378,16 @@ export interface Property {
   homepageImage?: (number | null) | Media;
   heroImages: (number | Media)[];
   /**
+   * Optional per-slide crop positions. When used, add one row for every hero image in the same order.
+   */
+  heroImageFocalPoints?:
+    | {
+        x: number;
+        y: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Optional approved property gallery beyond the hero slideshow.
    */
   galleryImages?: (number | Media)[] | null;
@@ -430,7 +440,7 @@ export interface Property {
     longitude?: number | null;
   };
   /**
-   * Approved Google Maps embed URL.
+   * Approved Google Maps embed or destination URL.
    */
   mapEmbedUrl?: string | null;
   /**
@@ -784,6 +794,13 @@ export interface PropertiesSelect<T extends boolean = true> {
   listingImage?: T;
   homepageImage?: T;
   heroImages?: T;
+  heroImageFocalPoints?:
+    | T
+    | {
+        x?: T;
+        y?: T;
+        id?: T;
+      };
   galleryImages?: T;
   featureGroups?:
     | T

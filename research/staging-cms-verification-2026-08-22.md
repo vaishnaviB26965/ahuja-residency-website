@@ -2816,5 +2816,96 @@ media gate:
 This ledger is an approval and clean-master queue, not permission to weaken
 property-specific correctness. Preview import, publication, ownership cutover and
 source deletion remain disabled for each slug until its named exit criteria are
-satisfied. The restored 34-Property post-Emaar checkpoint is the recovery baseline
-for the next eligible write.
+satisfied. At that point, the restored 34-Property post-Emaar checkpoint was the
+recovery baseline for the next eligible write.
+
+## Kalhaar Blues & Greens Preview migration — 2026-08-29
+
+Kalhaar became eligible through bounded source correction and one small shared
+content contract. The official Navratna developer page establishes the `Kalhaar`
+spelling, Bopal–Sanand Road Ahmedabad location, nearly 500-acre/700-villa community
+and 18-hole golf course. The migrated route and slug stay unchanged. The false
+`within 7 km` qualifier was removed from the school group while the three published
+18.6, 35 and 26-kilometre values remain explicit Production-approval debt. The
+current public Google Maps short destination is retained as a validated external
+link, not weakened into an arbitrary iframe source.
+
+The corrected graph contains one Property, existing Ahmedabad, twelve existing
+Amenities in visible groups 1/6/5, six ordered hero originals, one listing/SEO
+original, eight detail blocks, surroundings groups 3/1/2/1 and enquiry-only action.
+It contains no rooms, gallery, floor plans, FAQs, Testimonials, reviews or related
+cards. The six hero crop positions are `50/50, 50/50, 0/50, 0/50, 0/50, 0/50`.
+Because the crop is a Property presentation decision, the new ordered
+`heroImageFocalPoints` rows override the reusable Media default without mutating
+shared Media metadata. The map validator accepts only approved HTTPS Google hosts;
+true embed URLs render in an iframe and `maps.app.goo.gl` destinations render as an
+accessible external link.
+
+The additive migration `20260829_084538_property_hero_focal_points` applied to the
+exact Preview database, increasing the migration count to eight. The corrected dry
+run reported one Property, one City, twelve Amenities and eighteen distinct Media
+with role counts twelve Amenity, six hero, one listing and one SEO relationship and
+no conflicts, deletes or publications. The first guarded apply created the six
+property Media and draft Property and reused all twelve icon Media, Amenities and
+Ahmedabad. Its verification exposed that Payload normalized Media-level focal zero
+to the default fifty. No Blob or database artifact was deleted: the six exact hosted
+files remained referenced, import version two moved crop ownership to the Property
+relationships, and the guarded rerun reconciled the draft. The immediate subsequent
+run reported all eighteen Media, twelve Amenities, City and Property unchanged, and
+all hosted Media deliveries passed. Publication promoted only the Property and left
+all thirteen versioned dependencies unchanged. Anonymous draft reads remained
+empty.
+
+The ownership cutover then added only `kalhar-blues-greens-ahmedabad` and physically
+removed exactly its generated facts, paired detail records, service-apartment
+listing row and paired listing copy. It never had a frontend booking record. The
+resulting seam is 35 CMS-owned and six snapshot Properties, still 41 exact and
+disjoint identities; the homepage featured identity and both indexed routes remain
+intact.
+
+The shared-contract gate passed 149 Node 24 tests, full source lint, strict
+TypeScript, the locale audit covering 151 messages and 7,283 content values across
+26 pairs and 74 localized files, the 140-identity route audit and a 285-page
+production build. The first build using the direct Preview database URL exhausted
+Supabase's direct-session client limit; the authoritative rerun used its intended
+pooled build URL and passed. Vercel CLI then rebuilt the exact prebuilt artifact,
+repeating the complete tests, audits, typecheck and 285-page build. The ordinary
+per-file upload hit Vercel's 5,000-file API limit without creating a deployment. The
+same verified output uploaded successfully as one supported `tgz` archive. Protected
+Preview deployment `dpl_9EkMketzi9WvGoWJRSnMhnRWYzxn` reached Ready at
+`https://ahuja-residences-website-dsabpgdp3-akshaypatelys-projects.vercel.app`; no
+Production flag, promotion or Production mutation occurred.
+
+Codex Browser verified English desktop and Japanese 390-by-844 detail pages: one
+localized H1, the exact six-image order and manual wrap, scene-specific alternatives,
+the four left-anchored crops without horizontal overflow, groups 1/6/5, eight detail
+blocks, surroundings 3/1/2/1, the exact map destination and disabled enquiry state.
+Both locale service-apartment roots, Ahmedabad archives, month searches and the
+homepage signature carousel contained Kalhaar once. Authenticated Vercel sitemap
+reads contained both canonical locations, and the hosted sweep produced no
+error-level or 5xx runtime logs.
+
+The deployed prebuilt output correctly retained its published prerender after the
+database was changed and was not accepted as lifecycle evidence. The focused
+no-fallback lifecycle instead used a fresh deployment-scoped local cache identity
+against the exact Preview database. While unpublished, both detail routes returned
+HTTP 404 and Kalhaar disappeared from both roots, both Ahmedabad archives, both
+month searches, both homepage carousels and the dynamic sitemap without restoring
+the deleted snapshot. Republish promoted only the Property, kept all thirteen
+dependencies unchanged and restored every consumer on the first fresh-cache read.
+
+The authoritative post-lifecycle state is eight migrations, 515 Media, seven
+Cities, 124 Amenities, 40 FAQs, 59 Testimonials, 35 Properties and one User. The
+fresh public-schema archive
+`preview-post-kalhaar-lifecycle-20260829.dump` is 921,350 bytes, mode `0600`, has
+SHA-256 `6d5f5eba4c5439ba3f64be3267dd59cf37d76102f490853dcd7ea022ebaded6c`
+and 904 PostgreSQL 17 catalog entries. A disposable loopback-only PostgreSQL 17
+restore reproduced the exact collection counts, Kalhaar published at sort order 20
+and all six focal rows in order, then removed only the temporary cluster.
+
+This completes Kalhaar for isolated Preview, not Production. Durable rights and
+credit remain required for its six property photos and icons. The acreage, travel
+time, offered-villa and service claims, amenities, every nearby value and enquiry
+delivery still need owner verification. PostgreSQL recovery still does not recreate
+Blob objects independently, so hosted Media replacement and deletion remain
+disabled.

@@ -23,6 +23,7 @@ const facts = {
   floorPlanImages: ["floor-plan.jpg"],
   galleryImageUrls: ["gallery.jpg"],
   googleReviewsUrl: "https://example.com/reviews",
+  heroImageFocalPoints: [{ x: 0, y: 50 }],
   heroImageUrls: ["hero.jpg"],
   mapEmbedUrl: "https://example.com/map",
   propertyType: "hotel",
@@ -108,7 +109,14 @@ test("assembles localized text and shared property facts", () => {
       { alt: "Localized gallery alt", url: "gallery.jpg" },
     ],
     googleReviewsUrl: "https://example.com/reviews",
-    heroImages: [{ alt: "Localized hero alt", url: "hero.jpg" }],
+    heroImages: [
+      {
+        alt: "Localized hero alt",
+        focalX: 0,
+        focalY: 50,
+        url: "hero.jpg",
+      },
+    ],
     mapEmbedUrl: "https://example.com/map",
     name: "Localized property",
     propertyType: "hotel",
@@ -292,9 +300,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 7);
+  assert.equal(factSlugs.length, 6);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 34);
+  assert.equal(cmsOwnedProperties.length, 35);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -432,6 +440,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       propertyType: "service-apartment",
       slug: "dlf-primus-gurgaon",
     },
+    {
+      propertyType: "service-apartment",
+      slug: "kalhar-blues-greens-ahmedabad",
+    },
   ]);
   assert.equal(allSlugs.length, 41);
   assert.equal(new Set(allSlugs).size, allSlugs.length);
@@ -444,9 +456,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     snapshot.properties.filter(
       ({ propertyType }) => propertyType === "service-apartment",
     ).length,
-    7,
+    6,
   );
-  assert.equal(serviceApartments.length, 7);
+  assert.equal(serviceApartments.length, 6);
   assert.equal(serviceApartments[0].slug, "central-park");
   assert.equal(serviceApartments[0].sortOrder, 2);
   assert.equal(hotels.length, 0);
@@ -495,6 +507,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.ok(!Object.hasOwn(propertyHomepageImages, "anand-niketan"));
   assert.ok(!Object.hasOwn(propertyHomepageImages, "emaar-digi-home"));
   assert.ok(!Object.hasOwn(propertyHomepageImages, "dlf-primus-gurgaon"));
+  assert.ok(
+    !Object.hasOwn(propertyHomepageImages, "kalhar-blues-greens-ahmedabad"),
+  );
 
   for (const [locale, properties] of Object.entries(localized)) {
     assert.deepEqual(
@@ -618,6 +633,12 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       !Object.hasOwn(
         listings.serviceApartments.listings,
         "dlf-primus-gurgaon",
+      ),
+    );
+    assert.ok(
+      !Object.hasOwn(
+        listings.serviceApartments.listings,
+        "kalhar-blues-greens-ahmedabad",
       ),
     );
     assert.ok(

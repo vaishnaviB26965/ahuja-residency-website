@@ -38,6 +38,7 @@ const allowedMediaHosts = new Set([
 const maximumMediaBytes = 30 * 1024 * 1024;
 const maximumPreparedMediaBytes = 250 * 1024 * 1024;
 const mediaPreflightConcurrency = 4;
+const propertyImportVersion = 2;
 
 type Id = number | string;
 type ImportableCollection = Extract<
@@ -437,6 +438,7 @@ function buildImportPlan(selectedSlugs: string[]): ImportPlan {
       listingCopy,
       localized,
       homepageImageUrl,
+      propertyImportVersion,
     });
 
     properties.push({
@@ -674,7 +676,6 @@ function finalizeMediaPlans(
             en: chooseMediaAlt(url, "en", informative, conflicts),
             ja: chooseMediaAlt(url, "ja", informative, conflicts),
           };
-
       return {
         alt,
         decorative,
@@ -1056,9 +1057,8 @@ async function preflightImport(
 
       const existing = existingMedia.get(media.url);
       if (existing && target === "preview") {
-        const hash = getMediaImportHash(media, prepared);
         const existingHash = getImportHash(existing);
-        if (!matchesImportHash(existingHash, hash)) {
+        if (!matchesImportHash(existingHash, getMediaImportHash(media, prepared))) {
           hostedMediaConflicts.push(media.url);
         }
       }
@@ -1124,7 +1124,7 @@ async function upsertMedia(
     recordId: plan.recordId,
   });
 
-  if (existing && getImportHash(existing) === hash) {
+  if (existing && matchesImportHash(getImportHash(existing), hash)) {
     counts.media.unchanged += 1;
     return getDocumentId(existing);
   }
@@ -1387,6 +1387,14 @@ async function verifyAppliedImport(
       ["floorPlans", property.localized.en.floorPlans.length],
       ["galleryImages", property.localized.en.galleryImages.length],
       ["heroImages", property.localized.en.heroImages.length],
+      [
+        "heroImageFocalPoints",
+        property.localized.en.heroImages.some(
+          ({ focalX, focalY }) => focalX !== undefined && focalY !== undefined,
+        )
+          ? property.localized.en.heroImages.length
+          : 0,
+      ],
       ["nearbyGroups", property.localized.en.surroundings.length],
       ["relatedProperties", property.localized.en.relatedProperties.length],
       ["rooms", property.localized.en.roomTypes.length],
@@ -1714,6 +1722,7 @@ function buildPropertyData(
   const featureGroupRows = getRows(existing, "featureGroups");
   const roomRows = getRows(existing, "rooms");
   const floorPlanRows = getRows(existing, "floorPlans");
+  const heroImageFocalPointRows = getRows(existing, "heroImageFocalPoints");
   const nearbyRows = getRows(existing, "nearbyGroups");
   const relatedPropertyRows = getRows(existing, "relatedProperties");
 
@@ -1793,6 +1802,19 @@ function buildPropertyData(
     heroImages: content.heroImages.map(({ url }) =>
       requireReference(references.media, url, "media"),
     ),
+    heroImageFocalPoints: content.heroImages.some(
+      ({ focalX, focalY }) => focalX !== undefined && focalY !== undefined,
+    )
+      ? content.heroImages.map((image, index) =>
+          withExistingId(
+            {
+              x: image.focalX ?? 50,
+              y: image.focalY ?? 50,
+            },
+            heroImageFocalPointRows[index],
+          ),
+        )
+      : [],
     ...(plan.homepageImageUrl
       ? {
           homepageImage: requireReference(

@@ -143,6 +143,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "dlf-primus-gurgaon",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "kalhar-blues-greens-ahmedabad",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(

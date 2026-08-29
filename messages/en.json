@@ -73,6 +73,7 @@
     "moreDetails": "More Details About Property",
     "locationMap": "Location Map",
     "mapTitle": "Map showing {propertyName}",
+    "viewOnGoogleMaps": "View {propertyName} on Google Maps",
     "surroundings": "Surroundings",
     "nearby": "Nearby",
     "relatedProperties": "Related Properties",

@@ -72,7 +72,16 @@ export function localizeProperty(
       content.heroImageAlts,
       property.slug,
       "hero images",
-      (url, alt) => ({ alt, url }),
+      (url, alt, index) => {
+        const focalPoint = property.heroImageFocalPoints?.[index];
+        return {
+          alt,
+          ...(focalPoint
+            ? { focalX: focalPoint.x, focalY: focalPoint.y }
+            : {}),
+          url,
+        };
+      },
     ),
     mapEmbedUrl: property.mapEmbedUrl,
     name: content.name,

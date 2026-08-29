@@ -14,6 +14,7 @@ import {
 } from "@/cms/access";
 import { importSourceField, validateSlug } from "@/cms/fields";
 import { getPreviewUrl } from "@/cms/preview-url";
+import { validateGoogleMapsUrl } from "@/cms/google-maps-url";
 import { protectCmsOwnedPropertyIdentity } from "@/collections/hooks/protectPropertyIdentity";
 import {
   revalidateDeletedProperty,
@@ -22,27 +23,7 @@ import {
 import type { Locale } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/public-urls.mjs";
 
-const validateGoogleUrl: TextFieldSingleValidation = (value) => {
-  if (value === undefined || value === null || value === "") {
-    return true;
-  }
-
-  if (typeof value !== "string") {
-    return "Enter a valid Google HTTPS URL.";
-  }
-
-  try {
-    const url = new URL(value);
-    return (
-      (url.protocol === "https:" &&
-        (url.hostname === "google.com" ||
-          url.hostname.endsWith(".google.com"))) ||
-      "Use an HTTPS URL on google.com."
-    );
-  } catch {
-    return "Enter a valid Google HTTPS URL.";
-  }
-};
+const validateGoogleUrl: TextFieldSingleValidation = validateGoogleMapsUrl;
 
 const validateBookingProvider: SelectFieldSingleValidation = (
   value,
@@ -321,6 +302,31 @@ export const Properties: CollectionConfig = {
               required: true,
             },
             {
+              name: "heroImageFocalPoints",
+              type: "array",
+              admin: {
+                description:
+                  "Optional per-slide crop positions. When used, add one row for every hero image in the same order.",
+              },
+              fields: [
+                {
+                  name: "x",
+                  type: "number",
+                  max: 100,
+                  min: 0,
+                  required: true,
+                },
+                {
+                  name: "y",
+                  type: "number",
+                  max: 100,
+                  min: 0,
+                  required: true,
+                },
+              ],
+              label: "Hero image crop positions",
+            },
+            {
               name: "galleryImages",
               type: "upload",
               admin: {
@@ -489,9 +495,10 @@ export const Properties: CollectionConfig = {
               name: "mapEmbedUrl",
               type: "text",
               admin: {
-                description: "Approved Google Maps embed URL.",
+                description:
+                  "Approved Google Maps embed or destination URL.",
               },
-              label: "Map embed URL",
+              label: "Map URL",
               validate: validateGoogleUrl,
             },
             {
