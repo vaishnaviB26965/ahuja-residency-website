@@ -95,7 +95,7 @@ content ownership, and booking-provider cooperation are confirmed.
   relationships approved for Preview. Hidden template galleries, related-card
   shells, resized derivatives, duplicate URLs and other stale source artifacts
   were deliberately omitted.
-  The authoritative Preview state is eight migrations, 596 Media, seven Cities,
+  The post-Property checkpoint was eight migrations, 596 Media, seven Cities,
   127 Amenities, 50 FAQs, 83 Testimonials, 41 Properties and one User. Protected
   Preview deployment `dpl_HAtqP28GJnDNURatBwhdwGdPJRi3` is Ready and passed
   English desktop, Japanese 390-pixel, aggregate, search, homepage, sitemap and
@@ -119,15 +119,27 @@ content ownership, and booking-provider cooperation are confirmed.
   recreate Blob objects. Rotate the retained staging credentials, replace the
   migration-only administrator with an approved owner, and prove independent
   Blob recovery before routine editor or Production use.
+- [x] Replace the Blog and News reconstruction snapshots with one localized Payload
+  Post collection. All 53 current Production Blog articles and nine News articles are
+  published in English and Japanese from Payload Preview; Blog archives and pagination,
+  News listing, article details, homepage latest Posts, related cards and the dynamic
+  sitemap now use the same publication source. Four current Production Blog routes that
+  post-dated the original 49-article snapshot are included in the 144-identity public
+  route manifest. The superseded 32,000-line Blog/News JSON snapshots and one-time
+  import/publication commands are deleted. The authoritative Preview state is nine
+  migrations, 658 Media, seven Cities, 127 Amenities, 50 FAQs, 83 Testimonials,
+  41 Properties, 62 Posts and one User. Protected Preview deployment, reversible
+  unpublish/republish proof, exact before/after counts and restore-tested archives are
+  recorded in `research/staging-cms-verification-2026-08-22.md`.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
-- [ ] Replace the reconstructed `/blogs/search-listing/` listings and location
-  options, currently derived from the hardcoded property arrays, with published
-  Property queries and an explicit default sort value. Preserve the public
+- [x] Replace the reconstructed `/blogs/search-listing/` listings and location
+  options with published Property queries and an explicit default sort value. The public
   `field[ap_locations]`, `field[ap_how-many-days]`, and `post_type` query contract
-  unless it receives an approved migration outcome. Replace the temporary
-  hotel-versus-serviced-apartment stay-length classification and Parklane exception
+  remains preserved.
+- [ ] Replace the temporary hotel-versus-serviced-apartment stay-length classification
+  and Parklane exception
   with approved structured eligibility or minimum-stay data before enabling booking.
 - [ ] Replace the hardcoded `homeStatistics` data in `HomeStatistics.tsx` with
   authoritative computed property, room, city, and founding-year data. Keep only
@@ -137,9 +149,8 @@ content ownership, and booking-provider cooperation are confirmed.
   with Homepage relationships, filtered Payload Property queries, and shared
   structured FAQ records. Extend the existing Property model instead of creating
   a separate card model.
-- [ ] Replace the hardcoded `hospitalityServices` data and the shared frontend Blog
-  snapshot used by the homepage and Blog routes with structured Service/Partner
-  relationships and latest or explicitly featured published Post queries.
+- [ ] Replace the hardcoded `hospitalityServices` data with structured Service/Partner
+  relationships. The homepage and Blog routes already use latest published Post queries.
 - [ ] Replace the hardcoded About page copy, statistics, offering cards, values,
   director biographies, team profiles, external profile links, and production media
   in `about-us/_components/` with approved Payload editorial content and Media
@@ -179,13 +190,13 @@ content ownership, and booking-provider cooperation are confirmed.
   noindex `/thank-you/` page only after a validated submission succeeds; never expose
   it as evidence that an unsubmitted enquiry was received.
 - [x] Publish complete English/Japanese parity for every retained local route. All
-  140 route identities now have strict no-fallback content, locale-aware metadata,
+  144 route identities now have strict no-fallback content, locale-aware metadata,
   same-page language switching, and the approved indexing policy. The release gate
   exposes unprefixed English and same-path `/ja/` URLs together. The generated
-  sitemap contains all 136 indexable routes in both languages; utility pages remain
+  sitemap remains publication-aware in both languages; utility pages remain
   `noindex`, Careers remains an explicit external handoff, and unknown paths return
   true 404 responses. JSON-LD comes from the same visible localized content for the
-  organization, FAQs, all 41 properties, 49 Blog posts, and 9 News posts without
+  organization, FAQs, all 41 properties, 53 Blog posts, and 9 News posts without
   unsupported prices, availability, offers, or ratings. The automatic prebuild
   audit keeps message, content, route, indexing, and metadata parity from drifting.
 - [ ] Complete the remaining production-URL cutover inventory. Refresh the live
@@ -217,10 +228,9 @@ content ownership, and booking-provider cooperation are confirmed.
   verification rule to every inconsistency corrected during reconstruction and
   translation: resolve the English source first, record the approved source and
   decision, and only then require the Japanese counterpart to state the same fact.
-- [ ] Replace the hardcoded hotel and serviced-apartment archive entries, city filter
-  options, and temporary production media URLs in `hotels/` and
-  `service-apartments/` with published Payload Property queries and Media
-  relationships. Preserve the nine canonical city archive URLs as views over the
+- [x] Replace the hardcoded hotel and serviced-apartment archive entries and city filter
+  options with published Payload Property queries and Media relationships. The nine
+  canonical city archive URLs remain views over the
   same structured property source; do not create empty city/type combinations.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
@@ -236,8 +246,8 @@ content ownership, and booking-provider cooperation are confirmed.
   booking-confirmation verification. Preview and local enquiry submission stays
   disabled until its privacy, validation, spam, analytics, retention and failure
   contracts are approved.
-- [ ] Replace the hardcoded Resources snapshots in `blogs/data.ts` and
-  `our-gallery/data.ts`, plus the audited paired FAQ, Gallery, Testimonial, and
+- [ ] Replace the remaining hardcoded Resources snapshots in `our-gallery/data.ts`,
+  plus the audited paired FAQ, Gallery, Testimonial, and
   Whistleblower Policy copy in `src/content/`, with the approved
   Payload Post, News, Gallery, FAQ, Testimonial, and standard page records. Obtain
   responsible legal and Japanese-language review of the paired Whistleblower Policy
@@ -246,14 +256,12 @@ content ownership, and booking-provider cooperation are confirmed.
   approved operating policies, and correct its legacy English copy errors before
   release. Keep these models structured and editor-readable; do not introduce a
   generic page builder.
-- [x] Capture the 49 production Blog posts as a safe structured frontend snapshot,
-  build all six archive pages and 49 local detail routes, and preserve the existing
-  Blog URL paths. Evidence and normalization boundaries are recorded in
-  `research/blogs-public-state-2026-08-04.md`.
-- [x] Capture the 9 production News posts as a safe structured frontend snapshot,
-  build their local detail routes, and verify every News URL and retained internal
-  article link has a local outcome. Evidence and normalization boundaries are
-  recorded in `research/news-public-state-2026-08-04.md`.
+- [x] Import all 53 current Production Blog posts into the localized Payload Post
+  collection, preserve six archive pages and every current Blog URL, and delete the
+  superseded frontend snapshot after protected Preview publication and lifecycle proof.
+- [x] Import all nine Production News posts into the same localized Post collection,
+  retain their local detail routes and links, and delete the superseded News snapshot
+  after the same protected Preview proof.
 - [ ] Import approved production media into Ahuja-owned storage and replace temporary
   `wp-content` asset URLs without changing the verified visual baseline. First
   inventory each remote asset by page and role, match generated thumbnails to their
@@ -306,9 +314,9 @@ content ownership, and booking-provider cooperation are confirmed.
      city/type archives, search listings, homepage property cards and machine-readable
      property output one Property at a time, deleting that Property's superseded
      frontend source in the same reviewed commit.
-  4. Prove the highest-frequency Blog workflow with one current Post, including
-     English/Japanese fields, media, SEO, preview, approval, and publish; then import
-     the remaining 48 Blog posts and 9 News posts.
+  4. Complete: the localized Blog/News workflow, Media, SEO, preview, publication,
+     no-fallback lifecycle and source cutover are proven for all 53 Blog posts and
+     nine News posts.
   5. Import the remaining Gallery, FAQ,
      Testimonial, Service, Event, and standard-page content required at launch.
   6. Move homepage and sitewide settings last, once their relationships point only

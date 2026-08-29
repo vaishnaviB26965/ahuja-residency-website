@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
+import { readPublicPostSlugs } from "@/i18n/public-post-routes";
 import {
   localizedAbsoluteUrl,
   siteName,
@@ -12,13 +13,8 @@ import {
 } from "@/i18n/public-urls.mjs";
 import { StructuredData } from "../../_components/StructuredData";
 import { PostContent } from "../_components/PostContent";
-import {
-  blogArticleSlugs,
-  getBlogArticle,
-  getBlogListingPosts,
-} from "../data";
+import { getBlogListingPosts, getPost } from "../data";
 import { NewsPostDetail } from "../news/_components/NewsPostDetail";
-import { getNewsPost, newsPostSlugs } from "../news/data";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -110,16 +106,13 @@ function getArticleStructuredData({
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return [
-    ...blogArticleSlugs,
-    ...newsPostSlugs,
-  ].map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  return (await readPublicPostSlugs()).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const post = getBlogArticle(locale, slug) ?? getNewsPost(locale, slug);
+  const post = await getPost(locale, slug);
   if (!post) return {};
   const t = await getTranslations({ locale, namespace: "blog" });
 
@@ -140,9 +133,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PostPage({ params }: Props) {
   const { locale, slug } = await params;
-  const newsPost = getNewsPost(locale, slug);
+  const post = await getPost(locale, slug);
 
-  if (newsPost) {
+  if (post?.postType === "news") {
     const navigationT = await getTranslations({
       locale,
       namespace: "navigation",
@@ -155,29 +148,28 @@ export default async function PostPage({ params }: Props) {
             articleType: "NewsArticle",
             categoryLabel: navigationT("news"),
             categoryPath: "/blogs/news/",
-            date: newsPost.date,
-            description: newsPost.seoDescription || newsPost.excerpt,
+            date: post.date,
+            description: post.seoDescription || post.excerpt,
             homeLabel: navigationT("home"),
-            image: newsPost.image,
+            image: post.image,
             locale,
             slug,
-            title: newsPost.title,
+            title: post.title,
           })}
         />
-        <NewsPostDetail locale={locale} post={newsPost} />
+        <NewsPostDetail locale={locale} post={post} />
       </>
     );
   }
 
-  const post = getBlogArticle(locale, slug);
-  if (!post) notFound();
+  if (!post || post.postType !== "blog") notFound();
 
   const [navigationT, t] = await Promise.all([
     getTranslations({ locale, namespace: "navigation" }),
     getTranslations({ locale, namespace: "blog" }),
   ]);
 
-  const blogListings = getBlogListingPosts(locale);
+  const blogListings = await getBlogListingPosts(locale);
   const postIndex = blogListings.findIndex(
     (candidate) => candidate.slug === post.slug,
   );

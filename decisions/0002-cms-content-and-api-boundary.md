@@ -13,8 +13,10 @@ and TypeScript snapshots. Payload contained Users and a minimal Properties colle
 localized name, invariant slug and property type, localized city, and localized
 summary. Production and staging contained no Property records.
 
-The launch scope includes 41 properties, 49 Blog posts, 9 News posts, 24 standard
-pages, shared FAQs and testimonials, gallery media, services, dining and event
+The accepted launch scope included 41 properties, 49 Blog posts, 9 News posts and 24
+standard pages. Current Production later grew to 53 Blog posts; the same Post model
+now owns all 53 without changing this boundary. The remaining scope includes shared
+FAQs and testimonials, gallery media, services, dining and event
 venues, site settings, English and Japanese content, draft preview, and controlled
 publishing. The WordPress schema mixes presentation, taxonomies, duplicated location
 values, plugin internals, and business data; copying it directly would preserve the
@@ -58,7 +60,7 @@ one large migration.
 | Cities | Collection | Nine reusable city identities with invariant slug, localized display name and archive SEO. Replaces duplicated category/location taxonomies. |
 | Amenities | Collection | Reusable localized label, invariant icon key and a small category enum. Properties select amenities instead of repeating labels and icons. |
 | Properties | Collection | The independently published hotel or serviced-apartment record described below. Rooms, floor plans, nearby places and booking configuration remain embedded because they belong to one property. |
-| Posts | Collection | Blog and News in one collection, distinguished by an invariant `kind`. Owns localized title, excerpt, body and SEO plus publish date, image and tags. |
+| Posts | Collection | Blog and News in one collection, distinguished by an invariant `postType`. Owns localized title, excerpt, body and SEO plus publish date, image and tags. |
 | FAQs | Collection | Reusable localized question and answer records selected by properties, the homepage and the FAQ page. |
 | Testimonials | Collection | Reusable approved quote, attribution and source evidence selected by properties or pages. A rating is stored only when its source and use are approved. |
 | Services | Collection | Reusable service identity and editorial content used by service pages and homepage cards. |

@@ -410,7 +410,6 @@ const invariantContentPathPatterns = new Map([
       /^<root>\.directories\.serviceApartments\.items\[\d+\]\.contactName$/,
     ],
   ],
-  ["news-posts", [/^<root>\.posts\[\d+\]\.author$/]],
   [
     "hospitality-services",
     [/^<root>\.contacts\.[^.]+\.name$/],

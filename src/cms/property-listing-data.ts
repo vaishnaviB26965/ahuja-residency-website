@@ -1,15 +1,13 @@
-import type { PropertyListing } from "@/content/property-listings";
+import type { PropertyListing } from "../content/property-listings/index.ts";
 import type {
   PropertyType,
   RelatedPropertyIdentity,
-} from "@/app/(frontend)/[locale]/_data/propertyContent";
-import type { Property } from "@/payload-types";
+} from "../app/(frontend)/[locale]/_data/propertyContent.ts";
+import type { Property } from "../payload-types.ts";
 
 import { getPropertyCityFromSlug } from "../content/property-cities.ts";
-import {
-  mapCmsImage,
-  requireCmsRelationship,
-} from "./property-page-data.ts";
+import { mapCmsMedia } from "./media-data.ts";
+import { requireCmsRelationship } from "./property-page-data.ts";
 
 export type OrderedPropertyListing = PropertyListing & {
   sortOrder: number;
@@ -42,13 +40,13 @@ export function mapCmsPropertyListing(
     city: getPropertyCityFromSlug(city.slug),
     ...(document.homepageImage
       ? {
-          homepageImage: mapCmsImage(
+          homepageImage: mapCmsMedia(
             document.homepageImage,
             "Homepage image",
           ).url,
         }
       : {}),
-    image: mapCmsImage(document.listingImage, "Listing image").url,
+    image: mapCmsMedia(document.listingImage, "Listing image").url,
     slug: document.slug,
     sortOrder: document.sortOrder,
     title: document.listingTitle?.trim() || document.name,

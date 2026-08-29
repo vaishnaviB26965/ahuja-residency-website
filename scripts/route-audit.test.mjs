@@ -3,6 +3,10 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import nextConfig from "../next.config.ts";
+import {
+  getPostSlugFromPath,
+  getUnpublishedPostPaths,
+} from "../src/cms/post-routes.ts";
 import { getPropertyIdentityFromPath } from "../src/cms/property-routes.ts";
 import {
   canonicalPublicPath,
@@ -173,6 +177,40 @@ test("retains all 41 reviewed Property route identities", () => {
   );
 });
 
+test("recognizes retained Post detail routes without treating indexes as Posts", () => {
+  assert.equal(getPostSlugFromPath("/blogs/example-post/"), "example-post");
+  assert.equal(getPostSlugFromPath("/blogs/news/"), undefined);
+  assert.equal(getPostSlugFromPath("/blogs/search-listing/"), undefined);
+  assert.equal(getPostSlugFromPath("/blogs/page/2/"), undefined);
+  assert.deepEqual(
+    getUnpublishedPostPaths(
+      [
+        { path: "/blogs/published-post/" },
+        { path: "/blogs/draft-post/" },
+        { path: "/blogs/news/" },
+      ],
+      [{ slug: "published-post" }],
+    ),
+    ["/blogs/draft-post/"],
+  );
+});
+
+test("retains all 62 reviewed Post detail routes", () => {
+  const routes = parsePublicRouteManifest(
+    readFileSync(
+      new URL("../src/i18n/public-routes.txt", import.meta.url),
+      "utf8",
+    ),
+  );
+
+  assert.equal(
+    routes.filter(({ path, policy }) =>
+      policy === "index" && getPostSlugFromPath(path),
+    ).length,
+    62,
+  );
+});
+
 test("serves the publication-aware sitemap at request time", () => {
   const source = readFileSync(
     new URL("../src/app/sitemap.ts", import.meta.url),
@@ -182,4 +220,6 @@ test("serves the publication-aware sitemap at request time", () => {
   assert.match(source, /export const dynamic = "force-dynamic";/);
   assert.match(source, /queryPublishedProperties/);
   assert.match(source, /getUnpublishedPropertyPaths/);
+  assert.match(source, /queryPublishedPostSlugs/);
+  assert.match(source, /getUnpublishedPostPaths/);
 });

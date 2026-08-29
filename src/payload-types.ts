@@ -74,6 +74,7 @@ export interface Config {
     faqs: Faq;
     testimonials: Testimonial;
     properties: Property;
+    posts: Post;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,6 +89,7 @@ export interface Config {
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     properties: PropertiesSelect<false> | PropertiesSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -500,6 +502,107 @@ export interface Property {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  /**
+   * Lowercase URL text using letters, numbers, and hyphens only.
+   */
+  slug: string;
+  postType: 'blog' | 'news';
+  publishedAt: string;
+  /**
+   * Shown on News cards and News detail pages.
+   */
+  author?: string | null;
+  excerpt: string;
+  featuredImage: number | Media;
+  content: (
+    | {
+        content: {
+          text: string;
+          bold?: boolean | null;
+          italic?: boolean | null;
+          href?: string | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'paragraph';
+      }
+    | {
+        level: '2' | '3';
+        content: {
+          text: string;
+          bold?: boolean | null;
+          italic?: boolean | null;
+          href?: string | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'heading';
+      }
+    | {
+        ordered?: boolean | null;
+        items: {
+          content: {
+            text: string;
+            bold?: boolean | null;
+            italic?: boolean | null;
+            href?: string | null;
+            id?: string | null;
+          }[];
+          id?: string | null;
+        }[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'list';
+      }
+    | {
+        rows: {
+          cells: {
+            content: {
+              text: string;
+              bold?: boolean | null;
+              italic?: boolean | null;
+              href?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+          }[];
+          id?: string | null;
+        }[];
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'table';
+      }
+  )[];
+  tags?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  seo: {
+    title: string;
+    description: string;
+  };
+  importSource?: {
+    system?: string | null;
+    recordId?: string | null;
+    url?: string | null;
+    hash?: string | null;
+    importedAt?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -549,6 +652,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'properties';
         value: number | Property;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -878,6 +985,124 @@ export interface PropertiesSelect<T extends boolean = true> {
         title?: T;
         description?: T;
         image?: T;
+      };
+  importSource?:
+    | T
+    | {
+        system?: T;
+        recordId?: T;
+        url?: T;
+        hash?: T;
+        importedAt?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  postType?: T;
+  publishedAt?: T;
+  author?: T;
+  excerpt?: T;
+  featuredImage?: T;
+  content?:
+    | T
+    | {
+        paragraph?:
+          | T
+          | {
+              content?:
+                | T
+                | {
+                    text?: T;
+                    bold?: T;
+                    italic?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        heading?:
+          | T
+          | {
+              level?: T;
+              content?:
+                | T
+                | {
+                    text?: T;
+                    bold?: T;
+                    italic?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        list?:
+          | T
+          | {
+              ordered?: T;
+              items?:
+                | T
+                | {
+                    content?:
+                      | T
+                      | {
+                          text?: T;
+                          bold?: T;
+                          italic?: T;
+                          href?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        table?:
+          | T
+          | {
+              rows?:
+                | T
+                | {
+                    cells?:
+                      | T
+                      | {
+                          content?:
+                            | T
+                            | {
+                                text?: T;
+                                bold?: T;
+                                italic?: T;
+                                href?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  tags?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
       };
   importSource?:
     | T

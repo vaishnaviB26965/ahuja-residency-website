@@ -1,23 +1,10 @@
-import {
-  getNewsPost as getLocalizedNewsPost,
-  getNewsPosts as getLocalizedNewsPosts,
-  type NewsPostContent,
-} from "@/content/news-posts";
-import type { PostBlock } from "@/content/post-content";
+import type { PublicPost } from "@/cms/post-data";
+import { queryPublishedPosts } from "@/cms/queries/posts";
 import type { Locale } from "@/i18n/locales";
+import { readPublicPostSlugs } from "@/i18n/public-post-routes";
 
-export type NewsPost = Omit<NewsPostContent, "blocks"> & {
-  blocks: PostBlock[];
-};
+export type NewsPost = PublicPost;
 
-export const newsPostSlugs = getLocalizedNewsPosts("en").map(
-  (post) => post.slug,
-);
-
-export function getNewsPosts(locale: Locale) {
-  return getLocalizedNewsPosts(locale) as readonly NewsPost[];
-}
-
-export function getNewsPost(locale: Locale, slug: string) {
-  return getLocalizedNewsPost(locale, slug) as NewsPost | undefined;
+export async function getNewsPosts(locale: Locale) {
+  return queryPublishedPosts(locale, "news", await readPublicPostSlugs());
 }

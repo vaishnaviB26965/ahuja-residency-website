@@ -1,17 +1,16 @@
-import type { BookingConfig } from "@/app/(frontend)/[locale]/_data/booking";
+import type { BookingConfig } from "../app/(frontend)/[locale]/_data/booking.ts";
 import type {
   PropertyContent,
   PropertyDetailBlock,
-  PropertyImage,
-} from "@/app/(frontend)/[locale]/_data/propertyContent";
+} from "../app/(frontend)/[locale]/_data/propertyContent.ts";
 import type {
   Amenity,
   City,
   Faq,
-  Media,
   Property,
   Testimonial,
-} from "@/payload-types";
+} from "../payload-types.ts";
+import { mapCmsMedia } from "./media-data.ts";
 
 export type PropertyPageData = {
   booking: BookingConfig | null;
@@ -53,7 +52,7 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
             icon:
               populated.icon === null || populated.icon === undefined
                 ? ""
-                : mapCmsImage(populated.icon, `${populated.name} icon`).url,
+                : mapCmsMedia(populated.icon, `${populated.name} icon`).url,
             label: populated.name,
           };
         }),
@@ -61,15 +60,15 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
       })),
       floorPlans: (document.floorPlans ?? []).map((floorPlan, index) => ({
         description: floorPlan.description,
-        image: mapCmsImage(floorPlan.image, `Floor plan ${index + 1}`).url,
+        image: mapCmsMedia(floorPlan.image, `Floor plan ${index + 1}`).url,
         name: floorPlan.name,
       })),
       googleReviewsUrl: document.googleReviewsUrl ?? "",
       galleryImages: (document.galleryImages ?? []).map((image, index) =>
-        mapCmsImage(image, `Gallery image ${index + 1}`),
+        mapCmsMedia(image, `Gallery image ${index + 1}`),
       ),
       heroImages: document.heroImages.map((image, index) => {
-        const mapped = mapCmsImage(image, `Hero image ${index + 1}`);
+        const mapped = mapCmsMedia(image, `Hero image ${index + 1}`);
         const focalPoint = heroImageFocalPoints[index];
         return focalPoint
           ? { ...mapped, focalX: focalPoint.x, focalY: focalPoint.y }
@@ -85,13 +84,13 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
         description: room.description,
         features: (room.features ?? []).map(({ label }) => label),
         images: room.images.map((image, imageIndex) =>
-          mapCmsImage(image, `Room ${roomIndex + 1} image ${imageIndex + 1}`),
+          mapCmsMedia(image, `Room ${roomIndex + 1} image ${imageIndex + 1}`),
         ),
         name: room.name,
       })),
       seo: {
         description: document.seo.description,
-        image: mapCmsImage(document.seo.image, "SEO image").url,
+        image: mapCmsMedia(document.seo.image, "SEO image").url,
         title: document.seo.title,
       },
       slug: document.slug,
@@ -167,27 +166,8 @@ function mapDetailBlock(
   };
 }
 
-export function mapCmsImage(
-  value: number | Media,
-  label: string,
-): PropertyImage {
-  const media = requireCmsRelationship(value, label);
-  const url = media.url?.trim();
-  if (!url) {
-    throw new Error(`${label} is missing its public URL`);
-  }
-
-  return {
-    alt: media.decorative ? "" : (media.alt?.trim() ?? ""),
-    ...(typeof media.focalX === "number" && typeof media.focalY === "number"
-      ? { focalX: media.focalX, focalY: media.focalY }
-      : {}),
-    url,
-  };
-}
-
 export function requireCmsRelationship<
-  T extends Amenity | City | Faq | Media | Testimonial,
+  T extends Amenity | City | Faq | Testimonial,
 >(
   value: number | T,
   label: string,

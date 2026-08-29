@@ -3104,3 +3104,70 @@ database archive. This closes the temporary Property migration infrastructure. O
 Production gates remain the recorded rights, credit, factual and Japanese editorial
 approvals, operational enquiry delivery, credential rotation and Blob-independent
 recovery.
+
+## Blog and News CMS migration — 2026-08-30
+
+A fresh current-Production inventory found 53 Blog articles and nine News articles.
+The prior frontend snapshot contained 49 Blog articles, so the import added the four
+current routes `luxury-living-defined-explore-premier-apartment-rentals-ahmedabad`,
+`independence-day-staycations-book-the-best-hotels-in-gurgaon`,
+`intimate-exclusive-discover-boutique-banquet-halls-in-gurgaon` and
+`built-for-long-stays-best-serviced-apartments-in-delhi`. Production exposes those
+four Japanese routes with English-only content; the Payload records intentionally use
+the reviewed Japanese reconstruction instead. The checked public-route manifest now
+owns all 62 Post identities and 144 total route identities.
+
+Migration `20260829_195616_add_posts` adds one localized, versioned Post collection
+for Blog and News. Editors manage localized title, excerpt, body blocks, metadata,
+image and tags, together with publication date, type and News author. Persisted slug
+and type changes require an approved URL migration, destructive rollback refuses to
+drop any Post or version, anonymous draft reads are empty, and Post or shared-Media
+publication changes revalidate every localized detail, archive, homepage and sitemap
+consumer. Published Payload is the sole source for Blog pagination, News listing,
+article details, homepage latest Posts, related cards and sitemap visibility.
+
+The pre-write public-schema archive
+`preview-pre-posts-20260830.dump` is 998,725 bytes, mode `0600`, has SHA-256
+`d56027f8aa32c1f6e2593a9ca2925263df1de151fbaedae667e0459d1aa2fbd5` and 919
+nonblank PostgreSQL 17 catalog lines. Its disposable loopback-only restore reproduced
+the eight-migration Property checkpoint: 596 Media, seven Cities, 127 Amenities, 50
+FAQs, 83 Testimonials, 41 Properties and one User. The guarded Preview import created
+62 Media and 62 draft Posts with zero conflicts, verified all 62 public Blob deliveries
+and exposed zero anonymous Posts. Its immediate rerun created or updated nothing and
+reused all 62 Media and Posts.
+
+Dependency-free publication promoted all 62 Posts in both locales. The authoritative
+post-lifecycle state is nine migrations, 658 Media, seven Cities, 127 Amenities, 50
+FAQs, 83 Testimonials, 41 Properties, 62 Posts and one User; the published type split
+is exactly 53 Blog and nine News. Final archive
+`preview-post-blog-news-lifecycle-20260830.dump` is 2,148,438 bytes, mode `0600`, has
+SHA-256 `804ba9edaf06c49f2bcbdb5ca1516b94c2651ba788bdf4d0e7cddbcc12f93bf5`
+and 1,269 nonblank PostgreSQL 17 catalog lines. A clean isolated restore reproduced
+the exact collection and type counts. A preceding zero-byte dump attempt was rejected
+and overwritten; it is not a checkpoint.
+
+Protected Preview deployment `dpl_CBokTT184hw6dSccpAJa7mRupkvG` reached Ready at
+`https://ahuja-residences-website-nnkbuti6t-akshaypatelys-projects.vercel.app`; no
+Production flag, promotion or Production mutation occurred. Codex Browser verified
+the English Blog listing, a new English article, its Japanese 390-by-844 counterpart,
+News listing and detail, Blog page six and the homepage. The pages had one localized
+H1, correct canonicals and alternates, Blob images, BlogPosting or NewsArticle JSON-LD,
+zero broken images, no horizontal overflow and no browser errors. Authenticated reads
+confirmed the four new paths, older paths and dynamic sitemap; runtime and HTTP-500
+log scans were empty.
+
+The no-fallback lifecycle unpublished only the new Ahmedabad Blog article and deployed
+fresh cache identities. Both localized details returned HTTP 404; Blog listing,
+homepage and sitemap omitted only that article while retaining the next card. Republish
+restored both details and every consumer on the original final deployment. The complete
+cleaned-tree gate passed 132 Node 24 tests, lint, strict TypeScript, the 151-message/
+1,456-value locale audit across 23 content pairs and 74 localized files, the 144-route
+audit and a 293-page Turbopack production build against the restored Preview dataset.
+
+After hosted proof, the 32,000-line Blog/News JSON snapshots and one-time import and
+publication commands were deleted. No temporary export, Vercel build artifact or
+duplicate media source remains in the repository. Production release still requires
+durable rights and credit approval for the 62 Post images, factual and Japanese
+editorial approval for the retained articles, and final author/SEO approval. Database
+recovery still does not recreate Blob objects independently, so Blob replacement and
+deletion remain protected until that recovery contract is proven.

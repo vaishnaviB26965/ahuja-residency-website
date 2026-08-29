@@ -91,19 +91,14 @@ requirements are recorded in
 [`research/public-site/booking-redirects-2026-08-21.md`](research/public-site/booking-redirects-2026-08-21.md)
 and [`ROADMAP.md`](ROADMAP.md).
 
-The News listing and its nine retained articles share one paired
-`src/content/news-posts/` source. Titles, excerpts, article bodies, metadata, image
-alt text, share labels, related-post controls, and dates are locale-aware; slugs,
-timestamps, author identifiers, media, and links are audited invariants. Internal
-article links preserve the active locale.
-
-The Blog homepage cards, listing, and all six pagination views share one paired
-`src/content/blog-previews/` list. A preview is a post identity, title, and excerpt;
-page numbers are derived views rather than stored content. All 49 Blog article bodies
-live in exact-shape English and Japanese `src/content/blog-articles/` lists, while
-`src/content/blog-posts.json` holds only the shared slug, date, and image. A missing
-article in either language returns 404; the Blog loader has no cross-language or
-reconstruction-snapshot fallback.
+Payload is the sole content and publication source for the 53 retained Blog articles
+and nine News articles. Editors manage localized titles, excerpts, bodies, metadata,
+images, tags, dates, types and News authors in one Post collection; the homepage,
+Blog pagination, News listing, article details, related cards and sitemap all read the
+same published records. The checked-in public-route manifest retains the reviewed
+article URL inventory, while unpublishing removes a Post from every guest consumer
+without a reconstruction fallback. Paired `blog-page` and `news-page` content owns
+only the static listing-page titles and metadata.
 
 Files, components, types, and message groups use plain guest-facing terms such as
 `PropertyListings` and `PropertyCityFilter`. Avoid CMS and SEO jargon such as

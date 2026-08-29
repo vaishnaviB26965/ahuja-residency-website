@@ -2,6 +2,7 @@ import { glob, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { getPostSlugFromPath } from "../src/cms/post-routes.ts";
 import { getPropertyIdentityFromPath } from "../src/cms/property-routes.ts";
 import {
   hotelCities,
@@ -193,10 +194,6 @@ export function formatManifest(routes) {
   return `${lines.join("\n")}\n`;
 }
 
-async function readJson(path) {
-  return JSON.parse(await readFile(path, "utf8"));
-}
-
 async function discoverRoutePatterns() {
   const pageFiles = [];
   for await (const pageFile of glob("**/page.tsx", { cwd: frontendRoot })) {
@@ -207,38 +204,27 @@ async function discoverRoutePatterns() {
 }
 
 async function concreteRoutes() {
-  const [patterns, retainedManifest, blogPreviews, newsContent, pagination] =
-    await Promise.all([
-      discoverRoutePatterns(),
-      readFile(manifestPath, "utf8"),
-      readJson(
-        resolve(
-          "src/content/blog-previews/en.json",
-        ),
-      ),
-      readJson(
-        resolve(
-          "src/content/news-posts/en.json",
-        ),
-      ),
-      import(
-        pathToFileURL(
-          resolve("src/app/(frontend)/[locale]/blogs/pagination.ts"),
-        ).href
-      ),
-    ]);
+  const [patterns, retainedManifest] = await Promise.all([
+    discoverRoutePatterns(),
+    readFile(manifestPath, "utf8"),
+  ]);
 
-  const properties = parsePublicRouteManifest(retainedManifest).flatMap(
+  const retainedRoutes = parsePublicRouteManifest(retainedManifest);
+  const properties = retainedRoutes.flatMap(
     ({ path, policy }) => {
       const property =
         policy === "index" ? getPropertyIdentityFromPath(path) : undefined;
       return property ? [property] : [];
     },
   );
-  const newsPosts = newsContent.posts;
-  if (!Array.isArray(properties) || !Array.isArray(blogPreviews) || !Array.isArray(newsPosts)) {
-    throw new Error("A route content source is not an array");
-  }
+  const postPaths = retainedRoutes.flatMap(({ path, policy }) =>
+    policy === "index" && getPostSlugFromPath(path) ? [path] : [],
+  );
+  const paginationPaths = retainedRoutes.flatMap(({ path, policy }) =>
+    policy === "index" && /^\/blogs\/page\/[2-9][0-9]*\/$/.test(path)
+      ? [path]
+      : [],
+  );
 
   const expansions = new Map([
     [
@@ -265,17 +251,11 @@ async function concreteRoutes() {
     ],
     [
       "/blogs/[slug]/",
-      [...blogPreviews, ...newsPosts].map(({ slug }) => `/blogs/${slug}/`),
+      postPaths,
     ],
     [
       "/blogs/page/[page]/",
-      Array.from(
-        {
-          length:
-            Math.ceil(blogPreviews.length / pagination.BLOG_POSTS_PER_PAGE) - 1,
-        },
-        (_, index) => `/blogs/page/${index + 2}/`,
-      ),
+      paginationPaths,
     ],
   ]);
 

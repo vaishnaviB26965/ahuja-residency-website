@@ -39,7 +39,7 @@ export async function BlogListings({
   locale: Locale;
   page: number;
 }) {
-  const posts = getBlogPage(page, locale);
+  const posts = await getBlogPage(page, locale);
   const t = await getTranslations({ locale, namespace: "blog" });
 
   return (

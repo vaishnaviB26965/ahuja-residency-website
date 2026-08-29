@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { getNewsContent } from "@/content/news-posts";
+import { getNewsPageContent } from "@/content/news-page";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
@@ -19,15 +19,15 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getNewsContent(locale).page.metadata,
+    metadata: getNewsPageContent(locale).metadata,
     path: "/blogs/news/",
   });
 }
 
 export default async function NewsPage({ params }: NewsPageProps) {
   const { locale } = await params;
-  const content = getNewsContent(locale);
-  const posts = getNewsPosts(locale);
+  const content = getNewsPageContent(locale);
+  const posts = await getNewsPosts(locale);
   const t = await getTranslations({ locale, namespace: "news" });
 
   return (
@@ -35,7 +35,7 @@ export default async function NewsPage({ params }: NewsPageProps) {
       <PageHero
         heightClassName="h-[306px] nav:h-[323px]"
         image="https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-3.6-scaled.webp"
-        title={content.page.title}
+        title={content.title}
       />
       <section
         aria-label={t("listingLabel")}

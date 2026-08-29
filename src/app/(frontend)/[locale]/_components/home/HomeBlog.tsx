@@ -6,14 +6,14 @@ import { getBlogPage } from "../../blogs/data";
 import { primaryLinkClassName } from "../linkStyles";
 import { SectionHeading } from "../SectionHeading";
 
-export function HomeBlog({
+export async function HomeBlog({
   content,
   locale,
 }: {
   content: HomeContent["blog"];
   locale: Locale;
 }) {
-  const latestBlogPosts = getBlogPage(1, locale).slice(0, 3);
+  const latestBlogPosts = (await getBlogPage(1, locale)).slice(0, 3);
 
   return (
     <section

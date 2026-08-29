@@ -17,7 +17,7 @@ export async function NewsPostDetail({
   const dateFormatter = new Intl.DateTimeFormat(locale, {
     dateStyle: "long",
   });
-  const relatedPosts = [...getNewsPosts(locale)]
+  const relatedPosts = [...(await getNewsPosts(locale))]
     .reverse()
     .filter((candidate) => candidate.slug !== post.slug)
     .slice(0, 3)
