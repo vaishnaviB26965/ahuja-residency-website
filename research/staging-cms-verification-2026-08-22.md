@@ -2616,3 +2616,53 @@ Primus, Belgravia, Emaar MGF The Villas and Kalhar/Kalhaar blockers also remain.
 the migrated batch, Production approval is still separate for media rights and
 credits, cross-property photo applicability, rendering disclosure, factual and
 nearby claims, Japanese editorial reconstruction and enquiry delivery.
+
+## Remaining snapshot Property decision ledger — 2026-08-29
+
+After the ONE49, Shanti and Crest cutovers, the frontend snapshot contains exactly
+ten service apartments and no Hotels. Read-only Production, source and dependency
+preflight has reached a real approval boundary for every one; none is eligible for a
+Preview write under the current property-specific correctness and media gates.
+
+- `central-park`: Production visibly renders three Square Yards-watermarked floor
+  plans. Its source must retain the visible section for parity, so migration needs
+  clean licensed replacements or an explicit decision to omit the section.
+- `dlf-park-place`: all seven visible floor-plan documents are misattributed; their
+  pixels identify Park Heights, Park Towers or The Belaire and carry third-party
+  branding. Correct Park Place masters or explicit removal approval are required.
+- `dlf-belaire-sector-54-gurugram`: all seven visible floor plans have large
+  PropTiger watermarks and DLF branding. Clean masters or explicit redistribution
+  approval are required; silently dropping the visible section is not parity.
+- `emaar-digi-home`: Production has eighteen ordered hero images while the source
+  has one, and all twelve visible Testimonials are generic hotel or cross-Property
+  reviews without Emaar-specific provenance. Exact hero reconstruction plus a
+  Testimonial scope decision is required.
+- `dlf-primus-gurgaon`: Production's structured Top Amenities exposes Fitness
+  Centre, while its visible narrative says the clubhouse has facilities and then
+  states “there is no gym.” A fresh Codex Browser read confirmed the sentence in
+  context. No current developer-owned Primus source was found that resolves it;
+  third-party sources repeat both positions. Approve one fact and correct the other.
+- `m3m-golf-estate`: all twelve visible hero originals embed `Actual Project Images`;
+  several include people. Explicit redistribution, credit and publicity clearance,
+  or clean approved masters, is required before Blob upload.
+- `belgravia-central-park-ii`: the required hero, listing, SEO and homepage original
+  has a baked-in Central Park wordmark. A clean approved master or explicit durable
+  redistribution and brand-use approval is required.
+- `emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram`: visible content conflicts on
+  Delhi versus Gurugram, the entrance sign says `THE VILAS` while the identity says
+  `The Villas`, and the final nearby identity is incomplete as `DLF City Phase`.
+  Canonical geography, name and nearby-row decisions are required.
+- `kalhar-blues-greens-ahmedabad`: the official identity uses `Kalhaar` while the
+  public page uses `Kalhar`; a school group labelled within seven kilometres contains
+  18.6, 35 and 26-kilometre rows; the map handoff and seven shared Japanese Amenity
+  values need approved outcomes; and four hero images require noncentral focal
+  positions not represented by the current shared Media contract.
+- `anand-niketan`: the visible About opening paragraph describes Golf Links rather
+  than Anand Niketan. Property-specific replacement copy or explicit removal is
+  required before reconstruction.
+
+This ledger is an approval and clean-master queue, not permission to weaken
+property-specific correctness. Preview import, publication, ownership cutover and
+source deletion remain disabled for each slug until its named exit criteria are
+satisfied. The current restored 31-Property checkpoint remains the recovery baseline
+for the next eligible write.

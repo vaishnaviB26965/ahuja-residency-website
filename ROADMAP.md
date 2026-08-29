@@ -167,6 +167,28 @@ content ownership, and booking-provider cooperation are confirmed.
   each had one localized H1, exact localized media alternatives, no horizontal
   overflow and the disabled enquiry boundary; error-level runtime logs were empty.
   No Production deployment or promotion occurred.
+  The remaining ten-Property decision ledger is now exact:
+  - Central Park needs licensed, unwatermarked replacements for its three visible
+    Square Yards floor plans, or explicit approval to remove that visible section.
+  - DLF Park Place needs correct Park Place floor-plan masters; its seven visible
+    documents belong to Park Heights, Park Towers and The Belaire.
+  - DLF Belaire needs clean licensed replacements or explicit rights for its seven
+    visible PropTiger-watermarked floor plans.
+  - Emaar Digi Home needs its eighteen-image live hero reconstruction and an approved
+    outcome for twelve generic hotel or cross-Property Testimonials.
+  - DLF Primus needs one approved gym fact: Production exposes Fitness Centre while
+    its visible narrative says there is no gym.
+  - M3M Golf Estate needs explicit redistribution, credit and people clearance, or
+    clean masters, for all twelve visibly marked `Actual Project Images` heroes.
+  - Central Park Belgravia needs a clean primary image or explicit redistribution
+    and brand-use approval for the baked-in Central Park wordmark.
+  - Emaar MGF The Villas needs canonical Delhi/Gurugram geography, `Vilas`/`Villas`
+    naming and the incomplete `DLF City Phase` nearby row resolved.
+  - Kalhar/Kalhaar needs an approved canonical name, school-distance and map facts,
+    shared Japanese labels, and a focal-position decision for four hero images.
+  - Anand Niketan needs property-specific replacement copy for the visible Golf
+    Links paragraph. Do not import or publish any of these ten until its stated exit
+    criteria are satisfied.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
