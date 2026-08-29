@@ -2988,7 +2988,61 @@ credit remain required for twelve property photos and 27 icon candidates. Owner
 verification remains required for all 29 visible Amenities, ten retained nearby
 distances, the official MGF-supported descriptive claims, the offered-stay scope and
 enquiry delivery. PostgreSQL recovery still does not recreate Blob objects
-independently, so hosted Media replacement and deletion remain disabled. The five
-remaining snapshot Properties are Central Park, DLF Park Place, DLF Belaire, M3M
-Golf Estate and Central Park Belgravia; each remains behind the exact media gate in
-the current ROADMAP ledger.
+independently, so hosted Media replacement and deletion remain disabled.
+
+## Final five Property batch — 2026-08-29
+
+The user approved the complete current-Production media and document set for the
+isolated Preview reconstruction, including the visible branded and watermarked floor
+plans and marked project photography. The import retained everything visibly used by
+Production while excluding hidden template galleries and related-card shells,
+resized derivatives, duplicate source URLs and obsolete media. The five locked
+graphs are Central Park (31 hero positions, three floor plans), DLF Park Place (seven
+heroes, seven floor plans, five FAQs, twelve Testimonials), DLF Belaire (seven
+heroes, seven floor plans, five FAQs, twelve Testimonials), M3M Golf Estate (twelve
+heroes) and Central Park Belgravia (six heroes). All listing and SEO relationships
+reuse their audited originals.
+
+Each Property received a fresh mode-`0600` pre-write archive, corrected dry run,
+guarded apply, hosted-media delivery check, idempotent rerun, dependency-first
+publication and exact source cutover. Fresh deployment-scoped lifecycle reads proved
+that unpublishing made both localized details return 404 and removed each card from
+its applicable roots, city archive, search, homepage and sitemap without restoring
+snapshot data; republishing restored every consumer while leaving published
+dependencies unchanged. The frontend facts, paired detail and listing sources and
+booking snapshot are now empty; all 41 identities are CMS-owned and disjoint.
+
+The complete boundary gate passed 155 Node 24 tests, lint, strict TypeScript, the
+151-message/6,719-value locale audit, the 140-route audit and a 285-page production
+build. The first local prebuilt uploads exposed that Vercel's ARM64 functions lacked
+the native Sharp runtime traced only for Linux x64. The final build installs and
+traces the ARM64 Sharp binary and libvips without retaining temporary credentials or
+generated artifacts. Its ordinary per-file upload hit the free upload-count limit;
+the same verified output succeeded as one supported `tgz` archive. Protected Preview
+deployment `dpl_HAtqP28GJnDNURatBwhdwGdPJRi3` reached Ready at
+`https://ahuja-residences-website-1l75ux8op-akshaypatelys-projects.vercel.app`.
+No Production flag, promotion or Production mutation occurred.
+
+Codex Browser verified all five English desktop and Japanese 390-by-844 details:
+one localized H1, exact hero totals, feature-group counts, visible floor plans and
+FAQs, zero broken images and no horizontal overflow. Both service-apartment roots,
+both Gurugram archives and both searches contained every final Property; only
+Belgravia appeared in the configured homepage carousel. Authenticated sitemap reads
+contained the ten canonical EN/JA locations. The shared dynamic routes returned 200
+after the ARM64 fix, and the final deployment produced no error-level or HTTP-500
+runtime logs.
+
+The authoritative post-lifecycle state is eight migrations, 596 Media, seven Cities,
+127 Amenities, 50 FAQs, 83 Testimonials, 41 Properties and one User. The final
+public-schema archive `preview-post-final-five-lifecycle-20260829.dump` is 998,739
+bytes, mode `0600`, has SHA-256
+`ddd2e4bba03f32329e217dff8d5166e3b1e6a3851e780106a5d9a597eb0614f2` and 904
+PostgreSQL 17 catalog entries. A disposable loopback-only PostgreSQL 17 restore
+reproduced those exact counts and the five published sort orders 2, 3, 4, 13 and 15,
+then removed only the temporary cluster.
+
+This closes the Property migration for isolated Preview, not Production. The
+recorded rights, credit, factual, Japanese editorial and enquiry-delivery approvals
+remain open, as does independent Blob recovery. The next separately reviewed code
+cleanup removes the empty snapshot/ownership bridge and migration-only importer
+surfaces without changing indexed routes or publication behavior.

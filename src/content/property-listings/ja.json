@@ -63,22 +63,6 @@
         "title": "ムンバイのサービスアパートメント | Ahuja Residences"
       }
     },
-    "listings": {
-      "central-park": {
-        "title": "Central Park – グルグラム"
-      },
-      "dlf-park-place": {
-        "title": "DLF PARK PLACE – グルグラム"
-      },
-      "dlf-belaire-sector-54-gurugram": {
-        "title": "DLF BELAIRE Sector 54（グルグラム）"
-      },
-      "m3m-golf-estate": {
-        "title": "M3M Golf Estate – グルグラム"
-      },
-      "belgravia-central-park-ii": {
-        "title": "Belgravia Central Park II – グルグラム"
-      }
-    }
+    "listings": {}
   }
 }

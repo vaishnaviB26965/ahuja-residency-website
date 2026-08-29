@@ -133,7 +133,9 @@ export type PropertyContent = {
   }>;
 };
 
-const properties: PropertyFacts[] = snapshot.properties.map((property) => {
+const properties: PropertyFacts[] = (
+  snapshot.properties as PropertyFacts[]
+).map((property) => {
   return {
     ...property,
     actionMode: parseActionMode(property.actionMode),

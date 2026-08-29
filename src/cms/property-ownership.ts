@@ -151,6 +151,26 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "central-park",
+  },
+  {
+    propertyType: "service-apartment",
+    slug: "dlf-park-place",
+  },
+  {
+    propertyType: "service-apartment",
+    slug: "dlf-belaire-sector-54-gurugram",
+  },
+  {
+    propertyType: "service-apartment",
+    slug: "m3m-golf-estate",
+  },
+  {
+    propertyType: "service-apartment",
+    slug: "belgravia-central-park-ii",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(

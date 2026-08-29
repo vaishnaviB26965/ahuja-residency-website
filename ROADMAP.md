@@ -86,111 +86,35 @@ content ownership, and booking-provider cooperation are confirmed.
 
 **Current reconstruction cleanup ledger**
 
-- [ ] Complete the incremental Property cutover defined in decision 0003.
-  DLF Crest, Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR
-  Suites KLJ Square, Ahuja Residency SAGE, Ahuja Residences GCR, HAYs AIR by
-  Ahuja Residences, AR Suites Fontana Bay, AR Suites Jewels Royale and Ahuja
-  Residency PARKLANE, Ahuja Residency CITY CENTRE, Ahuja Residency CYBERCITY-2,
-  Ahuja Residency DLF PHASE-2, Ahuja Residency Mayfield Garden, Ahuja Residency
-  CYBERCITY-1, AR Suites Sohna Road, Mahindra Luminare, The Room – Central
-  Park II, La-Lagune Gurugram, Castle Rock Hiranandani Mumbai, The Metrozone by
-  Ozone Group Chennai, Hines Elevate, IREO Grand Arch, Suncity Platinum Towers,
-  Defence Colony Delhi, Vasant Vihar Delhi, 78@Gokuldham Ahmedabad, ONE49
-  Ahmedabad, Shanti Niketan Delhi, The Crest – Velachery, Chennai, DLF Primus
-  Gurgaon, Anand Niketan, Emaar Digi Home, Kalhaar Blues & Greens Ahmedabad and
-  Emaar MGF The Vilas
-  are published in English and Japanese against the exact Preview
-  backend, their frontend runtime
-  records are deleted, and the ownership manifest contains exactly those 36
-  Properties. The other five Properties remain snapshot-owned. All 16 Hotels are now
-  CMS-owned; the remaining snapshot and frontend booking map contain no Hotel
-  records.
-  Current-public media and reconstructed facts are approved for this Preview
-  migration only; Production still requires explicit rights, credit and fact
-  decisions. The 56 unreferenced Blob artifacts from
-  the corrected DLF attempt still need separately approved cleanup.
-  Authenticated Draft Mode previews render imported pilots through the real guest
-  template and Payload relationships. Property publish, unpublish and delete now
-  invalidate the concrete localized outputs plus both dynamic Property-detail route
-  patterns. The published-listing cache is deployment-scoped and tag-invalidated
-  after edits, so a new deployment cannot inherit a previous deployment's CMS
-  result. The staging foundation and exact remaining
-  gates are recorded in
-  [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue to publish and switch shared Preview state one Property at a time, remove
-  each completed Property's detail, listing, booking and homepage runtime snapshot in
-  the same reviewed batch, and verify every consumer in both locales. A CMS-owned slug
-  or type is immutable until an approved
-  URL migration updates the ownership boundary. Unpublished owned Properties return
-  404 at detail URLs and are omitted from listings, search, homepage and sitemap;
-  they never restore deleted snapshot content. Resolve recorded dependency conflicts
-  before their affected records move. After Property 41, delete the ownership bridge
-  and all remaining Property snapshot infrastructure.
-  The protected Preview deployment has passed hosted detail, listing, search,
-  homepage, sitemap, cache, related-card and runtime-log checks through Emaar MGF The Vilas in
-  both locales. Each completed Property has a reversible unpublish/republish
-  no-fallback proof at its approved batch cadence. GCR's lifecycle
-  rehearsal exposed and fixed a related-card
-  edge while the referenced Property is unpublished; the final hosted rehearsal
-  proved every affected referring page remains available without a fallback card.
-  Replace the retained migration-only staging administrator with an approved owner
-  account before routine editor use, and prove the browser Media boundary before
-  editor uploads. AIR, KLJ and SAGE passed narrow-viewport English and Japanese
-  local checks against the exact Preview database and Blob store; repeat the
-  narrow-viewport pass on a hosted deployment before Production. Also prove
-  independent Blob recovery and approve each migrated Property's content and media
-  for that environment. Exact dated import, backup, lifecycle and QA evidence is
-  recorded in
-  [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining five Properties one at a time. Media for one Property may be
-  downloaded, verified and uploaded as a batch after its complete read-only preflight
-  and fresh recovery point; concurrent or bulk cross-Property import, publication and
-  public cutover remain disabled. Ownership entry, bilingual QA and frontend-source
-  deletion stay property-specific, while up to three independently complete Properties
-  may share one coherent reviewed batch commit. Rotate the retained staging database password
-  once the Property migration is complete, before routine editor or Production use.
-  For the remaining migration, keep one remote-state writer while read-only agents
-  prepare up to the next three Properties. Keep a fresh verified checkpoint per
-  Property, then close every batch of at most three with the complete test, lint,
-  typecheck, locale, route, build, protected-deployment and isolated-restore gate.
-  Repeat the full gate immediately after a shared contract change or suspicious
-  result. The fresh public-schema post-lifecycle Emaar MGF The Vilas archive is the
-  current checkpoint. It is 920,687 bytes, mode `0600`, has SHA-256
-  `9f8291b338d7de9c6e15714918965aef4f601cde84526a62ccc85f606139bd0b` and 904
-  PostgreSQL 17 catalog entries. The authoritative Preview state is eight migrations,
-  527 Media, seven Cities, 124 Amenities, 40 FAQs, 59 Testimonials, 36 Properties
-  and one User, with The Vilas published at sort order 18 after its no-fallback
-  lifecycle. The last isolated PostgreSQL 17 restore remains the immediately prior
-  post-Kalhaar batch-boundary proof; no schema changed in this one-Property batch.
-  Protected Preview deployment `dpl_AmwUviSaVjHaVLMUjUjCe7mZXAeG` is Ready from
-  the verified compressed prebuilt upload. Hosted English desktop and Japanese 390px
-  The Vilas details, service-apartment roots, Gurugram listing, search, homepage and
-  sitemap entries passed with one localized H1, the exact eleven-image graph, no
-  stale Delhi claim or incomplete nearby row, and the disabled enquiry boundary;
-  error-level runtime logs were empty.
-  No Production deployment or promotion occurred.
-  The remaining five-Property decision ledger is now exact:
-  - Central Park needs licensed, unwatermarked replacements for its three visible
-    Square Yards floor plans, or explicit approval to remove that visible section.
-  - DLF Park Place needs clean licensed masters for six branded Park Heights/Park
-    Towers component plans and an approved replacement or removal for the unrelated
-    The Belaire seventh plan.
-  - DLF Belaire needs clean licensed replacements or explicit rights for its seven
-    visible PropTiger-watermarked floor plans.
-  - M3M Golf Estate needs explicit redistribution, credit and people clearance, or
-    clean masters, for all twelve visibly marked `Actual Project Images` heroes.
-  - Central Park Belgravia needs a clean primary image or explicit redistribution
-    and brand-use approval for the baked-in Central Park wordmark.
-  Do not import or publish any of these five until its stated exit criteria are
-  satisfied.
-  Kalhaar is complete only for isolated Preview. Production still requires durable
-  rights and credit for its six property photos and icon set, and owner verification
-  of the acreage, travel time, offered-villa/service claims, amenities and all seven
-  nearby descriptions and distances.
-  Emaar MGF The Vilas is likewise complete only for isolated Preview. Production
-  still requires durable rights and credit for its twelve property photos and 27
-  icon files, confirmation of the 29 visible Amenities, ten retained nearby
-  distances, the official MGF-supported project description and enquiry delivery.
+- [x] Complete the incremental Property cutover defined in decision 0003.
+  All 41 Properties are published in English and Japanese from Payload Preview;
+  the frontend Property facts, detail, listing and booking snapshots are empty,
+  and the ownership boundary is complete and disjoint. The final five-property
+  batch—Central Park, DLF Park Place, DLF Belaire, M3M Golf Estate and Central
+  Park Belgravia—preserves the complete visible Production media and document
+  relationships approved for Preview. Hidden template galleries, related-card
+  shells, resized derivatives, duplicate URLs and other stale source artifacts
+  were deliberately omitted.
+  The authoritative Preview state is eight migrations, 596 Media, seven Cities,
+  127 Amenities, 50 FAQs, 83 Testimonials, 41 Properties and one User. Protected
+  Preview deployment `dpl_HAtqP28GJnDNURatBwhdwGdPJRi3` is Ready and passed
+  English desktop, Japanese 390-pixel, aggregate, search, homepage, sitemap and
+  runtime-log checks. Every final Property also passed a reversible
+  unpublish/republish no-fallback lifecycle.
+  The final mode-`0600` public-schema archive is
+  `preview-post-final-five-lifecycle-20260829.dump` (998,739 bytes; SHA-256
+  `ddd2e4bba03f32329e217dff8d5166e3b1e6a3851e780106a5d9a597eb0614f2`;
+  904 PostgreSQL 17 catalog entries). Its disposable loopback-only restore
+  reproduced the exact counts and all five published sort positions.
+  Current-public media and reconstructed facts remain Preview-only approval:
+  Production still requires the recorded rights, credit, factual, translation
+  and enquiry-delivery decisions. Database recovery does not independently
+  recreate Blob objects. Rotate the retained staging credentials, replace the
+  migration-only administrator with an approved owner, and prove independent
+  Blob recovery before routine editor or Production use. The next separately
+  reviewed cleanup removes the now-empty Property snapshot/ownership bridge and
+  migration-only importer surfaces; it must preserve indexed routes, dynamic
+  publication filtering and the certified booking handoff.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
@@ -297,32 +221,17 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining five-property reconstruction snapshot in
-  `_data/property-content.generated.json` with reviewed, published Payload Property,
-  Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
-  room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies
-  recorded in `research/public-site/property-detail-content-2026-08-03.md`; obtain
-  approved media masters and alt text; then prove that all 41 local detail URLs still
-  render from the CMS. Restore the 23 currently blank surrounding-location
-  descriptions, reconcile the role of KLJ Square's Revolution Slider layers versus
-  its `.ap-slideshow` gallery media, and preserve the accessible native room-photo
-  lightbox rather than porting the production slider plugins. Match the visible
-  production booking and enquiry field layout and responsive states. The 16 audited
-  hotel handoffs now redirect in the same tab to their property-specific BookMyStay
-  or SynXis destination; retain the validated URL/query contract recorded in
-  `research/public-site/booking-redirects-2026-08-21.md`. Keep property
-  enquiry submission disabled until its destination, privacy, validation, analytics,
-  spam, retention, and failure-state contracts are approved and verified without
-  sending Preview or local traffic to the production WordPress workflow. Confirm
-  whether the production Google Reviews
-  badge's static five-star artwork remains approved; keep each badge tied to its
-  verified property-specific Google URL and never infer a live rating from the image.
-  The noindex `/booking-confirmation/` route must remain a neutral support handoff
-  until the certified provider can authenticate and verify a booking server-side; a
-  query-string reference alone must never produce a confirmation claim.
-  After UI parity is approved, add the production-domain metadata base and normalize
-  every property canonical and Open Graph URL to its final non-redirecting route as
-  part of the indexed-URL migration review.
+- [x] Replace the Property reconstruction snapshot with reviewed, published Payload
+  records. All 41 detail routes now render from CMS data; the facts, detail, listing
+  and booking snapshots are empty, visible hero/gallery/room/floor-plan relationships
+  are preserved, and stale hidden template media is excluded.
+- [ ] Close the remaining Production-only Property approvals recorded in
+  `research/public-site/property-detail-content-2026-08-03.md`: durable media rights
+  and credits, factual and Japanese editorial review, enquiry delivery, Google-review
+  artwork policy, final metadata-base/canonical normalization and certified
+  booking-confirmation verification. Preview and local enquiry submission stays
+  disabled until its privacy, validation, spam, analytics, retention and failure
+  contracts are approved.
 - [ ] Replace the hardcoded Resources snapshots in `blogs/data.ts` and
   `our-gallery/data.ts`, plus the audited paired FAQ, Gallery, Testimonial, and
   Whistleblower Policy copy in `src/content/`, with the approved

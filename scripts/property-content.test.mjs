@@ -300,9 +300,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 5);
+  assert.equal(factSlugs.length, 0);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 36);
+  assert.equal(cmsOwnedProperties.length, 41);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -448,6 +448,26 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       propertyType: "service-apartment",
       slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
     },
+    {
+      propertyType: "service-apartment",
+      slug: "central-park",
+    },
+    {
+      propertyType: "service-apartment",
+      slug: "dlf-park-place",
+    },
+    {
+      propertyType: "service-apartment",
+      slug: "dlf-belaire-sector-54-gurugram",
+    },
+    {
+      propertyType: "service-apartment",
+      slug: "m3m-golf-estate",
+    },
+    {
+      propertyType: "service-apartment",
+      slug: "belgravia-central-park-ii",
+    },
   ]);
   assert.equal(allSlugs.length, 41);
   assert.equal(new Set(allSlugs).size, allSlugs.length);
@@ -460,11 +480,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     snapshot.properties.filter(
       ({ propertyType }) => propertyType === "service-apartment",
     ).length,
-    5,
+    0,
   );
-  assert.equal(serviceApartments.length, 5);
-  assert.equal(serviceApartments[0].slug, "central-park");
-  assert.equal(serviceApartments[0].sortOrder, 2);
+  assert.equal(serviceApartments.length, 0);
   assert.equal(hotels.length, 0);
   assert.deepEqual(hotels.map(({ sortOrder }) => sortOrder), []);
   assert.ok(!hotels.some(({ slug }) => ownedSlugs.includes(slug)));
@@ -520,6 +538,15 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
     ),
   );
+  for (const slug of [
+    "central-park",
+    "dlf-park-place",
+    "dlf-belaire-sector-54-gurugram",
+    "m3m-golf-estate",
+    "belgravia-central-park-ii",
+  ]) {
+    assert.ok(!Object.hasOwn(propertyHomepageImages, slug));
+  }
 
   for (const [locale, properties] of Object.entries(localized)) {
     assert.deepEqual(
@@ -543,6 +570,7 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     const listings = readJson(
       new URL(`../src/content/property-listings/${locale}.json`, import.meta.url),
     );
+    assert.deepEqual(Object.keys(listings.serviceApartments.listings), []);
     assert.ok(
       !Object.hasOwn(
         listings.serviceApartments.listings,

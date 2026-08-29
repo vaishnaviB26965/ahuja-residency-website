@@ -6,40 +6,5 @@ export {
   type ServiceApartmentCity,
 } from "../../../../content/property-cities.ts";
 
-export const serviceApartments = [
-  {
-    city: "Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/57346-2.jpg",
-    slug: "central-park",
-    sortOrder: 2,
-  },
-  {
-    city: "Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/04/dlf-park-place.jpg",
-    slug: "dlf-park-place",
-    sortOrder: 3,
-  },
-  {
-    city: "Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/03/57288.jpg.jpeg",
-    slug: "dlf-belaire-sector-54-gurugram",
-    sortOrder: 4,
-  },
-  {
-    city: "Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/desktop-banner.jpg",
-    slug: "m3m-golf-estate",
-    sortOrder: 13,
-  },
-  {
-    city: "Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/459783172_26984363651210250_4159123579693746025_n.jpg",
-    slug: "belgravia-central-park-ii",
-    sortOrder: 15,
-  },
-] as const satisfies readonly PropertyListingSource<ServiceApartmentCity>[];
+export const serviceApartments: readonly PropertyListingSource<ServiceApartmentCity>[] =
+  [];

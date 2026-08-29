@@ -3676,6 +3676,108 @@ test("maps The Vilas's corrected identity, live hero, and enquiry content from P
   assert.equal(listing.sortOrder, 18);
 });
 
+const finalSnapshotProperties = [
+  { detailCount: 9, floorPlanCount: 3, groupCounts: [10, 5], heroCount: 31, nearbyCount: 0, slug: "central-park", sortOrder: 2 },
+  { detailCount: 10, faqCount: 5, floorPlanCount: 7, groupCounts: [1, 25, 13, 7], heroCount: 7, nearbyCount: 9, slug: "dlf-park-place", sortOrder: 3, testimonialCount: 12 },
+  { detailCount: 10, faqCount: 5, floorPlanCount: 7, groupCounts: [16, 7], heroCount: 7, nearbyCount: 9, slug: "dlf-belaire-sector-54-gurugram", sortOrder: 4, testimonialCount: 12 },
+  { detailCount: 11, floorPlanCount: 0, groupCounts: [17, 11, 7], heroCount: 12, listingSharesHero: true, nearbyCount: 7, slug: "m3m-golf-estate", sortOrder: 13 },
+  { detailCount: 7, floorPlanCount: 0, groupCounts: [15, 12, 7], heroCount: 6, listingSharesHero: true, nearbyCount: 12, slug: "belgravia-central-park-ii", sortOrder: 15 },
+];
+
+for (const [contractIndex, contract] of finalSnapshotProperties.entries()) {
+  test(`maps the final CMS contract for ${contract.slug}`, () => {
+    const base = 20_000 + contractIndex * 1_000;
+    const heroImages = Array.from({ length: contract.heroCount }, (_, index) =>
+      media(base + index, `/api/media/file/${contract.slug}-hero-${index + 1}.webp`, `Hero ${index + 1}`),
+    );
+    const listingImage = contract.listingSharesHero
+      ? heroImages[0]
+      : media(base + 100, `/api/media/file/${contract.slug}-listing.webp`, "Listing");
+    const faqCount = contract.faqCount ?? 0;
+    const testimonialCount = contract.testimonialCount ?? 0;
+    const document = property({
+      booking: { mode: "enquiry" },
+      detailBlocks: Array.from({ length: contract.detailCount }, (_, index) => ({
+        blockType: "paragraph",
+        text: `Detail ${index + 1}`,
+      })),
+      faqs: Array.from({ length: faqCount }, (_, index) => ({
+        _status: "published",
+        answer: `Answer ${index + 1}`,
+        createdAt: now,
+        id: base + 200 + index,
+        key: `${contract.slug}-faq-${index + 1}`,
+        question: `Question ${index + 1}`,
+        updatedAt: now,
+      })),
+      featureGroups: contract.groupCounts.map((count, groupIndex) => ({
+        amenities: Array.from({ length: count }, (_, index) =>
+          amenity(base + 300 + groupIndex * 100 + index, `${contract.slug}-${groupIndex}-${index}`),
+        ),
+        title: `Group ${groupIndex + 1}`,
+      })),
+      floorPlans: Array.from({ length: contract.floorPlanCount }, (_, index) => ({
+        description: `Plan ${index + 1}`,
+        image: media(base + 700 + index, `/api/media/file/${contract.slug}-floor-${index + 1}.jpg`, `Floor ${index + 1}`),
+        key: `${contract.slug}-plan-${index + 1}`,
+        name: `Plan ${index + 1}`,
+      })),
+      galleryImages: [],
+      googleReviewsUrl: "",
+      heroImages,
+      listingImage,
+      mapEmbedUrl: "",
+      name: contract.slug,
+      nearbyGroups: contract.nearbyCount === 0
+        ? []
+        : [{
+            heading: "Nearby",
+            places: Array.from({ length: contract.nearbyCount }, (_, index) => ({
+              distance: `${index + 1} km`,
+              name: `Place ${index + 1}`,
+            })),
+          }],
+      propertyType: "service-apartment",
+      relatedProperties: [],
+      rooms: [],
+      seo: { description: "SEO description", image: listingImage, title: contract.slug },
+      slug: contract.slug,
+      sortOrder: contract.sortOrder,
+      testimonials: Array.from({ length: testimonialCount }, (_, index) => ({
+        _status: "published",
+        author: `Guest ${index + 1}`,
+        createdAt: now,
+        id: base + 800 + index,
+        key: `${contract.slug}-testimonial-${index + 1}`,
+        quote: `Quote ${index + 1}`,
+        rating: 5,
+        updatedAt: now,
+      })),
+    });
+    const result = mapCmsPropertyPageData(document);
+    const listing = mapCmsPropertyListing(document);
+
+    assert.equal(result.booking, null);
+    assert.equal(result.property.actionMode, "enquiry");
+    assert.equal(result.property.heroImages.length, contract.heroCount);
+    assert.deepEqual(result.property.featureGroups.map(({ items }) => items.length), contract.groupCounts);
+    assert.equal(result.property.detailBlocks.length, contract.detailCount);
+    assert.equal(result.property.floorPlans.length, contract.floorPlanCount);
+    assert.equal(result.property.faqs.length, faqCount);
+    assert.equal(result.property.testimonials.length, testimonialCount);
+    assert.deepEqual(
+      result.property.surroundings.map(({ items }) => items.length),
+      contract.nearbyCount === 0 ? [] : [contract.nearbyCount],
+    );
+    assert.deepEqual(result.property.galleryImages, []);
+    assert.deepEqual(result.property.roomTypes, []);
+    assert.deepEqual(result.property.relatedProperties, []);
+    assert.equal(listing.image, result.property.seo.image);
+    assert.equal(listing.image === result.property.heroImages[0].url, contract.listingSharesHero === true);
+    assert.equal(listing.sortOrder, contract.sortOrder);
+  });
+}
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -3767,17 +3869,9 @@ test("omits an unpublished CMS-owned listing without restoring its snapshot", ()
   assert.deepEqual(result, []);
 });
 
-test("keeps DLF and Mahindra first after both snapshot listings are physically removed", () => {
+test("keeps DLF, Mahindra and Central Park first after the snapshot bridge is empty", () => {
   const result = mergePropertyListings(
-    [
-      {
-        city: "Gurugram",
-        image: "central-park.webp",
-        slug: "central-park",
-        sortOrder: 2,
-        title: "Central Park",
-      },
-    ],
+    [],
     [
       {
         city: "Gurugram",
@@ -3793,8 +3887,19 @@ test("keeps DLF and Mahindra first after both snapshot listings are physically r
         sortOrder: 1,
         title: "Mahindra Luminare",
       },
+      {
+        city: "Gurugram",
+        image: "central-park.webp",
+        slug: "central-park",
+        sortOrder: 2,
+        title: "Central Park",
+      },
     ],
-    ["dlf-crest-sector-54-gurgaon", "mahindra-luminare"],
+    [
+      "dlf-crest-sector-54-gurgaon",
+      "mahindra-luminare",
+      "central-park",
+    ],
   );
 
   assert.deepEqual(
@@ -3807,25 +3912,24 @@ test("keeps DLF and Mahindra first after both snapshot listings are physically r
   );
 });
 
-test("keeps Primus, The Room, La Lagune, Castle and Metrozone ordered across the snapshot seam", () => {
+test("keeps the final CMS-owned service apartments ordered with an empty snapshot", () => {
   const result = mergePropertyListings(
+    [],
     [
       {
         city: "Gurugram",
-        image: "m3m.webp",
-        slug: "m3m-golf-estate",
-        sortOrder: 13,
-        title: "M3M",
+        image: "park-place.webp",
+        slug: "dlf-park-place",
+        sortOrder: 3,
+        title: "Park Place",
       },
       {
         city: "Gurugram",
-        image: "belgravia.webp",
-        slug: "belgravia-central-park-ii",
-        sortOrder: 15,
-        title: "Belgravia",
+        image: "belaire.webp",
+        slug: "dlf-belaire-sector-54-gurugram",
+        sortOrder: 4,
+        title: "The Belaire",
       },
-    ],
-    [
       {
         city: "Gurugram",
         image: "dlf-primus.webp",
@@ -3855,25 +3959,45 @@ test("keeps Primus, The Room, La Lagune, Castle and Metrozone ordered across the
         title: "Castle Rock",
       },
       {
+        city: "Gurugram",
+        image: "m3m.webp",
+        slug: "m3m-golf-estate",
+        sortOrder: 13,
+        title: "M3M",
+      },
+      {
         city: "Chennai",
         image: "metrozone.webp",
         slug: "the-metrozone-by-ozone-group-chennai",
         sortOrder: 14,
         title: "Metrozone",
       },
+      {
+        city: "Gurugram",
+        image: "belgravia.webp",
+        slug: "belgravia-central-park-ii",
+        sortOrder: 15,
+        title: "Belgravia",
+      },
     ],
     [
+      "dlf-park-place",
+      "dlf-belaire-sector-54-gurugram",
       "dlf-primus-gurgaon",
       "the-room-central-park-ii",
       "la-lagune-gurugram",
       "castle-rock-hiranandani-mumbai",
+      "m3m-golf-estate",
       "the-metrozone-by-ozone-group-chennai",
+      "belgravia-central-park-ii",
     ],
   );
 
   assert.deepEqual(
     result.map(({ slug }) => slug),
     [
+      "dlf-park-place",
+      "dlf-belaire-sector-54-gurugram",
       "dlf-primus-gurgaon",
       "the-room-central-park-ii",
       "la-lagune-gurugram",

@@ -70,33 +70,12 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
-Five Property details still use the shared reconstruction snapshot and
-exact-shape `src/content/property-details/en.json` and `ja.json` pairs. DLF Crest,
-Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR Suites KLJ Square,
-Ahuja Residency SAGE, Ahuja Residences GCR, HAYs AIR by Ahuja Residences and AR
-Suites Fontana Bay, AR Suites Jewels Royale, Ahuja Residency PARKLANE, Ahuja
-Residency CITY CENTRE, Ahuja Residency CYBERCITY-2, Ahuja Residency DLF PHASE-2,
-Ahuja Residency Mayfield Garden, Ahuja Residency CYBERCITY-1, AR Suites Sohna Road,
-Mahindra Luminare, The Room – Central Park II, La-Lagune Gurugram, Castle Rock
-Hiranandani Mumbai, The Metrozone by Ozone Group Chennai, Hines Elevate, IREO
-Grand Arch, Suncity Platinum Towers, Defence Colony Delhi, Vasant Vihar Delhi,
-78@Gokuldham Ahmedabad, ONE49 Ahmedabad, Shanti Niketan Delhi, The Crest –
-Velachery, Chennai, DLF Primus Gurgaon, Anand Niketan, Emaar Digi Home, Kalhaar
-Blues & Greens Ahmedabad and Emaar MGF The Vilas are explicitly
-CMS-owned: their localized text, facts, relationships, booking configuration and
-media are read
-server-side from published Payload data instead. Related-property choices for DLF,
-Noida, AIR, KLJ, SAGE, HAYs AIR, Fontana Bay, Jewels Royale, Parklane, City Centre,
-Cybercity 2, DLF Phase 2, Mayfield Garden, Cyber City 1, AR Suites Sohna Road and
-The Metrozone live in Payload. They resolve through
-the canonical listing source used by listing and search pages while those
-destinations are migrated. The loaders
-validate paired arrays and editorial-block shapes before combining localized text
-with shared facts, so
-translated labels
-cannot silently attach to the wrong image, amenity, room, or location. Runtime reads
-only the requested locale, and a CMS-owned Property never falls back to its deleted
-reconstruction record when Payload content is missing or unpublished.
+All 41 Property details are explicitly CMS-owned. Their localized text, facts,
+relationships, booking configuration and media are read server-side from published
+Payload data. Related-property choices resolve through the same published listing
+source used by listing and search pages. The former reconstruction snapshot and
+paired listing/detail sources are intentionally empty, so missing or unpublished
+CMS content cannot silently fall back to stale frontend data.
 
 ## Booking and property enquiries
 
@@ -168,26 +147,10 @@ preflight before the first write, verifies every hosted image afterward, and ref
 hosted file replacement. Production, bulk apply and deletion remain disabled; a
 separate guarded command publishes or unpublishes exactly one imported Property and
 its referenced versioned dependencies.
-After signing in to Payload, an editor can use a pilot Property's Preview action to
-render that localized draft through the real guest template. Ordinary guest requests
-use an explicit migration boundary: DLF Crest, Sunder Nagar, Ahuja Residency Noida,
-AIR by Ahuja Residences, AR Suites KLJ Square, Ahuja Residency SAGE and Ahuja
-Residences GCR, plus HAYs AIR by Ahuja Residences, AR Suites Fontana Bay and AR
-Suites Jewels Royale, Ahuja Residency PARKLANE, Ahuja Residency CITY CENTRE and
-Ahuja Residency CYBERCITY-2, plus Ahuja Residency DLF PHASE-2, Ahuja Residency
-Mayfield Garden, Ahuja Residency CYBERCITY-1, AR Suites Sohna Road, Mahindra
-Luminare, The Room – Central Park II, La-Lagune Gurugram, Castle Rock Hiranandani
-Mumbai, The Metrozone by Ozone Group Chennai, Hines Elevate, IREO Grand Arch,
-Suncity Platinum Towers, Defence Colony Delhi, Vasant Vihar Delhi,
-78@Gokuldham Ahmedabad, ONE49 Ahmedabad, Shanti Niketan Delhi, The Crest –
-Velachery, Chennai, DLF Primus Gurgaon, Anand Niketan, Emaar Digi Home, Kalhaar
-Blues & Greens Ahmedabad and Emaar MGF The Vilas read
-published Payload only, while the remaining five slugs
-read the reviewed snapshot only. A slug
-enters that list only after it has durable media, a recovery point, publication
-approval and a reviewed cutover.
-Neither path silently substitutes the other when content is missing or invalid. The
-temporary merge is deleted after the final Property moves.
+After signing in to Payload, an editor can use a Property's Preview action to render
+that localized draft through the real guest template. Ordinary guest requests read
+published Payload only for every Property. The structurally empty snapshot bridge is
+retained only until the dedicated shared-bridge cleanup; it cannot serve guest data.
 
 The English guest site is at `http://localhost:3000/`, Japanese is at
 `http://localhost:3000/ja/`, and Payload is at `http://localhost:3000/admin/`.
