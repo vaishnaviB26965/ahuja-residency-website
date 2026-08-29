@@ -2691,26 +2691,112 @@ remain disabled. Production approval remains separate for photo/icon rights and
 credits, project inventory and operating facts, nearby distances, Japanese editorial
 copy and enquiry delivery.
 
+## Anand Niketan and Emaar Digi Home Preview batch — 2026-08-29
+
+Anand Niketan became eligible through a narrow removal rather than invented copy.
+Production's opening paragraph and captured summary described Golf Links, Delhi Golf
+Course and the Lutyens bungalow zone. The reconstruction removed that visible block
+and reused the page's own already-published Local Culture paragraph as the
+structured-data-only summary in both locales. It expanded the stale single hero to
+the sixteen exact Production images already hosted for La Lagune, retained their
+immutable scene-only bilingual Media alternatives, normalized seven shared Japanese
+Amenity labels, and reused the original `Copy-of-DSC00825-1-scaled.jpg` for listing
+and SEO. The visible graph is Hotel 1, Safety 8 and Room 6 Amenities, eight detail
+blocks and four nearby rows, with no optional room, floor-plan, FAQ, Testimonial,
+map, review or related content.
+
+Anand's corrected dry run reported one Property, Delhi, 15 Amenities and 31 distinct
+Media with role counts 15 Amenity, 16 hero, one listing and one SEO relationship and
+no conflicts. Apply created only the listing/SEO Media and draft Property, reused the
+other 30 Media, all 15 Amenities and Delhi, and the immediate rerun reported the
+complete graph unchanged. Publication promoted only Anand and left all 16
+dependencies unchanged. The ownership cutover removed exactly the generated facts,
+paired detail records, service-apartment listing row and paired listing copy.
+
+Protected Preview deployment `dpl_2NSgoSWS9UTgzTTztR1Uv24rHSdR` reached Ready.
+Codex Browser verified English desktop and Japanese 390-by-844 details, exact hero
+delivery, localized copy and metadata, service-apartment roots, Delhi archive,
+search, homepage placement, sitemap and disabled enquiry state. A fresh
+deployment-scoped unpublish made both details 404 and removed Anand from every
+aggregate, homepage and sitemap without snapshot fallback; republish restored all
+consumers on the first clean read. The final Anand archive
+`preview-post-anand-lifecycle-20260829.dump` is 893,369 bytes, mode `0600`, has
+SHA-256 `afd97c3efefd81e0abe4998abedc7f25eca1b56e93e088ac3f6da327605abffa`
+and 903 PostgreSQL 17 catalog entries. Its isolated restore reproduced seven
+migrations, 490 Media, seven Cities, 124 Amenities, 40 FAQs, 59 Testimonials, 33
+Properties and one User, with Anand published at sort order 23.
+
+Emaar Digi Home also used a deterministic correction. Fresh Production evidence
+locked eighteen ordered hero originals rather than the stale single-image source.
+The reconstruction added exact scene-specific bilingual alternatives, normalized
+listing and SEO to original `Emaar-Digi-Homes.jpg`, removed the globally hidden
+Hotel group, retained visible Amenity groups 11/10/6, normalized four shared
+Japanese labels, replaced the copied DLF Park Place heading, and removed booking and
+best-rate wording while enquiry delivery remains disabled. All twelve visible
+Testimonials were omitted: they had no Emaar-specific review destination or quote,
+were duplicated on unrelated Properties, and explicitly described hotels, room
+upgrades, chefs, DLF Square and Cyber Hub. Creating Emaar-attributed Testimonial
+records from that template leakage would have manufactured provenance.
+
+Emaar's corrected dry run reported one Property, Gurugram, 27 Amenities and 45
+distinct Media with role counts 27 Amenity, 18 hero, one listing and one SEO
+relationship, zero Testimonials and no conflicts. Apply created 19 Media and the
+draft Property, reused 26 Media, all 27 Amenities and Gurugram, and the immediate
+rerun was unchanged. Publication promoted only the Property and left all 28
+dependencies unchanged. Anonymous reads exposed no draft. The two source cutovers
+leave 34 CMS-owned and seven disjoint snapshot Properties, still exactly 41
+identities.
+
+Codex Browser verified the protected English desktop and Japanese 390-by-844 Emaar
+details: one localized H1, the exact eighteen-image order and manual wrap, all paired
+scene alternatives, the portrait eighth image without overflow, groups 11/10/6, no
+Hotel or Testimonial section, corrected heading and metadata, one JSON-LD graph and
+disabled enquiry submission. Both localized roots, Gurugram archives and searches
+contained one Emaar card, the homepage intentionally contained none, and the sitemap
+contained the two canonical detail locations. The focused lifecycle used fresh
+deployment-scoped cache identities: while unpublished both details returned 404 and
+every aggregate and sitemap omitted Emaar; republish promoted only the Property,
+retained all 28 dependencies and restored every consumer on the first clean read.
+
+The integrated Node 24 batch gate passed all 143 tests, full source lint, strict
+TypeScript, the locale audit covering 150 messages and 7,343 content values across
+26 pairs and 74 localized source files, the 140-identity route audit and a 285-page
+production build. Vercel's free-plan file-upload limit rejected the verified prebuilt
+artifact and ordinary source upload, so the same reviewed tree was uploaded as the
+supported compressed source archive. Protected Preview deployment
+`dpl_9APXphM34pTWSA3DZssgidh7iXJd` reached Ready at
+`https://ahuja-residences-website-ug94yhnm3-akshaypatelys-projects.vercel.app`;
+its remote build repeated the complete 143-test/audit/typecheck/build gate. Hosted
+detail and aggregate checks passed, authenticated sitemap reads found both Emaar
+locations, and no error or fatal runtime logs were recorded. No Production flag,
+promotion or Production mutation occurred.
+
+The final public-schema archive `preview-post-emaar-lifecycle-20260829.dump` is
+904,115 bytes, mode `0600`, has SHA-256
+`c28cd41251cccc346656d52d680b185a75552de8b1f6d75bb3fd65da9b5f8eb4` and 903
+PostgreSQL 17 catalog entries. A clean isolated restore reproduced seven migrations,
+509 Media, seven Cities, 124 Amenities, 40 FAQs, 59 Testimonials, 34 Properties and
+one User; Emaar restored published at sort order five. Database recovery still
+cannot recreate Blob objects independently, so hosted Media replacement and deletion
+remain disabled.
+
 ## Remaining snapshot Property decision ledger — 2026-08-29
 
-After the DLF Primus cutover, the frontend snapshot contains exactly nine service
-apartments and no Hotels. Read-only Production, source and dependency
-preflight has reached a real approval boundary for every one; none is eligible for a
-Preview write under the current property-specific correctness and media gates.
+After the Anand and Emaar cutovers, the frontend snapshot contains exactly seven
+service apartments and no Hotels. Each remains behind a concrete correctness or
+media gate:
 
 - `central-park`: Production visibly renders three Square Yards-watermarked floor
-  plans. Its source must retain the visible section for parity, so migration needs
-  clean licensed replacements or an explicit decision to omit the section.
-- `dlf-park-place`: all seven visible floor-plan documents are misattributed; their
-  pixels identify Park Heights, Park Towers or The Belaire and carry third-party
-  branding. Correct Park Place masters or explicit removal approval are required.
+  plans. Migration needs clean licensed replacements or explicit approval to omit
+  the visible section.
+- `dlf-park-place`: six visible documents are valid Park Heights or Park Towers
+  components of DLF Park Place but carry ABC Realty branding with no licensed clean
+  masters. The seventh is an unrelated The Belaire/CommonFloor plan. Migration needs
+  clean licensed masters for the six and an explicit replacement or removal outcome
+  for the seventh.
 - `dlf-belaire-sector-54-gurugram`: all seven visible floor plans have large
   PropTiger watermarks and DLF branding. Clean masters or explicit redistribution
   approval are required; silently dropping the visible section is not parity.
-- `emaar-digi-home`: Production has eighteen ordered hero images while the source
-  has one, and all twelve visible Testimonials are generic hotel or cross-Property
-  reviews without Emaar-specific provenance. Exact hero reconstruction plus a
-  Testimonial scope decision is required.
 - `m3m-golf-estate`: all twelve visible hero originals embed `Actual Project Images`;
   several include people. Explicit redistribution, credit and publicity clearance,
   or clean approved masters, is required before Blob upload.
@@ -2726,12 +2812,9 @@ Preview write under the current property-specific correctness and media gates.
   18.6, 35 and 26-kilometre rows; the map handoff and seven shared Japanese Amenity
   values need approved outcomes; and four hero images require noncentral focal
   positions not represented by the current shared Media contract.
-- `anand-niketan`: the visible About opening paragraph describes Golf Links rather
-  than Anand Niketan. Property-specific replacement copy or explicit removal is
-  required before reconstruction.
 
 This ledger is an approval and clean-master queue, not permission to weaken
 property-specific correctness. Preview import, publication, ownership cutover and
 source deletion remain disabled for each slug until its named exit criteria are
-satisfied. The restored 32-Property post-Primus checkpoint is the recovery baseline
+satisfied. The restored 34-Property post-Emaar checkpoint is the recovery baseline
 for the next eligible write.

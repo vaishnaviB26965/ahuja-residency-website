@@ -31,13 +31,6 @@ export const serviceApartments = [
   {
     city: "Gurugram",
     image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/Emaar-Digi-Homes-1536x789.jpg",
-    slug: "emaar-digi-home",
-    sortOrder: 5,
-  },
-  {
-    city: "Gurugram",
-    image:
       "https://ahujaresidences.com/wp-content/uploads/2025/05/desktop-banner.jpg",
     slug: "m3m-golf-estate",
     sortOrder: 13,
@@ -62,12 +55,5 @@ export const serviceApartments = [
       "https://ahujaresidences.com/wp-content/uploads/2025/06/kalhaar_blues_greens_12.jpg",
     slug: "kalhar-blues-greens-ahmedabad",
     sortOrder: 20,
-  },
-  {
-    city: "Delhi",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/06/Copy-of-DSC00825-1-scaled.jpg",
-    slug: "anand-niketan",
-    sortOrder: 23,
   },
 ] as const satisfies readonly PropertyListingSource<ServiceApartmentCity>[];

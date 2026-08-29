@@ -72,12 +72,16 @@ The snapshot preserves production wording so discrepancies remain visible for an
 editorial review. Known defects include:
 
 - 78@Gokuldham contains a DLF Park Place heading.
-- Anand Niketan opens with copy about Golf Links.
+- Anand Niketan Production opens with copy about Golf Links. The Preview
+  reconstruction removes that block and uses the page's own Local Culture paragraph
+  as its structured-data-only summary rather than inventing property copy.
 - Shanti Niketan SEO names Vasant Vihar.
 - DLF Primus Production has a copied DLF Park Place heading and contradicts itself
   about a gym. The Preview reconstruction corrects both using the property-operated
   Primus association evidence recorded below.
-- Emaar Digi Home has a DLF Park Place heading.
+- Emaar Digi Home Production has a DLF Park Place heading. The Preview
+  reconstruction corrects the heading, reconstructs the eighteen-image live hero
+  and omits twelve demonstrably cross-property hotel Testimonials.
 - Castle Rock Hiranandani references Jaipur Airport.
 - Emaar MGF The Villas says it is in Delhi despite its Gurugram location.
 - Hotel room dimensions and room-type descriptions conflict on Mayfield Garden,
@@ -109,10 +113,12 @@ editorial review. Known defects include:
   rainwater-harvesting claim.
 - Anand Niketan's captured summary and opening detail paragraph describe Golf Links,
   the Delhi Golf Course, and the Lutyens bungalow zone rather than Anand Niketan; the
-  same paragraph also says "Gold Course." Verify the correct neighborhood copy before
-  either language is corrected. Confirm the 3,000-acre, 1,000-bungalow, and 70-private
-  residence claims, 250–2000 sq. yd. plot range, demographic assertions, amenity and
-  sustainability claims, and all four surrounding-place distances.
+  same paragraph also says "Gold Course." Preview intentionally removes that visible
+  block in both locales and reuses the already-published Local Culture paragraph as
+  the non-visible structured summary. Confirm the 3,000-acre, 1,000-bungalow, and
+  70-private-residence claims, 250–2000 sq. yd. plot range, demographic assertions,
+  amenity and sustainability claims, all four surrounding-place distances, and the
+  applicability of the sixteen-photo gallery shared with La Lagune before Production.
 - Mahindra Luminare's captured SEO targets apartments near Medanta Hospital, while
   its visible body identifies Sector 59 and Golf Course Extension Road. Confirm the
   intended search positioning and actual distance before correcting either language.
@@ -238,14 +244,17 @@ editorial review. Known defects include:
   3–4 BHK, 2,685–4,175 sq. ft., 22,000 sq. ft. clubhouse, ready-to-move, 100% backup
   and parking, mobile-application, amenity, and safety claims. The source hero alt was
   only "Platinum Tower"; the bilingual overlay provides a descriptive alternative.
-- Emaar Digi Home's metadata tells guests to book at the best rates while local
-  booking and enquiry integrations remain intentionally inactive. Its detail content
-  also incorrectly heads one section "DLF Park Place." Verify the 2–3 BHK, Sector 62,
-  80% open-space, Aravalli-view, sustainability, amenity, climate-control, address,
-  and all five travel-time claims. Its 12 testimonials appear generic or hotel-
-  oriented and mention rooms, chefs, DLF Square, and Cyber Hub without clearly tying
-  the reviews to this serviced apartment; confirm every attribution before launch.
-  The filename-like "Copy of DSC01254" hero alt is replaced by a descriptive pair.
+- Emaar Digi Home's Production metadata tells guests to book at the best rates while
+  local booking and enquiry integrations remain intentionally inactive, and its
+  detail content incorrectly heads one section "DLF Park Place." Preview removes the
+  booking/rate promise, corrects the heading, reconstructs all eighteen ordered hero
+  scenes with paired descriptions and normalizes listing/SEO to the original asset.
+  Its 12 Testimonials are duplicated across unrelated Properties, have no Emaar
+  review destination, and describe hotels, rooms, chefs, DLF Square and Cyber Hub;
+  Preview omits them rather than manufacturing Emaar attribution. Verify the 2–3
+  BHK, Sector 62, 80% open-space, Aravalli-view, sustainability, amenity,
+  climate-control, address, all five travel-time claims and image rights before
+  Production.
 - Belgravia alternates among "Belgravia Central Park II," "Central Park Resort
   Belgravia," and "Central Park Resort Belgravia Residences"; confirm the approved
   public property name. Verify its ready-to-move, 3 BHK, Sector 48, 16-tower,
@@ -253,12 +262,16 @@ editorial review. Known defects include:
   nearby-distance claims. The numeric filename used as its hero alt is replaced by a
   descriptive bilingual alternative without changing the image relationship.
 - DLF Park Place exposes seven floor-plan descriptions truncated after their area
-  number; obtain complete approved labels before launch. Verify the 3–4 BHK, servant-
-  room, Sector 54, DLF City Phase V, privacy, climate-control, complete amenity, FAQ,
-  and all nine nearby-distance claims. Its 12 testimonials are the same generic,
-  hotel-oriented set attached to Emaar Digi Home and mention rooms, chefs, DLF Square,
-  and Cyber Hub without clearly identifying Park Place; verify every attribution.
-  The source hero alt "Copy of 45" is replaced by a descriptive bilingual alternative.
+  number. Pixel review shows that six are valid Park Heights or Park Towers
+  components of DLF Park Place, but the files carry ABC Realty branding without
+  licensed clean masters; the seventh is an unrelated The Belaire plan carrying
+  CommonFloor branding. Obtain clean masters for the six and approve replacement or
+  removal of the seventh before migration. Verify the 3–4 BHK, servant-room, Sector
+  54, DLF City Phase V, privacy, climate-control, complete amenity, FAQ, and all nine
+  nearby-distance claims. Its 12 testimonials are the same generic, hotel-oriented
+  set attached to Emaar Digi Home and mention rooms, chefs, DLF Square, and Cyber Hub
+  without clearly identifying Park Place; verify every attribution. The source hero
+  alt "Copy of 45" is replaced by a descriptive bilingual alternative.
 - Ahuja Residency Sunder Nagar lists four room sizes, 28 amenity rows with repeated
   power and hot-water concepts, 23 nearby distances, four broad Delhi-NCR FAQs, and
   five testimonials; verify each value and attribution. In particular, confirm why

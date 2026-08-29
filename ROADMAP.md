@@ -96,11 +96,12 @@ content ownership, and booking-provider cooperation are confirmed.
   Park II, La-Lagune Gurugram, Castle Rock Hiranandani Mumbai, The Metrozone by
   Ozone Group Chennai, Hines Elevate, IREO Grand Arch, Suncity Platinum Towers,
   Defence Colony Delhi, Vasant Vihar Delhi, 78@Gokuldham Ahmedabad, ONE49
-  Ahmedabad, Shanti Niketan Delhi and The Crest – Velachery, Chennai
+  Ahmedabad, Shanti Niketan Delhi, The Crest – Velachery, Chennai, DLF Primus
+  Gurgaon, Anand Niketan and Emaar Digi Home
   are published in English and Japanese against the exact Preview
   backend, their frontend runtime
-  records are deleted, and the ownership manifest contains exactly those 31
-  Properties. The other 10 Properties remain snapshot-owned. All 16 Hotels are now
+  records are deleted, and the ownership manifest contains exactly those 34
+  Properties. The other seven Properties remain snapshot-owned. All 16 Hotels are now
   CMS-owned; the remaining snapshot and frontend booking map contain no Hotel
   records.
   Current-public media and reconstructed facts are approved for this Preview
@@ -125,7 +126,7 @@ content ownership, and booking-provider cooperation are confirmed.
   before their affected records move. After Property 41, delete the ownership bridge
   and all remaining Property snapshot infrastructure.
   The protected Preview deployment has passed hosted detail, listing, search,
-  homepage, sitemap, cache, related-card and runtime-log checks through DLF Primus in
+  homepage, sitemap, cache, related-card and runtime-log checks through Emaar Digi Home in
   both locales. Each completed Property has a reversible unpublish/republish
   no-fallback proof at its approved batch cadence. GCR's lifecycle
   rehearsal exposed and fixed a related-card
@@ -140,7 +141,7 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining nine Properties one at a time. Media for one Property may be
+  Continue the remaining seven Properties one at a time. Media for one Property may be
   downloaded, verified and uploaded as a batch after its complete read-only preflight
   and fresh recovery point; concurrent or bulk cross-Property import, publication and
   public cutover remain disabled. Ownership entry, bilingual QA and frontend-source
@@ -152,29 +153,29 @@ content ownership, and booking-provider cooperation are confirmed.
   Property, then close every batch of at most three with the complete test, lint,
   typecheck, locale, route, build, protected-deployment and isolated-restore gate.
   Repeat the full gate immediately after a shared contract change or suspicious
-  result. The fresh public-schema post-lifecycle DLF Primus archive is the current
-  checkpoint. It is 887,841 bytes, mode `0600`, has SHA-256
-  `4723aeb18b88c3957005146e905a9ec8458a652f1ebcbd2c338283371f1ec3a6` and the
+  result. The fresh public-schema post-lifecycle Emaar Digi Home archive is the current
+  checkpoint. It is 904,115 bytes, mode `0600`, has SHA-256
+  `c28cd41251cccc346656d52d680b185a75552de8b1f6d75bb3fd65da9b5f8eb4` and the
   established 903-line PostgreSQL 17 catalog scope. An isolated PostgreSQL 17 restore
-  reproduced seven migrations, 489 Media, seven Cities, 124 Amenities, 40 FAQs, 59
-  Testimonials, 32 Properties and one User, with DLF Primus published at sort order
-  nine and feature groups 20/11/7.
-  Protected Preview deployment `dpl_FeCA4TtAj8L4BhtBBnchmNnTPnBD` is Ready from
-  the locally verified compressed prebuilt artifact. Hosted English and Japanese
-  DLF Primus details, service-apartment roots, Gurugram listing, one-month search,
-  homepage exclusion and sitemap entries passed. English desktop and Japanese 390px
-  details had one localized H1, the exact localized media alternative, no horizontal
-  overflow and the disabled enquiry boundary; error-level runtime logs were empty.
+  reproduced seven migrations, 509 Media, seven Cities, 124 Amenities, 40 FAQs, 59
+  Testimonials, 34 Properties and one User, with Emaar Digi Home published at sort
+  order five after its no-fallback lifecycle.
+  Protected Preview deployment `dpl_9APXphM34pTWSA3DZssgidh7iXJd` is Ready from
+  the verified compressed source upload. Hosted English and Japanese Anand Niketan
+  and Emaar Digi Home details, service-apartment roots, city listings, searches,
+  homepage placement or exclusion and sitemap entries passed. English desktop and
+  Japanese 390px Emaar details had one localized H1, all 18 ordered hero scenes, no
+  horizontal overflow and the disabled enquiry boundary; error-level runtime logs
+  were empty.
   No Production deployment or promotion occurred.
-  The remaining nine-Property decision ledger is now exact:
+  The remaining seven-Property decision ledger is now exact:
   - Central Park needs licensed, unwatermarked replacements for its three visible
     Square Yards floor plans, or explicit approval to remove that visible section.
-  - DLF Park Place needs correct Park Place floor-plan masters; its seven visible
-    documents belong to Park Heights, Park Towers and The Belaire.
+  - DLF Park Place needs clean licensed masters for six branded Park Heights/Park
+    Towers component plans and an approved replacement or removal for the unrelated
+    The Belaire seventh plan.
   - DLF Belaire needs clean licensed replacements or explicit rights for its seven
     visible PropTiger-watermarked floor plans.
-  - Emaar Digi Home needs its eighteen-image live hero reconstruction and an approved
-    outcome for twelve generic hotel or cross-Property Testimonials.
   - M3M Golf Estate needs explicit redistribution, credit and people clearance, or
     clean masters, for all twelve visibly marked `Actual Project Images` heroes.
   - Central Park Belgravia needs a clean primary image or explicit redistribution
@@ -183,9 +184,8 @@ content ownership, and booking-provider cooperation are confirmed.
     naming and the incomplete `DLF City Phase` nearby row resolved.
   - Kalhar/Kalhaar needs an approved canonical name, school-distance and map facts,
     shared Japanese labels, and a focal-position decision for four hero images.
-  - Anand Niketan needs property-specific replacement copy for the visible Golf
-    Links paragraph. Do not import or publish any of these nine until its stated exit
-    criteria are satisfied.
+  Do not import or publish any of these seven until its stated exit criteria are
+  satisfied.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
@@ -292,7 +292,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining 13-property reconstruction snapshot in
+- [ ] Replace the remaining seven-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies

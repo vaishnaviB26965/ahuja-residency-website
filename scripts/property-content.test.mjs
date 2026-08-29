@@ -292,9 +292,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 9);
+  assert.equal(factSlugs.length, 7);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 32);
+  assert.equal(cmsOwnedProperties.length, 34);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -418,6 +418,14 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     },
     {
       propertyType: "service-apartment",
+      slug: "anand-niketan",
+    },
+    {
+      propertyType: "service-apartment",
+      slug: "emaar-digi-home",
+    },
+    {
+      propertyType: "service-apartment",
       slug: "the-crest-velachery-chennai",
     },
     {
@@ -436,9 +444,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     snapshot.properties.filter(
       ({ propertyType }) => propertyType === "service-apartment",
     ).length,
-    9,
+    7,
   );
-  assert.equal(serviceApartments.length, 9);
+  assert.equal(serviceApartments.length, 7);
   assert.equal(serviceApartments[0].slug, "central-park");
   assert.equal(serviceApartments[0].sortOrder, 2);
   assert.equal(hotels.length, 0);
@@ -484,6 +492,8 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.ok(!Object.hasOwn(propertyHomepageImages, "78gokuldham-ahmedabad"));
   assert.ok(!Object.hasOwn(propertyHomepageImages, "one49-ahmedabad"));
   assert.ok(!Object.hasOwn(propertyHomepageImages, "shanti-niketan"));
+  assert.ok(!Object.hasOwn(propertyHomepageImages, "anand-niketan"));
+  assert.ok(!Object.hasOwn(propertyHomepageImages, "emaar-digi-home"));
   assert.ok(!Object.hasOwn(propertyHomepageImages, "dlf-primus-gurgaon"));
 
   for (const [locale, properties] of Object.entries(localized)) {
@@ -590,6 +600,18 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       !Object.hasOwn(
         listings.serviceApartments.listings,
         "shanti-niketan",
+      ),
+    );
+    assert.ok(
+      !Object.hasOwn(
+        listings.serviceApartments.listings,
+        "anand-niketan",
+      ),
+    );
+    assert.ok(
+      !Object.hasOwn(
+        listings.serviceApartments.listings,
+        "emaar-digi-home",
       ),
     );
     assert.ok(

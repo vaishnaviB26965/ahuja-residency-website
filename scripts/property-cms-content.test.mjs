@@ -2622,6 +2622,296 @@ test("maps Shanti Niketan's shared hero, content, and enquiry contracts from Pay
   assert.equal(listing.sortOrder, 22);
 });
 
+test("maps Anand Niketan's shared hero and corrected neighbourhood content from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/Copy-of-DSC00520-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00569-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00585-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00515-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00485-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00437-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00425-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00414-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00395-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00379-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00366-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00338-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00293-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00277-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00260-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00252-copy-scaled.jpg",
+  ];
+  const heroImages = heroUrls.map((url, index) =>
+    media(12800 + index, url, `Anand hero ${index + 1}`),
+  );
+  const listingImage = media(
+    12900,
+    "/api/media/file/Copy-of-DSC00825-1-scaled.jpg",
+    "Anand Niketan bedroom",
+  );
+  const summary =
+    "Anand Niketan has a modern yet culturally rich atmosphere. The presence of Embassies and international organizations adds a global touch to the local culture.";
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 13000,
+      name: "Delhi",
+      slug: "delhi",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About ANAND NIKETAN-Delhi" },
+      { blockType: "paragraph", lead: "Demographics", text: "Residents" },
+      { blockType: "paragraph", lead: "Community Engagement", text: "Community" },
+      { blockType: "paragraph", lead: "Local Culture", text: summary },
+      { blockType: "heading", level: "3", text: "Housing" },
+      { blockType: "paragraph", text: "Overview" },
+      { blockType: "paragraph", lead: "Homes", text: "Homes" },
+      { blockType: "paragraph", lead: "Floors", text: "Floors" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: [amenity(13100, "anand-hotel-intercom")],
+        title: "Hotel Amenities",
+      },
+      {
+        amenities: Array.from({ length: 8 }, (_, index) =>
+          amenity(13200 + index, `anand-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(13300 + index, `anand-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage,
+    listingTitle: "Anand Niketan -DELHI",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "Surroundings",
+        places: Array.from({ length: 4 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Nearby place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: listingImage,
+      title: "Anand Niketan",
+    },
+    slug: "anand-niketan",
+    sortOrder: 23,
+    summary,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.equal(result.property.summary, summary);
+  assert.doesNotMatch(result.property.summary, /Golf Links/i);
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.equal(listing.image, result.property.seo.image);
+  assert.ok(!heroUrls.includes(listing.image));
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Hotel Amenities", 1],
+      ["Safety & Infrastructure", 8],
+      ["Room Amenities", 6],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 8);
+  assert.ok(
+    result.property.detailBlocks.every(({ text }) => !/Golf Links/i.test(text)),
+  );
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [4],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.city, "Delhi");
+  assert.equal(listing.slug, "anand-niketan");
+  assert.equal(listing.sortOrder, 23);
+});
+
+test("maps Emaar Digi Home's 18-image hero and corrected visible content from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/Copy-of-DSC01254-scaled.jpg",
+    "/api/media/file/Copy-of-DSC01219-scaled.jpg",
+    "/api/media/file/Copy-of-DSC01177-scaled.jpg",
+    "/api/media/file/Copy-of-DSC01154-scaled.jpg",
+    "/api/media/file/Copy-of-DSC01129-scaled.jpg",
+    "/api/media/file/Copy-of-DSC01108-scaled.jpg",
+    "/api/media/file/Copy-of-DSC01086-scaled.jpg",
+    "/api/media/file/Copy-of-DSC01064-scaled.jpg",
+    "/api/media/file/Copy-of-DSC01028-copy-scaled.jpg",
+    "/api/media/file/Copy-of-DSC01010-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00998-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00966-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00865-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00832-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00825-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00757-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00717-scaled.jpg",
+    "/api/media/file/Copy-of-DSC00677-scaled.jpg",
+  ];
+  const heroImages = heroUrls.map((url, index) =>
+    media(13400 + index, url, `Emaar Digi Home hero ${index + 1}`),
+  );
+  const listingImage = media(
+    13500,
+    "/api/media/file/Emaar-Digi-Homes.jpg",
+    "Architectural rendering of the Emaar Digi Home residential towers in Gurugram",
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 13600,
+      name: "Gurugram",
+      slug: "gurugram",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      { blockType: "heading", level: "3", text: "About Emaar Digihomes Gurugram" },
+      { blockType: "paragraph", text: "Overview" },
+      { blockType: "paragraph", lead: "Location", text: "Sector 62" },
+      {
+        blockType: "heading",
+        level: "3",
+        text: "Experience the Finest Lifestyle at Emaar Digihomes, Gurugram",
+      },
+      { blockType: "paragraph", text: "Serviced apartments" },
+      { blockType: "paragraph", text: "Amenities" },
+      { blockType: "paragraph", text: "Lifestyle" },
+      { blockType: "heading", level: "4", text: "Why stay" },
+      { blockType: "paragraph", text: "Location benefits" },
+      { blockType: "paragraph", text: "Hospitality" },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 11 }, (_, index) =>
+          amenity(13700 + index, `emaar-top-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 10 }, (_, index) =>
+          amenity(13800 + index, `emaar-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 6 }, (_, index) =>
+          amenity(13900 + index, `emaar-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage,
+    listingTitle: "EMAAR DIGI HOME – Gurugram",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 5 }, (_, index) => ({
+          distance: `${index + 1} min`,
+          name: `Nearby place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description:
+        "Explore fully furnished 2 BHK serviced apartments at Emaar Digi Home in Sector 62, Gurugram, with housekeeping and Wi-Fi from Ahuja Residences.",
+      image: listingImage,
+      title: "Luxury 2 BHK Serviced Apartments Gurgaon | Ahuja Residences",
+    },
+    slug: "emaar-digi-home",
+    sortOrder: 5,
+    summary: "Emaar Digi Home summary",
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.equal(result.property.heroImages[2].alt, "Emaar Digi Home hero 3");
+  assert.equal(result.property.heroImages[7].alt, "Emaar Digi Home hero 8");
+  assert.equal(listing.image, result.property.seo.image);
+  assert.ok(!heroUrls.includes(listing.image));
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Top Amenities", 11],
+      ["Safety & Infrastructure", 10],
+      ["Room Amenities", 6],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 10);
+  assert.equal(
+    result.property.detailBlocks[3].text,
+    "Experience the Finest Lifestyle at Emaar Digihomes, Gurugram",
+  );
+  assert.ok(
+    result.property.detailBlocks.every(({ text }) => !/DLF Park Place/i.test(text)),
+  );
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [5],
+  );
+  assert.doesNotMatch(result.property.seo.description, /\bbook\b|best rates/i);
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.city, "Gurugram");
+  assert.equal(listing.slug, "emaar-digi-home");
+  assert.equal(listing.sortOrder, 5);
+});
+
 test("maps The Crest's five-image hero and visible enquiry content from Payload", () => {
   const heroUrls = [
     "/api/media/file/Banner.jpg",
@@ -3284,8 +3574,9 @@ test("keeps Primus, The Room, La Lagune, Castle and Metrozone ordered across the
   );
 });
 
-test("keeps Hines, Ireo and Suncity ordered around the remaining Gurugram snapshot listing", () => {
+test("keeps CMS-owned Emaar, Hines, Ireo and Suncity ordered together", () => {
   const result = mergePropertyListings(
+    [],
     [
       {
         city: "Gurugram",
@@ -3294,8 +3585,6 @@ test("keeps Hines, Ireo and Suncity ordered around the remaining Gurugram snapsh
         sortOrder: 5,
         title: "Emaar",
       },
-    ],
-    [
       {
         city: "Gurugram",
         image: "hines.webp",
@@ -3318,7 +3607,12 @@ test("keeps Hines, Ireo and Suncity ordered around the remaining Gurugram snapsh
         title: "Suncity",
       },
     ],
-    ["hines-elevate", "ireo-grand-arch", "suncity-platinum-towers"],
+    [
+      "emaar-digi-home",
+      "hines-elevate",
+      "ireo-grand-arch",
+      "suncity-platinum-towers",
+    ],
   );
 
   assert.deepEqual(
@@ -3372,7 +3666,7 @@ test("keeps CMS-owned Defence Colony and Vasant Vihar ordered before the remaini
   );
 });
 
-test("keeps CMS-owned Gokuldham, ONE49, Shanti and The Crest around the remaining snapshots", () => {
+test("keeps CMS-owned Gokuldham, ONE49, Shanti, Anand and The Crest around the remaining snapshots", () => {
   const result = mergePropertyListings(
     [
       {
@@ -3388,13 +3682,6 @@ test("keeps CMS-owned Gokuldham, ONE49, Shanti and The Crest around the remainin
         slug: "kalhar-blues-greens-ahmedabad",
         sortOrder: 20,
         title: "Kalhar",
-      },
-      {
-        city: "Delhi",
-        image: "anand.webp",
-        slug: "anand-niketan",
-        sortOrder: 23,
-        title: "Anand Niketan",
       },
     ],
     [
@@ -3420,6 +3707,13 @@ test("keeps CMS-owned Gokuldham, ONE49, Shanti and The Crest around the remainin
         title: "Shanti Niketan",
       },
       {
+        city: "Delhi",
+        image: "anand.webp",
+        slug: "anand-niketan",
+        sortOrder: 23,
+        title: "Anand Niketan",
+      },
+      {
         city: "Chennai",
         image: "crest.webp",
         slug: "the-crest-velachery-chennai",
@@ -3431,6 +3725,7 @@ test("keeps CMS-owned Gokuldham, ONE49, Shanti and The Crest around the remainin
       "78gokuldham-ahmedabad",
       "one49-ahmedabad",
       "shanti-niketan",
+      "anand-niketan",
       "the-crest-velachery-chennai",
     ],
   );

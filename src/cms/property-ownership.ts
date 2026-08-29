@@ -129,6 +129,14 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
   },
   {
     propertyType: "service-apartment",
+    slug: "anand-niketan",
+  },
+  {
+    propertyType: "service-apartment",
+    slug: "emaar-digi-home",
+  },
+  {
+    propertyType: "service-apartment",
     slug: "the-crest-velachery-chennai",
   },
   {
