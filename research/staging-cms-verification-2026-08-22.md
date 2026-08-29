@@ -2780,9 +2780,9 @@ one User; Emaar restored published at sort order five. Database recovery still
 cannot recreate Blob objects independently, so hosted Media replacement and deletion
 remain disabled.
 
-## Remaining snapshot Property decision ledger — 2026-08-29
+## Snapshot Property decision ledger before Kalhaar and The Vilas — 2026-08-29
 
-After the Anand and Emaar cutovers, the frontend snapshot contains exactly seven
+After the Anand Niketan and Emaar Digi Home cutovers, the frontend snapshot contains exactly seven
 service apartments and no Hotels. Each remains behind a concrete correctness or
 media gate:
 
@@ -2909,3 +2909,86 @@ time, offered-villa and service claims, amenities, every nearby value and enquir
 delivery still need owner verification. PostgreSQL recovery still does not recreate
 Blob objects independently, so hosted Media replacement and deletion remain
 disabled.
+
+## Emaar MGF The Vilas Preview migration — 2026-08-29
+
+The remaining Emaar ambiguity had a bounded first-party resolution. The current MGF
+project page identifies `The Vilas` in Sector 25, Gurugram/Gurgaon and describes a
+mix of villas and apartment towers with Mediterranean and Andalusian architecture,
+a clubhouse, swimming pool, gymnasium, parking, security and recreation. Preview
+uses that display identity and Gurugram location while preserving the indexed public
+slug and route. It omits the Production source's terminal `DLF City Phase` nearby
+row because the label is incomplete and no phase can be inferred safely. The
+unsupported 35-unit, 3,500–5,978-square-foot and 2/3 BHK statements were removed
+instead of becoming guest or machine-readable claims.
+
+The corrected graph contains one Property, existing Gurugram, 29 existing Amenities
+in visible groups 1/9/12/7, eleven ordered hero originals, one separate listing/SEO
+original, six detail blocks, nearby groups 3/5/2 and enquiry-only action. It contains
+no gallery, rooms, floor plans, FAQs, Testimonials, map, reviews or related cards.
+The corrected dry run reported 39 distinct Media with role counts 29 Amenity, eleven
+hero, one listing and one SEO relationship, one City and one Property, with no
+conflicts, deletes or publications. The pre-write public-schema archive
+`preview-pre-emaar-vilas-20260829.dump` is 911,793 bytes, mode `0600`, has SHA-256
+`81d724442aa1be4075858ee24aa4c266395e1d2a900b8219496538864091daf1`
+and 904 PostgreSQL 17 catalog entries.
+
+The guarded apply created twelve property Media and the draft Property, reused all
+27 icon Media, 29 Amenities and Gurugram, and updated or deleted nothing. All 39
+public Media deliveries passed, anonymous published reads remained empty and the
+immediate rerun reported every selected record unchanged. Publication promoted only
+the Property and left all 30 versioned dependencies unchanged. The ownership cutover
+then added only `emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram` and physically
+removed exactly its generated facts, paired detail records, service-apartment
+listing row and paired listing copy. It never had a frontend booking record or
+homepage image override. The resulting seam is 36 CMS-owned and five snapshot
+Properties, still 41 exact and disjoint identities; both indexed routes and the
+homepage featured identity remain intact.
+
+The complete prebuilt gate passed 150 Node 24 tests, full source lint, strict
+TypeScript, the locale audit covering 151 messages and 7,201 content values across
+26 pairs and 74 localized files, the 140-identity route audit and a 285-page
+production build. Vercel CLI
+54.17.1 uploaded the exact verified output as one supported `tgz` archive. Protected
+Preview deployment `dpl_AmwUviSaVjHaVLMUjUjCe7mZXAeG` reached Ready at
+`https://ahuja-residences-website-amiuh8a62-akshaypatelys-projects.vercel.app`;
+no Production flag, promotion or Production mutation occurred.
+
+Codex Browser verified English desktop and Japanese 390-by-844 detail pages with
+the localized `The Vilas` identity, one H1, the eleven-image hero and no visible
+layout spill. Authenticated protected reads confirmed both details, both
+service-apartment roots, the Gurugram archive, property search, homepage and dynamic
+sitemap. The roots preserve Vasant Vihar sort 17, The Vilas sort 18 and 78@Gokuldham
+sort 19. The detail output contains neither the stale Delhi assertion nor the
+incomplete nearby row, and the hosted sweep produced no error-level runtime logs.
+
+The deployed prebuilt output correctly retained its published prerender after the
+database changed and was not accepted as lifecycle evidence. The authoritative
+focused lifecycle used fresh deployment-scoped local cache identities against the
+exact Preview database. While unpublished, both localized detail routes returned
+HTTP 404 and The Vilas disappeared from both roots, the Gurugram archive, property
+search, homepage and sitemap without restoring the deleted snapshot. Republish
+promoted only the Property, left all 30 dependencies unchanged and restored every
+consumer on the first fresh-cache read. A first generated-cache attempt produced a
+local JSON parse fault on home/search and was explicitly rejected; moving that
+generated output aside and repeating the complete unpublished and republished reads
+produced only the expected 404/200 states.
+
+The authoritative post-lifecycle state is eight migrations, 527 Media, seven Cities,
+124 Amenities, 40 FAQs, 59 Testimonials, 36 Properties and one User. The fresh
+public-schema archive `preview-post-emaar-vilas-lifecycle-20260829.dump` is 920,687
+bytes, mode `0600`, has SHA-256
+`9f8291b338d7de9c6e15714918965aef4f601cde84526a62ccc85f606139bd0b`
+and 904 PostgreSQL 17 catalog entries. The immediately prior post-Kalhaar archive
+remains the latest isolated PostgreSQL 17 restore and batch-boundary proof; this
+one-Property batch did not change the schema.
+
+This completes The Vilas for isolated Preview, not Production. Durable rights and
+credit remain required for twelve property photos and 27 icon candidates. Owner
+verification remains required for all 29 visible Amenities, ten retained nearby
+distances, the official MGF-supported descriptive claims, the offered-stay scope and
+enquiry delivery. PostgreSQL recovery still does not recreate Blob objects
+independently, so hosted Media replacement and deletion remain disabled. The five
+remaining snapshot Properties are Central Park, DLF Park Place, DLF Belaire, M3M
+Golf Estate and Central Park Belgravia; each remains behind the exact media gate in
+the current ROADMAP ledger.

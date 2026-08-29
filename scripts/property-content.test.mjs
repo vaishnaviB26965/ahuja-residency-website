@@ -300,9 +300,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 6);
+  assert.equal(factSlugs.length, 5);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 35);
+  assert.equal(cmsOwnedProperties.length, 36);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -444,6 +444,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       propertyType: "service-apartment",
       slug: "kalhar-blues-greens-ahmedabad",
     },
+    {
+      propertyType: "service-apartment",
+      slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
+    },
   ]);
   assert.equal(allSlugs.length, 41);
   assert.equal(new Set(allSlugs).size, allSlugs.length);
@@ -456,9 +460,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     snapshot.properties.filter(
       ({ propertyType }) => propertyType === "service-apartment",
     ).length,
-    6,
+    5,
   );
-  assert.equal(serviceApartments.length, 6);
+  assert.equal(serviceApartments.length, 5);
   assert.equal(serviceApartments[0].slug, "central-park");
   assert.equal(serviceApartments[0].sortOrder, 2);
   assert.equal(hotels.length, 0);
@@ -509,6 +513,12 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.ok(!Object.hasOwn(propertyHomepageImages, "dlf-primus-gurgaon"));
   assert.ok(
     !Object.hasOwn(propertyHomepageImages, "kalhar-blues-greens-ahmedabad"),
+  );
+  assert.ok(
+    !Object.hasOwn(
+      propertyHomepageImages,
+      "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
+    ),
   );
 
   for (const [locale, properties] of Object.entries(localized)) {
@@ -639,6 +649,12 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       !Object.hasOwn(
         listings.serviceApartments.listings,
         "kalhar-blues-greens-ahmedabad",
+      ),
+    );
+    assert.ok(
+      !Object.hasOwn(
+        listings.serviceApartments.listings,
+        "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
       ),
     );
     assert.ok(

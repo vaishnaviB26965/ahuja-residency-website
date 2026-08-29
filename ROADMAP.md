@@ -97,11 +97,12 @@ content ownership, and booking-provider cooperation are confirmed.
   Ozone Group Chennai, Hines Elevate, IREO Grand Arch, Suncity Platinum Towers,
   Defence Colony Delhi, Vasant Vihar Delhi, 78@Gokuldham Ahmedabad, ONE49
   Ahmedabad, Shanti Niketan Delhi, The Crest – Velachery, Chennai, DLF Primus
-  Gurgaon, Anand Niketan, Emaar Digi Home and Kalhaar Blues & Greens Ahmedabad
+  Gurgaon, Anand Niketan, Emaar Digi Home, Kalhaar Blues & Greens Ahmedabad and
+  Emaar MGF The Vilas
   are published in English and Japanese against the exact Preview
   backend, their frontend runtime
-  records are deleted, and the ownership manifest contains exactly those 35
-  Properties. The other six Properties remain snapshot-owned. All 16 Hotels are now
+  records are deleted, and the ownership manifest contains exactly those 36
+  Properties. The other five Properties remain snapshot-owned. All 16 Hotels are now
   CMS-owned; the remaining snapshot and frontend booking map contain no Hotel
   records.
   Current-public media and reconstructed facts are approved for this Preview
@@ -126,7 +127,7 @@ content ownership, and booking-provider cooperation are confirmed.
   before their affected records move. After Property 41, delete the ownership bridge
   and all remaining Property snapshot infrastructure.
   The protected Preview deployment has passed hosted detail, listing, search,
-  homepage, sitemap, cache, related-card and runtime-log checks through Kalhaar Blues & Greens in
+  homepage, sitemap, cache, related-card and runtime-log checks through Emaar MGF The Vilas in
   both locales. Each completed Property has a reversible unpublish/republish
   no-fallback proof at its approved batch cadence. GCR's lifecycle
   rehearsal exposed and fixed a related-card
@@ -141,7 +142,7 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining six Properties one at a time. Media for one Property may be
+  Continue the remaining five Properties one at a time. Media for one Property may be
   downloaded, verified and uploaded as a batch after its complete read-only preflight
   and fresh recovery point; concurrent or bulk cross-Property import, publication and
   public cutover remain disabled. Ownership entry, bilingual QA and frontend-source
@@ -153,22 +154,22 @@ content ownership, and booking-provider cooperation are confirmed.
   Property, then close every batch of at most three with the complete test, lint,
   typecheck, locale, route, build, protected-deployment and isolated-restore gate.
   Repeat the full gate immediately after a shared contract change or suspicious
-  result. The fresh public-schema post-lifecycle Kalhaar archive is the current
-  checkpoint. It is 921,350 bytes, mode `0600`, has SHA-256
-  `6d5f5eba4c5439ba3f64be3267dd59cf37d76102f490853dcd7ea022ebaded6c` and 904
-  PostgreSQL 17 catalog entries. An isolated PostgreSQL 17 restore reproduced eight
-  migrations, 515 Media, seven Cities, 124 Amenities, 40 FAQs, 59 Testimonials,
-  35 Properties and one User, with Kalhaar published at sort order 20 and focal rows
-  `50/50, 50/50, 0/50, 0/50, 0/50, 0/50` after its no-fallback lifecycle.
-  Protected Preview deployment `dpl_9EkMketzi9WvGoWJRSnMhnRWYzxn` is Ready from
-  the verified compressed prebuilt upload. Hosted English and Japanese Kalhaar
-  details, service-apartment roots, Ahmedabad listings, searches, homepage placement
-  and sitemap entries passed. English desktop and Japanese 390px details had one
-  localized H1, all six ordered hero scenes with the relationship-level crop,
-  no horizontal overflow, the validated Google Maps destination and the disabled
-  enquiry boundary; error-level and 5xx runtime logs were empty.
+  result. The fresh public-schema post-lifecycle Emaar MGF The Vilas archive is the
+  current checkpoint. It is 920,687 bytes, mode `0600`, has SHA-256
+  `9f8291b338d7de9c6e15714918965aef4f601cde84526a62ccc85f606139bd0b` and 904
+  PostgreSQL 17 catalog entries. The authoritative Preview state is eight migrations,
+  527 Media, seven Cities, 124 Amenities, 40 FAQs, 59 Testimonials, 36 Properties
+  and one User, with The Vilas published at sort order 18 after its no-fallback
+  lifecycle. The last isolated PostgreSQL 17 restore remains the immediately prior
+  post-Kalhaar batch-boundary proof; no schema changed in this one-Property batch.
+  Protected Preview deployment `dpl_AmwUviSaVjHaVLMUjUjCe7mZXAeG` is Ready from
+  the verified compressed prebuilt upload. Hosted English desktop and Japanese 390px
+  The Vilas details, service-apartment roots, Gurugram listing, search, homepage and
+  sitemap entries passed with one localized H1, the exact eleven-image graph, no
+  stale Delhi claim or incomplete nearby row, and the disabled enquiry boundary;
+  error-level runtime logs were empty.
   No Production deployment or promotion occurred.
-  The remaining six-Property decision ledger is now exact:
+  The remaining five-Property decision ledger is now exact:
   - Central Park needs licensed, unwatermarked replacements for its three visible
     Square Yards floor plans, or explicit approval to remove that visible section.
   - DLF Park Place needs clean licensed masters for six branded Park Heights/Park
@@ -180,14 +181,16 @@ content ownership, and booking-provider cooperation are confirmed.
     clean masters, for all twelve visibly marked `Actual Project Images` heroes.
   - Central Park Belgravia needs a clean primary image or explicit redistribution
     and brand-use approval for the baked-in Central Park wordmark.
-  - Emaar MGF The Villas needs canonical Delhi/Gurugram geography, `Vilas`/`Villas`
-    naming and the incomplete `DLF City Phase` nearby row resolved.
-  Do not import or publish any of these six until its stated exit criteria are
+  Do not import or publish any of these five until its stated exit criteria are
   satisfied.
   Kalhaar is complete only for isolated Preview. Production still requires durable
   rights and credit for its six property photos and icon set, and owner verification
   of the acreage, travel time, offered-villa/service claims, amenities and all seven
   nearby descriptions and distances.
+  Emaar MGF The Vilas is likewise complete only for isolated Preview. Production
+  still requires durable rights and credit for its twelve property photos and 27
+  icon files, confirmation of the 29 visible Amenities, ten retained nearby
+  distances, the official MGF-supported project description and enquiry delivery.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`
   components with a typed Payload Homepage global and Media relationships.
@@ -294,7 +297,7 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [ ] Replace the remaining six-property reconstruction snapshot in
+- [ ] Replace the remaining five-property reconstruction snapshot in
   `_data/property-content.generated.json` with reviewed, published Payload Property,
   Room, Amenity, Media, FAQ, and location data. Resolve the production copy, SEO,
   room-dimension, hero-media, floor-plan-label, and testimonial inconsistencies

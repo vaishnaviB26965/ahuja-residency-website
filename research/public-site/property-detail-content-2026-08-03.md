@@ -83,7 +83,10 @@ editorial review. Known defects include:
   reconstruction corrects the heading, reconstructs the eighteen-image live hero
   and omits twelve demonstrably cross-property hotel Testimonials.
 - Castle Rock Hiranandani references Jaipur Airport.
-- Emaar MGF The Villas says it is in Delhi despite its Gurugram location.
+- Emaar MGF The Villas Production says it is in Delhi despite its Gurugram
+  location. The Preview reconstruction uses the project owner's current `The Vilas`
+  identity and Sector 25 Gurugram location while preserving the indexed route slug:
+  <https://mgfgroup.in/the-villas-gurugram.html>.
 - Hotel room dimensions and room-type descriptions conflict on Mayfield Garden,
   Parklane, AIR, and Fontana Bay.
 - Cyber City 1 labels its only captured room type as Superior while its FAQs and
@@ -183,13 +186,17 @@ editorial review. Known defects include:
   developer partnership, designer attribution, complete amenity list, and all six
   nearby travel times. The production Japanese page leaves most nearby names and times
   in English; the local pair translates them without altering the stated values.
-- Emaar MGF The Villas has three visible production surroundings categories that the
-  earlier snapshot flattened; the local snapshot now preserves Connectivity,
-  Infrastructure, and Neighborhood as separate groups. Verify the 35-unit,
-  3,500–5,978 sq. ft., 2 BHK, 3 BHK, amenity, and all 11 distance/time claims. The copy
-  repeatedly calls Sector 25 part of Delhi while naming the property and city Gurugram,
-  and its final "DLF City Phase" place label is incomplete. Production Japanese also
-  changed BHK to LDK; the reviewed pair retains the source accommodation type.
+- Emaar MGF The Villas has three visible Production surroundings categories that the
+  earlier snapshot flattened. Preview preserves Connectivity, Infrastructure and
+  Neighborhood as separate groups but deliberately omits the final incomplete `DLF
+  City Phase` row rather than guessing its destination. The bounded reconstruction
+  removes the unsupported 35-unit, 3,500–5,978 sq. ft. and 2/3 BHK statements and uses
+  the project owner's current `The Vilas`, Sector 25 Gurugram description of villas,
+  apartment towers, Mediterranean/Andalusian architecture, clubhouse, pool, gym,
+  parking, security and recreation. Before Production, verify all 29 visible Amenity
+  relationships, the ten retained distance/time claims, durable rights and credit for
+  twelve photos and 27 icon files, and the offered-stay/enquiry contract. Production
+  Japanese changed BHK to LDK; Preview no longer exposes that unsupported inventory.
 - The Crest Velachery metadata says "Book" although the local booking and enquiry
   integrations remain intentionally inactive. Resolve that claim before enabling the
   route publicly. Also verify its ready-to-move status, 3 BHK and 17-acre claims, full

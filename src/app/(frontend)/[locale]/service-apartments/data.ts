@@ -42,11 +42,4 @@ export const serviceApartments = [
     slug: "belgravia-central-park-ii",
     sortOrder: 15,
   },
-  {
-    city: "Gurugram",
-    image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/7-2.jpg",
-    slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
-    sortOrder: 18,
-  },
 ] as const satisfies readonly PropertyListingSource<ServiceApartmentCity>[];

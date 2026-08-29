@@ -3547,6 +3547,135 @@ test("maps Kalhaar's six-image focal, map, and visible enquiry contracts from Pa
   assert.equal(listing.sortOrder, 20);
 });
 
+test("maps The Vilas's corrected identity, live hero, and enquiry content from Payload", () => {
+  const heroUrls = [
+    "/api/media/file/7-1.jpg",
+    "/api/media/file/1.jpg",
+    "/api/media/file/2.jpg",
+    "/api/media/file/4.jpg",
+    "/api/media/file/8.jpg",
+    "/api/media/file/9.jpg",
+    "/api/media/file/14.jpg",
+    "/api/media/file/10.jpg",
+    "/api/media/file/11.jpg",
+    "/api/media/file/17.jpg",
+    "/api/media/file/16.jpg",
+  ];
+  const heroImages = heroUrls.map((url, index) =>
+    media(13300 + index, url, `The Vilas hero ${index + 1}`),
+  );
+  const listingImage = media(
+    13400,
+    "/api/media/file/7-2.jpg",
+    "Emaar MGF The Vilas, DLF Phase 2, Sector 25, Gurugram",
+  );
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 13500,
+      name: "Gurugram",
+      slug: "gurugram",
+      updatedAt: now,
+    },
+    detailBlocks: Array.from({ length: 6 }, (_, index) =>
+      index % 2 === 0
+        ? { blockType: "heading", level: index === 4 ? "4" : "3", text: `Heading ${index + 1}` }
+        : { blockType: "paragraph", text: `Paragraph ${index + 1}` },
+    ),
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: [amenity(13600, "property-intercom")],
+        title: "Hotel Amenities",
+      },
+      {
+        amenities: Array.from({ length: 9 }, (_, index) =>
+          amenity(13700 + index, `vilas-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 12 }, (_, index) =>
+          amenity(13800 + index, `vilas-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 7 }, (_, index) =>
+          amenity(13900 + index, `vilas-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages,
+    listingImage,
+    listingTitle: "Emaar MGF The Vilas, DLF Phase 2, Sector 25, Guru...",
+    mapEmbedUrl: "",
+    name: "Emaar MGF The Vilas, DLF Phase 2, Sector 25, Gurugram",
+    nearbyGroups: [3, 5, 2].map((count, groupIndex) => ({
+      heading: `Nearby ${groupIndex + 1}`,
+      places: Array.from({ length: count }, (_, index) => ({
+        distance: `${index + 1} km`,
+        name: `Place ${groupIndex + 1}.${index + 1}`,
+      })),
+    })),
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: listingImage,
+      title: "Emaar MGF The Vilas",
+    },
+    slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
+    sortOrder: 18,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.equal(
+    result.property.name,
+    "Emaar MGF The Vilas, DLF Phase 2, Sector 25, Gurugram",
+  );
+  assert.deepEqual(
+    result.property.heroImages.map(({ url }) => url),
+    heroUrls,
+  );
+  assert.equal(listing.image, result.property.seo.image);
+  assert.notEqual(result.property.heroImages[0].url, listing.image);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Hotel Amenities", 1],
+      ["Top Amenities", 9],
+      ["Safety & Infrastructure", 12],
+      ["Room Amenities", 7],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 6);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [3, 5, 2],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.slug, "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram");
+  assert.equal(listing.sortOrder, 18);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -3808,17 +3937,9 @@ test("keeps CMS-owned Emaar, Hines, Ireo and Suncity ordered together", () => {
   );
 });
 
-test("keeps CMS-owned Defence Colony and Vasant Vihar ordered before the remaining Emaar snapshot", () => {
+test("keeps CMS-owned Defence Colony, Vasant Vihar and The Vilas ordered together", () => {
   const result = mergePropertyListings(
-    [
-      {
-        city: "Gurugram",
-        image: "emaar.webp",
-        slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
-        sortOrder: 18,
-        title: "Emaar",
-      },
-    ],
+    [],
     [
       {
         city: "Delhi",
@@ -3834,8 +3955,19 @@ test("keeps CMS-owned Defence Colony and Vasant Vihar ordered before the remaini
         sortOrder: 17,
         title: "Vasant Vihar",
       },
+      {
+        city: "Gurugram",
+        image: "emaar.webp",
+        slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
+        sortOrder: 18,
+        title: "The Vilas",
+      },
     ],
-    ["defence-colony-delhi", "vasant-vihar-delhi"],
+    [
+      "defence-colony-delhi",
+      "vasant-vihar-delhi",
+      "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
+    ],
   );
 
   assert.deepEqual(
@@ -3848,18 +3980,17 @@ test("keeps CMS-owned Defence Colony and Vasant Vihar ordered before the remaini
   );
 });
 
-test("keeps CMS-owned Gokuldham through Kalhaar, ONE49, Shanti, Anand and The Crest around the remaining snapshots", () => {
+test("keeps CMS-owned The Vilas through Gokuldham, Kalhaar, ONE49, Shanti, Anand and The Crest ordered together", () => {
   const result = mergePropertyListings(
+    [],
     [
       {
         city: "Gurugram",
         image: "emaar.webp",
         slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
         sortOrder: 18,
-        title: "Emaar",
+        title: "The Vilas",
       },
-    ],
-    [
       {
         city: "Ahmedabad",
         image: "gokuldham.webp",
@@ -3904,6 +4035,7 @@ test("keeps CMS-owned Gokuldham through Kalhaar, ONE49, Shanti, Anand and The Cr
       },
     ],
     [
+      "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
       "78gokuldham-ahmedabad",
       "kalhar-blues-greens-ahmedabad",
       "one49-ahmedabad",

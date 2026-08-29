@@ -70,7 +70,7 @@ announcements are paired; stable slugs, filter values, and media URLs remain
 invariant. The homepage and noindex property-search results reuse the same city and
 property-title pairs rather than maintaining duplicate translation lists.
 
-Six Property details still use the shared reconstruction snapshot and
+Five Property details still use the shared reconstruction snapshot and
 exact-shape `src/content/property-details/en.json` and `ja.json` pairs. DLF Crest,
 Sunder Nagar, Ahuja Residency Noida, AIR by Ahuja Residences, AR Suites KLJ Square,
 Ahuja Residency SAGE, Ahuja Residences GCR, HAYs AIR by Ahuja Residences and AR
@@ -81,8 +81,8 @@ Mahindra Luminare, The Room – Central Park II, La-Lagune Gurugram, Castle Rock
 Hiranandani Mumbai, The Metrozone by Ozone Group Chennai, Hines Elevate, IREO
 Grand Arch, Suncity Platinum Towers, Defence Colony Delhi, Vasant Vihar Delhi,
 78@Gokuldham Ahmedabad, ONE49 Ahmedabad, Shanti Niketan Delhi, The Crest –
-Velachery, Chennai, DLF Primus Gurgaon, Anand Niketan, Emaar Digi Home and Kalhaar
-Blues & Greens Ahmedabad are explicitly
+Velachery, Chennai, DLF Primus Gurgaon, Anand Niketan, Emaar Digi Home, Kalhaar
+Blues & Greens Ahmedabad and Emaar MGF The Vilas are explicitly
 CMS-owned: their localized text, facts, relationships, booking configuration and
 media are read
 server-side from published Payload data instead. Related-property choices for DLF,
@@ -180,9 +180,9 @@ Luminare, The Room – Central Park II, La-Lagune Gurugram, Castle Rock Hiranand
 Mumbai, The Metrozone by Ozone Group Chennai, Hines Elevate, IREO Grand Arch,
 Suncity Platinum Towers, Defence Colony Delhi, Vasant Vihar Delhi,
 78@Gokuldham Ahmedabad, ONE49 Ahmedabad, Shanti Niketan Delhi, The Crest –
-Velachery, Chennai, DLF Primus Gurgaon, Anand Niketan, Emaar Digi Home and Kalhaar
-Blues & Greens Ahmedabad read
-published Payload only, while the remaining six slugs
+Velachery, Chennai, DLF Primus Gurgaon, Anand Niketan, Emaar Digi Home, Kalhaar
+Blues & Greens Ahmedabad and Emaar MGF The Vilas read
+published Payload only, while the remaining five slugs
 read the reviewed snapshot only. A slug
 enters that list only after it has durable media, a recovery point, publication
 approval and a reviewed cutover.

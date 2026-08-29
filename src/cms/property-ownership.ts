@@ -147,6 +147,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "kalhar-blues-greens-ahmedabad",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(
