@@ -292,9 +292,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   const ownedSlugs = cmsOwnedProperties.map((property) => property.slug);
   const allSlugs = [...factSlugs, ...ownedSlugs];
 
-  assert.equal(factSlugs.length, 10);
+  assert.equal(factSlugs.length, 9);
   assert.equal(new Set(factSlugs).size, factSlugs.length);
-  assert.equal(cmsOwnedProperties.length, 31);
+  assert.equal(cmsOwnedProperties.length, 32);
   assert.deepEqual(cmsOwnedProperties, [
     {
       propertyType: "hotel",
@@ -420,6 +420,10 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       propertyType: "service-apartment",
       slug: "the-crest-velachery-chennai",
     },
+    {
+      propertyType: "service-apartment",
+      slug: "dlf-primus-gurgaon",
+    },
   ]);
   assert.equal(allSlugs.length, 41);
   assert.equal(new Set(allSlugs).size, allSlugs.length);
@@ -432,9 +436,9 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
     snapshot.properties.filter(
       ({ propertyType }) => propertyType === "service-apartment",
     ).length,
-    10,
+    9,
   );
-  assert.equal(serviceApartments.length, 10);
+  assert.equal(serviceApartments.length, 9);
   assert.equal(serviceApartments[0].slug, "central-park");
   assert.equal(serviceApartments[0].sortOrder, 2);
   assert.equal(hotels.length, 0);
@@ -480,6 +484,7 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
   assert.ok(!Object.hasOwn(propertyHomepageImages, "78gokuldham-ahmedabad"));
   assert.ok(!Object.hasOwn(propertyHomepageImages, "one49-ahmedabad"));
   assert.ok(!Object.hasOwn(propertyHomepageImages, "shanti-niketan"));
+  assert.ok(!Object.hasOwn(propertyHomepageImages, "dlf-primus-gurgaon"));
 
   for (const [locale, properties] of Object.entries(localized)) {
     assert.deepEqual(
@@ -585,6 +590,12 @@ test("keeps snapshot and CMS-owned Property identities complete and disjoint", (
       !Object.hasOwn(
         listings.serviceApartments.listings,
         "shanti-niketan",
+      ),
+    );
+    assert.ok(
+      !Object.hasOwn(
+        listings.serviceApartments.listings,
+        "dlf-primus-gurgaon",
       ),
     );
     assert.ok(

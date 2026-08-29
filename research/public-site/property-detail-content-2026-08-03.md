@@ -74,7 +74,9 @@ editorial review. Known defects include:
 - 78@Gokuldham contains a DLF Park Place heading.
 - Anand Niketan opens with copy about Golf Links.
 - Shanti Niketan SEO names Vasant Vihar.
-- DLF Primus has a DLF Park Place heading and contradicts itself about a gym.
+- DLF Primus Production has a copied DLF Park Place heading and contradicts itself
+  about a gym. The Preview reconstruction corrects both using the property-operated
+  Primus association evidence recorded below.
 - Emaar Digi Home has a DLF Park Place heading.
 - Castle Rock Hiranandani references Jaipur Airport.
 - Emaar MGF The Villas says it is in Delhi despite its Gurugram location.
@@ -183,12 +185,16 @@ editorial review. Known defects include:
   amenity list, six nearby distances, infrastructure and employer descriptions, and
   investment-potential language. Production Japanese changed 3 BHK to 3 LDK; the
   reviewed pair retains the English source accommodation type.
-- DLF Primus opens its detail content with the incorrect heading "About DLF Park Place
-  Gurgaon." It also lists a fitness centre as an amenity while later saying there is no
-  gym. Verify both conflicts, current ready-to-move status, 3 BHK and 4 BHK inventory,
-  9-tower, 32-floor, 626-unit, 12.53-acre, parking and transit statements, and all four
-  nearby distances before launch. The bilingual pair preserves the contradictory
-  source claims so neither locale silently changes the commercial facts.
+- DLF Primus Production opens its detail content with the incorrect heading "About
+  DLF Park Place Gurgaon" and lists a fitness centre while later saying there is no
+  gym. Preview corrects the heading to DLF The Primus and removes only the terminal
+  gym denial: the Primus Resident Condominium Association lists a clubhouse Gymnasium
+  and a dedicated `GYM` intercom extension 4018
+  (`https://www.primuscondo.in/RWA.aspx`,
+  `https://www.primuscondo.in/ImportantNo.aspx`). Production launch still requires
+  verification of the current ready-to-move status, 3 BHK and 4 BHK inventory,
+  9-tower, 32-floor, 626-unit, 12.53-acre, parking and transit statements, and all
+  four nearby distances.
 - La-Lagune's production metadata says "La-Lagune Gurugram, Guru" while the visible
   page consistently identifies Gurugram; verify and correct the malformed SEO location
   with an approved source. Also verify its 4–5-bedroom and 3,160–4,160 sq. ft. claims,

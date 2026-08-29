@@ -131,6 +131,10 @@ export const cmsOwnedProperties: readonly CmsOwnedProperty[] = [
     propertyType: "service-apartment",
     slug: "the-crest-velachery-chennai",
   },
+  {
+    propertyType: "service-apartment",
+    slug: "dlf-primus-gurgaon",
+  },
 ];
 
 export function getCmsOwnedPropertySlugs(

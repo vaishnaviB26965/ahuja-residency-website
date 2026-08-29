@@ -38,13 +38,6 @@ export const serviceApartments = [
   {
     city: "Gurugram",
     image:
-      "https://ahujaresidences.com/wp-content/uploads/2025/05/DLF-Primus-1536x720.jpg",
-    slug: "dlf-primus-gurgaon",
-    sortOrder: 9,
-  },
-  {
-    city: "Gurugram",
-    image:
       "https://ahujaresidences.com/wp-content/uploads/2025/05/desktop-banner.jpg",
     slug: "m3m-golf-estate",
     sortOrder: 13,

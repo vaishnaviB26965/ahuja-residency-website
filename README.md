@@ -179,7 +179,8 @@ Luminare, The Room – Central Park II, La-Lagune Gurugram, Castle Rock Hiranand
 Mumbai, The Metrozone by Ozone Group Chennai, Hines Elevate, IREO Grand Arch,
 Suncity Platinum Towers, Defence Colony Delhi, Vasant Vihar Delhi,
 78@Gokuldham Ahmedabad, ONE49 Ahmedabad, Shanti Niketan Delhi and The Crest –
-Velachery, Chennai, read published Payload only, while the remaining 10 slugs
+Velachery, Chennai, plus DLF Primus Gurgaon, read published Payload only, while the
+remaining nine slugs
 read the reviewed snapshot only. A slug
 enters that list only after it has durable media, a recovery point, publication
 approval and a reviewed cutover.

@@ -125,7 +125,7 @@ content ownership, and booking-provider cooperation are confirmed.
   before their affected records move. After Property 41, delete the ownership bridge
   and all remaining Property snapshot infrastructure.
   The protected Preview deployment has passed hosted detail, listing, search,
-  homepage, sitemap, cache, related-card and runtime-log checks through The Crest in
+  homepage, sitemap, cache, related-card and runtime-log checks through DLF Primus in
   both locales. Each completed Property has a reversible unpublish/republish
   no-fallback proof at its approved batch cadence. GCR's lifecycle
   rehearsal exposed and fixed a related-card
@@ -140,7 +140,7 @@ content ownership, and booking-provider cooperation are confirmed.
   for that environment. Exact dated import, backup, lifecycle and QA evidence is
   recorded in
   [`research/staging-cms-verification-2026-08-22.md`](research/staging-cms-verification-2026-08-22.md).
-  Continue the remaining 10 Properties one at a time. Media for one Property may be
+  Continue the remaining nine Properties one at a time. Media for one Property may be
   downloaded, verified and uploaded as a batch after its complete read-only preflight
   and fresh recovery point; concurrent or bulk cross-Property import, publication and
   public cutover remain disabled. Ownership entry, bilingual QA and frontend-source
@@ -152,22 +152,21 @@ content ownership, and booking-provider cooperation are confirmed.
   Property, then close every batch of at most three with the complete test, lint,
   typecheck, locale, route, build, protected-deployment and isolated-restore gate.
   Repeat the full gate immediately after a shared contract change or suspicious
-  result. The fresh public-schema post-lifecycle ONE49/Shanti/Crest archive is
-  the current checkpoint. It is 872,315 bytes, mode `0600`, has SHA-256
-  `a5f3a2fec3437ca56121e4f9d2a74528c97ddfb8106590336c66f982763a3d60` and the
+  result. The fresh public-schema post-lifecycle DLF Primus archive is the current
+  checkpoint. It is 887,841 bytes, mode `0600`, has SHA-256
+  `4723aeb18b88c3957005146e905a9ec8458a652f1ebcbd2c338283371f1ec3a6` and the
   established 903-line PostgreSQL 17 catalog scope. An isolated PostgreSQL 17 restore
-  reproduced seven migrations, 488 Media, seven Cities, 124 Amenities, 40 FAQs, 59
-  Testimonials, 31 Properties and one User, with ONE49, Shanti and The Crest
-  published at sort orders 21, 22 and 24.
-  Protected Preview deployment `dpl_3poqN6KBE6MjXEDjqDM8Qta4Cfe7` is Ready from
+  reproduced seven migrations, 489 Media, seven Cities, 124 Amenities, 40 FAQs, 59
+  Testimonials, 32 Properties and one User, with DLF Primus published at sort order
+  nine and feature groups 20/11/7.
+  Protected Preview deployment `dpl_FeCA4TtAj8L4BhtBBnchmNnTPnBD` is Ready from
   the locally verified compressed prebuilt artifact. Hosted English and Japanese
-  ONE49, Shanti and The Crest details, service-apartment roots, Ahmedabad, Delhi and
-  Chennai listings, one-month searches, home cards and sitemap entries passed.
-  The three Japanese 390px details
-  each had one localized H1, exact localized media alternatives, no horizontal
+  DLF Primus details, service-apartment roots, Gurugram listing, one-month search,
+  homepage exclusion and sitemap entries passed. English desktop and Japanese 390px
+  details had one localized H1, the exact localized media alternative, no horizontal
   overflow and the disabled enquiry boundary; error-level runtime logs were empty.
   No Production deployment or promotion occurred.
-  The remaining ten-Property decision ledger is now exact:
+  The remaining nine-Property decision ledger is now exact:
   - Central Park needs licensed, unwatermarked replacements for its three visible
     Square Yards floor plans, or explicit approval to remove that visible section.
   - DLF Park Place needs correct Park Place floor-plan masters; its seven visible
@@ -176,8 +175,6 @@ content ownership, and booking-provider cooperation are confirmed.
     visible PropTiger-watermarked floor plans.
   - Emaar Digi Home needs its eighteen-image live hero reconstruction and an approved
     outcome for twelve generic hotel or cross-Property Testimonials.
-  - DLF Primus needs one approved gym fact: Production exposes Fitness Centre while
-    its visible narrative says there is no gym.
   - M3M Golf Estate needs explicit redistribution, credit and people clearance, or
     clean masters, for all twelve visibly marked `Actual Project Images` heroes.
   - Central Park Belgravia needs a clean primary image or explicit redistribution
@@ -187,7 +184,7 @@ content ownership, and booking-provider cooperation are confirmed.
   - Kalhar/Kalhaar needs an approved canonical name, school-distance and map facts,
     shared Japanese labels, and a focal-position decision for four hero images.
   - Anand Niketan needs property-specific replacement copy for the visible Golf
-    Links paragraph. Do not import or publish any of these ten until its stated exit
+    Links paragraph. Do not import or publish any of these nine until its stated exit
     criteria are satisfied.
 - [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
   section copy, headings, CTA labels, and images in the route-specific `home/`

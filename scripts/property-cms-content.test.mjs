@@ -2961,6 +2961,120 @@ test("maps Ireo Grand Arch's visible media, content, and enquiry contracts from 
   assert.equal(listing.sortOrder, 7);
 });
 
+test("maps DLF Primus's corrected visible content and enquiry contract from Payload", () => {
+  const heroImage = media(
+    12300,
+    "/api/media/file/DLF-Primus.jpg",
+    "DLF The Primus apartment towers and clubhouse in Gurgaon at dusk",
+  );
+  const finalParagraph =
+    "Nearby shops fulfill daily needs, and the swimming pool is well-maintained. However, parking is limited to one car per household, and public transportation options are scarce.";
+  const document = property({
+    booking: { mode: "enquiry" },
+    city: {
+      _status: "published",
+      createdAt: now,
+      id: 12400,
+      name: "Gurugram",
+      slug: "gurugram",
+      updatedAt: now,
+    },
+    detailBlocks: [
+      {
+        blockType: "heading",
+        level: "3",
+        text: "About DLF The Primus, Gurgaon",
+      },
+      { blockType: "paragraph", text: "Introduction" },
+      { blockType: "paragraph", text: "Towers" },
+      { blockType: "paragraph", text: "Site" },
+      { blockType: "heading", level: "3", text: "Experience" },
+      { blockType: "paragraph", text: "Facilities" },
+      { blockType: "paragraph", text: finalParagraph },
+    ],
+    faqs: [],
+    featureGroups: [
+      {
+        amenities: Array.from({ length: 20 }, (_, index) =>
+          amenity(12500 + index, `primus-featured-${index + 1}`),
+        ),
+        title: "Top Amenities",
+      },
+      {
+        amenities: Array.from({ length: 11 }, (_, index) =>
+          amenity(12600 + index, `primus-safety-${index + 1}`),
+        ),
+        title: "Safety & Infrastructure",
+      },
+      {
+        amenities: Array.from({ length: 7 }, (_, index) =>
+          amenity(12700 + index, `primus-room-${index + 1}`),
+        ),
+        title: "Room Amenities",
+      },
+    ],
+    floorPlans: [],
+    galleryImages: [],
+    googleReviewsUrl: "",
+    heroImages: [heroImage],
+    listingImage: heroImage,
+    listingTitle: "DLF PRIMUS, GURGAON",
+    mapEmbedUrl: "",
+    nearbyGroups: [
+      {
+        heading: "What's nearby",
+        places: Array.from({ length: 4 }, (_, index) => ({
+          distance: `${index + 1} km`,
+          name: `Place ${index + 1}`,
+        })),
+      },
+    ],
+    propertyType: "service-apartment",
+    relatedProperties: [],
+    rooms: [],
+    seo: {
+      description: "SEO description",
+      image: heroImage,
+      title: "DLF Primus",
+    },
+    slug: "dlf-primus-gurgaon",
+    sortOrder: 9,
+    testimonials: [],
+  });
+  const result = mapCmsPropertyPageData(document);
+  const listing = mapCmsPropertyListing(document);
+
+  assert.equal(result.booking, null);
+  assert.equal(result.property.actionMode, "enquiry");
+  assert.equal(result.property.heroImages[0].url, listing.image);
+  assert.equal(result.property.heroImages[0].url, result.property.seo.image);
+  assert.deepEqual(
+    result.property.featureGroups.map(({ title, items }) => [title, items.length]),
+    [
+      ["Top Amenities", 20],
+      ["Safety & Infrastructure", 11],
+      ["Room Amenities", 7],
+    ],
+  );
+  assert.equal(result.property.detailBlocks.length, 7);
+  assert.equal(result.property.detailBlocks[0].text, "About DLF The Primus, Gurgaon");
+  assert.equal(result.property.detailBlocks.at(-1).text, finalParagraph);
+  assert.doesNotMatch(result.property.detailBlocks.at(-1).text, /no gym/i);
+  assert.deepEqual(
+    result.property.surroundings.map(({ items }) => items.length),
+    [4],
+  );
+  assert.deepEqual(result.property.galleryImages, []);
+  assert.deepEqual(result.property.roomTypes, []);
+  assert.deepEqual(result.property.floorPlans, []);
+  assert.deepEqual(result.property.faqs, []);
+  assert.deepEqual(result.property.testimonials, []);
+  assert.deepEqual(result.property.relatedProperties, []);
+  assert.equal(result.property.googleReviewsUrl, "");
+  assert.equal(listing.slug, "dlf-primus-gurgaon");
+  assert.equal(listing.sortOrder, 9);
+});
+
 test("rejects a relationship when the query depth did not populate it", () => {
   assert.throws(
     () => mapCmsPropertyPageData(property({ heroImages: [42] })),
@@ -3092,16 +3206,9 @@ test("keeps DLF and Mahindra first after both snapshot listings are physically r
   );
 });
 
-test("keeps The Room, La Lagune, Castle and Metrozone ordered across the snapshot seam", () => {
+test("keeps Primus, The Room, La Lagune, Castle and Metrozone ordered across the snapshot seam", () => {
   const result = mergePropertyListings(
     [
-      {
-        city: "Gurugram",
-        image: "dlf-primus.webp",
-        slug: "dlf-primus-gurgaon",
-        sortOrder: 9,
-        title: "DLF Primus",
-      },
       {
         city: "Gurugram",
         image: "m3m.webp",
@@ -3118,6 +3225,13 @@ test("keeps The Room, La Lagune, Castle and Metrozone ordered across the snapsho
       },
     ],
     [
+      {
+        city: "Gurugram",
+        image: "dlf-primus.webp",
+        slug: "dlf-primus-gurgaon",
+        sortOrder: 9,
+        title: "DLF Primus",
+      },
       {
         city: "Gurugram",
         image: "the-room.webp",
@@ -3148,6 +3262,7 @@ test("keeps The Room, La Lagune, Castle and Metrozone ordered across the snapsho
       },
     ],
     [
+      "dlf-primus-gurgaon",
       "the-room-central-park-ii",
       "la-lagune-gurugram",
       "castle-rock-hiranandani-mumbai",

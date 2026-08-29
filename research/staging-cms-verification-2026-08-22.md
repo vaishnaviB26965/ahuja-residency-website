@@ -2611,16 +2611,90 @@ replacement and deletion remain disabled.
 
 Read-only preflight continued to reject rather than weaken property-specific gates.
 Anand Niketan's visible About opening paragraph is Golf Links content, so it remains
-snapshot-owned until the property-specific copy is approved. Earlier recorded DLF
-Primus, Belgravia, Emaar MGF The Villas and Kalhar/Kalhaar blockers also remain. For
+snapshot-owned until the property-specific copy is approved. Earlier recorded
+Belgravia, Emaar MGF The Villas and Kalhar/Kalhaar blockers also remain. For
 the migrated batch, Production approval is still separate for media rights and
 credits, cross-property photo applicability, rendering disclosure, factual and
 nearby claims, Japanese editorial reconstruction and enquiry delivery.
 
+## DLF Primus Preview migration — 2026-08-29
+
+DLF Primus became eligible after a property-operated source resolved Production's
+internal gym contradiction. The Primus Resident Condominium Association identifies
+its clubhouse Gymnasium and publishes a dedicated `GYM` intercom extension 4018;
+its terms identify the association as the site's operator. The narrow reconstruction
+therefore retained the structured Fitness Centre and removed only the contradictory
+terminal denial that there is no gym or sufficient green space. It also corrected
+the copied DLF Park Place heading to DLF The Primus in both locales, removed the
+globally hidden one-row Hotel Amenities group, normalized both Japanese Power Backup
+labels to immutable published dependencies and reused original `DLF-Primus.jpg` for
+hero, listing and SEO. The source remains enquiry-only with null provider IDs.
+Property-operation evidence: `https://www.primuscondo.in/RWA.aspx`,
+`https://www.primuscondo.in/ImportantNo.aspx` and
+`https://www.primuscondo.in/terms-of-use.html`.
+
+The private pre-write public-schema archive
+`preview-pre-primus-20260829.dump` is 881,307 bytes, mode `0600`, has SHA-256
+`9e1caad06b66597a98b0e805711079cf122bd9dae5037565fff695f9724b0805`, contains
+903 nonblank PostgreSQL 17 catalog entries and restored in isolation to seven
+migrations, 488 Media, seven Cities, 124 Amenities, 40 FAQs, 59 Testimonials, 31
+Properties and one User. A broader first dump was rejected before the write because
+it did not preserve the established public-schema scope.
+
+The corrected dry run reported one Property, Gurugram, 38 Amenities and 38 distinct
+Media with role counts 38 Amenity, one hero, one listing and one SEO relationship;
+there were no conflicts, deletes or publications. Apply created only the original
+hero Media and draft Property, reused 37 Media, all 38 Amenities and Gurugram, and
+verified all 38 deliveries. The immediate rerun reported the complete graph
+unchanged. Publication promoted only the Property and left all 39 dependencies
+unchanged. Anonymous reads exposed no draft. Frontend ownership then removed only
+the Primus generated facts, paired detail records, service-apartment listing row and
+paired listing copy; the final seam is 32 CMS-owned plus nine snapshot Properties,
+still 41 exact and disjoint identities.
+
+Codex Browser verified the published English desktop and Japanese 390-by-844 detail
+pages against Preview: one localized H1, exact localized hero alternative, feature
+groups 20/11/7, the corrected heading, Fitness Centre without the gym denial, both
+canonical Japanese Power Backup labels, seven detail blocks, four nearby rows, one
+JSON-LD graph, disabled enquiry submission and no horizontal overflow. Both details,
+the service-apartment root, Gurugram archive, Japanese one-month search and dynamic
+sitemap contained Primus once; the homepage intentionally contained none.
+
+The focused no-fallback lifecycle used fresh deployment-scoped cache identities.
+While unpublished, both localized details returned 404 and Primus disappeared from
+the service-apartment root, Gurugram archive, Japanese one-month search and sitemap,
+without snapshot restoration; the homepage remained unchanged. Republish promoted
+only the Property, retained all 39 dependencies and restored every consumer on the
+first fresh read.
+
+The Node 24 batch gate passed 141 tests, full source lint, strict TypeScript, the
+locale audit covering 150 messages and 7,491 content values across 26 pairs and 74
+localized source files, the 140-identity route audit and a 285-page production
+build. Vercel CLI repeated the tests, audits, typecheck and all 285 pages in the
+prebuilt artifact. The locally verified compressed upload created protected Preview
+deployment `dpl_FeCA4TtAj8L4BhtBBnchmNnTPnBD`, Ready at
+`https://ahuja-residences-website-jc2exojp6-akshaypatelys-projects.vercel.app`
+without a remote rebuild, Production flag, promotion or Production mutation.
+Hosted detail and aggregate checks passed, authenticated requests confirmed both
+canonical sitemap locations exactly once, and the runtime sweep produced no
+error-level logs.
+
+The final public-schema archive `preview-post-primus-lifecycle-20260829.dump` is
+887,841 bytes, mode `0600`, has SHA-256
+`4723aeb18b88c3957005146e905a9ec8458a652f1ebcbd2c338283371f1ec3a6` and the
+canonical 903 nonblank catalog lines. A clean isolated PostgreSQL 17 restore
+reproduced seven migrations, 489 Media, seven Cities, 124 Amenities, 40 FAQs, 59
+Testimonials, 32 Properties and one User; Primus restored published at sort order
+nine with feature groups 20/11/7 and one hero relationship. Database recovery still
+cannot recreate Blob objects independently, so hosted Media replacement and deletion
+remain disabled. Production approval remains separate for photo/icon rights and
+credits, project inventory and operating facts, nearby distances, Japanese editorial
+copy and enquiry delivery.
+
 ## Remaining snapshot Property decision ledger — 2026-08-29
 
-After the ONE49, Shanti and Crest cutovers, the frontend snapshot contains exactly
-ten service apartments and no Hotels. Read-only Production, source and dependency
+After the DLF Primus cutover, the frontend snapshot contains exactly nine service
+apartments and no Hotels. Read-only Production, source and dependency
 preflight has reached a real approval boundary for every one; none is eligible for a
 Preview write under the current property-specific correctness and media gates.
 
@@ -2637,11 +2711,6 @@ Preview write under the current property-specific correctness and media gates.
   has one, and all twelve visible Testimonials are generic hotel or cross-Property
   reviews without Emaar-specific provenance. Exact hero reconstruction plus a
   Testimonial scope decision is required.
-- `dlf-primus-gurgaon`: Production's structured Top Amenities exposes Fitness
-  Centre, while its visible narrative says the clubhouse has facilities and then
-  states “there is no gym.” A fresh Codex Browser read confirmed the sentence in
-  context. No current developer-owned Primus source was found that resolves it;
-  third-party sources repeat both positions. Approve one fact and correct the other.
 - `m3m-golf-estate`: all twelve visible hero originals embed `Actual Project Images`;
   several include people. Explicit redistribution, credit and publicity clearance,
   or clean approved masters, is required before Blob upload.
@@ -2664,5 +2733,5 @@ Preview write under the current property-specific correctness and media gates.
 This ledger is an approval and clean-master queue, not permission to weaken
 property-specific correctness. Preview import, publication, ownership cutover and
 source deletion remain disabled for each slug until its named exit criteria are
-satisfied. The current restored 31-Property checkpoint remains the recovery baseline
+satisfied. The restored 32-Property post-Primus checkpoint is the recovery baseline
 for the next eligible write.
