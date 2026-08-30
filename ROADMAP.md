@@ -253,12 +253,12 @@ content ownership, and booking-provider cooperation are confirmed.
   booking-confirmation verification. Preview and local enquiry submission stays
   disabled until its privacy, validation, spam, analytics, retention and failure
   contracts are approved.
-- [ ] Move the audited paired Whistleblower Policy copy into a fixed localized
-  standard-page record. Obtain responsible legal and Japanese-language review before
-  release, preserve the reviewed indexed URL, and keep the model structured and
-  editor-readable rather than introducing a generic page builder. The Gallery, FAQ,
-  and Testimonials Resource snapshots are already retired; their operating-policy
-  and editorial claims remain part of the owner approval gate before Production.
+- [x] Keep the one-off Whistleblower Policy frontend-owned in its paired structured
+  English and Japanese content files. Remove the unrelated third-party theme-demo
+  hero instead of importing it. CMS migration is reserved for repeatable editorial
+  families or genuinely reusable records; the Gallery, FAQ, and Testimonials routes
+  remain CMS-owned because they select shared Media, FAQ, and Testimonial records.
+  Responsible legal and Japanese-language review remains required before Production.
 - [x] Import all 53 current Production Blog posts into the localized Payload Post
   collection, preserve six archive pages and every current Blog URL, and delete the
   superseded frontend snapshot after protected Preview publication and lifecycle proof.
@@ -273,8 +273,8 @@ content ownership, and booking-provider cooperation are confirmed.
   avoid importing WordPress or Elementor derivatives when a suitable original
   exists. Manage the approved files through Payload Media backed by Ahuja-owned
   object storage. The Gallery now uses Ahuja-owned Payload Media with reviewed scene
-  alternatives. Replace the Whistleblower Policy's theme-demo hero dependency before
-  treating that standard-page migration as complete.
+  alternatives. The Whistleblower Policy's unrelated theme-demo hero dependency has
+  been removed without moving that unique page into Payload.
 - [ ] Confirm Ahuja owns and approves the Zoho Recruit board currently reached through
   local `/careers/`, then decide whether the temporary redirect remains the launch
   outcome. The production PeopleStrong navigation destination currently returns 404;
@@ -321,8 +321,9 @@ content ownership, and booking-provider cooperation are confirmed.
   4. Complete: the localized Blog/News workflow, Media, SEO, preview, publication,
      no-fallback lifecycle and source cutover are proven for all 53 Blog posts and
      nine News posts.
-  5. Import the remaining Gallery, FAQ,
-     Testimonial, Service, Event, and standard-page content required at launch.
+  5. Import the remaining reusable Gallery, FAQ, Testimonial, Service, and Event
+     families required at launch. Keep unique pages in paired frontend content unless
+     a demonstrated reuse or independent editorial workflow justifies a CMS model.
   6. Move homepage and sitewide settings last, once their relationships point only
      to reviewed records. Rebuild enquiry submission separately after its delivery,
      privacy, consent, retention, spam, analytics, and failure contracts are approved.
@@ -332,8 +333,9 @@ content ownership, and booking-provider cooperation are confirmed.
 
 **Exit when**
 
-- Every in-scope route reads approved published Payload content with no hardcoded
-  duplicate, each import has reconciled before/after counts and a reviewed rollback
+- Every in-scope reusable family reads approved published Payload content with no
+  competing frontend duplicate; one-off frontend pages remain paired, localized and
+  audited. Each import has reconciled before/after counts and a reviewed rollback
   boundary, editors can complete the representative Blog and Property workflows,
   launch content is approved, and every existing indexed URL has an explicit outcome.
 

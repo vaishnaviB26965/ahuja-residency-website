@@ -48,6 +48,13 @@ Long code-owned page content lives in paired `src/content/<family>/en.json` and
 changed invariant URLs or identifiers; runtime selection requires an explicit
 locale and has no fallback branch.
 
+Payload is reserved for repeatable editorial families and reusable records: for
+example Properties, Posts, shared Media, FAQs, Testimonials, and other content
+whose common template or relationships justify an editor workflow. A unique page
+does not move into the CMS merely because it contains copy. One-off routes such as
+the Whistleblower Policy remain in their paired frontend content files until a real
+reuse or independent editorial requirement justifies migration.
+
 The same gate covers Contact Us, its disabled form state, thank-you and booking
 support states, and the Whistleblower Policy. Their metadata, accessible labels,
 form controls, contact details, and visible copy must remain complete in both

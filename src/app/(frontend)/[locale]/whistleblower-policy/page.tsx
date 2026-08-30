@@ -56,11 +56,7 @@ export default async function WhistleblowerPolicyPage({
 
   return (
     <main id="main-content">
-      <PageHero
-        image={content.hero.image}
-        title={content.hero.title}
-        unoptimized
-      />
+      <PageHero title={content.hero.title} />
       <article className="mx-auto max-w-[1056px] space-y-10 px-5 py-[60px] sm:px-8 lg:px-0">
         <PolicySection title={content.introduction.title}>
           {content.introduction.paragraphs.map((paragraph) => (

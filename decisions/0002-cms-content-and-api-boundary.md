@@ -2,7 +2,9 @@
 
 Status: Accepted for incremental implementation; Property cutover point 6 is
 superseded by [0003](0003-incremental-property-cutover.md); hosted media was revised
-to Vercel Blob before activation and remains gated by staging proof
+to Vercel Blob before activation and remains gated by staging proof; the Page
+boundary was clarified on 2026-08-30 to require a reusable family or independent
+editorial workflow
 
 Date: 2026-08-21
 
@@ -65,7 +67,7 @@ one large migration.
 | Testimonials | Collection | Reusable approved quote, attribution and source evidence selected by properties or pages. A rating is stored only when its source and use are approved. |
 | Services | Collection | Reusable service identity and editorial content used by service pages and homepage cards. |
 | Venues | Collection | Dining, meeting and banquet records, including location/property relationship and approved structured capacity facts. |
-| Pages | Collection | One record per retained standard page, keyed to a code-owned route and template. Uses only a small approved block set; it does not expose arbitrary layout, CSS or page-builder controls. |
+| Pages | Collection | Fixed records only for page families whose reusable relationships or independent editorial workflow justify CMS ownership. A unique route remains in paired frontend content by default. Page records are keyed to code-owned routes and templates and never expose arbitrary layout, CSS or page-builder controls. |
 | Site Settings | Global | Legal identity, contact channels, social profiles, logos, footer content and default SEO. Navigation topology remains in code. |
 | Homepage | Global | Localized page copy plus relationships to featured Properties, Posts, FAQs and Services. Computable portfolio statistics are not manually duplicated here. |
 
@@ -114,10 +116,19 @@ destination exposed by the current public page. The guest template renders only 
 validated embed as an iframe; an approved short destination renders as an accessible
 external Google Maps link. Other hosts, schemes and executable markup remain invalid.
 
-### Standard-page boundary
+### Page boundary
 
-Pages use a code-owned page key and template. Their optional structured sections are
-limited to the layouts already required by the rebuilt site, initially:
+The CMS is not the default home for every page. Use a Page record only when a
+repeatable template, reusable relationships, independent publication lifecycle, or
+demonstrated editor workflow makes it materially more useful than paired structured
+frontend content. Properties and Posts are the primary examples of repeatable
+families. The Gallery, FAQ, and Testimonials routes qualify because they select and
+publish reusable Media, FAQ, and Testimonial records. A unique policy or informational
+route remains frontend-owned unless that requirement changes.
+
+When a Page record is justified, it uses a code-owned page key and template. Its
+optional structured sections are limited to the layouts already required by the
+rebuilt site, initially:
 
 - introduction or constrained rich text;
 - image-and-text section;

@@ -40,10 +40,12 @@ requires one.
 
 ### CMS-owned data
 
-Payload and PostgreSQL own approved public content: properties, room types,
-locations, amenities, facilities, policies, offers, dining and event content,
-media metadata, SEO fields, editorial pages, posts, provider property IDs, and
-legacy redirect outcomes.
+Payload and PostgreSQL own approved reusable public content: properties, room
+types, locations, amenities, facilities, offers, dining and event records, media
+metadata, SEO fields for CMS-owned families, posts, provider property IDs, and
+legacy redirect outcomes. Unique pages and policies may remain in paired,
+structured frontend content when they have no reuse or independent editorial
+workflow; being public copy alone does not justify a CMS model.
 
 Content uses a small approved set of structured blocks. Raw WordPress
 page-builder HTML will not be migrated into the CMS.
