@@ -164,11 +164,17 @@ content ownership, and booking-provider cooperation are confirmed.
   leadership roles, LPCS contacts and every displayed Contact Us directory entry.
   Define each enquiry's routing, consent, retention, validation, accessible errors,
   spam protection, analytics and failure/success behavior before enabling submission.
-- [ ] Replace duplicated dining, restaurant, meeting, banquet, venue-location and
-  venue-capacity entities in `src/content/` with editor-readable reusable Payload
-  Venue records and Media relationships. Keep each route's unique storytelling,
-  metadata and layout in its paired frontend content. Confirm venue facts and capacity
-  figures with an approved source;
+- [x] Replace duplicated dining, restaurant, meeting, banquet, venue-location and
+  venue-capacity identities with 16 editor-readable reusable Payload Venue records
+  and 32 distinct Media records. Each route's unique storytelling, metadata, layout,
+  labels, details and capacity figures remain in paired frontend content. The final
+  Preview state is 12 migrations, 747 Media, seven Cities, 127 Amenities, 69 FAQs,
+  89 Testimonials, 41 Properties, 62 Posts, three Pages, 16 published Venues and one
+  User. Protected deployment `dpl_BSEYWTGpZwB42BPL9n965ZnRrZEg` passed all 36 EN/JA
+  desktop/mobile route combinations and a real Venue unpublish/republish no-fallback
+  lifecycle. Recovery and exact import evidence are recorded in
+  `research/staging-cms-verification-2026-08-22.md`. Before Production, confirm venue
+  facts and capacity figures with an approved source;
   define reservation and event-enquiry recipients, consent copy, retention, CRM/email
   routing, analytics events, and failure/success states before replacing the current
   local contact and telephone handoffs. Do not store guest enquiries in Payload by

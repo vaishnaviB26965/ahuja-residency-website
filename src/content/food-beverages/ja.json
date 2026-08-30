@@ -16,76 +16,52 @@
   },
   "restaurants": [
     {
-      "alt": "AIR by Ahuja Residences内にあるカフェ・ブリーズのダイニングルーム",
-      "description": [
-        "洗練された落ち着きのある空間で、本格的な味わいを楽しめるオールデイ・多国籍料理レストランです。"
-      ],
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/JCM-77-BANQUET.jpg",
+      "venueKey": "air-cafe-breeze",
+      "imageKey": "food-card",
       "link": {
         "href": "/cafe-breeze/",
         "label": "詳しく見る"
-      },
-      "title": "カフェ・ブリーズ — AIR by Ahuja Residences"
+      }
     },
     {
-      "alt": "ARスイーツKLJスクエア内のウォーム・ウェルカム・カフェ",
-      "description": [
-        "淹れたての飲み物やペストリー、ほっとする軽食を囲みながら、ゆったり会話を楽しめる居心地のよいカフェです。"
-      ],
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/0F5A3591d-1.jpg",
+      "venueKey": "klj-warm-welcome-cafe",
+      "imageKey": "food-card",
       "link": {
         "href": "/contact-us/",
         "label": "詳しく見る"
-      },
-      "title": "ウォーム・ウェルカム・カフェ — ARスイーツKLJスクエア"
+      }
     },
     {
-      "alt": "日本食レストラン＆バー あさがお",
-      "description": [
-        "伝統の味と厳選したバーの品ぞろえを組み合わせた、グルグラムの本格的な日本食ダイニングです。"
-      ],
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/93298.jpg.jpeg",
+      "venueKey": "klj-asagao",
+      "imageKey": "food-card",
       "link": {
         "href": "/asagao/",
         "label": "詳しく見る"
-      },
-      "title": "日本食レストラン＆バー あさがお — ARスイーツKLJスクエア"
+      }
     },
     {
-      "alt": "ARスイーツKLJスクエア内にあるカフェ・ブリーズの多国籍料理ダイニング",
-      "description": [
-        "洗練された雰囲気と温かいおもてなしの中で、世界各地の味を楽しめる多国籍料理レストランです。"
-      ],
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/47181.jpg.jpeg",
+      "venueKey": "klj-cafe-breeze",
+      "imageKey": "food-card",
       "link": {
         "href": "/cafe-breeze/",
         "label": "詳しく見る"
-      },
-      "title": "カフェ・ブリーズ — ARスイーツKLJスクエア"
+      }
     },
     {
-      "alt": "アフジャ・レジデンシー・メイフィールド・ガーデン内のカフェ・ブリーズ",
-      "description": [
-        "親しみのある料理と控えめな上品さが調和する、すっきりした味わいと穏やかな空間が魅力の多国籍料理レストランです。"
-      ],
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/29299.jpg",
+      "venueKey": "mayfield-cafe-breeze",
+      "imageKey": "food-card",
       "link": {
         "href": "/cafe-breeze/",
         "label": "詳しく見る"
-      },
-      "title": "カフェ・ブリーズ — アフジャ・レジデンシー・メイフィールド・ガーデン"
+      }
     },
     {
-      "alt": "プネーのARスイーツ・ジュエルズ・ロワイヤル内にあるアトリウム・レストラン",
-      "description": [
-        "明るく心地よいアトリウムでは、親しみやすさの中にも上質さを感じられる多国籍料理をプネーでお楽しみいただけます。"
-      ],
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/IMG_5717-scaled.jpg",
+      "venueKey": "jewels-atrium-restaurant",
+      "imageKey": "food-card",
       "link": {
         "href": "/contact-us/",
         "label": "詳しく見る"
-      },
-      "title": "アトリウム・レストラン — ARスイーツ・ジュエルズ・ロワイヤル、プネー"
+      }
     }
   ],
   "contact": {

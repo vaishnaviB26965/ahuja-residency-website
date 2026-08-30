@@ -29,6 +29,7 @@ export default async function NewDelhiPage({ params }: NewDelhiPageProps) {
       contact={content.contact}
       exploreLabel={content.exploreLabel}
       featuredSides={["left"]}
+      locale={locale}
       location={content.locations.newDelhi}
     />
   );

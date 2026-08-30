@@ -22,7 +22,8 @@
       "spacerAfter": true,
       "theatre": 120,
       "uShape": 30,
-      "venue": "Oasis"
+      "venue": "Oasis",
+      "venueKey": "air-oasis-banquet"
     },
     {
       "area": null,
@@ -34,7 +35,8 @@
       "spacerAfter": false,
       "theatre": 70,
       "uShape": 26,
-      "venue": "Smart Meeting Room, Aura 1 & 2"
+      "venue": "Smart Meeting Room, Aura 1 & 2",
+      "venueKey": "air-aura-meeting-room"
     },
     {
       "area": null,
@@ -46,7 +48,8 @@
       "spacerAfter": true,
       "theatre": 30,
       "uShape": null,
-      "venue": "Sky Pavilion"
+      "venue": "Sky Pavilion",
+      "venueKey": "air-sky-pavilion"
     },
     {
       "area": 2500,
@@ -58,7 +61,8 @@
       "spacerAfter": false,
       "theatre": 150,
       "uShape": 50,
-      "venue": "Oasis Banquet Hall"
+      "venue": "Oasis Banquet Hall",
+      "venueKey": "mayfield-oasis-banquet"
     },
     {
       "area": 1500,
@@ -70,7 +74,8 @@
       "spacerAfter": false,
       "theatre": 80,
       "uShape": null,
-      "venue": "Gardenia Banquet Hall"
+      "venue": "Gardenia Banquet Hall",
+      "venueKey": "klj-oasis-banquet"
     },
     {
       "area": null,
@@ -82,7 +87,8 @@
       "spacerAfter": false,
       "theatre": 500,
       "uShape": null,
-      "venue": "KLJ Lawns"
+      "venue": "KLJ Lawns",
+      "venueKey": "klj-lawns"
     },
     {
       "area": 250,
@@ -94,7 +100,8 @@
       "spacerAfter": false,
       "theatre": 20,
       "uShape": 10,
-      "venue": "Sunder Nagar Meeting Hall"
+      "venue": "Sunder Nagar Meeting Hall",
+      "venueKey": "sunder-nagar-meeting-room"
     },
     {
       "area": 350,
@@ -106,7 +113,8 @@
       "spacerAfter": false,
       "theatre": 50,
       "uShape": 16,
-      "venue": "Parklane Meeting Hall"
+      "venue": "Parklane Meeting Hall",
+      "venueKey": "parklane-meeting-hall"
     },
     {
       "area": 300,
@@ -118,7 +126,8 @@
       "spacerAfter": false,
       "theatre": 30,
       "uShape": 16,
-      "venue": "JCM 77 Meeting Hall"
+      "venue": "JCM 77 Meeting Hall",
+      "venueKey": "cyber-city-2-conference-hall"
     },
     {
       "area": 375,
@@ -130,7 +139,8 @@
       "spacerAfter": false,
       "theatre": 30,
       "uShape": 10,
-      "venue": "Jewels Royale Meeting Hall"
+      "venue": "Jewels Royale Meeting Hall",
+      "venueKey": "jewels-meeting-room"
     }
   ]
 }

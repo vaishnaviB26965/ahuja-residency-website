@@ -24,44 +24,44 @@
       "groups": [
         {
           "href": "/hotels/air-by-ahuja-residences/",
-          "featuredCard": {
-            "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/Untitledc.jpg",
-            "title": "オアシス・バンケットホール"
+      "featuredCard": {
+        "venueKey": "air-oasis-banquet",
+        "imageKey": "location-card"
           },
           "supportingCards": [
-            {
-              "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/0F5A2766-HD.jpg",
-              "title": "スマート・ミーティングルーム オーラ1＆2"
+        {
+          "venueKey": "air-aura-meeting-room",
+          "imageKey": "location-card"
             },
             {
-              "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/20.jpg",
-              "title": "カフェ・ブリーズ"
+          "venueKey": "air-cafe-breeze",
+          "imageKey": "location-card"
             },
             {
-              "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/WhatsApp-Image-2022-12-24-at-6.09.24-PM.jpg",
-              "title": "スカイ・パビリオン屋上"
+          "venueKey": "air-sky-pavilion",
+          "imageKey": "location-card"
             }
           ],
           "title": "AIR by Ahuja Residences、グルグラム、セクター25"
         },
         {
           "href": "/hotels/ar-suites-klj-square/",
-          "featuredCard": {
-            "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/gardenia-banquet-hall.jpeg",
-            "title": "オアシス・バンケットホール"
+      "featuredCard": {
+        "venueKey": "klj-oasis-banquet",
+        "imageKey": "location-card"
           },
           "supportingCards": [
             {
-              "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1C3A8288h.jpg",
-              "title": "KLJローンズ"
+          "venueKey": "klj-lawns",
+          "imageKey": "location-card"
             },
             {
-              "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/WhatsApp-Image-2024-07-12-at-12.07.13.jpeg",
-              "title": "日本食レストラン＆バー あさがお"
+          "venueKey": "klj-asagao",
+          "imageKey": "location-card"
             },
             {
-              "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1C3A8326p.jpg",
-              "title": "ウォーム・ウェルカム・カフェ"
+          "venueKey": "klj-warm-welcome-cafe",
+          "imageKey": "location-card"
             }
           ],
           "title": "ARスイーツKLJスクエア、グルグラム"
@@ -74,21 +74,21 @@
           },
           "supportingCards": [
             {
-              "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/68549.jpg",
-              "title": "カフェ・ブリーズ"
+          "venueKey": "mayfield-cafe-breeze",
+          "imageKey": "location-card"
             },
             {
-              "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/oasis-banquet-hall.jpg",
-              "title": "オアシス・バンケットホール"
+          "venueKey": "mayfield-oasis-banquet",
+          "imageKey": "location-card"
             }
           ],
           "title": "アフジャ・レジデンシー・メイフィールド・ガーデン、グルグラム"
         },
         {
           "href": "/hotels/ahuja-residency-parklane/",
-          "featuredCard": {
-            "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/2M9A2388-cop.jpg",
-            "title": "パークレーン・ミーティングホール"
+      "featuredCard": {
+        "venueKey": "parklane-meeting-hall",
+        "imageKey": "location-card"
           },
           "supportingCards": [
             {
@@ -110,8 +110,8 @@
           },
           "supportingCards": [
             {
-              "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/cyber-city-2-conference-hall.jpg",
-              "title": "サイバーシティ2・カンファレンスホール"
+          "venueKey": "cyber-city-2-conference-hall",
+          "imageKey": "location-card"
             },
             {
               "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/478c4e18.jpg",
@@ -140,8 +140,8 @@
           },
           "supportingCards": [
             {
-              "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/5K2A6293f-1.jpg",
-              "title": "スンダー・ナガル・ミーティングホール"
+          "venueKey": "sunder-nagar-meeting-room",
+          "imageKey": "location-card"
             },
             {
               "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/220315986.jpg",
@@ -164,9 +164,9 @@
       "groups": [
         {
           "href": "/hotels/ar-suites-jewels-royale/",
-          "featuredCard": {
-            "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/Untitledx.jpg",
-            "title": "ジュエルズ・ロワイヤル・ミーティングルーム"
+      "featuredCard": {
+        "venueKey": "jewels-meeting-room",
+        "imageKey": "location-card"
           },
           "supportingCards": [
             {

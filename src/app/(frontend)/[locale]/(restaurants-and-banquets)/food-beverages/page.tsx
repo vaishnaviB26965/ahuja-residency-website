@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
+import { queryVenues } from "@/cms/queries/venues";
+import {
+  getVenueDisplayName,
+  indexVenues,
+  resolveVenueReference,
+} from "@/cms/venue-data";
 import { getFoodBeveragesContent } from "@/content/food-beverages";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
@@ -6,7 +12,6 @@ import { CenteredIntroSection } from "../_components/CenteredIntroSection";
 import { DiningContact } from "../_components/DiningContact";
 import {
   FeatureSections,
-  withFeaturePresentations,
 } from "../_components/FeatureSections";
 import { VenuePageHero } from "../_components/VenuePageHero";
 
@@ -117,10 +122,27 @@ export default async function FoodBeveragesPage({
 }: FoodBeveragesPageProps) {
   const { locale } = await params;
   const content = getFoodBeveragesContent(locale);
-  const restaurants = withFeaturePresentations(
-    content.restaurants,
-    restaurantPresentations,
+  const venueIndex = indexVenues(
+    await queryVenues(
+      locale,
+      content.restaurants.map(({ venueKey }) => venueKey),
+    ),
   );
+  const restaurants = content.restaurants.flatMap((reference, index) => {
+    const resolved = resolveVenueReference(venueIndex, reference);
+    if (!resolved) return [];
+
+    return [
+      {
+        alt: resolved.image.alt,
+        description: [resolved.venue.summary],
+        image: resolved.image.url,
+        link: reference.link,
+        title: getVenueDisplayName(resolved.venue),
+        ...restaurantPresentations[index]!,
+      },
+    ];
+  });
 
   return (
     <main id="main-content">

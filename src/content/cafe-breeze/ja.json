@@ -27,7 +27,8 @@
       "title": "心までほっとするカフェ"
     },
     {
-      "alt": "AIR by Ahuja Residences内のカフェ・ブリーズ",
+      "venueKey": "air-cafe-breeze",
+      "imageKey": "detail-card",
       "description": [
         "AIR by Ahuja Residencesの落ち着いた雰囲気に包まれたカフェ・ブリーズでは、朝食、ランチ、ディナーにインド料理、中華料理、コンチネンタル料理の人気メニューをお楽しみいただけます。",
         "テーマディナーや週末限定のシェフ特製メニューが、いつもの食卓に新しい楽しみを添えます。"
@@ -39,15 +40,14 @@
         }
       ],
       "eyebrow": "グルグラム、サルホル、セクター25",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-21-1536x1024.webp",
       "link": {
         "href": "tel:+919311751847",
         "label": "お電話で席を予約"
-      },
-      "title": "カフェ・ブリーズ — AIR by Ahuja Residences"
+      }
     },
     {
-      "alt": "アフジャ・レジデンス・メイフィールド・ガーデン内のカフェ・ブリーズ",
+      "venueKey": "mayfield-cafe-breeze",
+      "imageKey": "detail-card",
       "description": [
         "くつろげる定番料理と、インド料理、中華料理、コンチネンタル料理の多彩な味わいを組み合わせた居心地のよいレストランです。ヴィーガンやグルテンフリーの選択肢もご用意しています。",
         "週替わりのテーマディナーやシェフ特製メニューで、さまざまなシーンに気軽にご利用いただけます。"
@@ -59,15 +59,14 @@
         }
       ],
       "eyebrow": "グルグラム、セクター51",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/261A0933-1-1536x1046.webp",
       "link": {
         "href": "tel:+919311751847",
         "label": "お電話で席を予約"
-      },
-      "title": "カフェ・ブリーズ — アフジャ・レジデンス・メイフィールド・ガーデン"
+      }
     },
     {
-      "alt": "ARスイーツKLJスクエア内のカフェ・ブリーズを見渡す店内",
+      "venueKey": "klj-cafe-breeze",
+      "imageKey": "detail-card",
       "description": [
         "ARスイーツKLJスクエアのカフェ・ブリーズでは、新鮮な食材と調和の取れた味わいを大切にしています。しっかりしたお食事から軽食まで、ヴィーガンやグルテンフリーを含む多彩なメニューを一日を通してお楽しみいただけます。"
       ],
@@ -78,12 +77,10 @@
         }
       ],
       "eyebrow": "グルグラム、NH-8、セクター83",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/Cafe-breeze-wide-view-3-scaled.jpg",
       "link": {
         "href": "tel:+919311751847",
         "label": "お電話で席を予約"
-      },
-      "title": "カフェ・ブリーズ — ARスイーツKLJスクエア"
+      }
     }
   ],
   "locationsIntroduction": {
@@ -117,17 +114,17 @@
       {
         "address": "ハリヤナ州グルグラム、サルホル、セクター25",
         "href": "https://maps.google.com/?q=Cafe+Breeze+Air+by+Ahuja+Residences",
-        "title": "カフェ・ブリーズ — AIR by Ahuja Residences"
+        "venueKey": "air-cafe-breeze"
       },
       {
         "address": "ハリヤナ州グルグラム、セクター51",
         "href": "https://maps.google.com/?q=Cafe+Breeze+Ahuja+Residences+Mayfield+Garden",
-        "title": "カフェ・ブリーズ — アフジャ・レジデンス・メイフィールド・ガーデン"
+        "venueKey": "mayfield-cafe-breeze"
       },
       {
         "address": "ハリヤナ州グルグラム、NH-8、セクター83",
         "href": "https://maps.google.com/?q=Cafe+Breeze+AR+Suites+KLJ+Square+Gurugram",
-        "title": "カフェ・ブリーズ — ARスイーツKLJスクエア"
+        "venueKey": "klj-cafe-breeze"
       }
     ]
   },

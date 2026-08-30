@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Fragment } from "react";
+import { queryVenues } from "@/cms/queries/venues";
+import { indexVenues, resolveVenueReference } from "@/cms/venue-data";
 import { getMeetingsContent } from "@/content/meetings";
 import { getVenueCapacityContent } from "@/content/venue-capacity";
 import type { Locale } from "@/i18n/locales";
@@ -9,7 +11,6 @@ import { CapacityTable } from "../_components/CapacityTable";
 import { DiningContact } from "../_components/DiningContact";
 import {
   FeatureSections,
-  withFeaturePresentations,
 } from "../_components/FeatureSections";
 import { VenuePageHero } from "../_components/VenuePageHero";
 
@@ -135,6 +136,42 @@ export default async function MeetingsPage({ params }: MeetingsPageProps) {
   const { locale } = await params;
   const content = getMeetingsContent(locale);
   const capacityContent = getVenueCapacityContent(locale);
+  const venueIndex = indexVenues(
+    await queryVenues(locale, [
+      ...content.locations.flatMap(({ rooms }) =>
+        rooms.map(({ venueKey }) => venueKey),
+      ),
+      ...capacityContent.rows.map(({ venueKey }) => venueKey),
+    ]),
+  );
+  const locations = content.locations.flatMap((location, locationIndex) => {
+    const presentation = locationPresentations[locationIndex]!;
+    const rooms = location.rooms.flatMap((reference, roomIndex) => {
+      const resolved = resolveVenueReference(venueIndex, reference);
+      if (!resolved) return [];
+
+      return [
+        {
+          alt: resolved.image.alt,
+          description: [resolved.venue.summary],
+          details: reference.details,
+          eyebrow: reference.eyebrow,
+          image: resolved.image.url,
+          link: reference.link,
+          title: resolved.venue.name,
+          ...presentation.rooms[roomIndex]!,
+        },
+      ];
+    });
+
+    return rooms.length === 0 ? [] : [{ location, presentation, rooms }];
+  });
+  const visibleCapacityContent = {
+    ...capacityContent,
+    rows: capacityContent.rows.filter(({ venueKey }) =>
+      venueIndex.has(venueKey),
+    ),
+  };
 
   return (
     <main id="main-content">
@@ -147,13 +184,7 @@ export default async function MeetingsPage({ params }: MeetingsPageProps) {
         description={content.introduction.description}
         title={content.introduction.title}
       />
-      {content.locations.map((location, locationIndex) => {
-        const presentation = locationPresentations[locationIndex]!;
-        const rooms = withFeaturePresentations(
-          location.rooms,
-          presentation.rooms,
-        );
-
+      {locations.map(({ location, presentation, rooms }) => {
         return (
           <Fragment key={location.id}>
             <MeetingLocationHeading
@@ -172,7 +203,7 @@ export default async function MeetingsPage({ params }: MeetingsPageProps) {
       })}
       <CapacityTable
         compactMobileTitle
-        content={capacityContent}
+        content={visibleCapacityContent}
         locale={locale}
       />
       <DiningContact

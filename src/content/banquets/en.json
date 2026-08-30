@@ -17,10 +17,8 @@
   },
   "venues": [
     {
-      "alt": "Oasis Banquet Hall at AIR by Ahuja Residences",
-      "description": [
-        "A pillar-free hall for social gatherings, pre-wedding celebrations, conferences, and corporate events, with adaptable layouts and attentive service."
-      ],
+      "venueKey": "air-oasis-banquet",
+      "imageKey": "banquet-card",
       "details": [
         {
           "label": "Event type",
@@ -36,18 +34,14 @@
         }
       ],
       "eyebrow": "AIR by Ahuja Residences, Sector 25",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Oasis-Banquet-2-1536x949.png",
       "link": {
         "href": "/contact-us/",
         "label": "Explore More"
-      },
-      "title": "Oasis Banquet Hall"
+      }
     },
     {
-      "alt": "Oasis Banquet Hall at AR Suites KLJ Square",
-      "description": [
-        "A graceful indoor venue for social and corporate gatherings in Sector 83, with flexible seating plans and modern event essentials."
-      ],
+      "venueKey": "klj-oasis-banquet",
+      "imageKey": "banquet-card",
       "details": [
         {
           "label": "Event type",
@@ -63,18 +57,14 @@
         }
       ],
       "eyebrow": "AR Suites KLJ Square, Sector 83",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Conference-hall-4-1536x1024.jpg",
       "link": {
         "href": "/contact-us/",
         "label": "Explore More"
-      },
-      "title": "Oasis Banquet Hall"
+      }
     },
     {
-      "alt": "KLJ Lawns at AR Suites KLJ Square",
-      "description": [
-        "An expansive lawn for large celebrations and corporate gatherings, offering room for expressive décor, flexible staging, and generous guest lists."
-      ],
+      "venueKey": "klj-lawns",
+      "imageKey": "banquet-card",
       "details": [
         {
           "label": "Event type",
@@ -90,18 +80,14 @@
         }
       ],
       "eyebrow": "AR Suites KLJ Square, Sector 83",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1C3A8288h.jpg",
       "link": {
         "href": "/contact-us/",
         "label": "Explore More"
-      },
-      "title": "KLJ Lawns"
+      }
     },
     {
-      "alt": "Oasis Banquet Hall at Ahuja Residency Mayfield Garden",
-      "description": [
-        "A spacious banquet hall for celebrations and business events in Sector 51, supported by considered service and adaptable room configurations."
-      ],
+      "venueKey": "mayfield-oasis-banquet",
+      "imageKey": "banquet-card",
       "details": [
         {
           "label": "Event type",
@@ -117,12 +103,10 @@
         }
       ],
       "eyebrow": "Ahuja Residency Mayfield Garden, Sector 51",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/MAYFIELD_OASIS_4-scaled.jpg",
       "link": {
         "href": "/contact-us/",
         "label": "Explore More"
-      },
-      "title": "Oasis Banquet Hall"
+      }
     }
   ],
   "contact": {

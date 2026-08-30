@@ -22,7 +22,8 @@
       "spacerAfter": true,
       "theatre": 120,
       "uShape": 30,
-      "venue": "オアシス"
+      "venue": "オアシス",
+      "venueKey": "air-oasis-banquet"
     },
     {
       "area": null,
@@ -34,7 +35,8 @@
       "spacerAfter": false,
       "theatre": 70,
       "uShape": 26,
-      "venue": "スマート・ミーティングルーム、オーラ1＆2"
+      "venue": "スマート・ミーティングルーム、オーラ1＆2",
+      "venueKey": "air-aura-meeting-room"
     },
     {
       "area": null,
@@ -46,7 +48,8 @@
       "spacerAfter": true,
       "theatre": 30,
       "uShape": null,
-      "venue": "スカイ・パビリオン"
+      "venue": "スカイ・パビリオン",
+      "venueKey": "air-sky-pavilion"
     },
     {
       "area": 2500,
@@ -58,7 +61,8 @@
       "spacerAfter": false,
       "theatre": 150,
       "uShape": 50,
-      "venue": "オアシス・バンケットホール"
+      "venue": "オアシス・バンケットホール",
+      "venueKey": "mayfield-oasis-banquet"
     },
     {
       "area": 1500,
@@ -70,7 +74,8 @@
       "spacerAfter": false,
       "theatre": 80,
       "uShape": null,
-      "venue": "ガーデニア・バンケットホール"
+      "venue": "ガーデニア・バンケットホール",
+      "venueKey": "klj-oasis-banquet"
     },
     {
       "area": null,
@@ -82,7 +87,8 @@
       "spacerAfter": false,
       "theatre": 500,
       "uShape": null,
-      "venue": "KLJローンズ"
+      "venue": "KLJローンズ",
+      "venueKey": "klj-lawns"
     },
     {
       "area": 250,
@@ -94,7 +100,8 @@
       "spacerAfter": false,
       "theatre": 20,
       "uShape": 10,
-      "venue": "スンダー・ナガル・ミーティングホール"
+      "venue": "スンダー・ナガル・ミーティングホール",
+      "venueKey": "sunder-nagar-meeting-room"
     },
     {
       "area": 350,
@@ -106,7 +113,8 @@
       "spacerAfter": false,
       "theatre": 50,
       "uShape": 16,
-      "venue": "パークレーン・ミーティングホール"
+      "venue": "パークレーン・ミーティングホール",
+      "venueKey": "parklane-meeting-hall"
     },
     {
       "area": 300,
@@ -118,7 +126,8 @@
       "spacerAfter": false,
       "theatre": 30,
       "uShape": 16,
-      "venue": "JCM 77ミーティングホール"
+      "venue": "JCM 77ミーティングホール",
+      "venueKey": "cyber-city-2-conference-hall"
     },
     {
       "area": 375,
@@ -130,7 +139,8 @@
       "spacerAfter": false,
       "theatre": 30,
       "uShape": 10,
-      "venue": "ジュエルズ・ロワイヤル・ミーティングホール"
+      "venue": "ジュエルズ・ロワイヤル・ミーティングホール",
+      "venueKey": "jewels-meeting-room"
     }
   ]
 }

@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
+import { queryVenues } from "@/cms/queries/venues";
+import {
+  getVenueDisplayName,
+  getVenueImage,
+  indexVenues,
+} from "@/cms/venue-data";
 import {
   getCafeBreezeContent,
   type CafeBreezeContent,
@@ -10,7 +16,6 @@ import { DiningContact } from "../_components/DiningContact";
 import {
   FeatureSections,
   type FeatureItem,
-  withFeaturePresentations,
 } from "../_components/FeatureSections";
 import { VenuePageHero } from "../_components/VenuePageHero";
 
@@ -108,10 +113,33 @@ export default async function CafeBreezePage({
 }: CafeBreezePageProps) {
   const { locale } = await params;
   const content = getCafeBreezeContent(locale);
-  const features = withFeaturePresentations(
-    content.features,
-    featurePresentations,
+  const venueIndex = indexVenues(
+    await queryVenues(locale, [
+      ...content.features.flatMap((feature) =>
+        typeof feature.venueKey === "string" ? [feature.venueKey] : [],
+      ),
+      ...content.locationPanel.locations.map(({ venueKey }) => venueKey),
+    ]),
   );
+  const features: FeatureItem[] = [];
+  content.features.forEach((feature, index) => {
+    const presentation = featurePresentations[index]!;
+    if (typeof feature.venueKey !== "string") {
+      features.push({ ...feature, ...presentation });
+      return;
+    }
+
+    const venue = venueIndex.get(feature.venueKey);
+    if (!venue) return;
+    const image = getVenueImage(venue, feature.imageKey);
+    features.push({
+      ...feature,
+      alt: image.alt,
+      image: image.url,
+      title: getVenueDisplayName(venue),
+      ...presentation,
+    });
+  });
   const menu: FeatureItem = {
     ...content.menu,
     ...menuPresentation,
@@ -152,7 +180,17 @@ export default async function CafeBreezePage({
       <div aria-hidden="true" className="hidden h-10 nav:block" />
       <CafeReservationNotice content={content.reservation} />
       <div aria-hidden="true" className="hidden h-10 nav:block" />
-      <CafeLocationsPanel content={content.locationPanel} />
+      <CafeLocationsPanel
+        content={{
+          ...content.locationPanel,
+          locations: content.locationPanel.locations.flatMap((location) => {
+            const venue = venueIndex.get(location.venueKey);
+            return venue
+              ? [{ ...location, title: getVenueDisplayName(venue) }]
+              : [];
+          }),
+        }}
+      />
       <DiningContact
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
@@ -204,7 +242,14 @@ function CafeReservationNotice({
 function CafeLocationsPanel({
   content,
 }: {
-  content: CafeBreezeContent["locationPanel"];
+  content: Omit<CafeBreezeContent["locationPanel"], "locations"> & {
+    locations: readonly {
+      address: string;
+      href: string;
+      title: string;
+      venueKey: string;
+    }[];
+  };
 }) {
   return (
     <section

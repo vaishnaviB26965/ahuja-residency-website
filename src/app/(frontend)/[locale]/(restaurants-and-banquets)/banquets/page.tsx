@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { queryVenues } from "@/cms/queries/venues";
+import { indexVenues, resolveVenueReference } from "@/cms/venue-data";
 import { getBanquetsContent } from "@/content/banquets";
 import { getVenueCapacityContent } from "@/content/venue-capacity";
 import type { Locale } from "@/i18n/locales";
@@ -7,7 +9,6 @@ import { CapacityTable } from "../_components/CapacityTable";
 import { DiningContact } from "../_components/DiningContact";
 import {
   FeatureSections,
-  withFeaturePresentations,
 } from "../_components/FeatureSections";
 import { VenuePageHero } from "../_components/VenuePageHero";
 
@@ -88,7 +89,35 @@ export default async function BanquetsPage({ params }: BanquetsPageProps) {
   const { locale } = await params;
   const content = getBanquetsContent(locale);
   const capacityContent = getVenueCapacityContent(locale);
-  const venues = withFeaturePresentations(content.venues, venuePresentations);
+  const venueIndex = indexVenues(
+    await queryVenues(locale, [
+      ...content.venues.map(({ venueKey }) => venueKey),
+      ...capacityContent.rows.map(({ venueKey }) => venueKey),
+    ]),
+  );
+  const venues = content.venues.flatMap((reference, index) => {
+    const resolved = resolveVenueReference(venueIndex, reference);
+    if (!resolved) return [];
+
+    return [
+      {
+        alt: resolved.image.alt,
+        description: [resolved.venue.summary],
+        details: reference.details,
+        eyebrow: reference.eyebrow,
+        image: resolved.image.url,
+        link: reference.link,
+        title: resolved.venue.name,
+        ...venuePresentations[index]!,
+      },
+    ];
+  });
+  const visibleCapacityContent = {
+    ...capacityContent,
+    rows: capacityContent.rows.filter(({ venueKey }) =>
+      venueIndex.has(venueKey),
+    ),
+  };
 
   return (
     <main id="main-content">
@@ -104,7 +133,7 @@ export default async function BanquetsPage({ params }: BanquetsPageProps) {
         mobileGap
         variant="banquet"
       />
-      <CapacityTable content={capacityContent} locale={locale} />
+      <CapacityTable content={visibleCapacityContent} locale={locale} />
       <DiningContact
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}

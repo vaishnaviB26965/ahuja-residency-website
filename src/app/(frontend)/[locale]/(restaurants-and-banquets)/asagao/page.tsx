@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { queryVenues } from "@/cms/queries/venues";
+import { getVenueImage } from "@/cms/venue-data";
 import { getAsagaoContent } from "@/content/asagao";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
@@ -31,8 +34,16 @@ export async function generateMetadata({
 export default async function AsagaoPage({ params }: AsagaoPageProps) {
   const { locale } = await params;
   const content = getAsagaoContent(locale);
+  const venue =
+    (await queryVenues(locale, [content.hero.venueKey]))[0] ?? notFound();
+  const heroImage = getVenueImage(venue, content.hero.imageKey);
+  const experienceImage = getVenueImage(
+    venue,
+    content.features.experience.imageKey,
+  );
   const experienceFeature = {
     ...content.features.experience,
+    alt: experienceImage.alt,
     dimensions: {
       desktopHeight: 469,
       desktopImageHeight: 349,
@@ -43,10 +54,13 @@ export default async function AsagaoPage({ params }: AsagaoPageProps) {
       tabletImageHeight: 399,
       tabletImageWidth: 599,
     },
+    image: experienceImage.url,
     tone: "sage",
   } satisfies FeatureItem;
+  const menuImage = getVenueImage(venue, content.features.menu.imageKey);
   const menuFeature = {
     ...content.features.menu,
+    alt: menuImage.alt,
     dimensions: {
       desktopHeight: 469,
       desktopImageHeight: 349,
@@ -58,10 +72,16 @@ export default async function AsagaoPage({ params }: AsagaoPageProps) {
       tabletImageWidth: 600,
     },
     imageSide: "right",
+    image: menuImage.url,
     tone: "blue",
   } satisfies FeatureItem;
+  const atmosphereImage = getVenueImage(
+    venue,
+    content.features.atmosphere.imageKey,
+  );
   const atmosphereFeature = {
     ...content.features.atmosphere,
+    alt: atmosphereImage.alt,
     dimensions: {
       desktopHeight: 469,
       desktopImageHeight: 349,
@@ -72,13 +92,14 @@ export default async function AsagaoPage({ params }: AsagaoPageProps) {
       tabletImageHeight: 400,
       tabletImageWidth: 600,
     },
+    image: atmosphereImage.url,
     tone: "sage",
   } satisfies FeatureItem;
 
   return (
     <main id="main-content">
       <VenuePageHero
-        image={content.hero.image}
+        image={heroImage.url}
         style="dining"
         title={content.hero.title}
       />
@@ -106,7 +127,7 @@ export default async function AsagaoPage({ params }: AsagaoPageProps) {
       />
       <LocationBand
         id="asagao-location-title"
-        image={content.location.image}
+        image={getVenueImage(venue, content.location.imageKey).url}
         title={content.location.title}
       />
       <LocationMapPanel

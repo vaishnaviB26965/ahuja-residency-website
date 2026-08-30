@@ -392,11 +392,13 @@ const invariantContentFields = new Set([
   "id",
   "icon",
   "image",
+  "imageKey",
   "linkedin",
   "phone",
   "slug",
   "type",
   "url",
+  "venueKey",
 ]);
 
 const invariantContentPathPatterns = new Map([

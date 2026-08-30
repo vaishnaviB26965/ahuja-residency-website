@@ -76,6 +76,7 @@ export interface Config {
     properties: Property;
     posts: Post;
     pages: Page;
+    venues: Venue;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -92,6 +93,7 @@ export interface Config {
     properties: PropertiesSelect<false> | PropertiesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    venues: VenuesSelect<false> | VenuesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -659,6 +661,39 @@ export interface Page {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "venues".
+ */
+export interface Venue {
+  id: number;
+  name: string;
+  /**
+   * Stable internal key using lowercase letters, numbers, and hyphens.
+   */
+  key: string;
+  venueType: 'restaurant' | 'banquet' | 'meeting' | 'event-space';
+  property: number | Property;
+  summary?: string | null;
+  images: {
+    /**
+     * Stable role used by a page, such as dining-card or location-card.
+     */
+    key: string;
+    image: number | Media;
+    id?: string | null;
+  }[];
+  importSource?: {
+    system?: string | null;
+    recordId?: string | null;
+    url?: string | null;
+    hash?: string | null;
+    importedAt?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -716,6 +751,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pages';
         value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'venues';
+        value: number | Venue;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1216,6 +1255,36 @@ export interface PagesSelect<T extends boolean = true> {
     | {
         title?: T;
         description?: T;
+      };
+  importSource?:
+    | T
+    | {
+        system?: T;
+        recordId?: T;
+        url?: T;
+        hash?: T;
+        importedAt?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "venues_select".
+ */
+export interface VenuesSelect<T extends boolean = true> {
+  name?: T;
+  key?: T;
+  venueType?: T;
+  property?: T;
+  summary?: T;
+  images?:
+    | T
+    | {
+        key?: T;
+        image?: T;
+        id?: T;
       };
   importSource?:
     | T

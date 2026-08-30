@@ -29,6 +29,7 @@ export default async function PunePage({ params }: PunePageProps) {
       contact={content.contact}
       exploreLabel={content.exploreLabel}
       featuredSides={["left"]}
+      locale={locale}
       location={content.locations.pune}
     />
   );

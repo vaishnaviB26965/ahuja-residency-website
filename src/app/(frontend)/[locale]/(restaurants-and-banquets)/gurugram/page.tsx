@@ -31,6 +31,7 @@ export default async function GurugramPage({ params }: GurugramPageProps) {
       contact={content.contact}
       exploreLabel={content.exploreLabel}
       featuredSides={featuredSides}
+      locale={locale}
       location={content.locations.gurugram}
     />
   );

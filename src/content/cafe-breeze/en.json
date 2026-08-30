@@ -27,7 +27,8 @@
       "title": "A Café That Feels Like a Warm Hug"
     },
     {
-      "alt": "Café Breeze at AIR by Ahuja Residences",
+      "venueKey": "air-cafe-breeze",
+      "imageKey": "detail-card",
       "description": [
         "Within the serene ambience of AIR by Ahuja Residences, Café Breeze offers a cosy retreat with Indian, Chinese, and Continental favourites for breakfast, lunch, and dinner.",
         "Themed dinners and weekend chef specials bring something new to the table throughout the week."
@@ -39,15 +40,14 @@
         }
       ],
       "eyebrow": "Sector 25, Sarhol, Gurugram",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-21-1536x1024.webp",
       "link": {
         "href": "tel:+919311751847",
         "label": "Book Your Table Now"
-      },
-      "title": "Café Breeze — AIR by Ahuja Residences"
+      }
     },
     {
-      "alt": "Café Breeze at Ahuja Residences Mayfield Garden",
+      "venueKey": "mayfield-cafe-breeze",
+      "imageKey": "detail-card",
       "description": [
         "This cosy restaurant pairs comforting favourites with an exciting mix of Indian, Chinese, and Continental flavours, including vegan and gluten-free options.",
         "Weekly themed dinners and chef specials make it an easy choice for any occasion."
@@ -59,15 +59,14 @@
         }
       ],
       "eyebrow": "Sector 51, Gurugram",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/261A0933-1-1536x1046.webp",
       "link": {
         "href": "tel:+919311751847",
         "label": "Book Your Table Now"
-      },
-      "title": "Café Breeze — Ahuja Residences Mayfield Garden"
+      }
     },
     {
-      "alt": "Wide view of Café Breeze at AR Suites KLJ Square",
+      "venueKey": "klj-cafe-breeze",
+      "imageKey": "detail-card",
       "description": [
         "Café Breeze at AR Suites KLJ Square focuses on fresh ingredients and balanced flavours. From hearty meals to light bites, its diverse menu includes vegan and gluten-free choices throughout the day."
       ],
@@ -78,12 +77,10 @@
         }
       ],
       "eyebrow": "NH-8, Sector 83, Gurugram",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/Cafe-breeze-wide-view-3-scaled.jpg",
       "link": {
         "href": "tel:+919311751847",
         "label": "Book Your Table Now"
-      },
-      "title": "Café Breeze — AR Suites KLJ Square"
+      }
     }
   ],
   "locationsIntroduction": {
@@ -117,17 +114,17 @@
       {
         "address": "Sector 25, Gurugram, Sarhol, Haryana",
         "href": "https://maps.google.com/?q=Cafe+Breeze+Air+by+Ahuja+Residences",
-        "title": "Café Breeze — AIR by Ahuja Residences"
+        "venueKey": "air-cafe-breeze"
       },
       {
         "address": "Sector 51, Gurugram, Haryana",
         "href": "https://maps.google.com/?q=Cafe+Breeze+Ahuja+Residences+Mayfield+Garden",
-        "title": "Café Breeze — Ahuja Residences Mayfield Garden"
+        "venueKey": "mayfield-cafe-breeze"
       },
       {
         "address": "NH-8, Sector 83, Gurugram, Haryana",
         "href": "https://maps.google.com/?q=Cafe+Breeze+AR+Suites+KLJ+Square+Gurugram",
-        "title": "Café Breeze — AR Suites KLJ Square"
+        "venueKey": "klj-cafe-breeze"
       }
     ]
   },

@@ -4,7 +4,8 @@
     "description": "Ahuja Residences グルグラムで快適に滞在しながら、本格的な日本料理、充実した設備、グルグラムの人気日本食レストランへの便利なアクセスをお楽しみください。"
   },
   "hero": {
-    "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Cafe-breeze-9-scaled.jpg",
+    "venueKey": "klj-asagao",
+    "imageKey": "hero",
     "title": "あさがお – 日本料理キッチン＆バー"
   },
   "introduction": {
@@ -14,13 +15,12 @@
   },
   "features": {
     "experience": {
-      "alt": "あさがお 日本料理キッチン＆バーのダイニングエリア",
+      "imageKey": "hero",
       "description": [
         "AR Suites KLJ Square内に静かに佇む「あさがお」は、日本の文化と料理への敬意を込めたレストランです。わずか58席のくつろいだ空間で、一人ひとりに寄り添う、ゆったりとした食事の時間をお過ごしいただけます。",
         "繊細な刺身、心まで温まるラーメン、調和の取れたカクテルを味わいながら、料理や大切な方、そしてご自身と向き合う穏やかなひとときをお楽しみください。"
       ],
       "eyebrow": "一皿ごとに、日本の物語を",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Cafe-breeze-9-scaled.jpg",
       "link": {
         "href": "tel:+919311751847",
         "label": "テーブルを予約"
@@ -28,20 +28,18 @@
       "title": "あさがおで味わうひととき"
     },
     "menu": {
-      "alt": "あさがおで提供する日本料理",
+      "imageKey": "menu",
       "description": [
         "伝統的な味わいから現代的なアレンジまで、素材の持ち味、調和、丁寧な技を大切にした日本料理を厳選してご用意しています。"
       ],
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Asagao-2-1536x1024.jpg",
       "title": "素材の純粋さと職人技を生かしたメニュー"
     },
     "atmosphere": {
-      "alt": "あさがおの個室ダイニングルーム",
+      "imageKey": "atmosphere",
       "description": [
         "ミニマルな和のインテリア、柔らかな照明、穏やかな音楽に包まれた「あさがお」は、ゆっくりとした時間と心の通うひとときを大切にするお客様のための空間です。",
         "心を込めてお客様を迎える日本の「おもてなし」の考え方に基づき、細やかでありながら控えめなサービスをお届けします。"
       ],
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Asagao-PDR-1536x1024.jpg",
       "title": "静けさと洗練、我が家のような安らぎ"
     }
   },
@@ -63,7 +61,7 @@
     ]
   },
   "location": {
-    "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Asagao-PDR-1536x1024.jpg",
+    "imageKey": "atmosphere",
     "title": "あさがお – 日本料理キッチン＆バー",
     "map": {
       "href": "https://maps.google.com/?q=Asagao+The+Japanese+Kitchen+NH-8+Sector+83+Gurugram",

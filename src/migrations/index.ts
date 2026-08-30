@@ -9,6 +9,7 @@ import * as migration_20260829_084538_property_hero_focal_points from './2026082
 import * as migration_20260829_195616_add_posts from './20260829_195616_add_posts';
 import * as migration_20260829_220704_resource_pages from './20260829_220704_resource_pages';
 import * as migration_20260829_222034_resource_page_contact_cta_cleanup from './20260829_222034_resource_page_contact_cta_cleanup';
+import * as migration_20260830_015244_venues from './20260830_015244_venues';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20260829_222034_resource_page_contact_cta_cleanup.up,
     down: migration_20260829_222034_resource_page_contact_cta_cleanup.down,
-    name: '20260829_222034_resource_page_contact_cta_cleanup'
+    name: '20260829_222034_resource_page_contact_cta_cleanup',
+  },
+  {
+    up: migration_20260830_015244_venues.up,
+    down: migration_20260830_015244_venues.down,
+    name: '20260830_015244_venues'
   },
 ];

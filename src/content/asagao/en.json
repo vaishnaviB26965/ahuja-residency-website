@@ -4,7 +4,8 @@
     "description": "Stay at Ahuja Residences Gurugram with easy access to top Japanese restaurants, authentic cuisine, modern amenities, and a comfortable stay."
   },
   "hero": {
-    "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Cafe-breeze-9-scaled.jpg",
+    "venueKey": "klj-asagao",
+    "imageKey": "hero",
     "title": "Asagao – The Japanese Kitchen & Bar"
   },
   "introduction": {
@@ -14,13 +15,12 @@
   },
   "features": {
     "experience": {
-      "alt": "Dining area at Asagao Japanese Kitchen and Bar",
+      "imageKey": "hero",
       "description": [
         "Tucked quietly within AR Suites KLJ Square, Asagao is a homage to Japanese culture and cuisine. With just 58 seats, the space is intimate by design, allowing every meal to feel personal and unhurried.",
         "Whether you are enjoying delicate sashimi, warming up with a bowl of ramen, or sipping a balanced cocktail, Asagao invites you to pause, savour, and reconnect—with the food, your company, and yourself."
       ],
       "eyebrow": "Here, Every Dish Tells a Japanese Story",
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Cafe-breeze-9-scaled.jpg",
       "link": {
         "href": "tel:+919311751847",
         "label": "Book a Table"
@@ -28,20 +28,18 @@
       "title": "The Asagao Experience"
     },
     "menu": {
-      "alt": "Japanese dishes served at Asagao",
+      "imageKey": "menu",
       "description": [
         "Our menu features a thoughtful selection of Japanese delicacies, from traditional favourites to modern reinterpretations, with an emphasis on purity, balance, and careful technique."
       ],
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Asagao-2-1536x1024.jpg",
       "title": "A Menu Rooted in Purity and Craft"
     },
     "atmosphere": {
-      "alt": "Private dining room at Asagao",
+      "imageKey": "atmosphere",
       "description": [
         "With minimalist Japanese interiors, soft lighting, and gentle music, Asagao is made for guests who value slow moments and authentic connection.",
         "Our hospitality is attentive yet unobtrusive, rooted in the Japanese philosophy of omotenashi, where every guest is cared for with sincerity."
       ],
-      "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Asagao-PDR-1536x1024.jpg",
       "title": "Stillness, Sophistication & a Sense of Home"
     }
   },
@@ -63,7 +61,7 @@
     ]
   },
   "location": {
-    "image": "https://ahujaresidences.com/wp-content/uploads/2025/06/Asagao-PDR-1536x1024.jpg",
+    "imageKey": "atmosphere",
     "title": "Asagao – The Japanese Kitchen & Bar",
     "map": {
       "href": "https://maps.google.com/?q=Asagao+The+Japanese+Kitchen+NH-8+Sector+83+Gurugram",

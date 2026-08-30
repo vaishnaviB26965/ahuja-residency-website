@@ -69,6 +69,13 @@ of these Pages removes both localized routes and both sitemap entries while leav
 its reusable dependencies intact. The paired Gallery content files retain only
 interface labels for tabs, lightbox controls, and announcements.
 
+Dining, meeting, banquet, and event routes reuse published Payload Venue records for
+the 16 repeated venue identities, localized summaries, parent Properties, and keyed
+Media. Their route-specific storytelling, SEO, layout, capacity figures, labels, and
+interaction copy remain in paired frontend content. Unpublishing a Venue removes it
+from every reusable card and capacity consumer without replacing the bespoke pages
+with a generic CMS page builder.
+
 Hotel and service-apartment listing pages use one shared `PropertyListings`
 component.
 Root and city metadata, city labels, property card titles, filter copy, and result

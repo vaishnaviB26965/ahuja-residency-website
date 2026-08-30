@@ -1,4 +1,11 @@
 import Image from "next/image";
+import { queryVenues } from "@/cms/queries/venues";
+import {
+  indexVenues,
+  resolveVenueReference,
+  type VenueReference,
+} from "@/cms/venue-data";
+import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { DiningContact } from "./DiningContact";
 import { VenuePageHero } from "./VenuePageHero";
@@ -8,11 +15,21 @@ type VenueCard = {
   title: string;
 };
 
+type VenueCardSource = VenueCard | VenueReference;
+
 type VenueGroup = {
-  featuredCard: VenueCard;
+  featuredCard: VenueCardSource;
   href: string;
-  supportingCards: readonly VenueCard[];
+  supportingCards: readonly VenueCardSource[];
   title?: string;
+};
+
+type ResolvedVenueGroup = Omit<
+  VenueGroup,
+  "featuredCard" | "supportingCards"
+> & {
+  featuredCard: VenueCard;
+  supportingCards: readonly VenueCard[];
 };
 
 type EventLocation = {
@@ -37,20 +54,50 @@ type DiningContactContent = {
 
 type FeaturedSide = "left" | "right";
 
-export function EventLocationPage({
+export async function EventLocationPage({
   contact,
   exploreLabel,
   featuredSides,
+  locale,
   location,
 }: {
   contact: DiningContactContent;
   exploreLabel: string;
   featuredSides: readonly FeaturedSide[];
+  locale: Locale;
   location: EventLocation;
 }) {
   if (featuredSides.length !== location.groups.length) {
     throw new Error("Each event location group must have a featured-card side.");
   }
+
+  const sourceCards = location.groups.flatMap((group) => [
+    group.featuredCard,
+    ...group.supportingCards,
+  ]);
+  const venueIndex = indexVenues(
+    await queryVenues(
+      locale,
+      sourceCards.flatMap((card) =>
+        "venueKey" in card ? [card.venueKey] : [],
+      ),
+    ),
+  );
+  const groups: ResolvedVenueGroup[] = location.groups.flatMap((group) => {
+    const featuredCard = resolveCard(group.featuredCard, venueIndex);
+    if (!featuredCard) return [];
+
+    return [
+      {
+        ...group,
+        featuredCard,
+        supportingCards: group.supportingCards.flatMap((card) => {
+          const resolved = resolveCard(card, venueIndex);
+          return resolved ? [resolved] : [];
+        }),
+      },
+    ];
+  });
 
   return (
     <main id="main-content">
@@ -73,7 +120,7 @@ export function EventLocationPage({
         </div>
       </section>
       <div className="px-5 pb-[70px] sm:px-8 nav:px-[50px]">
-        {location.groups.map((group, index) => (
+        {groups.map((group, index) => (
           <VenueGroupSection
             exploreLabel={exploreLabel}
             featuredSide={featuredSides[index]!}
@@ -99,6 +146,17 @@ export function EventLocationPage({
   );
 }
 
+function resolveCard(
+  card: VenueCardSource,
+  venues: ReturnType<typeof indexVenues>,
+): VenueCard | null {
+  if (!("venueKey" in card)) return card;
+  const resolved = resolveVenueReference(venues, card);
+  return resolved
+    ? { image: resolved.image.url, title: resolved.venue.name }
+    : null;
+}
+
 function VenueGroupSection({
   exploreLabel,
   featuredSide,
@@ -107,7 +165,7 @@ function VenueGroupSection({
 }: {
   exploreLabel: string;
   featuredSide: FeaturedSide;
-  group: VenueGroup;
+  group: ResolvedVenueGroup;
   index: number;
 }) {
   const titleId = group.title ? `venue-group-${index}` : undefined;

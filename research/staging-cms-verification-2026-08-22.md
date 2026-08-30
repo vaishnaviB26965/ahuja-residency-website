@@ -3233,3 +3233,63 @@ Production still requires owner approval of FAQ operating-policy claims, Testimo
 quote attribution and translations, durable Media rights and credit, and the shared
 contact details. Database recovery still does not independently recreate Blob
 objects, so hosted Media replacement and deletion remain protected.
+
+## Reusable Venue CMS migration — 2026-08-30
+
+Migration `20260830_015244_venues` adds a localized, versioned Venue collection for
+the 16 restaurant, meeting, banquet and event identities reused across the dining,
+capacity and city routes. Each Venue owns a stable key, type, parent Property,
+localized name and summary, and keyed Media relationships. Persisted identity changes
+require an approved migration, destructive rollback refuses to drop populated Venue
+tables, and Venue publication revalidates all 18 localized consumers. Route-specific
+storytelling, metadata, layout, labels, details and capacity figures remain in paired
+frontend content; this slice does not introduce a generic CMS page builder.
+
+The pre-write public-schema archive `preview-pre-venues-20260830.dump` is 1,811,835
+bytes, mode `0600`, has SHA-256
+`823dd71e7ca58aa88b39b78a3d34ad58d5431106fc208427c33280365e5bdd68`
+and 1,436 PostgreSQL 17 catalog entries. Its isolated restore reproduced the complete
+post-Resource baseline. The guarded Venue import selected 32 distinct current-public
+images for 36 ordered relationships across seven Properties, created 28 Media, reused
+four existing Media and created 16 draft Venues with no conflicts. Four unreferenced
+duplicate uploads were identified by complete relationship and checksum inspection,
+then removed from both the database and Blob while retaining their referenced
+canonical records. The immediate rerun created or updated nothing.
+
+Dependency-first publication promoted all 16 Venues in both locales. The final local
+gate passed 145 Node 24 tests, lint, strict TypeScript, the 151-message/1,339-value
+locale audit across 21 content pairs and 74 localized source files, the 144-route
+audit, and a 293-page Turbopack production build. The public-route manifest remained
+unchanged.
+
+Protected Preview deployment `dpl_BSEYWTGpZwB42BPL9n965ZnRrZEg` reached Ready at
+`https://ahuja-residences-website-kfxrwqxks-akshaypatelys-projects.vercel.app`; no
+Production flag, promotion or Production mutation occurred. Codex Browser verified
+all nine affected routes in both locales at 1,440-by-900 and 390-by-844: 36 route and
+viewport combinations with one localized H1, exact Venue headings and order, zero
+in-viewport broken images, no horizontal overflow and no Preview runtime errors.
+
+The no-fallback lifecycle unpublished only `air-cafe-breeze`, cleared the Venue cache
+tag, and confirmed that both localized Food & Beverage, Cafe Breeze and Gurugram pages
+remained available while omitting exactly that Venue. Republish restored it in the
+same groups and order; all other Venue and Property dependencies stayed published.
+No frontend card title, summary or Media fallback remained in those reusable
+consumers; capacity-table labels and facts remained route-specific frontend copy.
+
+The authoritative post-lifecycle state is 12 migrations, 747 Media, seven Cities,
+127 Amenities, 69 FAQs, 89 Testimonials, 41 Properties, 62 Posts, three Pages,
+16 published Venues with 32 localized rows and 49 retained versions, and one User.
+Final public-schema archive `preview-post-venues-20260830.dump` is 2,397,277 bytes,
+mode `0600`, has SHA-256
+`6da5645ac0262dc73c8393b0ed1fc05816e3ca33321c22988a452bd7ff394c28`
+and 1,776 PostgreSQL 17 catalog entries. A disposable loopback-only restore reproduced
+every listed collection, locale, publication and version count before the temporary
+database was removed.
+
+After recovery and hosted proof, the one-time Venue import and publication helpers
+were deleted. No temporary export, duplicate Media object, generated deployment
+artifact or credential is part of the reviewed source slice. Production still
+requires approved venue names, summaries, capacity and operating facts, durable Media
+rights and credit, and real reservation and event-enquiry delivery. Database recovery
+still does not recreate Blob objects independently, so Media replacement and deletion
+remain protected.
