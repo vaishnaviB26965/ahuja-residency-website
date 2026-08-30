@@ -3,8 +3,8 @@
 Status: Accepted for incremental implementation; Property cutover point 6 is
 superseded by [0003](0003-incremental-property-cutover.md); hosted media was revised
 to Vercel Blob before activation and remains gated by staging proof; the Page
-boundary was clarified on 2026-08-30 to require a reusable family or independent
-editorial workflow
+boundary was clarified on 2026-08-30 to require a reusable family or reusable
+relationship graph
 
 Date: 2026-08-21
 
@@ -34,9 +34,9 @@ data without adding a separate API service or a generic page builder.
 
 1. Model the guest-facing business meaning, not WordPress post types, Elementor
    markup, plugin field groups, or duplicated taxonomies.
-2. Create a collection only when records are reused, independently published, or
-   independently queried. Keep content owned by one document embedded in that
-   document.
+2. Create a collection only when records belong to a repeatable public template or
+   are reused across public consumers. Keep unique route copy and content owned by
+   one frontend page in that page's paired structured source.
 3. Keep public route topology and canonical-path construction in code. Editors own
    content and relationships, not arbitrary URLs or navigation structure.
 4. Localize guest-visible copy at the leaf field. Keep slugs, record keys, ordering,
@@ -65,11 +65,11 @@ one large migration.
 | Posts | Collection | Blog and News in one collection, distinguished by an invariant `postType`. Owns localized title, excerpt, body and SEO plus publish date, image and tags. |
 | FAQs | Collection | Reusable localized question and answer records selected by properties, the homepage and the FAQ page. |
 | Testimonials | Collection | Reusable approved quote, attribution and source evidence selected by properties or pages. A rating is stored only when its source and use are approved. |
-| Services | Collection | Reusable service identity and editorial content used by service pages and homepage cards. |
+| Services | Deferred collection | Add only when the same service records are actually reused across public consumers. The current Managed Housing, Partner With Us and Hospitality Services routes have distinct content shapes and remain frontend-owned. |
 | Venues | Collection | Dining, meeting and banquet records, including location/property relationship and approved structured capacity facts. |
-| Pages | Collection | Fixed records only for page families whose reusable relationships or independent editorial workflow justify CMS ownership. A unique route remains in paired frontend content by default. Page records are keyed to code-owned routes and templates and never expose arbitrary layout, CSS or page-builder controls. |
+| Pages | Collection | Fixed records only for page families whose reusable relationships justify CMS ownership. A unique route remains in paired frontend content by default. Page records are keyed to code-owned routes and templates and never expose arbitrary layout, CSS or page-builder controls. |
 | Site Settings | Global | Legal identity, contact channels, social profiles, logos, footer content and default SEO. Navigation topology remains in code. |
-| Homepage | Global | Localized page copy plus relationships to featured Properties, Posts, FAQs and Services. Computable portfolio statistics are not manually duplicated here. |
+| Homepage | Frontend route | Its unique copy, layout and curated presentation remain in paired frontend content. It reads reusable Properties, Posts and FAQs from their canonical collections instead of duplicating those records. Computable portfolio statistics are derived rather than manually entered. |
 
 Gallery content uses Media relationships on the relevant Property, Venue, Page or
 Homepage record. It does not need a separate Gallery collection unless editors later
@@ -119,12 +119,12 @@ external Google Maps link. Other hosts, schemes and executable markup remain inv
 ### Page boundary
 
 The CMS is not the default home for every page. Use a Page record only when a
-repeatable template, reusable relationships, independent publication lifecycle, or
-demonstrated editor workflow makes it materially more useful than paired structured
-frontend content. Properties and Posts are the primary examples of repeatable
-families. The Gallery, FAQ, and Testimonials routes qualify because they select and
-publish reusable Media, FAQ, and Testimonial records. A unique policy or informational
-route remains frontend-owned unless that requirement changes.
+repeatable template or reusable relationships make it materially more useful than
+paired structured frontend content. Properties and Posts are the primary examples of
+repeatable families. The Gallery, FAQ, and Testimonials routes qualify because they
+select and publish reusable Media, FAQ, and Testimonial records. A unique policy or
+informational route remains frontend-owned unless it later becomes part of a real
+repeatable family.
 
 When a Page record is justified, it uses a code-owned page key and template. Its
 optional structured sections are limited to the layouts already required by the

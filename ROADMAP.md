@@ -138,9 +138,9 @@ content ownership, and booking-provider cooperation are confirmed.
   The protected Preview deployment, complete EN/JA desktop/mobile checks, exact
   sitemap behavior, reversible unpublish/republish proof, and restore-tested recovery
   point are recorded in `research/staging-cms-verification-2026-08-22.md`.
-- [ ] Replace the hardcoded `slides` data in `HomeHero.tsx` and the homepage
-  section copy, headings, CTA labels, and images in the route-specific `home/`
-  components with a typed Payload Homepage global and Media relationships.
+- [x] Keep the homepage's unique hero, section copy, headings, CTA labels and layout
+  in its paired frontend content rather than creating a one-record Homepage CMS.
+  Reuse published Payload records only where the homepage presents shared entities.
 - [x] Replace the reconstructed `/blogs/search-listing/` listings and location
   options with published Property queries and an explicit default sort value. The public
   `field[ap_locations]`, `field[ap_how-many-days]`, and `post_type` query contract
@@ -151,30 +151,24 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Replace the hardcoded `homeStatistics` data in `HomeStatistics.tsx` with
   authoritative computed property, room, city, and founding-year data. Keep only
   verified non-computable claims in Site Settings.
-- [ ] Replace the hardcoded `stayFeatures`, `hotelCards`, `apartmentCards`,
-  `hotelFaqs`, and `apartmentFaqs` data in the corresponding `home/` components
-  with Homepage relationships, filtered Payload Property queries, and shared
-  structured FAQ records. Extend the existing Property model instead of creating
-  a separate card model.
-- [ ] Replace the hardcoded `hospitalityServices` data with structured Service/Partner
-  relationships. The homepage and Blog routes already use latest published Post queries.
-- [ ] Replace the hardcoded About page copy, statistics, offering cards, values,
-  director biographies, team profiles, external profile links, and production media
-  in `about-us/_components/` with approved Payload editorial content and Media
-  relationships.
-- [ ] Replace the hardcoded Managed Housing, Partner With Us, and Hospitality
-  Services page and SEO copy, contact details, leadership references, and temporary
-  production media URLs with approved structured Payload content and Media
-  relationships. Verify quantitative portfolio and tenure claims, operating cities,
-  leadership roles, and LPCS contact details against approved sources. Define the
-  enquiry fields, source/service routing, destination, consent copy, retention rules,
-  validation and accessible errors, spam protection, analytics events, and submission
-  failure/success states before enabling online submissions.
-- [ ] Replace the audited paired dining, restaurant, meeting, banquet,
-  venue-location, venue-capacity, testimonial, opening-hours, event-contact, and
-  temporary production-media data in `src/content/` with editor-readable Payload
-  dining and event records
-  plus Site Settings. Confirm venue facts and capacity figures with an approved source;
+- [ ] Keep homepage-only `stayFeatures` and provider-card presentation in paired
+  frontend content. Continue using published Property queries for hotel and apartment
+  cards, and replace duplicated homepage FAQ records with relationships to the
+  existing reusable FAQ collection. Do not create separate card or Service records
+  until the same business records have a second real consumer.
+- [x] Keep the unique About, Managed Housing, Partner With Us, Hospitality Services
+  and Contact Us page bodies and SEO copy in their paired frontend sources. Their
+  distinct layouts do not justify a generic CMS page builder. They may consume shared
+  Media, people, contact channels or venue records when those records have real reuse.
+  Before launch, verify quantitative portfolio and tenure claims, operating cities,
+  leadership roles, LPCS contacts and every displayed Contact Us directory entry.
+  Define each enquiry's routing, consent, retention, validation, accessible errors,
+  spam protection, analytics and failure/success behavior before enabling submission.
+- [ ] Replace duplicated dining, restaurant, meeting, banquet, venue-location and
+  venue-capacity entities in `src/content/` with editor-readable reusable Payload
+  Venue records and Media relationships. Keep each route's unique storytelling,
+  metadata and layout in its paired frontend content. Confirm venue facts and capacity
+  figures with an approved source;
   define reservation and event-enquiry recipients, consent copy, retention, CRM/email
   routing, analytics events, and failure/success states before replacing the current
   local contact and telephone handoffs. Do not store guest enquiries in Payload by
@@ -188,14 +182,6 @@ content ownership, and booking-provider cooperation are confirmed.
   “Talk to an Expert” affordances are required at launch; if approved, implement one
   accessible shared component with intentional context, consent, and analytics
   instead of copying the production WordPress widget stack.
-- [ ] Replace the audited paired Contact Us directory, corporate-office details, and
-  temporary production media URLs with approved Payload content and Site Settings.
-  Verify every displayed name, phone number, audience label, and local destination
-  with the responsible teams. Define the enquiry destination, service routing,
-  consent copy, retention rules, spam protection, analytics events, and accessible
-  success/error states before enabling online submission. Route to the existing
-  noindex `/thank-you/` page only after a validated submission succeeds; never expose
-  it as evidence that an unsubmitted enquiry was received.
 - [x] Publish complete English/Japanese parity for every retained local route. All
   144 route identities now have strict no-fallback content, locale-aware metadata,
   same-page language switching, and the approved indexing policy. The release gate
