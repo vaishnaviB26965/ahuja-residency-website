@@ -46,13 +46,13 @@ export async function HomeBlog({
                   />
                 </div>
                 <div className="flex min-h-72 flex-col items-center px-6 py-6 text-center">
-                  <h3 className="font-display text-brand text-[1.375rem] leading-[1.2] font-normal capitalize">
+                  <h3 className="font-display text-brand text-[clamp(1.1875rem,1.8vw,1.375rem)] leading-[1.28] font-normal capitalize">
                     {post.title}
                   </h3>
-                  <p className="mt-4 line-clamp-3 text-base leading-7 text-black">
+                  <p className="mt-4 line-clamp-3 text-[0.90625rem] leading-[1.7] text-black">
                     {post.excerpt}
                   </p>
-                  <span className="bg-brand mt-5 inline-flex min-h-12 items-center rounded-full px-7 text-sm uppercase text-white">
+                  <span className="bg-brand mt-5 inline-flex min-h-12 items-center rounded-full px-7 text-[0.8125rem] font-semibold tracking-[0.08em] uppercase text-white">
                     {content.readMore}{" "}
                     <span aria-hidden="true" className="ml-2">→</span>
                   </span>

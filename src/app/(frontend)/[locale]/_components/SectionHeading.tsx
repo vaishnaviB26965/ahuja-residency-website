@@ -12,12 +12,12 @@ export function SectionHeading({
   return (
     <div className={align === "center" ? "text-center" : "text-left"}>
       {overline ? (
-        <p className="text-brand text-xs uppercase before:mr-2 before:inline-block before:h-2 before:w-2 before:rounded-full before:bg-[#dce1e3]">
+        <p className="section-heading-overline text-brand text-xs uppercase before:mr-2 before:inline-block before:h-2 before:w-2 before:rounded-full before:bg-[#dce1e3]">
           {overline}
         </p>
       ) : null}
       <h2
-        className="font-display text-brand mt-3 text-[1.625rem] leading-[1.22] font-normal capitalize sm:text-4xl"
+        className="section-heading-title font-display text-brand mt-3 text-[1.625rem] leading-[1.22] font-normal capitalize sm:text-4xl"
         id={id}
       >
         {title}

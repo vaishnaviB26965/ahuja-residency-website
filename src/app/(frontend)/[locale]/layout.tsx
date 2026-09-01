@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Jost, Marcellus } from "next/font/google";
+import {
+  Archivo,
+  Newsreader,
+  Shippori_Mincho,
+} from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -9,14 +13,26 @@ import { metadataBase } from "@/i18n/page-metadata";
 import { SiteFooter } from "./_components/SiteFooter";
 import { SiteHeader } from "./_components/SiteHeader";
 
-const jost = Jost({
+const archivo = Archivo({
+  display: "swap",
   subsets: ["latin"],
-  variable: "--font-jost",
+  variable: "--font-archivo",
 });
 
-const marcellus = Marcellus({
+const newsreader = Newsreader({
+  axes: ["opsz"],
+  display: "swap",
   subsets: ["latin"],
-  variable: "--font-marcellus",
+  variable: "--font-newsreader",
+});
+
+const shipporiMincho = Shippori_Mincho({
+  adjustFontFallback: false,
+  display: "swap",
+  fallback: ["Yu Mincho", "Hiragino Mincho ProN", "serif"],
+  preload: false,
+  subsets: ["latin"],
+  variable: "--font-shippori-mincho",
   weight: "400",
 });
 
@@ -61,7 +77,10 @@ export default async function RootLayout({
   const messages = await getMessages({ locale });
 
   return (
-    <html lang={locale} className={`${jost.variable} ${marcellus.variable}`}>
+    <html
+      lang={locale}
+      className={`${archivo.variable} ${newsreader.variable} ${shipporiMincho.variable}`}
+    >
       <body className="font-sans">
         <NextIntlClientProvider
           messages={{ navigation: messages.navigation }}

@@ -6,10 +6,10 @@ import "../globals.css";
 import { messagesByLocale } from "@/i18n/messages";
 import { metadataBase } from "@/i18n/page-metadata";
 
-const jost = Jost({ subsets: ["latin"], variable: "--font-jost" });
+const jost = Jost({ subsets: ["latin"], variable: "--font-site-sans" });
 const marcellus = Marcellus({
   subsets: ["latin"],
-  variable: "--font-marcellus",
+  variable: "--font-site-display",
   weight: "400",
 });
 

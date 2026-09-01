@@ -33,10 +33,10 @@ export function HomeStayFeatures({
                 width={87}
               />
               <div>
-                <h3 className="font-display text-brand mt-5 text-xl leading-6 font-normal lg:mt-0">
+                <h3 className="font-display text-brand mt-5 text-[1.3125rem] leading-[1.2] font-normal lg:mt-0">
                   {feature.title}
                 </h3>
-                <p className="mt-4 text-base leading-7 text-black">
+                <p className="mt-4 text-[0.90625rem] leading-[1.65] text-black">
                   {feature.description}
                 </p>
               </div>

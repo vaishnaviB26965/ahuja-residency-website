@@ -75,7 +75,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           title={footer("quickLinks")}
         />
         <div className="col-span-2 sm:col-span-1 lg:col-span-1">
-          <h2 className="font-display text-xl leading-6 font-normal text-[#e8e8de]">
+          <h2 className="font-display text-[1.3125rem] leading-[1.2] font-normal text-[#e8e8de]">
             {footer("contact")}
           </h2>
           <address className="mt-5 space-y-4 text-base leading-[1.7] not-italic text-[#bfbfbf]">
@@ -107,8 +107,8 @@ function FooterLinks({
 }) {
   return (
     <div>
-      <h2 className="font-display text-xl leading-6 font-normal text-[#e8e8de]">{title}</h2>
-      <ul className="font-display mt-5 space-y-3 text-base text-white">
+      <h2 className="font-display text-[1.3125rem] leading-[1.2] font-normal text-[#e8e8de]">{title}</h2>
+      <ul className="mt-5 space-y-3 text-[0.9375rem] leading-[1.65] text-white">
         {links.map(([label, href]) => (
           <li key={href}>
             <Link className="hover:underline" href={href}>

@@ -89,10 +89,10 @@ export function AnimatedStatistics({
 
         return (
           <div className="flex flex-col text-center" key={statistic.label}>
-            <dt className="font-display order-2 mt-[7px] text-[14px] leading-[21px] uppercase min-[60rem]:mt-0 min-[60rem]:leading-[35px]">
+            <dt className="order-2 mt-[7px] text-[0.6875rem] leading-[1.3] font-semibold tracking-[0.16em] uppercase min-[60rem]:mt-0">
               {statistic.label}
             </dt>
-            <dd className="order-1 text-[40px] leading-none font-medium text-[#0d324d] tabular-nums min-[60rem]:text-[48px]">
+            <dd className="font-display order-1 text-[clamp(1.5rem,2.6vw,2.125rem)] leading-none font-light text-[#0d324d] tabular-nums">
               <span aria-hidden="true" data-statistic-value>
                 {value}+
               </span>

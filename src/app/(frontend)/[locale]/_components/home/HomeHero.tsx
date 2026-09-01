@@ -82,12 +82,12 @@ export function HomeHero({ content }: { content: HomeContent["hero"] }) {
         key={activeSlide}
       >
         <h1
-          className="home-hero-title font-display mx-auto w-fit max-w-full font-normal"
+          className="home-hero-title font-display mx-auto w-fit max-w-full font-light"
           id="home-hero-title"
         >
           {slide.title}
         </h1>
-        <p className="home-hero-description font-display mt-[5px] uppercase">
+        <p className="home-hero-description mx-auto mt-4 font-sans">
           {slide.description}
         </p>
       </div>

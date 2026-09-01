@@ -112,16 +112,16 @@ export function PropertyCarousel({
     >
       <div className="content-scroll-reveal mx-auto max-w-[1320px]">
         <div className="mx-auto max-w-[770px] text-center">
-          <p className="text-brand text-xs uppercase before:mr-2 before:inline-block before:h-2 before:w-2 before:rounded-full before:bg-[#dce1e3]">
+          <p className="property-carousel-overline text-brand text-xs uppercase before:mr-2 before:inline-block before:h-2 before:w-2 before:rounded-full before:bg-[#dce1e3]">
             {overline}
           </p>
           <h2
-            className="font-display text-brand mt-4 text-[1.625rem] leading-[1.22] font-normal capitalize sm:text-4xl"
+            className="property-carousel-title font-display text-brand mt-4 text-[1.625rem] leading-[1.22] font-light capitalize sm:text-4xl"
             id={id}
           >
             {title}
           </h2>
-          <p className="mt-6 text-base leading-7 text-black">{description}</p>
+          <p className="mt-6 text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-black">{description}</p>
         </div>
 
         <div className="relative mt-9">
@@ -147,11 +147,11 @@ export function PropertyCarousel({
                     />
                   </div>
                   <div className="flex min-h-48 flex-col items-center px-5 py-6 text-center">
-                    <p className="text-brand text-xs uppercase">{card.city}</p>
-                    <h3 className="font-display text-brand mt-2 text-[1.375rem] leading-7 font-normal">
+                    <p className="text-brand text-[0.6875rem] font-semibold tracking-[0.16em] uppercase">{card.city}</p>
+                    <h3 className="font-display text-brand mt-2 text-[1.3125rem] leading-[1.2] font-normal">
                       {card.title}
                     </h3>
-                    <span className="bg-brand mt-5 inline-flex min-h-12 items-center rounded-full px-10 text-sm uppercase text-white transition-colors group-hover:bg-[#2e5f8f]">
+                    <span className="bg-brand mt-5 inline-flex min-h-12 items-center rounded-full px-10 text-[0.8125rem] font-semibold tracking-[0.08em] uppercase text-white transition-colors group-hover:bg-[#2e5f8f]">
                       {viewMoreLabel}
                     </span>
                   </div>

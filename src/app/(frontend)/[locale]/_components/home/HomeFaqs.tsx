@@ -47,7 +47,7 @@ function FaqGroup({
 }) {
   return (
     <div>
-      <h3 className="font-display text-brand mb-7 text-center text-3xl font-normal">
+      <h3 className="font-display text-brand mb-7 text-center text-[clamp(1.625rem,3vw,2.375rem)] leading-[1.12] font-light tracking-[-0.01em]">
         {title}
       </h3>
       <div className="border-x border-t border-[#d7d7d7]">
@@ -57,7 +57,7 @@ function FaqGroup({
             key={faq.question}
             open={index === 0}
           >
-            <summary className="flex min-h-12 cursor-pointer items-center px-3 py-3 text-base font-semibold text-black focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand">
+            <summary className="flex min-h-12 cursor-pointer items-center px-3 py-3 text-[0.96875rem] leading-[1.55] font-semibold text-black focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand">
               <span
                 aria-hidden="true"
                 className="mr-3 text-xl leading-none transition-transform group-open:rotate-45"
@@ -66,7 +66,7 @@ function FaqGroup({
               </span>
               {faq.question}
             </summary>
-            <p className="border-t border-[#d7d7d7] px-3 py-4 text-base leading-7 text-black">
+            <p className="border-t border-[#d7d7d7] px-3 py-4 text-[0.96875rem] leading-[1.75] text-black">
               {faq.answer}
             </p>
           </details>

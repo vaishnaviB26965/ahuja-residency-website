@@ -53,10 +53,20 @@ content ownership, and booking-provider cooperation are confirmed.
   and booking handoff.
 - Build a mobile-first prototype using representative real content.
 - Test it with Ahuja stakeholders and a small set of realistic guest tasks.
+- Keep the reviewed typography MVP as the first incremental visual slice. It retains
+  all current content, imagery, structure, links, and interactions while introducing
+  Archivo and Newsreader, a Shippori Mincho Japanese display face, and a restrained
+  type scale across the shared shell and homepage. The English and Japanese homepage
+  and a representative Property passed 390-pixel, tablet, and desktop review with no
+  horizontal overflow; the mobile drawer, timed hero, and property carousel controls
+  also passed. Extend the direction one page family at a time as later designs are
+  approved. The implementation and review evidence are recorded in
+  [`research/preliminary-design-typography-2026-09-01.md`](research/preliminary-design-typography-2026-09-01.md).
 
 **Exit when**
 
-- The core journey and visual direction are approved before full development.
+- The core journey and each incremental visual slice are approved before that
+  direction is extended to another page family.
 
 ## 4. Choose architecture and scaffold
 
@@ -342,6 +352,9 @@ content ownership, and booking-provider cooperation are confirmed.
   booking-provider failure states.
 - Run accessibility, security, privacy, performance, SEO, analytics, backup, and
   rollback checks.
+- Resolve the current above-the-fold image LCP warnings on the homepage, Property
+  template, and Web Stories after confirming the actual LCP candidate at each target
+  viewport; do not mark every image eager.
 - Rehearse launch, deploy, verify production, and monitor errors and conversions.
 
 **Exit when**

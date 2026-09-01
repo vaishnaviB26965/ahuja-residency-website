@@ -20,7 +20,7 @@ export function HomeHospitalityServices({
           overline={content.overline}
           title={content.title}
         />
-        <p className="mx-auto mt-5 max-w-3xl text-center text-base leading-7 text-black">
+        <p className="mx-auto mt-5 max-w-3xl text-center text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-black">
           {content.description}
         </p>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
@@ -39,10 +39,10 @@ export function HomeHospitalityServices({
                 width={64}
               />
               <div>
-                <h3 className="font-display text-brand mt-5 text-xl leading-6 font-normal group-hover:underline lg:mt-0">
+                <h3 className="font-display text-brand mt-5 text-[1.3125rem] leading-[1.2] font-normal group-hover:underline lg:mt-0">
                   {service.title}
                 </h3>
-                <p className="mt-4 text-base leading-7 text-black">
+                <p className="mt-4 text-[0.90625rem] leading-[1.65] text-black">
                   {service.description}
                 </p>
               </div>

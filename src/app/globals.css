@@ -27,20 +27,28 @@
 }
 
 html {
-  --font-site-display: var(--font-marcellus);
-  --font-site-sans: var(--font-jost);
+  --font-site-display: var(--font-newsreader), serif;
+  --font-site-sans: var(--font-archivo), sans-serif;
   background: var(--color-page);
 }
 
 html:lang(ja) {
   --font-site-display:
-    "Noto Serif JP", "Noto Serif CJK JP", "Yu Mincho", YuMincho,
-    "Hiragino Mincho ProN", serif;
+    var(--font-newsreader), var(--font-shippori-mincho), "Yu Mincho", YuMincho,
+    "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --font-site-sans:
-    "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans",
+    var(--font-archivo), "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   line-break: strict;
   word-break: normal;
+}
+
+.font-display {
+  font-optical-sizing: auto;
+}
+
+html:lang(ja) .font-display {
+  font-synthesis: none;
 }
 
 body {
@@ -217,18 +225,45 @@ body:has(dialog[open]) {
 }
 
 .home-hero-title {
-  font-size: 6.25vw;
-  line-height: 14.5833vw;
-  letter-spacing: 0.2083vw;
+  max-width: 16ch;
+  font-size: clamp(2.375rem, 5.6vw, 5rem);
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
   animation: home-hero-title-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .home-hero-description {
-  font-size: 3.3333vw;
-  line-height: 5.8333vw;
-  letter-spacing: 0.2083vw;
+  max-width: 34rem;
+  font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+  line-height: 1.6;
+  text-wrap: pretty;
   animation: home-hero-description-in 1s 460ms cubic-bezier(0.22, 1, 0.36, 1)
     both;
+}
+
+.home-typography .section-heading-overline,
+.home-typography .property-carousel-overline {
+  font-size: 0.71875rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.home-typography .section-heading-title,
+.home-typography .property-carousel-title {
+  font-size: clamp(1.875rem, 3.6vw, 2.875rem);
+  line-height: 1.1;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+html:lang(ja) .home-hero-title,
+html:lang(ja) .home-typography .section-heading-title,
+html:lang(ja) .home-typography .property-carousel-title {
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 @supports (animation-timeline: view()) {
@@ -250,48 +285,6 @@ body:has(dialog[open]) {
       animation-range: entry 5% cover 28%;
       animation-timeline: view();
     }
-  }
-}
-
-@media (min-width: 30rem) {
-  .home-hero-title {
-    font-size: 5.2083vw;
-    line-height: 12.5vw;
-    letter-spacing: 0.3906vw;
-  }
-
-  .home-hero-description {
-    font-size: 2.0833vw;
-    line-height: 3.6458vw;
-    letter-spacing: 0.2604vw;
-  }
-}
-
-@media (min-width: 48.625rem) {
-  .home-hero-title {
-    font-size: 5.3711vw;
-    line-height: 12.5vw;
-    letter-spacing: 0.3906vw;
-  }
-
-  .home-hero-description {
-    font-size: 1.6602vw;
-    line-height: 2.0508vw;
-    letter-spacing: 0.293vw;
-  }
-}
-
-@media (min-width: 64rem) {
-  .home-hero-title {
-    font-size: min(70px, 5.8333vw);
-    line-height: min(150px, 12.5vw);
-    letter-spacing: min(5px, 0.4167vw);
-  }
-
-  .home-hero-description {
-    font-size: min(20px, 1.6667vw);
-    line-height: min(25px, 2.0833vw);
-    letter-spacing: min(4px, 0.3333vw);
   }
 }
 

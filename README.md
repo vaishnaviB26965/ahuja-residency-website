@@ -31,9 +31,13 @@ Payload uses the same `en | ja` locale definition for editor-owned fields. Its
 global fallback is disabled, so a missing Japanese value stays missing instead of
 silently rendering English. Slugs and property types remain locale-invariant.
 
-English typography uses Jost and Marcellus. Japanese uses native Gothic and Mincho
-font stacks, preferring Noto when installed, plus strict Japanese line breaking.
-This avoids shipping the multi-megabyte CJK webfont payload.
+The localized guest application uses Archivo for body and interface text and
+Newsreader for English display text. Japanese pages preserve those faces for Latin
+glyphs, use Shippori Mincho for Japanese display text, and use a native Gothic stack
+for Japanese body and interface text, preferring Noto Sans JP when installed. Strict
+Japanese line breaking remains enabled. Keeping the Japanese sans face native avoids
+forcing a large CJK body-font download while retaining the approved editorial
+direction.
 
 `pnpm locale:audit` additionally rejects missing, extra, blank, malformed, or
 placeholder-incompatible fixed messages, plus untranslated or English-only values

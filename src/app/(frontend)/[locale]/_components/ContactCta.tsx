@@ -86,7 +86,7 @@ export function ContactCta({
             overline={overline}
             title={title}
           />
-          <p className="mt-6 max-w-3xl text-base leading-7 text-black">
+          <p className="mt-6 max-w-3xl text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-black">
             {description}
           </p>
           <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-10">

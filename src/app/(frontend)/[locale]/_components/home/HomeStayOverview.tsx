@@ -32,7 +32,7 @@ export function HomeStayOverview({
               overline={content.business.overline}
               title={content.business.title}
             />
-            <div className="mt-7 space-y-5 text-base leading-7 text-black lg:italic">
+            <div className="mt-7 space-y-5 text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-black lg:italic">
               <p>
                 {content.business.introduction}
               </p>
@@ -69,7 +69,7 @@ export function HomeStayOverview({
               id="service-apartment-advantage-title"
               title={content.apartments.title}
             />
-            <div className="mt-6 space-y-5 text-base leading-7 text-black">
+            <div className="mt-6 space-y-5 text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-black">
               {content.apartments.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
