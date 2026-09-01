@@ -10,9 +10,9 @@ import type {
 import { APIError } from "payload";
 
 import {
-  administrators,
-  authenticated,
   authenticatedField,
+  createMediaWithDurableStorage,
+  releaseAdministrators,
 } from "@/cms/access";
 import { importSourceField } from "@/cms/fields";
 import {
@@ -68,8 +68,11 @@ const deleteMedia: Access = (args) => {
     return false;
   }
 
-  return administrators(args);
+  return releaseAdministrators(args);
 };
+
+const updateMedia: Access = (args) =>
+  isCloudStorageMetadataUpdate(args.req.context) || releaseAdministrators(args);
 
 const preventHostedFileReplacement: CollectionBeforeChangeHook = ({
   data,
@@ -184,10 +187,10 @@ const preventHostedMediaDeletion: CollectionBeforeDeleteHook = () => {
 export const Media: CollectionConfig = {
   slug: "media",
   access: {
-    create: authenticated,
+    create: createMediaWithDurableStorage,
     delete: deleteMedia,
     read: () => true,
-    update: authenticated,
+    update: updateMedia,
   },
   admin: {
     defaultColumns: ["filename", "alt", "updatedAt"],

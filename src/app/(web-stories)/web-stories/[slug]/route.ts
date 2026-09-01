@@ -1,4 +1,7 @@
-import { queryWebStory } from "@/cms/queries/web-stories";
+import {
+  queryDraftWebStory,
+  queryPublishedWebStory,
+} from "@/cms/queries/web-stories";
 import { renderWebStoryHtml } from "@/cms/web-story-html";
 import { readPublicWebStorySlugs } from "@/i18n/public-web-story-routes";
 
@@ -10,11 +13,16 @@ export async function generateStaticParams() {
 
 export async function GET(_request: Request, { params }: Context) {
   const { slug } = await params;
-  if (!(await readPublicWebStorySlugs()).includes(slug)) {
-    return new Response("Not found", { status: 404 });
-  }
+  const preview = await queryDraftWebStory(slug);
+  let story = preview.mode === "preview" ? preview.data : undefined;
 
-  const story = await queryWebStory(slug);
+  if (preview.mode === "inactive") {
+    if (!(await readPublicWebStorySlugs()).includes(slug)) {
+      return new Response("Not found", { status: 404 });
+    }
+
+    story = await queryPublishedWebStory(slug);
+  }
   if (!story) return new Response("Not found", { status: 404 });
 
   return new Response(renderWebStoryHtml(story), {

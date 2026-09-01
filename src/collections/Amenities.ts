@@ -1,11 +1,13 @@
 import type { CollectionConfig } from "payload";
 
 import {
-  administrators,
   authenticated,
   authenticatedOrPublished,
   createDraftsOrPublishAsAdministrator,
+  releaseAdministrators,
   requireAdministratorToPublishCollection,
+  requireAdministratorToRestoreCollectionVersion,
+  updateDraftsOrManagePublishedContent,
 } from "@/cms/access";
 import { importSourceField, validateSlug } from "@/cms/fields";
 import {
@@ -17,10 +19,10 @@ export const Amenities: CollectionConfig = {
   slug: "amenities",
   access: {
     create: createDraftsOrPublishAsAdministrator,
-    delete: administrators,
+    delete: releaseAdministrators,
     read: authenticatedOrPublished,
     readVersions: authenticated,
-    update: authenticated,
+    update: updateDraftsOrManagePublishedContent,
   },
   admin: {
     defaultColumns: ["name", "category", "_status"],
@@ -72,6 +74,7 @@ export const Amenities: CollectionConfig = {
     afterChange: [revalidatePropertyDependency],
     afterDelete: [revalidateDeletedPropertyDependency],
     beforeChange: [requireAdministratorToPublishCollection],
+    beforeOperation: [requireAdministratorToRestoreCollectionVersion],
   },
   versions: {
     drafts: true,

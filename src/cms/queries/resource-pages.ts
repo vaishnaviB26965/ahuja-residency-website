@@ -1,9 +1,9 @@
 import "server-only";
 
 import { unstable_cache } from "next/cache";
-import { draftMode, headers } from "next/headers";
-
+import { isProductionDeployment } from "@/cms/access";
 import { getCmsPayload } from "@/cms/get-payload";
+import { getCmsPreviewUser } from "@/cms/queries/request-context";
 import {
   mapCmsResourcePage,
   type PublicResourcePage,
@@ -23,20 +23,7 @@ const queryCachedPublishedResourcePage = unstable_cache(
     locale: Locale,
     pageKey: ResourcePageKey,
   ): Promise<PublicResourcePage | undefined> => {
-    const payload = await getCmsPayload();
-    const result = await payload.find({
-      collection: "pages",
-      depth: 1,
-      draft: false,
-      fallbackLocale: false,
-      limit: 1,
-      locale,
-      overrideAccess: false,
-      pagination: false,
-      where: { pageKey: { equals: pageKey } },
-    });
-    const document = result.docs[0];
-    return document ? mapCmsResourcePage(document) : undefined;
+    return queryResourcePageFromPayload(locale, pageKey, false);
   },
   [RESOURCE_PAGES_CACHE_TAG, getCacheScope()],
   { revalidate: false, tags: [RESOURCE_PAGES_CACHE_TAG] },
@@ -46,7 +33,32 @@ export function queryPublishedResourcePage(
   locale: Locale,
   pageKey: ResourcePageKey,
 ) {
-  return queryCachedPublishedResourcePage(locale, pageKey);
+  return isProductionDeployment()
+    ? queryCachedPublishedResourcePage(locale, pageKey)
+    : queryResourcePageFromPayload(locale, pageKey, false);
+}
+
+async function queryResourcePageFromPayload(
+  locale: Locale,
+  pageKey: ResourcePageKey,
+  draft: boolean,
+  user?: Awaited<ReturnType<typeof getCmsPreviewUser>>,
+): Promise<PublicResourcePage | undefined> {
+  const payload = await getCmsPayload();
+  const result = await payload.find({
+    collection: "pages",
+    depth: 1,
+    draft,
+    fallbackLocale: false,
+    limit: 1,
+    locale,
+    overrideAccess: Boolean(user),
+    pagination: false,
+    user,
+    where: { pageKey: { equals: pageKey } },
+  });
+  const document = result.docs[0];
+  return document ? mapCmsResourcePage(document) : undefined;
 }
 
 export type DraftResourcePageResult =
@@ -57,28 +69,10 @@ export async function queryDraftResourcePage(
   locale: Locale,
   pageKey: ResourcePageKey,
 ): Promise<DraftResourcePageResult> {
-  const { isEnabled } = await draftMode();
-  if (!isEnabled) return { mode: "inactive" };
-
-  const payload = await getCmsPayload();
-  const { user } = await payload.auth({ headers: await headers() });
+  const user = await getCmsPreviewUser();
   if (!user) return { mode: "inactive" };
-
-  const result = await payload.find({
-    collection: "pages",
-    depth: 1,
-    draft: true,
-    fallbackLocale: false,
-    limit: 1,
-    locale,
-    overrideAccess: true,
-    pagination: false,
-    user,
-    where: { pageKey: { equals: pageKey } },
-  });
-  const document = result.docs[0];
   return {
-    data: document ? mapCmsResourcePage(document) : undefined,
+    data: await queryResourcePageFromPayload(locale, pageKey, true, user),
     mode: "preview",
   };
 }

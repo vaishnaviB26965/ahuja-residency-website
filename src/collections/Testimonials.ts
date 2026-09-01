@@ -1,12 +1,14 @@
 import type { CollectionConfig } from "payload";
 
 import {
-  administrators,
   authenticated,
   authenticatedField,
   authenticatedOrPublished,
   createDraftsOrPublishAsAdministrator,
+  releaseAdministrators,
   requireAdministratorToPublishCollection,
+  requireAdministratorToRestoreCollectionVersion,
+  updateDraftsOrManagePublishedContent,
 } from "@/cms/access";
 import { importSourceField, validateSlug } from "@/cms/fields";
 import {
@@ -22,10 +24,10 @@ export const Testimonials: CollectionConfig = {
   slug: "testimonials",
   access: {
     create: createDraftsOrPublishAsAdministrator,
-    delete: administrators,
+    delete: releaseAdministrators,
     read: authenticatedOrPublished,
     readVersions: authenticated,
-    update: authenticated,
+    update: updateDraftsOrManagePublishedContent,
   },
   admin: {
     defaultColumns: ["author", "rating", "_status"],
@@ -95,6 +97,7 @@ export const Testimonials: CollectionConfig = {
       revalidateDeletedResourceDependency,
     ],
     beforeChange: [requireAdministratorToPublishCollection],
+    beforeOperation: [requireAdministratorToRestoreCollectionVersion],
   },
   versions: {
     drafts: true,

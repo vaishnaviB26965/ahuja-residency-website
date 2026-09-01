@@ -104,8 +104,6 @@ function getArticleStructuredData({
   };
 }
 
-export const dynamicParams = false;
-
 export async function generateStaticParams() {
   return (await readPublicPostSlugs()).map((slug) => ({ slug }));
 }

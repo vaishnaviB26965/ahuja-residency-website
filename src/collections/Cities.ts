@@ -1,11 +1,13 @@
 import type { CollectionConfig } from "payload";
 
 import {
-  administrators,
   authenticated,
   authenticatedOrPublished,
   createDraftsOrPublishAsAdministrator,
+  releaseAdministrators,
   requireAdministratorToPublishCollection,
+  requireAdministratorToRestoreCollectionVersion,
+  updateDraftsOrManagePublishedContent,
 } from "@/cms/access";
 import { importSourceField, validateSlug } from "@/cms/fields";
 import {
@@ -17,10 +19,10 @@ export const Cities: CollectionConfig = {
   slug: "cities",
   access: {
     create: createDraftsOrPublishAsAdministrator,
-    delete: administrators,
+    delete: releaseAdministrators,
     read: authenticatedOrPublished,
     readVersions: authenticated,
-    update: authenticated,
+    update: updateDraftsOrManagePublishedContent,
   },
   admin: {
     defaultColumns: ["name", "slug", "_status"],
@@ -86,6 +88,7 @@ export const Cities: CollectionConfig = {
     afterChange: [revalidatePropertyDependency],
     afterDelete: [revalidateDeletedPropertyDependency],
     beforeChange: [requireAdministratorToPublishCollection],
+    beforeOperation: [requireAdministratorToRestoreCollectionVersion],
   },
   versions: {
     drafts: true,

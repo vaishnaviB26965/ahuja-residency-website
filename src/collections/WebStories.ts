@@ -5,11 +5,13 @@ import type {
 import { APIError } from "payload";
 
 import {
-  administrators,
   authenticated,
   authenticatedOrPublished,
   createDraftsOrPublishAsAdministrator,
+  releaseAdministrators,
   requireAdministratorToPublishCollection,
+  requireAdministratorToRestoreCollectionVersion,
+  updateDraftsOrManagePublishedContent,
 } from "@/cms/access";
 import { importSourceField, validateSlug } from "@/cms/fields";
 import { getPreviewUrl } from "@/cms/preview-url";
@@ -47,10 +49,10 @@ export const WebStories: CollectionConfig = {
   slug: "web-stories",
   access: {
     create: createDraftsOrPublishAsAdministrator,
-    delete: administrators,
+    delete: releaseAdministrators,
     read: authenticatedOrPublished,
     readVersions: authenticated,
-    update: authenticated,
+    update: updateDraftsOrManagePublishedContent,
   },
   admin: {
     defaultColumns: ["title", "sortOrder", "_status"],
@@ -335,6 +337,7 @@ export const WebStories: CollectionConfig = {
       validateWebStoryMedia,
       requireAdministratorToPublishCollection,
     ],
+    beforeOperation: [requireAdministratorToRestoreCollectionVersion],
     beforeValidate: [validateStorySlides],
   },
   versions: { drafts: true },

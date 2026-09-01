@@ -1,11 +1,13 @@
 import type { CollectionConfig } from "payload";
 
 import {
-  administrators,
   authenticated,
   authenticatedOrPublished,
   createDraftsOrPublishAsAdministrator,
+  releaseAdministrators,
   requireAdministratorToPublishCollection,
+  requireAdministratorToRestoreCollectionVersion,
+  updateDraftsOrManagePublishedContent,
 } from "@/cms/access";
 import { importSourceField, validateSlug } from "@/cms/fields";
 import {
@@ -21,10 +23,10 @@ export const Faqs: CollectionConfig = {
   slug: "faqs",
   access: {
     create: createDraftsOrPublishAsAdministrator,
-    delete: administrators,
+    delete: releaseAdministrators,
     read: authenticatedOrPublished,
     readVersions: authenticated,
-    update: authenticated,
+    update: updateDraftsOrManagePublishedContent,
   },
   admin: {
     defaultColumns: ["question", "key", "_status"],
@@ -64,6 +66,7 @@ export const Faqs: CollectionConfig = {
       revalidateDeletedResourceDependency,
     ],
     beforeChange: [requireAdministratorToPublishCollection],
+    beforeOperation: [requireAdministratorToRestoreCollectionVersion],
   },
   versions: {
     drafts: true,

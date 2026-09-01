@@ -168,11 +168,12 @@ pnpm payload migrate
 pnpm dev
 ```
 
-After signing in to Payload, an editor can use a Property's Preview action to render
-that localized draft through the real guest template. Ordinary guest requests read
-published Payload only for every Property. Publishing, unpublishing and version
-history remain editor actions in Payload; the completed one-time import and
-publication command surfaces have been removed.
+After signing in to Payload, an editor can use each implemented CMS Preview action to
+render the latest draft through the real guest template. Payload `_status` remains the
+only release state; ordinary guests read published content. The shared-CMS decision is
+recorded in [0004](decisions/0004-shared-cms-publication-boundary.md), while
+[DEPLOYMENT.md](DEPLOYMENT.md) remains authoritative for the current topology and
+release procedure until the [ROADMAP](ROADMAP.md) activation item passes.
 
 The English guest site is at `http://localhost:3000/`, Japanese is at
 `http://localhost:3000/ja/`, and Payload is at `http://localhost:3000/admin/`.
@@ -181,14 +182,17 @@ The English guest site is at `http://localhost:3000/`, Japanese is at
 - [URL_MIGRATION.md](URL_MIGRATION.md) — canonical production-to-local public URL
   map and migration outcomes
 - [AGENTS.md](AGENTS.md) — repository rules and verified commands
-- [DEPLOYMENT.md](DEPLOYMENT.md) — Vercel and Supabase environment topology,
-  release procedure, verification, and rollback boundaries
+- [DEPLOYMENT.md](DEPLOYMENT.md) — current environment topology, shared-CMS
+  activation gates, release procedure, verification, and rollback boundaries
 - [`decisions/0001-platform-stack.md`](decisions/0001-platform-stack.md) — accepted
   platform architecture and validation gates
 - [`decisions/0002-cms-content-and-api-boundary.md`](decisions/0002-cms-content-and-api-boundary.md)
   — accepted minimal CMS model, API boundary, migration contract, and first slice
 - [`decisions/0003-incremental-property-cutover.md`](decisions/0003-incremental-property-cutover.md)
   — strict record-by-record Property ownership, deletion and rollback boundary
+- [`decisions/0004-shared-cms-publication-boundary.md`](decisions/0004-shared-cms-publication-boundary.md)
+  — accepted shared-data target, native draft/published release boundary, and
+  activation gates
 - [`research/cms-workflow-2026-07-31.md`](research/cms-workflow-2026-07-31.md) —
   dated stakeholder and authenticated CMS workflow evidence
 - [`research/wordpress-current-state-map-2026-07-31.md`](research/wordpress-current-state-map-2026-07-31.md)

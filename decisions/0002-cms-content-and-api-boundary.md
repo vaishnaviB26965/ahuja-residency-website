@@ -4,7 +4,8 @@ Status: Accepted for incremental implementation; Property cutover point 6 is
 superseded by [0003](0003-incremental-property-cutover.md); hosted media was revised
 to Vercel Blob before activation and remains gated by staging proof; the Page
 boundary was clarified on 2026-08-30 to require a reusable family or reusable
-relationship graph
+relationship graph; the environment and publication boundary is superseded on
+activation by [0004](0004-shared-cms-publication-boundary.md)
 
 Date: 2026-08-21
 
@@ -58,7 +59,7 @@ one large migration.
 | Model | Kind | Purpose and boundary |
 | --- | --- | --- |
 | Users | Collection | Authentication plus `administrator` and `editor` roles. Administrators manage users and publishing; editors create and update drafts. |
-| Media | Upload collection | Approved master files, localized alt text, decorative state, credit/rights notes, a reusable default focal point and protected import provenance. Files live in environment-separated public Vercel Blob stores, not PostgreSQL or Vercel's ephemeral application filesystem. |
+| Media | Upload collection | Approved master files, localized alt text, decorative state, credit/rights notes, a reusable default focal point and protected import provenance. Files live in Payload-managed public Vercel Blob, not PostgreSQL or Vercel's ephemeral application filesystem; decision 0004 owns the environment topology. |
 | Cities | Collection | Nine reusable city identities with invariant slug, localized display name and archive SEO. Replaces duplicated category/location taxonomies. |
 | Amenities | Collection | Reusable localized label, invariant icon key and a small category enum. Properties select amenities instead of repeating labels and icons. |
 | Properties | Collection | The independently published hotel or serviced-apartment record described below. Rooms, floor plans, nearby places and booking configuration remain embedded because they belong to one property. |
@@ -200,8 +201,8 @@ and error handling.
   is acceptable for editorial content; preview reads bypass the published cache.
 - Preview authorizes the current Payload user before requesting `draft: true`; a
   guessable query secret alone is insufficient.
-- New slugs can render without a code deploy, while `URL_MIGRATION.md` and the route
-  manifest continue to own retained indexed URL outcomes.
+- Existing approved slugs can change without a code deploy. Brand-new indexed slugs
+  require the reviewed `URL_MIGRATION.md` and route-manifest outcome before release.
 
 ## Migration contract
 
@@ -213,7 +214,8 @@ Each importer:
    locale without printing secrets or guest data.
 4. Refuses destructive deletion and refuses to publish records with unresolved
    required relationships or unapproved factual conflicts.
-5. Runs against staging first. The review record captures before/after counts, sample
+5. Runs only after a local isolated-restore rehearsal and targets drafts in the
+   protected CMS environment. The review record captures before/after counts, sample
    URLs, media relationships, locale parity, API output and rollback boundary.
 6. Switches public content only after review, then removes its superseded frontend
    snapshot in the same approved slice. Property records follow the explicit
@@ -250,6 +252,9 @@ can own migrated media. The Preview DLF import proved delivery from the isolated
 Preview store; the Production store and Production migration remain unactivated.
 Production guest pages still render from the reviewed frontend snapshots.
 
+This paragraph records the topology used by the 2026-08-21 slice. Decision 0004
+supersedes it only after the shared-CMS activation gates pass.
+
 ### Hosted media revision — 2026-08-21
 
 Before any hosted Property media was published, the owner selected Vercel Blob in
@@ -260,6 +265,9 @@ credentials and custom CORS configuration. Preview and Production still require
 separate public stores; local development still uses ignored local media. This
 changes the storage provider, not Media ownership, rights approval, durable-backup,
 no-fallback, or incremental cutover requirements.
+
+The separate-store clause above is retained as dated implementation evidence and is
+superseded on activation by decision 0004.
 
 The 2026-08-22 security review narrowed the hosted MVP boundary. Payload's Vercel
 Blob adapter remains server-mediated because its current direct-upload token route
@@ -272,8 +280,9 @@ Browser uploads are capped at 4 MB below the Vercel request limit;
 larger approved masters belong to the reviewed import path. Blob object names receive
 random suffixes. Generated upload sizes are disabled because adapter v3.86 persists a
 randomized main filename but not randomized generated-image filenames, leaving those
-derived URLs stale; the stored original is used instead. Editors may create Media and
-edit its metadata, but hosted file replacement and document deletion remain disabled
+derived URLs stale; the stored original is used instead. Editors may create Media;
+existing shared Media metadata is edited only through the Production release
+boundary. Hosted file replacement and document deletion remain disabled
 until an independent Blob object backup and restore has been rehearsed. A replacement
 is a new Media item, keeping the old object and record recoverable. Trusted bulk import
 remains a separate reviewed workflow with its own file, host, rights and size checks.
@@ -312,9 +321,9 @@ dependency.
 
 - Complete the authenticated Preview-admin Media lifecycle proof, including rejection
   of direct client upload, remote-URL paste, forged stored file data, oversize upload,
-  replacement and deletion. Provision and prove a separate Production store before
-  release. Keep destructive operations blocked until independent Blob backup and
-  restore is proven.
+  replacement and deletion. Complete decision 0004's shared-CMS activation gates
+  before changing the Production connection. Keep destructive operations blocked
+  until independent Blob backup and restore is proven.
 - Confirm which Ahuja users hold administrator/publish authority and which agency or
   staff users are draft-only editors.
 - Confirm the authoritative property fields, minimum-stay rules, media masters,

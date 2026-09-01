@@ -2,7 +2,7 @@ import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-import { getVercelBlobPublicHostname } from "./src/cms/vercel-blob.ts";
+import { getVercelBlobImageHostname } from "./src/cms/vercel-blob.ts";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -11,14 +11,14 @@ type RemotePattern = NonNullable<
 >[number];
 
 function getVercelBlobImagePatterns(): RemotePattern[] {
-  const token = process.env.BLOB_READ_WRITE_TOKEN?.trim();
-  if (!token) {
+  const hostname = getVercelBlobImageHostname();
+  if (!hostname) {
     return [];
   }
 
   return [
     {
-      hostname: getVercelBlobPublicHostname(token),
+      hostname,
       pathname: "/**",
       protocol: "https",
     },

@@ -2,11 +2,13 @@ import type { CollectionBeforeValidateHook, CollectionConfig } from "payload";
 import { APIError } from "payload";
 
 import {
-  administrators,
   authenticated,
   authenticatedOrPublished,
   createDraftsOrPublishAsAdministrator,
+  releaseAdministrators,
   requireAdministratorToPublishCollection,
+  requireAdministratorToRestoreCollectionVersion,
+  updateDraftsOrManagePublishedContent,
 } from "@/cms/access";
 import { importSourceField, validateSlug } from "@/cms/fields";
 import { getPreviewUrl } from "@/cms/preview-url";
@@ -50,10 +52,10 @@ export const Venues: CollectionConfig = {
   slug: "venues",
   access: {
     create: createDraftsOrPublishAsAdministrator,
-    delete: administrators,
+    delete: releaseAdministrators,
     read: authenticatedOrPublished,
     readVersions: authenticated,
-    update: authenticated,
+    update: updateDraftsOrManagePublishedContent,
   },
   admin: {
     defaultColumns: ["name", "venueType", "property", "_status"],
@@ -147,6 +149,7 @@ export const Venues: CollectionConfig = {
     afterChange: [revalidateVenue],
     afterDelete: [revalidateDeletedVenue],
     beforeChange: [protectVenueIdentity, requireAdministratorToPublishCollection],
+    beforeOperation: [requireAdministratorToRestoreCollectionVersion],
     beforeValidate: [validateVenueImages],
   },
   versions: { drafts: true },

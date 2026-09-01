@@ -1,6 +1,7 @@
 # 0001 — Platform stack
 
-Status: Accepted with booking and operations validation gates
+Status: Accepted with booking and operations validation gates; the environment
+topology is superseded on activation by [0004](0004-shared-cms-publication-boundary.md)
 
 Date: 2026-07-25
 
@@ -24,7 +25,7 @@ services before they are needed.
 | Web application | Next.js App Router on the latest patched release supported by Payload |
 | CMS and admin | Payload CMS in the same Next.js application |
 | Content database | Managed PostgreSQL in an Ahuja-owned account |
-| Media | Environment-separated public Vercel Blob stores, integrated through Payload's official adapter |
+| Media | Public Vercel Blob integrated through Payload's official adapter; environment topology is governed by decision 0004 |
 | Styling | Tailwind CSS with brand tokens and project-owned components; no general UI kit by default |
 | Hosting | Vercel for CDN delivery, application runtime, preview deployments, and production |
 | Languages | Locale-prefixed Next.js routes and Payload field localization; English first, Japanese when ownership is confirmed |
@@ -84,8 +85,8 @@ consent flow, and every third party must be inventoried.
   step. Production schema changes never rely on development-time schema push.
 - Database point-in-time recovery, scheduled database exports, object-storage
   versioning, and a tested restore procedure are launch requirements.
-- Staging and production use separate databases, storage, secrets, CMS users, and
-  booking credentials.
+- The CMS data, media and publication boundary is governed by decision 0004. Booking
+  credentials remain environment-scoped.
 
 ## Quality and security baseline
 

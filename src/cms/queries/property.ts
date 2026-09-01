@@ -1,13 +1,12 @@
 import "server-only";
 
-import { draftMode, headers } from "next/headers";
-
 import type { PropertyType } from "@/app/(frontend)/[locale]/_data/propertyContent";
 import { getCmsPayload } from "@/cms/get-payload";
 import {
   mapCmsPropertyPageData,
   type PropertyPageData,
 } from "@/cms/property-page-data";
+import { getCmsPreviewUser } from "@/cms/queries/request-context";
 import type { Locale } from "@/i18n/locales";
 
 export type DraftPropertyPageResult =
@@ -46,17 +45,9 @@ export async function queryDraftPropertyPageData(
   slug: string,
   propertyType: PropertyType,
 ): Promise<DraftPropertyPageResult> {
-  const { isEnabled } = await draftMode();
-  if (!isEnabled) {
-    return { mode: "inactive" };
-  }
-
+  const user = await getCmsPreviewUser();
+  if (!user) return { mode: "inactive" };
   const payload = await getCmsPayload();
-  const { user } = await payload.auth({ headers: await headers() });
-  if (!user) {
-    return { mode: "inactive" };
-  }
-
   const result = await payload.find({
     collection: "properties",
     depth: 2,

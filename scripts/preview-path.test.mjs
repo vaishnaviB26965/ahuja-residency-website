@@ -5,10 +5,17 @@ import { isAllowedPreviewPath } from "../src/cms/preview-path.mjs";
 
 test("allows only the implemented preview route families", () => {
   for (const path of [
-    "/",
-    "/ja/",
     "/hotels/ahuja-residency-gcr/",
     "/ja/service-apartments/central-park/",
+    "/blogs/hotel-manesar-gurgaon/",
+    "/ja/blogs/hotel-manesar-gurgaon/",
+    "/our-gallery/",
+    "/ja/faqs/",
+    "/testimonials/",
+    "/food-beverages/",
+    "/ja/meetings/",
+    "/banquets/",
+    "/web-stories/hotel-manesar-gurgaon/",
   ]) {
     assert.equal(isAllowedPreviewPath(path), true, path);
   }
@@ -23,7 +30,12 @@ test("rejects external, malformed, and unimplemented preview paths", () => {
     "/api/users/",
     "/hotels/UPPERCASE/",
     "/hotels/missing-trailing-slash",
-    "/blogs/not-enabled-yet/",
+    "/",
+    "/ja/",
+    "/blogs/news/",
+    "/blogs/page/2/",
+    "/blogs/search-listing/",
+    "/ja/web-stories/hotel-manesar-gurgaon/",
     "/ja/../admin/",
   ]) {
     assert.equal(isAllowedPreviewPath(path), false, String(path));

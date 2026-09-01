@@ -2,11 +2,13 @@ import type { CollectionBeforeValidateHook, CollectionConfig } from "payload";
 import { APIError } from "payload";
 
 import {
-  administrators,
   authenticated,
   authenticatedOrPublished,
   createDraftsOrPublishAsAdministrator,
+  releaseAdministrators,
   requireAdministratorToPublishCollection,
+  requireAdministratorToRestoreCollectionVersion,
+  updateDraftsOrManagePublishedContent,
 } from "@/cms/access";
 import { importSourceField } from "@/cms/fields";
 import { getPreviewUrl } from "@/cms/preview-url";
@@ -56,10 +58,10 @@ export const Pages: CollectionConfig = {
   slug: "pages",
   access: {
     create: createDraftsOrPublishAsAdministrator,
-    delete: administrators,
+    delete: releaseAdministrators,
     read: authenticatedOrPublished,
     readVersions: authenticated,
-    update: authenticated,
+    update: updateDraftsOrManagePublishedContent,
   },
   admin: {
     defaultColumns: ["title", "pageKey", "_status"],
@@ -249,6 +251,7 @@ export const Pages: CollectionConfig = {
     afterChange: [revalidateResourcePage],
     afterDelete: [revalidateDeletedResourcePage],
     beforeChange: [protectResourcePageIdentity, requireAdministratorToPublishCollection],
+    beforeOperation: [requireAdministratorToRestoreCollectionVersion],
     beforeValidate: [validateResourcePageStructure],
   },
   versions: { drafts: true },

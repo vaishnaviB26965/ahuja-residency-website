@@ -6,11 +6,13 @@ import type {
 } from "payload";
 
 import {
-  administrators,
   authenticated,
   authenticatedOrPublished,
   createDraftsOrPublishAsAdministrator,
+  releaseAdministrators,
   requireAdministratorToPublishCollection,
+  requireAdministratorToRestoreCollectionVersion,
+  updateDraftsOrManagePublishedContent,
 } from "@/cms/access";
 import { importSourceField, validateSlug } from "@/cms/fields";
 import { getPreviewUrl } from "@/cms/preview-url";
@@ -155,10 +157,10 @@ export const Posts: CollectionConfig = {
   slug: "posts",
   access: {
     create: createDraftsOrPublishAsAdministrator,
-    delete: administrators,
+    delete: releaseAdministrators,
     read: authenticatedOrPublished,
     readVersions: authenticated,
-    update: authenticated,
+    update: updateDraftsOrManagePublishedContent,
   },
   admin: {
     defaultColumns: ["title", "postType", "publishedAt", "_status"],
@@ -285,6 +287,7 @@ export const Posts: CollectionConfig = {
     afterChange: [revalidatePost],
     afterDelete: [revalidateDeletedPost],
     beforeChange: [protectPostIdentity, requireAdministratorToPublishCollection],
+    beforeOperation: [requireAdministratorToRestoreCollectionVersion],
   },
   versions: {
     drafts: true,

@@ -3,7 +3,11 @@
 This file owns the durable Vercel and Supabase topology and release procedure.
 Never add credentials, connection strings, database exports, or guest data.
 
-## Topology
+## Current topology
+
+This remains the deployed topology until every activation gate in decision 0004 has
+passed. Repointing Production before then would expose the content already marked
+published in protected Preview.
 
 | Environment | Application | Database |
 | --- | --- | --- |
@@ -17,13 +21,30 @@ Never add credentials, connection strings, database exports, or guest data.
 - The existing `ahujaresidences.com` domain has not been cut over.
 - Preview and Production have separate databases, secrets, CMS users, and data.
 
+## Approved shared-CMS target
+
+[Decision 0004](decisions/0004-shared-cms-publication-boundary.md) replaces the
+separate CMS data plane after its activation gates pass: protected Preview and
+Production will use one durable PostgreSQL database and one public Blob store.
+Payload `_status` and versions are the release boundary; there is no record-copy
+step or second promotion status. The open activation work and exit criteria are owned
+by [ROADMAP.md](ROADMAP.md); this file remains the authority for the current topology
+and the executable release and rollback procedure.
+
 ## Environment contract
 
 Each Vercel environment requires server-only `DATABASE_URL`, `PAYLOAD_SECRET`, and
-`BLOB_READ_WRITE_TOKEN` values. Preview and Production use separate public Vercel
-Blob stores and tokens. Connect each store only to its intended environment; Vercel
-adds the token automatically and the application derives that store's exact public
-image hostname at build time.
+`BLOB_READ_WRITE_TOKEN` values. Until shared-CMS activation, Preview and Production
+use separate database and Blob targets. After activation, the database and Blob
+targets match while `PAYLOAD_SECRET` may remain environment-scoped. Vercel adds the
+Blob token automatically and the application derives the exact public image hostname
+at build time.
+
+Normal localhost uses the `.env.example` Docker identity and
+`CMS_ALLOW_LOCAL_RELEASES=1` for disposable fixtures. A trusted localhost review of
+shared data must omit that flag and every Blob write token; set only the non-secret
+`BLOB_PUBLIC_HOSTNAME` so existing public images render without granting storage
+write access.
 
 The application refuses to start on a hosted Vercel deployment when the Blob token
 is missing so uploaded media cannot silently land on an ephemeral filesystem. Local
@@ -49,9 +70,10 @@ vercel env ls production
 
 Use the Supabase transaction-pooler connection for the hosted application's
 `DATABASE_URL`; the Marketplace `POSTGRES_URL` is the source for that runtime value.
-Keep Preview branch scoping and Production scoping separate. Migration, backup and
-restore tools instead use the non-pooling connection because those operations need a
-stable session. Do not reuse the application pooler URL for them.
+Keep Preview branch and Production secret scopes explicit even when their data target
+later matches. Migration, backup and restore tools use the non-pooling connection
+because those operations need a stable session. Do not reuse the application pooler
+URL for them.
 
 This split is also required for prerendering: the session pooler's 15-client limit was
 exhausted by a 286-page parallel build, while the same build completed through the
@@ -63,15 +85,23 @@ evidence, not as approval to use that URL for the application runtime.
 1. Review the intended commit and `git status --short --branch`. Exclude secrets,
    local tooling, and unrelated work.
 2. Run the install and verification commands in [`AGENTS.md`](AGENTS.md).
-3. Before the CMS foundation deploys, provision a public Vercel Blob store in the
-   environment's region and connect it only to that Vercel environment.
-4. Push a non-production branch and verify its protected Preview against the
-   staging database.
-5. Review new Payload migrations, apply them to staging, and confirm their status.
-6. For an approved release, apply the same migrations to Production before
-   activating application code that depends on them.
-7. Push the approved commit to `main`, wait for the Git-triggered Production
+3. Push a non-production branch and verify its protected Preview. Draft review may
+   use shared data only after decision 0004's credential and release guards are live.
+4. Rehearse every migration against a fresh isolated restore. Use
+   expand/migrate/contract sequencing so the old and new application remain
+   compatible during deployment.
+5. Until shared-CMS activation, apply the reviewed migration to each separate target
+   in the established order. After activation, back up and apply it once to the shared
+   database; never replay the same migration as a content-promotion mechanism. Before
+   changing connections, verify both environment Blob tokens resolve to the selected
+   store and every persisted Media URL belongs to that retained store and delivers.
+6. Push the approved commit to `main`, wait for the Git-triggered Production
    deployment, and complete the checks below.
+7. Review drafts in protected Preview. Publish, unpublish or restore public content
+   only through authenticated Production Payload Admin/API. Restore Site Settings
+   versions there as well because Payload global restores rewrite the live row even
+   when restored as draft. Then verify detail, aggregate and sitemap output
+   immediately.
 
 Run migrations from a trusted shell with the target Supabase non-pooling URL provided
 as `DATABASE_URL` and a strong ephemeral `PAYLOAD_SECRET`:
@@ -81,8 +111,8 @@ pnpm payload migrate
 pnpm payload migrate:status
 ```
 
-Never test migrations against Production. Development schema push remains
-disabled.
+Never use the live or future shared database as the first migration test. Development
+schema push remains disabled.
 
 ## Verification
 
@@ -93,16 +123,20 @@ Confirm that:
 - Unauthenticated Site Settings and valid preview requests return `403`; an
   authenticated editor can enter and exit preview only for an allowlisted local
   route.
-- An editor can create and update drafts but cannot publish or manage users; an
-  administrator can publish and manage roles.
+- An editor can create and update drafts but cannot release or manage users. A
+  Preview administrator is also blocked from publish, unpublish, public restore,
+  deletion, cross-user management and existing Media metadata edits. A Production
+  administrator can perform those actions, and a loopback Docker administrator can
+  manage disposable fixtures.
 - An authenticated Media upload through Payload lands in the environment's Blob
   store with a unique object name, and its resulting public Blob URL loads. Direct
   client-token uploads and remote-URL paste are unavailable.
 - A file above 4 MB and a create/update that forges stored file URL, name, prefix,
   focal or derived-image data are rejected before Payload fetches or processes them.
-- Hosted Media file replacement and deletion are rejected while metadata edits
-  remain available. Keep those destructive operations disabled until an independent
-  Blob object backup and restore has been rehearsed.
+- Hosted Media file replacement and deletion are rejected. Preview may create new
+  non-sensitive Media, while existing shared Media metadata edits require the
+  Production release boundary. Keep destructive operations disabled until an
+  independent Blob object backup and restore has been rehearsed.
 - `/api/graphql` and `/api/graphql-playground` return `404`.
 - Desktop and 390 px mobile views have no overflow, hydration error, framework
   overlay, or console error.
@@ -115,10 +149,10 @@ and protected, so do not record a particular Preview URL here.
 
 ## CMS bootstrap
 
-CMS credentials are neither seeded nor copied. An approved owner creates the first
-user through `/admin` separately in staging and Production. The CMS foundation
-migration backfills existing Payload users as administrators to preserve their prior
-authority; an approved owner then assigns draft-only editor roles deliberately.
+CMS credentials are neither seeded nor copied. Before shared-CMS activation, the
+current environments retain separate users. After activation, the shared database
+owns one user set; an approved owner assigns administrators and draft-only editors.
+User creation, deletion and role changes then run only through Production.
 
 ## Rollback and recovery
 

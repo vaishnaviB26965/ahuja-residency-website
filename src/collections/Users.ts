@@ -2,20 +2,20 @@ import type { CollectionConfig } from "payload";
 import { APIError } from "payload";
 
 import {
-  administratorField,
-  administrators,
-  administratorsOrSelf,
   isAdministrator,
+  releaseAdministratorField,
+  releaseAdministrators,
+  releaseAdministratorsOrSelf,
 } from "@/cms/access";
 
 export const Users: CollectionConfig = {
   slug: "users",
   access: {
     admin: ({ req }) => Boolean(req.user),
-    create: administrators,
-    delete: administrators,
-    read: administratorsOrSelf,
-    update: administratorsOrSelf,
+    create: releaseAdministrators,
+    delete: releaseAdministrators,
+    read: releaseAdministratorsOrSelf,
+    update: releaseAdministratorsOrSelf,
   },
   admin: {
     useAsTitle: "email",
@@ -29,7 +29,7 @@ export const Users: CollectionConfig = {
       name: "role",
       type: "select",
       access: {
-        update: administratorField,
+        update: releaseAdministratorField,
       },
       defaultValue: "editor",
       hooks: {

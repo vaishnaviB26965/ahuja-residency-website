@@ -6,6 +6,8 @@ import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { hostedMediaStoragePolicy } from "../src/cms/media-storage-policy.ts";
 
 import {
+  getVercelBlobImageHostname,
+  getVercelBlobImageUrl,
   getVercelBlobPublicFileUrl,
   getVercelBlobPublicHostname,
   getVercelBlobStoreId,
@@ -21,6 +23,37 @@ test("derives the exact public hostname from a Vercel Blob token", () => {
   );
 });
 
+test("allows read-only local rendering for one validated Blob hostname", () => {
+  assert.equal(
+    getVercelBlobImageHostname({
+      BLOB_PUBLIC_HOSTNAME: "Store123.public.blob.vercel-storage.com",
+    }),
+    "store123.public.blob.vercel-storage.com",
+  );
+  assert.equal(
+    getVercelBlobImageHostname({
+      BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_Store123_Secret456",
+    }),
+    "store123.public.blob.vercel-storage.com",
+  );
+  assert.throws(
+    () =>
+      getVercelBlobImageHostname({
+        BLOB_PUBLIC_HOSTNAME: "https://store123.public.blob.vercel-storage.com",
+      }),
+    /must be a Vercel Blob public hostname/,
+  );
+  assert.throws(
+    () =>
+      getVercelBlobImageHostname({
+        BLOB_PUBLIC_HOSTNAME:
+          "other.public.blob.vercel-storage.com",
+        BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_Store123_Secret456",
+      }),
+    /must identify the BLOB_READ_WRITE_TOKEN store/,
+  );
+});
+
 test("builds a direct public Media object URL", () => {
   assert.equal(
     getVercelBlobPublicFileUrl(
@@ -28,6 +61,12 @@ test("builds a direct public Media object URL", () => {
       "media",
       "guest room.jpg",
     ),
+    "https://store123.public.blob.vercel-storage.com/media/guest%20room.jpg",
+  );
+  assert.equal(
+    getVercelBlobImageUrl("media", "guest room.jpg", {
+      BLOB_PUBLIC_HOSTNAME: "store123.public.blob.vercel-storage.com",
+    }),
     "https://store123.public.blob.vercel-storage.com/media/guest%20room.jpg",
   );
 });

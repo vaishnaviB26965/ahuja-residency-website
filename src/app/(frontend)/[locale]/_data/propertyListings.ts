@@ -6,7 +6,7 @@ import {
   type RelatedPropertyListing,
   resolveRelatedPropertyListings,
 } from "@/cms/property-listing-data";
-import { queryPublishedPropertyListings } from "@/cms/queries/property-listings";
+import { queryPropertyListings } from "@/cms/queries/property-listings";
 import type { Locale } from "@/i18n/locales";
 import { getPublicPropertySlugs } from "@/i18n/public-property-routes";
 
@@ -14,7 +14,7 @@ import type { PropertyType, RelatedPropertyIdentity } from "./propertyContent";
 
 export const getPropertyListings = cache(
   async (locale: Locale, propertyType: PropertyType) => {
-    return queryPublishedPropertyListings(
+    return queryPropertyListings(
       locale,
       propertyType,
       await getPublicPropertySlugs(propertyType),

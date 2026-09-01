@@ -1,4 +1,6 @@
 import type { Media } from "../payload-types.ts";
+import { hostedMediaStoragePrefix } from "./media-storage-policy.ts";
+import { getVercelBlobImageUrl } from "./vercel-blob.ts";
 
 export type PublicImage = {
   alt: string;
@@ -15,7 +17,10 @@ export function mapCmsMedia(
     throw new Error(`${label} relationship was not populated`);
   }
 
-  const url = value.url?.trim();
+  const url =
+    (value.filename
+      ? getVercelBlobImageUrl(hostedMediaStoragePrefix, value.filename)
+      : undefined) ?? value.url?.trim();
   if (!url) {
     throw new Error(`${label} is missing its public URL`);
   }

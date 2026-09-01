@@ -1,14 +1,15 @@
 import "server-only";
 
 import { unstable_cache } from "next/cache";
-import { draftMode, headers } from "next/headers";
-
+import { isProductionDeployment } from "@/cms/access";
 import { getCmsPayload } from "@/cms/get-payload";
+import { getCmsPreviewUser } from "@/cms/queries/request-context";
 import {
   mapCmsWebStory,
   type PublicWebStory,
 } from "@/cms/web-story-data";
 import { WEB_STORIES_CACHE_TAG } from "@/cms/web-story-revalidation";
+import type { User } from "@/payload-types";
 
 function getWebStoryCacheScope(
   environment: Readonly<Record<string, string | undefined>> = process.env,
@@ -18,29 +19,45 @@ function getWebStoryCacheScope(
 
 const queryCachedPublishedWebStories = unstable_cache(
   async (slugs: string[]): Promise<PublicWebStory[]> => {
-    const payload = await getCmsPayload();
-    const result = await payload.find({
-      collection: "web-stories",
-      depth: 1,
-      draft: false,
-      fallbackLocale: false,
-      limit: 100,
-      locale: "en",
-      overrideAccess: false,
-      pagination: false,
-      sort: "sortOrder",
-      where: { slug: { in: slugs } },
-    });
-
-    return result.docs.map(mapCmsWebStory);
+    return queryWebStoriesFromPayload(slugs, false);
   },
   [WEB_STORIES_CACHE_TAG, getWebStoryCacheScope()],
   { revalidate: false, tags: [WEB_STORIES_CACHE_TAG] },
 );
 
-export function queryPublishedWebStories(slugs: readonly string[]) {
-  if (slugs.length === 0) return Promise.resolve([]);
-  return queryCachedPublishedWebStories([...slugs]);
+export async function queryWebStories(slugs: readonly string[]) {
+  if (slugs.length === 0) return [];
+
+  const requested = [...slugs];
+  const user = await getCmsPreviewUser();
+  if (user) return queryWebStoriesFromPayload(requested, true, user);
+
+  return isProductionDeployment()
+    ? queryCachedPublishedWebStories(requested)
+    : queryWebStoriesFromPayload(requested, false);
+}
+
+async function queryWebStoriesFromPayload(
+  slugs: string[],
+  draft: boolean,
+  user?: User,
+): Promise<PublicWebStory[]> {
+  const payload = await getCmsPayload();
+  const result = await payload.find({
+    collection: "web-stories",
+    depth: 1,
+    draft,
+    fallbackLocale: false,
+    limit: 100,
+    locale: "en",
+    overrideAccess: Boolean(user),
+    pagination: false,
+    sort: "sortOrder",
+    user,
+    where: { slug: { in: slugs } },
+  });
+
+  return result.docs.map(mapCmsWebStory);
 }
 
 export async function queryPublishedWebStory(slug: string) {
@@ -67,13 +84,9 @@ export type DraftWebStoryResult =
 export async function queryDraftWebStory(
   slug: string,
 ): Promise<DraftWebStoryResult> {
-  const { isEnabled } = await draftMode();
-  if (!isEnabled) return { mode: "inactive" };
-
-  const payload = await getCmsPayload();
-  const { user } = await payload.auth({ headers: await headers() });
+  const user = await getCmsPreviewUser();
   if (!user) return { mode: "inactive" };
-
+  const payload = await getCmsPayload();
   const result = await payload.find({
     collection: "web-stories",
     depth: 1,
@@ -92,11 +105,4 @@ export async function queryDraftWebStory(
     data: document ? mapCmsWebStory(document) : undefined,
     mode: "preview",
   };
-}
-
-export async function queryWebStory(slug: string) {
-  const preview = await queryDraftWebStory(slug);
-  return preview.mode === "preview"
-    ? preview.data
-    : queryPublishedWebStory(slug);
 }

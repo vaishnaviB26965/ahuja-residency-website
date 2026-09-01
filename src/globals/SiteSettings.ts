@@ -6,6 +6,8 @@ import type {
 import {
   authenticated,
   requireAdministratorToPublishGlobal,
+  requireAdministratorToRestoreGlobalVersion,
+  updateDraftsOrManagePublishedContent,
 } from "@/cms/access";
 import { getPreviewUrl } from "@/cms/preview-url";
 import { revalidateResourceSiteSettings } from "@/collections/hooks/revalidateResourcePage";
@@ -42,12 +44,12 @@ export const SiteSettings: GlobalConfig = {
   access: {
     read: authenticated,
     readVersions: authenticated,
-    update: authenticated,
+    update: updateDraftsOrManagePublishedContent,
   },
   admin: {
     group: "Settings",
     preview: (_doc, { locale }) =>
-      getPreviewUrl(localizedPath("/", locale as Locale)),
+      getPreviewUrl(localizedPath("/our-gallery/", locale as Locale)),
   },
   fields: [
     {
@@ -251,6 +253,7 @@ export const SiteSettings: GlobalConfig = {
   hooks: {
     afterChange: [revalidateResourceSiteSettings],
     beforeChange: [requireAdministratorToPublishGlobal],
+    beforeOperation: [requireAdministratorToRestoreGlobalVersion],
   },
   label: "Site settings",
   versions: {

@@ -72,11 +72,23 @@ content ownership, and booking-provider cooperation are confirmed.
   components to the shared shell or another page family. Evidence and the deferred
   boundary are recorded in
   [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
+- [ ] Consolidate every temporary design-review flag before launch. While review is
+  active, the plain URL remains the current guest experience and explicit
+  `?design=current` and `?design=new` URLs may compare approved page-level
+  compositions in Preview and Production without changing content or booking
+  behavior. Once a variant is approved, delete the rejected composition, promote
+  the approved composition to the normal page owner, remove the query resolver,
+  comparison toolbar and review-only indexing metadata, and remove any flag-specific
+  tests or documentation. Verify the clean URL at mobile, tablet and desktop sizes,
+  confirm the discarded query values can no longer change rendered output, and prove
+  the page has returned to its intended caching and rendering behavior.
 
 **Exit when**
 
 - The core journey and each incremental visual slice are approved before that
   direction is extended to another page family.
+- No temporary design query, comparison toolbar, duplicate layout composition, or
+  review-only compatibility path remains in the launch build.
 
 ## 4. Choose architecture and scaffold
 
@@ -299,10 +311,23 @@ content ownership, and booking-provider cooperation are confirmed.
   do not port Elementor, TemPlaza/UIkit, Revolution Slider, Owl/Slick, Contact Form 7,
   Popup Maker, TranslatePress runtime, WP Job Openings, Advanced Product, duplicate
   jQuery stacks, or legacy tracking packages merely because production loads them.
+- [ ] Activate the shared CMS data plane accepted in decision 0004. Before changing
+  Production's connection, approve and keep published every CMS record required by a
+  retained Production route; unapproved content needs an explicit retire/redirect
+  outcome or blocks cutover. Audit the exact database target and require both
+  environment Blob tokens to resolve to the selected shared store; verify all
+  persisted Media URLs belong to that retained store and every object delivers.
+  Restrict shared credentials to the protected Preview target; retain a fresh database
+  backup and prove its isolated restore; independently recover Blob objects; confirm a
+  matching migration ledger; deploy the Production-only release guard; and prove one
+  draft remains private through Preview review before Production-runtime publish,
+  unpublish and republish refresh every detail, aggregate and sitemap consumer.
+  Preserve the old resources through the rollback window.
 
 **Exit when**
 
-- A complete representative journey works in staging with editable CMS content.
+- A complete representative journey works in protected Preview with editable draft
+  CMS content while anonymous Production remains unchanged.
 
 ## 6. Migrate content and SEO
 
@@ -311,15 +336,16 @@ content ownership, and booking-provider cooperation are confirmed.
 - Use one auditable vertical slice for each content family: record the source and
   expected record count; add only the fields required by the current public and
   editorial workflow; import with stable source identifiers; review drafts in
-  staging; verify record, locale, slug, media, metadata, and route parity; switch
+  authenticated Preview; verify record, locale, slug, media, metadata, and route parity; switch
   that public route family to published Payload queries; then remove its superseded
   frontend snapshot in the same reviewed slice. Keep the old source available for
   rollback until the slice passes review, but never leave the frontend and CMS as
   competing writable sources.
-- Resume and verify the existing staging database before any import rehearsal. Apply
-  every reviewed migration and import to staging first, capture the before/after
-  counts, and apply the same artifacts to Production only after the slice is
-  approved. Never test a new migration or import against Production.
+- Rehearse each import and schema change against a fresh isolated local restore.
+  Capture before/after counts and prove rollback. Until decision 0004 activates,
+  retain the current separate-target procedure; afterward, apply one reviewed,
+  backward-compatible migration to the backed-up shared database. Never use the live
+  or future shared database as the first migration test.
 - Deliver the CMS MVP in this order:
   1. Add shared Media and Site Settings, least-privilege editor roles, draft/preview,
      and the approved media-storage boundary.
@@ -327,7 +353,7 @@ content ownership, and booking-provider cooperation are confirmed.
      booking-identifier model with one representative hotel and one representative
      serviced apartment. Keep rates, availability, inventory, payments, and channel
      parity in the certified booking provider.
-  3. Batch-stage the remaining Properties only as unpublished Preview drafts after
+  3. Batch the remaining Properties only as unpublished protected-Preview drafts after
      the representative slices pass. Then review, publish and cut over detail,
      city/type archives, search listings, homepage property cards and machine-readable
      property output one Property at a time, deleting that Property's superseded
