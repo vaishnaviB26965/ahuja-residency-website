@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Jost, Marcellus } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 import "../globals.css";
+import { DesignReviewToolbar } from "@/app/_components/DesignReviewToolbar";
 import { messagesByLocale } from "@/i18n/messages";
 import { metadataBase } from "@/i18n/page-metadata";
 
@@ -28,6 +30,9 @@ export default function WebStoriesLayout({
           locale="en"
           messages={{ navigation: messages.navigation }}
         >
+          <Suspense fallback={null}>
+            <DesignReviewToolbar locale="en" />
+          </Suspense>
           {children}
         </NextIntlClientProvider>
       </body>

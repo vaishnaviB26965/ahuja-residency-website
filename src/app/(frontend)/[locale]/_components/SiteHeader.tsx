@@ -2,6 +2,12 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import {
+  addDesignReviewToHref,
+  resolveDesignReviewValues,
+  type SiteDesign,
+} from "@/design-review";
 import type { NavigationMessageKey } from "@/i18n/messages";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -162,9 +168,11 @@ function Chevron({ cell = false }: { cell?: boolean }) {
 }
 
 function NavigationLink({
+  design,
   item,
   level,
 }: {
+  design?: SiteDesign;
   item: NavigationItem;
   level: number;
 }) {
@@ -178,7 +186,9 @@ function NavigationLink({
     return null;
   }
 
-  const href = item.href;
+  const href = design
+    ? addDesignReviewToHref(item.href, design)
+    : item.href;
 
   return (
     <Link className={className} href={href}>
@@ -188,10 +198,12 @@ function NavigationLink({
 }
 
 function NavigationItems({
+  design,
   groupName,
   items,
   level = 1,
 }: {
+  design?: SiteDesign;
   groupName: string;
   items: readonly NavigationItem[];
   level?: number;
@@ -214,7 +226,9 @@ function NavigationItems({
         >
           {item.children ? (
             <>
-              {item.href ? <NavigationLink item={item} level={level} /> : null}
+              {item.href ? (
+                <NavigationLink design={design} item={item} level={level} />
+              ) : null}
               <details
                 className={
                   item.href
@@ -247,17 +261,37 @@ function NavigationItems({
                 )}
               </details>
               <NavigationItems
+                design={design}
                 groupName={groupName}
                 items={item.children}
                 level={level + 1}
               />
             </>
           ) : (
-            <NavigationLink item={item} level={level} />
+            <NavigationLink design={design} item={item} level={level} />
           )}
         </li>
       ))}
     </ul>
+  );
+}
+
+function DesignReviewNavigationItems({
+  groupName,
+  items,
+}: {
+  groupName: string;
+  items: readonly NavigationItem[];
+}) {
+  const searchParams = useSearchParams();
+  const review = resolveDesignReviewValues(searchParams.getAll("design"));
+
+  return (
+    <NavigationItems
+      design={review.enabled ? review.design : undefined}
+      groupName={groupName}
+      items={items}
+    />
   );
 }
 
@@ -396,7 +430,19 @@ export function SiteHeader({
             className="site-desktop-nav min-w-0 flex-[0_1_auto]"
             data-overlay={overlayActive}
           >
-            <NavigationItems groupName="desktop-navigation" items={navigation} />
+            <Suspense
+              fallback={
+                <NavigationItems
+                  groupName="desktop-navigation"
+                  items={navigation}
+                />
+              }
+            >
+              <DesignReviewNavigationItems
+                groupName="desktop-navigation"
+                items={navigation}
+              />
+            </Suspense>
           </nav>
           {showLanguageSwitcher ? (
             <Suspense fallback={null}>
@@ -467,7 +513,19 @@ export function SiteHeader({
             </svg>
           </button>
           <nav aria-label={t("primary")} onClick={handleNavigationClick}>
-            <NavigationItems groupName="mobile-navigation" items={navigation} />
+            <Suspense
+              fallback={
+                <NavigationItems
+                  groupName="mobile-navigation"
+                  items={navigation}
+                />
+              }
+            >
+              <DesignReviewNavigationItems
+                groupName="mobile-navigation"
+                items={navigation}
+              />
+            </Suspense>
             {showLanguageSwitcher ? (
               <div className="flex min-h-[58px] items-center border-b border-rule px-[14px] py-[7px]">
                 <Suspense fallback={null}>

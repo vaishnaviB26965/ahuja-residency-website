@@ -2,6 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+import { resolveDesignReviewValues } from "./design-review";
 import { isLocale, isPublicLocale } from "./i18n/locales";
 import { getLegacyTestimonialDestination } from "./i18n/legacy-testimonial-redirects";
 import {
@@ -44,10 +45,25 @@ export default function proxy(request: NextRequest) {
   }
 
   if (isEnglishOnlyWebStoryPath(request.nextUrl.pathname)) {
-    return NextResponse.next();
+    return applyDesignReviewIndexing(request, NextResponse.next());
   }
 
-  return routeLocale(request);
+  return applyDesignReviewIndexing(request, routeLocale(request));
+}
+
+function applyDesignReviewIndexing(
+  request: NextRequest,
+  response: NextResponse,
+) {
+  const review = resolveDesignReviewValues(
+    request.nextUrl.searchParams.getAll("design"),
+  );
+
+  if (review.enabled) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
+  return response;
 }
 
 function permanentPublicRedirect(request: NextRequest, location: string) {

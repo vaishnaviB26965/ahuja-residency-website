@@ -67,11 +67,14 @@ direction.
   thin rules. Existing content and component responsibilities remain unchanged.
 - Sage homepage panels are expressed through their existing semantic tokens and map
   to the proposed soft neutral only inside the homepage scope.
-- The homepage alone accepts explicit `?design=current` and `?design=new` values.
-  The clean URL, unknown values, and repeated values keep the current composition;
-  valid review values show one localized comparison control and emit noindex
-  metadata while preserving the clean canonical. No other page family reads the
-  query.
+- Every standard public page accepts explicit `?design=current` and `?design=new`
+  values through the shared site shell. The clean URL, unknown values, and repeated
+  values keep the current composition; valid review values show one localized
+  same-path comparison control, preserve unrelated query values, and emit a noindex
+  response header while preserving the clean canonical. Pages without an approved
+  new composition render their current implementation in both modes. Primary header
+  links carry the active mode across page navigation without cookies or global guest
+  state.
 - The first layout comparison changes only the hero composition: the new variant
   uses the proposed bottom-left editorial alignment, responsive image height, and
   stronger lower gradient. It reuses the current localized copy, carousel images,
@@ -93,13 +96,20 @@ direction.
   `field[ap_how-many-days]` search fields and localized search destination.
 - Clean, unknown, and repeated design values rendered the centered current hero with
   no comparison control. The explicit current state marked Current as the active
-  review link and exposed both localized comparison destinations.
+  review link and exposed both localized same-path comparison destinations.
+- The shared control rendered on the English About page, Japanese Contact page, and
+  English-only Web Stories archive. On the About page it retained an unrelated
+  tracking query value while switching designs; primary navigation carried the New
+  mode from the homepage to About without cookies, an error overlay, or overflow.
+  Valid single design values emitted `X-Robots-Tag: noindex, nofollow`; clean and
+  repeated values did not.
 - A representative About-page action outside the homepage scope retains the existing
   pill radius, confirming the palette and geometry migration does not leak into an
   unreviewed page family.
 - The focused Next.js preview recompiled and served the reviewed lead without a
-  visible framework error. `pnpm lint`, `pnpm typecheck`, all 170 Node tests, the
-  locale and route audits, and `git diff --check` pass on Node 24.
+  visible framework error. `pnpm lint`, `pnpm typecheck`, all 172 Node tests, the
+  locale and route audits, the 325-page optimized production build, and
+  `git diff --check` pass on Node 24.
 - The complete homepage was subsequently verified against an isolated copy of the
   local CMS database. The existing database remained unchanged; 65 legacy derived
   thumbnail-metadata rows were cleared only in the copy before its pending migrations

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { HomeContent } from "@/content/home";
-import type { HomeDesign } from "./home-design-review";
+import type { SiteDesign } from "@/design-review";
 
 const slideDurationMilliseconds = 9_000;
 
@@ -12,7 +12,7 @@ export function HomeHero({
   design = "current",
 }: {
   content: HomeContent["hero"];
-  design?: HomeDesign;
+  design?: SiteDesign;
 }) {
   const { slides } = content;
   const [activeSlide, setActiveSlide] = useState(0);

@@ -7,7 +7,9 @@ import {
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import "../../globals.css";
+import { DesignReviewToolbar } from "@/app/_components/DesignReviewToolbar";
 import { isPublicLocale, publicLocales } from "@/i18n/locales";
 import { metadataBase } from "@/i18n/page-metadata";
 import { SiteFooter } from "./_components/SiteFooter";
@@ -86,6 +88,9 @@ export default async function RootLayout({
           messages={{ navigation: messages.navigation }}
         >
           <SiteHeader />
+          <Suspense fallback={null}>
+            <DesignReviewToolbar locale={locale} />
+          </Suspense>
           {children}
           <SiteFooter locale={locale} />
         </NextIntlClientProvider>

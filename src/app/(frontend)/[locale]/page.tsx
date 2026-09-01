@@ -6,18 +6,17 @@ import { siteName, siteOrigin } from "@/i18n/public-urls.mjs";
 import { notFound } from "next/navigation";
 import { getHomeContent } from "@/content/home";
 import { getPropertyListingsContent } from "@/content/property-listings";
+import { resolveDesignReview } from "@/design-review";
 import { ContactCta } from "./_components/ContactCta";
 import { StructuredData } from "./_components/StructuredData";
 import { HomeBlog } from "./_components/home/HomeBlog";
 import { HomeFaqs } from "./_components/home/HomeFaqs";
-import { HomeDesignReviewToolbar } from "./_components/home/HomeDesignReviewToolbar";
 import { HomeHero } from "./_components/home/HomeHero";
 import { HomeHospitalityServices } from "./_components/home/HomeHospitalityServices";
 import { HomeIntroduction } from "./_components/home/HomeIntroduction";
 import { HomeProperties } from "./_components/home/HomeProperties";
 import { HomeStayFeatures } from "./_components/home/HomeStayFeatures";
 import { HomeStayOverview } from "./_components/home/HomeStayOverview";
-import { resolveHomeDesign } from "./_components/home/home-design-review";
 
 type HomeProps = {
   params: Promise<{ locale: string }>;
@@ -35,7 +34,7 @@ export async function generateMetadata({
   }
 
   const t = await getTranslations({ locale, namespace: "site" });
-  const review = resolveHomeDesign(query.design);
+  const review = resolveDesignReview(query.design);
 
   const metadata = getLocalizedPageMetadata({
     locale,
@@ -65,7 +64,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
 
   const content = getHomeContent(locale);
   const listingsContent = getPropertyListingsContent(locale);
-  const review = resolveHomeDesign(query.design);
+  const review = resolveDesignReview(query.design);
 
   return (
     <>
@@ -79,9 +78,6 @@ export default async function Home({ params, searchParams }: HomeProps) {
           url: `${siteOrigin}/`,
         }}
       />
-      {review.enabled ? (
-        <HomeDesignReviewToolbar design={review.design} locale={locale} />
-      ) : null}
       <main className="home-design-system home-typography" id="main-content">
         <HomeHero content={content.hero} design={review.design} />
         <HomeIntroduction

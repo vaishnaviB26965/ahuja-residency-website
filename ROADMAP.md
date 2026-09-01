@@ -75,13 +75,15 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Consolidate every temporary design-review flag before launch. While review is
   active, the plain URL remains the current guest experience and explicit
   `?design=current` and `?design=new` URLs may compare approved page-level
-  compositions in Preview and Production without changing content or booking
-  behavior. Once a variant is approved, delete the rejected composition, promote
-  the approved composition to the normal page owner, remove the query resolver,
-  comparison toolbar and review-only indexing metadata, and remove any flag-specific
-  tests or documentation. Verify the clean URL at mobile, tablet and desktop sizes,
-  confirm the discarded query values can no longer change rendered output, and prove
-  the page has returned to its intended caching and rendering behavior.
+  compositions on the same path in Preview and Production without changing content
+  or booking behavior. Pages without an approved new composition must continue to
+  render the current page in both modes. Once a variant is approved, delete the
+  rejected composition, promote the approved composition to the normal page owner,
+  remove the shared query resolver, comparison toolbar and review-only indexing
+  header, and remove any flag-specific tests or documentation. Verify clean URLs at
+  mobile, tablet and desktop sizes, confirm the discarded query values can no longer
+  change rendered output, and prove the site has returned to its intended caching and
+  rendering behavior.
 - [ ] Decide the homepage search behavior before restyling its fields. Compare the
   current [`https://ahujaresidences.com/`](https://ahujaresidences.com/) location and
   stay-length search with `AR preliminary designs/home.dc.html`, which proposes

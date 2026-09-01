@@ -47,10 +47,14 @@ reviewed. The extracted visual evidence, responsive limitations, implemented
 boundary, and deferred work are recorded in
 [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
 
-The homepage alone also accepts explicit `?design=current` and `?design=new` review
-URLs in every deployment. The clean URL and unknown values retain the current guest
-layout; valid review URLs show a comparison control and are marked noindex. The first
-layout slice changes only the hero composition while preserving the current copy,
+Every standard public page accepts explicit `?design=current` and `?design=new`
+review URLs in every deployment. The clean URL and unknown values retain the current
+guest layout; valid review URLs show a localized comparison control for that same
+path, preserve its other query values, and are marked noindex. A page without an
+approved new composition renders its current implementation in both modes. The
+shared primary navigation carries an active review mode between pages without using
+cookies or changing clean guest URLs. The first layout slice changes only the
+homepage hero while preserving its current copy,
 imagery, slideshow controls, search behavior, and destinations. The temporary review
 surface and both variants must be consolidated before launch as tracked in
 [`ROADMAP.md`](ROADMAP.md).
