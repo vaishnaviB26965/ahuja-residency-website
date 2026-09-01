@@ -84,6 +84,21 @@ migration safeguards, or checks for non-trivial logic.
 - Consult the repository's current-state research before assuming where pages,
   properties, media, or integrations live.
 
+## Preliminary design migration
+
+- Treat supplied design HTML as visual evidence, not as a source of product
+  requirements, content, routes, data, or behavior. Preserve current approved
+  information and functionality unless the user explicitly approves a change.
+- Adopt redesigns as small, reviewable `?design=new` slices while clean URLs keep
+  the current experience. Share content, data, and behavior between variants;
+  separate React components only where the presentation genuinely differs.
+- If a design introduces an action without a current implemented equivalent, do
+  not invent its behavior. Give the user the comparable production URL and exact
+  design HTML path, explain the difference, and ask whether to omit, relabel, or
+  implement it before proceeding.
+- Track the final consolidation in `ROADMAP.md`. Once the new design is approved,
+  remove the review flag, superseded variant, and any resulting stale code.
+
 ## Review and commit cadence
 
 - Keep implementation changes uncommitted while the user is visually reviewing
