@@ -47,6 +47,14 @@ reviewed. The extracted visual evidence, responsive limitations, implemented
 boundary, and deferred work are recorded in
 [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
 
+The homepage alone also accepts explicit `?design=current` and `?design=new` review
+URLs in every deployment. The clean URL and unknown values retain the current guest
+layout; valid review URLs show a comparison control and are marked noindex. The first
+layout slice changes only the hero composition while preserving the current copy,
+imagery, slideshow controls, search behavior, and destinations. The temporary review
+surface and both variants must be consolidated before launch as tracked in
+[`ROADMAP.md`](ROADMAP.md).
+
 `pnpm locale:audit` additionally rejects missing, extra, blank, malformed, or
 placeholder-incompatible fixed messages, plus untranslated or English-only values
 outside the explicit invariant allowlist. It also rejects guest-facing literals in

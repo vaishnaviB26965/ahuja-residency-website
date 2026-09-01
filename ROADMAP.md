@@ -82,6 +82,13 @@ content ownership, and booking-provider cooperation are confirmed.
   tests or documentation. Verify the clean URL at mobile, tablet and desktop sizes,
   confirm the discarded query values can no longer change rendered output, and prove
   the page has returned to its intended caching and rendering behavior.
+- [ ] Decide the homepage search behavior before restyling its fields. Compare the
+  current [`https://ahujaresidences.com/`](https://ahujaresidences.com/) location and
+  stay-length search with `AR preliminary designs/home.dc.html`, which proposes
+  destination, check-in, check-out, guest-count, availability, and monthly-rate
+  actions. Exit when every proposed control is either mapped to an approved current
+  booking or enquiry function, explicitly relabeled, or omitted; do not infer a new
+  booking workflow from the mockup.
 
 **Exit when**
 
@@ -180,6 +187,13 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Replace the temporary hotel-versus-serviced-apartment stay-length classification
   and Parklane exception
   with approved structured eligibility or minimum-stay data before enabling booking.
+- [ ] Reconcile the populated thumbnail metadata in the existing local Docker Media
+  records before applying the pending `property_related_cards` and later migrations.
+  The migration correctly refuses to delete that metadata, while the newer homepage
+  queries already expect `properties.homepage_image_id`. Do not bypass the guard.
+  Exit when the Media values have an approved preservation or retirement outcome,
+  migrations pass against an isolated recovery point, migration status is clean, and
+  the full local homepage renders against the resulting schema.
 - [ ] Replace the hardcoded `homeStatistics` data in `HomeStatistics.tsx` with
   authoritative computed property, room, city, and founding-year data. Keep only
   verified non-computable claims in Site Settings.

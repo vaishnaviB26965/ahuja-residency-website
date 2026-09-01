@@ -46,7 +46,7 @@ export function PropertyCarousel({
   const [interactionPaused, setInteractionPaused] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const pageCount = Math.ceil(cards.length / cardsPerView);
+  const pageCount = Math.max(1, Math.ceil(cards.length / cardsPerView));
   const activePage = Math.floor(activeCard / cardsPerView) % pageCount;
   const autoplayEnabled = !userPaused && !reduceMotion;
 
@@ -96,10 +96,13 @@ export function PropertyCarousel({
     setUserPaused((current) => !current);
   };
 
-  const visibleCards = Array.from({ length: cardsPerView }, (_, index) => {
-    const cardIndex = (activePage * cardsPerView + index) % cards.length;
-    return cards[cardIndex];
-  });
+  const visibleCards = Array.from(
+    { length: Math.min(cardsPerView, cards.length) },
+    (_, index) => {
+      const cardIndex = (activePage * cardsPerView + index) % cards.length;
+      return cards[cardIndex];
+    },
+  );
 
   return (
     <section

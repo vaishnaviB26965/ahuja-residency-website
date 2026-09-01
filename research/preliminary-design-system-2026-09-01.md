@@ -67,6 +67,16 @@ direction.
   thin rules. Existing content and component responsibilities remain unchanged.
 - Sage homepage panels are expressed through their existing semantic tokens and map
   to the proposed soft neutral only inside the homepage scope.
+- The homepage alone accepts explicit `?design=current` and `?design=new` values.
+  The clean URL, unknown values, and repeated values keep the current composition;
+  valid review values show one localized comparison control and emit noindex
+  metadata while preserving the clean canonical. No other page family reads the
+  query.
+- The first layout comparison changes only the hero composition: the new variant
+  uses the proposed bottom-left editorial alignment, responsive image height, and
+  stronger lower gradient. It reuses the current localized copy, carousel images,
+  nine-second rotation, reduced-motion handling, and pause/play control. The current
+  search and all content below the hero remain shared rather than duplicated.
 
 ## Local verification
 
@@ -76,17 +86,41 @@ direction.
 - At 390 pixels, the homepage document width equals the viewport width. Feature cards
   resolve to zero-radius, one-pixel rule surfaces, and the shared actions remain
   rectangular.
+- A focused hero-plus-introduction render verified both comparison layouts at 1280
+  by 720 pixels and 390 by 844 pixels. The new English and Japanese heroes stayed
+  within the viewport width, resolved to 51-pixel desktop and 20-pixel mobile left
+  gutters, and retained the exact `field[ap_locations]` and
+  `field[ap_how-many-days]` search fields and localized search destination.
+- Clean, unknown, and repeated design values rendered the centered current hero with
+  no comparison control. The explicit current state marked Current as the active
+  review link and exposed both localized comparison destinations.
 - A representative About-page action outside the homepage scope retains the existing
   pill radius, confirming the palette and geometry migration does not leak into an
   unreviewed page family.
-- The running Next.js preview recompiled and served the reviewed routes without a
-  visible framework error. `pnpm lint`, `pnpm typecheck`, all 164 Node tests, the
+- The focused Next.js preview recompiled and served the reviewed lead without a
+  visible framework error. `pnpm lint`, `pnpm typecheck`, all 170 Node tests, the
   locale and route audits, and `git diff --check` pass on Node 24.
+- The complete homepage was subsequently verified against an isolated copy of the
+  local CMS database. The existing database remained unchanged; 65 legacy derived
+  thumbnail-metadata rows were cleared only in the copy before its pending migrations
+  ran. `/`, `/?design=current`, and `/?design=new` then returned the full homepage
+  without a framework error or horizontal overflow. Reconciliation of the existing
+  local database remains tracked in `ROADMAP.md`; its migration guard was not bypassed.
 
 ## Deferred intentionally
 
 - The preliminary mobile layouts, exact fixed heights, and clipped desktop widths are
   not migrated.
+- New mockup actions are not product requirements. A redesigned route may restyle or
+  reposition only an action that has a current, verified destination and function.
+  When that mapping does not exist, pause the action and ask the product owner how to
+  handle it. The question must link the exact current-production page, identify the
+  exact preliminary HTML page to open, describe the proposed action, and ask whether
+  to omit, relabel, or implement it. In particular, the Restaurants listing currently
+  offers venue exploration plus Contact and phone handoffs, not a general
+  table-booking flow. Asagao and Café Breeze already use venue-specific
+  table-reservation labels, but both actions are telephone handoffs; they do not
+  authorize an online reservation integration.
 - Header, footer, search-field composition, carousel controls, FAQ geometry, imagery,
   and information architecture need their own reviewable slices.
 - The observed outlined-action treatment will be added only when an approved slice

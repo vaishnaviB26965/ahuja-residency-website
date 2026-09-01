@@ -3,10 +3,17 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { HomeContent } from "@/content/home";
+import type { HomeDesign } from "./home-design-review";
 
 const slideDurationMilliseconds = 9_000;
 
-export function HomeHero({ content }: { content: HomeContent["hero"] }) {
+export function HomeHero({
+  content,
+  design = "current",
+}: {
+  content: HomeContent["hero"];
+  design?: HomeDesign;
+}) {
   const { slides } = content;
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -14,6 +21,7 @@ export function HomeHero({ content }: { content: HomeContent["hero"] }) {
   const [reduceMotion, setReduceMotion] = useState(false);
   const playing = !paused && !reduceMotion;
   const slide = slides[activeSlide];
+  const usesNewLayout = design === "new";
   const nextSlide = (activeSlide + 1) % slides.length;
   const visibleSlides = [previousSlide, activeSlide, nextSlide].filter(
     (index, position, indexes): index is number =>
@@ -58,7 +66,11 @@ export function HomeHero({ content }: { content: HomeContent["hero"] }) {
     <section
       aria-labelledby="home-hero-title"
       aria-live="off"
-      className="bg-brand relative isolate flex min-h-[400px] items-center justify-center overflow-hidden text-center sm:min-h-[650px] nav:min-h-[768px] nav:pt-[110px]"
+      className={
+        usesNewLayout
+          ? "bg-brand relative isolate flex min-h-[560px] items-end overflow-hidden sm:min-h-[650px] nav:min-h-[clamp(650px,calc(100svh-110px),730px)] nav:pt-[110px]"
+          : "bg-brand relative isolate flex min-h-[400px] items-center justify-center overflow-hidden text-center sm:min-h-[650px] nav:min-h-[768px] nav:pt-[110px]"
+      }
     >
       {visibleSlides.map((index) => {
         const item = slides[index];
@@ -76,18 +88,35 @@ export function HomeHero({ content }: { content: HomeContent["hero"] }) {
           />
         );
       })}
-      <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
       <div
-        className="relative z-10 w-[calc(100%-0.5rem)] max-w-[1175px] text-white"
+        aria-hidden="true"
+        className={
+          usesNewLayout
+            ? "absolute inset-0 bg-[linear-gradient(180deg,rgba(8,17,30,0.55)_0%,rgba(8,17,30,0.2)_30%,rgba(8,17,30,0.55)_62%,rgba(8,17,30,0.86)_100%)]"
+            : "absolute inset-0 bg-black/45"
+        }
+      />
+      <div
+        className={
+          usesNewLayout
+            ? "relative z-10 mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)] pb-[120px] text-left text-white sm:pb-[135px] nav:pb-[150px]"
+            : "relative z-10 w-[calc(100%-0.5rem)] max-w-[1175px] text-white"
+        }
         key={activeSlide}
       >
         <h1
-          className="home-hero-title font-display mx-auto w-fit max-w-full font-light"
+          className={`home-hero-title font-display max-w-full font-light ${
+            usesNewLayout ? "" : "mx-auto w-fit"
+          }`}
           id="home-hero-title"
         >
           {slide.title}
         </h1>
-        <p className="home-hero-description mx-auto mt-4 font-sans">
+        <p
+          className={`home-hero-description mt-4 font-sans ${
+            usesNewLayout ? "" : "mx-auto"
+          }`}
+        >
           {slide.description}
         </p>
       </div>
