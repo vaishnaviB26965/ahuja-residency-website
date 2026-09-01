@@ -3293,3 +3293,65 @@ requires approved venue names, summaries, capacity and operating facts, durable 
 rights and credit, and real reservation and event-enquiry delivery. Database recovery
 still does not recreate Blob objects independently, so Media replacement and deletion
 remain protected.
+
+## Web Stories and legacy testimonial URL cutover — 2026-09-01
+
+A fresh current-Production audit found one English Web Story archive and 31 English
+detail URLs containing 31 Stories, 223 slides and 332 distinct Story Media assets.
+Production's 32 Japanese archive and detail URLs duplicate the English content, so
+they permanently redirect to the matching English canonicals. The 12 legacy
+`?ktspcategory=` archives returned empty results and now permanently redirect to
+their corresponding published Properties instead of falling through to the homepage.
+
+Migrations `20260831_175710_web_stories`,
+`20260831_191030_web_story_layout`,
+`20260831_195848_web_story_font_weight` and
+`20260831_233243_web_story_visual_layers` add the versioned English Story family and
+the observed poster, artwork, text, typography and background controls. Their guards
+prevent destructive rollback across persisted Story content. Before the first
+Preview write, `preview-pre-web-stories-20260830.dump` was captured at 2,298,191
+bytes with mode `0600`, SHA-256
+`f435f10f2b8f269cee965a2d49ca0c2e5803c1cfe792b9adf70a212d11e0b2de` and 1,514
+PostgreSQL 17 TOC entries. Its isolated restore reproduced the 12-migration,
+747-Media Venue baseline and all existing collection counts.
+
+The guarded import created 332 Media and 31 draft Stories with exactly 223 slides,
+verified every hosted asset delivery, exposed no draft Story anonymously and created
+or updated nothing on its immediate rerun. Publication promoted all 31 Stories while
+retaining manual navigation and the current visible backgrounds, positioned artwork,
+text, posters and actions. Published Payload is the only source for Story details,
+archive cards and sitemap visibility; no frontend or WordPress fallback remains. The
+one-time importer was then deleted.
+
+The final Node 24 gate passed 159 tests, lint, strict TypeScript, the
+151-message/1,339-value locale audit, the 176-identity route audit and a 325-page
+Preview build. Protected deployment `dpl_9pC8fzXX4or9M3gtKSUALZqdZtPC` reached Ready
+at
+`https://ahuja-residences-website-8m9wiw1h6-akshaypatelys-projects.vercel.app`; no
+Production flag, promotion or Production mutation occurred. The hosted matrix found
+31 archive records, 31 of 31 AMP details with exactly 223 pages, and all 332 Media on
+the Preview Blob host with no WordPress or StoryAsset image fallback. The sitemap
+contained the archive plus all 31 English Story URLs and no Japanese duplicates; all
+32 Japanese routes and all 12 legacy testimonial queries returned their exact 308
+destinations. Preview runtime logs contained no error, fatal or 5xx entry.
+
+A preceding protected lifecycle deployment
+`dpl_FKCBrp4BRJusxrqHDXEfsqkE72tG` unpublished only
+`5-reasons-why-serviced-apartments-beat-hotels-for-extended-stays` through the real
+Payload publication path. Its detail returned 404 and disappeared immediately from
+the archive and sitemap while the archive and neighboring Stories remained healthy.
+Republish restored that Story and every consumer on deployment
+`dpl_C6z18XBC1DPbCAyeDbiycodRFtfP`; the final deployment retained that state.
+
+The authoritative final state is 16 migrations, 1,079 Media, seven Cities, 127
+Amenities, 69 FAQs, 89 Testimonials, 41 Properties, 62 Posts, three Pages, 16 Venues,
+31 published Web Stories with 223 slides and 125 retained Story versions, and one
+User. Final archive `preview-post-web-stories-public-20260901.dump` is 2,488,799
+bytes, mode `0600`, has SHA-256
+`3f307e47d264bb6704598ab5ad911adb26c38d59185a983fed98c55eb46f44fb` and 1,632
+PostgreSQL 17 TOC entries; its isolated restore reproduced those counts.
+
+No temporary capture, plugin export, credential, duplicate inventory or generated
+deployment artifact remains in the reviewed source slice. Production still requires
+durable Media rights and credit approval, factual and SEO review, and independent
+Blob recovery because the database archive does not recreate Blob objects.

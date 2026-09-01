@@ -12,8 +12,8 @@ or PostgreSQL.
 `src/i18n/locales.ts` owns the public-locale release gate. Public URL construction
 is centralized in `src/i18n/public-urls.mjs`, and page metadata composes from that
 same policy so routing, canonicals, language alternates, the sitemap, and the
-language selector cannot disagree. Both released locales publish reciprocal `en`,
-`ja`, and `x-default` alternates.
+language selector cannot disagree. Localized route families publish reciprocal
+`en`, `ja`, and `x-default` alternates.
 `/en/...` permanently normalizes to unprefixed English, while reviewed legacy
 Japanese slugs permanently redirect to their same-page `/ja/...` canonical; the
 complete source-to-destination map lives in `URL_MIGRATION.md`.
@@ -69,6 +69,13 @@ of these Pages removes both localized routes and both sitemap entries while leav
 its reusable dependencies intact. The paired Gallery content files retain only
 interface labels for tabs, lightbox controls, and announcements.
 
+Web Stories are an English-only Payload family because their shared AMP template,
+ordered slides, layered artwork, posters, actions, and publication workflow are
+reused across all 31 Stories. The archive and detail routes read published CMS
+records with no frontend fallback. Production's Japanese Story URLs duplicate the
+English content, so they permanently redirect to the matching English canonical
+instead of creating a second editable locale.
+
 Dining, meeting, banquet, and event routes reuse published Payload Venue records for
 the 16 repeated venue identities, localized summaries, parent Properties, and keyed
 Media. Their route-specific storytelling, SEO, layout, capacity figures, labels, and
@@ -121,8 +128,9 @@ Files, components, types, and message groups use plain guest-facing terms such a
 indexing or redirect policy. It is also the code-owned route registry for the 41
 Payload Properties; it owns URLs, not their content or publication state.
 `pnpm route:audit` derives the same inventory from the App Router, reviewed Property
-routes, Blog and News sources; builds fail if the manifest drifts or a guest page
-bypasses the shared locale-aware metadata contract.
+and Web Story routes, and Blog and News sources; builds fail if the manifest drifts
+or a guest page bypasses the shared metadata contract. English-only Web Stories use
+the explicit `index-en` policy, which emits only `en` and `x-default` alternates.
 The sitemap reads that manifest and includes only indexed routes for released
 locales. A manifest-owned Property remains listed only while its published Payload
 record exists; unpublishing or deleting it refreshes the sitemap without restoring

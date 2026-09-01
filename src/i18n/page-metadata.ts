@@ -48,3 +48,30 @@ export function getLocalizedPageMetadata({
     },
   };
 }
+
+export function getEnglishOnlyPageMetadata({
+  metadata,
+  path,
+}: {
+  metadata: Metadata;
+  path: string;
+}): Metadata {
+  const canonical = localizedAbsoluteUrl(path, "en");
+
+  return {
+    ...metadata,
+    alternates: {
+      ...metadata.alternates,
+      canonical,
+      languages: { en: canonical, "x-default": canonical },
+    },
+    openGraph: {
+      description: metadata.description ?? undefined,
+      siteName,
+      title: metadata.title ?? undefined,
+      ...metadata.openGraph,
+      locale: openGraphLocales.en,
+      url: canonical,
+    },
+  };
+}

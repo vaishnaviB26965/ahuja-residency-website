@@ -9,10 +9,10 @@ const manifestPath = path.join(
   "i18n",
   "public-routes.txt",
 );
-const routePolicies = new Set(["index", "noindex", "redirect"]);
+const routePolicies = new Set(["index", "index-en", "noindex", "redirect"]);
 
 /**
- * @typedef {{path: string, policy: "index" | "noindex" | "redirect"}} PublicRoute
+ * @typedef {{path: string, policy: "index" | "index-en" | "noindex" | "redirect"}} PublicRoute
  */
 
 /**

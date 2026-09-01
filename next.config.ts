@@ -77,6 +77,14 @@ const nextConfig: NextConfig = {
         "/ja/blogs/search-listing/",
       ),
       ...redirectWithSlashVariants(
+        "/ja/web-stories",
+        "/web-stories/",
+      ),
+      ...redirectWithSlashVariants(
+        "/ja/web-stories/:slug",
+        "/web-stories/:slug/",
+      ),
+      ...redirectWithSlashVariants(
         "/ja/%E3%83%9B%E3%83%86%E3%83%AB/:slug",
         "/ja/hotels/:slug/",
       ),

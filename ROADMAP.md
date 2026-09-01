@@ -188,9 +188,10 @@ content ownership, and booking-provider cooperation are confirmed.
   “Talk to an Expert” affordances are required at launch; if approved, implement one
   accessible shared component with intentional context, consent, and analytics
   instead of copying the production WordPress widget stack.
-- [x] Publish complete English/Japanese parity for every retained local route. All
-  144 route identities now have strict no-fallback content, locale-aware metadata,
-  same-page language switching, and the approved indexing policy. The release gate
+- [x] Publish complete English/Japanese parity for every retained bilingual local
+  route. All 144 bilingual route identities now have strict no-fallback content,
+  locale-aware metadata, same-page language switching, and the approved indexing
+  policy. The release gate
   exposes unprefixed English and same-path `/ja/` URLs together. The generated
   sitemap remains publication-aware in both languages; utility pages remain
   `noindex`, Careers remains an explicit external handoff, and unknown paths return
@@ -198,11 +199,12 @@ content ownership, and booking-provider cooperation are confirmed.
   organization, FAQs, all 41 properties, 53 Blog posts, and 9 News posts without
   unsupported prices, availability, offers, or ratings. The automatic prebuild
   audit keeps message, content, route, indexing, and metadata parity from drifting.
-- [ ] Complete the remaining production-URL cutover inventory. Refresh the live
-  production sitemap immediately before deployment and assign an approved keep,
-  replace, redirect, or retire outcome to the 32 indexed Web Stories and 12 legacy
-  `?ktspcategory=` testimonial URLs. Keep WordPress and homepage fallbacks prohibited,
-  preserve the approved compatibility redirects, and record every outcome in
+- [x] Complete the remaining production-URL cutover inventory for Web Stories and
+  legacy testimonial taxonomies. The English archive and all 31 indexed Story URLs
+  are preserved through one reusable Payload AMP template. The 32 Japanese duplicate
+  URLs permanently redirect to their matching English canonicals, and the 12 empty
+  `?ktspcategory=` results permanently redirect to their corresponding Properties.
+  WordPress and homepage fallbacks remain prohibited; every outcome is recorded in
   [`URL_MIGRATION.md`](URL_MIGRATION.md).
 - [ ] Complete an owner-approved factual review of reconstructed English and Japanese
   content before launch. Translation parity proves that both languages say the same
@@ -313,9 +315,10 @@ content ownership, and booking-provider cooperation are confirmed.
   4. Complete: the localized Blog/News workflow, Media, SEO, preview, publication,
      no-fallback lifecycle and source cutover are proven for all 53 Blog posts and
      nine News posts.
-  5. Import the remaining reusable Gallery, FAQ, Testimonial, Service, and Event
-     families required at launch. Keep unique pages in paired frontend content unless
-     a demonstrated reuse or independent editorial workflow justifies a CMS model.
+  5. Complete: reusable Gallery, FAQ, Testimonial, Venue, and English Web Story
+     families use published Payload records. Keep unique Service and Event pages in
+     paired frontend content unless a demonstrated reuse or independent editorial
+     workflow justifies another CMS model.
   6. Move homepage and sitewide settings last, once their relationships point only
      to reviewed records. Rebuild enquiry submission separately after its delivery,
      privacy, consent, retention, spam, analytics, and failure contracts are approved.

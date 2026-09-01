@@ -17,6 +17,7 @@ import { Properties } from "@/collections/Properties";
 import { Testimonials } from "@/collections/Testimonials";
 import { Users } from "@/collections/Users";
 import { Venues } from "@/collections/Venues";
+import { WebStories } from "@/collections/WebStories";
 import { SiteSettings } from "@/globals/SiteSettings";
 import { defaultLocale, localeLabels, locales } from "@/i18n/locales";
 
@@ -70,6 +71,7 @@ export default buildConfig({
     Posts,
     Pages,
     Venues,
+    WebStories,
   ],
   db: postgresAdapter({
     pool: getDatabasePool(),

@@ -19,6 +19,23 @@ export function unprefixedEnglishLocation(pathname, search = "") {
 }
 
 /**
+ * @param {string} pathname
+ * @param {string} [search]
+ * @returns {string | null}
+ */
+export function canonicalEnglishWebStoryLocation(pathname, search = "") {
+  if (pathname === "/web-stories") {
+    return `/web-stories/${search}`;
+  }
+
+  if (/^\/web-stories\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pathname)) {
+    return `${pathname}/${search}`;
+  }
+
+  return null;
+}
+
+/**
  * @param {string} path
  * @returns {string}
  */

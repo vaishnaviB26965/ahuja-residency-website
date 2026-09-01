@@ -3,7 +3,11 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 import { isLocale, isPublicLocale } from "./i18n/locales";
-import { unprefixedEnglishLocation } from "./i18n/public-urls.mjs";
+import { getLegacyTestimonialDestination } from "./i18n/legacy-testimonial-redirects";
+import {
+  canonicalEnglishWebStoryLocation,
+  unprefixedEnglishLocation,
+} from "./i18n/public-urls.mjs";
 import { routing } from "./i18n/routing";
 
 const routeLocale = createMiddleware(routing);
@@ -13,30 +17,59 @@ export default function proxy(request: NextRequest) {
     return new NextResponse(null, { status: 404 });
   }
 
+  const testimonialDestination = getLegacyTestimonialDestination(
+    request.nextUrl.pathname,
+    request.nextUrl.searchParams,
+  );
+  if (testimonialDestination) {
+    return permanentPublicRedirect(request, testimonialDestination);
+  }
+
   const englishDestination = unprefixedEnglishLocation(
     request.nextUrl.pathname,
     request.nextUrl.search,
   );
 
   if (englishDestination) {
-    const destination = new URL(englishDestination, request.nextUrl);
-    const forwardedHost =
-      request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-    const forwardedProtocol = request.headers.get("x-forwarded-proto");
+    return permanentPublicRedirect(request, englishDestination);
+  }
 
-    if (forwardedHost) destination.host = forwardedHost;
-    if (forwardedProtocol) destination.protocol = forwardedProtocol;
+  const canonicalStoryDestination = canonicalEnglishWebStoryLocation(
+    request.nextUrl.pathname,
+    request.nextUrl.search,
+  );
 
-    return NextResponse.redirect(destination, 308);
+  if (canonicalStoryDestination) {
+    return permanentPublicRedirect(request, canonicalStoryDestination);
+  }
+
+  if (isEnglishOnlyWebStoryPath(request.nextUrl.pathname)) {
+    return NextResponse.next();
   }
 
   return routeLocale(request);
+}
+
+function permanentPublicRedirect(request: NextRequest, location: string) {
+  const destination = new URL(location, request.nextUrl);
+  const forwardedHost =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const forwardedProtocol = request.headers.get("x-forwarded-proto");
+
+  if (forwardedHost) destination.host = forwardedHost;
+  if (forwardedProtocol) destination.protocol = forwardedProtocol;
+
+  return NextResponse.redirect(destination, 308);
 }
 
 function hasUnpublishedLocalePrefix(pathname: string) {
   const locale = pathname.split("/")[1];
 
   return Boolean(locale && isLocale(locale) && !isPublicLocale(locale));
+}
+
+function isEnglishOnlyWebStoryPath(pathname: string) {
+  return pathname === "/web-stories" || pathname.startsWith("/web-stories/");
 }
 
 export const config = {

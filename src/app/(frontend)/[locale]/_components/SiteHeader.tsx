@@ -261,7 +261,11 @@ function NavigationItems({
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({
+  showLanguageSwitcher = true,
+}: {
+  showLanguageSwitcher?: boolean;
+}) {
   const t = useTranslations("navigation");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -394,9 +398,11 @@ export function SiteHeader() {
           >
             <NavigationItems groupName="desktop-navigation" items={navigation} />
           </nav>
-          <Suspense fallback={null}>
-            <LanguageSwitcher overlay={overlayActive} />
-          </Suspense>
+          {showLanguageSwitcher ? (
+            <Suspense fallback={null}>
+              <LanguageSwitcher overlay={overlayActive} />
+            </Suspense>
+          ) : null}
         </div>
         <button
           aria-controls="primary-navigation"
@@ -462,11 +468,13 @@ export function SiteHeader() {
           </button>
           <nav aria-label={t("primary")} onClick={handleNavigationClick}>
             <NavigationItems groupName="mobile-navigation" items={navigation} />
-            <div className="flex min-h-[58px] items-center border-b border-rule px-[14px] py-[7px]">
-              <Suspense fallback={null}>
-                <LanguageSwitcher overlay={false} />
-              </Suspense>
-            </div>
+            {showLanguageSwitcher ? (
+              <div className="flex min-h-[58px] items-center border-b border-rule px-[14px] py-[7px]">
+                <Suspense fallback={null}>
+                  <LanguageSwitcher overlay={false} />
+                </Suspense>
+              </div>
+            ) : null}
           </nav>
         </dialog>
       </div>

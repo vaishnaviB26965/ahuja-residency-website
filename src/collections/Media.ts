@@ -42,6 +42,10 @@ import {
   revalidateDeletedVenueMedia,
   revalidateVenueMedia,
 } from "@/collections/hooks/revalidateVenue";
+import {
+  revalidateDeletedWebStoryMedia,
+  revalidateWebStoryMedia,
+} from "@/collections/hooks/revalidateWebStory";
 
 const validateAltText: TextFieldSingleValidation = (value, { siblingData }) => {
   if (
@@ -235,12 +239,14 @@ export const Media: CollectionConfig = {
       revalidatePostMedia,
       revalidateResourceMedia,
       revalidateVenueMedia,
+      revalidateWebStoryMedia,
     ],
     afterDelete: [
       revalidateDeletedPropertyMedia,
       revalidateDeletedPostMedia,
       revalidateDeletedResourceMedia,
       revalidateDeletedVenueMedia,
+      revalidateDeletedWebStoryMedia,
     ],
     beforeChange: [preventHostedFileReplacement],
     beforeDelete: [preventHostedMediaDeletion],

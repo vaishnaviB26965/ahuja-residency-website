@@ -77,6 +77,7 @@ export interface Config {
     posts: Post;
     pages: Page;
     venues: Venue;
+    'web-stories': WebStory;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -94,6 +95,7 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     venues: VenuesSelect<false> | VenuesSelect<true>;
+    'web-stories': WebStoriesSelect<false> | WebStoriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -694,6 +696,111 @@ export interface Venue {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "web-stories".
+ */
+export interface WebStory {
+  id: number;
+  title: string;
+  /**
+   * Lowercase URL text using letters, numbers, and hyphens only.
+   */
+  slug: string;
+  /**
+   * Zero appears first on the Web Stories page.
+   */
+  sortOrder: number;
+  posterImage: number | Media;
+  /**
+   * Optional wide preview image used by Story discovery surfaces.
+   */
+  posterLandscape?: (number | null) | Media;
+  /**
+   * Optional square preview image used by Story discovery surfaces.
+   */
+  posterSquare?: (number | null) | Media;
+  publisherLogo: number | Media;
+  slides: {
+    image: number | Media;
+    backgroundObjectFit: 'fill' | 'contain' | 'cover';
+    backgroundObjectPosition: string;
+    /**
+     * Optional visible images positioned over the background, in source order.
+     */
+    artworkLayers?:
+      | {
+          image: number | Media;
+          x: number;
+          y: number;
+          width: number;
+          height: number;
+          zIndex: number;
+          objectFit: 'fill' | 'contain' | 'cover';
+          id?: string | null;
+        }[]
+      | null;
+    imageAlt: string;
+    /**
+     * Visible text positioned over the slide, in source order.
+     */
+    textBlocks?:
+      | {
+          kind: 'heading' | 'body';
+          text: string;
+          x: number;
+          y: number;
+          width: number;
+          height: number;
+          zIndex: number;
+          textColor: string;
+          fontSize: number;
+          lineHeight: number;
+          fontWeight: '300' | '400' | '500' | '600' | '700' | '800' | '900';
+          fontFamily:
+            | 'ABeeZee'
+            | 'AR One Sans'
+            | 'Abril Fatface'
+            | 'Aclonica'
+            | 'Acme'
+            | 'ADLaM Display'
+            | 'Alata'
+            | 'Arbutus Slab'
+            | 'Arial'
+            | 'Abyssinica SIL'
+            | 'Abel'
+            | 'Fauna One'
+            | 'Glacial Indifference'
+            | 'Playfair Display'
+            | 'Roboto';
+          letterSpacing: number;
+          textAlign: 'start' | 'center' | 'end' | 'left' | 'right';
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Leave empty for manual navigation, matching the current public Stories.
+     */
+    durationSeconds?: number | null;
+    ctaLabel?: string | null;
+    ctaUrl?: string | null;
+    id?: string | null;
+  }[];
+  seo: {
+    title: string;
+    description?: string | null;
+  };
+  importSource?: {
+    system?: string | null;
+    recordId?: string | null;
+    url?: string | null;
+    hash?: string | null;
+    importedAt?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -755,6 +862,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'venues';
         value: number | Venue;
+      } | null)
+    | ({
+        relationTo: 'web-stories';
+        value: number | WebStory;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1285,6 +1396,80 @@ export interface VenuesSelect<T extends boolean = true> {
         key?: T;
         image?: T;
         id?: T;
+      };
+  importSource?:
+    | T
+    | {
+        system?: T;
+        recordId?: T;
+        url?: T;
+        hash?: T;
+        importedAt?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "web-stories_select".
+ */
+export interface WebStoriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  sortOrder?: T;
+  posterImage?: T;
+  posterLandscape?: T;
+  posterSquare?: T;
+  publisherLogo?: T;
+  slides?:
+    | T
+    | {
+        image?: T;
+        backgroundObjectFit?: T;
+        backgroundObjectPosition?: T;
+        artworkLayers?:
+          | T
+          | {
+              image?: T;
+              x?: T;
+              y?: T;
+              width?: T;
+              height?: T;
+              zIndex?: T;
+              objectFit?: T;
+              id?: T;
+            };
+        imageAlt?: T;
+        textBlocks?:
+          | T
+          | {
+              kind?: T;
+              text?: T;
+              x?: T;
+              y?: T;
+              width?: T;
+              height?: T;
+              zIndex?: T;
+              textColor?: T;
+              fontSize?: T;
+              lineHeight?: T;
+              fontWeight?: T;
+              fontFamily?: T;
+              letterSpacing?: T;
+              textAlign?: T;
+              id?: T;
+            };
+        durationSeconds?: T;
+        ctaLabel?: T;
+        ctaUrl?: T;
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
       };
   importSource?:
     | T

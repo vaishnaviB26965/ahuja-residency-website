@@ -1,0 +1,26 @@
+import { queryWebStory } from "@/cms/queries/web-stories";
+import { renderWebStoryHtml } from "@/cms/web-story-html";
+import { readPublicWebStorySlugs } from "@/i18n/public-web-story-routes";
+
+type Context = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  return (await readPublicWebStorySlugs()).map((slug) => ({ slug }));
+}
+
+export async function GET(_request: Request, { params }: Context) {
+  const { slug } = await params;
+  if (!(await readPublicWebStorySlugs()).includes(slug)) {
+    return new Response("Not found", { status: 404 });
+  }
+
+  const story = await queryWebStory(slug);
+  if (!story) return new Response("Not found", { status: 404 });
+
+  return new Response(renderWebStoryHtml(story), {
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "x-content-type-options": "nosniff",
+    },
+  });
+}
