@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
+import { ActionLabel } from "../Action";
 
 export type PropertyCard = {
   city: string;
@@ -121,7 +122,7 @@ export function PropertyCarousel({
           >
             {title}
           </h2>
-          <p className="mt-6 text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-black">{description}</p>
+          <p className="mt-6 text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-ink">{description}</p>
         </div>
 
         <div className="relative mt-9">
@@ -131,7 +132,7 @@ export function PropertyCarousel({
             className="grid grid-cols-1 gap-10 lg:grid-cols-3"
           >
             {visibleCards.map((card) => (
-              <article className="overflow-hidden bg-[#ddd69d]" key={card.href}>
+              <article className="overflow-hidden border border-rule bg-surface" key={card.href}>
                 <Link
                   aria-label={`${card.title}: ${viewMoreLabel}`}
                   className="group block"
@@ -148,12 +149,12 @@ export function PropertyCarousel({
                   </div>
                   <div className="flex min-h-48 flex-col items-center px-5 py-6 text-center">
                     <p className="text-brand text-[0.6875rem] font-semibold tracking-[0.16em] uppercase">{card.city}</p>
-                    <h3 className="font-display text-brand mt-2 text-[1.3125rem] leading-[1.2] font-normal">
+                    <h3 className="font-display mt-2 text-[1.3125rem] leading-[1.2] font-normal text-ink">
                       {card.title}
                     </h3>
-                    <span className="bg-brand mt-5 inline-flex min-h-12 items-center rounded-full px-10 text-[0.8125rem] font-semibold tracking-[0.08em] uppercase text-white transition-colors group-hover:bg-[#2e5f8f]">
+                    <ActionLabel className="mt-5">
                       {viewMoreLabel}
-                    </span>
+                    </ActionLabel>
                   </div>
                 </Link>
               </article>

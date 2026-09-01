@@ -39,6 +39,14 @@ Japanese line breaking remains enabled. Keeping the Japanese sans face native av
 forcing a large CJK body-font download while retaining the approved editorial
 direction.
 
+The unfinished preliminary designs are being adopted through reviewable, opt-in
+visual slices. The homepage currently owns the first semantic palette boundary and
+uses the shared Action components for solid links, form buttons, and card labels;
+other page families retain their current palette and geometry until they are
+reviewed. The extracted visual evidence, responsive limitations, implemented
+boundary, and deferred work are recorded in
+[`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
+
 `pnpm locale:audit` additionally rejects missing, extra, blank, malformed, or
 placeholder-incompatible fixed messages, plus untranslated or English-only values
 outside the explicit invariant allowlist. It also rejects guest-facing literals in

@@ -242,6 +242,40 @@ body:has(dialog[open]) {
     both;
 }
 
+.home-design-system {
+  --color-page: #f5f4f1;
+  --color-surface: #ffffff;
+  --color-ink: #12253c;
+  --color-muted: #5e6670;
+  --color-brand: #123a66;
+  --color-brand-deep: #12253c;
+  --color-panel-sage: #e9e8e4;
+  --color-panel-sage-soft: #e9e8e4;
+  --color-accent: #9c5b3f;
+  --color-rule: #dcdbd5;
+  color: var(--color-ink);
+}
+
+.home-design-system .action-control {
+  border-radius: 0;
+}
+
+.home-design-system .action-control:hover,
+.home-design-system .group:hover .action-control {
+  background: var(--color-accent);
+}
+
+.home-design-system .section-heading-title,
+.home-design-system .property-carousel-title {
+  color: var(--color-ink);
+  text-transform: none;
+}
+
+.home-design-system .section-heading-overline::before,
+.home-design-system .property-carousel-overline::before {
+  display: none;
+}
+
 .home-typography .section-heading-overline,
 .home-typography .property-carousel-overline {
   font-size: 0.71875rem;

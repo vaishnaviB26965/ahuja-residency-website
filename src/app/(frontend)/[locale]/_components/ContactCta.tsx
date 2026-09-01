@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { PublicImage } from "@/cms/media-data";
-import { Link } from "@/i18n/navigation";
-import { primaryLinkClassName } from "./linkStyles";
+import { ActionLink } from "./Action";
 import { SectionHeading } from "./SectionHeading";
 
 const defaultDescription =
@@ -86,13 +85,13 @@ export function ContactCta({
             overline={overline}
             title={title}
           />
-          <p className="mt-6 max-w-3xl text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-black">
+          <p className="mt-6 max-w-3xl text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-ink">
             {description}
           </p>
           <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-10">
-            <Link className={primaryLinkClassName} href="/contact-us/">
+            <ActionLink href="/contact-us/">
               {contactLabel}
-            </Link>
+            </ActionLink>
             <a
               className="text-brand flex items-center gap-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
               href={`tel:${phoneNumber}`}

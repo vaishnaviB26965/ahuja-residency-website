@@ -10,7 +10,7 @@ export function HomeStayFeatures({
   return (
     <section
       aria-labelledby="stay-features-title"
-      className="bg-[#e3e7af] px-5 py-[70px] sm:px-8"
+      className="bg-panel-sage px-5 py-[70px] sm:px-8"
     >
       <div className="content-scroll-reveal mx-auto max-w-[1320px]">
         <SectionHeading
@@ -21,7 +21,7 @@ export function HomeStayFeatures({
         <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {content.items.map((feature) => (
             <article
-              className="bg-surface flex min-h-56 flex-col items-center rounded-[10px] p-8 text-center transition-shadow hover:shadow-xl lg:flex-row lg:items-start lg:text-left"
+              className="bg-surface flex min-h-56 flex-col items-center border border-rule p-8 text-center lg:flex-row lg:items-start lg:text-left"
               key={feature.title}
             >
               <Image
@@ -33,10 +33,10 @@ export function HomeStayFeatures({
                 width={87}
               />
               <div>
-                <h3 className="font-display text-brand mt-5 text-[1.3125rem] leading-[1.2] font-normal lg:mt-0">
+                <h3 className="font-display mt-5 text-[1.3125rem] leading-[1.2] font-normal text-ink lg:mt-0">
                   {feature.title}
                 </h3>
-                <p className="mt-4 text-[0.90625rem] leading-[1.65] text-black">
+                <p className="mt-4 text-[0.90625rem] leading-[1.65] text-ink">
                   {feature.description}
                 </p>
               </div>

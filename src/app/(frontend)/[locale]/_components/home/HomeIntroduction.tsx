@@ -14,6 +14,7 @@ import {
   propertySearchStayLengthParam,
   stayLengthOptions,
 } from "../../_data/propertySearch";
+import { ActionButton, ActionLink } from "../Action";
 import { HomeStatistics } from "./HomeStatistics";
 
 function SearchSelect({
@@ -29,7 +30,7 @@ function SearchSelect({
     <label className="block">
       <span className="sr-only">{label}</span>
       <select
-        className="h-[50px] w-full cursor-pointer appearance-auto bg-rule px-[15px] pr-[30px] text-[0.90625rem] text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="h-[50px] w-full cursor-pointer appearance-auto border border-rule bg-surface px-[15px] pr-[30px] text-[0.90625rem] text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         defaultValue=""
         name={name}
       >
@@ -92,12 +93,12 @@ export function HomeIntroduction({
               </option>
             ))}
           </SearchSelect>
-          <button
-            className="h-[50px] cursor-pointer rounded-full bg-brand text-[0.8125rem] font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#4cbcdc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          <ActionButton
+            className="h-[50px]"
             type="submit"
           >
             {content.search.submit}
-          </button>
+          </ActionButton>
         </form>
       </section>
 
@@ -121,20 +122,20 @@ export function HomeIntroduction({
 
         <div className="home-introduction-copy min-[60rem]:min-h-[283px] min-[60rem]:p-[10px]">
           <h2
-            className="font-display mt-[10px] text-[clamp(1.875rem,3.6vw,2.875rem)] leading-[1.1] font-light tracking-[-0.015em] text-brand"
+            className="font-display mt-[10px] text-[clamp(1.875rem,3.6vw,2.875rem)] leading-[1.1] font-light tracking-[-0.015em] text-ink"
             id="home-introduction-title"
           >
             {content.title}
           </h2>
-          <p className="mt-[30px] max-w-[62ch] text-[clamp(0.96875rem,1.35vw,1.09375rem)] leading-[1.8] text-black min-[60rem]:mt-5">
+          <p className="mt-[30px] max-w-[62ch] text-[clamp(0.96875rem,1.35vw,1.09375rem)] leading-[1.8] text-ink min-[60rem]:mt-5">
             {content.description}
           </p>
-          <Link
-            className="mt-10 inline-flex min-h-[50px] items-center rounded-full bg-brand px-[30px] text-[0.8125rem] font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-[#4cbcdc] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand min-[60rem]:mt-[60px]"
+          <ActionLink
+            className="mt-10 min-[60rem]:mt-[60px]"
             href="/about-us/"
           >
             {content.moreAboutUs}
-          </Link>
+          </ActionLink>
         </div>
       </section>
 

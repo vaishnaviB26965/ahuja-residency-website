@@ -3,7 +3,7 @@ import type { HomeContent } from "@/content/home";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getBlogPage } from "../../blogs/data";
-import { primaryLinkClassName } from "../linkStyles";
+import { ActionLabel, ActionLink } from "../Action";
 import { SectionHeading } from "../SectionHeading";
 
 export async function HomeBlog({
@@ -32,7 +32,7 @@ export async function HomeBlog({
         >
           {latestBlogPosts.map((post) => (
             <article
-              className="w-full shrink-0 snap-start bg-[#ddd69d] lg:w-auto"
+              className="w-full shrink-0 snap-start border border-rule bg-surface lg:w-auto"
               key={post.slug}
             >
               <Link className="group block" href={`/blogs/${post.slug}/`}>
@@ -46,25 +46,25 @@ export async function HomeBlog({
                   />
                 </div>
                 <div className="flex min-h-72 flex-col items-center px-6 py-6 text-center">
-                  <h3 className="font-display text-brand text-[clamp(1.1875rem,1.8vw,1.375rem)] leading-[1.28] font-normal capitalize">
+                  <h3 className="font-display text-[clamp(1.1875rem,1.8vw,1.375rem)] leading-[1.28] font-normal text-ink capitalize">
                     {post.title}
                   </h3>
-                  <p className="mt-4 line-clamp-3 text-[0.90625rem] leading-[1.7] text-black">
+                  <p className="mt-4 line-clamp-3 text-[0.90625rem] leading-[1.7] text-ink">
                     {post.excerpt}
                   </p>
-                  <span className="bg-brand mt-5 inline-flex min-h-12 items-center rounded-full px-7 text-[0.8125rem] font-semibold tracking-[0.08em] uppercase text-white">
+                  <ActionLabel className="mt-5">
                     {content.readMore}{" "}
                     <span aria-hidden="true" className="ml-2">→</span>
-                  </span>
+                  </ActionLabel>
                 </div>
               </Link>
             </article>
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Link className={primaryLinkClassName} href="/blogs/">
+          <ActionLink href="/blogs/">
             {content.viewMore}
-          </Link>
+          </ActionLink>
         </div>
       </div>
     </section>

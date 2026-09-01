@@ -1,6 +1,5 @@
 import type { HomeContent } from "@/content/home";
-import { Link } from "@/i18n/navigation";
-import { primaryLinkClassName } from "../linkStyles";
+import { ActionLink } from "../Action";
 import { SectionHeading } from "../SectionHeading";
 
 export function HomeFaqs({
@@ -29,9 +28,9 @@ export function HomeFaqs({
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Link className={primaryLinkClassName} href="/faqs/">
+          <ActionLink href="/faqs/">
             {content.viewMore}
-          </Link>
+          </ActionLink>
         </div>
       </div>
     </section>
@@ -47,17 +46,17 @@ function FaqGroup({
 }) {
   return (
     <div>
-      <h3 className="font-display text-brand mb-7 text-center text-[clamp(1.625rem,3vw,2.375rem)] leading-[1.12] font-light tracking-[-0.01em]">
+      <h3 className="font-display mb-7 text-center text-[clamp(1.625rem,3vw,2.375rem)] leading-[1.12] font-light tracking-[-0.01em] text-ink">
         {title}
       </h3>
-      <div className="border-x border-t border-[#d7d7d7]">
+      <div className="border-x border-t border-rule">
         {faqs.map((faq, index) => (
           <details
-            className="group border-b border-[#d7d7d7]"
+            className="group border-b border-rule"
             key={faq.question}
             open={index === 0}
           >
-            <summary className="flex min-h-12 cursor-pointer items-center px-3 py-3 text-[0.96875rem] leading-[1.55] font-semibold text-black focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand">
+            <summary className="flex min-h-12 cursor-pointer items-center px-3 py-3 text-[0.96875rem] leading-[1.55] font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand">
               <span
                 aria-hidden="true"
                 className="mr-3 text-xl leading-none transition-transform group-open:rotate-45"
@@ -66,7 +65,7 @@ function FaqGroup({
               </span>
               {faq.question}
             </summary>
-            <p className="border-t border-[#d7d7d7] px-3 py-4 text-[0.96875rem] leading-[1.75] text-black">
+            <p className="border-t border-rule px-3 py-4 text-[0.96875rem] leading-[1.75] text-ink">
               {faq.answer}
             </p>
           </details>

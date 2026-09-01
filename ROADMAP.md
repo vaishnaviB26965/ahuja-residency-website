@@ -62,6 +62,16 @@ content ownership, and booking-provider cooperation are confirmed.
   also passed. Extend the direction one page family at a time as later designs are
   approved. The implementation and review evidence are recorded in
   [`research/preliminary-design-typography-2026-09-01.md`](research/preliminary-design-typography-2026-09-01.md).
+- Keep the preliminary design-system migration scoped and component-led. The first
+  component slice centralizes solid links, form buttons, and linked-card labels;
+  applies the proposed warm-neutral, navy, blue, rust, and rule palette only to the
+  homepage; and replaces its rounded, shadowed card surfaces with square thin-rule
+  treatments. It does not adopt the HTML files' broken mobile widths, fixed heights,
+  clipped desktop sections, or unfinished information architecture. Review the
+  homepage at mobile, tablet, and desktop sizes before extending these tokens or
+  components to the shared shell or another page family. Evidence and the deferred
+  boundary are recorded in
+  [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
 
 **Exit when**
 

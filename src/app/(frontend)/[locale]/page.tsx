@@ -64,7 +64,7 @@ export default async function Home({ params }: HomeProps) {
           url: `${siteOrigin}/`,
         }}
       />
-      <main className="home-typography" id="main-content">
+      <main className="home-design-system home-typography" id="main-content">
         <HomeHero content={content.hero} />
         <HomeIntroduction
           content={content.introduction}

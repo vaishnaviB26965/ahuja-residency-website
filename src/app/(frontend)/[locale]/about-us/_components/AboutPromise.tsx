@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { AboutContent } from "@/content/about";
-import { Link } from "@/i18n/navigation";
-import { primaryLinkClassName } from "../../_components/linkStyles";
+import { ActionLink } from "../../_components/Action";
 import { AboutSectionHeading } from "./AboutSectionHeading";
 
 export function AboutPromise({
@@ -59,12 +58,12 @@ export function AboutPromise({
               </ul>
               <p>{content.apartments.closing}</p>
             </div>
-            <Link
-              className={`${primaryLinkClassName} mt-8`}
+            <ActionLink
+              className="mt-8"
               href="/service-apartments/"
             >
               {content.apartments.bookNow}
-            </Link>
+            </ActionLink>
           </div>
           <div className="relative aspect-[1.33/1] overflow-hidden">
             <Image

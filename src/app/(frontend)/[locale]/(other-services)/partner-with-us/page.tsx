@@ -5,11 +5,10 @@ import {
   type PartnerContent,
 } from "@/content/partner";
 import type { Locale } from "@/i18n/locales";
-import { Link } from "@/i18n/navigation";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ProfileCard } from "../../about-us/_components/ProfileCard";
+import { ActionLink } from "../../_components/Action";
 import { ContactCta } from "../../_components/ContactCta";
-import { primaryLinkClassName } from "../../_components/linkStyles";
 import { ServiceHero } from "../_components/ServiceHero";
 import { ServiceLead } from "../_components/ServiceLead";
 
@@ -149,9 +148,9 @@ export default async function PartnerWithUsPage({
             >
               <ProfileCard
                 actions={
-                  <Link className={primaryLinkClassName} href="/about-us/#our_team">
+                  <ActionLink href="/about-us/#our_team">
                     {content.leadership.knowMore}
-                  </Link>
+                  </ActionLink>
                 }
                 imageSizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, calc(100vw - 40px)"
                 profile={leader}

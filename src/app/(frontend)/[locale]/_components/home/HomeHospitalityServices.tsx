@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { HomeContent } from "@/content/home";
-import { Link } from "@/i18n/navigation";
-import { primaryLinkClassName } from "../linkStyles";
+import { ActionLink } from "../Action";
 import { SectionHeading } from "../SectionHeading";
 
 export function HomeHospitalityServices({
@@ -12,7 +11,7 @@ export function HomeHospitalityServices({
   return (
     <section
       aria-labelledby="hospitality-services-title"
-      className="bg-[#e3e7af] px-5 py-[70px] sm:px-8"
+      className="bg-panel-sage px-5 py-[70px] sm:px-8"
     >
       <div className="content-scroll-reveal mx-auto max-w-[1320px]">
         <SectionHeading
@@ -20,13 +19,13 @@ export function HomeHospitalityServices({
           overline={content.overline}
           title={content.title}
         />
-        <p className="mx-auto mt-5 max-w-3xl text-center text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-black">
+        <p className="mx-auto mt-5 max-w-3xl text-center text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-ink">
           {content.description}
         </p>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {content.items.map((service) => (
             <a
-              className="bg-surface group flex min-h-52 flex-col items-center rounded-[10px] p-8 text-center transition-shadow hover:shadow-xl lg:flex-row lg:items-start lg:text-left"
+              className="bg-surface group flex min-h-52 flex-col items-center border border-rule p-8 text-center lg:flex-row lg:items-start lg:text-left"
               href={service.href}
               key={service.title}
             >
@@ -39,10 +38,10 @@ export function HomeHospitalityServices({
                 width={64}
               />
               <div>
-                <h3 className="font-display text-brand mt-5 text-[1.3125rem] leading-[1.2] font-normal group-hover:underline lg:mt-0">
+                <h3 className="font-display mt-5 text-[1.3125rem] leading-[1.2] font-normal text-ink group-hover:underline lg:mt-0">
                   {service.title}
                 </h3>
-                <p className="mt-4 text-[0.90625rem] leading-[1.65] text-black">
+                <p className="mt-4 text-[0.90625rem] leading-[1.65] text-ink">
                   {service.description}
                 </p>
               </div>
@@ -50,12 +49,9 @@ export function HomeHospitalityServices({
           ))}
         </div>
         <div className="mt-8 text-center">
-          <Link
-            className={primaryLinkClassName}
-            href="/hospitality-services/"
-          >
+          <ActionLink href="/hospitality-services/">
             {content.viewMore}
-          </Link>
+          </ActionLink>
         </div>
       </div>
     </section>
