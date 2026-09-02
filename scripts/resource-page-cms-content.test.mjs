@@ -199,11 +199,12 @@ test("revalidates exact Resource consumers only when published", () => {
   const paths = getResourcePageRevalidationPaths(
     page({ _status: "published", pageKey: "faqs" }),
   );
-  assert.deepEqual(paths.sort(), ["/en/faqs", "/ja/faqs", "/sitemap.xml"]);
+  assert.deepEqual(paths.sort(), ["/en/faqs", "/ja/faqs"]);
 
   const allPaths = getAllResourcePageRevalidationPaths();
   assert.ok(allPaths.includes("/en/our-gallery"));
   assert.ok(allPaths.includes("/ja/testimonials"));
+  assert.ok(!allPaths.some((path) => path.includes("sitemap.xml")));
   assert.equal(new Set(allPaths).size, allPaths.length);
 });
 

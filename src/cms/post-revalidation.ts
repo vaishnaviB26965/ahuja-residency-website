@@ -35,7 +35,6 @@ export function getPostRevalidationPaths(
     }
   }
 
-  paths.add("/sitemap.xml");
   return [...paths];
 }
 
@@ -49,6 +48,5 @@ export function getAllPostRevalidationPaths() {
       paths.add(`/${locale}/blogs/page/${page}`);
     }
   }
-  paths.add("/sitemap.xml");
   return [...paths];
 }

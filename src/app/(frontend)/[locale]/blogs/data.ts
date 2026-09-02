@@ -1,4 +1,3 @@
-import type { PublicPost } from "@/cms/post-data";
 import {
   queryDraftPost,
   queryPublishedPost,
@@ -10,9 +9,6 @@ import {
   readPublicPostSlugs,
 } from "@/i18n/public-post-routes";
 import { BLOG_POSTS_PER_PAGE } from "./pagination";
-
-export type BlogArticle = PublicPost;
-export type BlogListingPost = PublicPost;
 
 export const BLOG_PAGE_COUNT = 6;
 

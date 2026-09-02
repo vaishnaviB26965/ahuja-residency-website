@@ -12,8 +12,6 @@ import { usesHostedMediaStorage } from "./media-storage-policy.ts";
 
 export const userRoles = ["administrator", "editor"] as const;
 
-export type UserRole = (typeof userRoles)[number];
-
 type UserWithRole = {
   id?: number | string;
   role?: unknown;

@@ -23,7 +23,7 @@ export function getResourcePageRevalidationPaths(
 
   const keys = new Set<ResourcePageKey>([document.pageKey]);
   if (previousDocument?.pageKey) keys.add(previousDocument.pageKey);
-  const paths = new Set<string>(["/sitemap.xml"]);
+  const paths = new Set<string>();
 
   for (const key of keys) {
     const path = getResourcePagePath(key).replace(/\/$/, "");
@@ -34,7 +34,7 @@ export function getResourcePageRevalidationPaths(
 }
 
 export function getAllResourcePageRevalidationPaths() {
-  const paths = new Set<string>(["/sitemap.xml"]);
+  const paths = new Set<string>();
 
   for (const pageKey of resourcePageKeys) {
     const path = getResourcePagePath(pageKey).replace(/\/$/, "");

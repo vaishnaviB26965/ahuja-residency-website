@@ -23,10 +23,9 @@ export function getWebStoryRevalidationPaths(
     ...(previousDocument?.slug && previousDocument.slug !== document.slug
       ? [`/web-stories/${previousDocument.slug}/`]
       : []),
-    "/sitemap.xml",
   ];
 }
 
 export function getAllWebStoryRevalidationPaths() {
-  return ["/web-stories/", "/sitemap.xml"];
+  return ["/web-stories/"];
 }

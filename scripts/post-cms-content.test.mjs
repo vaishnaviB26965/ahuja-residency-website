@@ -177,8 +177,7 @@ test("revalidates both locales and every Post consumer on publication", () => {
   assert.ok(paths.includes("/ja/blogs/news"));
   assert.ok(paths.includes("/en/blogs/page/6"));
   assert.ok(paths.includes("/ja"));
-  assert.ok(paths.includes("/sitemap.xml"));
-  assert.ok(!paths.includes("/en/sitemap.xml"));
+  assert.ok(!paths.some((path) => path.includes("sitemap.xml")));
   assert.equal(new Set(paths).size, paths.length);
   assert.deepEqual(POST_DETAIL_REVALIDATION_PATTERNS, [
     "/(frontend)/[locale]/blogs/[slug]",
@@ -190,7 +189,7 @@ test("refreshes every Post consumer when shared Post media changes", () => {
 
   assert.ok(paths.includes("/en/blogs"));
   assert.ok(paths.includes("/ja/blogs/page/6"));
-  assert.ok(paths.includes("/sitemap.xml"));
+  assert.ok(!paths.some((path) => path.includes("sitemap.xml")));
   assert.equal(new Set(paths).size, paths.length);
 });
 

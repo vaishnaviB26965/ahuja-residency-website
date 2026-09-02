@@ -368,20 +368,16 @@ test("keeps Web Story URL identity immutable", () => {
   );
 });
 
-test("revalidates archive, detail, and sitemap only across publication", () => {
+test("revalidates archive and detail only across publication", () => {
   assert.deepEqual(getWebStoryRevalidationPaths(story()), []);
   assert.deepEqual(
     getWebStoryRevalidationPaths(story({ _status: "published" })),
     [
       "/web-stories/",
       "/web-stories/example-story/",
-      "/sitemap.xml",
     ],
   );
-  assert.deepEqual(getAllWebStoryRevalidationPaths(), [
-    "/web-stories/",
-    "/sitemap.xml",
-  ]);
+  assert.deepEqual(getAllWebStoryRevalidationPaths(), ["/web-stories/"]);
   assert.equal(
     WEB_STORY_DETAIL_REVALIDATION_PATTERN,
     "/(web-stories)/web-stories/[slug]",
