@@ -67,6 +67,7 @@
     "copyright": "All Rights Reserved © Copyright 2026 Ahuja Residency Pvt Ltd"
   },
   "propertyTemplate": {
+    "breadcrumb": "Breadcrumb",
     "gallery": "{propertyName} image gallery",
     "imageNumber": "Image",
     "heroImageAlt": "{propertyName} property image {index} of {total}",
@@ -77,8 +78,13 @@
     "openImage": "Enlarge {description}",
     "enlargedImage": "Enlarged property image",
     "closeImage": "Close enlarged image",
+    "photoCount": "{count, plural, one {# photo} other {# photos}}",
     "googleReviewsLink": "Read Google reviews for {propertyName} (opens in a new tab)",
     "googleReviewsAlt": "Google Reviews",
+    "overview": "Overview",
+    "onThisPage": "On this page",
+    "hotel": "Hotel",
+    "serviceApartment": "Serviced apartment",
     "roomType": "Room Type",
     "moreDetails": "More Details About Property",
     "locationMap": "Location Map",

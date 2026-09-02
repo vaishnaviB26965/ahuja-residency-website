@@ -53,8 +53,15 @@ selection are homepage-only editorial content in the paired redesign files; the
 standalone Testimonials and FAQ routes remain CMS-owned. The single redesign
 `Explore properties` carousel and its `View all stays` destination reuse the existing
 all-property search ordering, so every published Hotel and Service Apartment appears
-without a second hardcoded inventory. Other page families retain their current
-composition until reviewed. The extracted system, responsive
+without a second hardcoded inventory. Property details own the next shared
+composition: every Hotel and Service Apartment uses the same CMS-driven
+`?design=new` template, while galleries, room types, maps, surroundings, floor plans,
+testimonials, and FAQs render only when that property's published record contains
+them. The redesign reuses each property's current summary, amenities, media,
+booking-provider handoff or enquiry state, and related-property relationships; it
+does not synthesize missing records or property-specific fallback content. Other page
+families retain their current composition until reviewed. The extracted system,
+responsive
 limitations, implemented boundary, and deferred work are recorded in
 [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
 
@@ -75,7 +82,11 @@ Unsupported date, guest, live-availability, price, and monthly-rate controls rem
 excluded until each has an approved booking or enquiry function. Mockup-only shell
 actions such as WhatsApp, Manage Booking, and a universal Book a Stay control are
 also omitted until the product owner maps each one to a verified local function or
-chooses to omit it. The temporary review surface and both variants must be
+chooses to omit it. Property redesign sections follow the same rule: preliminary
+prices, aggregate ratings, policies, room inventory claims, and addresses do not
+render without a verified current source. Missing data does not block supported
+styling or composition; the affected section is omitted and the product/design
+follow-up remains tracked in `ROADMAP.md`. The temporary review surface and both variants must be
 consolidated before launch as tracked in
 [`ROADMAP.md`](ROADMAP.md).
 

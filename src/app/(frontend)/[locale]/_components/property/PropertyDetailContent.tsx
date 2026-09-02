@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { isGoogleMapsEmbedUrl } from "@/cms/google-maps-url";
+import type { SiteDesign } from "@/design-review";
 import type {
   PropertyContent,
   PropertyDetailBlock,
@@ -9,67 +10,75 @@ import { PropertyImageGrid } from "./PropertyImageGallery";
 import { PropertyTestimonials } from "./PropertyTestimonials";
 
 export async function PropertyDetailContent({
+  design = "current",
   property,
 }: {
+  design?: SiteDesign;
   property: PropertyContent;
 }) {
   const t = await getTranslations("propertyTemplate");
-  const [primaryFeatureGroup, ...remainingFeatureGroups] =
-    property.featureGroups;
+  const featureSections = property.featureGroups.map((group, groupIndex) => (
+    <FeatureGroup group={group} index={groupIndex} key={group.title} />
+  ));
+  const roomSection = property.roomTypes.length > 0 ? (
+    <PropertySection id="room-types" title={t("roomType")}>
+      <div className="space-y-14">
+        {property.roomTypes.map((room, roomIndex) => (
+          <article key={`${room.name}-${roomIndex}`}>
+            <h3 className="font-display text-brand text-[1.7rem] font-normal">
+              {room.name}
+            </h3>
+            {room.description ? (
+              <p className="text-muted mt-4 text-base font-semibold">
+                {room.description}
+              </p>
+            ) : null}
+            {room.features.length > 0 ? (
+              <ul className="text-muted mt-5 list-disc space-y-2 pl-8 font-semibold">
+                {room.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            ) : null}
+            {room.images.length > 0 ? (
+              <PropertyImageGrid
+                fallbackAlts={room.images.map((_, imageIndex) =>
+                  t("contentImageAlt", {
+                    index: imageIndex + 1,
+                    title: `${property.name} ${room.name}`,
+                  }),
+                )}
+                images={room.images}
+                title={`${property.name} ${room.name}`}
+              />
+            ) : null}
+          </article>
+        ))}
+      </div>
+    </PropertySection>
+  ) : null;
+  const detailSection = property.detailBlocks.length > 0 ? (
+    <PropertySection id="property-details" title={t("moreDetails")}>
+      <PropertyDetails blocks={property.detailBlocks} />
+    </PropertySection>
+  ) : null;
 
   return (
     <div>
-      {primaryFeatureGroup ? (
-        <FeatureGroup group={primaryFeatureGroup} index={0} />
-      ) : null}
-
-      {property.roomTypes.length > 0 ? (
-        <PropertySection id="room-types" title={t("roomType")}>
-          <div className="space-y-14">
-            {property.roomTypes.map((room, roomIndex) => (
-              <article key={`${room.name}-${roomIndex}`}>
-                <h3 className="font-display text-brand text-[1.7rem] font-normal">
-                  {room.name}
-                </h3>
-                {room.description ? (
-                  <p className="text-muted mt-4 text-base font-semibold">
-                    {room.description}
-                  </p>
-                ) : null}
-                {room.features.length > 0 ? (
-                  <ul className="text-muted mt-5 list-disc space-y-2 pl-8 font-semibold">
-                    {room.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                ) : null}
-                {room.images.length > 0 ? (
-                  <PropertyImageGrid
-                    fallbackAlts={room.images.map((_, imageIndex) =>
-                      t("contentImageAlt", {
-                        index: imageIndex + 1,
-                        title: `${property.name} ${room.name}`,
-                      }),
-                    )}
-                    images={room.images}
-                    title={`${property.name} ${room.name}`}
-                  />
-                ) : null}
-              </article>
-            ))}
-          </div>
-        </PropertySection>
-      ) : null}
-
-      {remainingFeatureGroups.map((group, groupIndex) => (
-        <FeatureGroup group={group} index={groupIndex + 1} key={group.title} />
-      ))}
-
-      {property.detailBlocks.length > 0 ? (
-        <PropertySection id="property-details" title={t("moreDetails")}>
-          <PropertyDetails blocks={property.detailBlocks} />
-        </PropertySection>
-      ) : null}
+      {design === "new" ? (
+        <>
+          {detailSection}
+          {roomSection}
+          {featureSections}
+        </>
+      ) : (
+        <>
+          {featureSections[0]}
+          {roomSection}
+          {featureSections.slice(1)}
+          {detailSection}
+        </>
+      )}
 
       {property.mapEmbedUrl ? (
         <PropertySection id="location-map" title={t("locationMap")}>

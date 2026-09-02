@@ -18,6 +18,16 @@ export function PropertyGallery({
   return <PropertyImageCollection images={images} layout="carousel" title={title} />;
 }
 
+export function PropertyGalleryNew({
+  images,
+  title,
+}: {
+  images: PropertyImage[];
+  title: string;
+}) {
+  return <PropertyImageCollection images={images} layout="mosaic" title={title} />;
+}
+
 export function PropertyImageGrid({
   fallbackAlts,
   images,
@@ -45,7 +55,7 @@ function PropertyImageCollection({
 }: {
   fallbackAlts?: string[];
   images: PropertyImage[];
-  layout: "carousel" | "grid";
+  layout: "carousel" | "grid" | "mosaic";
   title: string;
 }) {
   const t = useTranslations("propertyTemplate");
@@ -68,7 +78,9 @@ function PropertyImageCollection({
             images.length > 1 ? [(activeSlide + 1) % images.length] : []
           ),
         ]
-      : images.map((_, index) => index);
+      : layout === "mosaic"
+        ? images.slice(0, 3).map((_, index) => index)
+        : images.map((_, index) => index);
   const selectedImage =
     selectedImageIndex === undefined
       ? undefined
@@ -95,9 +107,9 @@ function PropertyImageCollection({
     <>
       <section
         aria-label={
-          layout === "carousel"
-            ? t("secondaryGallery", { propertyName: title })
-            : t("roomGallery", { roomName: title })
+          layout === "grid"
+            ? t("roomGallery", { roomName: title })
+            : t("secondaryGallery", { propertyName: title })
         }
         className={layout === "grid" ? "mt-7" : "relative"}
       >
@@ -105,7 +117,9 @@ function PropertyImageCollection({
           className={
             layout === "carousel"
               ? "grid gap-3 nav:grid-cols-2"
-              : "grid grid-cols-2 gap-3 sm:grid-cols-3"
+              : layout === "mosaic"
+                ? "property-gallery-new-grid"
+                : "grid grid-cols-2 gap-3 sm:grid-cols-3"
           }
         >
           {visibleIndices.map((imageIndex, visibleIndex) => {
@@ -117,7 +131,7 @@ function PropertyImageCollection({
             return (
               <button
                 aria-label={t("openImage", { description: image.alt })}
-                className={`group relative aspect-[4/3] cursor-zoom-in overflow-hidden bg-[#e7e9e5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${layout === "carousel" && visibleIndex === 1 ? "hidden nav:block" : ""}`}
+                className={`group relative cursor-zoom-in overflow-hidden bg-[#e7e9e5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${layout === "mosaic" ? `property-gallery-new-image property-gallery-new-image-${visibleIndex + 1} ${visibleIndices.length === 2 && visibleIndex === 1 ? "property-gallery-new-image-tall" : ""}` : "aspect-[4/3]"} ${layout === "carousel" && visibleIndex === 1 ? "hidden nav:block" : ""}`}
                 key={`${image.url}-${imageIndex}`}
                 onClick={() => openImage(imageIndex)}
                 type="button"
@@ -127,17 +141,28 @@ function PropertyImageCollection({
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
                   fill
                   loading={
-                    layout === "carousel" && visibleIndex === 0
+                    (layout === "carousel" || layout === "mosaic") &&
+                    visibleIndex === 0
                       ? "eager"
                       : "lazy"
                   }
                   sizes={
                     layout === "carousel"
                       ? "(min-width: 960px) 47vw, calc(100vw - 40px)"
+                      : layout === "mosaic"
+                        ? visibleIndex === 0
+                          ? "(min-width: 960px) 62vw, calc(100vw - 40px)"
+                          : "(min-width: 960px) 31vw, calc(100vw - 40px)"
                       : "(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 45vw"
                   }
                   src={image.url}
                 />
+                {layout === "mosaic" &&
+                visibleIndex === visibleIndices.length - 1 ? (
+                  <span className="property-gallery-new-count">
+                    {t("photoCount", { count: images.length })}
+                  </span>
+                ) : null}
               </button>
             );
           })}

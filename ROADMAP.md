@@ -131,6 +131,22 @@ content ownership, and booking-provider cooperation are confirmed.
   preliminary HTML's unverified sector, description, price, or rating placeholders.
   Exit with no placeholder records, prices, ratings, unsupported actions, or
   migration-only image fallbacks.
+- [ ] Resolve the Property redesign's content and product gaps without blocking its
+  supported visual migration. The shared `?design=new` template may render only
+  fields and actions already owned by the published Property record or current
+  booking/enquiry contract. Do not add nightly or monthly prices merely because they
+  appear in `AR preliminary designs/property.dc.html`; the product owner confirmed on
+  2026-09-02 that prices remain absent unless the current product behavior and an
+  authoritative source change. Room sections remain conditional because only 12 of
+  41 published Properties currently have room records. All 41 published records have
+  an address field in the schema but none has an approved address value; product and
+  content owners must decide whether to populate structured street addresses.
+  Separately confirm whether property policies, aggregate guest ratings, sourced
+  reviews, and any mobile booking or monthly-rate action should be omitted, populated,
+  or implemented. Existing hotel booking-provider handoffs and the serviced-apartment
+  enquiry/phone state remain unchanged while these decisions are open. Exit when every
+  proposed section and action has a verified owner and source or is explicitly omitted,
+  with no `TO VERIFY` text, invented facts, placeholder prices, or dead controls.
 
 **Exit when**
 

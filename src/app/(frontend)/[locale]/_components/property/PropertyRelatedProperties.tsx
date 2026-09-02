@@ -1,12 +1,18 @@
 import { getTranslations } from "next-intl/server";
 
 import type { RelatedPropertyListing } from "@/cms/property-listing-data";
+import {
+  addDesignReviewToHref,
+  type SiteDesign,
+} from "@/design-review";
 import { PropertyListingCard } from "../PropertyListings";
 import { PropertySection } from "./PropertyDetailContent";
 
 export async function PropertyRelatedProperties({
+  design,
   listings,
 }: {
+  design?: SiteDesign;
   listings: readonly RelatedPropertyListing[];
 }) {
   if (listings.length === 0) {
@@ -26,7 +32,14 @@ export async function PropertyRelatedProperties({
             <PropertyListingCard
               eager={false}
               headingLevel="h3"
-              href={`/${directory}/${listing.slug}/`}
+              href={
+                design
+                  ? addDesignReviewToHref(
+                      `/${directory}/${listing.slug}/`,
+                      design,
+                    )
+                  : `/${directory}/${listing.slug}/`
+              }
               key={`${listing.propertyType}:${listing.slug}`}
               listing={listing}
               sizes="(min-width: 80rem) 28vw, (min-width: 40rem) 42vw, calc(100vw - 40px)"

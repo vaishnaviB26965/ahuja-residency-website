@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import type { SiteDesign } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import {
@@ -25,6 +26,7 @@ import {
 import { PropertyHero } from "./property/PropertyHero";
 import { PropertyGallery } from "./property/PropertyImageGallery";
 import { PropertyRelatedProperties } from "./property/PropertyRelatedProperties";
+import { PropertyPageNew } from "./property/PropertyPageNew";
 import { StructuredData } from "./StructuredData";
 
 function getPropertyStructuredData({
@@ -147,10 +149,12 @@ export async function getPropertyMetadata(
 }
 
 export async function PropertyPage({
+  design,
   locale,
   slug,
   propertyType,
 }: {
+  design: SiteDesign;
   locale: Locale;
   slug: string;
   propertyType: PropertyType;
@@ -172,6 +176,7 @@ export async function PropertyPage({
   const categoryLabel = navigationT(
     property.propertyType === "hotel" ? "hotels" : "apartments",
   );
+  const usesNewDesign = design === "new";
 
   return (
     <NextIntlClientProvider
@@ -188,74 +193,102 @@ export async function PropertyPage({
           property,
         })}
       />
-      <main id="main-content">
-        <PropertyHero
-          images={property.heroImages}
-          key={property.slug}
-          title={property.name}
+      {usesNewDesign ? (
+        <PropertyPageNew
+          booking={booking}
+          categoryLabel={categoryLabel}
+          homeLabel={navigationT("home")}
+          labels={{
+            breadcrumb: t("breadcrumb"),
+            faqs: t("faqs"),
+            floorPlans: t("floorPlans"),
+            googleReviews: t("googleReviewsAlt"),
+            googleReviewsLink: t("googleReviewsLink", {
+              propertyName: property.name,
+            }),
+            hotel: t("hotel"),
+            location: property.mapEmbedUrl
+              ? t("locationMap")
+              : t("surroundings"),
+            onThisPage: t("onThisPage"),
+            overview: t("overview"),
+            roomTypes: t("roomType"),
+            serviceApartment: t("serviceApartment"),
+            testimonials: t("testimonials"),
+          }}
+          property={property}
+          relatedListings={relatedListings}
         />
+      ) : (
+        <main id="main-content">
+          <PropertyHero
+            images={property.heroImages}
+            key={property.slug}
+            title={property.name}
+          />
 
-        <div className="bg-page px-5 py-10 sm:px-10">
-          <div className="mx-auto max-w-[1360px]">
-            {property.galleryImages.length > 0 ? (
-              <div className="mb-10 overflow-hidden">
-                <PropertyGallery
-                  images={property.galleryImages}
-                  title={property.name}
-                />
-              </div>
-            ) : null}
-
-            <div className="flex min-h-[60px] flex-col items-start justify-between gap-5 sm:flex-row sm:items-center sm:gap-8">
-              <h1 className="font-display text-brand max-w-5xl text-3xl leading-[1.1] font-bold sm:text-[2.5rem]">
-                {property.name}
-              </h1>
-              {property.googleReviewsUrl ? (
-                <a
-                  aria-label={t("googleReviewsLink", {
-                    propertyName: property.name,
-                  })}
-                  className="block shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-                  href={property.googleReviewsUrl}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <Image
-                    alt={t("googleReviewsAlt")}
-                    className="h-auto w-[120px]"
-                    height={514}
-                    src="https://ahujaresidences.com/wp-content/uploads/2025/04/google-ratings-icon.webp"
-                    width={1030}
+          <div className="bg-page px-5 py-10 sm:px-10">
+            <div className="mx-auto max-w-[1360px]">
+              {property.galleryImages.length > 0 ? (
+                <div className="mb-10 overflow-hidden">
+                  <PropertyGallery
+                    images={property.galleryImages}
+                    title={property.name}
                   />
-                </a>
+                </div>
               ) : null}
-            </div>
 
-            <div className="mt-10 grid gap-12 xl:grid-cols-[minmax(0,2.1fr)_360px] xl:items-start xl:gap-10 xl:pr-10">
-              <div>
-                <PropertyDetailContent property={property} />
-                {supplementaryAlongsideAction ? (
-                  <PropertySupplementaryContent property={property} />
+              <div className="flex min-h-[60px] flex-col items-start justify-between gap-5 sm:flex-row sm:items-center sm:gap-8">
+                <h1 className="font-display text-brand max-w-5xl text-3xl leading-[1.1] font-bold sm:text-[2.5rem]">
+                  {property.name}
+                </h1>
+                {property.googleReviewsUrl ? (
+                  <a
+                    aria-label={t("googleReviewsLink", {
+                      propertyName: property.name,
+                    })}
+                    className="block shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                    href={property.googleReviewsUrl}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    <Image
+                      alt={t("googleReviewsAlt")}
+                      className="h-auto w-[120px]"
+                      height={514}
+                      src="https://ahujaresidences.com/wp-content/uploads/2025/04/google-ratings-icon.webp"
+                      width={1030}
+                    />
+                  </a>
                 ) : null}
               </div>
-              <PropertyActionCard
-                booking={booking}
-                propertyName={property.name}
-                propertyType={property.propertyType}
-              />
+
+              <div className="mt-10 grid gap-12 xl:grid-cols-[minmax(0,2.1fr)_360px] xl:items-start xl:gap-10 xl:pr-10">
+                <div>
+                  <PropertyDetailContent property={property} />
+                  {supplementaryAlongsideAction ? (
+                    <PropertySupplementaryContent property={property} />
+                  ) : null}
+                </div>
+                <PropertyActionCard
+                  booking={booking}
+                  propertyName={property.name}
+                  propertyType={property.propertyType}
+                />
+              </div>
+              {!supplementaryAlongsideAction ? (
+                <PropertyRelatedProperties listings={relatedListings} />
+              ) : null}
+              {!supplementaryAlongsideAction ? (
+                <PropertySupplementaryContent property={property} />
+              ) : null}
+              {supplementaryAlongsideAction ? (
+                <PropertyRelatedProperties listings={relatedListings} />
+              ) : null}
             </div>
-            {!supplementaryAlongsideAction ? (
-              <PropertyRelatedProperties listings={relatedListings} />
-            ) : null}
-            {!supplementaryAlongsideAction ? (
-              <PropertySupplementaryContent property={property} />
-            ) : null}
-            {supplementaryAlongsideAction ? (
-              <PropertyRelatedProperties listings={relatedListings} />
-            ) : null}
           </div>
-        </div>
-      </main>
+        </main>
+      )}
     </NextIntlClientProvider>
   );
 }

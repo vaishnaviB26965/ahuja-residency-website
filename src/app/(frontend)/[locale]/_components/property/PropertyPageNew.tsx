@@ -1,0 +1,166 @@
+import type { RelatedPropertyListing } from "@/cms/property-listing-data";
+import { addDesignReviewToHref } from "@/design-review";
+import { Link } from "@/i18n/navigation";
+import type { BookingConfig } from "../../_data/booking";
+import type {
+  PropertyContent,
+  PropertyImage,
+} from "../../_data/propertyContent";
+import { PropertyActionCard } from "./PropertyActionCard";
+import {
+  PropertyDetailContent,
+  PropertySupplementaryContent,
+} from "./PropertyDetailContent";
+import { PropertyGalleryNew } from "./PropertyImageGallery";
+import { PropertyRelatedProperties } from "./PropertyRelatedProperties";
+
+type PropertyNewLabels = {
+  breadcrumb: string;
+  faqs: string;
+  floorPlans: string;
+  googleReviews: string;
+  googleReviewsLink: string;
+  hotel: string;
+  location: string;
+  onThisPage: string;
+  overview: string;
+  roomTypes: string;
+  serviceApartment: string;
+  testimonials: string;
+};
+
+export function PropertyPageNew({
+  booking,
+  categoryLabel,
+  homeLabel,
+  labels,
+  property,
+  relatedListings,
+}: {
+  booking: BookingConfig | null;
+  categoryLabel: string;
+  homeLabel: string;
+  labels: PropertyNewLabels;
+  property: PropertyContent;
+  relatedListings: readonly RelatedPropertyListing[];
+}) {
+  const categoryPath =
+    property.propertyType === "hotel" ? "/hotels/" : "/service-apartments/";
+  const galleryImages = getPropertyGalleryImages(property);
+  const locationId = property.mapEmbedUrl ? "location-map" : "surroundings";
+  const sectionLinks = [
+    { href: "#overview", label: labels.overview, visible: true },
+    {
+      href: "#room-types",
+      label: labels.roomTypes,
+      visible: property.roomTypes.length > 0,
+    },
+    {
+      href: "#amenities-1",
+      label: property.featureGroups[0]?.title ?? "",
+      visible: property.featureGroups.length > 0,
+    },
+    {
+      href: `#${locationId}`,
+      label: labels.location,
+      visible: Boolean(property.mapEmbedUrl || property.surroundings.length),
+    },
+    {
+      href: "#floor-plans",
+      label: labels.floorPlans,
+      visible: property.floorPlans.length > 0,
+    },
+    {
+      href: "#property-faqs",
+      label: labels.faqs,
+      visible: property.faqs.length > 0,
+    },
+    {
+      href: "#property-testimonials",
+      label: labels.testimonials,
+      visible: property.testimonials.length > 0,
+    },
+  ].filter(({ visible }) => visible);
+
+  return (
+    <main className="property-design-new" id="main-content">
+      <nav aria-label={labels.breadcrumb} className="property-new-breadcrumb">
+        <Link href={addDesignReviewToHref("/", "new")}>{homeLabel}</Link>
+        <span aria-hidden="true">/</span>
+        <Link href={addDesignReviewToHref(categoryPath, "new")}>
+          {categoryLabel}
+        </Link>
+        <span aria-hidden="true">/</span>
+        <span>{property.city}</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{property.name}</span>
+      </nav>
+
+      <div className="property-new-gallery">
+        <PropertyGalleryNew images={galleryImages} title={property.name} />
+      </div>
+
+      <div className="property-new-main">
+        <header className="property-new-heading">
+          <p className="property-new-eyebrow">
+            {property.propertyType === "hotel"
+              ? labels.hotel
+              : labels.serviceApartment}
+          </p>
+          <h1>{property.name}</h1>
+          <p className="property-new-city">{property.city}</p>
+          {property.googleReviewsUrl ? (
+            <a
+              aria-label={labels.googleReviewsLink}
+              className="property-new-review-link"
+              href={property.googleReviewsUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              {labels.googleReviews}
+            </a>
+          ) : null}
+        </header>
+
+        <nav aria-label={labels.onThisPage} className="property-new-section-nav">
+          {sectionLinks.map(({ href, label }) => (
+            <a href={href} key={href}>
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="property-new-action">
+          <PropertyActionCard
+            booking={booking}
+            propertyName={property.name}
+            propertyType={property.propertyType}
+          />
+        </div>
+
+        <div className="property-new-content">
+          <section aria-labelledby="overview-title" id="overview">
+            <h2 id="overview-title">{labels.overview}</h2>
+            <p>{property.summary}</p>
+          </section>
+          <PropertyDetailContent design="new" property={property} />
+          <PropertySupplementaryContent property={property} />
+        </div>
+      </div>
+
+      <div className="property-new-related">
+        <PropertyRelatedProperties design="new" listings={relatedListings} />
+      </div>
+    </main>
+  );
+}
+
+function getPropertyGalleryImages(property: PropertyContent): PropertyImage[] {
+  const seenUrls = new Set<string>();
+
+  return [...property.heroImages, ...property.galleryImages].filter((image) => {
+    if (seenUrls.has(image.url)) return false;
+    seenUrls.add(image.url);
+    return true;
+  });
+}

@@ -67,6 +67,7 @@
     "copyright": "© 2026 Ahuja Residency Pvt Ltd. 無断転載を禁じます。"
   },
   "propertyTemplate": {
+    "breadcrumb": "パンくずリスト",
     "gallery": "{propertyName}の画像ギャラリー",
     "imageNumber": "画像",
     "heroImageAlt": "{propertyName}の施設画像 {index}/{total}",
@@ -77,8 +78,13 @@
     "openImage": "{description}を拡大表示",
     "enlargedImage": "拡大した施設画像",
     "closeImage": "拡大画像を閉じる",
+    "photoCount": "{count, plural, one {写真#枚} other {写真#枚}}",
     "googleReviewsLink": "{propertyName}のGoogleレビューを読む（新しいタブで開きます）",
     "googleReviewsAlt": "Googleレビュー",
+    "overview": "概要",
+    "onThisPage": "このページの内容",
+    "hotel": "ホテル",
+    "serviceApartment": "サービスアパートメント",
     "roomType": "客室タイプ",
     "moreDetails": "施設の詳細",
     "locationMap": "周辺地図",

@@ -190,6 +190,36 @@ direction.
   existing unfiltered search route. No preliminary placeholder sector, description,
   price, or rating was introduced.
 
+## Property-template readiness audit — 2026-09-02
+
+- The deployed published Property API returned 41 records: 16 Hotels and 25 Service
+  Apartments. Every record had its core identity, summary, hero media, amenities, and
+  booking or enquiry mode. Optional content was uneven: 17 had gallery media, 12 had
+  room records, 16 had maps, 38 had nearby groups, 14 had testimonials, and 11 had
+  FAQs. No published record had a structured address or coordinates value.
+- The shared property redesign therefore uses one conditional composition rather than
+  a property-specific page. It combines only each record's approved hero and gallery
+  media for the preliminary mosaic, retains the current hotel booking-provider or
+  serviced-apartment enquiry state, and omits absent optional sections.
+- `property.dc.html` additionally proposes prices, availability language, aggregate
+  ratings, room size/count/capacity facts, policies, a WhatsApp action, a monthly-rate
+  action, and fixed nearby categories. Those values and actions do not have complete
+  current sources or local functions. The product owner confirmed that prices should
+  not be introduced when they are absent from the current setup and that rooms need
+  not render where the current Property has no room records. Structured addresses and
+  the remaining unsupported sections are explicit product/design follow-ups in
+  `ROADMAP.md`; they do not block supported styling and composition.
+- Local review covered AIR as a content-rich Hotel and Belgravia Central Park II as
+  a sparse, enquiry-only Service Apartment. At 1280 by 720 and 390 by 844 pixels,
+  both new variants stayed within the viewport, retained their verified action state,
+  and emitted no price copy. Belgravia omitted the absent room section; AIR retained
+  its room, map, FAQ, testimonial, and related-property content. The explicit current
+  Belgravia URL still rendered the unchanged hero template. The Japanese AIR variant
+  resolved Shippori Mincho in the display stack, localized the conditional navigation
+  and photo count, and stayed within the 390-pixel viewport.
+- Lint, strict TypeScript, all 173 Node tests, the locale and route audits, and
+  `git diff --check` passed on Node 24 after the Property slice.
+
 ## Deferred intentionally
 
 - The preliminary mobile layouts, exact fixed heights, and clipped desktop widths are
