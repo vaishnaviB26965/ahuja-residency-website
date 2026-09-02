@@ -63,34 +63,64 @@ content ownership, and booking-provider cooperation are confirmed.
   approved. The implementation and review evidence are recorded in
   [`research/preliminary-design-typography-2026-09-01.md`](research/preliminary-design-typography-2026-09-01.md).
 - Keep the preliminary design-system migration scoped and component-led. The first
-  component slice centralizes solid links, form buttons, and linked-card labels;
-  applies the proposed warm-neutral, navy, blue, rust, and rule palette only to the
-  homepage; and replaces its rounded, shadowed card surfaces with square thin-rule
-  treatments. It does not adopt the HTML files' broken mobile widths, fixed heights,
-  clipped desktop sections, or unfinished information architecture. Review the
-  homepage at mobile, tablet, and desktop sizes before extending these tokens or
-  components to the shared shell or another page family. Evidence and the deferred
-  boundary are recorded in
+  component slice centralizes solid links, form buttons, and linked-card labels. The
+  new homepage composition adds the supported supplied story, press, stay-type,
+  managed-housing, trust, dining, meetings, and FAQ sections. Property cards and
+  shared media remain CMS-driven; the supplied four-review presentation, approved
+  statistics, and exact homepage FAQ subset are paired homepage editorial content,
+  while the standalone Testimonials and FAQ routes remain CMS-owned. It does not
+  adopt the HTML files' broken mobile widths, fixed heights, placeholder property
+  facts, unsupported prices, or invented booking actions. Review the homepage at
+  mobile, tablet, and desktop sizes before
+  extending these tokens or components to another page family. Evidence and the
+  deferred boundary are recorded in
   [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
 - [ ] Consolidate every temporary design-review flag before launch. While review is
   active, the plain URL remains the current guest experience and explicit
   `?design=current` and `?design=new` URLs may compare approved page-level
   compositions on the same path in Preview and Production without changing content
-  or booking behavior. Pages without an approved new composition must continue to
-  render the current page in both modes. Once a variant is approved, delete the
+  or booking behavior. Pages without an approved new body composition must continue
+  to render the current page content in both modes; the shared shell may still follow
+  the explicit mode so sitewide navigation and footer styling can be compared. Once
+  a variant is approved, delete the
   rejected composition, promote the approved composition to the normal page owner,
   remove the shared query resolver, comparison toolbar and review-only indexing
   header, and remove any flag-specific tests or documentation. Verify clean URLs at
   mobile, tablet and desktop sizes, confirm the discarded query values can no longer
   change rendered output, and prove the site has returned to its intended caching and
   rendering behavior.
-- [ ] Decide the homepage search behavior before restyling its fields. Compare the
-  current [`https://ahujaresidences.com/`](https://ahujaresidences.com/) location and
-  stay-length search with `AR preliminary designs/home.dc.html`, which proposes
-  destination, check-in, check-out, guest-count, availability, and monthly-rate
-  actions. Exit when every proposed control is either mapped to an approved current
-  booking or enquiry function, explicitly relabeled, or omitted; do not infer a new
-  booking workflow from the mockup.
+- [x] Keep the verified location and stay-length homepage search in the new
+  composition and carry its active design mode to results. This is the shared entry
+  point for both bookable and enquiry-only properties. The additional destination,
+  check-in, check-out, guest-count, availability, and monthly-rate controls proposed
+  by `AR preliminary designs/home.dc.html` remain omitted because there is no single
+  approved function or data source behind them.
+- [ ] Resolve every preliminary-design action that has no verified local function
+  before implementing it. The current unresolved shell set is WhatsApp, Manage
+  Booking, a universal Book a Stay action, the proposed mobile sticky booking bar,
+  and any legal or governance link not present in the local route inventory. For each
+  decision, compare the linked current Production page with the named preliminary
+  HTML page and record whether the action is mapped, relabeled, implemented, or
+  deliberately omitted. Exit with no dead, placeholder, or misleading action.
+- [ ] Complete the homepage content-readiness review before approval. Populate an
+  approved review dataset with published Properties and Venues so their real
+  new-design states can be checked. This includes AIR and Mayfield homepage images,
+  the explicitly selected Sunder Nagar Hotel and Shanti Niketan Service Apartment,
+  `air-cafe-breeze`, and `air-aura-meeting-room`. The complete isolated review
+  checkpoint now verifies those
+  relationships and the temporary local photo fallbacks have been removed. Before
+  approval, confirm the same records and media rights in the owner-approved deployment
+  dataset and confirm sources and usage approval for the four supplied review
+  excerpts. The product owner confirmed the static 500+ Properties, 2,500 Rooms, and
+  8 Cities figures for this redesign slice on 2026-09-02. Decide whether the omitted
+  mobile booking actions should map to a local function, be relabeled, or remain
+  absent. The redesign's single `Explore properties` carousel and `View all stays`
+  action are carried forward because the existing unfiltered property-search route
+  already owns the complete published Hotel and Service Apartment ordering. The
+  carousel reuses that source and each verified property link; it does not copy the
+  preliminary HTML's unverified sector, description, price, or rating placeholders.
+  Exit with no placeholder records, prices, ratings, unsupported actions, or
+  migration-only image fallbacks.
 
 **Exit when**
 
@@ -199,11 +229,13 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Replace the hardcoded `homeStatistics` data in `HomeStatistics.tsx` with
   authoritative computed property, room, city, and founding-year data. Keep only
   verified non-computable claims in Site Settings.
-- [ ] Keep homepage-only `stayFeatures` and provider-card presentation in paired
-  frontend content. Continue using published Property queries for hotel and apartment
-  cards, and replace duplicated homepage FAQ records with relationships to the
-  existing reusable FAQ collection. Do not create separate card or Service records
-  until the same business records have a second real consumer.
+- [x] Keep homepage-only `stayFeatures`, provider-card presentation, the exact
+  preliminary-design FAQ subset, approved statistics, and supplied review excerpts in
+  paired frontend content. The redesign's single all-property carousel reuses the
+  canonical unfiltered search results and route; the current composition retains its
+  curated Hotel and Service Apartment carousels. Do not create separate card, Service,
+  FAQ, or Testimonial records for this one composition until the same business content
+  has a second real consumer or a confirmed independent editorial workflow.
 - [x] Keep the unique About, Managed Housing, Partner With Us, Hospitality Services
   and Contact Us page bodies and SEO copy in their paired frontend sources. Their
   distinct layouts do not justify a generic CMS page builder. They may consume shared

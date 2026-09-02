@@ -8,8 +8,13 @@ import { DesignReviewToolbar } from "@/app/_components/DesignReviewToolbar";
 import { messagesByLocale } from "@/i18n/messages";
 import { metadataBase } from "@/i18n/page-metadata";
 
-const jost = Jost({ subsets: ["latin"], variable: "--font-site-sans" });
+const jost = Jost({
+  preload: false,
+  subsets: ["latin"],
+  variable: "--font-site-sans",
+});
 const marcellus = Marcellus({
+  preload: false,
   subsets: ["latin"],
   variable: "--font-site-display",
   weight: "400",

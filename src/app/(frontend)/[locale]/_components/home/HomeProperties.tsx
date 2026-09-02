@@ -1,11 +1,14 @@
 import type { HomeContent } from "@/content/home";
+import type { HomeRedesignContent } from "@/content/home-redesign";
 import {
   getPropertyCityLabel,
   type PropertyListing,
   type PropertyCityLabels,
 } from "@/content/property-listings";
+import { addDesignReviewToHref } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getPropertyListings } from "../../_data/propertyListings";
+import { getPropertySearchResults } from "../../_data/propertySearch";
 import {
   PropertyCarousel,
   type PropertyCard,
@@ -46,6 +49,7 @@ function selectPropertyCards(
   slugs: readonly string[],
   hrefBase: "/hotels" | "/service-apartments",
   cityLabels: CityLabels,
+  category?: string,
 ): readonly PropertyCard[] {
   return slugs.flatMap((slug) => {
     const listing = listings.find((candidate) => candidate.slug === slug);
@@ -55,25 +59,75 @@ function selectPropertyCards(
     }
 
     return [
-      {
-        city: getPropertyCityLabel(cityLabels, listing.city),
-        href: `${hrefBase}/${slug}/`,
-        image: listing.homepageImage ?? listing.image,
-        title: listing.accessibleName ?? listing.title,
-      },
+      createPropertyCard(
+        listing,
+        `${hrefBase}/${slug}/`,
+        cityLabels,
+        category,
+      ),
     ];
   });
+}
+
+function createPropertyCard(
+  listing: PropertyListing,
+  href: string,
+  cityLabels: CityLabels,
+  category?: string,
+): PropertyCard {
+  return {
+    ...(category ? { category } : {}),
+    city: getPropertyCityLabel(cityLabels, listing.city),
+    href,
+    image: listing.homepageImage ?? listing.image,
+    title: listing.accessibleName ?? listing.title,
+  };
 }
 
 export async function HomeProperties({
   content,
   locale,
   locationLabels,
+  redesign,
 }: {
   content: HomeContent["properties"];
   locale: Locale;
   locationLabels: CityLabels;
+  redesign?: HomeRedesignContent["properties"];
 }) {
+  if (redesign) {
+    const allProperties = await getPropertySearchResults({}, locale);
+    const allPropertyCards = allProperties.map((listing) =>
+      createPropertyCard(
+        listing,
+        addDesignReviewToHref(listing.href, "new"),
+        locationLabels,
+        listing.propertyType === "hotel"
+          ? redesign.hotelLabel
+          : redesign.apartmentLabel,
+      ),
+    );
+
+    return (
+      <PropertyCarousel
+        autoplay={false}
+        cards={allPropertyCards}
+        id="explore-properties-title"
+        nextLabel={redesign.next}
+        pauseLabel={content.pauseCarousel}
+        playLabel={content.playCarousel}
+        previousLabel={redesign.previous}
+        roleDescription={redesign.carouselLabel}
+        title={redesign.title}
+        viewAll={{
+          href: addDesignReviewToHref("/blogs/search-listing/", "new"),
+          label: redesign.viewAll,
+        }}
+        viewMoreLabel={redesign.viewProperty}
+      />
+    );
+  }
+
   const [localizedHotels, localizedApartments] = await Promise.all([
     getPropertyListings(locale, "hotel"),
     getPropertyListings(locale, "service-apartment"),

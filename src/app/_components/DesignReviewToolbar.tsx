@@ -2,6 +2,7 @@
 
 import NextLink from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import {
   resolveDesignReviewValues,
   siteDesigns,
@@ -29,6 +30,10 @@ export function DesignReviewToolbar({ locale }: { locale: Locale }) {
   const searchParams = useSearchParams();
   const review = resolveDesignReviewValues(searchParams.getAll("design"));
 
+  useEffect(() => {
+    document.documentElement.removeAttribute("data-initial-site-design");
+  }, [review.design, review.enabled]);
+
   if (!review.enabled) {
     return null;
   }
@@ -39,6 +44,7 @@ export function DesignReviewToolbar({ locale }: { locale: Locale }) {
     <aside
       aria-label={copy.label}
       className="fixed right-3 bottom-3 z-[100] flex items-center gap-1 border border-white/25 bg-[#12253c] p-1 text-white shadow-[0_12px_36px_rgba(8,17,30,0.28)] sm:right-5 sm:bottom-5"
+      data-site-design={review.design}
     >
       <span className="sr-only">{copy.label}</span>
       {siteDesigns.map((option) => {

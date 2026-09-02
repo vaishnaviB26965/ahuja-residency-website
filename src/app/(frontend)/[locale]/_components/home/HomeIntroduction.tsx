@@ -7,6 +7,7 @@ import {
 } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import { getPathname, Link } from "@/i18n/navigation";
+import type { SiteDesign } from "@/design-review";
 import {
   propertySearchLocationParam,
   propertySearchLocations,
@@ -21,16 +22,20 @@ function SearchSelect({
   children,
   label,
   name,
+  showLabel,
 }: {
   children: ReactNode;
   label: string;
   name: string;
+  showLabel: boolean;
 }) {
   return (
-    <label className="block">
-      <span className="sr-only">{label}</span>
+    <label className="home-search-field block">
+      <span className={showLabel ? "home-search-label" : "sr-only"}>
+        {label}
+      </span>
       <select
-        className="h-[50px] w-full cursor-pointer appearance-auto border border-rule bg-surface px-[15px] pr-[30px] text-[0.90625rem] text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="home-search-select h-[50px] w-full cursor-pointer appearance-auto border border-rule bg-surface px-[15px] pr-[30px] text-[0.90625rem] text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         defaultValue=""
         name={name}
       >
@@ -42,65 +47,23 @@ function SearchSelect({
 
 export function HomeIntroduction({
   content,
+  design,
   locale,
   locationLabels,
 }: {
   content: HomeContent["introduction"];
+  design?: SiteDesign;
   locale: Locale;
   locationLabels: PropertyCityLabels;
 }) {
-  const searchPathname = getPathname({
-    href: "/blogs/search-listing/",
-    locale,
-  });
-
   return (
     <>
-      <section
-        aria-label={content.search.ariaLabel}
-        className="relative z-20 -mt-[70px] px-[10px] py-[10px]"
-      >
-        <form
-          action={searchPathname}
-          className="mx-auto grid max-w-[1340px] gap-5 bg-page px-[30px] py-5 min-[60rem]:grid-cols-[1fr_1fr_0.755fr] min-[60rem]:py-[30px] min-[60rem]:pr-[194px] min-[60rem]:pl-[214px]"
-          method="get"
-          role="search"
-        >
-          <input
-            name={propertySearchPostTypeParam}
-            type="hidden"
-            value="ap_product"
-          />
-          <SearchSelect
-            label={content.search.locationLabel}
-            name={propertySearchLocationParam}
-          >
-            <option value="">{content.search.allLocations}</option>
-            {propertySearchLocations.map((location) => (
-              <option key={location} value={location.toLowerCase()}>
-                {getPropertyCityLabel(locationLabels, location)}
-              </option>
-            ))}
-          </SearchSelect>
-          <SearchSelect
-            label={content.search.stayLengthLabel}
-            name={propertySearchStayLengthParam}
-          >
-            <option value="">{content.search.allStayLengths}</option>
-            {stayLengthOptions.map((value) => (
-              <option key={value} value={value}>
-                {content.search.stayLengthLabels[value]}
-              </option>
-            ))}
-          </SearchSelect>
-          <ActionButton
-            className="h-[50px]"
-            type="submit"
-          >
-            {content.search.submit}
-          </ActionButton>
-        </form>
-      </section>
+      <HomeSearch
+        content={content.search}
+        design={design}
+        locale={locale}
+        locationLabels={locationLabels}
+      />
 
       <section
         aria-labelledby="home-introduction-title"
@@ -143,5 +106,72 @@ export function HomeIntroduction({
         <HomeStatistics content={content} locale={locale} />
       </section>
     </>
+  );
+}
+
+export function HomeSearch({
+  content,
+  design,
+  locale,
+  locationLabels,
+}: {
+  content: HomeContent["introduction"]["search"];
+  design?: SiteDesign;
+  locale: Locale;
+  locationLabels: PropertyCityLabels;
+}) {
+  const searchPathname = getPathname({
+    href: "/blogs/search-listing/",
+    locale,
+  });
+  const usesNewLayout = design === "new";
+
+  return (
+    <section
+      aria-label={content.ariaLabel}
+      className="home-search-section relative z-20 -mt-[70px] px-[10px] py-[10px]"
+      id={usesNewLayout ? "find-a-stay" : undefined}
+    >
+      <form
+        action={searchPathname}
+        className="home-search-form mx-auto grid max-w-[1340px] gap-5 bg-page px-[30px] py-5 min-[60rem]:grid-cols-[1fr_1fr_0.755fr] min-[60rem]:py-[30px] min-[60rem]:pr-[194px] min-[60rem]:pl-[214px]"
+        method="get"
+        role="search"
+      >
+        {design ? <input name="design" type="hidden" value={design} /> : null}
+        <input
+          name={propertySearchPostTypeParam}
+          type="hidden"
+          value="ap_product"
+        />
+        <SearchSelect
+          label={content.locationLabel}
+          name={propertySearchLocationParam}
+          showLabel={usesNewLayout}
+        >
+          <option value="">{content.allLocations}</option>
+          {propertySearchLocations.map((location) => (
+            <option key={location} value={location.toLowerCase()}>
+              {getPropertyCityLabel(locationLabels, location)}
+            </option>
+          ))}
+        </SearchSelect>
+        <SearchSelect
+          label={content.stayLengthLabel}
+          name={propertySearchStayLengthParam}
+          showLabel={usesNewLayout}
+        >
+          <option value="">{content.allStayLengths}</option>
+          {stayLengthOptions.map((value) => (
+            <option key={value} value={value}>
+              {content.stayLengthLabels[value]}
+            </option>
+          ))}
+        </SearchSelect>
+        <ActionButton className="home-search-submit h-[50px]" type="submit">
+          {content.submit}
+        </ActionButton>
+      </form>
+    </section>
   );
 }

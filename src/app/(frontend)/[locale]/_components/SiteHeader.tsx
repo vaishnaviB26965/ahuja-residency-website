@@ -13,6 +13,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { SiteHeaderNew } from "./SiteHeaderNew";
 
 type NavigationItem = {
   children?: readonly NavigationItem[];
@@ -295,7 +296,7 @@ function DesignReviewNavigationItems({
   );
 }
 
-export function SiteHeader({
+function SiteHeaderCurrent({
   showLanguageSwitcher = true,
 }: {
   showLanguageSwitcher?: boolean;
@@ -537,5 +538,36 @@ export function SiteHeader({
         </dialog>
       </div>
     </header>
+  );
+}
+
+function SiteHeaderVariant({
+  showLanguageSwitcher,
+}: {
+  showLanguageSwitcher?: boolean;
+}) {
+  const searchParams = useSearchParams();
+  const review = resolveDesignReviewValues(searchParams.getAll("design"));
+
+  return review.enabled && review.design === "new" ? (
+    <SiteHeaderNew showLanguageSwitcher={showLanguageSwitcher} />
+  ) : (
+    <SiteHeaderCurrent showLanguageSwitcher={showLanguageSwitcher} />
+  );
+}
+
+export function SiteHeader({
+  showLanguageSwitcher = true,
+}: {
+  showLanguageSwitcher?: boolean;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <SiteHeaderCurrent showLanguageSwitcher={showLanguageSwitcher} />
+      }
+    >
+      <SiteHeaderVariant showLanguageSwitcher={showLanguageSwitcher} />
+    </Suspense>
   );
 }

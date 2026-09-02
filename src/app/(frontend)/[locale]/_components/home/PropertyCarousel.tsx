@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { ActionLabel } from "../Action";
 
 export type PropertyCard = {
+  category?: string;
   city: string;
   href: string;
   image: string;
@@ -13,22 +14,28 @@ export type PropertyCard = {
 };
 
 type PropertyCarouselProps = {
+  autoplay?: boolean;
   cards: readonly PropertyCard[];
-  description: string;
+  description?: string;
   id: string;
   nextLabel: string;
-  overline: string;
+  overline?: string;
   pauseLabel: string;
   playLabel: string;
   previousLabel: string;
   roleDescription: string;
   title: string;
+  viewAll?: {
+    href: string;
+    label: string;
+  };
   viewMoreLabel: string;
 };
 
 const advanceInterval = 8_000;
 
 export function PropertyCarousel({
+  autoplay = true,
   cards,
   description,
   id,
@@ -39,6 +46,7 @@ export function PropertyCarousel({
   previousLabel,
   roleDescription,
   title,
+  viewAll,
   viewMoreLabel,
 }: PropertyCarouselProps) {
   const [activeCard, setActiveCard] = useState(0);
@@ -48,7 +56,7 @@ export function PropertyCarousel({
   const [reduceMotion, setReduceMotion] = useState(false);
   const pageCount = Math.max(1, Math.ceil(cards.length / cardsPerView));
   const activePage = Math.floor(activeCard / cardsPerView) % pageCount;
-  const autoplayEnabled = !userPaused && !reduceMotion;
+  const autoplayEnabled = autoplay && !userPaused && !reduceMotion;
 
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 64rem)");
@@ -103,29 +111,75 @@ export function PropertyCarousel({
       return cards[cardIndex];
     },
   );
+  const controls = pageCount > 1 ? (
+    <div className="home-carousel-controls mt-6 flex items-center justify-center gap-3 lg:absolute lg:inset-x-0 lg:top-[9.5rem] lg:mt-0 lg:justify-between lg:px-3">
+      <button
+        aria-label={previousLabel}
+        className="home-carousel-control bg-surface text-brand flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+        onClick={() => changePage(-1)}
+        type="button"
+      >
+        <ArrowIcon direction="previous" />
+      </button>
+      {autoplay ? (
+        <button
+          aria-label={autoplayEnabled ? pauseLabel : playLabel}
+          className="home-carousel-control bg-surface text-brand flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current lg:absolute lg:right-16"
+          onClick={togglePlayback}
+          type="button"
+        >
+          {autoplayEnabled ? <PauseIcon /> : <PlayIcon />}
+        </button>
+      ) : null}
+      <button
+        aria-label={nextLabel}
+        className="home-carousel-control bg-surface text-brand flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+        onClick={() => changePage(1)}
+        type="button"
+      >
+        <ArrowIcon direction="next" />
+      </button>
+    </div>
+  ) : null;
 
   return (
     <section
       aria-labelledby={id}
       aria-roledescription={roleDescription}
-      className="bg-page px-5 py-16 sm:px-8 lg:py-[70px]"
+      className="home-property-carousel bg-page px-5 py-16 sm:px-8 lg:py-[70px]"
       onBlur={() => setInteractionPaused(false)}
       onFocus={() => setInteractionPaused(true)}
       onMouseEnter={() => setInteractionPaused(true)}
       onMouseLeave={() => setInteractionPaused(false)}
     >
       <div className="content-scroll-reveal mx-auto max-w-[1320px]">
-        <div className="mx-auto max-w-[770px] text-center">
-          <p className="property-carousel-overline text-brand text-xs uppercase before:mr-2 before:inline-block before:h-2 before:w-2 before:rounded-full before:bg-[#dce1e3]">
-            {overline}
-          </p>
-          <h2
-            className="property-carousel-title font-display text-brand mt-4 text-[1.625rem] leading-[1.22] font-light capitalize sm:text-4xl"
-            id={id}
-          >
-            {title}
-          </h2>
-          <p className="mt-6 text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-ink">{description}</p>
+        <div className="home-property-carousel-heading mx-auto max-w-[770px] text-center">
+          <div>
+            {overline ? (
+              <p className="property-carousel-overline text-brand text-xs uppercase before:mr-2 before:inline-block before:h-2 before:w-2 before:rounded-full before:bg-[#dce1e3]">
+                {overline}
+              </p>
+            ) : null}
+            <h2
+              className="property-carousel-title font-display text-brand mt-4 text-[1.625rem] leading-[1.22] font-light capitalize sm:text-4xl"
+              id={id}
+            >
+              {title}
+            </h2>
+            {description ? (
+              <p className="mt-6 text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-ink">
+                {description}
+              </p>
+            ) : null}
+          </div>
+          {viewAll ? (
+            <div className="home-property-carousel-heading-actions">
+              <Link className="home-new-text-link" href={viewAll.href}>
+                {viewAll.label}
+              </Link>
+              {controls}
+            </div>
+          ) : null}
         </div>
 
         <div className="relative mt-9">
@@ -135,7 +189,10 @@ export function PropertyCarousel({
             className="grid grid-cols-1 gap-10 lg:grid-cols-3"
           >
             {visibleCards.map((card) => (
-              <article className="overflow-hidden border border-rule bg-surface" key={card.href}>
+              <article
+                className="home-property-card overflow-hidden border border-rule bg-surface"
+                key={card.href}
+              >
                 <Link
                   aria-label={`${card.title}: ${viewMoreLabel}`}
                   className="group block"
@@ -150,11 +207,25 @@ export function PropertyCarousel({
                       src={card.image}
                     />
                   </div>
-                  <div className="flex min-h-48 flex-col items-center px-5 py-6 text-center">
-                    <p className="text-brand text-[0.6875rem] font-semibold tracking-[0.16em] uppercase">{card.city}</p>
-                    <h3 className="font-display mt-2 text-[1.3125rem] leading-[1.2] font-normal text-ink">
-                      {card.title}
-                    </h3>
+                  <div className="home-property-card-copy flex min-h-48 flex-col items-center px-5 py-6 text-center">
+                    {card.category ? (
+                      <>
+                        <div className="home-property-card-heading">
+                          <h3>{card.title}</h3>
+                          <span>{card.category}</span>
+                        </div>
+                        <p className="home-property-card-city">{card.city}</p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-brand text-[0.6875rem] font-semibold tracking-[0.16em] uppercase">
+                          {card.city}
+                        </p>
+                        <h3 className="font-display mt-2 text-[1.3125rem] leading-[1.2] font-normal text-ink">
+                          {card.title}
+                        </h3>
+                      </>
+                    )}
                     <ActionLabel className="mt-5">
                       {viewMoreLabel}
                     </ActionLabel>
@@ -164,34 +235,7 @@ export function PropertyCarousel({
             ))}
           </div>
 
-          {pageCount > 1 ? (
-            <div className="mt-6 flex items-center justify-center gap-3 lg:absolute lg:inset-x-0 lg:top-[9.5rem] lg:mt-0 lg:justify-between lg:px-3">
-              <button
-                aria-label={previousLabel}
-                className="bg-surface text-brand flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-                onClick={() => changePage(-1)}
-                type="button"
-              >
-                <ArrowIcon direction="previous" />
-              </button>
-              <button
-                aria-label={autoplayEnabled ? pauseLabel : playLabel}
-                className="bg-surface text-brand flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current lg:absolute lg:right-16"
-                onClick={togglePlayback}
-                type="button"
-              >
-                {autoplayEnabled ? <PauseIcon /> : <PlayIcon />}
-              </button>
-              <button
-                aria-label={nextLabel}
-                className="bg-surface text-brand flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-black shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-                onClick={() => changePage(1)}
-                type="button"
-              >
-                <ArrowIcon direction="next" />
-              </button>
-            </div>
-          ) : null}
+          {viewAll ? null : controls}
         </div>
       </div>
     </section>

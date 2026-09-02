@@ -76,6 +76,9 @@ const approvedInvariantTextValues = new Set([
   "AR Suites Sohna Road",
   "AR Suites Jewels Royale",
   "AR Suites KLJ Square",
+  "AR Suites Fontana Bay",
+  "Ahuja Residency Cyber City I",
+  "Ahuja Residency Golf Links",
   "Café Breeze",
   "Cafe Breeze",
   "Asagao",
@@ -88,6 +91,7 @@ const approvedInvariantTextValues = new Set([
   "ONE49",
   "Room Details",
   "Yuhi Hospitality",
+  "info@ahujaresidency.com",
 ]);
 
 const japaneseScriptPattern =

@@ -67,6 +67,16 @@ The typography MVP is approved as the first reviewable visual slice. It does not
 authorize removing content or applying the new sizing across unrelated page families.
 Review and extend one family at a time as the remaining designs become complete.
 
+The later side-by-side review restored the established Jost body and Marcellus
+display faces to the clean and explicit `current` experience. Archivo and Newsreader
+now apply only to `design=new`; Japanese current mode retains its native Gothic and
+Mincho stacks, while Japanese new mode keeps the Archivo, Newsreader, and Shippori
+direction recorded above. An initial query marker selects the correct new-mode font
+variables before paint and is removed after the shared review control hydrates. The
+2026-09-02 desktop and 390-pixel checks confirmed the independent computed stacks,
+no horizontal overflow, and no framework error. Lint, typecheck, all 172 Node tests,
+and the locale and route audits passed on Node 24 after integration.
+
 The older local development database still predates several migrations. Its guarded
 upgrade correctly stops before removing persisted thumbnail metadata; do not bypass
 that data-loss protection. This visual review therefore used the current Preview

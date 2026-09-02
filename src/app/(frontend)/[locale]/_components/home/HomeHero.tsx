@@ -7,19 +7,32 @@ import type { SiteDesign } from "@/design-review";
 
 const slideDurationMilliseconds = 9_000;
 
+type HomeHeroContent = Omit<HomeContent["hero"], "slides"> & {
+  slides: ReadonlyArray<{
+    description: string;
+    image?: string;
+    title: string;
+  }>;
+};
+
 export function HomeHero({
   content,
   design = "current",
+  imageOverride,
+  overline,
 }: {
-  content: HomeContent["hero"];
+  content: HomeHeroContent;
   design?: SiteDesign;
+  imageOverride?: string;
+  overline?: string;
 }) {
   const { slides } = content;
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const [previousSlide, setPreviousSlide] = useState<number | null>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const playing = !paused && !reduceMotion;
+  const hasMultipleSlides = slides.length > 1;
+  const playing = hasMultipleSlides && !paused && !reduceMotion;
   const slide = slides[activeSlide];
   const usesNewLayout = design === "new";
   const nextSlide = (activeSlide + 1) % slides.length;
@@ -68,12 +81,17 @@ export function HomeHero({
       aria-live="off"
       className={
         usesNewLayout
-          ? "bg-brand relative isolate flex min-h-[560px] items-end overflow-hidden sm:min-h-[650px] nav:min-h-[clamp(650px,calc(100svh-110px),730px)] nav:pt-[110px]"
+          ? "bg-brand relative isolate flex min-h-[clamp(560px,84svh,840px)] items-end overflow-hidden"
           : "bg-brand relative isolate flex min-h-[400px] items-center justify-center overflow-hidden text-center sm:min-h-[650px] nav:min-h-[768px] nav:pt-[110px]"
       }
     >
       {visibleSlides.map((index) => {
         const item = slides[index];
+        const image = usesNewLayout ? imageOverride : item.image;
+
+        if (!image) {
+          throw new Error("Missing image for the active homepage hero");
+        }
 
         return (
           <Image
@@ -81,10 +99,10 @@ export function HomeHero({
             aria-hidden="true"
             className={`home-hero-image object-cover ${index === activeSlide ? "opacity-100" : "opacity-0"}`}
             fill
-            key={item.image}
+            key={image}
             priority={index === 0}
             sizes="100vw"
-            src={item.image}
+            src={image}
           />
         );
       })}
@@ -104,6 +122,9 @@ export function HomeHero({
         }
         key={activeSlide}
       >
+        {usesNewLayout && overline ? (
+          <p className="home-hero-overline">{overline}</p>
+        ) : null}
         <h1
           className={`home-hero-title font-display max-w-full font-light ${
             usesNewLayout ? "" : "mx-auto w-fit"
@@ -120,24 +141,26 @@ export function HomeHero({
           {slide.description}
         </p>
       </div>
-      <button
-        aria-label={
-          playing ? content.pauseSlideshow : content.playSlideshow
-        }
-        className="absolute right-5 bottom-5 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/70 bg-black/25 text-white backdrop-blur-sm transition-colors hover:bg-black/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        onClick={togglePlayback}
-        type="button"
-      >
-        {playing ? (
-          <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 16 16">
-            <path d="M4 3h3v10H4zm5 0h3v10H9z" fill="currentColor" />
-          </svg>
-        ) : (
-          <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 16 16">
-            <path d="m4 2 9 6-9 6z" fill="currentColor" />
-          </svg>
-        )}
-      </button>
+      {hasMultipleSlides ? (
+        <button
+          aria-label={
+            playing ? content.pauseSlideshow : content.playSlideshow
+          }
+          className="absolute right-5 bottom-5 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/70 bg-black/25 text-white backdrop-blur-sm transition-colors hover:bg-black/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          onClick={togglePlayback}
+          type="button"
+        >
+          {playing ? (
+            <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 16 16">
+              <path d="M4 3h3v10H4zm5 0h3v10H9z" fill="currentColor" />
+            </svg>
+          ) : (
+            <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 16 16">
+              <path d="m4 2 9 6-9 6z" fill="currentColor" />
+            </svg>
+          )}
+        </button>
+      ) : null}
     </section>
   );
 }

@@ -31,32 +31,52 @@ Payload uses the same `en | ja` locale definition for editor-owned fields. Its
 global fallback is disabled, so a missing Japanese value stays missing instead of
 silently rendering English. Slugs and property types remain locale-invariant.
 
-The localized guest application uses Archivo for body and interface text and
-Newsreader for English display text. Japanese pages preserve those faces for Latin
-glyphs, use Shippori Mincho for Japanese display text, and use a native Gothic stack
-for Japanese body and interface text, preferring Noto Sans JP when installed. Strict
-Japanese line breaking remains enabled. Keeping the Japanese sans face native avoids
-forcing a large CJK body-font download while retaining the approved editorial
-direction.
+The clean and explicit `current` guest experience preserves the established Jost
+body and Marcellus display typography. The explicit `new` review experience uses
+Archivo for body and interface text and Newsreader for English display text.
+Japanese `new` pages preserve those faces for Latin glyphs, use Shippori Mincho for
+Japanese display text, and use a native Gothic stack for Japanese body and interface
+text, preferring Noto Sans JP when installed. Japanese `current` pages retain their
+native Gothic and Mincho stacks. Strict Japanese line breaking remains enabled.
+Keeping the Japanese sans face native avoids forcing a large CJK body-font download.
 
-The unfinished preliminary designs are being adopted through reviewable, opt-in
-visual slices. The homepage currently owns the first semantic palette boundary and
-uses the shared Action components for solid links, form buttons, and card labels;
-other page families retain their current palette and geometry until they are
-reviewed. The extracted visual evidence, responsive limitations, implemented
-boundary, and deferred work are recorded in
+The unfinished preliminary designs are being adopted as the target direction through
+reviewable, opt-in slices. The homepage owns the first complete composition: its new
+editorial story, stay-type, managed-housing, trust, dining, meetings, and FAQ sections
+use the scoped redesign palette and shared Action components. The hero, stay-type,
+managed-housing, dining, and meetings images resolve only from existing published
+Property and Venue media relationships; there is no duplicate frontend photo
+fallback. Publication logos stay optimized under `public/images/home-new`, while
+property cards and shared media remain owned by published Payload records. The four
+homepage review excerpts, approved statistics, and exact preliminary-design FAQ
+selection are homepage-only editorial content in the paired redesign files; the
+standalone Testimonials and FAQ routes remain CMS-owned. The single redesign
+`Explore properties` carousel and its `View all stays` destination reuse the existing
+all-property search ordering, so every published Hotel and Service Apartment appears
+without a second hardcoded inventory. Other page families retain their current
+composition until reviewed. The extracted system, responsive
+limitations, implemented boundary, and deferred work are recorded in
 [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
 
 Every standard public page accepts explicit `?design=current` and `?design=new`
 review URLs in every deployment. The clean URL and unknown values retain the current
 guest layout; valid review URLs show a localized comparison control for that same
 path, preserve its other query values, and are marked noindex. A page without an
-approved new composition renders its current implementation in both modes. The
-shared primary navigation carries an active review mode between pages without using
-cookies or changing clean guest URLs. The first layout slice changes only the
-homepage hero while preserving its current copy,
-imagery, slideshow controls, search behavior, and destinations. The temporary review
-surface and both variants must be consolidated before launch as tracked in
+approved new body composition continues to render its current page content in both
+modes; the approved shared header and footer preview still follows the explicit mode
+so the same high-level shell can be compared across the site. The shared primary
+navigation carries an active review mode between pages without using cookies or
+changing clean guest URLs. The homepage `new` variant uses paired English and
+Japanese redesign copy plus shared published Property and Venue queries. It
+deliberately retains the current location-and-stay-length search because it works
+across bookable and enquiry-only properties, and carries the review mode
+through search results.
+Unsupported date, guest, live-availability, price, and monthly-rate controls remain
+excluded until each has an approved booking or enquiry function. Mockup-only shell
+actions such as WhatsApp, Manage Booking, and a universal Book a Stay control are
+also omitted until the product owner maps each one to a verified local function or
+chooses to omit it. The temporary review surface and both variants must be
+consolidated before launch as tracked in
 [`ROADMAP.md`](ROADMAP.md).
 
 `pnpm locale:audit` additionally rejects missing, extra, blank, malformed, or

@@ -4,9 +4,10 @@
 
 Record the recurring visual patterns in the unfinished HTML designs supplied outside
 the repository and define the boundary of the first component migration. The HTML is
-design evidence only: it is not a content source, production implementation, or
-responsive specification. Current guest copy, media, routes, CMS data, and
-interactions remain authoritative until each later slice is reviewed.
+the target direction for opt-in redesign compositions and supported editorial copy;
+it is not executable production code or an authority for placeholder facts,
+responsive behavior, routes, prices, or booking capabilities. Verified local routes,
+CMS records, and implemented interactions remain authoritative.
 
 ## Design inventory reviewed
 
@@ -72,14 +73,46 @@ direction.
   values keep the current composition; valid review values show one localized
   same-path comparison control, preserve unrelated query values, and emit a noindex
   response header while preserving the clean canonical. Pages without an approved
-  new composition render their current implementation in both modes. Primary header
-  links carry the active mode across page navigation without cookies or global guest
-  state.
-- The first layout comparison changes only the hero composition: the new variant
-  uses the proposed bottom-left editorial alignment, responsive image height, and
-  stronger lower gradient. It reuses the current localized copy, carousel images,
-  nine-second rotation, reduced-motion handling, and pause/play control. The current
-  search and all content below the hero remain shared rather than duplicated.
+  new body composition render their current page content in both modes. The approved
+  shared redesign header and footer still follow the explicit mode, and their verified
+  links carry that mode across page navigation without cookies or global guest state.
+- The homepage `new` comparison now owns a distinct target composition through a
+  route-scoped stylesheet and cohesive route components. Paired English and Japanese
+  content covers the supplied hero, origin story, press, stay types, managed housing,
+  expectations, dining, meetings, and exact supplied FAQ treatment. The 500+
+  Properties, 2,500 Rooms, and 8 Cities statistics are static values approved by the
+  product owner on 2026-09-02. AIR and Mayfield images resolve from their published
+  Property media, the stay-type images resolve from the explicitly selected Sunder
+  Nagar Hotel and Shanti Niketan Service Apartment, and dining and
+  meetings resolve from the existing `air-cafe-breeze:food-card` and
+  `air-aura-meeting-room:meeting-card` Venue roles. These six roles now require their
+  published CMS relationships and have no local photo fallback; publication logos
+  remain fixed optimized local assets. The redesign's single `Explore properties`
+  carousel consumes the existing unfiltered all-property search order, category,
+  localized city label, CMS image, and verified detail link for every published Hotel
+  and Service Apartment. `View all stays` points to that same existing result route
+  with the active review mode. The current composition retains its two curated
+  carousels. The homepage review grid instead owns the four supplied excerpts,
+  property attribution,
+  Tripadvisor source labels, quote marks, and five-star presentation in paired
+  redesign content; the standalone Testimonials route remains Payload-driven.
+- Asset comparison found that the supplied hero is the AIR `Copy-of-3.6` property
+  image. The supplied apartment card photo matches the existing `77582-1` media source,
+  but current production evidence owns that image under the AR Suites KLJ Square Hotel,
+  so the redesign does not relabel it as a Service Apartment record. The inspected
+  local database initially contained only 65 Media and two draft Properties, so it was
+  not used to approve the image roles. A fresh isolated database restored from the
+  later complete checkpoint supplies the real published relationships without
+  relabeling or duplicating Media.
+- The redesigned search intentionally retains the verified location and stay-length
+  query fields. It does not add the mockup-only date, guest, availability, or monthly
+  rate controls, and an active `current` or `new` review mode is submitted with the
+  existing search so comparison remains available on the results route.
+- The redesign shell implements the supplied utility bar, primary navigation,
+  responsive drawer, and footer geometry with verified local routes only. It omits
+  WhatsApp, Manage Booking, a universal Book a Stay action, the proposed mobile sticky
+  booking bar, and unverified legal or governance links until the product owner
+  assigns an implemented local function or explicitly omits each one.
 
 ## Local verification
 
@@ -116,12 +149,53 @@ direction.
   ran. `/`, `/?design=current`, and `/?design=new` then returned the full homepage
   without a framework error or horizontal overflow. Reconciliation of the existing
   local database remains tracked in `ROADMAP.md`; its migration guard was not bypassed.
+- The later page-wide composition was checked at 1440 by 900 and 390 by 844 pixels.
+  Both variants loaded without a framework overlay or horizontal overflow; the new
+  search submitted its real Gurugram and 2–3 day values to the local results route and
+  preserved `design=new`. The current isolated review database contains 65 Media rows
+  but no Property or Post rows, so Property and Blog card visuals could not be
+  rechecked with populated CMS content; no fallback records were introduced.
+- The target-content homepage was then verified at 1280 by 900 and 390 by 844 in
+  English and Japanese. The four fixed publication logos load through `next/image`,
+  the current variant loads none of them, and both variants remain exactly viewport
+  width with no framework dialog. The native FAQ expands, and the retained search
+  submits Gurugram plus 2–3 days to the real local results route while preserving
+  `design=new`. Lint, typecheck, all 172 Node tests, the locale and route audits,
+  `git diff --check`, and the 325-page Node 24 production build pass.
+- On 2026-09-02, the recorded final archive
+  `preview-post-web-stories-public-20260901.dump` matched SHA-256
+  `3f307e47d264bb6704598ab5ad911adb26c38d59185a983fed98c55eb46f44fb` and was
+  restored into a new loopback-only review database. The restore reproduced 16
+  migrations, 1,079 Media, 41 published Properties, 16 published Venues, 89
+  Testimonials, and 31 Web Stories without changing the prior local review database
+  or Production. The English redesign rendered its hero, Hotel, Service Apartment,
+  Mayfield, Café Breeze, and Aura images from the existing public Preview Blob store
+  using only its validated read-only hostname. None resolved from Payload's local
+  `/api/media/file/` route or `/images/home-new/`; the six temporary local photos and
+  their fallback content fields were removed. The four publication logos remain the
+  only homepage redesign images in that fixed local directory.
+- On 2026-09-02, the completed styling audit confirmed the redesign header and footer,
+  exact four-card review grid with 20 rust stars, six expectation icons, static
+  statistics, corrected Mayfield atrium, explicit stay-type imagery, and exact FAQ
+  subset at a 1225-pixel desktop viewport. The 390 by 844 responsive check showed no
+  horizontal overflow, full-width stacked review cards, and a functional modal
+  navigation drawer. The clean/current mode resolved to Jost and Marcellus; the new
+  mode resolved to Archivo and Newsreader. Lint, typecheck, all 172 Node tests, locale
+  and route audits, and `git diff --check` passed on Node 24.
+- The same-day property follow-up replaced the redesign's two curated carousels with
+  the supplied single `Explore properties` treatment. Desktop and 390-pixel checks
+  confirmed one responsive carousel, square previous and next controls in the heading,
+  Hotel-to-Service-Apartment progression, and no horizontal overflow. `View all stays`
+  preserved `design=new` and rendered 41 unique published property links through the
+  existing unfiltered search route. No preliminary placeholder sector, description,
+  price, or rating was introduced.
 
 ## Deferred intentionally
 
 - The preliminary mobile layouts, exact fixed heights, and clipped desktop widths are
   not migrated.
-- New mockup actions are not product requirements. A redesigned route may restyle or
+- New editorial content and section composition are part of the target direction when
+  supported by verified data and local routes. A redesigned route may add, restyle, or
   reposition only an action that has a current, verified destination and function.
   When that mapping does not exist, pause the action and ask the product owner how to
   handle it. The question must link the exact current-production page, identify the
@@ -131,8 +205,10 @@ direction.
   table-booking flow. Asagao and Café Breeze already use venue-specific
   table-reservation labels, but both actions are telephone handoffs; they do not
   authorize an online reservation integration.
-- Header, footer, search-field composition, carousel controls, FAQ geometry, imagery,
-  and information architecture need their own reviewable slices.
+- Final source-imagery approval and information architecture still need their own
+  reviewable slices. The populated Property state must still be confirmed in the
+  owner-approved deployment dataset before design approval. Mockup-only shell actions
+  remain blocked on the explicit product decisions listed above.
 - The observed outlined-action treatment will be added only when an approved slice
   has a real consumer.
 - Page-family palette adoption remains opt-in. Remove each scoped compatibility

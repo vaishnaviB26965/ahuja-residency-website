@@ -1,0 +1,224 @@
+{
+  "hero": {
+    "overline": "Since 1982",
+    "slides": [
+      {
+        "description": "Across India, choose a hotel room by the night or a serviced apartment for a longer stay.",
+        "title": "Family-run hotels and serviced apartments across India."
+      }
+    ],
+    "pauseSlideshow": "Pause hero slideshow",
+    "playSlideshow": "Play hero slideshow"
+  },
+  "story": {
+    "title": "Welcome to Ahuja Residences",
+    "description": "In 1982, Rashmi Ahuja opened a two-room bed-and-breakfast in South Delhi. More than four decades later, Ahuja Residences is still run by the Ahuja family, with hotels and serviced apartments across India. What has carried through is a very personal idea of hospitality: to look after people with consistency and care, and build the kind of trust that brings guests back.",
+    "statistics": [
+      {
+        "value": "500+",
+        "label": "Properties"
+      },
+      {
+        "value": "2,500",
+        "label": "Rooms"
+      },
+      {
+        "value": "8",
+        "label": "Cities"
+      }
+    ],
+    "moreAboutUs": "More about us",
+    "featuredTitle": "As featured in",
+    "press": [
+      {
+        "image": "/images/home-new/press-forbes.webp",
+        "name": "Forbes India",
+        "quote": "one of the top corporate housing and serviced apartment brands in India"
+      },
+      {
+        "image": "/images/home-new/press-et-hospitality.webp",
+        "name": "ET HospitalityWorld",
+        "quote": "a boutique luxury experience inspired by wellness, sustainability, and simplicity"
+      },
+      {
+        "image": "/images/home-new/press-financial-express.webp",
+        "name": "Financial Express",
+        "quote": "an example for many across the industry"
+      },
+      {
+        "image": "/images/home-new/press-hotelier-india.webp",
+        "name": "Hotelier India",
+        "quote": "a hospitality brand rooted in care, consistency, and long-term trust"
+      }
+    ]
+  },
+  "stayTypes": {
+    "title": "Choose how you want to stay",
+    "items": [
+      {
+        "eyebrow": "By the night",
+        "title": "Hotels",
+        "description": "Shorter stays, with restaurants, meeting rooms and daily housekeeping.",
+        "href": "/hotels/",
+        "linkLabel": "Explore hotels",
+        "imageAlt": "A hotel room at Ahuja Residences"
+      },
+      {
+        "eyebrow": "Weeks to months",
+        "title": "Serviced apartments",
+        "description": "A separate living room, a full kitchen and options designed for longer stays.",
+        "href": "/service-apartments/",
+        "linkLabel": "Explore serviced apartments",
+        "imageAlt": "The living room of a serviced apartment"
+      }
+    ]
+  },
+  "managedHousing": {
+    "eyebrow": "For companies",
+    "title": "Dedicated housing, managed for your company",
+    "description": "When a company needs accommodation exclusively for its own team, we can set up and operate a dedicated residence or guest house from end to end.",
+    "imageAlt": "The atrium courtyard at Ahuja Residences Mayfield",
+    "items": [
+      {
+        "title": "Exclusive to your team",
+        "description": "The property is operated for your organisation, without shared occupancy from other companies or guests."
+      },
+      {
+        "title": "Set up and managed end to end",
+        "description": "From furnishing and day-to-day operations to housekeeping, maintenance and guest support."
+      },
+      {
+        "title": "Built around your requirements",
+        "description": "Housing can be configured around the needs of your employees, projects and length of stay."
+      }
+    ],
+    "href": "/managed-housing/",
+    "linkLabel": "Explore managed housing"
+  },
+  "properties": {
+    "title": "Explore properties",
+    "viewAll": "View all stays",
+    "viewProperty": "View property",
+    "hotelLabel": "Hotel",
+    "apartmentLabel": "Serviced apartment",
+    "previous": "Show previous properties",
+    "next": "Show next properties",
+    "carouselLabel": "property carousel"
+  },
+  "expectations": {
+    "title": "What to expect",
+    "items": [
+      {
+        "title": "Near the business districts",
+        "description": "Properties across key commercial districts, with practical access to major roads, airports and public transport."
+      },
+      {
+        "title": "Support throughout your stay",
+        "description": "On-site teams, security and guest support help keep day-to-day stays running smoothly."
+      },
+      {
+        "title": "Food close at hand",
+        "description": "Selected properties offer restaurants, breakfast and in-room dining prepared on site."
+      },
+      {
+        "title": "Housekeeping and laundry",
+        "description": "Regular room service, laundry and pressing help make both short and extended stays easier."
+      },
+      {
+        "title": "Set up like a home",
+        "description": "Serviced apartments come furnished with kitchens, dining areas and living space."
+      },
+      {
+        "title": "Meetings and banquets",
+        "description": "Selected properties offer meeting rooms, conference spaces and banquet venues for business and social events."
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "What guests say",
+    "description": "Reviews are pulled from Google and Tripadvisor.",
+    "ratingLabel": "5 out of 5 stars",
+    "items": [
+      {
+        "quote": "One of the best hotels you can ask for… Top notch staff. Well maintained property.",
+        "property": "AIR by Ahuja Residences",
+        "source": "Tripadvisor"
+      },
+      {
+        "quote": "I enjoyed every single minute… their kindness and hospitality was second to none.",
+        "property": "AR Suites Fontana Bay",
+        "source": "Tripadvisor"
+      },
+      {
+        "quote": "It genuinely felt like a home away from home.",
+        "property": "Ahuja Residency Cyber City I",
+        "source": "Tripadvisor"
+      },
+      {
+        "quote": "My new favourite place to stay in Delhi.",
+        "property": "Ahuja Residency Golf Links",
+        "source": "Tripadvisor"
+      }
+    ]
+  },
+  "journeys": {
+    "ariaLabel": "Dining and events",
+    "items": [
+      {
+        "title": "Discover dining",
+        "description": "Explore Japanese dining, all-day cafés and restaurants across Ahuja Residences.",
+        "href": "/food-beverages/",
+        "linkLabel": "View restaurants"
+      },
+      {
+        "title": "Plan an event",
+        "description": "Find meeting rooms, team-event spaces and venues for social celebrations.",
+        "href": "/meetings/",
+        "linkLabel": "Explore meetings and events"
+      }
+    ]
+  },
+  "faqs": {
+    "title": "Frequently asked",
+    "viewAll": "All questions and contact",
+    "groups": [
+      {
+        "title": "Hotels",
+        "items": [
+          {
+            "question": "How do I request early check-in or late checkout?",
+            "answer": "Typical check-in is 2:00 PM and checkout is 12:00 noon. Early check-in and late checkout requests should be made in advance by contacting Central Reservations at +91 8899 770770 or the hotel directly. Availability is not guaranteed."
+          },
+          {
+            "question": "What is the cancellation policy?",
+            "answer": "Reservations can be cancelled or modified according to the cancellation terms shown during the booking process. Guests can contact Central Reservations at +91 8899 770770 for assistance."
+          },
+          {
+            "question": "Are pets allowed at hotels?",
+            "answer": "Some hotels may accommodate pets subject to specific conditions, but most Ahuja Residences properties currently do not. Guests should contact Central Reservations at +91 8899 770770 or the individual hotel to confirm before booking."
+          }
+        ]
+      },
+      {
+        "title": "Serviced Apartments",
+        "items": [
+          {
+            "question": "What types of serviced apartments does Ahuja Residences offer?",
+            "answer": "Ahuja Residences offers fully furnished accommodation ranging from studios to 1–5 BHK apartments, as well as select penthouses, for both short and extended stays."
+          },
+          {
+            "question": "Are the serviced apartments suitable for long-term stays?",
+            "answer": "Yes. The apartments are intended for extended stays and may include fully equipped kitchens, private workspaces and other everyday amenities suitable for stays lasting weeks or months."
+          },
+          {
+            "question": "Do the apartments include housekeeping?",
+            "answer": "Yes. Regular housekeeping is included. Additional services may also be arranged on request."
+          }
+        ]
+      }
+    ],
+    "contactLabel": "Contact us",
+    "phoneDisplay": "+91 8899 770770",
+    "phoneNumber": "+918899770770"
+  }
+}

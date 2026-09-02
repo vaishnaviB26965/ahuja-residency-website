@@ -86,12 +86,16 @@ migration safeguards, or checks for non-trivial logic.
 
 ## Preliminary design migration
 
-- Treat supplied design HTML as visual evidence, not as a source of product
-  requirements, content, routes, data, or behavior. Preserve current approved
-  information and functionality unless the user explicitly approves a change.
+- Treat supplied design HTML as the target direction for opt-in redesign variants,
+  including its intended page composition and editorial copy. Implement the parts
+  that can be supported by verified local routes, CMS data, and current product
+  capabilities; do not copy placeholder facts, prices, or unsupported behavior.
 - Adopt redesigns as small, reviewable `?design=new` slices while clean URLs keep
-  the current experience. Share content, data, and behavior between variants;
-  separate React components only where the presentation genuinely differs.
+  the current experience. Share verified data and behavior between variants;
+  separate React components when the target composition genuinely differs.
+- Keep fixed design artwork in optimized local assets. Keep repeatable editorial
+  records and their media in the CMS, and do not create frontend fallback records
+  merely to make an empty local database look populated.
 - If a design introduces an action without a current implemented equivalent, do
   not invent its behavior. Give the user the comparable production URL and exact
   design HTML path, explain the difference, and ask whether to omit, relabel, or
