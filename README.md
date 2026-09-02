@@ -202,10 +202,12 @@ pnpm dev
 
 After signing in to Payload, an editor can use each implemented CMS Preview action to
 render the latest draft through the real guest template. Payload `_status` remains the
-only release state; ordinary guests read published content. The shared-CMS decision is
-recorded in [0004](decisions/0004-shared-cms-publication-boundary.md), while
-[DEPLOYMENT.md](DEPLOYMENT.md) remains authoritative for the current topology and
-release procedure until the [ROADMAP](ROADMAP.md) activation item passes.
+only release state; ordinary guests read published content. Protected Preview and
+Production use the shared CMS data plane activated on 2026-09-02. The publication
+boundary is recorded in [0004](decisions/0004-shared-cms-publication-boundary.md),
+[DEPLOYMENT.md](DEPLOYMENT.md) owns the current topology and release procedure, and
+the dated cutover evidence is in
+[shared-cms-production-activation-2026-09-02.md](research/shared-cms-production-activation-2026-09-02.md).
 
 The English guest site is at `http://localhost:3000/`, Japanese is at
 `http://localhost:3000/ja/`, and Payload is at `http://localhost:3000/admin/`.

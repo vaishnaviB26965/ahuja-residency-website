@@ -359,18 +359,22 @@ content ownership, and booking-provider cooperation are confirmed.
   do not port Elementor, TemPlaza/UIkit, Revolution Slider, Owl/Slick, Contact Form 7,
   Popup Maker, TranslatePress runtime, WP Job Openings, Advanced Product, duplicate
   jQuery stacks, or legacy tracking packages merely because production loads them.
-- [ ] Activate the shared CMS data plane accepted in decision 0004. Before changing
-  Production's connection, approve and keep published every CMS record required by a
-  retained Production route; unapproved content needs an explicit retire/redirect
-  outcome or blocks cutover. Audit the exact database target and require both
-  environment Blob tokens to resolve to the selected shared store; verify all
-  persisted Media URLs belong to that retained store and every object delivers.
-  Restrict shared credentials to the protected Preview target; retain a fresh database
-  backup and prove its isolated restore; independently recover Blob objects; confirm a
-  matching migration ledger; deploy the Production-only release guard; and prove one
-  draft remains private through Preview review before Production-runtime publish,
-  unpublish and republish refresh every detail, aggregate and sitemap consumer.
-  Preserve the old resources through the rollback window.
+- [x] Activate the shared CMS data plane accepted in decision 0004. On 2026-09-02,
+  Preview and Production were connected to the reviewed shared PostgreSQL database and
+  Blob store after all 16 migrations matched, the database dump restored with exact
+  counts, and all 1,079 referenced Media objects passed an independent archive
+  extraction and SHA-256 check. Production deployment
+  `dpl_E8AFRynxiVnevQE6ioko6Kv7W1G7` at commit `304a20d` is Ready in `bom1`; current
+  and new home modes, representative CMS routes, Admin and anonymous API boundaries
+  passed, with no deployment-scoped error or fatal runtime logs. Preserve the old
+  environment references and the private recovery archives through the rollback
+  window. Full evidence is in
+  `research/shared-cms-production-activation-2026-09-02.md`.
+- [ ] Complete the first authenticated shared-CMS editorial smoke test with an approved
+  administrator session. Prove one draft stays private in protected Preview, then use
+  Production Payload to publish, unpublish and republish it and verify its detail,
+  aggregate and sitemap consumers. Do not bypass access controls or use a local API
+  override as evidence.
 
 **Exit when**
 

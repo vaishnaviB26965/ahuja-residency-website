@@ -5,40 +5,35 @@ Never add credentials, connection strings, database exports, or guest data.
 
 ## Current topology
 
-This remains the deployed topology until every activation gate in decision 0004 has
-passed. Repointing Production before then would expose the content already marked
-published in protected Preview.
-
-| Environment | Application | Database |
+| Environment | Application | CMS data plane |
 | --- | --- | --- |
-| Local | Developer machine | Docker PostgreSQL on `127.0.0.1:5433` |
-| Preview | Protected Vercel deployment from a non-production branch | Supabase `ahuja-residences-staging` |
-| Production | [ahuja-residences-website.vercel.app](https://ahuja-residences-website.vercel.app) from `main` | Supabase `ahuja-residences-production` |
+| Local | Developer machine | Docker PostgreSQL on `127.0.0.1:5433` and ignored local media |
+| Preview | Protected Vercel deployment from a trusted non-production branch | Shared durable PostgreSQL database and public Blob store |
+| Production | [ahuja-residences-website.vercel.app](https://ahuja-residences-website.vercel.app) from `main` | Shared durable PostgreSQL database and public Blob store |
 
 - GitHub: `akshay-patel-y/ahuja-residency-website`
 - Vercel: `akshaypatelys-projects/ahuja-residences-website`
 - Vercel Functions run in Mumbai (`bom1`) through [`vercel.json`](vercel.json).
 - The existing `ahujaresidences.com` domain has not been cut over.
-- Preview and Production have separate databases, secrets, CMS users, and data.
+- Preview and Production share CMS records, users, versions and Media objects. Their
+  application secrets remain environment-scoped.
 
-## Approved shared-CMS target
+## Shared-CMS publication boundary
 
-[Decision 0004](decisions/0004-shared-cms-publication-boundary.md) replaces the
-separate CMS data plane after its activation gates pass: protected Preview and
-Production will use one durable PostgreSQL database and one public Blob store.
+[Decision 0004](decisions/0004-shared-cms-publication-boundary.md) replaced the
+separate CMS data plane on 2026-09-02: protected Preview and Production use one
+durable PostgreSQL database and one public Blob store.
 Payload `_status` and versions are the release boundary; there is no record-copy
-step or second promotion status. The open activation work and exit criteria are owned
-by [ROADMAP.md](ROADMAP.md); this file remains the authority for the current topology
-and the executable release and rollback procedure.
+step or second promotion status. This file remains the authority for the current
+topology and the executable release and rollback procedure.
 
 ## Environment contract
 
 Each Vercel environment requires server-only `DATABASE_URL`, `PAYLOAD_SECRET`, and
-`BLOB_READ_WRITE_TOKEN` values. Until shared-CMS activation, Preview and Production
-use separate database and Blob targets. After activation, the database and Blob
-targets match while `PAYLOAD_SECRET` may remain environment-scoped. Vercel adds the
-Blob token automatically and the application derives the exact public image hostname
-at build time.
+`BLOB_READ_WRITE_TOKEN` values. Preview and Production database and Blob targets
+match while `PAYLOAD_SECRET` remains environment-scoped. Vercel stores the Blob token
+as a sensitive environment value, and the application derives the exact public image
+hostname at build time.
 
 Normal localhost uses the `.env.example` Docker identity and
 `CMS_ALLOW_LOCAL_RELEASES=1` for disposable fixtures. A trusted localhost review of
@@ -90,9 +85,8 @@ evidence, not as approval to use that URL for the application runtime.
 4. Rehearse every migration against a fresh isolated restore. Use
    expand/migrate/contract sequencing so the old and new application remain
    compatible during deployment.
-5. Until shared-CMS activation, apply the reviewed migration to each separate target
-   in the established order. After activation, back up and apply it once to the shared
-   database; never replay the same migration as a content-promotion mechanism. Before
+5. Back up and apply each reviewed migration once to the shared database; never replay
+   the same migration as a content-promotion mechanism. Before
    changing connections, verify both environment Blob tokens resolve to the selected
    store and every persisted Media URL belongs to that retained store and delivers.
 6. Push the approved commit to `main`, wait for the Git-triggered Production
@@ -149,10 +143,9 @@ and protected, so do not record a particular Preview URL here.
 
 ## CMS bootstrap
 
-CMS credentials are neither seeded nor copied. Before shared-CMS activation, the
-current environments retain separate users. After activation, the shared database
-owns one user set; an approved owner assigns administrators and draft-only editors.
-User creation, deletion and role changes then run only through Production.
+CMS credentials are neither seeded nor copied. The shared database owns one user set;
+an approved owner assigns administrators and draft-only editors. User creation,
+deletion and role changes run only through Production.
 
 ## Rollback and recovery
 

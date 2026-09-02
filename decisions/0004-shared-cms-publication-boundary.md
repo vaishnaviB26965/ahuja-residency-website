@@ -1,6 +1,6 @@
 # 0004 — Shared CMS publication boundary
 
-Status: Accepted; activation pending the cutover gates below
+Status: Accepted and activated 2026-09-02
 
 Date: 2026-09-01
 
@@ -11,13 +11,13 @@ document with `_status`. Maintaining a second CMS database and copying records b
 environments would add synchronization, identity and rollback failure modes without
 improving the editorial workflow.
 
-Preview currently contains migrated content that is published for protected review
-but is not yet approved for the public Production site. Connecting Production to that
-database today would therefore release content, not merely change infrastructure.
+Preview contained migrated content that was published for protected review before the
+shared data plane was activated. Connecting Production to that database was therefore
+treated as a content release, not merely an infrastructure change.
 
 ## Decision
 
-After the activation gates pass, protected Preview and Production will use one durable
+Protected Preview and Production use one durable
 PostgreSQL database and one public Blob store. Payload `_status` and retained versions
 are the only content-release state; there is no separate `pushedToProd` field, staging
 sync job, promotion table, publication CLI or second CMS service.
@@ -50,9 +50,11 @@ sync job, promotion table, publication CLI or second CMS service.
 Brand-new indexed URLs still require the reviewed route-manifest and URL-migration
 outcome. Sharing content storage does not transfer route ownership to editors.
 
-Activation remains blocked by the shared-CMS delivery item in
-[ROADMAP.md](../ROADMAP.md). Until that item passes, the current separate Preview and
-Production topology in [DEPLOYMENT.md](../DEPLOYMENT.md) remains authoritative.
+The shared data plane was activated on 2026-09-02 after the database and all referenced
+Blob objects were independently backed up and restore-checked, the migration ledger and
+record counts were verified, and the reviewed application passed protected Preview and
+Production deployment checks. The dated evidence is in
+[shared-cms-production-activation-2026-09-02.md](../research/shared-cms-production-activation-2026-09-02.md).
 
 ## Consequences
 
@@ -61,7 +63,6 @@ An agent may perform an explicitly authorized release through authenticated Prod
 Payload Admin or REST and then verify detail, aggregate and sitemap consumers; no
 repository publication helper is required.
 
-This decision supersedes the environment-separated database, Blob and CMS-user clauses
-in [0001](0001-platform-stack.md) and the environment-separated hosted-media/import
-clauses in [0002](0002-cms-content-and-api-boundary.md) once the activation gates pass.
-Until then, the current separate Preview and Production topology remains authoritative.
+This decision now supersedes the environment-separated database, Blob and CMS-user
+clauses in [0001](0001-platform-stack.md) and the environment-separated
+hosted-media/import clauses in [0002](0002-cms-content-and-api-boundary.md).
