@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { queryWebStories } from "@/cms/queries/web-stories";
+import { queryWebStoryCards } from "@/cms/queries/web-stories";
 import { readPublicWebStorySlugs } from "@/i18n/public-web-story-routes";
 import { getEnglishOnlyPageMetadata } from "@/i18n/page-metadata";
 import { SiteFooter } from "@/app/(frontend)/[locale]/_components/SiteFooter";
@@ -18,7 +18,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default async function WebStoriesPage() {
-  const stories = await queryWebStories(
+  const stories = await queryWebStoryCards(
     await readPublicWebStorySlugs(),
   );
 

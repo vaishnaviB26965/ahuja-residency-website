@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { PublicWebStory } from "@/cms/web-story-data";
+import type { PublicWebStoryCard } from "@/cms/web-story-data";
 
 const pageSize = 10;
 
-export function WebStoryArchive({ stories }: { stories: PublicWebStory[] }) {
+export function WebStoryArchive({ stories }: { stories: PublicWebStoryCard[] }) {
   const [visibleCount, setVisibleCount] = useState(pageSize);
   const visibleStories = stories.slice(0, visibleCount);
 

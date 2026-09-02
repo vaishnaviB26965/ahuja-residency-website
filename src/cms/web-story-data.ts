@@ -64,15 +64,30 @@ export type PublicWebStory = {
   title: string;
 };
 
+export type PublicWebStoryCard = Pick<
+  PublicWebStory,
+  "posterImage" | "slug" | "title"
+>;
+
+export function mapCmsWebStoryCard(
+  document: Pick<WebStory, "posterImage" | "slug" | "title">,
+): PublicWebStoryCard {
+  return {
+    posterImage: mapCmsMedia(document.posterImage, "Web Story poster").url,
+    slug: document.slug,
+    title: document.title.trim(),
+  };
+}
+
 export function mapCmsWebStory(document: WebStory): PublicWebStory {
-  const poster = mapCmsMedia(document.posterImage, "Web Story poster");
+  const card = mapCmsWebStoryCard(document);
   const publisherLogo = mapCmsMedia(
     document.publisherLogo,
     "Web Story publisher logo",
   );
 
   return {
-    posterImage: poster.url,
+    ...card,
     ...(document.posterLandscape
       ? {
           posterLandscape: mapCmsMedia(
@@ -142,8 +157,6 @@ export function mapCmsWebStory(document: WebStory): PublicWebStory {
         })),
       };
     }),
-    slug: document.slug,
     sortOrder: document.sortOrder,
-    title: document.title.trim(),
   };
 }

@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { mapCmsWebStory } from "../src/cms/web-story-data.ts";
+import {
+  mapCmsWebStory,
+  mapCmsWebStoryCard,
+} from "../src/cms/web-story-data.ts";
 import { renderWebStoryHtml } from "../src/cms/web-story-html.ts";
 import {
   getAllWebStoryRevalidationPaths,
@@ -123,6 +126,18 @@ function story(overrides = {}) {
     ...overrides,
   };
 }
+
+test("maps only the Web Story fields used by listing cards", () => {
+  assert.deepEqual(mapCmsWebStoryCard(story()), {
+    posterImage: "/api/media/file/story-1.jpg",
+    slug: "example-story",
+    title: "Example & Story",
+  });
+  assert.throws(
+    () => mapCmsWebStoryCard(story({ posterImage: 1 })),
+    /relationship was not populated/,
+  );
+});
 
 test("maps the complete ordered Web Story contract", () => {
   const result = mapCmsWebStory(story());
