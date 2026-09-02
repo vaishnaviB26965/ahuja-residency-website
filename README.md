@@ -162,7 +162,10 @@ Blog pagination, News listing, article details, related cards and sitemap all re
 same published records. The checked-in public-route manifest retains the reviewed
 article URL inventory, while unpublishing removes a Post from every guest consumer
 without a reconstruction fallback. Paired `blog-page` and `news-page` content owns
-only the static listing-page titles and metadata.
+only the static listing-page titles, metadata, and opt-in redesign interface copy.
+The Blog redesign restyles the real nine-post CMS pages without adding the preliminary
+HTML's unsupported topic or month filters; their product and data-model decision is
+tracked in `ROADMAP.md`.
 
 Files, components, types, and message groups use plain guest-facing terms such as
 `PropertyListings` and `PropertyCityFilter`. Avoid CMS and SEO jargon such as

@@ -3,5 +3,12 @@
     "title": "ブログ | Ahuja Residences",
     "description": "Ahuja Residencesがお届けする、旅行、宿泊、ホスピタリティ、イベントに関する情報をご覧ください。"
   },
-  "title": "ブログ"
+  "title": "ブログ",
+  "redesign": {
+    "title": "心地よく滞在するためのヒント",
+    "description": "グルグラム、デリー、アーメダバード、マネサールでの滞在、仕事、イベント開催に役立つガイドをお届けします。",
+    "categoryLabel": "ブログ",
+    "morePostsLabel": "さらに記事を見る",
+    "previousPostsLabel": "前の記事を見る"
+  }
 }

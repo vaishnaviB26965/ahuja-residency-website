@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { getBlogPageContent } from "@/content/blog-page";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
-import { PageHero } from "../_components/PageHero";
-import { BlogListings } from "./_components/BlogListings";
+import { BlogPageView } from "./_components/BlogPageView";
 
 type BlogsPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 export async function generateMetadata({
@@ -20,14 +21,20 @@ export async function generateMetadata({
   });
 }
 
-export default async function BlogsPage({ params }: BlogsPageProps) {
-  const { locale } = await params;
+export default async function BlogsPage({
+  params,
+  searchParams,
+}: BlogsPageProps) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getBlogPageContent(locale);
+  const review = resolveDesignReview(query.design);
 
   return (
-    <main id="main-content">
-      <PageHero title={content.title} />
-      <BlogListings locale={locale} page={1} />
-    </main>
+    <BlogPageView
+      content={content}
+      design={review.enabled ? review.design : undefined}
+      locale={locale}
+      page={1}
+    />
   );
 }

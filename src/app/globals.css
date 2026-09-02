@@ -242,7 +242,8 @@ body:has(dialog[open]) {
     both;
 }
 
-.home-design-system {
+.home-design-system,
+.blog-design-system {
   --color-page: #f5f4f1;
   --color-surface: #ffffff;
   --color-ink: #12253c;

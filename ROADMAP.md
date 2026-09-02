@@ -102,6 +102,16 @@ content ownership, and booking-provider cooperation are confirmed.
   decision, compare the linked current Production page with the named preliminary
   HTML page and record whether the action is mapped, relabeled, implemented, or
   deliberately omitted. Exit with no dead, placeholder, or misleading action.
+- [ ] Review the proposed Blog filtering with Diya (design/product). The current
+  Production `/blogs/` page has no archive filters, and the existing Post tags are
+  optional, free-form SEO phrases rather than the normalized Hotels, Serviced
+  Apartments, and Banquets topics proposed by `AR preliminary
+  designs/news.dc.html`. The opt-in Blog redesign therefore keeps the real CMS
+  archive and publication dates but deliberately omits both topic and month filter
+  controls. Decide whether to omit filtering permanently or introduce an approved,
+  editor-readable topic model that covers every retained Blog article; do not infer
+  categories from titles or tags. Exit with every filter backed by complete CMS data
+  and a defined empty, pagination, English, and Japanese state.
 - [ ] Complete the homepage content-readiness review before approval. Populate an
   approved review dataset with published Properties and Venues so their real
   new-design states can be checked. This includes AIR and Mayfield homepage images,
