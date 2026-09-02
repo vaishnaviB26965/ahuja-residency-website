@@ -27,6 +27,7 @@ type ListingProperty = Pick<
   | "name"
   | "slug"
   | "sortOrder"
+  | "summary"
 >;
 
 export function mapCmsPropertyListing(
@@ -49,6 +50,7 @@ export function mapCmsPropertyListing(
     image: mapCmsMedia(document.listingImage, "Listing image").url,
     slug: document.slug,
     sortOrder: document.sortOrder,
+    summary: document.summary,
     title: document.listingTitle?.trim() || document.name,
   };
 }

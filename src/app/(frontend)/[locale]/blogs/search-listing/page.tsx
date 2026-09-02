@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { getHomeContent } from "@/content/home";
 import {
   getPropertyCityLabel,
   getPropertyListingsContent,
 } from "@/content/property-listings";
 import { getPropertySearchContent } from "@/content/property-search";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
@@ -13,6 +15,7 @@ import {
   getPropertySearchResults,
   resolvePropertySearchFilters,
 } from "../../_data/propertySearch";
+import { AllStaysPageNew } from "./_components/AllStaysPageNew";
 
 type SearchPageProps = {
   params: Promise<{ locale: Locale }>;
@@ -39,14 +42,32 @@ export default async function SearchPage({
   searchParams,
 }: SearchPageProps) {
   const { locale } = await params;
+  const query = await searchParams;
   const content = getPropertySearchContent(locale);
   const listingsContent = getPropertyListingsContent(locale);
-  const t = await getTranslations({ locale, namespace: "propertyListings" });
-  const filters = resolvePropertySearchFilters(await searchParams);
-  const results = await getPropertySearchResults(filters, locale);
+  const filters = resolvePropertySearchFilters(query);
+  const review = resolveDesignReview(query.design);
+  const [results, t] = await Promise.all([
+    getPropertySearchResults(filters, locale),
+    getTranslations({ locale, namespace: "propertyListings" }),
+  ]);
   const locationLabel = filters.location
     ? getPropertyCityLabel(listingsContent.cities, filters.location)
     : undefined;
+
+  if (review.design === "new") {
+    return (
+      <AllStaysPageNew
+        content={content}
+        design={review.design}
+        filters={filters}
+        listingsContent={listingsContent}
+        locale={locale}
+        results={results}
+        searchContent={getHomeContent(locale).introduction.search}
+      />
+    );
+  }
 
   return (
     <main id="main-content">

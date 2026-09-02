@@ -20,6 +20,7 @@ export type StayLength = (typeof stayLengthOptions)[number];
 export const propertySearchLocationParam = "field[ap_locations]";
 export const propertySearchStayLengthParam = "field[ap_how-many-days]";
 export const propertySearchPostTypeParam = "post_type";
+export const propertySearchTypeParam = "stay-type";
 
 export type PropertySearchListing = PropertyListing & {
   href: string;
@@ -55,6 +56,7 @@ const stayLengths = new Set<StayLength>(stayLengthOptions);
 
 export type PropertySearchFilters = {
   location?: string;
+  propertyType?: PropertySearchListing["propertyType"];
   stayLength?: StayLength;
 };
 
@@ -74,15 +76,24 @@ export function resolvePropertySearchFilters(
     requestedStayLength && stayLengths.has(requestedStayLength as StayLength)
       ? (requestedStayLength as StayLength)
       : undefined;
+  const requestedPropertyType = firstValue(
+    parameters[propertySearchTypeParam],
+  );
+  const resolvedPropertyType =
+    requestedPropertyType === "hotel" ||
+    requestedPropertyType === "service-apartment"
+      ? requestedPropertyType
+      : undefined;
 
   return {
     ...(resolvedLocation ? { location: resolvedLocation } : {}),
+    ...(resolvedPropertyType ? { propertyType: resolvedPropertyType } : {}),
     ...(resolvedStayLength ? { stayLength: resolvedStayLength } : {}),
   };
 }
 
 export async function getPropertySearchResults(
-  { location, stayLength }: PropertySearchFilters,
+  { location, propertyType, stayLength }: PropertySearchFilters,
   locale: Locale,
 ) {
   const [localizedHotels, localizedApartments] = await Promise.all([
@@ -104,6 +115,8 @@ export async function getPropertySearchResults(
 
   return listings.filter((property) => {
     const matchesLocation = !location || property.city === location;
+    const matchesPropertyType =
+      !propertyType || property.propertyType === propertyType;
     const matchesStayLength =
       !stayLength ||
       (hotelStayLengths.has(stayLength)
@@ -112,7 +125,7 @@ export async function getPropertySearchResults(
             property.slug !== "ahuja-residency-parklane")
         : property.propertyType === "service-apartment");
 
-    return matchesLocation && matchesStayLength;
+    return matchesLocation && matchesPropertyType && matchesStayLength;
   });
 }
 

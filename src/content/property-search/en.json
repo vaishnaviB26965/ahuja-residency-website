@@ -4,6 +4,25 @@
     "description": "Find Ahuja Residences hotels and serviced apartments by location and length of stay."
   },
   "title": "Available properties",
+  "redesign": {
+    "search": {
+      "ariaLabel": "Find a stay",
+      "locationLabel": "Destination",
+      "allLocations": "All cities",
+      "stayLengthLabel": "Length of stay",
+      "allStayLengths": "Any length",
+      "submit": "Search"
+    },
+    "filterAriaLabel": "Filter by accommodation type",
+    "allStays": "All stays",
+    "hotels": "Hotels",
+    "serviceApartments": "Serviced apartments",
+    "title": "All stays",
+    "resultCountSuffix": " properties",
+    "hotelLabel": "Hotel",
+    "serviceApartmentLabel": "Service apartment",
+    "viewProperty": "View Property"
+  },
   "noResults": {
     "title": "No matching properties",
     "description": "Try another location or length of stay.",

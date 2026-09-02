@@ -3802,6 +3802,7 @@ test("maps a published CMS listing into the public card contract", () => {
     image: "/api/media/file/listing.webp",
     slug: "pilot-property",
     sortOrder: 1,
+    summary: "Summary",
     title: "Listing title",
   });
 });

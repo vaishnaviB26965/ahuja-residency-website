@@ -4,6 +4,25 @@
     "description": "ロケーションと滞在期間から、Ahuja Residencesのホテルとサービスアパートメントを検索できます。"
   },
   "title": "ご利用可能な施設",
+  "redesign": {
+    "search": {
+      "ariaLabel": "滞在先を探す",
+      "locationLabel": "目的地",
+      "allLocations": "すべての都市",
+      "stayLengthLabel": "滞在期間",
+      "allStayLengths": "期間を指定しない",
+      "submit": "検索"
+    },
+    "filterAriaLabel": "宿泊施設の種類で絞り込む",
+    "allStays": "すべての滞在先",
+    "hotels": "ホテル",
+    "serviceApartments": "サービスアパートメント",
+    "title": "すべての滞在先",
+    "resultCountSuffix": "件の施設",
+    "hotelLabel": "ホテル",
+    "serviceApartmentLabel": "サービスアパートメント",
+    "viewProperty": "施設を見る"
+  },
   "noResults": {
     "title": "条件に一致する施設がありません",
     "description": "別のロケーションまたは滞在期間をお試しください。",

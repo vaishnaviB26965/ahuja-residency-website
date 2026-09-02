@@ -43,6 +43,7 @@ async function queryPropertyListingsFromPayload(
       name: true,
       slug: true,
       sortOrder: true,
+      summary: true,
     },
     sort: "sortOrder",
     user,
