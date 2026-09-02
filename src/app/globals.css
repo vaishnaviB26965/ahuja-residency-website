@@ -465,6 +465,13 @@ html:lang(ja) .home-typography .property-carousel-title {
     color: var(--color-brand);
   }
 
+  .site-desktop-nav > ul > li:hover > a,
+  .site-desktop-nav > ul > li:focus-within > a,
+  .site-desktop-nav > ul > li:hover > details > summary,
+  .site-desktop-nav > ul > li:focus-within > details > summary {
+    color: #65d2eb;
+  }
+
   .site-nav-entry:hover > .site-nav-submenu,
   .site-nav-entry:focus-within > .site-nav-submenu {
     display: block;

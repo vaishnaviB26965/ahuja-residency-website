@@ -180,8 +180,8 @@ function NavigationLink({
   const labelFor = useNavigationLabel();
   const className =
     level === 1
-      ? `font-display flex min-h-[58px] items-center border-b border-rule px-[14px] text-[22px] leading-[1.2] font-normal text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:min-h-0 nav:justify-center nav:border-0 nav:px-[clamp(8px,0.833vw,10px)] nav:py-2.5 nav:text-center nav:font-sans nav:text-[clamp(13px,calc(0.25vw+10.5px),13.5px)] nav:leading-[1.4] nav:font-medium nav:tracking-[0.05em] ${item.children ? "pr-[60px]" : "pr-[14px]"} nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white`
-      : "block px-[15px] py-2.5 text-[14px] leading-[27.2px] text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+      ? `font-display flex min-h-[58px] items-center border-b border-rule px-[14px] text-[22px] leading-[1.2] font-normal text-ink transition-colors hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:min-h-0 nav:justify-center nav:border-0 nav:px-[clamp(8px,0.833vw,10px)] nav:py-2.5 nav:text-center nav:text-[15px] nav:leading-[27.2px] nav:font-normal nav:tracking-normal ${item.children ? "pr-[60px]" : "pr-[14px]"} nav:text-white nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white`
+      : "font-display block px-[15px] py-2.5 text-[14px] leading-[27.2px] text-muted transition-colors hover:text-[#14354e] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand nav:mx-[30px] nav:px-0 nav:py-0 nav:text-[15px]";
 
   if (!item.href) {
     return null;
@@ -252,8 +252,8 @@ function NavigationItems({
                   <summary
                     className={
                       level === 1
-                        ? "site-nav-direct-toggle font-display flex h-[58px] cursor-pointer items-stretch justify-between border-b border-rule pl-[14px] text-[22px] leading-[1.2] font-normal text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:h-auto nav:min-h-0 nav:items-center nav:justify-center nav:gap-0 nav:border-0 nav:px-[clamp(8px,0.833vw,10px)] nav:py-2.5 nav:text-center nav:font-sans nav:text-[clamp(13px,calc(0.25vw+10.5px),13.5px)] nav:leading-[1.4] nav:font-medium nav:tracking-[0.05em] nav:text-white nav:hover:text-white/75 nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white"
-                        : "flex cursor-pointer items-center justify-between py-2.5 pr-2 text-[15px] leading-5 text-ink hover:text-brand focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                        ? "site-nav-direct-toggle font-display flex h-[58px] cursor-pointer items-stretch justify-between border-b border-rule pl-[14px] text-[22px] leading-[1.2] font-normal text-ink hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand nav:h-auto nav:min-h-0 nav:items-center nav:justify-center nav:gap-0 nav:border-0 nav:px-[clamp(8px,0.833vw,10px)] nav:py-2.5 nav:text-center nav:text-[15px] nav:leading-[27.2px] nav:font-normal nav:tracking-normal nav:text-white nav:focus-visible:outline-offset-2 nav:focus-visible:outline-white"
+                        : "font-display flex cursor-pointer items-center justify-between py-2.5 pr-2 text-[15px] leading-5 text-muted hover:text-[#14354e] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand nav:mx-[30px] nav:py-0 nav:pr-0 nav:leading-[27.2px]"
                     }
                   >
                     <span className="flex items-center">{labelFor(item)}</span>
