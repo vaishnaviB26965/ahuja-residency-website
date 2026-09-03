@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { getWhistleblowerPolicyContent } from "@/content/whistleblower-policy";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
+import { PageIntroNew } from "../_components/PageIntroNew";
 import { PageHero } from "../_components/PageHero";
+
+import "./whistleblower-new.css";
 
 type WhistleblowerPolicyPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 export async function generateMetadata({
@@ -50,13 +55,27 @@ function PolicyList({ items }: { items: readonly string[] }) {
 
 export default async function WhistleblowerPolicyPage({
   params,
+  searchParams,
 }: WhistleblowerPolicyPageProps) {
-  const { locale } = await params;
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getWhistleblowerPolicyContent(locale);
+  const usesNewDesign = resolveDesignReview(query.design).design === "new";
 
   return (
-    <main id="main-content">
-      <PageHero title={content.hero.title} />
+    <main
+      className={
+        usesNewDesign ? "blog-design-system policy-design-new" : undefined
+      }
+      id="main-content"
+    >
+      {usesNewDesign ? (
+        <PageIntroNew
+          description={content.metadata.description}
+          title={content.hero.title}
+        />
+      ) : (
+        <PageHero title={content.hero.title} />
+      )}
       <article className="mx-auto max-w-[1056px] space-y-10 px-5 py-[60px] sm:px-8 lg:px-0">
         <PolicySection title={content.introduction.title}>
           {content.introduction.paragraphs.map((paragraph) => (
