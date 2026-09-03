@@ -1,19 +1,15 @@
-import Image from "next/image";
-
 import type { HomeContent } from "@/content/home";
 import {
   getPropertyCityLabel,
   type PropertyListingsContent,
 } from "@/content/property-listings";
 import type { PropertySearchContent } from "@/content/property-search";
-import {
-  addDesignReviewToHref,
-  type SiteDesign,
-} from "@/design-review";
+import type { SiteDesign } from "@/design-review";
 import { Link, getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
 
 import { PropertySearchForm } from "../../../_components/PropertySearchForm";
+import { PropertyListingCardNew } from "../../../_components/PropertyListingCardNew";
 import {
   propertySearchLocationParam,
   propertySearchStayLengthParam,
@@ -62,60 +58,6 @@ function StayTypeLink({
     >
       {children}
     </Link>
-  );
-}
-
-function AllStaysCard({
-  content,
-  design,
-  eager,
-  listing,
-  locationLabels,
-}: {
-  content: PropertySearchContent["redesign"];
-  design: SiteDesign;
-  eager: boolean;
-  listing: PropertySearchListing;
-  locationLabels: PropertyListingsContent["cities"];
-}) {
-  const city = getPropertyCityLabel(locationLabels, listing.city);
-  const typeLabel =
-    listing.propertyType === "hotel"
-      ? content.hotelLabel
-      : content.serviceApartmentLabel;
-
-  return (
-    <article className="all-stays-card">
-      <Link
-        aria-label={listing.accessibleName ?? listing.title}
-        className="all-stays-card-link group"
-        href={addDesignReviewToHref(listing.href, design)}
-      >
-        <div className="all-stays-card-image">
-          <Image
-            alt=""
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
-            fill
-            loading={eager ? "eager" : "lazy"}
-            sizes="(max-width: 47.999rem) calc(100vw - 40px), 300px"
-            src={listing.image}
-          />
-        </div>
-        <div className="all-stays-card-copy">
-          <div className="all-stays-card-heading">
-            <h2>{listing.title}</h2>
-            <span>{typeLabel}</span>
-          </div>
-          <p className="all-stays-card-location">{city}</p>
-          {listing.summary ? (
-            <p className="all-stays-card-summary">{listing.summary}</p>
-          ) : null}
-          <span className="all-stays-card-action">
-            {content.viewProperty}
-          </span>
-        </div>
-      </Link>
-    </article>
   );
 }
 
@@ -216,13 +158,21 @@ export function AllStaysPageNew({
         {results.length > 0 ? (
           <div className="all-stays-list">
             {results.map((listing, index) => (
-              <AllStaysCard
-                content={redesign}
-                design={design}
+              <PropertyListingCardNew
                 eager={index < 2}
+                href={listing.href}
                 key={listing.href}
                 listing={listing}
-                locationLabels={listingsContent.cities}
+                locationLabel={getPropertyCityLabel(
+                  listingsContent.cities,
+                  listing.city,
+                )}
+                typeLabel={
+                  listing.propertyType === "hotel"
+                    ? redesign.hotelLabel
+                    : redesign.serviceApartmentLabel
+                }
+                viewLabel={redesign.viewProperty}
               />
             ))}
           </div>

@@ -50,7 +50,7 @@ export default async function HotelPage({
   const review = resolveDesignReview(query.design);
 
   return city ? (
-    <HotelListings activeCity={city} locale={locale} />
+    <HotelListings activeCity={city} design={review.design} locale={locale} />
   ) : (
     <PropertyPage
       design={review.design}

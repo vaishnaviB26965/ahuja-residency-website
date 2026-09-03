@@ -53,7 +53,11 @@ export default async function ServiceApartmentPage({
   const review = resolveDesignReview(query.design);
 
   return city ? (
-    <ServiceApartmentListings activeCity={city} locale={locale} />
+    <ServiceApartmentListings
+      activeCity={city}
+      design={review.design}
+      locale={locale}
+    />
   ) : (
     <PropertyPage
       design={review.design}
