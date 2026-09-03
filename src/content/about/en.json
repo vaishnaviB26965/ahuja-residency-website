@@ -335,6 +335,13 @@
       }
     ]
   },
+  "redesign": {
+    "storyTitle": "Our story",
+    "beginningLabel": "The beginning",
+    "todayLabel": "Still family-run",
+    "exploreAllStays": "Explore all stays",
+    "historyImageAlt": "An archival photograph of a child seated in a guest room"
+  },
   "contact": {
     "overline": "Contact Us",
     "title": "Let’s Make Your Next Stay Effortless",

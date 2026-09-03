@@ -335,6 +335,13 @@
       }
     ]
   },
+  "redesign": {
+    "storyTitle": "私たちの歩み",
+    "beginningLabel": "はじまり",
+    "todayLabel": "家族経営の現在へ",
+    "exploreAllStays": "すべての滞在先を見る",
+    "historyImageAlt": "客室に座る子どもを写した古い写真"
+  },
   "contact": {
     "overline": "お問い合わせ",
     "title": "次の滞在を、もっと快適に",

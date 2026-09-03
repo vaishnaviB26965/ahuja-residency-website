@@ -3,6 +3,13 @@ import type { AboutContent } from "@/content/about";
 import { ActionLink } from "../../_components/Action";
 import { AboutSectionHeading } from "./AboutSectionHeading";
 
+export const aboutPromiseImages = {
+  apartments:
+    "https://ahujaresidences.com/wp-content/uploads/2025/04/dlf-park-place.jpg",
+  hotels:
+    "https://ahujaresidences.com/wp-content/uploads/2025/03/261A1128.jpg",
+} as const;
+
 export function AboutPromise({
   content,
 }: {
@@ -26,7 +33,7 @@ export function AboutPromise({
               className="object-cover"
               fill
               sizes="(min-width: 1024px) 45vw, calc(100vw - 40px)"
-              src="https://ahujaresidences.com/wp-content/uploads/2025/03/261A1128.jpg"
+              src={aboutPromiseImages.hotels}
             />
           </div>
           <div className="lg:px-5">
@@ -71,7 +78,7 @@ export function AboutPromise({
               className="object-cover"
               fill
               sizes="(min-width: 1024px) 45vw, calc(100vw - 40px)"
-              src="https://ahujaresidences.com/wp-content/uploads/2025/04/dlf-park-place.jpg"
+              src={aboutPromiseImages.apartments}
             />
           </div>
         </div>

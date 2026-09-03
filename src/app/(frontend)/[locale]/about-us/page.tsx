@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { getAboutContent } from "@/content/about";
+import { getContactContent } from "@/content/contact";
+import { getHomeContent } from "@/content/home";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../_components/ContactCta";
 import { PageHero } from "../_components/PageHero";
+import { AboutPageNew } from "./_components/AboutPageNew";
 import { AboutDirectors } from "./_components/AboutDirectors";
 import { AboutIntroduction } from "./_components/AboutIntroduction";
 import { AboutOfferings } from "./_components/AboutOfferings";
@@ -13,6 +17,7 @@ import { AboutValues } from "./_components/AboutValues";
 
 type AboutUsPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 export async function generateMetadata({
@@ -24,9 +29,23 @@ export async function generateMetadata({
   return getLocalizedPageMetadata({ locale, metadata, path: "/about-us/" });
 }
 
-export default async function AboutUsPage({ params }: AboutUsPageProps) {
-  const { locale } = await params;
+export default async function AboutUsPage({
+  params,
+  searchParams,
+}: AboutUsPageProps) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getAboutContent(locale);
+
+  if (resolveDesignReview(query.design).design === "new") {
+    return (
+      <AboutPageNew
+        content={content}
+        contactDetails={getContactContent(locale).hero}
+        hospitalityServices={getHomeContent(locale).hospitalityServices}
+        locale={locale}
+      />
+    );
+  }
 
   return (
     <main id="main-content">
