@@ -84,12 +84,11 @@ direction.
   expectations, dining, meetings, and exact supplied FAQ treatment. The 500+
   Properties, 2,500 Rooms, and 8 Cities statistics are static values approved by the
   product owner on 2026-09-02. AIR and Mayfield images resolve from their published
-  Property media, the stay-type images resolve from the explicitly selected Sunder
-  Nagar Hotel and Shanti Niketan Service Apartment, and dining and
-  meetings resolve from the existing `air-cafe-breeze:food-card` and
-  `air-aura-meeting-room:meeting-card` Venue roles. These six roles now require their
-  published CMS relationships and have no local photo fallback; publication logos
-  remain fixed optimized local assets. The redesign's single `Explore properties`
+  Property media, while dining and meetings resolve from the existing
+  `air-cafe-breeze:food-card` and `air-aura-meeting-room:meeting-card` Venue roles.
+  These four roles require their published CMS relationships and have no local photo
+  fallback. The two stay-type category images and publication logos remain fixed,
+  optimized local artwork. The redesign's single `Explore properties`
   carousel consumes the existing unfiltered all-property search order, category,
   localized city label, CMS image, and verified detail link for every published Hotel
   and Service Apartment. `View all stays` points to that same existing result route
@@ -99,9 +98,10 @@ direction.
   Tripadvisor source labels, quote marks, and five-star presentation in paired
   redesign content; the standalone Testimonials route remains Payload-driven.
 - Asset comparison found that the supplied hero is the AIR `Copy-of-3.6` property
-  image. The supplied apartment card photo matches the existing `77582-1` media source,
-  but current production evidence owns that image under the AR Suites KLJ Square Hotel,
-  so the redesign does not relabel it as a Service Apartment record. The inspected
+  image. The supplied Serviced Apartment category photo matches the existing `77582-1`
+  media source, which current production evidence owns under the AR Suites KLJ Square
+  Hotel. The category tile therefore treats it as fixed editorial artwork rather than
+  relabeling or assigning it to a Service Apartment record. The inspected
   local database initially contained only 65 Media and two draft Properties, so it was
   not used to approve the image roles. A fresh isolated database restored from the
   later complete checkpoint supplies the real published relationships without
@@ -170,12 +170,12 @@ direction.
   restored into a new loopback-only review database. The restore reproduced 16
   migrations, 1,079 Media, 41 published Properties, 16 published Venues, 89
   Testimonials, and 31 Web Stories without changing the prior local review database
-  or Production. The English redesign rendered its hero, Hotel, Service Apartment,
-  Mayfield, Café Breeze, and Aura images from the existing public Preview Blob store
-  using only its validated read-only hostname. None resolved from Payload's local
-  `/api/media/file/` route or `/images/home-new/`; the six temporary local photos and
-  their fallback content fields were removed. The four publication logos remain the
-  only homepage redesign images in that fixed local directory.
+  or Production. The English redesign rendered its hero, Mayfield, Café Breeze, and
+  Aura images from the existing public Preview Blob store using only its validated
+  read-only hostname. None resolved from Payload's local `/api/media/file/` route.
+  Temporary migration-only photo fallbacks and their content fields were removed;
+  the two approved stay-type images and four publication logos are intentional fixed
+  artwork under `/images/home-new/`.
 - On 2026-09-02, the completed styling audit confirmed the redesign header and footer,
   exact four-card review grid with 20 rust stars, six expectation icons, static
   statistics, corrected Mayfield atrium, explicit stay-type imagery, and exact FAQ
@@ -191,6 +191,15 @@ direction.
   preserved `design=new` and rendered 41 unique published property links through the
   existing unfiltered search route. No preliminary placeholder sector, description,
   price, or rating was introduced.
+- On 2026-09-03, design feedback confirmed that the Hotel and Serviced Apartment
+  category tiles should use the exact photographs selected in `home.dc.html`, while
+  the property carousel should continue to use each published property's real CMS
+  media and existing order. The two category photographs were converted to optimized
+  local WebP artwork without changing the carousel query or card media behavior. The
+  desktop local preview loaded both category images with no browser error, while all
+  visible carousel cards continued to resolve from published Preview Blob media.
+  Node 24 checks passed ESLint, strict TypeScript, all 173 Node tests, the locale and
+  route audits, and `git diff --check`.
 
 ## Property-template readiness audit — 2026-09-02
 
@@ -593,6 +602,50 @@ direction.
   Webpack production build compiled, typechecked and generated all 325 pages against
   the restored local data. No migration guard was disabled and no frontend fallback
   records were added.
+
+## Pattern-led current-only route pass — 2026-09-03
+
+- The route manifest and implemented route sources resolve the requested scope to
+  exactly 89 retained identities: 11 Hotel and Service Apartment listings, the News
+  archive and 62 Blog/News details, four restaurant/event details, two destination
+  pages, two business/service pages, three resource pages, three utility/legal pages,
+  and the English-only Web Stories archive. The 31 individual AMP Web Stories and the
+  Careers redirect remain outside this styling pass.
+- Accommodation listings reuse the completed All Stays card and listing treatment
+  without changing each route's Hotel or Service Apartment boundary or city filter.
+  Blog and News details share one new editorial article component while preserving
+  Blog tags, News sharing, localized CMS bodies, structured data, metadata, and
+  related-post behavior. Contact, Gallery, Testimonials, status pages, the policy,
+  and Web Stories keep their existing data sources and interactions beneath the
+  established typography, surfaces, rules, cards, and action geometry.
+- Asagao, Café Breeze, Meetings, Banquets, New Delhi, Pune, Hospitality Services and
+  Partner With Us retain their current information order and use semantic classes
+  under one scoped pattern stylesheet. Their existing telephone, email, Contact,
+  property, About and venue links remain the only actions. The pass adds no new CMS
+  field, schema, dependency, route, query endpoint, client state, price, availability,
+  rating, statistic, policy, review, fallback record, form, booking behavior, filter,
+  or unsupported claim.
+- Desktop review covered each English route family; 390-by-844 mobile review covered
+  representative English and Japanese pages, including listing filters, Gallery tabs
+  and lightbox, Web Stories, event-capacity content, destination sections, and service
+  calls to action. The checked pages retained one main landmark and level-one heading,
+  stayed within the viewport, used real hosted media, and produced no browser console
+  error. Internal route actions retained `design=new` only while explicit review mode
+  was active.
+- A paced HTTP smoke audit generated its inventory from the route manifest and loaded
+  all 177 supported review URLs: English and Japanese for 88 localized identities,
+  plus the English-only Web Stories archive. Three Blog requests exceeded the initial
+  45-second development-server warm-up timeout and returned HTTP 200 immediately when
+  rerun individually. A separate 65-case mode audit across seven representative page
+  families confirmed that clean, explicit `current`, unknown, and repeated values all
+  omit the new body marker, while the single explicit `new` value selects it in both
+  languages where supported.
+- The final Node 24 checks passed ESLint, strict TypeScript, all 173 Node tests, the
+  167-message and 1,548-value locale audit, the 176-route audit, and
+  `git diff --check`. The normal Turbopack `pnpm build`, supplied with the existing
+  local database and read-only public-media settings, compiled in 10.8 seconds,
+  typechecked, and generated all 325 pages. Payload emitted its expected warning that
+  a read-only local build has no upload adapter; no upload or write path was exercised.
 
 ## Deferred intentionally
 

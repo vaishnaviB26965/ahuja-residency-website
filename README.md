@@ -43,12 +43,12 @@ Keeping the Japanese sans face native avoids forcing a large CJK body-font downl
 The unfinished preliminary designs are being adopted as the target direction through
 reviewable, opt-in slices. The homepage owns the first complete composition: its new
 editorial story, stay-type, managed-housing, trust, dining, meetings, and FAQ sections
-use the scoped redesign palette and shared Action components. The hero, stay-type,
-managed-housing, dining, and meetings images resolve only from existing published
-Property and Venue media relationships; there is no duplicate frontend photo
-fallback. Publication logos stay optimized under `public/images/home-new`, while
-property cards and shared media remain owned by published Payload records. The four
-homepage review excerpts, approved statistics, and exact preliminary-design FAQ
+use the scoped redesign palette and shared Action components. The hero,
+managed-housing, dining, and meetings images resolve from existing published
+Property and Venue media relationships. The two stay-type category images and
+publication logos are fixed design artwork optimized under `public/images/home-new`,
+while property cards and shared media remain owned by published Payload records. The
+four homepage review excerpts, approved statistics, and exact preliminary-design FAQ
 selection are homepage-only editorial content in the paired redesign files; the
 standalone Testimonials and FAQ routes remain CMS-owned. The single redesign
 `Explore properties` carousel and its `View all stays` destination reuse the existing
@@ -74,9 +74,12 @@ The `/restaurants-banquet/` route owns the opt-in combined Events composition fr
 the supplied `events.dc.html`. It keeps all four current event categories and their
 meeting or banquet links, all three city summaries and links, all three guest
 stories, and every capacity row whose Venue remains published. The narrower
-`/meetings/` and `/banquets/` routes keep their current bodies. Proposal and contact
-actions use the existing telephone and local Contact Us handoffs; no event form or
-guest-data delivery behavior is inferred from the styling.
+`/meetings/` and `/banquets/` routes keep their current bodies on clean and explicit
+`current` URLs; their `new` variants retain those same details and actions while
+adopting the shared Events typography, surfaces, spacing, and capacity-table rules.
+Proposal and contact actions use the existing telephone and local Contact Us
+handoffs; no event form or guest-data delivery behavior is inferred from the
+styling.
 The `/about-us/` route owns one opt-in About composition spanning the supplied
 `story.dc.html` and `team.dc.html` directions because the current public information
 architecture already combines both under `#overview` and `#our_team`. It retains all
@@ -104,8 +107,17 @@ testimonials, and FAQs render only when that property's published record contain
 them. The redesign reuses each property's current summary, amenities, media,
 booking-provider handoff or enquiry state, and related-property relationships; it
 does not synthesize missing records or property-specific fallback content. Other page
-families retain their current composition until reviewed. The extracted system,
-responsive
+families without dedicated preliminary HTML now have an MVP pattern-led review
+variant rather than a speculative bespoke composition. The 89-route pass covers 11
+Hotel and Service Apartment listings, the News archive and all 62 Blog/News details,
+four restaurant/event details, New Delhi and Pune, Hospitality Services and Partner
+With Us, Contact, Gallery and Testimonials, Booking Confirmation, Thank You and the
+Whistleblower Policy, plus the English-only Web Stories archive. Each `new` body
+keeps its current information architecture, real CMS or paired content, metadata,
+structured data, and working actions while applying the closest completed family's
+typography, color, spacing, card, image, rule, and responsive language. No new CMS
+field, data source, public route, price, claim, filter, form, booking behavior, or
+frontend fallback record was introduced. The extracted system, responsive
 limitations, implemented boundary, and deferred work are recorded in
 [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
 
@@ -227,7 +239,10 @@ without a reconstruction fallback. Paired `blog-page` and `news-page` content ow
 only the static listing-page titles, metadata, and opt-in redesign interface copy.
 The Blog redesign restyles the real nine-post CMS pages without adding the preliminary
 HTML's unsupported topic or month filters; their product and data-model decision is
-tracked in `ROADMAP.md`.
+tracked in `ROADMAP.md`. The News archive and all Blog and News detail routes reuse
+that editorial language while keeping each published article, Blog tags, News share
+actions, metadata, structured data, and related-record behavior owned by the existing
+Post flow.
 
 Files, components, types, and message groups use plain guest-facing terms such as
 `PropertyListings` and `PropertyCityFilter`. Avoid CMS and SEO jargon such as

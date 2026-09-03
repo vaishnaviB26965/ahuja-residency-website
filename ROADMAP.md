@@ -83,6 +83,19 @@ content ownership, and booking-provider cooperation are confirmed.
   inventories rather than guest routes. Unsupported facts, filters, prices, and
   actions remain in the owner-specific approval items below; this completion does
   not approve them or trigger final consolidation.
+- [x] Extend the established redesign patterns to all 89 retained current-only route
+  identities that have no dedicated preliminary HTML. This covers 11 scoped
+  accommodation listings; the News archive and all 62 Blog/News details; four
+  restaurant/event details; New Delhi and Pune; Hospitality Services and Partner
+  With Us; Contact, Gallery and Testimonials; Booking Confirmation, Thank You and
+  Whistleblower Policy; and the English-only Web Stories archive. Each explicit
+  `?design=new` body preserves its current information order, published CMS or paired
+  content, metadata, structured data, working actions, optional-data behavior, and
+  language availability while adopting a completed family's visual language. Clean,
+  explicit `current`, unknown, and repeated design values remain current. No new CMS
+  field, dependency, route, price, claim, fallback record, booking behavior, filter,
+  form, or unsupported action was added. Evidence and the exact boundary live in
+  [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
 - [ ] Consolidate every temporary design-review flag before launch. While review is
   active, the plain URL remains the current guest experience and explicit
   `?design=current` and `?design=new` URLs may compare approved page-level
@@ -123,14 +136,15 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Complete the homepage content-readiness review before approval. Populate an
   approved review dataset with published Properties and Venues so their real
   new-design states can be checked. This includes AIR and Mayfield homepage images,
-  the explicitly selected Sunder Nagar Hotel and Shanti Niketan Service Apartment,
   `air-cafe-breeze`, and `air-aura-meeting-room`. The complete isolated review
-  checkpoint now verifies those
-  relationships and the temporary local photo fallbacks have been removed. Before
+  checkpoint now verifies those relationships. The Hotel and Serviced Apartment
+  category tiles use the exact supplied design artwork as fixed, optimized local
+  assets rather than assigning those generic photographs to Property records. Before
   approval, confirm the same records and media rights in the owner-approved deployment
-  dataset and confirm sources and usage approval for the four supplied review
-  excerpts. The product owner confirmed the static 500+ Properties, 2,500 Rooms, and
-  8 Cities figures for this redesign slice on 2026-09-02. Decide whether the omitted
+  dataset and confirm sources and usage approval for the two category images and four
+  supplied review excerpts. The product owner confirmed the static 500+ Properties,
+  2,500 Rooms, and 8 Cities figures for this redesign slice on 2026-09-02. Decide
+  whether the omitted
   mobile booking actions should map to a local function, be relabeled, or remain
   absent. The redesign's single `Explore properties` carousel and `View all stays`
   action are carried forward because the existing unfiltered property-search route
@@ -209,7 +223,8 @@ content ownership, and booking-provider cooperation are confirmed.
   `https://ahujaresidences.com/restaurants-banquet/`, the local route is
   `/restaurants-banquet/`, and the target is `AR preliminary
   designs/events.dc.html`; the narrower `/meetings/` and `/banquets/` routes remain
-  separate current-detail pages. The opt-in composition uses the four existing event
+  separate detail pages whose opt-in styling keeps their current content and
+  behavior. The combined Events composition uses the four existing event
   categories and their real local links, the three current city summaries and links,
   all three current guest stories, and the shared 10-row capacity dataset filtered
   through published Venue records. It adds no replacement Venue inventory, form,
