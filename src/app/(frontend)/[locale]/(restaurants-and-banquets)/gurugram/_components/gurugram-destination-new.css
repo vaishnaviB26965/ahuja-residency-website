@@ -1,0 +1,472 @@
+.gurugram-design-new {
+  --gurugram-page: #f5f4f1;
+  --gurugram-panel: #e9e8e4;
+  --gurugram-ink: #12253c;
+  --gurugram-copy: #3c4753;
+  --gurugram-muted: #737b85;
+  --gurugram-rule: #cfcec8;
+  --gurugram-blue: #123a66;
+  background: var(--gurugram-page);
+  color: var(--gurugram-ink);
+}
+
+.gurugram-new-hero {
+  position: relative;
+  display: flex;
+  min-height: clamp(19rem, 42vw, 28.75rem);
+  isolation: isolate;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--gurugram-ink);
+}
+
+.gurugram-new-hero > img {
+  z-index: -2;
+}
+
+.gurugram-new-hero > div:first-of-type {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(8 17 30 / 25%), rgb(8 17 30 / 72%));
+}
+
+.gurugram-new-hero > div:last-child {
+  width: 100%;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem) clamp(2rem, 4vw, 2.75rem);
+  color: white;
+}
+
+.gurugram-new-hero nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: rgb(255 255 255 / 72%);
+  font-size: 0.78125rem;
+}
+
+.gurugram-new-hero nav a {
+  color: inherit;
+}
+
+.gurugram-new-hero nav span:last-child {
+  color: white;
+}
+
+.gurugram-new-hero h1,
+.gurugram-new-properties h2,
+.gurugram-new-property-copy h3,
+.gurugram-new-events h2,
+.gurugram-new-event-group h3,
+.gurugram-new-event-contact h3,
+.gurugram-new-cta h2,
+.gurugram-new-empty h3 {
+  font-family: var(--font-site-display);
+  font-weight: 300;
+  letter-spacing: -0.015em;
+}
+
+.gurugram-new-hero h1 {
+  margin-top: 0.875rem;
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  line-height: 1.03;
+}
+
+.gurugram-new-introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(12rem, 0.55fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.gurugram-new-introduction > p:first-child {
+  max-width: 48rem;
+  color: var(--gurugram-copy);
+  font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  line-height: 1.7;
+}
+
+.gurugram-new-introduction > p:last-child {
+  align-self: start;
+  padding-block: 1rem;
+  border-block: 1px solid var(--gurugram-rule);
+  color: var(--gurugram-muted);
+  font-size: 0.875rem;
+}
+
+.gurugram-new-introduction strong {
+  margin-right: 0.25rem;
+  color: var(--gurugram-ink);
+  font-family: var(--font-site-display);
+  font-size: 1.75rem;
+  font-weight: 300;
+}
+
+.gurugram-new-properties,
+.gurugram-new-events {
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.gurugram-new-properties > header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.gurugram-new-properties h2,
+.gurugram-new-events h2 {
+  font-size: clamp(1.875rem, 3vw, 2.375rem);
+  line-height: 1.12;
+}
+
+.gurugram-new-properties > header > a,
+.gurugram-new-event-group a {
+  flex: none;
+  border-bottom: 1px solid currentcolor;
+  color: var(--gurugram-blue);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.gurugram-new-property-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.gurugram-new-property-card {
+  contain-intrinsic-block-size: auto 32rem;
+  content-visibility: auto;
+}
+
+.gurugram-new-property-card > a {
+  display: block;
+  outline-offset: 0.25rem;
+}
+
+.gurugram-new-property-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--gurugram-panel);
+}
+
+.gurugram-new-property-copy {
+  padding-top: 1.25rem;
+}
+
+.gurugram-new-property-copy > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.gurugram-new-property-copy h3 {
+  font-size: 1.375rem;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.gurugram-new-property-copy > div > span {
+  flex: none;
+  color: var(--gurugram-muted);
+  font-size: 0.65625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gurugram-new-property-location {
+  margin-top: 0.375rem;
+  color: var(--gurugram-muted);
+  font-size: 0.8125rem;
+}
+
+.gurugram-new-property-summary {
+  display: -webkit-box;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  color: var(--gurugram-copy);
+  font-size: 0.90625rem;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.gurugram-new-property-action {
+  display: inline-block;
+  margin-top: 1rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--gurugram-rule);
+  color: var(--gurugram-blue);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.gurugram-new-property-card:hover .gurugram-new-property-action {
+  color: #9c5b3f;
+}
+
+.gurugram-new-empty {
+  padding-block: 2.5rem;
+  border-block: 1px solid var(--gurugram-rule);
+}
+
+.gurugram-new-empty h3 {
+  font-size: 1.5rem;
+}
+
+.gurugram-new-empty p {
+  margin-top: 0.625rem;
+  color: var(--gurugram-copy);
+}
+
+.gurugram-new-events {
+  background: var(--gurugram-panel);
+}
+
+.gurugram-new-events > p,
+.gurugram-new-event-contact span {
+  color: var(--gurugram-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.gurugram-new-events-heading {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-top: 0.875rem;
+}
+
+.gurugram-new-events-heading span {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--gurugram-blue);
+  font-family: var(--font-site-display);
+  font-size: 1.0625rem;
+}
+
+.gurugram-new-events-heading > p {
+  color: var(--gurugram-copy);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.gurugram-new-event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  background: var(--gurugram-rule);
+  border: 1px solid var(--gurugram-rule);
+}
+
+.gurugram-new-event-group {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(8rem, 0.7fr) minmax(0, 1.3fr);
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: var(--gurugram-page);
+}
+
+.gurugram-new-event-image {
+  position: relative;
+  min-height: 11rem;
+  overflow: hidden;
+  background: var(--gurugram-panel);
+}
+
+.gurugram-new-event-group > div:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.gurugram-new-event-group h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+.gurugram-new-event-group ul {
+  margin-top: 0.75rem;
+  color: var(--gurugram-copy);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.gurugram-new-event-group li + li {
+  margin-top: 0.25rem;
+}
+
+.gurugram-new-event-group a {
+  margin-top: auto;
+  padding-top: 0.875rem;
+}
+
+.gurugram-new-event-contact {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--gurugram-rule);
+}
+
+.gurugram-new-event-contact h3 {
+  margin-top: 0.625rem;
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.gurugram-new-event-contact > div:last-child > p {
+  color: var(--gurugram-copy);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.gurugram-new-event-contact > div:last-child > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.gurugram-new-event-contact a:first-child {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  padding-inline: 1.5rem;
+  background: var(--gurugram-blue);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gurugram-new-event-contact a:last-child {
+  display: flex;
+  flex-direction: column;
+  color: var(--gurugram-muted);
+  font-size: 0.75rem;
+}
+
+.gurugram-new-event-contact a:last-child span {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.gurugram-new-event-contact strong {
+  color: var(--gurugram-ink);
+  font-size: 1rem;
+}
+
+.gurugram-new-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(2.75rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--gurugram-ink);
+  color: var(--gurugram-page);
+}
+
+.gurugram-new-cta h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.gurugram-new-cta > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+.gurugram-new-cta a:first-child {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  padding-inline: 2rem;
+  background: var(--gurugram-page);
+  color: var(--gurugram-blue);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gurugram-new-cta a:last-child {
+  border-bottom: 1px solid rgb(245 244 241 / 55%);
+  color: var(--gurugram-page);
+  font-size: 0.8125rem;
+}
+
+.gurugram-design-new a:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 0.25rem;
+}
+
+@media (max-width: 70rem) {
+  .gurugram-new-property-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gurugram-new-event-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 48rem) {
+  .gurugram-new-introduction,
+  .gurugram-new-events-heading,
+  .gurugram-new-event-contact {
+    grid-template-columns: 1fr;
+  }
+
+  .gurugram-new-property-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gurugram-new-property-copy > div {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+  }
+
+  .gurugram-new-event-group {
+    grid-template-columns: minmax(7.5rem, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .gurugram-new-cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 34rem) {
+  .gurugram-new-properties > header,
+  .gurugram-new-event-group {
+    align-items: flex-start;
+    grid-template-columns: 1fr;
+  }
+
+  .gurugram-new-properties > header {
+    flex-direction: column;
+  }
+
+  .gurugram-new-event-image {
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
+}

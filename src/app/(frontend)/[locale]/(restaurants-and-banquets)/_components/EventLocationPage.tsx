@@ -24,7 +24,7 @@ type VenueGroup = {
   title?: string;
 };
 
-type ResolvedVenueGroup = Omit<
+export type ResolvedVenueGroup = Omit<
   VenueGroup,
   "featuredCard" | "supportingCards"
 > & {
@@ -71,33 +71,7 @@ export async function EventLocationPage({
     throw new Error("Each event location group must have a featured-card side.");
   }
 
-  const sourceCards = location.groups.flatMap((group) => [
-    group.featuredCard,
-    ...group.supportingCards,
-  ]);
-  const venueIndex = indexVenues(
-    await queryVenues(
-      locale,
-      sourceCards.flatMap((card) =>
-        "venueKey" in card ? [card.venueKey] : [],
-      ),
-    ),
-  );
-  const groups: ResolvedVenueGroup[] = location.groups.flatMap((group) => {
-    const featuredCard = resolveCard(group.featuredCard, venueIndex);
-    if (!featuredCard) return [];
-
-    return [
-      {
-        ...group,
-        featuredCard,
-        supportingCards: group.supportingCards.flatMap((card) => {
-          const resolved = resolveCard(card, venueIndex);
-          return resolved ? [resolved] : [];
-        }),
-      },
-    ];
-  });
+  const groups = await resolveEventLocationGroups(locale, location);
 
   return (
     <main id="main-content">
@@ -144,6 +118,40 @@ export async function EventLocationPage({
       />
     </main>
   );
+}
+
+export async function resolveEventLocationGroups(
+  locale: Locale,
+  location: EventLocation,
+): Promise<ResolvedVenueGroup[]> {
+  const sourceCards = location.groups.flatMap((group) => [
+    group.featuredCard,
+    ...group.supportingCards,
+  ]);
+  const venueIndex = indexVenues(
+    await queryVenues(
+      locale,
+      sourceCards.flatMap((card) =>
+        "venueKey" in card ? [card.venueKey] : [],
+      ),
+    ),
+  );
+
+  return location.groups.flatMap((group) => {
+    const featuredCard = resolveCard(group.featuredCard, venueIndex);
+    if (!featuredCard) return [];
+
+    return [
+      {
+        ...group,
+        featuredCard,
+        supportingCards: group.supportingCards.flatMap((card) => {
+          const resolved = resolveCard(card, venueIndex);
+          return resolved ? [resolved] : [];
+        }),
+      },
+    ];
+  });
 }
 
 function resolveCard(
