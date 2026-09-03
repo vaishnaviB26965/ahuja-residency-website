@@ -3,8 +3,12 @@ import {
   getRestaurantsBanquetContent,
   type RestaurantsBanquetContent,
 } from "@/content/restaurants-banquet";
+import { getVenueCapacityContent } from "@/content/venue-capacity";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
+import { queryVenues } from "@/cms/queries/venues";
+import { indexVenues } from "@/cms/venue-data";
 import { DiningContact } from "../_components/DiningContact";
 import {
   FeatureSections,
@@ -13,9 +17,11 @@ import {
 import { ImageCardGrid } from "../_components/ImageCardGrid";
 import { TestimonialCarousel } from "../_components/TestimonialCarousel";
 import { VenuePageHero } from "../_components/VenuePageHero";
+import { EventsPageNew } from "./_components/EventsPageNew";
 
 type RestaurantsBanquetPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 const eventTypePresentations = [
@@ -151,9 +157,35 @@ export async function generateMetadata({
 
 export default async function RestaurantsBanquetsPage({
   params,
+  searchParams,
 }: RestaurantsBanquetPageProps) {
-  const { locale } = await params;
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getRestaurantsBanquetContent(locale);
+  const review = resolveDesignReview(query.design);
+
+  if (review.design === "new") {
+    const capacityContent = getVenueCapacityContent(locale);
+    const venueIndex = indexVenues(
+      await queryVenues(
+        locale,
+        capacityContent.rows.map(({ venueKey }) => venueKey),
+      ),
+    );
+
+    return (
+      <EventsPageNew
+        capacityContent={{
+          ...capacityContent,
+          rows: capacityContent.rows.filter(({ venueKey }) =>
+            venueIndex.has(venueKey),
+          ),
+        }}
+        content={content}
+        locale={locale}
+      />
+    );
+  }
+
   const eventTypes = withFeaturePresentations(
     content.eventTypes,
     eventTypePresentations,

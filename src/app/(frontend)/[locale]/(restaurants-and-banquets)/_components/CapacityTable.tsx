@@ -26,10 +26,12 @@ export function CapacityTable({
   compactMobileTitle = false,
   content,
   locale,
+  redesign = false,
 }: {
   compactMobileTitle?: boolean;
   content: VenueCapacityContent;
   locale: Locale;
+  redesign?: boolean;
 }) {
   const groups = groupRowsByLocation(content.rows);
   const numberFormat = new Intl.NumberFormat(locale);
@@ -37,7 +39,8 @@ export function CapacityTable({
   return (
     <section
       aria-labelledby="capacity-title"
-      className="px-5 pt-[71px] pb-[35px] sm:px-10 sm:pt-[70px] sm:pb-[60px] nav:pt-[50px] nav:pb-[60px]"
+      className={`px-5 pt-[71px] pb-[35px] sm:px-10 sm:pt-[70px] sm:pb-[60px] nav:pt-[50px] nav:pb-[60px] ${redesign ? "events-new-capacity" : ""}`}
+      id={redesign ? "capacity" : undefined}
     >
       <div className="mx-auto max-w-[1340px]">
         <h2
@@ -49,9 +52,12 @@ export function CapacityTable({
           {content.title}
         </h2>
         <div
+          aria-label={content.caption}
           className={`mt-[30px] overflow-x-auto ${
             compactMobileTitle ? "nav:mt-[51px]" : "nav:mt-[50px]"
           }`}
+          role="region"
+          tabIndex={0}
         >
           <table className="h-[1551px] w-full min-w-[846px] table-fixed border-separate [border-spacing:2px] text-left text-sm font-semibold text-black nav:h-[1016px] nav:[border-spacing:2px_1.91px]">
             <caption className="sr-only">{content.caption}</caption>
