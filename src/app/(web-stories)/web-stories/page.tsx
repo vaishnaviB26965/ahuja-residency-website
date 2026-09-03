@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { PageIntroNew } from "@/app/(frontend)/[locale]/_components/PageIntroNew";
 import { queryWebStoryCards } from "@/cms/queries/web-stories";
+import { resolveDesignReview } from "@/design-review";
 import { readPublicWebStorySlugs } from "@/i18n/public-web-story-routes";
 import { getEnglishOnlyPageMetadata } from "@/i18n/page-metadata";
 import { SiteFooter } from "@/app/(frontend)/[locale]/_components/SiteFooter";
@@ -17,24 +19,57 @@ export function generateMetadata(): Metadata {
   });
 }
 
-export default async function WebStoriesPage() {
+export default async function WebStoriesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ design?: string | string[] }>;
+}) {
   const stories = await queryWebStoryCards(
     await readPublicWebStorySlugs(),
   );
+  const review = resolveDesignReview((await searchParams).design);
+  const usesNewDesign = review.design === "new";
 
   return (
     <>
       <SiteHeader showLanguageSwitcher={false} />
-      <main id="main-content" className="min-h-[70vh] px-5 py-24 sm:px-8">
-        <div className="mx-auto max-w-[1320px]">
-          <p className="text-sm font-semibold tracking-[0.2em] text-muted uppercase">
-            Ahuja Residences
-          </p>
-          <h1 className="mt-3 font-display text-5xl leading-tight text-brand sm:text-6xl">
-            Web Stories
-          </h1>
-          <div className="mt-12">
-            <WebStoryArchive stories={stories} />
+      <main
+        className={
+          usesNewDesign
+            ? "blog-design-system min-h-[70vh] bg-page"
+            : "min-h-[70vh] px-5 py-24 sm:px-8"
+        }
+        id="main-content"
+      >
+        {usesNewDesign ? (
+          <PageIntroNew
+            description="Explore visual travel, stay, dining and event stories from Ahuja Residences."
+            eyebrow="Ahuja Residences"
+            title="Web Stories"
+          />
+        ) : null}
+        <div
+          className={
+            usesNewDesign
+              ? "mx-auto max-w-[83rem] px-[clamp(1.25rem,4vw,3.5rem)] py-[clamp(2.5rem,5vw,4.5rem)]"
+              : "mx-auto max-w-[1320px]"
+          }
+        >
+          {!usesNewDesign ? (
+            <>
+              <p className="text-sm font-semibold tracking-[0.2em] text-muted uppercase">
+                Ahuja Residences
+              </p>
+              <h1 className="mt-3 font-display text-5xl leading-tight text-brand sm:text-6xl">
+                Web Stories
+              </h1>
+            </>
+          ) : null}
+          <div className={usesNewDesign ? undefined : "mt-12"}>
+            <WebStoryArchive
+              design={review.enabled ? review.design : undefined}
+              stories={stories}
+            />
           </div>
         </div>
       </main>

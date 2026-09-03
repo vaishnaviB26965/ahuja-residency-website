@@ -3,10 +3,17 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { PublicWebStoryCard } from "@/cms/web-story-data";
+import { addDesignReviewToHref, type SiteDesign } from "@/design-review";
 
 const pageSize = 10;
 
-export function WebStoryArchive({ stories }: { stories: PublicWebStoryCard[] }) {
+export function WebStoryArchive({
+  design,
+  stories,
+}: {
+  design?: SiteDesign;
+  stories: PublicWebStoryCard[];
+}) {
   const [visibleCount, setVisibleCount] = useState(pageSize);
   const visibleStories = stories.slice(0, visibleCount);
 
@@ -16,8 +23,12 @@ export function WebStoryArchive({ stories }: { stories: PublicWebStoryCard[] }) 
         {visibleStories.map((story, index) => (
           <li key={story.slug}>
             <a
-              className="group block overflow-hidden rounded-sm bg-white shadow-sm transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-              href={`/web-stories/${story.slug}/`}
+              className={`group block overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${design === "new" ? "border border-rule" : "rounded-sm shadow-sm transition-transform hover:-translate-y-1"}`}
+              href={
+                design
+                  ? addDesignReviewToHref(`/web-stories/${story.slug}/`, design)
+                  : `/web-stories/${story.slug}/`
+              }
             >
               <div className="relative aspect-[9/16] overflow-hidden bg-[#dce2e8]">
                 <Image
@@ -29,7 +40,9 @@ export function WebStoryArchive({ stories }: { stories: PublicWebStoryCard[] }) 
                   src={story.posterImage}
                 />
               </div>
-              <h2 className="p-5 font-display text-2xl leading-tight text-brand">
+              <h2
+                className={`p-5 font-display text-2xl leading-tight ${design === "new" ? "font-light text-ink" : "text-brand"}`}
+              >
                 {story.title}
               </h2>
             </a>
