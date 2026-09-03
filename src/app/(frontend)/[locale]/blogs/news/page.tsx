@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { getNewsPageContent } from "@/content/news-page";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
+import { PageIntroNew } from "../../_components/PageIntroNew";
 import { PageHero } from "../../_components/PageHero";
+import { PostListingCardNew } from "../_components/PostListingCardNew";
 import { getNewsPosts } from "./data";
 
 type NewsPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 export async function generateMetadata({
@@ -24,11 +28,44 @@ export async function generateMetadata({
   });
 }
 
-export default async function NewsPage({ params }: NewsPageProps) {
-  const { locale } = await params;
+export default async function NewsPage({
+  params,
+  searchParams,
+}: NewsPageProps) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getNewsPageContent(locale);
   const posts = await getNewsPosts(locale);
   const t = await getTranslations({ locale, namespace: "news" });
+  const review = resolveDesignReview(query.design);
+
+  if (review.design === "new") {
+    return (
+      <main className="blog-design-system bg-page" id="main-content">
+        <PageIntroNew
+          description={content.metadata.description}
+          title={content.title}
+        />
+        <section
+          aria-label={t("listingLabel")}
+          className="px-[clamp(1.25rem,4vw,3.5rem)] pt-[clamp(1.375rem,2.4vw,2rem)] pb-[clamp(3rem,5.4vw,5rem)]"
+        >
+          <div className="mx-auto grid max-w-[83rem] grid-cols-1 items-start gap-x-[clamp(1.25rem,2.2vw,2rem)] gap-y-[clamp(2rem,3.4vw,3.25rem)] min-[701px]:grid-cols-2 min-[1101px]:grid-cols-3">
+            {posts.map((post, index) => (
+              <PostListingCardNew
+                accessibleLabel={t("readPost", { title: post.title })}
+                categoryLabel={t("category")}
+                eager={index === 0}
+                key={post.slug}
+                locale={locale}
+                post={post}
+                readLabel={t("readMore")}
+              />
+            ))}
+          </div>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main id="main-content">

@@ -26,7 +26,7 @@ function InlineContent({ content }: { content: PostInline[] }) {
 
 export function PostContent({ blocks }: { blocks: PostBlock[] }) {
   return (
-    <div className="space-y-6 text-base leading-[1.75] text-ink">
+    <div className="post-content space-y-6 text-base leading-[1.75] text-ink">
       {blocks.map((block, index) => {
         if (block.type === "paragraph") {
           return (

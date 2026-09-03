@@ -1,0 +1,72 @@
+import type { PublicPost } from "@/cms/post-data";
+import { addDesignReviewToHref } from "@/design-review";
+import type { Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import Image from "next/image";
+
+export function PostListingCardNew({
+  accessibleLabel,
+  categoryLabel,
+  eager,
+  headingLevel = "h2",
+  locale,
+  post,
+  readLabel,
+}: {
+  accessibleLabel: string;
+  categoryLabel: string;
+  eager: boolean;
+  headingLevel?: "h2" | "h3";
+  locale: Locale;
+  post: PublicPost;
+  readLabel: string;
+}) {
+  const Heading = headingLevel;
+  const href = addDesignReviewToHref(`/blogs/${post.slug}/`, "new");
+  const dateLabel = new Intl.DateTimeFormat(locale, {
+    month: "long",
+    timeZone: "UTC",
+    year: "numeric",
+  }).format(new Date(post.date));
+
+  return (
+    <article className="flex h-full flex-col">
+      <Link
+        aria-label={accessibleLabel}
+        className="relative mb-5 block aspect-[3/2] overflow-hidden bg-[#e9e8e4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+        href={href}
+      >
+        <Image
+          alt=""
+          className="object-cover transition-transform duration-500 hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none"
+          fill
+          loading={eager ? "eager" : "lazy"}
+          sizes="(min-width: 90rem) 421px, (min-width: 1101px) calc((100vw - 176px) / 3), (min-width: 701px) calc((100vw - 96px) / 2), calc(100vw - 40px)"
+          src={post.image}
+        />
+      </Link>
+      <p className="mb-3 flex items-center gap-3 text-[0.71875rem] leading-none font-semibold tracking-[0.1em] text-[#737b85]">
+        <span>{categoryLabel}</span>
+        <span aria-hidden="true" className="size-1 bg-[#c9c7c0]" />
+        <time dateTime={post.date}>{dateLabel}</time>
+      </p>
+      <Heading className="mb-3 font-display text-[clamp(1.1875rem,1.8vw,1.375rem)] leading-[1.28] font-normal text-ink">
+        <Link
+          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+          href={href}
+        >
+          {post.title}
+        </Link>
+      </Heading>
+      <p className="mb-[1.125rem] flex-1 text-sm leading-[1.7] text-[#737b85]">
+        {post.excerpt}
+      </p>
+      <Link
+        className="self-start border-b border-brand pb-0.5 text-[0.84375rem] font-semibold text-brand transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+        href={href}
+      >
+        {readLabel}
+      </Link>
+    </article>
+  );
+}
