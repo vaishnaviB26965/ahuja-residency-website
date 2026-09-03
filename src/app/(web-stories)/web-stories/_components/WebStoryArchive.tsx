@@ -13,7 +13,7 @@ export function WebStoryArchive({ stories }: { stories: PublicWebStoryCard[] }) 
   return (
     <>
       <ul className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {visibleStories.map((story) => (
+        {visibleStories.map((story, index) => (
           <li key={story.slug}>
             <a
               className="group block overflow-hidden rounded-sm bg-white shadow-sm transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
@@ -24,6 +24,7 @@ export function WebStoryArchive({ stories }: { stories: PublicWebStoryCard[] }) 
                   alt=""
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   fill
+                  loading={index < 4 ? "eager" : "lazy"}
                   sizes="(min-width: 1280px) 290px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
                   src={story.posterImage}
                 />
