@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { PublicImage } from "@/cms/media-data";
 import type { GalleryContent } from "@/content/gallery";
+import type { SiteDesign } from "@/design-review";
 
 type GalleryCategory = "hotels" | "apartments";
 
@@ -26,10 +27,12 @@ function formatGalleryLabel(
 export function GalleryTabs({
   apartmentImages,
   content,
+  design,
   hotelImages,
 }: {
   apartmentImages: readonly PublicImage[];
   content: GalleryCopy;
+  design?: SiteDesign;
   hotelImages: readonly PublicImage[];
 }) {
   const [activeCategory, setActiveCategory] =
@@ -41,6 +44,7 @@ export function GalleryTabs({
   const categoryLabel = content.categories[activeCategory];
   const selectedImage =
     selectedIndex === undefined ? undefined : images[selectedIndex];
+  const usesNewDesign = design === "new";
 
   const openImage = (index: number) => {
     setSelectedIndex(index);
@@ -78,7 +82,7 @@ export function GalleryTabs({
             <button
               aria-controls="gallery-panel"
               aria-pressed={selected}
-              className={`h-[49px] w-full cursor-pointer rounded-full px-[35px] text-sm font-semibold uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto ${category === "hotels" ? "sm:min-w-[200px]" : "sm:min-w-[254px]"} ${selected ? "bg-[#173f73] text-white" : "bg-[#e9edbd] text-[#173f73] hover:bg-[#dfe5a7]"}`}
+              className={`h-[49px] w-full cursor-pointer px-[35px] text-sm font-semibold tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto ${usesNewDesign ? "border border-brand" : "rounded-full"} ${category === "hotels" ? "sm:min-w-[200px]" : "sm:min-w-[254px]"} ${selected ? "bg-[#173f73] text-white" : usesNewDesign ? "bg-transparent text-[#173f73] hover:bg-[#e9e8e4]" : "bg-[#e9edbd] text-[#173f73] hover:bg-[#dfe5a7]"}`}
               key={category}
               onClick={() => setActiveCategory(category)}
               type="button"
@@ -101,7 +105,7 @@ export function GalleryTabs({
               categoryLabel,
               index + 1,
             )}
-            className="group relative h-[220px] cursor-zoom-in overflow-hidden bg-[#e9ece5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:h-[370px] [contain-intrinsic-block-size:auto_370px] [content-visibility:auto]"
+            className={`group relative cursor-zoom-in overflow-hidden bg-[#e9ece5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [content-visibility:auto] ${usesNewDesign ? "aspect-[3/2] [contain-intrinsic-block-size:auto_280px]" : "h-[220px] lg:h-[370px] [contain-intrinsic-block-size:auto_370px]"}`}
             key={image.url}
             onClick={() => openImage(index)}
             type="button"
