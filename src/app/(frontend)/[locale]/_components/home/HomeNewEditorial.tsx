@@ -76,7 +76,7 @@ export function HomeNewEditorial({
             const image = media.stayTypes[index];
 
             if (!image) {
-              throw new Error(`Missing CMS media for stay type ${item.title}`);
+              throw new Error(`Missing image for stay type ${item.title}`);
             }
 
             return (

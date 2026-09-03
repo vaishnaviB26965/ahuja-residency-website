@@ -14,10 +14,12 @@ import { getPropertyListings } from "./propertyListings";
 
 const airPropertySlug = "air-by-ahuja-residences";
 const mayfieldPropertySlug = "ahuja-residency-mayfield-garden";
-const stayTypeHotelSlug = "ahuja-residency-sunder-nagar";
-const stayTypeApartmentSlug = "shanti-niketan";
 const diningVenueKey = "air-cafe-breeze";
 const meetingVenueKey = "air-aura-meeting-room";
+const stayTypeImages = [
+  "/images/home-new/stay-type-hotels.webp",
+  "/images/home-new/stay-type-serviced-apartments.webp",
+] as const;
 
 export type HomeRedesignMedia = {
   hero: string;
@@ -51,20 +53,13 @@ function getOptionalVenueImage(
 export async function getHomeRedesignMedia(
   locale: Locale,
 ): Promise<HomeRedesignMedia> {
-  const [hotels, apartments, venues, mayfieldPage] = await Promise.all([
+  const [hotels, venues, mayfieldPage] = await Promise.all([
     getPropertyListings(locale, "hotel"),
-    getPropertyListings(locale, "service-apartment"),
     queryVenues(locale, [diningVenueKey, meetingVenueKey]),
     getPropertyPageData(locale, mayfieldPropertySlug, "hotel"),
   ]);
   const venueIndex = indexVenues(venues);
   const air = hotels.find(({ slug }) => slug === airPropertySlug);
-  const stayTypeHotel = hotels.find(
-    ({ slug }) => slug === stayTypeHotelSlug,
-  );
-  const stayTypeApartment = apartments.find(
-    ({ slug }) => slug === stayTypeApartmentSlug,
-  );
 
   return {
     hero: requireMedia(
@@ -88,15 +83,6 @@ export async function getHomeRedesignMedia(
       mayfieldPage?.property.heroImages[0]?.url,
       "primary hero image from Mayfield Garden",
     ),
-    stayTypes: [
-      requireMedia(
-        getListingImage(stayTypeHotel),
-        "Hotel stay-type image from Ahuja Residency Sunder Nagar",
-      ),
-      requireMedia(
-        getListingImage(stayTypeApartment),
-        "Service Apartment stay-type image from Shanti Niketan",
-      ),
-    ],
+    stayTypes: stayTypeImages,
   };
 }
