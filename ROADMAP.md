@@ -75,6 +75,14 @@ content ownership, and booking-provider cooperation are confirmed.
   extending these tokens or components to another page family. Evidence and the
   deferred boundary are recorded in
   [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
+- [x] Implement the supported portion of every supplied standalone preliminary page
+  direction as an incremental review slice. The shared Header and Footer, Home, All
+  Stays, Property, Restaurants, Events, Managed Housing/Long Stays, Blog/News, About
+  Story and Team, Help, and Gurugram destination directions now have a mapped local
+  owner. The large redesign board and media library remain visual/reference
+  inventories rather than guest routes. Unsupported facts, filters, prices, and
+  actions remain in the owner-specific approval items below; this completion does
+  not approve them or trigger final consolidation.
 - [ ] Consolidate every temporary design-review flag before launch. While review is
   active, the plain URL remains the current guest experience and explicit
   `?design=current` and `?design=new` URLs may compare approved page-level
@@ -131,6 +139,161 @@ content ownership, and booking-provider cooperation are confirmed.
   preliminary HTML's unverified sector, description, price, or rating placeholders.
   Exit with no placeholder records, prices, ratings, unsupported actions, or
   migration-only image fallbacks.
+- [ ] Approve the All Stays redesign after product/design resolves its unsupported
+  controls. The opt-in `/blogs/search-listing/?design=new` composition implements the
+  supported portion of `AR preliminary designs/all-stays.dc.html`: the existing
+  destination and stay-length query, all 41 published Properties in their current
+  ordering, Hotel and Service Apartment type filters, localized CMS summaries and
+  images, and real detail links that preserve review mode. Current Production at
+  `https://ahujaresidences.com/blogs/search-listing/` and the local `current` variant
+  remain the simple established card grid. Decide whether the preliminary check-in,
+  check-out, guest, amenity, neighbourhood, sorting, price-pin map, nightly/monthly
+  price, availability, long-stay quote, and mobile sticky actions should be omitted,
+  relabeled to an existing local flow, or implemented with complete data and product
+  contracts. Exit after that decision is recorded and English/Japanese desktop and
+  mobile review confirms there are no placeholder facts, dead controls, horizontal
+  overflow, or lost review parameters.
+- [ ] Approve the Restaurants redesign and decide the replacement reservation
+  contract. The comparable Production page is
+  `https://ahujaresidences.com/food-beverages/`, the local route is
+  `/food-beverages/`, and the target is `AR preliminary
+  designs/restaurants.dc.html`; `/restaurants-banquet/` remains the separate,
+  broader dining-and-events landing page. The opt-in composition uses all six
+  published Venue records rather than repeating the target's unsupported
+  two-restaurant claim, preserves each current summary and internal link, and maps
+  the Café Breeze and Asagao table actions to their existing local telephone
+  handoffs. The general modal is omitted because the listing has no equivalent and
+  the local application has no approved guest-data delivery contract. Akshay and
+  the Ahuja operations/content owner must inspect WordPress Contact Form 7 form
+  `26585` plus its Mail, Additional Settings, redirect/integration, SMTP, reCAPTCHA,
+  analytics, and any Google Sheets, Salesforce, or other connector configuration.
+  Record the actual recipients, storage, retention/deletion, consent copy,
+  validation, accessible errors, spam control, analytics events, success/failure
+  states, owner, and escalation path without submitting real guest data. The content
+  owner must also confirm the displayed Café Breeze and Asagao hours, Asagao Sector
+  83 address, 58-seat claim, cuisine/bar copy, and Japanese translation. Exit when
+  those facts are approved and product either accepts phone-only reservations or an
+  end-to-end local form passes safe test-recipient delivery, duplicate prevention,
+  privacy, failure, and English/Japanese desktop/mobile review.
+- [ ] Approve the Managed Housing/Long Stays information architecture and enquiry
+  contract. The comparable Production page is
+  `https://ahujaresidences.com/managed-housing/`, the local route is
+  `/managed-housing/`, and the target is `AR preliminary
+  designs/long-stays.dc.html`. The opt-in composition currently adopts the target's
+  split hero, neutral editorial sections, display hierarchy, and dark conversion
+  panel while preserving only the route's existing paired corporate-housing copy,
+  imagery, local Contact Us link, and Central Reservations telephone handoff. It
+  adds no CMS query, live guest-data submission, WhatsApp action, response-time
+  promise, or frontend fallback content. The visible disabled enquiry surface mirrors
+  Production form `26687`'s five public fields and clearly directs guests to the
+  working phone handoff while delivery is unresolved. Product/design must first confirm whether the existing
+  company-dedicated Managed Housing route is intended to become the target's broader
+  individual-and-corporate month-plus Long Stays product. The content owner must
+  verify the proposed guest segments, universal service inclusions, quote process,
+  Japanese-support claims, and `Where people stay longest` property selection before
+  any of those sections are introduced. Separately, Akshay and the Ahuja operations
+  owner must inspect the page-specific WordPress Contact Form 7 form `26687` and its
+  Mail, Additional Settings, redirect/integration, SMTP, reCAPTCHA, analytics, and
+  any CRM, Google Sheets, Salesforce, or other connector configuration. Its public
+  form currently collects `full-name`, `email-id`, `phone`, `services`, and
+  `message`; global popup forms `26585` and `23418` are also present on the page, but
+  public markup does not establish which one owns a long-stay enquiry or where any
+  submission goes. Record recipients, routing rules, storage, retention/deletion,
+  consent, validation, accessible errors, spam protection, duplicate handling,
+  analytics, success/failure states, owner, and escalation path without using real
+  guest data. Exit when the route scope is approved and product either accepts the
+  current Contact Us/phone handoff or an end-to-end local long-stay form passes safe
+  test-recipient delivery plus English/Japanese desktop/mobile review.
+- [ ] Approve the combined Events redesign and reconcile its venue inventory and
+  enquiry contract. The comparable Production page is
+  `https://ahujaresidences.com/restaurants-banquet/`, the local route is
+  `/restaurants-banquet/`, and the target is `AR preliminary
+  designs/events.dc.html`; the narrower `/meetings/` and `/banquets/` routes remain
+  separate current-detail pages. The opt-in composition uses the four existing event
+  categories and their real local links, the three current city summaries and links,
+  all three current guest stories, and the shared 10-row capacity dataset filtered
+  through published Venue records. It adds no replacement Venue inventory, form,
+  guest-data handler, or WordPress runtime dependency. The target says there are 10
+  venues while current paired location copy says nine in Gurugram, one in Pune, and
+  one in New Delhi; the Ahuja events/content owner must reconcile those counts and
+  approve every area and capacity value before design approval. The target's own
+  kitchen, assigned-coordinator, catering, décor, menu, and event-support claims must
+  also be checked against the current product and each venue rather than generalized
+  from one location. Production exposes global Contact Form 7 form `23418` for event
+  enquiries, collecting `full-name`, `phone`, `email-id`, `location`,
+  `no-of-attendees`, `event-date`, `type-of-event`, and `other-details` with
+  reCAPTCHA; public markup does not establish recipients, delivery, storage, consent,
+  analytics, or failure behavior. Akshay and the operations owner must inspect its
+  Mail, Additional Settings, redirect/integration, SMTP, reCAPTCHA, analytics, and
+  any CRM, Google Sheets, Salesforce, or other connector configuration and record
+  routing, retention/deletion, validation, accessible errors, spam and duplicate
+  handling, success/failure states, owner, and escalation path without using real
+  guest data. Exit when counts and facts are approved and product either accepts the
+  current phone/Contact Us proposal handoff or an end-to-end local event form passes
+  safe test-recipient delivery plus English/Japanese desktop/mobile review.
+- [ ] Approve the combined About redesign, historical asset, and sister-company
+  destinations. Current Production is `https://ahujaresidences.com/about-us/`, the
+  local route is `/about-us/`, and the paired targets are `AR preliminary
+  designs/story.dc.html` and `AR preliminary designs/team.dc.html`. The opt-in
+  composition keeps the established single route and its `#overview` and `#our_team`
+  anchors rather than creating speculative Story and Team URLs. It retains the four
+  current introduction paragraphs, three statistics, four offering groups, two
+  promise sections, five values, six directors with their complete biographies, all
+  16 leadership records, and the current contact handoffs. Sister-company cards reuse
+  the three existing homepage records; LimeProp Care and Yuhi Hospitality resolved in
+  a read-only browser check on 2026-09-02, while `http://ahujarentals.com/` returned
+  `ERR_NAME_NOT_RESOLVED`. The Ahuja Rentals information therefore remains visible
+  without presenting that domain as a working action, and the current local
+  `/hospitality-services/` destination remains available. Product/content must choose
+  a verified Ahuja Rentals destination or explicitly omit the individual action.
+  Separately verify the supplied archival image's ownership and usage approval and
+  the target-only claims that Rashmi Ahuja was 25, teaching primary school and raising
+  two children at founding; that the company had seven properties and 27 rooms in
+  2002; and that the pictured child and room have the precise identity claimed by the
+  preliminary caption. None of those unverified details is currently published by
+  the new composition. Exit when the content owner approves the quantitative About
+  claims and people roster, asset rights and caption, final Story/Team information
+  architecture, and every sister-company destination, with English/Japanese desktop,
+  mobile, expansion-control, and link review passing.
+- [ ] Approve the Help redesign and resolve its unsupported service actions and
+  operating claims. Current Production is `https://ahujaresidences.com/faqs/`, the
+  local route is `/faqs/`, and the target is `AR preliminary designs/help.dc.html`;
+  the separate `/contact-us/` route remains the full property directory and enquiry
+  page. The opt-in composition renders all 19 FAQs from the published CMS Page—13
+  Hotel & Suites and six Service Apartments records—plus current Site Settings and
+  paired Contact telephone, email, office, and CTA data. Its five quick routes point
+  only to verified local search, contact, managed-housing, events, and Japanese guest
+  service journeys. Product and the Ahuja operations owner must decide whether the
+  target's Manage or change a booking, personal month-plus quote, WhatsApp, generic
+  call-a-property, and universal Book a stay actions should be omitted, relabeled to
+  verified local journeys, or implemented. They must also verify the proposed
+  reservation hours, 24-hour front-desk claim, response expectations, and Japanese
+  language availability before any appears. Exit when each action and claim has an
+  approved owner and source or an explicit omission, the CMS FAQ operating-policy
+  answers have owner approval, and English/Japanese desktop, mobile,
+  native-disclosure, link, structured-data, and current/unknown fallback review
+  passes without lost records, dead controls, or invented facts.
+- [ ] Approve the Gurugram destination information architecture and its accommodation
+  facts. Current Production and the clean local `/gurugram/` route are the Gurugram
+  dining-and-events page at `https://ahujaresidences.com/gurugram/`; current
+  accommodation inventory is split between
+  `https://ahujaresidences.com/hotels/gurugram/` and
+  `https://ahujaresidences.com/service-apartments/gurugram/`. The target is
+  `AR preliminary designs/destination-gurugram.dc.html`. The opt-in composition uses
+  all 26 current published CMS Properties—11 Hotels and 15 Service Apartments—and
+  retains all five current Gurugram event groups and their published Venue-backed
+  records. Product/design must decide whether `/gurugram/` should permanently become
+  the combined destination, whether events should remain on it or move with an
+  explicit URL outcome, and whether corresponding destination pages are required for
+  the other published cities. The target's four area descriptions, two-hotels-in-Cyber
+  City statement, property-area labels, airport/transit/market distances, 11-property
+  claim, prices, Check availability, Request a Monthly Rate, Book a Stay, and mobile
+  sticky bar remain omitted because their content or function is not verified by the
+  current City/listing schema and booking/enquiry contracts. Exit when the route and
+  cross-city information architecture is approved; every area, distance, property
+  count, and action has a complete authoritative source and owner or an explicit
+  omission; and English/Japanese desktop, mobile, CMS-empty, link, current/unknown
+  fallback, and metadata review passes without dropping accommodation or event data.
 - [ ] Resolve the Property redesign's content and product gaps without blocking its
   supported visual migration. The shared `?design=new` template may render only
   fields and actions already owned by the published Property record or current

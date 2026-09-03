@@ -53,7 +53,51 @@ selection are homepage-only editorial content in the paired redesign files; the
 standalone Testimonials and FAQ routes remain CMS-owned. The single redesign
 `Explore properties` carousel and its `View all stays` destination reuse the existing
 all-property search ordering, so every published Hotel and Service Apartment appears
-without a second hardcoded inventory. Property details own the next shared
+without a second hardcoded inventory. That noindex search route now owns an opt-in
+All Stays composition with the same destination and stay-length query contract,
+Hotel and Service Apartment filters, localized CMS summaries and images, and verified
+detail links; its clean and explicit `current` variants retain the established grid.
+The `/food-beverages/` route similarly owns the opt-in Restaurants composition:
+it groups the three published Café Breeze venues, features Asagao, and retains the
+Warm Welcome Café and Atrium Restaurant that the preliminary HTML omits. All six
+venue identities, summaries, images, and links still come from the existing Venue
+query. Venue-specific table actions keep the current local telephone handoff; no
+general reservation form or guest-data delivery path is implied by the new styling.
+The `/managed-housing/` route owns the opt-in Long Stays visual slice. It applies
+the supplied split-page rhythm, warm neutrals, editorial hierarchy, and dark contact
+panel to the route's existing paired corporate-housing content without adding a CMS
+query. Its visible five-field enquiry surface mirrors the page-specific production
+form but remains explicitly disabled; the current local Contact Us page and Central
+Reservations telephone link stay active until the production WordPress enquiry
+delivery contract and the target's broader month-plus product claims are approved.
+The `/restaurants-banquet/` route owns the opt-in combined Events composition from
+the supplied `events.dc.html`. It keeps all four current event categories and their
+meeting or banquet links, all three city summaries and links, all three guest
+stories, and every capacity row whose Venue remains published. The narrower
+`/meetings/` and `/banquets/` routes keep their current bodies. Proposal and contact
+actions use the existing telephone and local Contact Us handoffs; no event form or
+guest-data delivery behavior is inferred from the styling.
+The `/about-us/` route owns one opt-in About composition spanning the supplied
+`story.dc.html` and `team.dc.html` directions because the current public information
+architecture already combines both under `#overview` and `#our_team`. It retains all
+current introduction, statistics, offering, promise, value, director, leadership,
+and contact content, and reuses the existing sister-company records rather than the
+mockups' shortened snapshots. The supplied archival image is optimized local artwork;
+reusable people and service imagery keeps its current source. The unavailable Ahuja
+Rentals domain is not exposed as a working action, while the verified local
+Hospitality Services page remains reachable for the group.
+The `/faqs/` route owns the opt-in Help composition from `help.dc.html`. It uses all
+19 FAQs from the published CMS Page, the current Contact and Site Settings telephone,
+email, office, and CTA data, and only verified local journeys. Mockup-only booking
+management, WhatsApp, support-hours, response-time, and service-availability claims
+remain absent until their product and operating contracts are verified.
+The `/gurugram/` route keeps its established dining-and-events page on clean and
+`current` URLs while its opt-in destination composition previews
+`destination-gurugram.dc.html`. That preview combines all 26 published Gurugram
+Property records with all five current event groups and their resolved Venue records;
+it does not repeat the mockup's stale 11-property count, prices, or unsupported
+availability and monthly-rate controls.
+Property details own the next shared
 composition: every Hotel and Service Apartment uses the same CMS-driven
 `?design=new` template, while galleries, room types, maps, surroundings, floor plans,
 testimonials, and FAQs render only when that property's published record contains
@@ -82,11 +126,18 @@ Unsupported date, guest, live-availability, price, and monthly-rate controls rem
 excluded until each has an approved booking or enquiry function. Mockup-only shell
 actions such as WhatsApp, Manage Booking, and a universal Book a Stay control are
 also omitted until the product owner maps each one to a verified local function or
-chooses to omit it. Property redesign sections follow the same rule: preliminary
+chooses to omit it. The All Stays redesign also omits the preliminary amenity and
+neighbourhood filters, price-pin map, availability actions, and long-stay quote
+handoff until their complete data and product contracts are approved. Property
+redesign sections follow the same rule: preliminary
 prices, aggregate ratings, policies, room inventory claims, and addresses do not
 render without a verified current source. Missing data does not block supported
 styling or composition; the affected section is omitted and the product/design
-follow-up remains tracked in `ROADMAP.md`. The temporary review surface and both variants must be
+follow-up remains tracked in `ROADMAP.md`. Across every redesign, supplied HTML is
+the visual and editorial direction, while published CMS records, paired repository
+content, verified local routes, and confirmed production behavior remain the factual
+and functional source of truth. A shorter or incomplete mockup never silently drops
+real records. The temporary review surface and both variants must be
 consolidated before launch as tracked in
 [`ROADMAP.md`](ROADMAP.md).
 

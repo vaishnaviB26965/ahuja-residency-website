@@ -15,6 +15,8 @@ The pass covered the standalone header and footer, the large redesign board, and
 Home, All Stays, Property, Long Stays, Gurugram destination, Restaurants, Events,
 News, Story, Team, and Help page compositions. Every full page was rendered at
 1440 by 900 pixels and the page compositions were also checked at 390 by 844 pixels.
+The large redesign board and media library are reference inventories, not additional
+public routes; the standalone Header and Footer directions belong to the shared shell.
 
 The desktop files consistently express one visual language, but they remain
 exploratory. Some desktop compositions clip content at the right edge. The mobile
@@ -219,6 +221,368 @@ direction.
   and photo count, and stayed within the 390-pixel viewport.
 - Lint, strict TypeScript, all 173 Node tests, the locale and route audits, and
   `git diff --check` passed on Node 24 after the Property slice.
+
+## All Stays slice review — 2026-09-02
+
+- Current Production at `https://ahujaresidences.com/blogs/search-listing/` presents
+  a simple property-card grid. The paired local route is `/blogs/search-listing/`,
+  and the target composition is `AR preliminary designs/all-stays.dc.html`.
+- The opt-in redesign keeps the verified destination and stay-length search contract,
+  adds server-rendered Hotel and Service Apartment links over that same result source,
+  and renders the real 41 published Property images, localized titles, cities,
+  summaries, types, and detail routes in the preliminary horizontal-card rhythm.
+  Property links preserve `design=new`; the clean and explicit `current` variants
+  keep their established grid.
+- The preliminary check-in, check-out, guests, amenity and neighbourhood filters,
+  sorting, price-pin map, prices, availability buttons, monthly-rate action,
+  long-stay quote handoff, and mobile sticky bar remain excluded. Their complete
+  current behavior or authoritative data does not exist, so they remain the explicit
+  product/design decision in `ROADMAP.md` rather than dead or speculative controls.
+- Browser review at 1280 by 720 pixels rendered all 41 records with no framework
+  error or horizontal overflow. The type filter returned 16 Hotels or 25 Service
+  Apartments, and the existing Gurugram plus 2–3 day query returned 11 Hotels while
+  preserving review mode. The Japanese Service Apartment view rendered 25 localized
+  cards with its expected display stack and no overflow. At 390 by 844 pixels, the
+  search fields, tabs, heading, image, type, title, summary, and action stacked within
+  the viewport; the shared mobile navigation drawer remained functional.
+- The separate correctness and Ponytail review fixed Property links that initially
+  dropped the active review mode, extracted the second real search-form consumer into
+  one shared component, consolidated its duplicated redesign CSS, and retained a
+  single cached CMS listing query. Long result cards use `content-visibility` and no
+  client state, dependency, fallback record, compatibility layer, placeholder fact,
+  or unsupported action was added.
+- Lint, strict TypeScript, all 173 Node tests, the locale and route audits, and
+  `git diff --check` pass on Node 24 after the All Stays slice.
+
+## Restaurants slice review — 2026-09-02
+
+- Route tracing corrected the initial comparison mapping: the target
+  `AR preliminary designs/restaurants.dc.html` corresponds to current Production
+  `https://ahujaresidences.com/food-beverages/` and local `/food-beverages/`.
+  `/restaurants-banquet/` is the broader current dining-and-events landing page and
+  has not been given this narrower composition.
+- Current Production and the published Venue query expose six dining venues. The
+  opt-in composition follows the preliminary hero, two-column feature, numbered
+  location, ruled-detail, secondary-card, and split-contact treatments while keeping
+  all six current records. Café Breeze remains grouped across AIR, Mayfield Garden,
+  and AR Suites KLJ Square; Asagao remains featured; the omitted Warm Welcome Café
+  and Atrium Restaurant remain visible with their current CMS summaries, media, and
+  links. The preliminary statement that there are only two restaurants is not used.
+- Read-only browser inspection found no general reservation form on the Production
+  Food & Beverages listing. Café Breeze links to `#book-form` and Asagao links to
+  `#book-a-table`; both expose Contact Form 7 form `26585`, POST to their own page,
+  and collect `full-name`, `email-id`, `phone`, `booking-date`, and `queries` with a
+  reCAPTCHA field. Multiple page/popup instances of that same form appear in the DOM.
+  No form was submitted. Public markup cannot establish recipients, delivery,
+  redirects, CRM/Sheets/Salesforce routing, storage, retention, consent, analytics,
+  or failure behavior. The previously inventoried Contact Form 7 Redirect, Advanced
+  Form Integration, WP Mail SMTP, reCAPTCHA, and advertised Google Sheets/Salesforce
+  surfaces make the WordPress-admin audit in `ROADMAP.md` necessary; they do not prove
+  that any connector is active.
+- The new composition therefore uses the already implemented local telephone
+  handoffs for the Café Breeze and Asagao table actions, keeps the listing's existing
+  `Explore More` destinations, and omits the preliminary general modal. It adds no
+  client state, form fields, guest-data storage, frontend fallback Venue, or runtime
+  WordPress dependency.
+- The live Asagao page also displayed `NH-8, Sector 83, Gurugram, Haryana 122004`
+  and daily `7:30 AM – 10:30 PM` hours. Those values now populate the paired
+  English/Japanese page content used by the redesign because both Production and the
+  target agree, but they remain provisional until the Ahuja content owner completes
+  the factual and translation review tracked in `ROADMAP.md`.
+- At 1280 pixels, the latest new composition rendered its six Venue records and three
+  telephone actions with no missing image or horizontal overflow. The explicit
+  current mode retained the established nine-region body, and an unknown design value
+  retained that body without the review toolbar. At 390 by 844 pixels, the hero,
+  Café Breeze feature, three numbered locations, Asagao details, two retained dining
+  cards, and contact block stacked within the viewport; the shared mobile drawer
+  opened with focus on its close control and preserved `design=new` through internal
+  navigation. Japanese used the Shippori Mincho display stack and remained within
+  the viewport.
+- The separate correctness, accessibility, risk, and Ponytail review retained the
+  page's existing single cached Venue query and kept the composition server-rendered.
+  Missing unpublished Venues are conditionally omitted rather than replaced with
+  fallback records; every internal action preserves review mode; telephone actions
+  have real `tel:` destinations; headings, definition lists, regions, image `sizes`,
+  keyboard focus, and reduced-motion handling remain explicit. The review found no
+  new dependency, client state, API round trip, duplicated Venue inventory,
+  compatibility wrapper, placeholder fact, dead form control, or unused scoped
+  selector. The 316-line route component remains cohesive around this one genuinely
+  distinct composition, so it was not split into speculative section abstractions.
+- Lint, strict TypeScript, all 173 Node tests, the locale and route audits, and
+  `git diff --check` pass on Node 24 after the Restaurants slice. A production build
+  remains a pre-commit gate because the shared visual-review dev server currently
+  owns `.next`; it was not interrupted during client review.
+
+## Events slice review — 2026-09-02
+
+- Route comparison maps `AR preliminary designs/events.dc.html` to the combined
+  current Production landing page at
+  `https://ahujaresidences.com/restaurants-banquet/` and local
+  `/restaurants-banquet/`. Production `/meetings/` owns meeting-room detail and
+  `/banquets/` owns banquet detail, so neither narrower route receives the combined
+  composition.
+- The opt-in composition follows the supplied two-column introduction, three-image
+  editorial strip, dark event-type grid, horizontal capacity table, and split contact
+  treatment. It retains all current information the incomplete target omits: four
+  event categories with their existing Meetings or Banquets links, three location
+  summaries with their local links, and three current guest stories. Its 10 shared
+  capacity rows render only while each corresponding Venue remains published; the
+  clean/current route does not pay for that query.
+- The target's exact count conflicts with current paired content: its table contains
+  10 venues while current location summaries claim nine Gurugram, one Pune, and one
+  New Delhi venue. No new count is asserted in the introduction. Venue areas and
+  configurations remain the existing paired capacity data rather than copied from
+  the HTML where values differ, and the conflict is assigned to the events/content
+  owner in `ROADMAP.md`.
+- Read-only Production inspection found Contact Form 7 event form `23418` on the
+  combined landing, Meetings, and Banquets pages. It collects `full-name`, `phone`,
+  `email-id`, `location`, `no-of-attendees`, `event-date`, `type-of-event`, and
+  `other-details` with reCAPTCHA. No form was submitted. Public markup cannot prove
+  recipients, redirects, CRM/Sheets/Salesforce routing, inbox delivery, storage,
+  retention, consent, analytics, duplicate handling, or failure behavior. Because
+  the supplied design itself maps Request a Proposal to the current Central
+  Reservations telephone number, the local redesign keeps that phone handoff plus
+  Contact Us and does not invent a form.
+- At 1280 pixels the new route renders three loaded editorial images, four dark event
+  cards, three location cards, three guest stories, and all 10 capacity venues with
+  no runtime overlay, broken image, or horizontal page overflow. At 390 by 844 pixels,
+  each content grid resolves to one column, the document remains exactly viewport
+  width, and the 836-pixel table stays inside a labelled, keyboard-focusable
+  horizontal scroll region. The See capacities anchor lands on the table. Japanese
+  remains 390 pixels wide, retains all records, uses Shippori Mincho in its display
+  stack, and localizes the proposal, capacity, event-type, location, and contact copy.
+  Explicit Current keeps the established body; an unknown design value keeps that
+  body without a review toolbar.
+- The separate correctness, accessibility, risk, and Ponytail pass reuses the current
+  paired event content, shared capacity source, existing cached Venue query, and
+  `CapacityTable` grouping/number formatting. The only shared change is an optional
+  redesign root class plus the labelled focusable overflow region; current callers
+  retain their existing presentation. No dependency, schema, duplicate capacity
+  inventory, client state, fallback Venue, placeholder action, compatibility layer,
+  or guest-data path was added. Full repository verification is recorded after the
+  final check below.
+
+## Managed Housing / Long Stays slice review — 2026-09-02
+
+- Route tracing maps `AR preliminary designs/long-stays.dc.html` to current
+  Production `https://ahujaresidences.com/managed-housing/` and local
+  `/managed-housing/`. The comparison is not content-equivalent: Production and the
+  local current route describe company-dedicated managed guest houses, while the
+  supplied target broadens the offer to individual and corporate stays of a month or
+  longer. The target's audience segments, universal inclusions, quote process,
+  Japanese support, property ranking, and response promises therefore remain
+  product/content proposals rather than verified current facts.
+- Read-only inspection found one page-specific Contact Form 7 form `26687`. It POSTs
+  to `/managed-housing/`, includes reCAPTCHA, and collects `full-name`, `email-id`,
+  `phone`, a `services` choice of Hotel, Suites, or Apartment, and `message`. The
+  page also contains global popup form `26585` and event form `23418`; no form was
+  submitted. Public markup cannot establish recipients, conditional routing,
+  redirects, CRM/Sheets/Salesforce delivery, inbox delivery, storage, retention,
+  consent, analytics, duplicate handling, or success/failure behavior. The complete
+  WordPress-admin audit and testable approval gate are recorded in `ROADMAP.md`.
+- The opt-in local composition consequently reuses only the existing paired
+  English/Japanese Managed Housing content and images. It adopts the target's split
+  hero, square actions, warm neutral surfaces, editorial type hierarchy, and dark
+  conversion panel. The panel now includes a disabled, localized five-field form that
+  mirrors Production form `26687`'s public Full Name, Email ID, Contact Number,
+  Services, and Message contract and exposes a clear phone alternative. The only
+  active actions remain the existing local Contact Us route and
+  `tel:+918899770770`; no guest data is accepted or sent. It does not add the mock
+  quote form's extra fields, WhatsApp, a response-time promise, new property claims,
+  a CMS query, client state, or a WordPress runtime dependency. Clean and explicit `current` URLs retain the established composition;
+  an unknown design value also falls back to that composition without a review bar.
+- Desktop review at 1280 pixels found a document width equal to the viewport, no
+  broken images, and all four regions in the intended editorial order. At 390 by 844
+  pixels, the hero, image, statement, feature, conversion panel, and footer stack
+  within the viewport. The modal navigation opens with focus on its close control and
+  every internal navigation destination preserves `design=new`. The Japanese route
+  also remains 390 pixels wide, uses Shippori Mincho in its display stack, and keeps
+  both localized Contact Us destinations and telephone handoffs. Browser logs contain
+  no runtime error.
+- The separate correctness, accessibility, risk, and Ponytail review keeps the route
+  server-rendered and limits the implementation to one 128-line page composition and
+  scoped CSS. Existing content and image sources are passed through directly; no
+  schema, query, dependency, form abstraction, speculative component, compatibility
+  wrapper, fallback record, dead control, or unsupported action was added. Headings,
+  labelled regions, image `sizes`, visible keyboard focus, and reduced-motion handling
+  remain explicit. Full lint, strict TypeScript, all 173 Node tests, the locale and
+  route audits, and `git diff --check` pass on Node 24. The production build remains
+  the final pre-commit verification gate while the shared visual-review server stays
+  available.
+
+## About Story and Team slice review — 2026-09-02
+
+- Current Production at `https://ahujaresidences.com/about-us/` and local
+  `/about-us/` combine the company overview, offering groups, promise, values, board,
+  and leadership roster on one page. The preliminary package instead separates the
+  visual direction into `AR preliminary designs/story.dc.html` and
+  `AR preliminary designs/team.dc.html`. The opt-in implementation keeps the current
+  route and its `#overview` and `#our_team` anchors, composing the two target rhythms
+  without adding public URLs that have no current migration requirement.
+- The preliminary files are shorter than the current page. The new composition keeps
+  all four current introduction paragraphs, all three statistics, four offering
+  groups and their points, both promise sections, all five values, all six directors
+  and their complete biographies, all 16 leadership records, and the current contact
+  copy and actions. Director biographies use native `details` disclosure rather than
+  new client state. The sister-company area consumes the existing localized homepage
+  service records instead of copying their titles, descriptions, icons, or links.
+- The target's archival PNG was optimized from 769,042 bytes to a 62,884-byte WebP and
+  is fixed local artwork. Its visible caption is omitted pending factual and rights
+  review; the current generic alternative text describes only what is visible. The
+  target-only claims about Rashmi Ahuja's age, teaching and family circumstances, the
+  company's seven-property and 27-room 2002 scale, and the pictured person and room
+  are not treated as verified facts. Their owner and exit criteria are recorded in
+  `ROADMAP.md`.
+- Read-only destination checks confirmed that the current LimeProp Care and Yuhi
+  Hospitality external URLs resolve. The current `http://ahujarentals.com/` action
+  returns `ERR_NAME_NOT_RESOLVED`. Ahuja Rentals content remains visible without a
+  dead individual action, while the verified local `/hospitality-services/` route
+  remains available for the group. No replacement URL was invented.
+- At 1280 by 900 pixels, the story typography, archival image, three sister-company
+  cards, four offering cards, two promise rows, five value cards, three-column board,
+  and four-column leadership grid follow the target palette and ruled editorial
+  rhythm without horizontal overflow. At 390 by 844 pixels, the story and long-form
+  sections stack, directors become one column, leadership remains a readable two-card
+  grid, and contact actions stay inside the viewport. All six director disclosures
+  render and the first expands to expose its complete biography. Japanese localizes
+  the new labels, uses the shared Japanese redesign typography, and retains all
+  records. Explicit Current retains the established body and comparison toolbar;
+  an unknown design value retains the established body without the toolbar.
+- The correctness, accessibility, risk, and Ponytail pass keeps the composition
+  server-rendered and splits the two genuinely independent Story and People concerns
+  into route-local components. It reuses paired About, Contact, and Home content,
+  exports the two already-hardcoded promise image URLs from their existing owner, and
+  adds no CMS query, schema, dependency, client state, people inventory, compatibility
+  layer, fallback record, placeholder fact, or unsupported action. Full lint, strict
+  TypeScript, all 173 Node tests, the locale and route audits, and `git diff --check`
+  pass on Node 24. The production build remains the final pre-commit gate while the
+  shared visual-review server stays available.
+
+## Help and FAQ slice review — 2026-09-02
+
+- Route comparison maps current Production at `https://ahujaresidences.com/faqs/`
+  and local `/faqs/` to `AR preliminary designs/help.dc.html`. The separate current
+  Production and local `/contact-us/` pages remain the complete property directory
+  and enquiry surface; the redesign does not collapse those responsibilities into
+  the shorter Help mockup.
+- The target is treated as composition and editorial direction, not the support-data
+  source. The opt-in route renders the complete published FAQ Page: 13 Hotel & Suites
+  and six Service Apartments questions and answers. Central Reservations, corporate
+  office, email, and the lower CTA come from the same paired Contact content and Site
+  Settings query used elsewhere. Five route cards point to verified local search,
+  Contact, Managed Housing, Events, and Japanese guest-service pages and preserve
+  `design=new`; no frontend FAQ or property fallback records were added.
+- Read-only Production inspection confirmed the current FAQ inventory and that the
+  Contact page owns the full directories and WordPress form. It did not establish a
+  local Manage Booking flow, WhatsApp contract, property-specific calling rule,
+  reservation hours, 24-hour front desks, a month-plus personal-quote flow, response
+  promise, or Japanese language availability. Those target-only actions and claims
+  are omitted and tracked with owners and exits in `ROADMAP.md` rather than inferred.
+- At 1280 pixels, the five-route grid, two-column contact summary, two-column FAQ
+  groups, ruled accordion rows, and dark contact panel follow the target's editorial
+  hierarchy without replacing real content. At 390 by 844 pixels, routes and FAQ
+  groups stack without horizontal overflow, the English and Japanese headings and
+  actions fit the viewport, and the shared mobile header remains operable. All 19 CMS
+  FAQs render; activating the second hotel disclosure closes the initially open item
+  and reveals the existing credit-card answer. Explicit Current retains the existing
+  FAQ body with the comparison toolbar, while an unknown design value retains it
+  without the toolbar.
+- The separate correctness, accessibility, risk, and Ponytail review keeps the route
+  server-rendered and reuses the existing FAQ Page and Site Settings queries,
+  structured FAQ data, localized Contact content, native `details`, shared review
+  routing helper, and local navigation. It adds no schema, dependency, client state,
+  network request, form, booking behavior, compatibility wrapper, placeholder fact,
+  or fallback record. Focus treatment and semantic labelled regions remain explicit.
+  Full lint, strict TypeScript, all 173 Node tests, locale and route audits, and
+  `git diff --check` pass with Node 24 and pnpm 10.12.1. The production build remains
+  the final pre-commit gate while the shared visual-review server stays available.
+
+## Gurugram destination slice review — 2026-09-02
+
+- The preliminary `AR preliminary designs/destination-gurugram.dc.html` does not have
+  a one-to-one current page. Production `/gurugram/` is the Gurugram dining-and-events
+  page, while accommodation is split between `/hotels/gurugram/` and
+  `/service-apartments/gurugram/`. Read-only Production inspection found 11 hotel and
+  15 serviced-apartment cards. The opt-in `/gurugram/?design=new` composition follows
+  the supplied destination direction without changing the clean/current route or
+  inventing a new public URL.
+- The target's imported sample says there are 11 total properties and attaches areas,
+  prices, and placeholder values to its cards. The real local search contract returns
+  26 published CMS Property records for Gurugram in the established cross-type order.
+  The new composition renders all 26 localized identities, summaries, listing media,
+  types, and detail routes, with a Mayfield Property relationship image in the hero
+  and no duplicate frontend property inventory or media fallback. Its all-stays links
+  use the existing Gurugram filter and preserve `design=new`.
+- Because the current route already owns meaningful information that the destination
+  mockup omits, the new composition also retains all five current event-property
+  groups, their current headings, description, property destinations, literal legacy
+  cards, and every Venue-backed card that resolves from the published CMS query. The
+  existing Venue resolution was extracted once and reused by both compositions; the
+  clean and explicit Current variants still render the original events page.
+- The target-only area descriptions, two-hotels-in-Cyber-City statement,
+  property-area labels, airport/transit/market distances, nightly and monthly prices,
+  availability and monthly-rate actions, and mobile sticky booking controls have no
+  complete current source or implemented contract. They remain omitted and are
+  assigned to product/design in `ROADMAP.md`. The dark CTA instead links to the real
+  filtered property listing and current Managed Housing page with accurate labels;
+  the retained event contact area uses the current Contact route and telephone data.
+- Desktop review confirms the hero, count, three-column property grid, secondary
+  event section, all five resolved event groups, and contact and destination actions
+  render without missing media. At 390 by 844 pixels, the hero, count, property cards,
+  event heading, and venue cards stack inside the viewport. The Japanese route renders
+  all 26 Properties and five event groups with localized new labels and no English
+  redesign residue. Explicit Current retains the events body and review toolbar; an
+  unknown design value retains that body without the toolbar.
+- The correctness, accessibility, risk, and Ponytail review keeps the route
+  server-rendered and reuses the existing Property search, City labels, Venue query,
+  Event content, Property media, review-link helper, and empty-state copy. It adds no
+  schema, dependency, client state, fallback record, placeholder fact, price, booking
+  behavior, or speculative public route. Full lint, strict TypeScript, all 173 Node
+  tests, locale and route audits, and `git diff --check` pass with Node 24 and pnpm
+  10.12.1. The production build remains the final pre-commit gate while the shared
+  visual-review server stays available.
+
+## Cross-slice redesign review — 2026-09-02
+
+- The supported standalone directions are represented by ten reviewable local page
+  families: Home, All Stays, Restaurants, Managed Housing/Long Stays, Events, About
+  Story and Team, Help, Blog/News, the shared Property template, and Gurugram. Their
+  shared Header and Footer direction is active throughout explicit review mode. The
+  large redesign board and media library remain references rather than invented
+  routes or duplicate data sources.
+- Desktop browser review loaded each English `?design=new` route with one main
+  landmark, one level-one heading, the comparison toolbar, and no runtime error.
+  Mobile review at 390 by 844 pixels repeated the full route set in English and
+  Japanese; every page stayed exactly viewport width, retained one level-one heading,
+  and produced no visible framework error. Current and unknown design fallbacks were
+  separately checked on the page families whose bodies now diverge.
+- Interaction spot checks covered the shared mobile navigation, homepage search,
+  homepage property-carousel advance, FAQ disclosure behavior, About biography
+  disclosure, and Property review navigation. The carousel advances through real CMS
+  listings without reproducing the earlier undefined-card or undefined-slide runtime
+  failures. Internal redesign links keep `design=new`; unsupported forms and actions
+  remain absent or explicitly disabled with a working phone or local-route alternative.
+- The final correctness and Ponytail pass found no new dependency, speculative schema,
+  frontend fallback record, duplicated property or venue inventory, hidden price or
+  rating, dead placeholder link, compatibility wrapper, or unnecessary client state.
+  The new compositions remain server-rendered. Shared code was extracted only for
+  the property search form and event-group resolution, each with more than one real
+  consumer. ESLint, strict TypeScript, all 173 Node tests, the 167-message and
+  1,548-value locale audit, the 176-route audit, and `git diff --check` pass with Node
+  24 and pnpm 10.12.1.
+- Production-build diagnosis first used isolated temporary copies to avoid disrupting
+  the active `.next/dev` review output. After visual review, the exact localhost
+  process was stopped and the normal Node 24 `pnpm build` was run in the repository:
+  its 173-test and locale/route prebuild gate passed, but Turbopack then remained
+  asleep at zero CPU with every compiler worker waiting and no output-file changes for
+  almost nine minutes. It was stopped rather than left as a runaway process. Next's
+  supported Webpack build compiled and typechecked the same source successfully. With
+  the repository's local environment it reached 325-page static generation, then the
+  known unreconciled local Docker database failed on its missing `web_stories` table.
+  This is the existing local-database reconciliation item in `ROADMAP.md`, not a
+  redesign source error. A complete data-backed production build remains required
+  before deployment against a database with all 16 migrations and the reviewed
+  publication dataset.
 
 ## Deferred intentionally
 

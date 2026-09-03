@@ -56,7 +56,7 @@ a public route is added, removed, redirected, or assigned a migration outcome.
 | [/cafe-breeze/](https://ahujaresidences.com/cafe-breeze/) | `/cafe-breeze/` | Built | Production URL is preserved locally. |
 | [/banquets/](https://ahujaresidences.com/banquets/) | `/banquets/` | Built | Production URL is preserved locally. |
 | [/meetings/](https://ahujaresidences.com/meetings/) | `/meetings/` | Built | Production URL is preserved locally. |
-| [/gurugram/](https://ahujaresidences.com/gurugram/) | `/gurugram/` | Built | Production URL is preserved locally. |
+| [/gurugram/](https://ahujaresidences.com/gurugram/) | `/gurugram/` | Built | Clean/current preserves Production's Gurugram dining-and-events page. The opt-in `?design=new` accommodation-destination preview is not a permanent information-architecture decision; approval and exit criteria live in `ROADMAP.md`. |
 | [/hospitality-services/](https://ahujaresidences.com/hospitality-services/) | `/hospitality-services/` | Built | Production URL is preserved locally. |
 | [/about-us/](https://ahujaresidences.com/about-us/) | `/about-us/` | Built | Production URL is preserved locally. |
 | [/contact-us/](https://ahujaresidences.com/contact-us/) | `/contact-us/` | Built | Production URL is preserved locally. |
