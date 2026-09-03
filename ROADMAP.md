@@ -408,13 +408,13 @@ content ownership, and booking-provider cooperation are confirmed.
 - [ ] Replace the temporary hotel-versus-serviced-apartment stay-length classification
   and Parklane exception
   with approved structured eligibility or minimum-stay data before enabling booking.
-- [ ] Reconcile the populated thumbnail metadata in the existing local Docker Media
-  records before applying the pending `property_related_cards` and later migrations.
-  The migration correctly refuses to delete that metadata, while the newer homepage
-  queries already expect `properties.homepage_image_id`. Do not bypass the guard.
-  Exit when the Media values have an approved preservation or retirement outcome,
-  migrations pass against an isolated recovery point, migration status is clean, and
-  the full local homepage renders against the resulting schema.
+- [x] Reconcile the stale local Docker CMS without bypassing its thumbnail-metadata
+  migration guard. On 2026-09-03, the original database was retained under a dated
+  rollback name and the active local database was replaced with a verified,
+  public-schema-only restore of the reviewed shared CMS data. All 16 migrations and
+  the expected published Property, Venue, Post, FAQ, Testimonial, Page and Web Story
+  records now match; the homepage, Property, Events, Restaurants, Blog, FAQ,
+  destination and Web Story families render locally from their real records.
 - [ ] Replace the hardcoded `homeStatistics` data in `HomeStatistics.tsx` with
   authoritative computed property, room, city, and founding-year data. Keep only
   verified non-computable claims in Site Settings.

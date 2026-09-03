@@ -265,6 +265,11 @@ pnpm payload migrate
 pnpm dev
 ```
 
+When a local database contains records restored from the reviewed shared CMS, set
+`BLOB_PUBLIC_HOSTNAME` in an ignored `.env.development.local` file so guest pages
+read those public objects directly. Local read-only rendering does not need a
+`BLOB_READ_WRITE_TOKEN`; keep that write credential out of the local guest runtime.
+
 After signing in to Payload, an editor can use each implemented CMS Preview action to
 render the latest draft through the real guest template. Payload `_status` remains the
 only release state; ordinary guests read published content. Protected Preview and

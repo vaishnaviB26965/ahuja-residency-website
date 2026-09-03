@@ -576,13 +576,23 @@ direction.
   its 173-test and locale/route prebuild gate passed, but Turbopack then remained
   asleep at zero CPU with every compiler worker waiting and no output-file changes for
   almost nine minutes. It was stopped rather than left as a runaway process. Next's
-  supported Webpack build compiled and typechecked the same source successfully. With
-  the repository's local environment it reached 325-page static generation, then the
-  known unreconciled local Docker database failed on its missing `web_stories` table.
-  This is the existing local-database reconciliation item in `ROADMAP.md`, not a
-  redesign source error. A complete data-backed production build remains required
-  before deployment against a database with all 16 migrations and the reviewed
-  publication dataset.
+  supported Webpack build compiled and typechecked the same source successfully, then
+  exposed the stale local Docker database's missing `web_stories` table during static
+  generation rather than a redesign source error.
+- On 2026-09-03 the stale local database was preserved under a dated rollback name.
+  A public-schema-only dump of the reviewed shared CMS was restored into an isolated
+  database first, checked for all 16 migrations and exact published-family counts,
+  and then promoted to the active local database. The resulting local data has 1,079
+  Media, 41 Properties, 62 Posts, 16 Venues, 69 FAQs, 89 Testimonials, three Pages and
+  31 Web Stories. Local guest rendering uses the validated public Blob hostname from
+  an ignored development environment file without enabling its write token. English
+  redesign smoke checks then loaded Home, Property, Events, Restaurants, Blog, FAQ,
+  Gurugram and Web Stories with their real hosted media and without a runtime overlay,
+  local file proxy, broken image, horizontal overflow or browser console error. The
+  current and Japanese Events variants passed the same runtime checks. A Node 24
+  Webpack production build compiled, typechecked and generated all 325 pages against
+  the restored local data. No migration guard was disabled and no frontend fallback
+  records were added.
 
 ## Deferred intentionally
 
