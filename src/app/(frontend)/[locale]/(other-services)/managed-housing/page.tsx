@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { getManagedHousingContent } from "@/content/managed-housing";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../../_components/ContactCta";
 import { ServiceFeature } from "../_components/ServiceFeature";
 import { ServiceHero } from "../_components/ServiceHero";
 import { ServiceLead } from "../_components/ServiceLead";
+import { ManagedHousingPageNew } from "./_components/ManagedHousingPageNew";
 
 type ManagedHousingPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 export async function generateMetadata({
@@ -26,9 +29,14 @@ export async function generateMetadata({
 
 export default async function ManagedHousingPage({
   params,
+  searchParams,
 }: ManagedHousingPageProps) {
-  const { locale } = await params;
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getManagedHousingContent(locale);
+
+  if (resolveDesignReview(query.design).design === "new") {
+    return <ManagedHousingPageNew content={content} />;
+  }
 
   return (
     <main id="main-content">

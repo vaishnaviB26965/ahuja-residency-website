@@ -44,5 +44,37 @@
     "imageAlt": "Ahuja Residencesの中庭にあるシーティングエリア",
     "contactLabel": "お問い合わせ",
     "expertLabel": "ご相談はこちら"
+  },
+  "form": {
+    "ariaLabel": "法人向け住宅管理のお問い合わせ",
+    "statusBeforePhone": "このプレビューではオンライン送信を利用できません。サポートが必要な場合は",
+    "statusAfterPhone": "までお電話ください。",
+    "phone": "+918899770770",
+    "phoneDisplay": "+91 8899 770770",
+    "fullNameLabel": "お名前",
+    "fullNamePlaceholder": "お名前",
+    "emailLabel": "メールアドレス",
+    "emailPlaceholder": "メールアドレス",
+    "phoneLabel": "電話番号",
+    "phonePlaceholder": "電話番号",
+    "servicesLabel": "サービス",
+    "servicesPlaceholder": "サービスを選択",
+    "serviceOptions": [
+      {
+        "id": "hotel",
+        "label": "ホテル"
+      },
+      {
+        "id": "suites",
+        "label": "スイート"
+      },
+      {
+        "id": "apartment",
+        "label": "アパートメント"
+      }
+    ],
+    "messageLabel": "お問い合わせ内容",
+    "messagePlaceholder": "お問い合わせ内容",
+    "submitLabel": "お問い合わせを送信"
   }
 }

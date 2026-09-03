@@ -44,5 +44,37 @@
     "imageAlt": "Ahuja Residences courtyard seating",
     "contactLabel": "Contact Us",
     "expertLabel": "Need Help? Talk To An Expert"
+  },
+  "form": {
+    "ariaLabel": "Managed housing enquiry",
+    "statusBeforePhone": "Online submission is not connected in this preview. Please call",
+    "statusAfterPhone": "for assistance.",
+    "phone": "+918899770770",
+    "phoneDisplay": "+91 8899 770770",
+    "fullNameLabel": "Full Name",
+    "fullNamePlaceholder": "Full Name",
+    "emailLabel": "Email ID",
+    "emailPlaceholder": "Email ID",
+    "phoneLabel": "Contact Number",
+    "phonePlaceholder": "Contact Number",
+    "servicesLabel": "Services",
+    "servicesPlaceholder": "Services",
+    "serviceOptions": [
+      {
+        "id": "hotel",
+        "label": "Hotel"
+      },
+      {
+        "id": "suites",
+        "label": "Suites"
+      },
+      {
+        "id": "apartment",
+        "label": "Apartment"
+      }
+    ],
+    "messageLabel": "Message",
+    "messagePlaceholder": "Message",
+    "submitLabel": "Send the enquiry"
   }
 }

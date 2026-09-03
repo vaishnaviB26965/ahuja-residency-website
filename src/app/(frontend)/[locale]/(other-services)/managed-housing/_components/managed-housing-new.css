@@ -1,0 +1,394 @@
+.managed-housing-design-new {
+  --managed-page: #f5f4f1;
+  --managed-panel: #e9e8e4;
+  --managed-ink: #12253c;
+  --managed-copy: #3c4753;
+  --managed-muted: #5e6670;
+  --managed-rule: #cfcec8;
+  --managed-blue: #123a66;
+  background: var(--managed-page);
+  color: var(--managed-ink);
+}
+
+.managed-housing-new-hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 35rem;
+}
+
+.managed-housing-new-hero-copy,
+.managed-housing-new-feature-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.25rem, 6vw, 6rem);
+}
+
+.managed-housing-new-overline {
+  color: #9c5b3f;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.managed-housing-new-hero h1,
+.managed-housing-new-statement h2,
+.managed-housing-new-feature h2,
+.managed-housing-new-contact h2 {
+  font-family: var(--font-site-display);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.managed-housing-new-hero h1 {
+  max-width: 12ch;
+  margin-top: 0.875rem;
+  font-size: clamp(2.375rem, 4.7vw, 3.75rem);
+  line-height: 1.04;
+}
+
+.managed-housing-new-lede {
+  max-width: 31rem;
+  margin-top: 1.5rem;
+  color: var(--managed-ink);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.managed-housing-new-prose {
+  max-width: 39rem;
+  color: var(--managed-copy);
+  font-size: 0.96875rem;
+  line-height: 1.8;
+}
+
+.managed-housing-new-hero .managed-housing-new-prose {
+  margin-top: 1.25rem;
+}
+
+.managed-housing-new-prose p + p {
+  margin-top: 0.875rem;
+}
+
+.managed-housing-new-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem 1.75rem;
+  margin-top: 2rem;
+}
+
+.managed-housing-new-action,
+.managed-housing-new-contact-actions > a:first-child {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 2rem;
+  background: var(--managed-blue);
+  color: white;
+  font-size: 0.8125rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease;
+}
+
+.managed-housing-new-action:hover,
+.managed-housing-new-contact-actions > a:first-child:hover {
+  background: #9c5b3f;
+}
+
+.managed-housing-new-text-action {
+  display: flex;
+  flex-direction: column;
+  color: var(--managed-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.managed-housing-new-text-action span {
+  color: var(--managed-ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.managed-housing-new-hero-image,
+.managed-housing-new-feature-image {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--managed-panel);
+}
+
+.managed-housing-new-hero-image img,
+.managed-housing-new-feature-image img {
+  object-fit: cover;
+}
+
+.managed-housing-new-statement {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1.25rem, 6vw, 6rem);
+  background: var(--managed-panel);
+}
+
+.managed-housing-new-statement > div,
+.managed-housing-new-contact > div {
+  width: 100%;
+  max-width: 42rem;
+}
+
+.managed-housing-new-statement h2,
+.managed-housing-new-feature h2,
+.managed-housing-new-contact h2 {
+  margin-top: 0.75rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.12;
+}
+
+.managed-housing-new-feature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 34rem;
+}
+
+.managed-housing-new-feature-copy .managed-housing-new-prose {
+  margin-top: 1.5rem;
+}
+
+.managed-housing-new-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(3.75rem, 7vw, 5rem) clamp(1.25rem, 6vw, 6rem);
+  background: #12253c;
+  color: #f5f4f1;
+}
+
+.managed-housing-new-contact .managed-housing-new-overline {
+  color: rgb(245 244 241 / 58%);
+}
+
+.managed-housing-new-contact-copy > p:last-child {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+  color: rgb(245 244 241 / 76%);
+  font-size: 0.96875rem;
+  line-height: 1.8;
+}
+
+.managed-housing-new-contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.managed-housing-new-contact-actions > a:first-child {
+  background: #f5f4f1;
+  color: var(--managed-blue);
+}
+
+.managed-housing-new-contact-actions > a:last-child {
+  display: flex;
+  min-height: 3.25rem;
+  flex-direction: column;
+  justify-content: center;
+  color: rgb(245 244 241 / 72%);
+  font-size: 0.75rem;
+}
+
+.managed-housing-new-contact-actions strong {
+  color: #f5f4f1;
+  font-size: 1.125rem;
+}
+
+.managed-housing-new-form-wrap {
+  width: 100%;
+  max-width: 44rem;
+}
+
+.managed-housing-new-form-wrap > p {
+  margin-bottom: 1rem;
+  border-left: 2px solid rgb(245 244 241 / 45%);
+  padding-left: 0.875rem;
+  color: rgb(245 244 241 / 68%);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.managed-housing-new-form-wrap > p a {
+  color: #f5f4f1;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.managed-housing-new-form-wrap fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.managed-housing-new-field {
+  display: block;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid rgb(245 244 241 / 28%);
+}
+
+.managed-housing-new-field > span {
+  display: block;
+  margin-bottom: 0.4375rem;
+  color: rgb(245 244 241 / 55%);
+  font-size: 0.65625rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.managed-housing-new-field input,
+.managed-housing-new-field select,
+.managed-housing-new-field textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgb(245 244 241 / 68%);
+  font-family: var(--font-site-display);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  opacity: 1;
+  outline: 0;
+  -webkit-text-fill-color: rgb(245 244 241 / 68%);
+}
+
+.managed-housing-new-field input::placeholder,
+.managed-housing-new-field textarea::placeholder {
+  color: rgb(245 244 241 / 42%);
+  opacity: 1;
+}
+
+.managed-housing-new-field select {
+  appearance: none;
+}
+
+.managed-housing-new-message {
+  grid-column: 1 / -1;
+}
+
+.managed-housing-new-field textarea {
+  resize: none;
+}
+
+.managed-housing-new-form-wrap button {
+  min-height: 3.25rem;
+  margin-top: 1.5rem;
+  border: 0;
+  border-radius: 0;
+  padding-inline: 2rem;
+  background: rgb(245 244 241 / 56%);
+  color: var(--managed-blue);
+  font-size: 0.8125rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: not-allowed;
+}
+
+.managed-housing-design-new a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 59.999rem) {
+  .managed-housing-new-hero,
+  .managed-housing-new-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .managed-housing-new-hero-copy {
+    min-height: 30rem;
+  }
+
+  .managed-housing-new-hero-image,
+  .managed-housing-new-feature-image {
+    min-height: clamp(18rem, 58vw, 30rem);
+  }
+
+  .managed-housing-new-statement,
+  .managed-housing-new-contact {
+    grid-template-columns: 1fr;
+  }
+
+  .managed-housing-new-statement {
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 39.999rem) {
+  .managed-housing-new-hero-copy,
+  .managed-housing-new-feature-copy {
+    padding-block: 3.25rem;
+  }
+
+  .managed-housing-new-hero-copy {
+    min-height: auto;
+  }
+
+  .managed-housing-new-hero h1 {
+    font-size: clamp(2.25rem, 11vw, 3rem);
+  }
+
+  .managed-housing-new-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .managed-housing-new-action {
+    width: 100%;
+  }
+
+  .managed-housing-new-text-action {
+    min-height: 2.75rem;
+    justify-content: center;
+  }
+
+  .managed-housing-new-contact-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .managed-housing-new-contact-actions > a:last-child {
+    min-height: 2.75rem;
+  }
+
+  .managed-housing-new-form-wrap fieldset {
+    grid-template-columns: 1fr;
+  }
+
+  .managed-housing-new-message {
+    grid-column: auto;
+  }
+
+  .managed-housing-new-form-wrap button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .managed-housing-new-action,
+  .managed-housing-new-contact-actions > a:first-child {
+    transition: none;
+  }
+}
