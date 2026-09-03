@@ -3,8 +3,10 @@ import { queryVenues } from "@/cms/queries/venues";
 import { indexVenues, resolveVenueReference } from "@/cms/venue-data";
 import { getBanquetsContent } from "@/content/banquets";
 import { getVenueCapacityContent } from "@/content/venue-capacity";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
+import { PageIntroNew } from "../../_components/PageIntroNew";
 import { CapacityTable } from "../_components/CapacityTable";
 import { DiningContact } from "../_components/DiningContact";
 import {
@@ -14,6 +16,7 @@ import { VenuePageHero } from "../_components/VenuePageHero";
 
 type BanquetsPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 const venuePresentations = [
@@ -85,9 +88,14 @@ export async function generateMetadata({
   });
 }
 
-export default async function BanquetsPage({ params }: BanquetsPageProps) {
-  const { locale } = await params;
+export default async function BanquetsPage({
+  params,
+  searchParams,
+}: BanquetsPageProps) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getBanquetsContent(locale);
+  const review = resolveDesignReview(query.design);
+  const design = review.enabled ? review.design : undefined;
   const capacityContent = getVenueCapacityContent(locale);
   const venueIndex = indexVenues(
     await queryVenues(locale, [
@@ -120,23 +128,36 @@ export default async function BanquetsPage({ params }: BanquetsPageProps) {
   };
 
   return (
-    <main id="main-content">
-      <VenuePageHero
-        image={content.hero.image}
-        style="banquet"
-        title={content.hero.title}
-      />
+    <main
+      className={design === "new" ? "pattern-page-new" : undefined}
+      id="main-content"
+    >
+      {design === "new" ? (
+        <PageIntroNew title={content.hero.title} />
+      ) : (
+        <VenuePageHero
+          image={content.hero.image}
+          style="banquet"
+          title={content.hero.title}
+        />
+      )}
       <BanquetsIntroduction content={content.introduction} />
       <FeatureSections
+        design={design}
         idPrefix="banquet-venue"
         items={venues}
         mobileGap
         variant="banquet"
       />
-      <CapacityTable content={visibleCapacityContent} locale={locale} />
+      <CapacityTable
+        content={visibleCapacityContent}
+        locale={locale}
+        redesign={design === "new"}
+      />
       <DiningContact
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
+        design={design}
         expertLabel={content.contact.expertLabel}
         imageAlt={content.contact.imageAlt}
         mobileHeight={944}
@@ -159,7 +180,7 @@ function BanquetsIntroduction({
     <>
       <section
         aria-labelledby="banquets-introduction-title"
-        className="mt-[50px] h-[412px] px-5 text-center sm:h-[202px] nav:h-[182px] nav:px-[50px]"
+        className="banquets-introduction mt-[50px] h-[412px] px-5 text-center sm:h-[202px] nav:h-[182px] nav:px-[50px]"
       >
         <h2
           className="font-display text-brand pt-[10px] text-[2.5rem] leading-none font-normal"
@@ -175,7 +196,7 @@ function BanquetsIntroduction({
       </section>
       <section
         aria-labelledby="banquet-halls-title"
-        className="mt-[50px] flex h-[250px] items-start justify-center px-5 pt-10 text-center sm:h-[100px] nav:h-[144px] nav:px-10"
+        className="banquet-halls-heading mt-[50px] flex h-[250px] items-start justify-center px-5 pt-10 text-center sm:h-[100px] nav:h-[144px] nav:px-10"
       >
         <h2
           className="font-display text-brand text-[2.5rem] leading-none font-normal"

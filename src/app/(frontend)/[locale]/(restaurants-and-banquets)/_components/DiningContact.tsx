@@ -1,10 +1,12 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { addDesignReviewToHref, type SiteDesign } from "@/design-review";
 import { Link } from "@/i18n/navigation";
 
 export function DiningContact({
   contactLabel,
   copy,
+  design,
   expertLabel,
   imageAlt,
   mobileHeight = 766,
@@ -16,6 +18,7 @@ export function DiningContact({
 }: {
   contactLabel: string;
   copy: string;
+  design?: SiteDesign;
   expertLabel: string;
   imageAlt: string;
   mobileHeight?: number;
@@ -33,7 +36,7 @@ export function DiningContact({
   return (
     <section
       aria-labelledby="dining-contact-title"
-      className="bg-contact-blue relative isolate h-[var(--contact-mobile-height)] overflow-hidden px-5 pt-5 sm:h-[var(--contact-tablet-height)] sm:px-8 nav:h-[620px] nav:pt-[120px]"
+      className={`bg-contact-blue relative isolate h-[var(--contact-mobile-height)] overflow-hidden px-5 pt-5 sm:h-[var(--contact-tablet-height)] sm:px-8 nav:h-[620px] nav:pt-[120px] ${design === "new" ? "dining-contact-new" : ""}`}
       style={dimensions}
     >
       <Image
@@ -66,7 +69,11 @@ export function DiningContact({
           <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-9">
             <Link
               className="font-display bg-accent inline-flex min-h-[50px] items-center justify-center rounded-[25px] px-[30px] text-sm uppercase text-white transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              href="/contact-us/"
+              href={
+                design
+                  ? addDesignReviewToHref("/contact-us/", design)
+                  : "/contact-us/"
+              }
             >
               {contactLabel}
             </Link>

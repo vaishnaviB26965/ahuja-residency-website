@@ -9,8 +9,10 @@ import {
   getCafeBreezeContent,
   type CafeBreezeContent,
 } from "@/content/cafe-breeze";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
+import { PageIntroNew } from "../../_components/PageIntroNew";
 import { CenteredIntroSection } from "../_components/CenteredIntroSection";
 import { DiningContact } from "../_components/DiningContact";
 import {
@@ -21,6 +23,7 @@ import { VenuePageHero } from "../_components/VenuePageHero";
 
 type CafeBreezePageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 const featurePresentations = [
@@ -110,9 +113,12 @@ export async function generateMetadata({
 
 export default async function CafeBreezePage({
   params,
+  searchParams,
 }: CafeBreezePageProps) {
-  const { locale } = await params;
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getCafeBreezeContent(locale);
+  const review = resolveDesignReview(query.design);
+  const design = review.enabled ? review.design : undefined;
   const venueIndex = indexVenues(
     await queryVenues(locale, [
       ...content.features.flatMap((feature) =>
@@ -146,12 +152,19 @@ export default async function CafeBreezePage({
   };
 
   return (
-    <main id="main-content">
-      <VenuePageHero
-        image={content.hero.image}
-        style="dining"
-        title={content.hero.title}
-      />
+    <main
+      className={design === "new" ? "pattern-page-new" : undefined}
+      id="main-content"
+    >
+      {design === "new" ? (
+        <PageIntroNew title={content.hero.title} />
+      ) : (
+        <VenuePageHero
+          image={content.hero.image}
+          style="dining"
+          title={content.hero.title}
+        />
+      )}
       <CenteredIntroSection
         eyebrow={content.introduction.eyebrow}
         heights={{ desktop: 268, mobile: 281, tablet: 280 }}
@@ -160,7 +173,11 @@ export default async function CafeBreezePage({
       >
         <p>{content.introduction.description}</p>
       </CenteredIntroSection>
-      <FeatureSections idPrefix="cafe-feature" items={features.slice(0, 1)} />
+      <FeatureSections
+        design={design}
+        idPrefix="cafe-feature"
+        items={features.slice(0, 1)}
+      />
       <CenteredIntroSection
         eyebrow={content.locationsIntroduction.eyebrow}
         heights={{ desktop: 140, mobile: 150, tablet: 160 }}
@@ -171,12 +188,13 @@ export default async function CafeBreezePage({
         <p>{content.locationsIntroduction.description}</p>
       </CenteredIntroSection>
       <FeatureSections
+        design={design}
         idPrefix="cafe-location"
         items={features.slice(1)}
         mobileGap
       />
       <div aria-hidden="true" className="h-10 sm:h-[50px] nav:hidden" />
-      <FeatureSections idPrefix="cafe-menu" items={[menu]} />
+      <FeatureSections design={design} idPrefix="cafe-menu" items={[menu]} />
       <div aria-hidden="true" className="hidden h-10 nav:block" />
       <CafeReservationNotice content={content.reservation} />
       <div aria-hidden="true" className="hidden h-10 nav:block" />
@@ -194,6 +212,7 @@ export default async function CafeBreezePage({
       <DiningContact
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
+        design={design}
         expertLabel={content.contact.expertLabel}
         imageAlt={content.contact.imageAlt}
         mobileHeight={714}
@@ -215,7 +234,7 @@ function CafeReservationNotice({
   return (
     <section
       aria-labelledby="cafe-reservation-title"
-      className="flex h-[691px] items-center justify-center px-5 text-center sm:h-[840px] nav:h-[610px] nav:px-[50px]"
+      className="cafe-reservation-notice flex h-[691px] items-center justify-center px-5 text-center sm:h-[840px] nav:h-[610px] nav:px-[50px]"
     >
       <div className="max-w-2xl">
         <p className="font-display text-brand text-sm uppercase">
@@ -254,7 +273,7 @@ function CafeLocationsPanel({
   return (
     <section
       aria-label={content.ariaLabel}
-      className="h-[1238px] bg-panel-blue sm:h-[320px] nav:h-[426px]"
+      className="cafe-locations-panel h-[1238px] bg-panel-blue sm:h-[320px] nav:h-[426px]"
     >
       <div className="grid h-[278px] px-5 py-6 sm:h-[106px] sm:grid-cols-3 sm:gap-5 sm:px-10 sm:py-5 nav:px-[50px]">
         {content.locations.map((location) => (

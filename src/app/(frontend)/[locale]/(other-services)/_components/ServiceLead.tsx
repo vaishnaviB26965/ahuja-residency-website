@@ -22,7 +22,7 @@ export async function ServiceLead({
   return (
     <>
       <div
-        className={`flex items-center justify-center px-5 ${
+        className={`service-lead-label flex items-center justify-center px-5 ${
           managed ? "min-h-20 mb-[30px]" : "min-h-[90px] mb-5"
         } nav:mt-[70px] nav:mb-[70px] nav:min-h-[50px] min-[1366px]:mt-10 ${
           managed ? "min-[1366px]:mb-5" : "min-[1366px]:mb-[10px]"
@@ -33,7 +33,7 @@ export async function ServiceLead({
         </p>
       </div>
       <section
-        className={`mx-auto grid max-w-[1440px] gap-5 px-5 pb-5 text-center sm:px-10 nav:grid-cols-2 nav:pt-0 nav:pb-0 nav:text-left ${
+        className={`service-lead-panel mx-auto grid max-w-[1440px] gap-5 px-5 pb-5 text-center sm:px-10 nav:grid-cols-2 nav:pt-0 nav:pb-0 nav:text-left ${
           managed
             ? "nav:min-h-[538px] nav:gap-0"
             : "nav:min-h-[518px] nav:gap-5"

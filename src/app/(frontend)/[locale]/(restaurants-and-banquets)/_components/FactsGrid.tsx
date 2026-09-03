@@ -10,7 +10,7 @@ export function FactsGrid({
   return (
     <section
       aria-label={title}
-      className="min-h-[1016px] bg-page px-5 pt-[70px] sm:min-h-[842px] sm:px-10 nav:min-h-[459px] nav:px-[60px] nav:pt-[91px]"
+      className="facts-grid min-h-[1016px] bg-page px-5 pt-[70px] sm:min-h-[842px] sm:px-10 nav:min-h-[459px] nav:px-[60px] nav:pt-[91px]"
       id={id}
     >
       <div className="content-scroll-reveal mx-auto grid max-w-[1320px] nav:grid-cols-3 nav:gap-5">

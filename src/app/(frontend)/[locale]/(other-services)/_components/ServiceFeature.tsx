@@ -67,7 +67,9 @@ export function ServiceFeature({
   const classes = sizeClasses[size];
 
   return (
-    <section className={background === "green" ? "bg-[#e3e7af]" : "bg-[#bbd5e9]"}>
+    <section
+      className={`service-feature ${background === "green" ? "bg-[#e3e7af]" : "bg-[#bbd5e9]"}`}
+    >
       <div
         className={`content-scroll-reveal mx-auto grid max-w-[1440px] gap-[30px] px-5 sm:px-10 nav:grid-cols-2 nav:gap-5 ${classes.wrapper}`}
       >

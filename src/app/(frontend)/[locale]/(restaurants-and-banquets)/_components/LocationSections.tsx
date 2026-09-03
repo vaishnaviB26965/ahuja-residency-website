@@ -12,7 +12,7 @@ export function LocationBand({
   return (
     <section
       aria-labelledby={id}
-      className="relative isolate flex h-[1098px] items-center overflow-hidden px-5 text-center text-white sm:h-[698px] sm:px-10 nav:h-[689px]"
+      className="location-band relative isolate flex h-[1098px] items-center overflow-hidden px-5 text-center text-white sm:h-[698px] sm:px-10 nav:h-[689px]"
     >
       <Image alt="" className="-z-20 object-cover" fill sizes="100vw" src={image} />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/55" />
@@ -40,7 +40,7 @@ export function LocationMapPanel({
   return (
     <section
       aria-labelledby="location-map-title"
-      className="flex h-[736px] items-center bg-panel-blue px-5 py-[60px] sm:h-[730px] sm:px-10 nav:h-[420px] nav:px-[50px]"
+      className="location-map-panel flex h-[736px] items-center bg-panel-blue px-5 py-[60px] sm:h-[730px] sm:px-10 nav:h-[420px] nav:px-[50px]"
     >
       <div className="mx-auto grid w-full max-w-[1340px] gap-10 nav:grid-cols-[1fr_524px] nav:items-center">
         <div>

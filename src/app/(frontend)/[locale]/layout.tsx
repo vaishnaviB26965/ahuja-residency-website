@@ -17,6 +17,7 @@ import { isPublicLocale, publicLocales } from "@/i18n/locales";
 import { metadataBase } from "@/i18n/page-metadata";
 import { SiteFooter } from "./_components/SiteFooter";
 import { SiteHeader } from "./_components/SiteHeader";
+import "./_components/pattern-page-new.css";
 import "./_components/site-new-shell.css";
 
 const jost = Jost({

@@ -5,8 +5,10 @@ import { queryVenues } from "@/cms/queries/venues";
 import { indexVenues, resolveVenueReference } from "@/cms/venue-data";
 import { getMeetingsContent } from "@/content/meetings";
 import { getVenueCapacityContent } from "@/content/venue-capacity";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
+import { PageIntroNew } from "../../_components/PageIntroNew";
 import { CapacityTable } from "../_components/CapacityTable";
 import { DiningContact } from "../_components/DiningContact";
 import {
@@ -16,6 +18,7 @@ import { VenuePageHero } from "../_components/VenuePageHero";
 
 type MeetingsPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 const locationPresentations = [
@@ -132,9 +135,14 @@ export async function generateMetadata({
   });
 }
 
-export default async function MeetingsPage({ params }: MeetingsPageProps) {
-  const { locale } = await params;
+export default async function MeetingsPage({
+  params,
+  searchParams,
+}: MeetingsPageProps) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getMeetingsContent(locale);
+  const review = resolveDesignReview(query.design);
+  const design = review.enabled ? review.design : undefined;
   const capacityContent = getVenueCapacityContent(locale);
   const venueIndex = indexVenues(
     await queryVenues(locale, [
@@ -174,12 +182,19 @@ export default async function MeetingsPage({ params }: MeetingsPageProps) {
   };
 
   return (
-    <main id="main-content">
-      <VenuePageHero
-        image={content.hero.image}
-        style="meeting"
-        title={content.hero.title}
-      />
+    <main
+      className={design === "new" ? "pattern-page-new" : undefined}
+      id="main-content"
+    >
+      {design === "new" ? (
+        <PageIntroNew title={content.hero.title} />
+      ) : (
+        <VenuePageHero
+          image={content.hero.image}
+          style="meeting"
+          title={content.hero.title}
+        />
+      )}
       <MeetingsIntroduction
         description={content.introduction.description}
         title={content.introduction.title}
@@ -193,6 +208,7 @@ export default async function MeetingsPage({ params }: MeetingsPageProps) {
               title={location.title}
             />
             <FeatureSections
+              design={design}
               idPrefix={`${location.id}-meeting-room`}
               items={rooms}
               mobileGap={presentation.mobileGap}
@@ -205,10 +221,12 @@ export default async function MeetingsPage({ params }: MeetingsPageProps) {
         compactMobileTitle
         content={visibleCapacityContent}
         locale={locale}
+        redesign={design === "new"}
       />
       <DiningContact
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
+        design={design}
         expertLabel={content.contact.expertLabel}
         imageAlt={content.contact.imageAlt}
         mobileHeight={744}
@@ -232,7 +250,7 @@ function MeetingsIntroduction({
   return (
     <section
       aria-labelledby="meetings-introduction-title"
-      className="mt-[50px] min-h-[388px] px-5 pt-[50px] text-center sm:min-h-[245px] nav:min-h-[176px] nav:px-[50px]"
+      className="meetings-introduction mt-[50px] min-h-[388px] px-5 pt-[50px] text-center sm:min-h-[245px] nav:min-h-[176px] nav:px-[50px]"
     >
       <h2
         className="font-display text-brand text-[1.875rem] leading-none font-normal uppercase nav:text-[2.5rem]"
@@ -263,7 +281,7 @@ function MeetingLocationHeading({
   return (
     <section
       aria-labelledby={id}
-      className="mt-[50px] flex h-[186px] items-end justify-center px-5 text-center sm:h-[var(--meeting-heading-tablet-height)] nav:h-[122px] nav:px-10"
+      className="meeting-location-heading mt-[50px] flex h-[186px] items-end justify-center px-5 text-center sm:h-[var(--meeting-heading-tablet-height)] nav:h-[122px] nav:px-10"
       style={dimensions}
     >
       <h2

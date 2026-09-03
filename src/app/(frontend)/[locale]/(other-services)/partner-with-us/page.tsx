@@ -4,11 +4,13 @@ import {
   getPartnerContent,
   type PartnerContent,
 } from "@/content/partner";
+import { addDesignReviewToHref, resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ProfileCard } from "../../about-us/_components/ProfileCard";
 import { ActionLink } from "../../_components/Action";
 import { ContactCta } from "../../_components/ContactCta";
+import { PageIntroNew } from "../../_components/PageIntroNew";
 import { ServiceHero } from "../_components/ServiceHero";
 import { ServiceLead } from "../_components/ServiceLead";
 
@@ -22,6 +24,7 @@ const differenceIconPaths = {
 
 type PartnerWithUsPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 export async function generateMetadata({
@@ -39,13 +42,23 @@ export async function generateMetadata({
 
 export default async function PartnerWithUsPage({
   params,
+  searchParams,
 }: PartnerWithUsPageProps) {
-  const { locale } = await params;
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getPartnerContent(locale);
+  const review = resolveDesignReview(query.design);
+  const design = review.enabled ? review.design : undefined;
 
   return (
-    <main id="main-content">
-      <ServiceHero title={content.hero.title} />
+    <main
+      className={design === "new" ? "pattern-page-new" : undefined}
+      id="main-content"
+    >
+      {design === "new" ? (
+        <PageIntroNew title={content.hero.title} />
+      ) : (
+        <ServiceHero title={content.hero.title} />
+      )}
 
       <ServiceLead
         label={content.lead.label}
@@ -60,7 +73,7 @@ export default async function PartnerWithUsPage({
 
       <section
         aria-labelledby="ahuja-difference-title"
-        className="min-h-[1457px] bg-[#b9d5e8] px-5 py-[60px] nav:mt-[60px] nav:min-h-[700px] nav:px-10 nav:pt-[85px] nav:pb-[35px] min-[1366px]:mt-0 min-[1366px]:min-h-[645px]"
+        className="partner-differences min-h-[1457px] bg-[#b9d5e8] px-5 py-[60px] nav:mt-[60px] nav:min-h-[700px] nav:px-10 nav:pt-[85px] nav:pb-[35px] min-[1366px]:mt-0 min-[1366px]:min-h-[645px]"
       >
         <div className="content-scroll-reveal mx-auto grid max-w-[1360px] gap-12 lg:grid-cols-[40%_60%] lg:gap-0">
           <div className="nav:pr-[50px] min-[1366px]:pr-[100px]">
@@ -85,7 +98,7 @@ export default async function PartnerWithUsPage({
 
       <section
         aria-labelledby="why-partner-title"
-        className="px-5 pb-[50px]"
+        className="partner-reasons px-5 pb-[50px]"
       >
         <h2
           className="font-display flex min-h-[90px] items-center justify-center text-center text-[30px] leading-none font-normal text-black nav:mt-[70px] nav:min-h-[50px] min-[1366px]:mt-[50px]"
@@ -127,7 +140,7 @@ export default async function PartnerWithUsPage({
 
       <section
         aria-labelledby="partner-leadership-title"
-        className="px-5 sm:px-10"
+        className="partner-leadership px-5 sm:px-10"
       >
         <div className="flex min-h-[437px] flex-col items-center justify-center nav:min-h-[280px] min-[1366px]:min-h-[165px]">
           <h2
@@ -148,7 +161,13 @@ export default async function PartnerWithUsPage({
             >
               <ProfileCard
                 actions={
-                  <ActionLink href="/about-us/#our_team">
+                  <ActionLink
+                    href={
+                      design
+                        ? addDesignReviewToHref("/about-us/#our_team", design)
+                        : "/about-us/#our_team"
+                    }
+                  >
                     {content.leadership.knowMore}
                   </ActionLink>
                 }
@@ -164,6 +183,7 @@ export default async function PartnerWithUsPage({
         <ContactCta
           contactLabel={content.contact.contactLabel}
           description={content.contact.description}
+          design={design}
           expertLabel={content.contact.expertLabel}
           imageAlt={content.contact.imageAlt}
           overline={content.contact.overline}

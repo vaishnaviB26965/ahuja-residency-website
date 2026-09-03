@@ -1,9 +1,11 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { getHospitalityServicesContent } from "@/content/hospitality-services";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../../_components/ContactCta";
+import { PageIntroNew } from "../../_components/PageIntroNew";
 import { ServiceFeature } from "../_components/ServiceFeature";
 import { ServiceHero } from "../_components/ServiceHero";
 
@@ -21,6 +23,7 @@ const serviceCardClassNames = [
 
 type HospitalityServicesPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 export async function generateMetadata({
@@ -38,17 +41,27 @@ export async function generateMetadata({
 
 export default async function HospitalityServicesPage({
   params,
+  searchParams,
 }: HospitalityServicesPageProps) {
-  const { locale } = await params;
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getHospitalityServicesContent(locale);
+  const review = resolveDesignReview(query.design);
+  const design = review.enabled ? review.design : undefined;
 
   return (
-    <main id="main-content">
-      <ServiceHero largeTitle title={content.hero.title} />
+    <main
+      className={design === "new" ? "pattern-page-new" : undefined}
+      id="main-content"
+    >
+      {design === "new" ? (
+        <PageIntroNew title={content.hero.title} />
+      ) : (
+        <ServiceHero largeTitle title={content.hero.title} />
+      )}
 
       <section
         aria-labelledby="lpcs-services-title"
-        className="mt-[50px] min-h-[3083px] px-5 pt-[10px] nav:min-h-[988px] nav:px-10 min-[1366px]:min-h-[957px]"
+        className="hospitality-services mt-[50px] min-h-[3083px] px-5 pt-[10px] nav:min-h-[988px] nav:px-10 min-[1366px]:min-h-[957px]"
       >
         <div className="text-center">
           <p className="font-display text-brand text-xl leading-none font-normal nav:text-[22px]">
@@ -96,7 +109,7 @@ export default async function HospitalityServicesPage({
         </div>
       </section>
 
-      <section className="mt-10 flex min-h-[180px] items-center justify-center bg-[#e3e7af] px-5 nav:mt-[50px] nav:min-h-[200px] min-[1366px]:min-h-[70px]">
+      <section className="asset-management-heading mt-10 flex min-h-[180px] items-center justify-center bg-[#e3e7af] px-5 nav:mt-[50px] nav:min-h-[200px] min-[1366px]:min-h-[70px]">
         <h2
           className="font-display text-brand text-center text-[30px] leading-[1.1] font-normal sm:text-[40px]"
           id="asset-management-title"
@@ -138,7 +151,7 @@ export default async function HospitalityServicesPage({
 
       <section
         aria-labelledby="hospitality-contact-title"
-        className="mt-[50px] px-5 sm:px-10"
+        className="hospitality-contacts mt-[50px] px-5 sm:px-10"
       >
         <div className="flex min-h-[90px] flex-col items-center justify-center text-center nav:min-h-[102px]">
           <p className="font-display text-brand text-xl leading-[1.2] font-normal sm:text-[22px]">
@@ -180,6 +193,7 @@ export default async function HospitalityServicesPage({
         <ContactCta
           contactLabel={content.contact.contactLabel}
           description={content.contact.description}
+          design={design}
           expertLabel={content.contact.expertLabel}
           imageAlt={content.contact.imageAlt}
           overline={content.contact.overline}

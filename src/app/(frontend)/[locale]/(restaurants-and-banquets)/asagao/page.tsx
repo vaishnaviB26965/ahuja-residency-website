@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { queryVenues } from "@/cms/queries/venues";
 import { getVenueImage } from "@/cms/venue-data";
 import { getAsagaoContent } from "@/content/asagao";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
+import { PageIntroNew } from "../../_components/PageIntroNew";
 import { CenteredIntroSection } from "../_components/CenteredIntroSection";
 import { DiningContact } from "../_components/DiningContact";
 import { FactsGrid } from "../_components/FactsGrid";
@@ -20,6 +22,7 @@ import { VenuePageHero } from "../_components/VenuePageHero";
 
 type AsagaoPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 export async function generateMetadata({
@@ -31,9 +34,14 @@ export async function generateMetadata({
   return getLocalizedPageMetadata({ locale, metadata, path: "/asagao/" });
 }
 
-export default async function AsagaoPage({ params }: AsagaoPageProps) {
-  const { locale } = await params;
+export default async function AsagaoPage({
+  params,
+  searchParams,
+}: AsagaoPageProps) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getAsagaoContent(locale);
+  const review = resolveDesignReview(query.design);
+  const design = review.enabled ? review.design : undefined;
   const venue =
     (await queryVenues(locale, [content.hero.venueKey]))[0] ?? notFound();
   const heroImage = getVenueImage(venue, content.hero.imageKey);
@@ -97,12 +105,19 @@ export default async function AsagaoPage({ params }: AsagaoPageProps) {
   } satisfies FeatureItem;
 
   return (
-    <main id="main-content">
-      <VenuePageHero
-        image={heroImage.url}
-        style="dining"
-        title={content.hero.title}
-      />
+    <main
+      className={design === "new" ? "pattern-page-new" : undefined}
+      id="main-content"
+    >
+      {design === "new" ? (
+        <PageIntroNew title={content.hero.title} />
+      ) : (
+        <VenuePageHero
+          image={heroImage.url}
+          style="dining"
+          title={content.hero.title}
+        />
+      )}
       <CenteredIntroSection
         eyebrow={content.introduction.eyebrow}
         heights={{ desktop: 192, mobile: 240, tablet: 204 }}
@@ -112,6 +127,7 @@ export default async function AsagaoPage({ params }: AsagaoPageProps) {
         <p>{content.introduction.description}</p>
       </CenteredIntroSection>
       <FeatureSections
+        design={design}
         idPrefix="asagao-feature"
         items={[experienceFeature, menuFeature]}
         mobileGap
@@ -122,6 +138,7 @@ export default async function AsagaoPage({ params }: AsagaoPageProps) {
         title={content.facts.title}
       />
       <FeatureSections
+        design={design}
         idPrefix="asagao-atmosphere"
         items={[atmosphereFeature]}
       />
@@ -138,6 +155,7 @@ export default async function AsagaoPage({ params }: AsagaoPageProps) {
       <DiningContact
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
+        design={design}
         expertLabel={content.contact.expertLabel}
         imageAlt={content.contact.imageAlt}
         mobileHeight={795}

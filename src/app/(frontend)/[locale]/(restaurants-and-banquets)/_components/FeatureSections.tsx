@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { addDesignReviewToHref, type SiteDesign } from "@/design-review";
 import { Link } from "@/i18n/navigation";
 
 type ContentLink = {
@@ -69,11 +70,13 @@ const featureActionClassName =
   "font-display bg-brand inline-flex min-h-[50px] items-center justify-center rounded-[25px] px-[30px] text-sm uppercase text-white transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 export function FeatureSections({
+  design,
   idPrefix,
   items,
   mobileGap = false,
   variant = "editorial",
 }: {
+  design?: SiteDesign;
   idPrefix: string;
   items: readonly FeatureItem[];
   mobileGap?: boolean;
@@ -164,6 +167,7 @@ export function FeatureSections({
                     className={`${featureActionClassName} self-start ${
                       variant === "editorial" ? "mt-7" : "mt-5"
                     }`}
+                    design={design}
                     link={item.link}
                   />
                 ) : null}
@@ -178,14 +182,19 @@ export function FeatureSections({
 
 function FeatureAction({
   className,
+  design,
   link,
 }: {
   className: string;
+  design?: SiteDesign;
   link: ContentLink;
 }) {
   if (link.href.startsWith("/")) {
     return (
-      <Link className={className} href={link.href}>
+      <Link
+        className={className}
+        href={design ? addDesignReviewToHref(link.href, design) : link.href}
+      >
         {link.label}
       </Link>
     );
