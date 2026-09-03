@@ -1,18 +1,26 @@
 export function SectionHeading({
   align = "center",
   id,
+  marker = true,
   overline,
   title,
 }: {
   align?: "center" | "left";
   id: string;
+  marker?: boolean;
   overline?: string;
   title: string;
 }) {
   return (
     <div className={align === "center" ? "text-center" : "text-left"}>
       {overline ? (
-        <p className="section-heading-overline text-brand text-xs uppercase before:mr-2 before:inline-block before:h-2 before:w-2 before:rounded-full before:bg-[#dce1e3]">
+        <p
+          className={`section-heading-overline text-brand text-xs uppercase ${
+            marker
+              ? "before:mr-2 before:inline-block before:h-2 before:w-2 before:rounded-full before:bg-[#dce1e3]"
+              : ""
+          }`}
+        >
           {overline}
         </p>
       ) : null}

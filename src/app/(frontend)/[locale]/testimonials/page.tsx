@@ -74,6 +74,7 @@ export default async function TestimonialsPage({
               <SectionHeading
                 align="left"
                 id="testimonials-title"
+                marker={!usesNewDesign}
                 overline={page.introduction.overline}
                 title={page.introduction.title}
               />
