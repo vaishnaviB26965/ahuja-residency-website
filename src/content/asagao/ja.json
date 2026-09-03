@@ -63,6 +63,16 @@
   "location": {
     "imageKey": "atmosphere",
     "title": "あさがお – 日本料理キッチン＆バー",
+    "details": [
+      {
+        "label": "営業時間",
+        "value": "午前7:30～午後10:30"
+      },
+      {
+        "label": "所在地",
+        "value": "ハリヤナ州グルグラム、NH-8、セクター83、122004"
+      }
+    ],
     "map": {
       "href": "https://maps.google.com/?q=Asagao+The+Japanese+Kitchen+NH-8+Sector+83+Gurugram",
       "label": "Google マップで場所を確認",

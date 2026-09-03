@@ -63,6 +63,16 @@
   "location": {
     "imageKey": "atmosphere",
     "title": "Asagao – The Japanese Kitchen & Bar",
+    "details": [
+      {
+        "label": "Hours",
+        "value": "7:30 AM – 10:30 PM"
+      },
+      {
+        "label": "Address",
+        "value": "NH-8, Sector 83, Gurugram, Haryana 122004"
+      }
+    ],
     "map": {
       "href": "https://maps.google.com/?q=Asagao+The+Japanese+Kitchen+NH-8+Sector+83+Gurugram",
       "label": "View location on Google Maps",

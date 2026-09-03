@@ -5,7 +5,10 @@ import {
   indexVenues,
   resolveVenueReference,
 } from "@/cms/venue-data";
+import { getAsagaoContent } from "@/content/asagao";
+import { getCafeBreezeContent } from "@/content/cafe-breeze";
 import { getFoodBeveragesContent } from "@/content/food-beverages";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { CenteredIntroSection } from "../_components/CenteredIntroSection";
@@ -14,9 +17,11 @@ import {
   FeatureSections,
 } from "../_components/FeatureSections";
 import { VenuePageHero } from "../_components/VenuePageHero";
+import { RestaurantsPageNew } from "./_components/RestaurantsPageNew";
 
 type FoodBeveragesPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 const restaurantPresentations = [
@@ -119,15 +124,28 @@ export async function generateMetadata({
 
 export default async function FoodBeveragesPage({
   params,
+  searchParams,
 }: FoodBeveragesPageProps) {
-  const { locale } = await params;
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getFoodBeveragesContent(locale);
-  const venueIndex = indexVenues(
-    await queryVenues(
-      locale,
-      content.restaurants.map(({ venueKey }) => venueKey),
-    ),
+  const venues = await queryVenues(
+    locale,
+    content.restaurants.map(({ venueKey }) => venueKey),
   );
+  const review = resolveDesignReview(query.design);
+
+  if (review.design === "new") {
+    return (
+      <RestaurantsPageNew
+        asagaoContent={getAsagaoContent(locale)}
+        cafeContent={getCafeBreezeContent(locale)}
+        content={content}
+        venues={venues}
+      />
+    );
+  }
+
+  const venueIndex = indexVenues(venues);
   const restaurants = content.restaurants.flatMap((reference, index) => {
     const resolved = resolveVenueReference(venueIndex, reference);
     if (!resolved) return [];
