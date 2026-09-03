@@ -1,7 +1,13 @@
 import Image from "next/image";
 import type { PublicImage } from "@/cms/media-data";
+import {
+  addDesignReviewToHref,
+  type SiteDesign,
+} from "@/design-review";
 import { ActionLink } from "./Action";
 import { SectionHeading } from "./SectionHeading";
+
+import "./contact-cta-new.css";
 
 const defaultDescription =
   "Whether you’re planning a business trip, looking for long-stay solutions, or exploring our serviced residences, our team is here to help. From booking the right room to guiding you through extended stays or customized housing, we ensure clarity at every step.";
@@ -9,6 +15,7 @@ const defaultDescription =
 export function ContactCta({
   backgroundImage,
   contactLabel = "Contact Us",
+  design,
   description = defaultDescription,
   expertLabel = "Need Help? Talk To An Expert",
   imageAlt = "Ahuja Residences courtyard seating",
@@ -21,6 +28,7 @@ export function ContactCta({
 }: {
   backgroundImage?: PublicImage;
   contactLabel?: string;
+  design?: SiteDesign;
   description?: string;
   expertLabel?: string;
   imageAlt?: string;
@@ -36,7 +44,7 @@ export function ContactCta({
   return (
     <section
       aria-labelledby="contact-cta-title"
-      className={`relative isolate overflow-hidden px-5 pt-5 sm:px-8 ${
+      className={`relative isolate overflow-hidden px-5 pt-5 sm:px-8 ${design === "new" ? "contact-cta-new" : ""} ${
         serviceLayout ? "nav:pt-[120px]" : "lg:pt-[120px]"
       }`}
     >
@@ -89,7 +97,13 @@ export function ContactCta({
             {description}
           </p>
           <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-10">
-            <ActionLink href="/contact-us/">
+            <ActionLink
+              href={
+                design
+                  ? addDesignReviewToHref("/contact-us/", design)
+                  : "/contact-us/"
+              }
+            >
               {contactLabel}
             </ActionLink>
             <a

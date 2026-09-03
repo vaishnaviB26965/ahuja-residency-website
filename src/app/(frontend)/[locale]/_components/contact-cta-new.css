@@ -1,0 +1,25 @@
+.contact-cta-new {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  background: #e9e8e4;
+}
+
+.contact-cta-new > img {
+  display: none;
+}
+
+.contact-cta-new > div {
+  border: 1px solid #dcdbd5;
+}
+
+.contact-cta-new > div > div:first-child {
+  min-height: clamp(15rem, 34vw, 28rem);
+}
+
+.contact-cta-new > div > div:last-child {
+  background: #f5f4f1;
+}
+
+.contact-cta-new a.rounded-full {
+  border-radius: 0;
+}

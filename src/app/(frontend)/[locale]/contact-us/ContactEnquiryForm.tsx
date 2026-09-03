@@ -1,13 +1,21 @@
 import type { ContactContent } from "@/content/contact";
+import type { SiteDesign } from "@/design-review";
 
 const fieldClassName =
   "h-[50px] w-full cursor-not-allowed border border-[#dedede] bg-[#e8e8de] px-[15px] text-sm text-[#555] outline-none placeholder:text-[#555]";
 
 export function ContactEnquiryForm({
   content,
+  design,
 }: {
   content: ContactContent["form"];
+  design?: SiteDesign;
 }) {
+  const usesNewDesign = design === "new";
+  const inputClassName = usesNewDesign
+    ? "h-[50px] w-full cursor-not-allowed border border-rule bg-transparent px-[15px] text-sm text-copy outline-none placeholder:text-muted"
+    : fieldClassName;
+
   return (
     <div className="w-full">
       <p
@@ -31,7 +39,7 @@ export function ContactEnquiryForm({
           </label>
           <input
             autoComplete="name"
-            className={fieldClassName}
+            className={inputClassName}
             id="contact-full-name"
             name="fullName"
             placeholder={content.fullNamePlaceholder}
@@ -42,7 +50,7 @@ export function ContactEnquiryForm({
           </label>
           <input
             autoComplete="email"
-            className={`${fieldClassName} mt-[30px]`}
+            className={`${inputClassName} mt-[30px]`}
             id="contact-email"
             name="email"
             placeholder={content.emailPlaceholder}
@@ -54,7 +62,7 @@ export function ContactEnquiryForm({
           </label>
           <input
             autoComplete="tel"
-            className={`${fieldClassName} mt-[30px]`}
+            className={`${inputClassName} mt-[30px]`}
             id="contact-phone"
             inputMode="tel"
             name="phone"
@@ -66,7 +74,7 @@ export function ContactEnquiryForm({
             {content.queryTypeLabel}
           </label>
           <select
-            className={`${fieldClassName} mt-[15px] appearance-none bg-[linear-gradient(45deg,transparent_50%,#555_50%),linear-gradient(135deg,#555_50%,transparent_50%)] bg-[position:calc(100%-20px)_22px,calc(100%-15px)_22px] bg-[size:5px_5px,5px_5px] bg-no-repeat text-[14.4px]`}
+            className={`${inputClassName} mt-[15px] appearance-none bg-[linear-gradient(45deg,transparent_50%,#555_50%),linear-gradient(135deg,#555_50%,transparent_50%)] bg-[position:calc(100%-20px)_22px,calc(100%-15px)_22px] bg-[size:5px_5px,5px_5px] bg-no-repeat text-[14.4px]`}
             defaultValue=""
             id="contact-query-type"
             name="queryType"
@@ -83,14 +91,14 @@ export function ContactEnquiryForm({
             {content.queryLabel}
           </label>
           <textarea
-            className={`${fieldClassName} mt-[30px] h-[100px] resize-none py-[15px] text-[14.4px]`}
+            className={`${inputClassName} mt-[30px] h-[100px] resize-none py-[15px] text-[14.4px]`}
             id="contact-query"
             name="query"
             placeholder={content.queryPlaceholder}
           />
 
           <button
-            className="font-display mt-[75px] inline-flex h-[50px] min-w-[112px] cursor-not-allowed items-center justify-center rounded-full border-0 bg-brand/60 px-[30px] text-sm text-white uppercase"
+            className={`font-display mt-[75px] inline-flex h-[50px] min-w-[112px] cursor-not-allowed items-center justify-center border-0 bg-brand/60 px-[30px] text-sm text-white uppercase ${usesNewDesign ? "rounded-none" : "rounded-full"}`}
             disabled
             type="button"
           >
