@@ -2,7 +2,6 @@
 
 import NextLink from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
 import {
   resolveDesignReviewValues,
   siteDesigns,
@@ -29,10 +28,6 @@ export function DesignReviewToolbar({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const review = resolveDesignReviewValues(searchParams.getAll("design"));
-
-  useEffect(() => {
-    document.documentElement.removeAttribute("data-initial-site-design");
-  }, [review.design, review.enabled]);
 
   if (!review.enabled) {
     return null;

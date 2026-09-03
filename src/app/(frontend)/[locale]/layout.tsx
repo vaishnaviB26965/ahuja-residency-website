@@ -103,16 +103,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       className={`${jost.variable} ${marcellus.variable} ${archivo.variable} ${newsreader.variable} ${shipporiMincho.variable}`}
-      suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(() => { const values = new URLSearchParams(window.location.search).getAll("design"); if (values.length === 1 && values[0] === "new") document.documentElement.dataset.initialSiteDesign = "new"; })();`,
-          }}
-          id="initial-site-design"
-        />
-      </head>
       <body className="font-sans">
         <NextIntlClientProvider
           messages={{ navigation: messages.navigation }}

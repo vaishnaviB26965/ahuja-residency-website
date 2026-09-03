@@ -12,13 +12,11 @@ html:lang(ja) {
     "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
 }
 
-html[data-initial-site-design="new"],
 html:has([data-site-design="new"]) {
   --font-site-display: var(--font-newsreader), serif;
   --font-site-sans: var(--font-archivo), sans-serif;
 }
 
-html:lang(ja)[data-initial-site-design="new"],
 html:lang(ja):has([data-site-design="new"]) {
   --font-site-display:
     var(--font-newsreader), var(--font-shippori-mincho), "Yu Mincho", YuMincho,
