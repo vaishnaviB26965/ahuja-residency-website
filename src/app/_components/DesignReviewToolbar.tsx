@@ -1,6 +1,5 @@
 "use client";
 
-import NextLink from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import {
   resolveDesignReviewValues,
@@ -48,7 +47,9 @@ export function DesignReviewToolbar({ locale }: { locale: Locale }) {
         const active = review.design === option;
 
         return (
-          <NextLink
+          // Review mode spans separate App Router root layouts, so toggles must
+          // request a fresh document instead of reusing a client route tree.
+          <a
             aria-current={active ? "page" : undefined}
             className={`px-3 py-2 text-xs font-semibold tracking-[0.06em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
               active
@@ -59,7 +60,7 @@ export function DesignReviewToolbar({ locale }: { locale: Locale }) {
             key={option}
           >
             {copy[option]}
-          </NextLink>
+          </a>
         );
       })}
     </aside>
