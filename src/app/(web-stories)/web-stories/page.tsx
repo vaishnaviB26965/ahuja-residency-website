@@ -8,11 +8,13 @@ import { SiteFooter } from "@/app/(frontend)/[locale]/_components/SiteFooter";
 import { SiteHeader } from "@/app/(frontend)/[locale]/_components/SiteHeader";
 import { WebStoryArchive } from "./_components/WebStoryArchive";
 
+const webStoriesDescription =
+  "Explore visual travel, stay, dining and event stories from Ahuja Residences.";
+
 export function generateMetadata(): Metadata {
   return getEnglishOnlyPageMetadata({
     metadata: {
-      description:
-        "Explore visual travel, stay, dining and event stories from Ahuja Residences.",
+      description: webStoriesDescription,
       title: "Web Stories - Ahuja Residences",
     },
     path: "/web-stories/",
@@ -24,10 +26,11 @@ export default async function WebStoriesPage({
 }: {
   searchParams: Promise<{ design?: string | string[] }>;
 }) {
-  const stories = await queryWebStoryCards(
-    await readPublicWebStorySlugs(),
-  );
-  const review = resolveDesignReview((await searchParams).design);
+  const [stories, query] = await Promise.all([
+    readPublicWebStorySlugs().then(queryWebStoryCards),
+    searchParams,
+  ]);
+  const review = resolveDesignReview(query.design);
   const usesNewDesign = review.design === "new";
 
   return (
@@ -43,7 +46,7 @@ export default async function WebStoriesPage({
       >
         {usesNewDesign ? (
           <PageIntroNew
-            description="Explore visual travel, stay, dining and event stories from Ahuja Residences."
+            description={webStoriesDescription}
             eyebrow="Ahuja Residences"
             title="Web Stories"
           />
