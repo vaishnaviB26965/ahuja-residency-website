@@ -1,0 +1,39 @@
+{
+  "title": "What do you need?",
+  "routesAriaLabel": "Help routes",
+  "routes": [
+    {
+      "title": "Find a stay",
+      "description": "Search current Hotels and Serviced Apartments by destination and stay length.",
+      "label": "Search stays",
+      "href": "/#find-a-stay"
+    },
+    {
+      "title": "Contact a property",
+      "description": "Use the current contact directory to find reception and reservation details.",
+      "label": "View contact directory",
+      "href": "/contact-us/"
+    },
+    {
+      "title": "Corporate accommodation",
+      "description": "Learn about company-dedicated managed housing for corporate teams.",
+      "label": "Explore managed housing",
+      "href": "/managed-housing/"
+    },
+    {
+      "title": "Meetings and events",
+      "description": "Explore current event types, city locations, guest stories, and venue capacities.",
+      "label": "Explore events",
+      "href": "/restaurants-banquet/"
+    },
+    {
+      "title": "Japanese guest services",
+      "description": "Explore the current accommodation and hospitality services for Japanese guests in India.",
+      "label": "View guest services",
+      "href": "/hospitality-services/"
+    }
+  ],
+  "reservationsLabel": "Central reservations",
+  "officeLabel": "Corporate office",
+  "faqsTitle": "Frequently asked"
+}

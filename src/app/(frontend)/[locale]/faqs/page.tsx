@@ -4,14 +4,19 @@ import type { PublicFaqPage } from "@/cms/resource-page-data";
 import { queryResourcePage } from "@/cms/queries/resource-pages";
 import { querySiteSettings } from "@/cms/queries/site-settings";
 import { mapCmsContactCta } from "@/cms/site-settings-data";
+import { getContactContent } from "@/content/contact";
+import { getHelpContent } from "@/content/help";
+import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../_components/ContactCta";
 import { PageHero } from "../_components/PageHero";
 import { StructuredData } from "../_components/StructuredData";
+import { HelpPageNew } from "./_components/HelpPageNew";
 
 type FaqsPageProps = {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 type FaqGroupContent = PublicFaqPage["faqGroups"][number];
@@ -61,47 +66,58 @@ function FaqGroup({ content }: { content: FaqGroupContent }) {
   );
 }
 
-export default async function FaqsPage({ params }: FaqsPageProps) {
-  const { locale } = await params;
+export default async function FaqsPage({
+  params,
+  searchParams,
+}: FaqsPageProps) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
   const [page, settings] = await Promise.all([
     queryResourcePage(locale, "faqs"),
     querySiteSettings(locale),
   ]);
   if (!page || page.pageKey !== "faqs") notFound();
   const contact = mapCmsContactCta(settings);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: page.faqGroups.flatMap((group) =>
+      group.items.map((faq) => ({
+        "@type": "Question",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+        name: faq.question,
+      })),
+    ),
+  };
 
   return (
     <>
-      <StructuredData
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: page.faqGroups.flatMap((group) =>
-            group.items.map((faq) => ({
-              "@type": "Question",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: faq.answer,
-              },
-              name: faq.question,
-            })),
-          ),
-        }}
-      />
-      <main id="main-content">
-        <PageHero
-          heightClassName="h-[378px] nav:h-[340px]"
-          image={page.heroImage.url}
-          title={page.title}
-          titleClassName="text-[1.875rem] leading-[1.3] sm:text-[2.5rem] sm:leading-none"
+      <StructuredData data={structuredData} />
+      {resolveDesignReview(query.design).design === "new" ? (
+        <HelpPageNew
+          contact={contact}
+          contactContent={getContactContent(locale)}
+          content={getHelpContent(locale)}
+          page={page}
         />
-        <div className="mx-auto max-w-[1340px] space-y-14 px-5 py-[60px] lg:px-0">
-          {page.faqGroups.map((group) => (
-            <FaqGroup content={group} key={group.key} />
-          ))}
-        </div>
-        <ContactCta {...contact} />
-      </main>
+      ) : (
+        <main id="main-content">
+          <PageHero
+            heightClassName="h-[378px] nav:h-[340px]"
+            image={page.heroImage.url}
+            title={page.title}
+            titleClassName="text-[1.875rem] leading-[1.3] sm:text-[2.5rem] sm:leading-none"
+          />
+          <div className="mx-auto max-w-[1340px] space-y-14 px-5 py-[60px] lg:px-0">
+            {page.faqGroups.map((group) => (
+              <FaqGroup content={group} key={group.key} />
+            ))}
+          </div>
+          <ContactCta {...contact} />
+        </main>
+      )}
     </>
   );
 }

@@ -1,0 +1,39 @@
+{
+  "title": "どのようなご用件ですか？",
+  "routesAriaLabel": "お問い合わせ先",
+  "routes": [
+    {
+      "title": "滞在先を探す",
+      "description": "目的地と滞在日数から、現在掲載中のホテルとサービスアパートメントを検索できます。",
+      "label": "滞在先を検索",
+      "href": "/#find-a-stay"
+    },
+    {
+      "title": "施設へのお問い合わせ",
+      "description": "現在の連絡先一覧から、フロントや予約窓口の情報をご確認いただけます。",
+      "label": "連絡先一覧を見る",
+      "href": "/contact-us/"
+    },
+    {
+      "title": "法人向け宿泊",
+      "description": "法人チーム専用のマネージドハウジングについてご案内します。",
+      "label": "法人向け住宅管理を見る",
+      "href": "/managed-housing/"
+    },
+    {
+      "title": "会議・イベント",
+      "description": "イベントの種類、都市別会場、お客様の声、会場収容人数をご覧いただけます。",
+      "label": "イベントを見る",
+      "href": "/restaurants-banquet/"
+    },
+    {
+      "title": "日本人ゲスト向けサービス",
+      "description": "インドに滞在する日本人ゲスト向けの宿泊・ホスピタリティサービスをご案内します。",
+      "label": "ゲストサービスを見る",
+      "href": "/hospitality-services/"
+    }
+  ],
+  "reservationsLabel": "中央予約窓口",
+  "officeLabel": "本社",
+  "faqsTitle": "よくあるご質問"
+}
