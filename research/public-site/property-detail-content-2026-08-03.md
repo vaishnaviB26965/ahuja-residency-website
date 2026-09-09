@@ -1,5 +1,10 @@
 # Public property-detail content audit
 
+Historical source evidence with subsequent migration notes. All Property snapshots
+and their import bridge were removed by 2026-08-29. Source defects below require a
+current CMS/owner disposition; old observations are not proof they still appear.
+[ROADMAP.md](../../ROADMAP.md) owns remaining content and launch approvals.
+
 Captured: 2026-08-03
 
 This note records the public, read-only evidence used for the first local property-detail

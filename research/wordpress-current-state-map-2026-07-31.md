@@ -2,9 +2,9 @@
 
 Captured: 2026-07-31
 
-This is the canonical high-level map of what currently lives in the Ahuja Residences
-production WordPress system, where it lives, and what must be understood before
-migration. It combines read-only WordPress admin observations, public REST and sitemap
+This is the high-level map of the Ahuja Residences production WordPress system
+as observed on the capture date. Use [README.md](../README.md) for the rebuilt
+application and [URL_MIGRATION.md](../URL_MIGRATION.md) for current route outcomes. It combines read-only WordPress admin observations, public REST and sitemap
 evidence, FTP directory metadata, targeted reads of the property plugin and theme code,
 and the dated public-site crawl.
 

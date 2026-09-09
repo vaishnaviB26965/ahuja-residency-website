@@ -65,8 +65,8 @@ vercel env ls production
 
 Use the Supabase transaction-pooler connection for the hosted application's
 `DATABASE_URL`; the Marketplace `POSTGRES_URL` is the source for that runtime value.
-Keep Preview branch and Production secret scopes explicit even when their data target
-later matches. Migration, backup and restore tools use the non-pooling connection
+Keep Preview branch and Production secret scopes explicit although their data targets
+are shared. Migration, backup and restore tools use the non-pooling connection
 because those operations need a stable session. Do not reuse the application pooler
 URL for them.
 
@@ -79,9 +79,12 @@ evidence, not as approval to use that URL for the application runtime.
 
 1. Review the intended commit and `git status --short --branch`. Exclude secrets,
    local tooling, and unrelated work.
-2. Run the install and verification commands in [`AGENTS.md`](AGENTS.md).
+2. Install dependencies when needed. For an application release, run `pnpm lint`,
+   `pnpm typecheck`, `pnpm build` and `git diff --check`; the build already runs Node
+   tests and locale/route audits. Use the task-specific verification guidance in
+   [AGENTS.md](AGENTS.md) for documentation-only changes.
 3. Push a non-production branch and verify its protected Preview. Draft review may
-   use shared data only after decision 0004's credential and release guards are live.
+   use shared data with decision 0004's active credential and release guards intact.
 4. Rehearse every migration against a fresh isolated restore. Use
    expand/migrate/contract sequencing so the old and new application remain
    compatible during deployment.
@@ -105,7 +108,7 @@ pnpm payload migrate
 pnpm payload migrate:status
 ```
 
-Never use the live or future shared database as the first migration test. Development
+Never use the shared database as the first migration test. Development
 schema push remains disabled.
 
 ## Verification
@@ -149,8 +152,8 @@ deletion and role changes run only through Production.
 
 ## Rollback and recovery
 
-- When a staging database has no scheduled provider backup, retain a reviewed,
-  same-project in-database rollback copy of its existing public tables and schema
+- For an isolated migration rehearsal without a scheduled provider backup, retain a
+  reviewed same-project in-database rollback copy of its existing public tables and schema
   metadata until the migration and validation checks pass, then remove it explicitly.
   Such a copy protects only against the reviewed staging changes: it is not
   independent, its restore must be rehearsed before relying on it, and it does not
@@ -160,7 +163,7 @@ deletion and role changes run only through Production.
   command against the real schema topology.
 - If Payload reports that the configured database tenant cannot be found, inspect the
   exact Supabase resource and environment state before changing secrets. With approval,
-  resume the existing environment-specific project and wait for both its HTTP and
+  resume that project and wait for both its HTTP and
   database endpoints to recover; then check migration status. Do not create a
   replacement database or rotate working connection values merely to clear a pause.
 - Use `vercel rollback <deployment-url-or-id>` only when the previous application

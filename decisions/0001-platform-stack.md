@@ -1,7 +1,7 @@
 # 0001 — Platform stack
 
 Status: Accepted with booking and operations validation gates; the environment
-topology is superseded on activation by [0004](0004-shared-cms-publication-boundary.md)
+topology was superseded on 2026-09-02 by [0004](0004-shared-cms-publication-boundary.md)
 
 Date: 2026-07-25
 
@@ -42,9 +42,11 @@ requires one.
 ### CMS-owned data
 
 Payload and PostgreSQL own approved reusable public content: properties, room
-types, locations, amenities, facilities, offers, dining and event records, media
-metadata, SEO fields for CMS-owned families, posts, provider property IDs, and
-legacy redirect outcomes. Unique pages and policies may remain in paired,
+types, locations, amenities, dining and event records, media
+metadata, SEO fields for CMS-owned families, posts and provider property IDs.
+The implemented collection boundary is recorded in decision 0002; offers and other
+new models require a current need. Public route identities and legacy redirects
+remain code-owned. Unique pages and policies may remain in paired,
 structured frontend content when they have no reuse or independent editorial
 workflow; being public copy alone does not justify a CMS model.
 
@@ -90,16 +92,24 @@ consent flow, and every third party must be inventoried.
 
 ## Quality and security baseline
 
+The following are accepted launch requirements, not a statement that every control
+is implemented. As of the 2026-09-08 repository review, Node tests and locale/route
+audits run before the Next.js build; lint and standalone type checking are available
+commands. There is no checked-in CI workflow, Playwright/accessibility automation or
+application-wide security-header configuration. Provider-level headers were not
+verified by that review. Remaining implementation and evidence belong in
+[ROADMAP.md](../ROADMAP.md).
+
 - Type checking, linting, focused unit tests, Playwright critical-flow tests,
-  automated accessibility checks, and production builds run in CI.
+  automated accessibility checks, and production builds must run in CI.
 - The critical flows cover property discovery, property rendering, booking
   handoff, enquiry submission, locale routing, redirects, metadata, and booking
   failure states.
-- Performance budgets cover document weight, client JavaScript, images, fonts,
-  and third-party scripts. Representative mobile pages are checked continuously.
-- Payload uses least-privilege roles, verified admin accounts, secure HTTP-only
-  sessions, login throttling, and restricted admin/API access.
-- The application sets an enforced Content Security Policy and appropriate HSTS,
+- Establish performance budgets covering document weight, client JavaScript, images,
+  fonts and third-party scripts, with ongoing representative mobile checks.
+- Verify least-privilege roles, approved admin accounts, secure HTTP-only sessions,
+  login throttling, and restricted admin/API access against the deployed workflow.
+- Set and verify an enforced Content Security Policy and appropriate HSTS,
   content-type, referrer, framing, and permissions headers.
 - Secrets stay in environment-scoped secret stores. Logs, analytics, and error
   reports must not contain guest messages, booking details, credentials, or

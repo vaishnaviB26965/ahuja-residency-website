@@ -32,7 +32,7 @@ a browser run.
 | `robots` | meta robots value |
 | `lang` | HTML document language |
 | `h1_count` | number of non-empty H1 elements |
-| `h1` | H1 text, joined with ` | ` when multiple exist |
+| `h1` | H1 text, joined with ` \| ` when multiple exist |
 | `images` | image elements in returned markup |
 | `images_missing_alt` | image elements with missing or blank alt text |
 | `forms` | form elements |

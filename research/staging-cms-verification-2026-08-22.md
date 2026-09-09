@@ -2,10 +2,13 @@
 
 ## Scope
 
-This record captures the non-production verification performed for the Payload CMS,
-Supabase and Vercel Blob foundation, including the first eight Preview-backed
-Property cutovers on 2026-08-23 and 2026-08-24. It does not approve Production
-deployment, media rights, or reconstructed Property facts as Production content.
+This historical record covers 2026-08-22 through 2026-09-01: the CMS foundation,
+all 41 Property cutovers, Posts, resource Pages, Venues and Web Stories. Its dated
+counts, temporary importers and separate-environment procedures describe those
+checkpoints. Shared-CMS activation followed on September 2; use
+[DEPLOYMENT.md](../DEPLOYMENT.md) for current operations and
+[ROADMAP.md](../ROADMAP.md) for outstanding approvals. Migration verification did
+not approve media rights or reconstructed business facts.
 
 ## Deployment and database evidence
 

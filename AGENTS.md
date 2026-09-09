@@ -3,13 +3,22 @@
 Build a fast, accessible, secure hospitality website that increases qualified
 direct bookings and leaves Ahuja Residences in control.
 
-Read `README.md`, the task, and every affected file before changing anything.
-Trace the real flow end to end and search before creating new code.
+## Scope and completion
 
-The application shell uses Next.js App Router, strict TypeScript, Tailwind CSS,
-Node.js 24, pnpm, and Payload CMS. Local development PostgreSQL runs through
-Docker Compose. The provider booking handoff and Node unit tests are present.
-Property enquiry delivery and browser-test tooling have not been added.
+Use the task and relevant code to establish the requested outcome. Search for
+existing behavior before adding code; trace callers and data flow when behavior
+changes. Read supporting documentation as needed: `README.md` for project context,
+`ROADMAP.md` for delivery scope, `URL_MIGRATION.md` for public routes, and
+`DEPLOYMENT.md` before deployment or shared-CMS work. A small edit does not require
+a full repository or documentation review.
+
+Carry authorized work through implementation, relevant verification, fixing failures
+caused by the change, and cleanup. A first implementation is not the completion
+boundary. Make routine reversible implementation choices without asking; preserve
+explicit review gates and continue independent work while a decision is pending.
+When blocked, identify the affected action, missing decision or access, and any
+instruction requiring the pause. End with the outcome, verification, and remaining
+limitations; keep changes uncommitted for review unless the user authorizes a commit.
 
 ## Commands
 
@@ -38,19 +47,23 @@ git status --short --branch
 ```
 
 Run `pnpm build` before `pnpm start`. Add only commands that have actually been
-verified.
+verified. These are available commands, not a checklist for every change.
+
+Choose checks for the changed behavior and its risk. Documentation-only changes
+need link/content review and `git diff --check`, not an application build. For
+non-trivial logic, retain a runnable regression check. `pnpm build` already runs
+the Node tests and locale audit through `prebuild`; the locale audit also runs the
+route audit. Avoid repeating passing checks unless the code or evidence changes.
+Review correctness, security, accessibility, and data-loss risk separately from
+complexity. Report checks that could not run and why.
 
 ## Engineering
 
-Follow the pinned [Ponytail](third_party/ponytail/README.md) rules:
-
-1. Do we need to build it?
-2. Does it already exist here?
-3. Does the standard library solve it?
-4. Does the platform solve it natively?
-5. Does an installed dependency solve it?
-6. Can the solution be smaller?
-7. Only then write the minimum code that works.
+Apply the [Ponytail](third_party/ponytail/README.md) principles adapted here: reuse
+existing code, standard-library or platform features, then installed dependencies
+before writing the smallest implementation that meets the requirement. Consult its
+review or audit skill only for the corresponding complexity-review task; pinned
+upstream material is reference, not an additional always-on workflow.
 
 Choose the simplest implementation that fully meets current requirements. Do not
 preserve obsolete internal APIs, component contracts, schemas, or compatibility
@@ -58,14 +71,14 @@ layers unless a current consumer or approved migration requires them. Public URL
 persisted content and data, booking or vendor contracts, and staged migrations remain
 compatibility requirements until they have an explicit outcome.
 
-When the platform and standard library do not solve the problem, prefer an
-established, well-maintained dependency that is already installed or currently
-justified over a custom implementation.
+Prefer deletion over addition. Add dependencies or abstractions only for a current
+need; prefer established, maintained dependencies over custom infrastructure.
+Never simplify away security, validation, accessibility, data-loss prevention, or
+SEO migration safeguards.
 
-Prefer deletion over addition and boring over clever. Do not add speculative
-dependencies, abstractions, configuration, wrappers, or extension points. Never
-simplify away security, validation, accessibility, data-loss prevention, SEO
-migration safeguards, or checks for non-trivial logic.
+Keep modules cohesive; split by responsibility or reviewability, not a line limit.
+Colocate implementation, tests, and types. Extract shared code for a real second
+use or stable cross-system contract.
 
 ## Reconstruction workflow
 
@@ -97,52 +110,27 @@ migration safeguards, or checks for non-trivial logic.
   records and their media in the CMS, and do not create frontend fallback records
   merely to make an empty local database look populated.
 - If a design introduces an action without a current implemented equivalent, do
-  not invent its behavior. Give the user the comparable production URL and exact
-  design HTML path, explain the difference, and ask whether to omit, relabel, or
-  implement it before proceeding.
+  not invent its behavior. Check existing decisions first. If unresolved, give
+  the user the comparable production URL and exact design HTML path, explain the
+  difference, and ask whether to omit, relabel, or implement that action. Hold only
+  the dependent work; complete and verify the supported portion of the slice.
 - Track the final consolidation in `ROADMAP.md`. Once the new design is approved,
   remove the review flag, superseded variant, and any resulting stale code.
 
 ## Review and commit cadence
 
-- Keep implementation changes uncommitted while the user is visually reviewing
-  them.
 - Close every reviewable slice with a cleanup audit. Record unresolved hardcoded
   content, temporary assets, missing local routes, incomplete integrations, known
   mismatches, and other follow-up work in its canonical owner; do not leave it only
   in chat, scattered TODO comments, or agent-specific notes.
-- Put actionable remaining work and exit criteria in `ROADMAP.md`, dated supporting
-  evidence in `research/`, and expensive-to-reverse choices in `decisions/`. Remove
-  or update each record when the work is resolved so the repository remains the
-  auditable source of truth.
 - Do not stage, commit, amend, squash, push, or open a pull request without an
   explicit instruction.
 - When a commit is approved, create one coherent commit for the reviewed slice.
   Exclude local tooling, credentials, access configuration, and unrelated files
   unless explicitly requested.
-
-## Code shape and architecture context
-
-Keep modules cohesive and easy to review. File size is a signal, not a rule:
-split when a file owns multiple responsibilities, changes for unrelated reasons,
-or becomes difficult to test and understand. Do not split solely to satisfy a
-line-count limit.
-
-Prefer colocating implementation, tests, types, and route-specific components.
-Extract shared code only after a real second use or when required by a stable
-cross-system contract.
-
-Do not create companion documentation for every folder, file, or function.
-Comments and documentation should explain non-obvious decisions, invariants,
-failure modes, security boundaries, or external-system contracts—not restate code.
-
-Record expensive-to-reverse decisions, such as CMS selection, booking ownership,
-canonical data sources, and URL migration strategy, in a short decision record.
-Do not create decision records for routine implementation choices.
-
-Add directory-level guidance only when a subsystem has durable rules not covered
-here. Keep it local, short, linked from the repository navigation, and delete it
-when it stops adding information.
+- Keep pull requests brief: one coherent outcome, relevant verification and risks.
+- For independent parallel work, use separate Git worktrees with distinct branches
+  and non-overlapping ownership; integrate and verify centrally.
 
 ## Product constraints
 
@@ -167,20 +155,9 @@ when it stops adding information.
   non-essential tracking behind valid, reversible consent wherever required.
 - No dark patterns, review gating, misleading urgency, or inaccessible interactions.
 
-Keep changes focused. Never commit secrets, credentials, guest data, or production
-exports. Run relevant checks before claiming completion; say why if a check cannot
-run. Review correctness and risk separately from Ponytail's complexity review.
-
-Keep pull requests brief, focused, and easy to review: one coherent outcome, a
-concise description, and only relevant verification and risks.
-
-Run independent parallel work in separate Git worktrees. Give each worktree a
-distinct branch and non-overlapping file or subsystem ownership; integrate and
-verify centrally.
-
-Keep repository guidance cross-agent and tool-neutral. `AGENTS.md` is the single
-source of truth; do not duplicate it into agent-specific files, prompts, manifests,
-hooks, or configuration unless a tool cannot use it and there is a current need.
+Never commit secrets, credentials, guest data, or production exports. Local
+rendering can read shared media; do not assume a preview or test environment is
+isolated. Follow `DEPLOYMENT.md` for shared-data writes and release boundaries.
 
 ## Documentation ownership
 
@@ -189,10 +166,15 @@ hooks, or configuration unless a tool cannot use it and there is a current need.
 - `URL_MIGRATION.md` owns the current production-to-local public URL map and each
   route's keep, redirect, replace, or retirement outcome.
 - `AGENTS.md` owns working rules and verified commands.
+- `DEPLOYMENT.md` owns environment topology, release, verification, and rollback.
+- `decisions/` owns expensive-to-reverse choices and their rationale, not routine
+  implementation decisions.
 - `research/` contains dated evidence, not current product instructions.
 - `third_party/` contains pinned upstream material only.
 
-Before adding guidance, search for its canonical owner. Update that source and link
-to it elsewhere; do not copy the text. Delete obsolete guidance instead of adding
-exceptions. Avoid volatile task status, duplicated checklists, speculative documents,
-and agent-specific copies that can drift.
+Update the canonical owner and remove resolved follow-ups; link instead of copying.
+Document non-obvious decisions, invariants, and external contracts rather than
+restating code. Keep guidance tool-neutral and avoid agent-specific copies unless
+a tool requires one. Add local guidance or skills only for a recurring need not
+covered here; use concise, specific skill triggers and load workflow references on
+demand. Keep pinned `third_party/` sources unchanged unless updating their pin.

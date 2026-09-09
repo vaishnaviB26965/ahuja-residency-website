@@ -1,5 +1,10 @@
 # Property CMS MVP evidence — 2026-08-21
 
+Historical migration plan. The Property cutover and snapshot/importer removal
+completed on 2026-08-29; see [decision 0003](../decisions/0003-incremental-property-cutover.md).
+Current publication rules are in [DEPLOYMENT.md](../DEPLOYMENT.md), not the
+pilot commands and temporary ownership boundary below.
+
 ## Purpose
 
 This record fixes the source boundary, schema evidence and review gates for moving

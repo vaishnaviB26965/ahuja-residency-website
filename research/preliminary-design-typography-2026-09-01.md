@@ -1,5 +1,10 @@
 # Preliminary design typography evidence — 2026-09-01
 
+Historical visual evidence, with follow-up through September 2. The stale local
+database mentioned at the end was replaced by a verified isolated restore on
+September 3; see the [design-system record](preliminary-design-system-2026-09-01.md).
+Use [ROADMAP.md](../ROADMAP.md) for remaining design work.
+
 ## Purpose
 
 Record the evidence and review boundary for the first high-leverage change derived

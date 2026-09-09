@@ -3,6 +3,11 @@
 Target: a production-quality launch in roughly 10–14 weeks after access, scope,
 content ownership, and booking-provider cooperation are confirmed.
 
+Environment terms: the legacy public site is WordPress at `ahujaresidences.com`;
+Vercel Production is the rebuilt application. Shared-CMS activation is complete,
+while custom-domain launch and final content/operational approvals remain open.
+Completed entries summarize dated evidence; they are not a fresh deployment audit.
+
 ## 1. Discovery and access
 
 **Do**
@@ -35,9 +40,9 @@ content ownership, and booking-provider cooperation are confirmed.
   the current agency-operated process.
 - Follow the accepted CMS content and endpoint boundary in
   [`decisions/0002-cms-content-and-api-boundary.md`](decisions/0002-cms-content-and-api-boundary.md).
-  Before applying the CMS foundation outside local development or importing content,
-  provision separate object storage, review the generated migration, and complete its
-  staging verification gates.
+  Use the activated shared-data topology in [DEPLOYMENT.md](DEPLOYMENT.md).
+  Rehearse schema/import changes against an isolated restore before applying reviewed
+  changes to the shared database; do not provision a second content-promotion store.
 - Separate required launch features from later ideas.
 - Identify missing, outdated, or low-quality copy and photography.
 
@@ -361,51 +366,30 @@ content ownership, and booking-provider cooperation are confirmed.
 
 **Current reconstruction cleanup ledger**
 
-- [x] Complete the incremental Property cutover defined in decision 0003.
-  All 41 Properties are published in English and Japanese from Payload Preview;
-  the frontend Property facts, detail, listing and booking snapshots are empty,
-  and the ownership boundary is complete and disjoint. The final five-property
-  batch—Central Park, DLF Park Place, DLF Belaire, M3M Golf Estate and Central
-  Park Belgravia—preserves the complete visible Production media and document
-  relationships approved for Preview. Hidden template galleries, related-card
-  shells, resized derivatives, duplicate URLs and other stale source artifacts
-  were deliberately omitted.
-  The post-Property checkpoint was eight migrations, 596 Media, seven Cities,
-  127 Amenities, 50 FAQs, 83 Testimonials, 41 Properties and one User. Protected
-  Preview deployment `dpl_HAtqP28GJnDNURatBwhdwGdPJRi3` is Ready and passed
-  English desktop, Japanese 390-pixel, aggregate, search, homepage, sitemap and
-  runtime-log checks. Every final Property also passed a reversible
-  unpublish/republish no-fallback lifecycle.
-  The final mode-`0600` public-schema archive is
-  `preview-post-final-five-lifecycle-20260829.dump` (998,739 bytes; SHA-256
-  `ddd2e4bba03f32329e217dff8d5166e3b1e6a3851e780106a5d9a597eb0614f2`;
-  904 PostgreSQL 17 catalog entries). Its disposable loopback-only restore
-  reproduced the exact counts and all five published sort positions.
-  The follow-up cleanup deleted the empty Property snapshot, paired detail and card
-  sources, ownership manifest, merge/localization bridge and one-time
-  import/publication commands. `src/i18n/public-routes.txt` now preserves the 41
-  reviewed route identities while published Payload is the only content and
-  visibility source. The certified booking URL builder, editor draft/preview/
-  publication controls, immutable Property identity guard, publication-aware
-  sitemap and all-consumer revalidation remain in place.
-  Current-public media and reconstructed facts remain Preview-only approval:
-  Production still requires the recorded rights, credit, factual, translation
-  and enquiry-delivery decisions. Database recovery does not independently
-  recreate Blob objects. Rotate the retained staging credentials, replace the
-  migration-only administrator with an approved owner, and prove independent
-  Blob recovery before routine editor or Production use.
-- [x] Replace the Blog and News reconstruction snapshots with one localized Payload
-  Post collection. All 53 current Production Blog articles and nine News articles are
-  published in English and Japanese from Payload Preview; Blog archives and pagination,
-  News listing, article details, homepage latest Posts, related cards and the dynamic
-  sitemap now use the same publication source. Four current Production Blog routes that
-  post-dated the original 49-article snapshot are included in the 144-identity public
-  route manifest. The superseded 32,000-line Blog/News JSON snapshots and one-time
-  import/publication commands are deleted. The authoritative Preview state is nine
-  migrations, 658 Media, seven Cities, 127 Amenities, 50 FAQs, 83 Testimonials,
-  41 Properties, 62 Posts and one User. Protected Preview deployment, reversible
-  unpublish/republish proof, exact before/after counts and restore-tested archives are
-  recorded in `research/staging-cms-verification-2026-08-22.md`.
+- [ ] Close the post-migration credential and administrator handover with the
+  operator. Verify whether the deferred rotation and migration-account replacement
+  were completed; record safe evidence or complete the outstanding authorized work.
+  Exit with no unresolved exposure/ownership follow-up hidden inside a completed
+  migration item. Evidence: D1 in
+  [`research/documentation-audit-2026-09-08.md`](research/documentation-audit-2026-09-08.md).
+- [ ] Implement and verify the accepted CI/browser/accessibility and security-header
+  baseline. Node tests and locale/route audits already run before builds, but there
+  is no checked-in CI workflow, Playwright/accessibility automation or application-wide
+  header configuration. Wire the relevant checks into CI; cover critical guest and
+  editorial flows; define performance budgets; verify CSP and the remaining headers
+  against booking, media and preview behavior. Exit with repository and deployment
+  evidence for the claimed controls. See D2 of the documentation audit.
+- [x] Complete the incremental Property cutover in decision 0003. All 41 retained
+  Property identities use published Payload content; the frontend snapshots,
+  ownership bridge and one-time import commands were removed on 2026-08-29.
+  Detail, listing, search, homepage and sitemap consumers share that publication
+  source. Import counts, deployment checks and recovery archives remain in the
+  [migration evidence](research/staging-cms-verification-2026-08-22.md). Content
+  approval, credential handover and operational recovery remain separate open items.
+- [x] Replace Blog and News snapshots with localized Payload Posts. All 53 Blog and
+  nine News identities, pagination, details, homepage, related cards and sitemap use
+  the same published source. The superseded snapshots and import commands are deleted;
+  lifecycle and restore proof are in the migration evidence.
 - [x] Replace the Gallery, FAQ, and Testimonials reconstruction snapshots with three
   fixed localized Payload Page records, reusable Media/FAQ/Testimonial relationships,
   and the shared Site Settings contact call-to-action. Published Payload is the only
@@ -430,9 +414,13 @@ content ownership, and booking-provider cooperation are confirmed.
   the expected published Property, Venue, Post, FAQ, Testimonial, Page and Web Story
   records now match; the homepage, Property, Events, Restaurants, Blog, FAQ,
   destination and Web Story families render locally from their real records.
-- [ ] Replace the hardcoded `homeStatistics` data in `HomeStatistics.tsx` with
-  authoritative computed property, room, city, and founding-year data. Keep only
-  verified non-computable claims in Site Settings.
+- [ ] Reconcile portfolio metrics across Home, About and Partner With Us with the
+  business owner. Current paired Home/About copy says 10 cities; the approved homepage
+  redesign says 8 cities and 500+ properties, while Partner copy says 560+ properties.
+  Record each metric's definition, scope, source and effective date before harmonizing
+  values or assigning shared Site Settings ownership. Preserve the 2026-09-02 redesign
+  approval; the 41 listed Properties and seven CMS Cities are not evidence of the full
+  business portfolio. Exit with consistent, sourced claims across both languages.
 - [x] Keep homepage-only `stayFeatures`, provider-card presentation, the exact
   preliminary-design FAQ subset, approved statistics, and supplied review excerpts in
   paired frontend content. The redesign's single all-property carousel reuses the
@@ -440,31 +428,13 @@ content ownership, and booking-provider cooperation are confirmed.
   curated Hotel and Service Apartment carousels. Do not create separate card, Service,
   FAQ, or Testimonial records for this one composition until the same business content
   has a second real consumer or a confirmed independent editorial workflow.
-- [x] Keep the unique About, Managed Housing, Partner With Us, Hospitality Services
-  and Contact Us page bodies and SEO copy in their paired frontend sources. Their
-  distinct layouts do not justify a generic CMS page builder. They may consume shared
-  Media, people, contact channels or venue records when those records have real reuse.
-  Before launch, verify quantitative portfolio and tenure claims, operating cities,
-  leadership roles, LPCS contacts and every displayed Contact Us directory entry.
-  Define each enquiry's routing, consent, retention, validation, accessible errors,
-  spam protection, analytics and failure/success behavior before enabling submission.
-- [x] Replace duplicated dining, restaurant, meeting, banquet, venue-location and
-  venue-capacity identities with 16 editor-readable reusable Payload Venue records
-  and 32 distinct Media records. Each route's unique storytelling, metadata, layout,
-  labels, details and capacity figures remain in paired frontend content. The final
-  Preview state is 12 migrations, 747 Media, seven Cities, 127 Amenities, 69 FAQs,
-  89 Testimonials, 41 Properties, 62 Posts, three Pages, 16 published Venues and one
-  User. Protected deployment `dpl_BSEYWTGpZwB42BPL9n965ZnRrZEg` passed all 36 EN/JA
-  desktop/mobile route combinations and a real Venue unpublish/republish no-fallback
-  lifecycle. Recovery and exact import evidence are recorded in
-  `research/staging-cms-verification-2026-08-22.md`. Before Production, confirm venue
-  facts and capacity figures with an approved source;
-  define reservation and event-enquiry recipients, consent copy, retention, CRM/email
-  routing, analytics events, and failure/success states before replacing the current
-  local contact and telephone handoffs. Do not store guest enquiries in Payload by
-  default. Preserve the current metadata until the SEO migration explicitly approves
-  changes. Retain the permanent compatibility redirect from legacy
-  `/banquets-and-lawns/` to `/banquets/` through the indexed-URL migration review.
+- [x] Keep unique About, Managed Housing, Partner With Us, Hospitality Services and
+  Contact bodies in paired frontend content. Shared records may be reused without a
+  generic page builder. The factual-review and enquiry items below own launch approval.
+- [x] Replace repeated dining/event identities and media with 16 reusable Payload
+  Venues. Storytelling, metadata, layout and capacity facts remain in paired frontend
+  content; guest consumers omit unpublished Venues. Migration and lifecycle evidence
+  are in the staging record. Facts, rights and enquiry delivery remain open below.
 - [ ] Move sitewide contact details, legal identity, social profiles, logos, footer
   content, default SEO metadata, and intentional external integration destinations
   into validated Site Settings. Keep route topology in code unless editors have a
@@ -499,17 +469,19 @@ content ownership, and booking-provider cooperation are confirmed.
   record the source and resolution for each conflict. Known example: the Blog profile
   for AR Suites KLJ Square called the Sector 83 property a Manesar hotel and advertised
   the Gardenia venue for 120 guests, while the current property page identifies the
-  Oasis venue for up to 100 guests. The paired Blog copy now uses the current property
+  Oasis venue for up to 100 guests. The reconstructed Blog copy was aligned with the property
   facts provisionally, but an Ahuja content owner must approve the resolution before
-  launch. The property snapshot has the same class of unresolved source defects:
-  Ahuja Residences GCR is described as a hotel in its page copy but as apartments in
-  its SEO description, repeats power backup in its amenity list, and uses file-name
-  hero alt text. Its 2 km distance, 21-room count, and 50-person event capacity are
-  captured claims, not owner-approved facts. The wider known-defect inventory is in
-  `research/public-site/property-detail-content-2026-08-03.md`. The live Contact page
-  also links the Mumbai card to `9819302345` while displaying `9220904630`, and links
-  the Bangalore card to `7428918185` while displaying `9220904013`; confirm both
-  intended numbers with an Ahuja owner before launch. Apply the same
+  launch. Reconcile the historical source-defect inventory against today's CMS and
+  paired content; do not treat deleted snapshots or old captures as current records.
+  The inventory includes GCR identity/fact/alt-text conflicts, Cybercity-1 hero alts
+  naming City Centre, Cybercity-2's name-only testimonial, five-star Google artwork,
+  and third-party or watermarked floor plans. Record an approved correction, removal
+  or evidence of prior resolution for each in the
+  [property evidence](research/public-site/property-detail-content-2026-08-03.md).
+  Also verify leadership roles, LPCS contacts, every Contact directory entry and
+  legal/Japanese review of the Whistleblower Policy. The captured Mumbai and Bangalore
+  telephone links differed from their displayed numbers; confirm the intended numbers
+  against current content with the owner. Apply the same
   verification rule to every inconsistency corrected during reconstruction and
   translation: resolve the English source first, record the approved source and
   decision, and only then require the Japanese counterpart to state the same fact.
@@ -520,29 +492,17 @@ content ownership, and booking-provider cooperation are confirmed.
   Retain redirects from the currently linked legacy typos
   `/service-apartments/gurgoan` and `/service-apartment/delhi` until the indexed-URL
   migration review confirms their final outcome.
-- [x] Replace the Property reconstruction snapshot with reviewed, published Payload
-  records. All 41 detail routes now render from CMS data; the facts, detail, listing
-  and booking snapshots are empty, visible hero/gallery/room/floor-plan relationships
-  are preserved, and stale hidden template media is excluded.
-- [ ] Close the remaining Production-only Property approvals recorded in
+- [ ] Close the remaining Property launch-content approvals recorded in
   `research/public-site/property-detail-content-2026-08-03.md`: durable media rights
   and credits, factual and Japanese editorial review, enquiry delivery, Google-review
   artwork policy, final metadata-base/canonical normalization and certified
-  booking-confirmation verification. Preview and local enquiry submission stays
+  booking-confirmation verification. The 2026-09-02 Vercel Production activation did
+  not approve those claims or complete custom-domain launch. Enquiry submission stays
   disabled until its privacy, validation, spam, analytics, retention and failure
   contracts are approved.
-- [x] Keep the one-off Whistleblower Policy frontend-owned in its paired structured
-  English and Japanese content files. Remove the unrelated third-party theme-demo
-  hero instead of importing it. CMS migration is reserved for repeatable editorial
-  families or genuinely reusable records; the Gallery, FAQ, and Testimonials routes
-  remain CMS-owned because they select shared Media, FAQ, and Testimonial records.
-  Responsible legal and Japanese-language review remains required before Production.
-- [x] Import all 53 current Production Blog posts into the localized Payload Post
-  collection, preserve six archive pages and every current Blog URL, and delete the
-  superseded frontend snapshot after protected Preview publication and lifecycle proof.
-- [x] Import all nine Production News posts into the same localized Post collection,
-  retain their local detail routes and links, and delete the superseded News snapshot
-  after the same protected Preview proof.
+- [x] Keep the Whistleblower Policy in paired frontend content and remove its unrelated
+  theme-demo hero. Responsible legal and Japanese-language approval remains open in
+  the content review above.
 - [ ] Import the remaining approved production media into Ahuja-owned storage and
   replace temporary
   `wp-content` asset URLs without changing the verified visual baseline. First
@@ -555,7 +515,7 @@ content ownership, and booking-provider cooperation are confirmed.
   been removed without moving that unique page into Payload.
 - [ ] Confirm Ahuja owns and approves the Zoho Recruit board currently reached through
   local `/careers/`, then decide whether the temporary redirect remains the launch
-  outcome. The production PeopleStrong navigation destination currently returns 404;
+  outcome. The captured production PeopleStrong navigation destination returned 404;
   see `research/public-site/careers-handoff-2026-08-03.md`. Resolve the separately
   unreachable Ahuja Rentals destination before treating either integration as complete.
 - [ ] Complete a production-behavior inventory before declaring parity. Reproduce only
@@ -574,6 +534,11 @@ content ownership, and booking-provider cooperation are confirmed.
   environment references and the private recovery archives through the rollback
   window. Full evidence is in
   `research/shared-cms-production-activation-2026-09-02.md`.
+- [ ] Establish ongoing database and independent Media backup/recovery operations.
+  The September 2 archive extraction and isolated database restore prove that
+  checkpoint, not a scheduled recovery service. Record the owner, schedule, retention
+  and tested restore procedure before launch; keep destructive hosted Media actions
+  disabled until that operational boundary is reviewed.
 - [ ] Complete the first authenticated shared-CMS editorial smoke test with an approved
   administrator session. Prove one draft stays private in protected Preview, then use
   Production Payload to publish, unpublish and republish it and verify its detail,
@@ -582,8 +547,9 @@ content ownership, and booking-provider cooperation are confirmed.
 
 **Exit when**
 
-- A complete representative journey works in protected Preview with editable draft
-  CMS content while anonymous Production remains unchanged.
+- A representative guest and editorial journey works: authenticated Preview can
+  render drafts without exposing them to anonymous guests, and an authorized
+  Production release updates its detail, aggregate and sitemap consumers correctly.
 
 ## 6. Migrate content and SEO
 
@@ -598,32 +564,15 @@ content ownership, and booking-provider cooperation are confirmed.
   rollback until the slice passes review, but never leave the frontend and CMS as
   competing writable sources.
 - Rehearse each import and schema change against a fresh isolated local restore.
-  Capture before/after counts and prove rollback. Until decision 0004 activates,
-  retain the current separate-target procedure; afterward, apply one reviewed,
-  backward-compatible migration to the backed-up shared database. Never use the live
-  or future shared database as the first migration test.
-- Deliver the CMS MVP in this order:
-  1. Add shared Media and Site Settings, least-privilege editor roles, draft/preview,
-     and the approved media-storage boundary.
-  2. Complete the structured Property, Room, Amenity, location, FAQ, media, SEO, and
-     booking-identifier model with one representative hotel and one representative
-     serviced apartment. Keep rates, availability, inventory, payments, and channel
-     parity in the certified booking provider.
-  3. Batch the remaining Properties only as unpublished protected-Preview drafts after
-     the representative slices pass. Then review, publish and cut over detail,
-     city/type archives, search listings, homepage property cards and machine-readable
-     property output one Property at a time, deleting that Property's superseded
-     frontend source in the same reviewed commit.
-  4. Complete: the localized Blog/News workflow, Media, SEO, preview, publication,
-     no-fallback lifecycle and source cutover are proven for all 53 Blog posts and
-     nine News posts.
-  5. Complete: reusable Gallery, FAQ, Testimonial, Venue, and English Web Story
-     families use published Payload records. Keep unique Service and Event pages in
-     paired frontend content unless a demonstrated reuse or independent editorial
-     workflow justifies another CMS model.
-  6. Move homepage and sitewide settings last, once their relationships point only
-     to reviewed records. Rebuild enquiry submission separately after its delivery,
-     privacy, consent, retention, spam, analytics, and failure contracts are approved.
+  Capture before/after counts and prove rollback, then apply one reviewed,
+  backward-compatible migration to the backed-up shared database under decision 0004.
+  Never use the shared database as the first migration test.
+- The CMS foundation and retained Property, Post, resource Page, Venue and Web Story
+  migrations are complete; see the reconstruction ledger and dated migration evidence.
+  Finish the remaining sitewide Settings consumers and content approvals without
+  moving unique homepage or Service compositions into generic CMS records.
+- Rebuild enquiry submission after delivery, privacy, consent, retention, spam,
+  analytics and failure contracts are approved; keep it separate from content migration.
 - Map every indexable legacy URL to keep, redirect, replace, or retire.
 - Add metadata, canonical URLs, schema, sitemap, robots rules, and analytics.
 - Complete any professional copy, photography, legal, or translation work.

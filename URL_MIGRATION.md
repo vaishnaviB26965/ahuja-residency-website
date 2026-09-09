@@ -7,8 +7,13 @@ compatibility routes. Payload admin and API endpoints are intentionally out of s
 
 **Last live sitemap refresh:** 2026-08-09
 
-**Last deployed-replica parity audit:** 2026-08-09 — the deployed replica is not
-one-to-one. See the [summary](research/public-site/live-parity-2026-08-09.md) and
+**Last inventory reconciliation:** 2026-09-08 — compared with the checked-in route
+manifest and the [2026-08-30 Post migration evidence](research/staging-cms-verification-2026-08-22.md#blog-and-news-cms-migration--2026-08-30).
+The four later Blog identities and their Japanese outcomes are included below;
+this was not a new live sitemap crawl.
+
+**Last deployed-replica parity audit:** 2026-08-09 — that dated audit found gaps;
+it does not describe the current deployment. See the [summary](research/public-site/live-parity-2026-08-09.md) and
 [315-row evidence](research/public-site/live-parity-2026-08-09.csv).
 
 **Last Web Story and legacy testimonial outcome verification:** 2026-09-01 — all
@@ -24,21 +29,21 @@ current Production before assigning the outcomes below.
 Status meanings:
 
 - **Built** — the production path has a local guest-facing route.
-- **Redirect** — the legacy path intentionally resolves to the listed canonical route.
+- **Redirect** — the path resolves to a canonical route or the explicit external handoff in its outcome.
 - **Pending** — no local outcome is approved yet; it must not silently fall back to the homepage.
 
 Dated crawl evidence, titles, metadata, response details, media, and internal links
 remain in [`research/public-site/`](research/public-site/). Update this file whenever
 a public route is added, removed, redirected, or assigned a migration outcome.
 
-## Current production sitemap
+## Retained production sitemap inventory
 
 ### Standard pages (24)
 
 | Production URL | Local equivalent | Status | Outcome |
 | --- | --- | --- | --- |
 | [/](https://ahujaresidences.com/) | `/` | Built | Production URL is preserved locally. |
-| [/careers/](https://ahujaresidences.com/careers/) | `/careers/` | Built | Production URL is preserved locally. |
+| [/careers/](https://ahujaresidences.com/careers/) | `/careers/` | Redirect | Temporary 307 handoff to [Zoho Recruit](https://ahujaresidences.zohorecruit.in/jobs/Careers); board ownership and final launch approval remain open in ROADMAP.md. |
 | [/blogs/](https://ahujaresidences.com/blogs/) | `/blogs/` | Built | Production URL is preserved locally. |
 | [/thank-you/](https://ahujaresidences.com/thank-you/) | `/thank-you/` | Built | Acknowledgement route exists; connect only after a successful validated enquiry submission. |
 | [/our-gallery/](https://ahujaresidences.com/our-gallery/) | `/our-gallery/` | Built | Production URL is preserved locally. |
@@ -109,10 +114,14 @@ a public route is added, removed, redirected, or assigned a migration outcome.
 | [/service-apartments/hines-elevate/](https://ahujaresidences.com/service-apartments/hines-elevate/) | `/service-apartments/hines-elevate/` | Built | Production URL is preserved locally. |
 | [/service-apartments/defence-colony-delhi/](https://ahujaresidences.com/service-apartments/defence-colony-delhi/) | `/service-apartments/defence-colony-delhi/` | Built | Production URL is preserved locally. |
 
-### Blog and News details (58)
+### Blog and News details (62)
 
 | Production URL | Local equivalent | Status | Outcome |
 | --- | --- | --- | --- |
+| [/blogs/built-for-long-stays-best-serviced-apartments-in-delhi/](https://ahujaresidences.com/blogs/built-for-long-stays-best-serviced-apartments-in-delhi/) | `/blogs/built-for-long-stays-best-serviced-apartments-in-delhi/` | Built | Retained article added by the 2026-08-30 migration. |
+| [/blogs/independence-day-staycations-book-the-best-hotels-in-gurgaon/](https://ahujaresidences.com/blogs/independence-day-staycations-book-the-best-hotels-in-gurgaon/) | `/blogs/independence-day-staycations-book-the-best-hotels-in-gurgaon/` | Built | Retained article added by the 2026-08-30 migration. |
+| [/blogs/intimate-exclusive-discover-boutique-banquet-halls-in-gurgaon/](https://ahujaresidences.com/blogs/intimate-exclusive-discover-boutique-banquet-halls-in-gurgaon/) | `/blogs/intimate-exclusive-discover-boutique-banquet-halls-in-gurgaon/` | Built | Retained article added by the 2026-08-30 migration. |
+| [/blogs/luxury-living-defined-explore-premier-apartment-rentals-ahmedabad/](https://ahujaresidences.com/blogs/luxury-living-defined-explore-premier-apartment-rentals-ahmedabad/) | `/blogs/luxury-living-defined-explore-premier-apartment-rentals-ahmedabad/` | Built | Retained article added by the 2026-08-30 migration. |
 | [/blogs/how-to-make-solo-trips-for-women-in-india-safe-and-unforgettable/](https://ahujaresidences.com/blogs/how-to-make-solo-trips-for-women-in-india-safe-and-unforgettable/) | `/blogs/how-to-make-solo-trips-for-women-in-india-safe-and-unforgettable/` | Built | Production URL is preserved locally. |
 | [/blogs/why-serviced-apartments-are-perfect-for-family-winter-vacations/](https://ahujaresidences.com/blogs/why-serviced-apartments-are-perfect-for-family-winter-vacations/) | `/blogs/why-serviced-apartments-are-perfect-for-family-winter-vacations/` | Built | Production URL is preserved locally. |
 | [/blogs/celebrate-family-bonds-with-ahuja-residences-sunday-meals-with-grandma-grandpa/](https://ahujaresidences.com/blogs/celebrate-family-bonds-with-ahuja-residences-sunday-meals-with-grandma-grandpa/) | `/blogs/celebrate-family-bonds-with-ahuja-residences-sunday-meals-with-grandma-grandpa/` | Built | Production URL is preserved locally. |
@@ -233,16 +242,20 @@ a public route is added, removed, redirected, or assigned a migration outcome.
 | [/?ktspcategory=ar-suites-jewels-royale](https://ahujaresidences.com/?ktspcategory=ar-suites-jewels-royale) | `/hotels/ar-suites-jewels-royale/` | Redirect | Empty legacy taxonomy result permanently redirects to its published Property. |
 | [/?ktspcategory=ar-suites-klj-square-gurugram](https://ahujaresidences.com/?ktspcategory=ar-suites-klj-square-gurugram) | `/hotels/ar-suites-klj-square/` | Redirect | Empty legacy taxonomy result permanently redirects to its published Property. |
 
-## Observed Japanese production routes (154)
+## Observed Japanese production routes (158)
 
-TranslatePress routes are not listed in the current Yoast sitemap index. These URLs
-were discovered in the dated public internal-link crawl on 2026-07-16. Every retained
-local route now has a published same-path Japanese canonical, and incompatible legacy
-paths have explicit permanent redirects. Production's 32 Japanese Web Story URLs
+TranslatePress routes were absent from the captured Yoast sitemap index. This
+section combines the 2026-07-16 public internal-link crawl with the four Blog routes
+observed on 2026-08-30. Retained bilingual routes use same-path Japanese canonicals;
+incompatible legacy paths have explicit permanent redirects. Production's 32 Japanese Web Story URLs
 duplicate the English content and redirect to their matching English canonicals.
 
 | Production URL | Local equivalent | Status | Outcome |
 | --- | --- | --- | --- |
+| [/ja/blogs/built-for-long-stays-best-serviced-apartments-in-delhi/](https://ahujaresidences.com/ja/blogs/built-for-long-stays-best-serviced-apartments-in-delhi/) | `/ja/blogs/built-for-long-stays-best-serviced-apartments-in-delhi/` | Built | Same-path Japanese canonical uses the reviewed translation; WordPress exposed English-only content at capture. |
+| [/ja/blogs/independence-day-staycations-book-the-best-hotels-in-gurgaon/](https://ahujaresidences.com/ja/blogs/independence-day-staycations-book-the-best-hotels-in-gurgaon/) | `/ja/blogs/independence-day-staycations-book-the-best-hotels-in-gurgaon/` | Built | Same-path Japanese canonical uses the reviewed translation; WordPress exposed English-only content at capture. |
+| [/ja/blogs/intimate-exclusive-discover-boutique-banquet-halls-in-gurgaon/](https://ahujaresidences.com/ja/blogs/intimate-exclusive-discover-boutique-banquet-halls-in-gurgaon/) | `/ja/blogs/intimate-exclusive-discover-boutique-banquet-halls-in-gurgaon/` | Built | Same-path Japanese canonical uses the reviewed translation; WordPress exposed English-only content at capture. |
+| [/ja/blogs/luxury-living-defined-explore-premier-apartment-rentals-ahmedabad/](https://ahujaresidences.com/ja/blogs/luxury-living-defined-explore-premier-apartment-rentals-ahmedabad/) | `/ja/blogs/luxury-living-defined-explore-premier-apartment-rentals-ahmedabad/` | Built | Same-path Japanese canonical uses the reviewed translation; WordPress exposed English-only content at capture. |
 | [/ja/](https://ahujaresidences.com/ja/) | `/ja/` | Built | Same-path Japanese canonical is published locally. |
 | [/ja/about-us/](https://ahujaresidences.com/ja/about-us/) | `/ja/about-us/` | Built | Same-path Japanese canonical is published locally. |
 | [/ja/asagao/](https://ahujaresidences.com/ja/asagao/) | `/ja/asagao/` | Built | Same-path Japanese canonical is published locally. |
@@ -308,7 +321,7 @@ duplicate the English content and redirect to their matching English canonicals.
 | [/ja/blogs/workation-meets-relaxation-the-best-staycation-near-delhi-for-2025/](https://ahujaresidences.com/ja/blogs/workation-meets-relaxation-the-best-staycation-near-delhi-for-2025/) | `/ja/blogs/workation-meets-relaxation-the-best-staycation-near-delhi-for-2025/` | Built | Same-path Japanese canonical is published locally. |
 | [/ja/blogs/検索リスト/](https://ahujaresidences.com/ja/blogs/%e6%a4%9c%e7%b4%a2%e3%83%aa%e3%82%b9%e3%83%88/) | `/ja/blogs/search-listing/` | Redirect | Permanent compatibility redirect resolves to the published Japanese canonical. |
 | [/ja/cafe-breeze/](https://ahujaresidences.com/ja/cafe-breeze/) | `/ja/cafe-breeze/` | Built | Same-path Japanese canonical is published locally. |
-| [/ja/careers/](https://ahujaresidences.com/ja/careers/) | `/ja/careers/` | Built | Same-path Japanese canonical is published locally. |
+| [/ja/careers/](https://ahujaresidences.com/ja/careers/) | `/ja/careers/` | Redirect | Temporary 307 handoff to [Zoho Recruit](https://ahujaresidences.zohorecruit.in/jobs/Careers); board ownership and final launch approval remain open in ROADMAP.md. |
 | [/ja/contact-us/](https://ahujaresidences.com/ja/contact-us/) | `/ja/contact-us/` | Built | Same-path Japanese canonical is published locally. |
 | [/ja/faqs/](https://ahujaresidences.com/ja/faqs/) | `/ja/faqs/` | Built | Same-path Japanese canonical is published locally. |
 | [/ja/food-beverages/](https://ahujaresidences.com/ja/food-beverages/) | `/ja/food-beverages/` | Built | Same-path Japanese canonical is published locally. |
@@ -424,6 +437,34 @@ duplicate the English content and redirect to their matching English canonicals.
 | [/service-apartments/gurgoan/](https://ahujaresidences.com/service-apartments/gurgoan/) | `/service-apartments/gurugram/` | Redirect | Permanent compatibility redirect for a legacy misspelling. |
 | [/service-apartment/delhi](https://ahujaresidences.com/service-apartment/delhi) | `/service-apartments/delhi/` | Redirect | Permanent compatibility redirect for the singular legacy path. |
 | [/service-apartment/delhi/](https://ahujaresidences.com/service-apartment/delhi/) | `/service-apartments/delhi/` | Redirect | Permanent compatibility redirect for the singular legacy path. |
+
+### Additional local Japanese canonical routes (20)
+
+These complete the local bilingual inventory where no source row above targets the
+canonical. Production-equivalent links identify the path, not a new live observation.
+
+| Production equivalent | Local destination | Status | Outcome |
+| --- | --- | --- | --- |
+| [/ja/blogs/9-reasons-to-rethink-your-search-for-party-venues-in-gurgaon/](https://ahujaresidences.com/ja/blogs/9-reasons-to-rethink-your-search-for-party-venues-in-gurgaon/) | `/ja/blogs/9-reasons-to-rethink-your-search-for-party-venues-in-gurgaon/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/blogs/page/2/](https://ahujaresidences.com/ja/blogs/page/2/) | `/ja/blogs/page/2/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/blogs/page/3/](https://ahujaresidences.com/ja/blogs/page/3/) | `/ja/blogs/page/3/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/blogs/page/4/](https://ahujaresidences.com/ja/blogs/page/4/) | `/ja/blogs/page/4/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/blogs/page/5/](https://ahujaresidences.com/ja/blogs/page/5/) | `/ja/blogs/page/5/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/blogs/page/6/](https://ahujaresidences.com/ja/blogs/page/6/) | `/ja/blogs/page/6/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/blogs/sohna-road-apartments-for-business-travelers-space-comfort-and-cost-effective-luxury/](https://ahujaresidences.com/ja/blogs/sohna-road-apartments-for-business-travelers-space-comfort-and-cost-effective-luxury/) | `/ja/blogs/sohna-road-apartments-for-business-travelers-space-comfort-and-cost-effective-luxury/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/blogs/why-your-next-hotel-stay-should-be-on-the-iconic-golf-course-road-in-gurgaon/](https://ahujaresidences.com/ja/blogs/why-your-next-hotel-stay-should-be-on-the-iconic-golf-course-road-in-gurgaon/) | `/ja/blogs/why-your-next-hotel-stay-should-be-on-the-iconic-golf-course-road-in-gurgaon/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/booking-confirmation/](https://ahujaresidences.com/ja/booking-confirmation/) | `/ja/booking-confirmation/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/hotels/](https://ahujaresidences.com/ja/hotels/) | `/ja/hotels/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/hotels/delhi/](https://ahujaresidences.com/ja/hotels/delhi/) | `/ja/hotels/delhi/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/hotels/gurugram/](https://ahujaresidences.com/ja/hotels/gurugram/) | `/ja/hotels/gurugram/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/hotels/noida/](https://ahujaresidences.com/ja/hotels/noida/) | `/ja/hotels/noida/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/hotels/pune/](https://ahujaresidences.com/ja/hotels/pune/) | `/ja/hotels/pune/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/service-apartments/](https://ahujaresidences.com/ja/service-apartments/) | `/ja/service-apartments/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/service-apartments/ahmedabad/](https://ahujaresidences.com/ja/service-apartments/ahmedabad/) | `/ja/service-apartments/ahmedabad/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/service-apartments/chennai/](https://ahujaresidences.com/ja/service-apartments/chennai/) | `/ja/service-apartments/chennai/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/service-apartments/delhi/](https://ahujaresidences.com/ja/service-apartments/delhi/) | `/ja/service-apartments/delhi/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/service-apartments/gurugram/](https://ahujaresidences.com/ja/service-apartments/gurugram/) | `/ja/service-apartments/gurugram/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
+| [/ja/service-apartments/mumbai/](https://ahujaresidences.com/ja/service-apartments/mumbai/) | `/ja/service-apartments/mumbai/` | Built | Local same-path Japanese route verified against the manifest; not an additional observed WordPress sitemap entry. |
 
 ## Required maintenance
 

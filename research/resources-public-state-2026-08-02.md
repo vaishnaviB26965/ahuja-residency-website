@@ -1,5 +1,10 @@
 # Resources public-state evidence — 2026-08-02
 
+Historical baseline. Posts and the Gallery/FAQ/Testimonial families have since
+moved to Payload. The unique Whistleblower Policy remains frontend-owned and its
+theme-demo hero was removed. [README.md](../README.md) owns current content
+boundaries; the temporary instructions below describe the original reconstruction.
+
 Read-only inspection of the six production destinations under the Resources
 navigation established the reconstruction baseline. No WordPress settings or
 content were changed.

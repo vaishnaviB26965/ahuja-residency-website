@@ -1,5 +1,10 @@
 # News public-state evidence — 2026-08-04
 
+Historical reconstruction evidence. Payload Posts replaced these temporary
+snapshots on 2026-08-30, including four later Blog articles; see the
+[migration record](staging-cms-verification-2026-08-22.md#blog-and-news-cms-migration--2026-08-30).
+The original counts and file paths below describe the capture, not current storage.
+
 Read-only inspection of the public News archive, representative detail pages, and
 the WordPress REST API established the News reconstruction dataset. No WordPress
 content, settings, files, or accounts were changed.
