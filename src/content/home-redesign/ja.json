@@ -36,7 +36,7 @@
         "quote": "インドを代表する法人住宅・サービスアパートメントブランドの一つ"
       },
       {
-        "image": "/images/home-new/press-et-hospitality.webp",
+        "image": "/images/home-new/press-et-hospitality-world.webp",
         "name": "イーティー・ホスピタリティワールド",
         "quote": "ウェルネス、サステナビリティ、シンプルさから着想を得たブティックラグジュアリー体験"
       },
@@ -174,7 +174,7 @@
       {
         "title": "イベントを計画する",
         "description": "会議室、チームイベントのスペース、交流会に適した会場をご紹介します。",
-        "href": "/meetings/",
+        "href": "/restaurants-banquet/",
         "linkLabel": "ミーティングとイベントを見る",
         "imageAlt": "AIRの会議室に設えられたボードミーティングのテーブル"
       }

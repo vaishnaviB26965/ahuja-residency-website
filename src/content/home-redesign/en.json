@@ -36,7 +36,7 @@
         "quote": "one of the top corporate housing and serviced apartment brands in India"
       },
       {
-        "image": "/images/home-new/press-et-hospitality.webp",
+        "image": "/images/home-new/press-et-hospitality-world.webp",
         "name": "ET HospitalityWorld",
         "quote": "a boutique luxury experience inspired by wellness, sustainability, and simplicity"
       },
@@ -174,7 +174,7 @@
       {
         "title": "Plan an event",
         "description": "Find meeting rooms, team-event spaces and venues for social celebrations.",
-        "href": "/meetings/",
+        "href": "/restaurants-banquet/",
         "linkLabel": "Explore meetings and events",
         "imageAlt": "A meeting room set for a board meeting at AIR"
       }

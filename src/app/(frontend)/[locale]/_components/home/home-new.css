@@ -201,6 +201,7 @@
 
 .home-design-new .home-new-press-logo > span {
   position: relative;
+  max-width: 100%;
   width: 11.875rem;
   height: 1.875rem;
   mix-blend-mode: multiply;

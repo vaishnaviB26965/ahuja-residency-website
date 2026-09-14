@@ -34,12 +34,12 @@ export function PostListingCardNew({
     <article className="flex h-full flex-col">
       <Link
         aria-label={accessibleLabel}
-        className="relative mb-5 block aspect-[3/2] overflow-hidden bg-[#e9e8e4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+        className="relative mb-5 block aspect-video overflow-hidden bg-[#e9e8e4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
         href={href}
       >
         <Image
           alt=""
-          className="object-cover transition-transform duration-500 hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none"
+          className="object-contain"
           fill
           loading={eager ? "eager" : "lazy"}
           sizes="(min-width: 90rem) 421px, (min-width: 1101px) calc((100vw - 176px) / 3), (min-width: 701px) calc((100vw - 96px) / 2), calc(100vw - 40px)"

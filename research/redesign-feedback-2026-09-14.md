@@ -144,6 +144,11 @@ the history image is 350px wide with 20px margins; the browser viewport was rese
 
 ## Remaining boundaries
 
+The subsequent [complete supplied-image audit](supplied-image-audit-2026-09-14.md)
+found clipping inside the ET derivative and the Blog card crop, upgraded the
+conference source, and accounts for every supplied raster and remote reference.
+Its Blog containment correction supersedes the earlier 3:2 visual treatment.
+
 Tracked in ROADMAP.md: unidentified replacement Discover Dining image, final
 Contact Us/Stays modal design, shared publication of the six CMS property
 image selections, final fact/translation and asset-rights approval, plus unsupported booking

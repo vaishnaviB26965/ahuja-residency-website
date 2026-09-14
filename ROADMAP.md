@@ -59,6 +59,12 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   The image follow-up now selects the six exact supplied photographs in the local
   CMS and restores their image sizing and homepage overlay header. Shared-CMS
   migration/publication and final photo-rights approval remain open.
+- [x] Audit all supplied imagery: [file-by-file image audit](research/supplied-image-audit-2026-09-14.md).
+  Restore the complete ET logo, contain Blog cover artwork instead of clipping
+  printed branding, use the supplied larger conference master, and share the
+  duplicate AIR boardroom asset. Keep ordinary photo cover crops responsive.
+- [ ] Obtain a larger approved master for the 704px Events banquet photo if larger
+  or high-density placement is required. Do not invent detail by upscaling it.
 - [x] Show full CMS publication dates on Blog/News cards and allow metadata wrapping.
   Keep unreliable tag/topic filters deferred; mobile cards retain UTC date formatting.
 - [x] Restore Dining's Café Breeze location heading and supplied editorial copy;

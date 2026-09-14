@@ -50,7 +50,7 @@ export function PostDetailNew({
       <div className="post-detail-new-hero">
         <Image
           alt={post.imageAlt || post.title}
-          className="object-cover"
+          className="object-contain"
           fill
           priority
           sizes="(min-width: 90rem) 1320px, calc(100vw - clamp(2.5rem, 8vw, 7rem))"

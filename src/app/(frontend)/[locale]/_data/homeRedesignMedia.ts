@@ -48,7 +48,7 @@ export async function getHomeRedesignMedia(
     ),
     journeys: [
       "/images/redesign-editorial/home-dining.webp",
-      "/images/redesign-editorial/home-events.webp",
+      "/images/redesign-editorial/air-boardroom.webp",
     ],
     managedHousing: requireMedia(
       mayfieldPage?.property.heroImages[0]?.url,
