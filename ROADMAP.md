@@ -54,6 +54,14 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 **Do**
 
+- [x] September 13 meeting follow-up: remove Destinations from the new V1 navigation
+  and limit Explore Properties to the six supplied-design properties, retaining
+  published CMS media and links. View All Stays reports the published record count.
+- [ ] P2: expand the curated property set only after photography review; restore
+  Destinations navigation only with researched city editorial content.
+- [ ] Confirm the meeting's replacement Discover Dining image and provide the final
+  Contact Us/Stays modal designs. Current supplied files do not identify those revisions.
+
 - [x] Implement the [September 13 typography audit](research/typography-audit-2026-09-13.md)
   corrections across the new design: shared type roles, page-specific scales,
   property/contact/status hierarchy and mobile labels. Verified 30 routes at desktop

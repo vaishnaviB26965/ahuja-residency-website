@@ -97,7 +97,18 @@ export async function HomeProperties({
 }) {
   if (redesign) {
     const allProperties = await getPropertySearchResults({}, locale);
-    const allPropertyCards = allProperties.map((listing) =>
+    const featuredProperties = [
+      "hays-air-by-ahuja-residences",
+      "ahuja-residency-sage",
+      "air-by-ahuja-residences",
+      "ar-suites-jewels-royale",
+      "ar-suites-klj-square",
+      "ar-suites-sohna-road",
+    ].flatMap((slug) => {
+      const listing = allProperties.find((property) => property.slug === slug);
+      return listing ? [listing] : [];
+    });
+    const allPropertyCards = featuredProperties.map((listing) =>
       createPropertyCard(
         listing,
         addDesignReviewToHref(listing.href, "new"),
@@ -121,7 +132,7 @@ export async function HomeProperties({
         title={redesign.title}
         viewAll={{
           href: addDesignReviewToHref("/blogs/search-listing/", "new"),
-          label: redesign.viewAll,
+          label: `${redesign.viewAll} (${new Intl.NumberFormat(locale).format(allProperties.length)})`,
         }}
         viewMoreLabel={redesign.viewProperty}
       />

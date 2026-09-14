@@ -37,15 +37,6 @@ const redesignNavigation: readonly RedesignNavigationItem[] = [
   },
   {
     children: [
-      { href: "/gurugram/", labelKey: "gurugram" },
-      { href: "/new-delhi/", labelKey: "newDelhi" },
-      { href: "/pune/", labelKey: "pune" },
-    ],
-    href: "/gurugram/",
-    labelKey: "destinations",
-  },
-  {
-    children: [
       { href: "/food-beverages/", labelKey: "food" },
       { href: "/meetings/", labelKey: "meetings" },
       { href: "/banquets/", labelKey: "banquets" },
