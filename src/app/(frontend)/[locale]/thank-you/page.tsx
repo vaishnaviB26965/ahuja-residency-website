@@ -39,7 +39,7 @@ export default async function ThankYouPage({
 
   return (
     <main
-      className={usesNewDesign ? "blog-design-system" : undefined}
+      className={usesNewDesign ? "blog-design-system status-typography-new" : undefined}
       id="main-content"
     >
       {usesNewDesign ? (

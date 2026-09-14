@@ -406,3 +406,13 @@ html:lang(ja) .restaurants-new-contact h2 {
     transition: none;
   }
 }
+
+.restaurants-new-locations h2 {
+  font-size: clamp(1.3125rem, 2.2vw, 1.6875rem);
+  line-height: 1.2;
+}
+
+.restaurants-new-hero .restaurants-new-action,
+.restaurants-new-contact .restaurants-new-action {
+  font-size: 0.84375rem;
+}

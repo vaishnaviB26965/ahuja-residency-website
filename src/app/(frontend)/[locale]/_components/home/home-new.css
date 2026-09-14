@@ -54,7 +54,6 @@
 
 .home-design-new .home-new-story h2,
 .home-design-new .home-new-stay-types > h2,
-.home-design-new .home-new-managed h2,
 .home-design-new .home-property-carousel-heading h2,
 .home-design-new .home-new-expectations > h2,
 .home-design-new .home-new-section-introduction h2,
@@ -131,6 +130,8 @@
   border: 1px solid #c4c2ba;
   background: transparent;
   color: var(--color-brand);
+  font-size: 0.78125rem;
+  letter-spacing: 0.09em;
 }
 
 .home-design-new .home-new-story-summary .action-control:hover {
@@ -229,7 +230,7 @@
   color: #737b85;
   font-size: 0.6875rem;
   line-height: 1.2;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -238,7 +239,7 @@
 .home-design-new .home-new-managed-copy h3 {
   color: var(--color-ink);
   font-family: var(--font-site-display);
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.5rem, 2.2vw, 1.75rem);
   line-height: 1.2;
   font-weight: 400;
 }
@@ -289,6 +290,11 @@
 
 .home-design-new .home-new-managed h2 {
   margin-top: 0.875rem;
+  font-family: var(--font-site-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.625rem);
+  line-height: 1.12;
+  font-weight: 300;
+  letter-spacing: normal;
 }
 
 .home-design-new .home-new-managed-introduction {
@@ -322,6 +328,7 @@
 
 .home-design-new .home-new-managed-copy .action-control {
   margin-top: 1.875rem;
+  font-size: 0.84375rem;
 }
 
 .home-design-new .home-property-carousel {
@@ -408,6 +415,7 @@
   border-bottom: 1px solid currentColor;
   background: transparent;
   color: var(--color-brand);
+  letter-spacing: 0.06em;
 }
 
 .home-design-new .home-property-card-copy .action-control:hover {
@@ -752,10 +760,6 @@
     right: 1.25rem;
   }
 
-  .home-design-new .property-search-select {
-    font-size: 1.125rem;
-  }
-
   .home-design-new .property-search-submit {
     min-height: 3.5rem;
   }
@@ -805,10 +809,6 @@
     border-left: 1px solid var(--color-rule);
   }
 
-  .home-design-new .home-new-story-summary dt {
-    font-size: 0.5625rem;
-  }
-
   .home-design-new .home-property-carousel-heading {
     align-items: flex-start;
     flex-direction: column;
@@ -828,4 +828,19 @@
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+.home-design-new .home-new-stay-types > h2 {
+  letter-spacing: -0.01em;
+}
+
+.home-design-new .home-property-carousel-heading h2,
+.home-design-new .home-new-expectations > h2,
+.home-design-new .home-new-section-introduction h2,
+.home-design-new .home-new-faq-heading h2 {
+  letter-spacing: normal;
+}
+
+.home-design-new .home-new-managed .home-new-eyebrow {
+  letter-spacing: 0.2em;
 }

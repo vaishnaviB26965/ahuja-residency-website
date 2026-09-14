@@ -45,16 +45,16 @@
 .managed-housing-new-hero h1 {
   max-width: 12ch;
   margin-top: 0.875rem;
-  font-size: clamp(2.375rem, 4.7vw, 3.75rem);
-  line-height: 1.04;
+  font-size: clamp(2.125rem, 4.6vw, 3.75rem);
+  line-height: 1.05;
 }
 
 .managed-housing-new-lede {
   max-width: 31rem;
   margin-top: 1.5rem;
   color: var(--managed-ink);
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-  line-height: 1.55;
+  font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+  line-height: 1.7;
 }
 
 .managed-housing-new-prose {
@@ -89,7 +89,7 @@
   padding-inline: 2rem;
   background: var(--managed-blue);
   color: white;
-  font-size: 0.8125rem;
+  font-size: 0.84375rem;
   line-height: 1;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -147,7 +147,7 @@
 .managed-housing-new-feature h2,
 .managed-housing-new-contact h2 {
   margin-top: 0.75rem;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
   line-height: 1.12;
 }
 
@@ -265,7 +265,7 @@
   background: transparent;
   color: rgb(245 244 241 / 68%);
   font-family: var(--font-site-display);
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   line-height: 1.4;
   opacity: 1;
   outline: 0;
@@ -298,7 +298,7 @@
   padding-inline: 2rem;
   background: rgb(245 244 241 / 56%);
   color: var(--managed-blue);
-  font-size: 0.8125rem;
+  font-size: 0.84375rem;
   line-height: 1;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -344,10 +344,6 @@
 
   .managed-housing-new-hero-copy {
     min-height: auto;
-  }
-
-  .managed-housing-new-hero h1 {
-    font-size: clamp(2.25rem, 11vw, 3rem);
   }
 
   .managed-housing-new-actions {

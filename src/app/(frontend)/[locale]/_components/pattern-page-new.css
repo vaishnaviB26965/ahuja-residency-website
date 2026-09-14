@@ -171,6 +171,7 @@
 .pattern-page-new .event-location-groups h2 {
   color: var(--pattern-ink);
   font-weight: 300;
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
 }
 
 .pattern-page-new .event-location-groups article {
@@ -211,7 +212,7 @@
 }
 
 .pattern-page-new .location-band h2 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
   font-weight: 300;
 }
 
@@ -568,6 +569,7 @@
   font-weight: 400;
   text-align: left;
   white-space: nowrap;
+  font-size: 0.90625rem;
 }
 
 .pattern-page-new .events-new-capacity thead {
@@ -579,7 +581,7 @@
   color: var(--pattern-muted);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -589,7 +591,7 @@
   color: var(--pattern-blue);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
 }
 
 .pattern-page-new .events-new-capacity tbody th:not([colspan]) {
@@ -607,4 +609,71 @@
   .pattern-page-new .event-location-groups > section > div {
     grid-template-columns: 1fr;
   }
+}
+
+.pattern-page-new .hospitality-services > div:first-child p + p {
+  font-family: var(--font-site-sans);
+  font-size: 0.96875rem;
+  line-height: 1.8;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.contact-typography-new h2.font-display {
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  line-height: 1.12;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.contact-typography-new h2 + p.font-display,
+.contact-typography-new h2 + p + div.font-display {
+  font-family: var(--font-site-sans);
+  font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+  line-height: 1.8;
+}
+
+.contact-typography-new address {
+  font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+  line-height: 1.8;
+}
+
+.contact-typography-new address > a.font-display {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.contact-typography-new form button,
+.status-typography-new section a {
+  font-family: var(--font-site-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-typography-new h2 {
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  line-height: 1.12;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.testimonials-typography-new blockquote {
+  font-family: var(--font-site-sans);
+  font-size: 0.96875rem;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.testimonials-typography-new figcaption,
+.testimonials-typography-new figcaption strong {
+  font-size: 0.78125rem;
+  line-height: 1.6;
+}
+
+.testimonials-typography-new figcaption strong {
+  font-weight: 600;
 }

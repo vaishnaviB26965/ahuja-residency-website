@@ -27,8 +27,9 @@
 }
 
 .help-new-title h1 {
-  font-size: clamp(2rem, 3.6vw, 2.875rem);
+  font-size: clamp(1.875rem, 3.6vw, 2.875rem);
   line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
 .help-new-routes {
@@ -100,8 +101,10 @@
 .help-new-contact-summary > div > a:first-of-type {
   margin-top: 0.625rem;
   color: var(--help-ink);
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
   line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: normal;
 }
 
 .help-new-contact-summary > div > a:last-child,
@@ -129,7 +132,7 @@
 }
 
 .help-new-faqs > h2 {
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
   line-height: 1.12;
 }
 
@@ -203,7 +206,7 @@
 
 .help-new-contact h2 {
   margin-top: 0.625rem;
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
   line-height: 1.12;
 }
 
@@ -291,4 +294,13 @@
   .help-new-routes a {
     margin-top: 0.5rem;
   }
+}
+
+.help-new-contact-summary > div > a:last-child {
+  font-size: 0.875rem;
+}
+
+.help-new-contact-summary p {
+  font-size: 0.65625rem;
+  font-weight: 400;
 }

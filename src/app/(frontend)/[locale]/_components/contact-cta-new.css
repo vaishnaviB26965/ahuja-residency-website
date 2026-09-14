@@ -23,3 +23,32 @@
 .contact-cta-new a.rounded-full {
   border-radius: 0;
 }
+
+.contact-cta-new .section-heading-title,
+.testimonials-typography-new .section-heading-title {
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  line-height: 1.12;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.contact-cta-new .section-heading-overline,
+.testimonials-typography-new .section-heading-overline {
+  font-family: var(--font-site-sans);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.contact-cta-new a > span > span {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.contact-cta-new a > span > strong {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-weight: 600;
+}

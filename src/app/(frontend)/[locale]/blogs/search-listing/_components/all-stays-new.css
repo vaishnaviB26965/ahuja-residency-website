@@ -68,7 +68,7 @@
 
 .all-stays-results-heading h1 {
   font-family: var(--font-site-display);
-  font-size: clamp(1.875rem, 3.6vw, 2.875rem);
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
   line-height: 1.1;
   font-weight: 300;
   letter-spacing: -0.015em;
@@ -126,10 +126,6 @@
     border-right: 0;
   }
 
-  .all-stays-search .property-search-select {
-    font-size: 1rem;
-  }
-
   .all-stays-search .property-search-submit {
     min-height: 3.75rem;
     grid-column: 1 / -1;
@@ -149,5 +145,4 @@
     align-items: flex-start;
     flex-direction: column;
   }
-
 }

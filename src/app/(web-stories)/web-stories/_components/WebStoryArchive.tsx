@@ -41,7 +41,7 @@ export function WebStoryArchive({
                 />
               </div>
               <h2
-                className={`p-5 font-display text-2xl leading-tight ${design === "new" ? "font-light text-ink" : "text-brand"}`}
+                className={`p-5 font-display ${design === "new" ? "text-[clamp(1.1875rem,1.8vw,1.375rem)] leading-[1.28] font-normal text-ink" : "text-2xl leading-tight text-brand"}`}
               >
                 {story.title}
               </h2>

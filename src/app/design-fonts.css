@@ -25,3 +25,7 @@ html:lang(ja):has([data-site-design="new"]) {
     var(--font-archivo), "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
 }
+
+html:has([data-site-design="new"]) body {
+  -webkit-font-smoothing: antialiased;
+}

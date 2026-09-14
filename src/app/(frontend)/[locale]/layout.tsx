@@ -38,6 +38,7 @@ const marcellus = Marcellus({
 const archivo = Archivo({
   display: "swap",
   preload: false,
+  style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-archivo",
 });
@@ -46,6 +47,7 @@ const newsreader = Newsreader({
   axes: ["opsz"],
   display: "swap",
   preload: false,
+  style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-newsreader",
 });

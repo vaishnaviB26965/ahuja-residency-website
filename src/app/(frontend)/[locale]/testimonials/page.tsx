@@ -46,7 +46,7 @@ export default async function TestimonialsPage({
 
   return (
     <main
-      className={usesNewDesign ? "blog-design-system bg-page" : undefined}
+      className={usesNewDesign ? "blog-design-system bg-page testimonials-typography-new" : undefined}
       id="main-content"
     >
       {usesNewDesign ? (

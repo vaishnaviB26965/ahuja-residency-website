@@ -33,11 +33,11 @@
 .about-new-contact h2 {
   font-family: var(--font-site-display);
   font-weight: 300;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 .about-new-title h1 {
-  font-size: clamp(2rem, 3.6vw, 2.875rem);
+  font-size: clamp(1.875rem, 3.6vw, 2.875rem);
   line-height: 1.1;
 }
 
@@ -101,10 +101,10 @@
   padding-inline: 2rem;
   border: 1px solid var(--about-blue);
   color: var(--about-blue);
-  font-size: 0.75rem;
+  font-size: 0.78125rem;
   line-height: 1;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   transition:
     background-color 180ms ease,
@@ -172,7 +172,7 @@
 .about-new-team h2,
 .about-new-leadership h2 {
   margin-top: 0.625rem;
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
   line-height: 1.12;
 }
 
@@ -223,11 +223,11 @@
   margin-top: auto;
   padding-top: 1rem;
   color: var(--about-blue);
-  font-size: 0.75rem;
+  font-size: 0.84375rem;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.25em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .about-new-services-all {
@@ -247,7 +247,7 @@
 .about-new-values > h2 {
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--about-rule);
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
   line-height: 1.12;
 }
 
@@ -519,6 +519,7 @@
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.25em;
+  letter-spacing: 0.08em;
 }
 
 .about-new-leadership {
@@ -577,7 +578,7 @@
 
 .about-new-contact h2 {
   margin-top: 0.625rem;
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
   line-height: 1.12;
 }
 
@@ -731,4 +732,8 @@
   .about-new-action {
     transition: none;
   }
+}
+
+.about-new-story-section > .about-new-overline {
+  font-size: 0.75rem;
 }

@@ -54,6 +54,13 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 **Do**
 
+- [x] Implement the [September 13 typography audit](research/typography-audit-2026-09-13.md)
+  corrections across the new design: shared type roles, page-specific scales,
+  property/contact/status hierarchy and mobile labels. Verified 30 routes at desktop
+  and mobile widths, representative narrow/tablet layouts and Japanese wrapping.
+- [ ] Before final typography approval, complete 200% text-enlargement and exhaustive
+  interactive-state clipping checks, physical font/fallback confirmation and a
+  rendered comparison with the supplied designs; see the audit's verification limits.
 - Create the visual direction and design the homepage, search/listing, property page,
   and booking handoff.
 - Build a mobile-first prototype using representative real content.
