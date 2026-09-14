@@ -1,0 +1,69 @@
+# September 13 redesign feedback — implementation review
+
+Source: [Website redesign — homepage, dining, events, and blog pages](https://app.granola.ai/meetings/7081ef8f-862b-47ed-a368-44f53fc3dbe7).
+The meeting notes were available; the transcript API required a paid Granola tier.
+The user authorized incremental implementation/commits using available information.
+No changes in this slice were pushed or deployed.
+
+## Completed slices
+
+- New V1 navigation omits Destinations. Existing routes remain reachable and retain
+  their URL-migration obligations. Home selects the six properties named in
+  `home.dc.html`, in design order, from published CMS results. The all-stays count is
+  computed, not the meeting's illustrative 80. Property photos remain CMS-owned.
+- About uses the supplied `story.dc.html` narrative and `team.dc.html` director
+  biographies. Sister Companies follows the team with a dashed divider. Native
+  profile dialogs reuse the current implementation and remove disclosure arrows.
+  Obsolete new-mode story sections and their CSS are deleted. Clean-URL content is
+  preserved. Supplied historical claims remain subject to content-owner approval.
+- Dining follows the supplied Café Breeze/Asagao focus and names its location
+  section. Events follows the short supplied composition, selected gallery and
+  shared capacity table; redundant city/testimonial sections and CSS are removed.
+  Six fixed editorial images are optimized locally from the exact supplied HTML
+  sources; CMS venue/property data and detail-page media are unchanged.
+- New-mode search accepts check-in/check-out, validates calendar dates and infers
+  nights. It uses the existing hotel/monthly-apartment browsing distinction, not
+  availability. Dates persist through type navigation. Current-mode search retains
+  its public parameters and controls. Native input events update checkout constraints
+  immediately; malformed query dates are rejected server-side with visible feedback.
+- Blog/News cards show day, month and year from the real CMS publication timestamp,
+  formatted in UTC. Metadata can wrap; speculative tag filters remain deferred.
+
+## Review and verification
+
+Each slice was reviewed for scope, CSS cascade, existing callers, correctness,
+security, accessibility and data-loss risk. The separate Ponytail complexity pass
+removed superseded sections/styles and reused the native dialog, existing CMS
+queries, date inputs and shared table. No dependency, backend booking engine,
+guest-data handler or additional CMS schema was introduced.
+
+- Lint and TypeScript pass on the final code.
+- Production build completed using the verified local loopback database, including
+  all 175 tests, locale/route audits and 325 generated pages. The subsequent small
+  date input-event correction passed lint/type checks and live interaction review.
+- Home, About, Dining, Events, Blog and All Stays render without page-level
+  horizontal overflow at 320, 390 and 1440px. Four changed Japanese routes also fit
+  at 390px. This is not a comprehensive accessibility-conformance assessment.
+- Native profile dialog opening/closing was exercised on mobile. Reversed dates
+  were blocked; a three-night search returned 16 hotel records, a month-long search
+  returned 25 apartment records, and type navigation retained the dates. These counts
+  describe the current local dataset, not availability or permanent portfolio totals.
+- Original mode retains the stay-length dropdown and has no new date inputs.
+- Blog cards visibly show complete dates. Header/footer/press logos already use
+  contain sizing; inspected local press artwork needs no additional clipping rule.
+
+## Remaining boundaries
+
+Tracked in ROADMAP.md: unidentified replacement Discover Dining image, final
+Contact Us/Stays modal design, photo-by-photo approval of the six CMS property
+images, final fact/translation and asset-rights approval, plus unsupported booking
+and enquiry contracts. Contact Us retains its existing directory and supported
+handoffs. No new Contact design, missing copy, rates, availability, response-time
+promise or backend submission flow has been invented.
+
+Design reference root: `/Users/akshay/Downloads/AR preliminary designs/`.
+Compare `home.dc.html`, `all-stays.dc.html`, `restaurants.dc.html`, `events.dc.html`,
+`story.dc.html`, `team.dc.html`, and `news.dc.html` with the corresponding local
+`?design=new` pages. The local HTML browser policy restriction still prevents a
+rendered side-by-side reference check; comparisons used source declarations and
+rendered application pages.

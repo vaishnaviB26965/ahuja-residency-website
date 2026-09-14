@@ -21,13 +21,13 @@ export function PropertySearchDates({
       <span className="property-search-label">{checkInLabel}</span>
       <input className="property-search-select" type="date" name="check-in"
         value={arrival} required={Boolean(departure)}
-        onChange={(event) => setArrival(event.target.value)} />
+        onInput={(event) => setArrival(event.currentTarget.value)} />
     </label>
     <label className="property-search-field property-search-date">
       <span className="property-search-label">{checkOutLabel}</span>
       <input className="property-search-select" type="date" name="check-out"
         value={departure} min={nextDay} required={Boolean(arrival)}
-        onChange={(event) => setDeparture(event.target.value)} />
+        onInput={(event) => setDeparture(event.currentTarget.value)} />
     </label>
   </>;
 }

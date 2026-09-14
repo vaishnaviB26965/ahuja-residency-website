@@ -54,6 +54,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 **Do**
 
+- Review evidence for the completed meeting-feedback slices is recorded in
+  [September 14 implementation review](research/redesign-feedback-2026-09-14.md).
+  Photo-by-photo approval of the six selected properties' CMS imagery remains open.
 - [x] Show full CMS publication dates on Blog/News cards and allow metadata wrapping.
   Keep unreliable tag/topic filters deferred; mobile cards retain UTC date formatting.
 - [x] Restore Dining's Café Breeze location heading and supplied editorial copy;
@@ -159,8 +162,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   optional, free-form SEO phrases rather than the normalized Hotels, Serviced
   Apartments, and Banquets topics proposed by `AR preliminary
   designs/news.dc.html`. The opt-in Blog redesign therefore keeps the real CMS
-  archive and publication dates but deliberately omits both topic and month filter
-  controls. Decide whether to omit filtering permanently or introduce an approved,
+  archive and full publication dates but deliberately omits topic and month filter
+  controls. September 13 feedback defers filters to P2; before introducing them, define an approved,
   editor-readable topic model that covers every retained Blog article; do not infer
   categories from titles or tags. Exit with every filter backed by complete CMS data
   and a defined empty, pagination, English, and Japanese state.
@@ -180,19 +183,19 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   absent. The redesign's single `Explore properties` carousel and `View all stays`
   action are carried forward because the existing unfiltered property-search route
   already owns the complete published Hotel and Service Apartment ordering. The
-  carousel reuses that source and each verified property link; it does not copy the
+  carousel selects the six supplied-design properties from that source and keeps each verified link; it does not copy the
   preliminary HTML's unverified sector, description, price, or rating placeholders.
   Exit with no placeholder records, prices, ratings, unsupported actions, or
   migration-only image fallbacks.
 - [ ] Approve the All Stays redesign after product/design resolves its unsupported
   controls. The opt-in `/blogs/search-listing/?design=new` composition implements the
   supported portion of `AR preliminary designs/all-stays.dc.html`: the existing
-  destination and stay-length query, all 41 published Properties in their current
+  destination and inferred date-range stay-length query, all published Properties in their current
   ordering, Hotel and Service Apartment type filters, localized CMS summaries and
   images, and real detail links that preserve review mode. Current Production at
   `https://ahujaresidences.com/blogs/search-listing/` and the local `current` variant
-  remain the simple established card grid. Decide whether the preliminary check-in,
-  check-out, guest, amenity, neighbourhood, sorting, price-pin map, nightly/monthly
+  remain the simple established card grid. The new check-in/check-out browse filters
+  are implemented; decide whether the remaining guest, amenity, neighbourhood, sorting, price-pin map, nightly/monthly
   price, availability, long-stay quote, and mobile sticky actions should be omitted,
   relabeled to an existing local flow, or implemented with complete data and product
   contracts. Exit after that decision is recorded and English/Japanese desktop and
@@ -203,9 +206,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   `https://ahujaresidences.com/food-beverages/`, the local route is
   `/food-beverages/`, and the target is `AR preliminary
   designs/restaurants.dc.html`; `/restaurants-banquet/` remains the separate,
-  broader dining-and-events landing page. The opt-in composition uses all six
-  published Venue records rather than repeating the target's unsupported
-  two-restaurant claim, preserves each current summary and internal link, and maps
+  combined events landing page. The opt-in composition follows the supplied Café
+  Breeze and Asagao focus using published Venue relationships and fixed design
+  artwork, without asserting that these are the entire restaurant inventory. It maps
   the Café Breeze and Asagao table actions to their existing local telephone
   handoffs. The general modal is omitted because the listing has no equivalent and
   the local application has no approved guest-data delivery contract. Akshay and
@@ -256,8 +259,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   designs/events.dc.html`; the narrower `/meetings/` and `/banquets/` routes remain
   separate detail pages whose opt-in styling keeps their current content and
   behavior. The combined Events composition uses the four existing event
-  categories and their real local links, the three current city summaries and links,
-  all three current guest stories, and the shared 10-row capacity dataset filtered
+  categories and their real local links, the selected design photographs, and the
+  shared 10-row capacity dataset filtered
   through published Venue records. It adds no replacement Venue inventory, form,
   guest-data handler, or WordPress runtime dependency. The target says there are 10
   venues while current paired location copy says nine in Gurugram, one in Pune, and
@@ -282,10 +285,11 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   local route is `/about-us/`, and the paired targets are `AR preliminary
   designs/story.dc.html` and `AR preliminary designs/team.dc.html`. The opt-in
   composition keeps the established single route and its `#overview` and `#our_team`
-  anchors rather than creating speculative Story and Team URLs. It retains the four
-  current introduction paragraphs, three statistics, four offering groups, two
-  promise sections, five values, six directors with their complete biographies, all
-  16 leadership records, and the current contact handoffs. Sister-company cards reuse
+  anchors rather than creating speculative Story and Team URLs. Following the
+  September 13 feedback, it uses the supplied story and director biographies, all
+  16 leadership records, native profile dialogs, and the current contact handoffs.
+  Superseded new-mode statistics, offerings, promises and values were removed;
+  the current variant retains them. Sister-company cards reuse
   the three existing homepage records; LimeProp Care and Yuhi Hospitality resolved in
   a read-only browser check on 2026-09-02, while `http://ahujarentals.com/` returned
   `ERR_NAME_NOT_RESOLVED`. The Ahuja Rentals information therefore remains visible
@@ -296,8 +300,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   the target-only claims that Rashmi Ahuja was 25, teaching primary school and raising
   two children at founding; that the company had seven properties and 27 rooms in
   2002; and that the pictured child and room have the precise identity claimed by the
-  preliminary caption. None of those unverified details is currently published by
-  the new composition. Exit when the content owner approves the quantitative About
+  preliminary caption. These supplied-design details are now in the opt-in review
+  composition, not independently verified business records. Exit when the content owner approves the quantitative About
   claims and people roster, asset rights and caption, final Story/Team information
   architecture, and every sister-company destination, with English/Japanese desktop,
   mobile, expansion-control, and link review passing.
@@ -449,8 +453,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   business portfolio. Exit with consistent, sourced claims across both languages.
 - [x] Keep homepage-only `stayFeatures`, provider-card presentation, the exact
   preliminary-design FAQ subset, approved statistics, and supplied review excerpts in
-  paired frontend content. The redesign's single all-property carousel reuses the
-  canonical unfiltered search results and route; the current composition retains its
+  paired frontend content. The redesign's six-property carousel selects from the
+  canonical unfiltered search results and links to the complete route; the current composition retains its
   curated Hotel and Service Apartment carousels. Do not create separate card, Service,
   FAQ, or Testimonial records for this one composition until the same business content
   has a second real consumer or a confirmed independent editorial workflow.
