@@ -74,11 +74,15 @@ const deleteMedia: Access = (args) => {
 const updateMedia: Access = (args) =>
   isCloudStorageMetadataUpdate(args.req.context) || releaseAdministrators(args);
 
-const preventHostedFileReplacement: CollectionBeforeChangeHook = ({
+const prepareMediaFile: CollectionBeforeChangeHook = ({
   data,
   operation,
   req,
 }) => {
+  if (!shouldBlockHostedMediaDestruction() && req.file) {
+    return { ...data, prefix: "" };
+  }
+
   if (
     operation === "update" &&
     shouldBlockHostedMediaDestruction() &&
@@ -251,7 +255,7 @@ export const Media: CollectionConfig = {
       revalidateDeletedVenueMedia,
       revalidateDeletedWebStoryMedia,
     ],
-    beforeChange: [preventHostedFileReplacement],
+    beforeChange: [prepareMediaFile],
     beforeDelete: [preventHostedMediaDeletion],
     beforeOperation: [protectHostedMediaBeforeFileProcessing],
   },

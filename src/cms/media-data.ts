@@ -17,8 +17,9 @@ export function mapCmsMedia(
     throw new Error(`${label} relationship was not populated`);
   }
 
+  // Local uploads have no Blob prefix, even when this preview also reads shared media.
   const url =
-    (value.filename
+    (value.filename && value.prefix !== ""
       ? getVercelBlobImageUrl(hostedMediaStoragePrefix, value.filename)
       : undefined) ?? value.url?.trim();
   if (!url) {

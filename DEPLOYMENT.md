@@ -44,6 +44,10 @@ write access.
 The application refuses to start on a hosted Vercel deployment when the Blob token
 is missing so uploaded media cannot silently land on an ephemeral filesystem. Local
 development omits the token and uses the ignored `media/` directory instead.
+New local file uploads store an empty `prefix`; public image mapping preserves their
+Payload file URLs even when `BLOB_PUBLIC_HOSTNAME` enables shared-media reads.
+Existing shared Media keeps its `media` prefix and public Blob URL. Do not copy local
+file records into the shared CMS; upload approved originals through its release flow.
 Hosted browser uploads remain server-mediated and are capped at 4 MB below Vercel's
 request limit. The adapter's unconstrained direct-upload token route and remote-URL
 paste feature are disabled. Public object URLs are served directly, so the adapter's
