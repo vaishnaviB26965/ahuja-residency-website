@@ -3,7 +3,7 @@
     "overline": "Since 1982",
     "slides": [
       {
-        "description": "Across India, choose a hotel room by the night or a serviced apartment for a longer stay.",
+        "description": "Eight cities. Book a room by the night, or ask for a monthly rate.",
         "title": "Family-run hotels and serviced apartments across India."
       }
     ],
@@ -12,7 +12,7 @@
   },
   "story": {
     "title": "Welcome to Ahuja Residences",
-    "description": "In 1982, Rashmi Ahuja opened a two-room bed-and-breakfast in South Delhi. More than four decades later, Ahuja Residences is still run by the Ahuja family, with hotels and serviced apartments across India. What has carried through is a very personal idea of hospitality: to look after people with consistency and care, and build the kind of trust that brings guests back.",
+    "description": "In 1982, Rashmi Ahuja opened a two-room bed-and-breakfast in South Delhi. More than four decades later, Ahuja Residences is still run by the Ahuja family, with hotels and serviced apartments across India. What has carried through is a very personal idea of hospitality, to look after people with consistency and care, and build the kind of trust that brings guests back.",
     "statistics": [
       {
         "value": "500+",
@@ -48,7 +48,7 @@
       {
         "image": "/images/home-new/press-hotelier-india.webp",
         "name": "Hotelier India",
-        "quote": "a hospitality brand rooted in care, consistency, and long-term trust"
+        "quote": "a hospitality brand rooted in care, consistency, and long-term trust."
       }
     ]
   },
@@ -60,15 +60,15 @@
         "title": "Hotels",
         "description": "Shorter stays, with restaurants, meeting rooms and daily housekeeping.",
         "href": "/hotels/",
-        "linkLabel": "Explore hotels",
+        "linkLabel": "Explore Hotels",
         "imageAlt": "A hotel room at Ahuja Residences"
       },
       {
         "eyebrow": "Weeks to months",
         "title": "Serviced apartments",
-        "description": "A separate living room, a full kitchen and options designed for longer stays.",
+        "description": "A separate living room, a full kitchen and terms by the month.",
         "href": "/service-apartments/",
-        "linkLabel": "Explore serviced apartments",
+        "linkLabel": "Explore Serviced Apartments",
         "imageAlt": "The living room of a serviced apartment"
       }
     ]
@@ -97,8 +97,8 @@
   },
   "properties": {
     "title": "Explore properties",
-    "viewAll": "View all stays",
-    "viewProperty": "View property",
+    "viewAll": "View All Stays",
+    "viewProperty": "View Property",
     "hotelLabel": "Hotel",
     "apartmentLabel": "Serviced apartment",
     "previous": "Show previous properties",
@@ -165,15 +165,15 @@
     "ariaLabel": "Dining and events",
     "items": [
       {
-        "title": "Discover dining",
-        "description": "Explore Japanese dining, all-day cafés and restaurants across Ahuja Residences.",
+        "title": "Discover Dining",
+        "description": "Asagao for Japanese, Café Breeze all day, Sage for a quiet table in Delhi.",
         "href": "/food-beverages/",
-        "linkLabel": "View restaurants",
+        "linkLabel": "View Restaurants",
         "imageAlt": "The all-day dining restaurant"
       },
       {
-        "title": "Plan an event",
-        "description": "Find meeting rooms, team-event spaces and venues for social celebrations.",
+        "title": "Plan an Event",
+        "description": "Board meetings, team offsites and celebrations.",
         "href": "/restaurants-banquet/",
         "linkLabel": "Explore meetings and events",
         "imageAlt": "A meeting room set for a board meeting at AIR"
@@ -182,7 +182,7 @@
   },
   "faqs": {
     "title": "Frequently asked",
-    "viewAll": "All questions and contact",
+    "viewAll": "All Questions & Contact",
     "groups": [
       {
         "title": "Hotels",

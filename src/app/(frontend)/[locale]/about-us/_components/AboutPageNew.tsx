@@ -24,12 +24,12 @@ export function AboutPageNew({
         <h2 id="about-new-services-title">{content.redesign.sisterTitle}</h2>
         <p>{content.redesign.sisterDescription}</p>
         <div className="about-new-services-grid">
-          {[0, 2, 1].map((index) => hospitalityServices.items[index]).map((service) => (
+          {[0, 2, 1].map((index) => hospitalityServices.items[index]).map((service, index) => (
             <article key={service.title}>
               <h3>{service.title}</h3>
-              <p>{service.description}</p>
+              <p>{content.redesign.sisterDescriptions[index]}</p>
               {service.href !== "http://ahujarentals.com/" ? (
-                <a href={service.href}>{hospitalityServices.viewMore}: {service.title}</a>
+                <a href={service.href}>{content.redesign.learnAbout} {service.title}</a>
               ) : null}
             </article>
           ))}

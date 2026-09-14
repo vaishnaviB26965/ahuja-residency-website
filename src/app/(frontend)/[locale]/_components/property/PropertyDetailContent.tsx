@@ -21,7 +21,16 @@ export async function PropertyDetailContent({
     <FeatureGroup group={group} index={groupIndex} key={group.title} />
   ));
   const roomSection = property.roomTypes.length > 0 ? (
-    <PropertySection id="room-types" title={t("roomType")}>
+    <PropertySection
+      id="room-types"
+      title={t(
+        design === "new"
+          ? property.propertyType === "hotel"
+            ? "redesign.roomsHeading"
+            : "redesign.apartmentsHeading"
+          : "roomType",
+      )}
+    >
       <div className="space-y-14">
         {property.roomTypes.map((room, roomIndex) => (
           <article key={`${room.name}-${roomIndex}`}>
@@ -81,7 +90,10 @@ export async function PropertyDetailContent({
       )}
 
       {property.mapEmbedUrl ? (
-        <PropertySection id="location-map" title={t("locationMap")}>
+        <PropertySection
+          id="location-map"
+          title={t(design === "new" ? "redesign.location" : "locationMap")}
+        >
           {isGoogleMapsEmbedUrl(property.mapEmbedUrl) ? (
             <iframe
               allowFullScreen

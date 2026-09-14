@@ -207,12 +207,15 @@ export async function PropertyPage({
               propertyName: property.name,
             }),
             hotel: t("hotel"),
-            location: property.mapEmbedUrl
-              ? t("locationMap")
-              : t("surroundings"),
+            location: t("redesign.location"),
             onThisPage: t("onThisPage"),
             overview: t("overview"),
-            roomTypes: t("roomType"),
+            overviewHeading: t(
+              property.propertyType === "hotel"
+                ? "redesign.hotelOverview"
+                : "redesign.apartmentOverview",
+            ),
+            roomTypes: t("redesign.rooms"),
             serviceApartment: t("serviceApartment"),
             testimonials: t("testimonials"),
           }}

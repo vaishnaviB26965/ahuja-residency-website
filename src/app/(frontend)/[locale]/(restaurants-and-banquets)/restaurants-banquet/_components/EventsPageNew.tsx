@@ -63,8 +63,7 @@ export function EventsPageNew({
               <span aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <p className="events-new-overline">{eventType.eyebrow}</p>
-              <h3>{eventType.title}</h3>
+              <h3>{content.redesign.eventTitles[index]}</h3>
               <div>
                 <p>{content.redesign.eventDescriptions[index]}</p>
               </div>
@@ -90,7 +89,7 @@ export function EventsPageNew({
       >
         <h2 id="events-new-contact-title">{content.redesign.contactTitle}</h2>
         <div>
-          <p>{content.contact.copy}</p>
+          <p>{content.redesign.contactDescription}</p>
           <div className="events-new-actions">
             <a className="events-new-action" href={content.contact.href}>
               {content.contact.phone}

@@ -20,7 +20,7 @@ type RedesignNavigationItem = {
 const redesignNavigation: readonly RedesignNavigationItem[] = [
   {
     children: [
-      { href: "/about-us/#overview", labelKey: "overview" },
+      { href: "/about-us/#overview", labelKey: "storyNew" },
       { href: "/about-us/#our_team", labelKey: "team" },
     ],
     href: "/about-us/",
@@ -37,14 +37,13 @@ const redesignNavigation: readonly RedesignNavigationItem[] = [
   },
   {
     children: [
-      { href: "/food-beverages/", labelKey: "food" },
-      { href: "/meetings/", labelKey: "meetings" },
-      { href: "/banquets/", labelKey: "banquets" },
+      { href: "/food-beverages/", labelKey: "restaurantsNew" },
+      { href: "/restaurants-banquet/", labelKey: "eventsNew" },
     ],
     href: "/restaurants-banquet/",
     labelKey: "diningEvents",
   },
-  { href: "/blogs/", labelKey: "blogs" },
+  { href: "/blogs/", labelKey: "blogNew" },
 ];
 
 function reviewHref(href: string) {

@@ -21,7 +21,9 @@
     "resultCountSuffix": "件の施設",
     "hotelLabel": "ホテル",
     "serviceApartmentLabel": "サービスアパートメント",
-    "viewProperty": "施設を見る"
+    "viewProperty": "施設を見る",
+    "emptyTitle": "条件に一致する宿泊施設がありません。",
+    "clearFilters": "条件をクリア"
   },
   "noResults": {
     "title": "条件に一致する施設がありません",

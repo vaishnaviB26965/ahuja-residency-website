@@ -24,6 +24,7 @@ type PropertyNewLabels = {
   location: string;
   onThisPage: string;
   overview: string;
+  overviewHeading: string;
   roomTypes: string;
   serviceApartment: string;
   testimonials: string;
@@ -140,7 +141,7 @@ export function PropertyPageNew({
 
         <div className="property-new-content">
           <section aria-labelledby="overview-title" id="overview">
-            <h2 id="overview-title">{labels.overview}</h2>
+            <h2 id="overview-title">{labels.overviewHeading}</h2>
             <p>{property.summary}</p>
           </section>
           <PropertyDetailContent design="new" property={property} />

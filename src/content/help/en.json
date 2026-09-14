@@ -4,31 +4,31 @@
   "routes": [
     {
       "title": "Find a stay",
-      "description": "Search current Hotels and Serviced Apartments by destination and stay length.",
+      "description": "Book online, or call reservations for group bookings and anything unusual.",
       "label": "Search stays",
       "href": "/#find-a-stay"
     },
     {
-      "title": "Contact a property",
-      "description": "Use the current contact directory to find reception and reservation details.",
+      "title": "Staying with us now",
+      "description": "Call the front desk at your property.",
       "label": "View contact directory",
       "href": "/contact-us/"
     },
     {
       "title": "Corporate accommodation",
-      "description": "Learn about company-dedicated managed housing for corporate teams.",
+      "description": "Company housing, relocations and project teams.",
       "label": "Explore managed housing",
       "href": "/managed-housing/"
     },
     {
       "title": "Meetings and events",
-      "description": "Explore current event types, city locations, guest stories, and venue capacities.",
+      "description": "Banquet halls and meeting rooms in Gurugram and Delhi.",
       "label": "Explore events",
       "href": "/restaurants-banquet/"
     },
     {
-      "title": "Japanese guest services",
-      "description": "Explore the current accommodation and hospitality services for Japanese guests in India.",
+      "title": "Japanese guests",
+      "description": "Yuhi Hospitality handles Japanese enquiries.",
       "label": "View guest services",
       "href": "/hospitality-services/"
     }

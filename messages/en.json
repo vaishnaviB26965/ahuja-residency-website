@@ -48,7 +48,11 @@
     "primary": "Primary navigation",
     "switchLanguage": "Switch to {language}",
     "toggleSubmenu": "Toggle {label} submenu",
-    "homeLabel": "Ahuja Residences home"
+    "homeLabel": "Ahuja Residences home",
+    "storyNew": "Our Story",
+    "restaurantsNew": "Restaurants",
+    "eventsNew": "Meetings & Banquets",
+    "blogNew": "Blog"
   },
   "footer": {
     "summary": "Established in 1982, Ahuja Residences is one of India's leading providers of diverse and quality accommodation solutions.",
@@ -64,7 +68,13 @@
     "socialYouTube": "Ahuja Residences on YouTube",
     "socialLinkedIn": "Ahuja Residences on LinkedIn",
     "address": "Corporate Office - AHUJA RESIDENCY Pvt.Ltd. 302A-304, Emaar MGF Palm Springs Plaza Golf Course Road, Sector 54, Gurugram – 122002",
-    "copyright": "All Rights Reserved © Copyright 2026 Ahuja Residency Pvt Ltd"
+    "copyright": "All Rights Reserved © Copyright 2026 Ahuja Residency Pvt Ltd",
+    "redesign": {
+      "address": "Ahuja Residency Pvt. Ltd.\n302A-304, Emaar MGF Palm Springs Plaza, Golf Course Road, Sector 54, Gurugram 122002",
+      "story": "The Ahuja Story",
+      "contact": "Contact",
+      "copyright": "© 2026 Ahuja Residency Pvt. Ltd."
+    }
   },
   "propertyTemplate": {
     "breadcrumb": "Breadcrumb",
@@ -100,7 +110,15 @@
     "testimonials": "Testimonials",
     "rating": "{rating} out of 5 stars",
     "previousTestimonial": "Show previous testimonial",
-    "nextTestimonial": "Show next testimonial"
+    "nextTestimonial": "Show next testimonial",
+    "redesign": {
+      "rooms": "Rooms",
+      "roomsHeading": "Rooms & suites",
+      "apartmentsHeading": "Apartments",
+      "hotelOverview": "About this hotel",
+      "apartmentOverview": "A place to settle in",
+      "location": "Location"
+    }
   },
   "propertyListings": {
     "location": " in {city}",

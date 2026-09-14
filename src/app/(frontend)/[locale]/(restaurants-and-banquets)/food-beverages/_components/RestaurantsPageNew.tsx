@@ -118,9 +118,9 @@ export function RestaurantsPageNew({
             </div>
             <div className="restaurants-new-feature-copy">
               <div className="restaurants-new-labels">
-                <span>{cafeContent.introduction.eyebrow}</span>
+                <span>{content.redesign.cafeEyebrow}</span>
                 <span aria-hidden="true" />
-                <span>{cafeContent.locationsIntroduction.eyebrow}</span>
+                <span>{content.redesign.cafeLocationsLabel}</span>
               </div>
               <h2 id="restaurants-new-cafe-title">
                 {cafeContent.introduction.title}
@@ -136,7 +136,7 @@ export function RestaurantsPageNew({
               ) : null}
               <TelephoneAction
                 href={cafeContent.reservation.href}
-                label={cafeContent.reservation.label}
+                label={content.redesign.bookTable}
               />
             </div>
           </section>
@@ -182,7 +182,7 @@ export function RestaurantsPageNew({
         >
           <div className="restaurants-new-feature-copy">
             <p className="restaurants-new-overline restaurants-new-overline-accent">
-              {asagaoContent.introduction.eyebrow}
+              {content.redesign.asagaoEyebrow}
             </p>
             <h2 id="restaurants-new-asagao-title">
               {content.redesign.asagaoTitle}
@@ -204,7 +204,7 @@ export function RestaurantsPageNew({
             </dl>
             <TelephoneAction
               href={asagaoContent.features.experience.link.href}
-              label={asagaoContent.features.experience.link.label}
+              label={content.redesign.bookTable}
             />
           </div>
           {asagaoVenue ? (
@@ -226,7 +226,7 @@ export function RestaurantsPageNew({
       >
         <h2 id="restaurants-new-contact-title">{content.redesign.contactTitle}</h2>
         <div>
-          <p>{content.contact.copy}</p>
+          <p>{content.redesign.contactDescription}</p>
           <div className="restaurants-new-contact-actions">
             <ActionLink
               className="restaurants-new-action"
@@ -235,7 +235,7 @@ export function RestaurantsPageNew({
               {content.contact.contactLabel}
             </ActionLink>
             <a href={content.contact.href}>
-              <span>{content.contact.expertLabel}</span>
+              <span>{content.redesign.callLabel}</span>
               <strong>{content.contact.phone}</strong>
             </a>
           </div>

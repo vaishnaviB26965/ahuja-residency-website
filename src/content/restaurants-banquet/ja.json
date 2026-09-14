@@ -32,7 +32,14 @@
         "alt": "AIRの会議用に設えられたボードルーム",
         "image": "/images/redesign-editorial/air-boardroom.webp"
       }
-    ]
+    ],
+    "eventTitles": [
+      "会議・セミナー",
+      "企業ミーティング",
+      "結婚式・お祝い",
+      "交流イベント"
+    ],
+    "contactDescription": "日付、人数、都市をお知らせください。ご希望に合った会場をご案内します。"
   },
   "story": {
     "overline": "私たちのストーリー",

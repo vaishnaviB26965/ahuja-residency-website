@@ -14,8 +14,9 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
     <>
       <section className="about-new-team" id="our_team">
         <header>
+          <h2>{content.redesign.teamTitle}</h2>
           <p>{content.redesign.teamIntroduction}</p>
-          <h2>{content.directors.title}</h2>
+          <h2>{content.redesign.boardTitle}</h2>
         </header>
         <div className="about-new-board-grid">
           {directors.map((director) => (
@@ -56,7 +57,8 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
         aria-labelledby="about-new-leadership-title"
         className="about-new-leadership"
       >
-        <h2 id="about-new-leadership-title">{content.team.title}</h2>
+        <h2 id="about-new-leadership-title">{content.redesign.leadershipTitle}</h2>
+        <p>{content.redesign.leadershipDescription}</p>
         <div className="about-new-leadership-grid">
           {content.team.items.map((member) => (
             <article key={member.name}>

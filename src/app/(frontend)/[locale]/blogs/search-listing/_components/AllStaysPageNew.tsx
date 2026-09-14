@@ -189,9 +189,9 @@ export function AllStaysPageNew({
           </div>
         ) : (
           <div className="all-stays-empty">
-            <h2>{content.noResults.title}</h2>
+            <h2>{redesign.emptyTitle}</h2>
             <p>{content.noResults.description}</p>
-            <Link href={getFilterHref({})}>{content.noResults.viewAll}</Link>
+            <Link href={getFilterHref({})}>{redesign.clearFilters}</Link>
           </div>
         )}
       </section>

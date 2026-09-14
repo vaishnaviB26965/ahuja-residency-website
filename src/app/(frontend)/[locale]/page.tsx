@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { getHomeContent } from "@/content/home";
 import { getHomeRedesignContent } from "@/content/home-redesign";
 import { getPropertyListingsContent } from "@/content/property-listings";
+import { getPropertySearchContent } from "@/content/property-search";
 import { resolveDesignReview } from "@/design-review";
 import { ContactCta } from "./_components/ContactCta";
 import { StructuredData } from "./_components/StructuredData";
@@ -107,7 +108,10 @@ export default async function Home({ params, searchParams }: HomeProps) {
               overline={redesignContent.hero.overline}
             />
             <HomeSearch
-              content={content.introduction.search}
+              content={{
+                ...content.introduction.search,
+                ...getPropertySearchContent(locale).redesign.search,
+              }}
               design={newDesign}
               locale={locale}
               locationLabels={listingsContent.cities}

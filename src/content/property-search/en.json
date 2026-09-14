@@ -21,7 +21,9 @@
     "resultCountSuffix": " properties",
     "hotelLabel": "Hotel",
     "serviceApartmentLabel": "Service apartment",
-    "viewProperty": "View Property"
+    "viewProperty": "View Property",
+    "emptyTitle": "Nothing matches those filters.",
+    "clearFilters": "Clear the filters"
   },
   "noResults": {
     "title": "No matching properties",

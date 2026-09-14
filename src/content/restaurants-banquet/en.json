@@ -32,7 +32,14 @@
         "alt": "A boardroom set for a meeting at AIR",
         "image": "/images/redesign-editorial/air-boardroom.webp"
       }
-    ]
+    ],
+    "eventTitles": [
+      "Conferences and seminars",
+      "Corporate meetings",
+      "Weddings and celebrations",
+      "Social gatherings"
+    ],
+    "contactDescription": "Tell us the date, the headcount and the city and we will come back with options."
   },
   "story": {
     "overline": "Our Story",

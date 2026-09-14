@@ -137,6 +137,12 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   field, dependency, route, price, claim, fallback record, booking behavior, filter,
   form, or unsupported action was added. Evidence and the exact boundary live in
   [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
+- [x] Align supported new-design static copy with the supplied HTML after the
+  September 14 correction. Restore the exact homepage eight-city sentence, dining
+  and event copy, Story/Team labels, sister-company descriptions, property headings,
+  navigation/footer labels and empty-state wording. Preserve current-mode copy and
+  keep product/data exceptions in the approval items below. The comparison inventory
+  is in [the static-copy audit](research/redesign-static-copy-audit-2026-09-14.md).
 - [ ] Consolidate every temporary design-review flag before launch. While review is
   active, the plain URL remains the current guest experience and explicit
   `?design=current` and `?design=new` URLs may compare approved page-level

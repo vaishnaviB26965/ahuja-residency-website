@@ -113,7 +113,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           />
           <address>
             <a href="https://maps.app.goo.gl/LyqiFD5FSsQrunjw5">
-              {footer("address")}
+              {footer("redesign.address")}
             </a>
           </address>
           <a className="site-footer-new-phone" href="tel:+918899770770">
@@ -133,7 +133,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         />
         <NewFooterLinks
           links={[
-            [navigation("about"), redesignLink("/about-us/")],
+            [footer("redesign.story"), redesignLink("/about-us/")],
             [navigation("partner"), redesignLink("/partner-with-us/")],
             [navigation("careers"), redesignLink("/careers/")],
           ]}
@@ -141,7 +141,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         />
         <NewFooterLinks
           links={[
-            [navigation("contact"), redesignLink("/contact-us/")],
+            [footer("redesign.contact"), redesignLink("/contact-us/")],
             [navigation("faqs"), redesignLink("/faqs/")],
             [
               navigation("whistleblower"),
@@ -152,7 +152,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         />
       </div>
       <div className="site-footer-new-bottom">
-        <span>{footer("copyright")}</span>
+        <span>{footer("redesign.copyright")}</span>
         <Suspense fallback={null}>
           <LanguageSwitcher overlay />
         </Suspense>
