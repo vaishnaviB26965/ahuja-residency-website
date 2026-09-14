@@ -2,7 +2,6 @@ import type { AboutContent } from "@/content/about";
 import type { ContactContent } from "@/content/contact";
 import type { HomeContent } from "@/content/home";
 import { addDesignReviewToHref } from "@/design-review";
-import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { AboutStoryNew } from "./AboutStoryNew";
 import { AboutTeamNew } from "./AboutTeamNew";
@@ -12,21 +11,30 @@ export function AboutPageNew({
   content,
   contactDetails,
   hospitalityServices,
-  locale,
 }: {
   content: AboutContent;
   contactDetails: ContactContent["hero"];
   hospitalityServices: HomeContent["hospitalityServices"];
-  locale: Locale;
 }) {
   return (
     <main className="about-design-new" id="main-content">
-      <AboutStoryNew
-        content={content}
-        hospitalityServices={hospitalityServices}
-        locale={locale}
-      />
+      <AboutStoryNew content={content} />
       <AboutTeamNew content={content} />
+      <section className="about-new-services" aria-labelledby="about-new-services-title">
+        <h2 id="about-new-services-title">{content.redesign.sisterTitle}</h2>
+        <p>{content.redesign.sisterDescription}</p>
+        <div className="about-new-services-grid">
+          {[0, 2, 1].map((index) => hospitalityServices.items[index]).map((service) => (
+            <article key={service.title}>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              {service.href !== "http://ahujarentals.com/" ? (
+                <a href={service.href}>{hospitalityServices.viewMore}: {service.title}</a>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      </section>
       <section
         aria-labelledby="about-new-contact-title"
         className="about-new-contact"

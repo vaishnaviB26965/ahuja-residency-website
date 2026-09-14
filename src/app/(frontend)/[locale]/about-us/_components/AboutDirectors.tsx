@@ -56,7 +56,7 @@ export function AboutDirectors({
   );
 }
 
-function DirectorDialog({
+export function DirectorDialog({
   closeLabel,
   director,
 }: {

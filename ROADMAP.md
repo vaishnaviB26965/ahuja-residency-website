@@ -54,6 +54,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 **Do**
 
+- [x] Restore About's supplied story and director biographies, separate Sister
+  Companies below the team with a dashed rule, and reuse accessible native profile
+  dialogs. Remove superseded new-mode sections/CSS; retain the clean-URL content.
 - [x] September 13 meeting follow-up: remove Destinations from the new V1 navigation
   and limit Explore Properties to the six supplied-design properties, retaining
   published CMS media and links. View All Stays reports the published record count.

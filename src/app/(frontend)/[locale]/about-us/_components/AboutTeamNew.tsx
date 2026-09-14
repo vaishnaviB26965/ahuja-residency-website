@@ -1,15 +1,24 @@
 import Image from "next/image";
+import { DirectorDialog } from "./AboutDirectors";
+import { DirectorDialogTrigger } from "./DirectorDialogTrigger";
 import type { AboutContent } from "@/content/about";
 
 export function AboutTeamNew({ content }: { content: AboutContent }) {
+  const directors = content.directors.items.map((director) => ({
+    ...director,
+    biographyBeforeList: [content.redesign.directorBiographies[director.id as keyof typeof content.redesign.directorBiographies]],
+    biographyList: [],
+    biographyAfterList: [],
+  }));
   return (
     <>
       <section className="about-new-team" id="our_team">
         <header>
+          <p>{content.redesign.teamIntroduction}</p>
           <h2>{content.directors.title}</h2>
         </header>
         <div className="about-new-board-grid">
-          {content.directors.items.map((director) => (
+          {directors.map((director) => (
             <article key={director.id}>
               <div className="about-new-board-image">
                 <Image
@@ -22,24 +31,7 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
               <div className="about-new-board-copy">
                 <p className="about-new-role">{director.role}</p>
                 <h3>{director.name}</h3>
-                <details>
-                  <summary>{content.directors.knowMore}</summary>
-                  <div className="about-new-biography">
-                    {director.biographyBeforeList.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                    {director.biographyList.length > 0 ? (
-                      <ul>
-                        {director.biographyList.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                    {director.biographyAfterList.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                  </div>
-                </details>
+                <DirectorDialogTrigger dialogId={`director-${director.id}`} label={content.directors.knowMore} name={director.name} />
                 {director.linkedin ? (
                   <a
                     aria-label={`${director.name}: ${content.directors.linkedinLabel}`}
@@ -55,6 +47,9 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
             </article>
           ))}
         </div>
+        {directors.map((director) => (
+          <DirectorDialog key={director.id} director={director} closeLabel={content.directors.closeProfile} />
+        ))}
       </section>
 
       <section

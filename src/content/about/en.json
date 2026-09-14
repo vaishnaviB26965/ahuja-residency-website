@@ -338,9 +338,29 @@
   "redesign": {
     "storyTitle": "Our story",
     "beginningLabel": "The beginning",
-    "todayLabel": "Still family-run",
+    "todayLabel": "2002 onward",
     "exploreAllStays": "Explore all stays",
-    "historyImageAlt": "An archival photograph of a child seated in a guest room"
+    "historyImageAlt": "Six-year-old Jaideep Ahuja in one of the first rooms at Ahuja Residency Golf Links in Delhi",
+    "beginning": [
+      "In 1982, Rashmi Ahuja opened a two-room bed-and-breakfast in South Delhi. She was 25, teaching primary school and raising two young children.",
+      "The business grew gradually, first around Delhi, with Rashmi remaining closely involved in the properties and the guests staying in them."
+    ],
+    "today": [
+      "In 2002, her son Jaideep Ahuja joined the business after working at Accenture. At the time, Ahuja had seven properties and 27 rooms. Over the years that followed, the company expanded beyond Delhi and into serviced apartments, corporate housing and longer-stay hospitality, responding to the needs of guests who were staying for weeks and months as well as nights.",
+      "Today, Ahuja Residences is still run by the Ahuja family. The scale has changed, but the approach remains grounded in careful growth, consistent standards and service that feels personal rather than anonymous.",
+      "For many returning and long-stay guests, that means a well-kept place to stay, familiar faces, and people who know how to make being away from home a little easier."
+    ],
+    "sisterTitle": "Sister companies",
+    "sisterDescription": "Three companies now sit alongside the hotels and serviced apartments, covering property management, furniture rental and stays for Japanese guests in India.",
+    "teamIntroduction": "The company has been owned and run by the Ahuja family since 1982. The board and the leadership team below run the hotels, the serviced apartments and the managed housing business day to day.",
+    "directorBiographies": {
+      "rashmi-ahuja": "Founder and Chairperson of Ahuja Residences. What began in 1982 as a modest bed-and-breakfast with two rooms has grown under her leadership into a hospitality brand with hotels and serviced apartments across India. Her focus on operational excellence has steered the company toward sustainable and profitable growth, with every expansion opportunity aligned to the brand’s core values.",
+      "jaideep-ahuja": "A B.Com (Hons) graduate of Shri Ram College of Commerce with an MSc in Management from the London School of Economics, and currently on the Owner President Management Program at Harvard Business School. After four years with Accenture he joined the family enterprise in 2002 and led its expansion into serviced apartments across Delhi, Gurugram, Ahmedabad, Mumbai and Chennai, the AR Suites apartment hotels, the AIR boutique hotels, Yuhi Hospitality for Japanese accommodation, and Lime Services. He serves on the CII Northern Region Council and previously chaired CII Delhi.",
+      "kanika-ahuja": "A graduate of Jesus and Mary College with a masters in HR and Management from the International Management Institute. She became a Director of Ahuja Residency in 2001 and takes care of the design of the properties. She recently co-launched the interior design studio Turn it Around, which has undertaken over 100 spaces since 2019.",
+      "arun-kumar-batra": "An alumnus of St. Stephen’s College and IMD Business School, Lausanne, and a Chartered Accountant with more than three decades of cross-industry leadership. He has worked at Nestlé, led Eternit Everest Ltd. as Managing Director and CEO, and was Regional Managing Director for South Asia at Group 4 Securicor. He now runs a boutique consultancy advising on restructuring, governance and C-suite hiring.",
+      "suresh-aggarwal": "A merit holder in the CA examination, Mr. Aggarwal worked for the Container Corporation of India before setting up his own accountancy firm. He advises on the group’s future growth plans.",
+      "rakesh-sharma": "Formerly with Tata Teleservices, where he served as Chief Ethics Counsellor and Chief Safety Officer reporting to the Chairman of the Board until 2023. He has led facility start-ups for Hughes Software, Oracle, Wipro BPO and Quatrro Global Services, and was a visiting faculty member at the Tata Management Training Centre, Pune."
+    }
   },
   "contact": {
     "overline": "Contact Us",

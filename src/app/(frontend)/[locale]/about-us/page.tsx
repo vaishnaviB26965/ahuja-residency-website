@@ -42,7 +42,6 @@ export default async function AboutUsPage({
         content={content}
         contactDetails={getContactContent(locale).hero}
         hospitalityServices={getHomeContent(locale).hospitalityServices}
-        locale={locale}
       />
     );
   }
