@@ -59,6 +59,7 @@ export default async function SearchPage({
     return (
       <AllStaysPageNew
         content={content}
+        invalidDates={Boolean(query["check-in"] || query["check-out"]) && !filters.dates}
         design={review.design}
         filters={filters}
         listingsContent={listingsContent}

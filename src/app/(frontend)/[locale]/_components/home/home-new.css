@@ -20,7 +20,7 @@
 }
 
 .home-design-new .home-search-form {
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)) auto;
   max-width: 82.5rem;
   gap: 0;
   padding: 0;

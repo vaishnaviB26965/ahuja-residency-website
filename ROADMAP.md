@@ -138,12 +138,13 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   mobile, tablet and desktop sizes, confirm the discarded query values can no longer
   change rendered output, and prove the site has returned to its intended caching and
   rendering behavior.
-- [x] Keep the verified location and stay-length homepage search in the new
-  composition and carry its active design mode to results. This is the shared entry
-  point for both bookable and enquiry-only properties. The additional destination,
-  check-in, check-out, guest-count, availability, and monthly-rate controls proposed
-  by `AR preliminary designs/home.dc.html` remain omitted because there is no single
-  approved function or data source behind them.
+- [x] Replace the new-design stay-length selector with check-in/check-out inputs.
+  Infer calendar nights server-side: under 30 nights uses the existing hotel search,
+  30+ nights the apartment search, retaining the existing Parklane 10+ night exclusion.
+  Preserve dates across search/category navigation; validate impossible/reversed
+  dates. These are browse filters, not live availability or a booking commitment.
+  Current-mode stay-length URLs and controls remain compatible. Date arithmetic,
+  native validation and a real homepage-to-results submission were checked.
 - [ ] Resolve every preliminary-design action that has no verified local function
   before implementing it. The current unresolved shell set is WhatsApp, Manage
   Booking, a universal Book a Stay action, the proposed mobile sticky booking bar,

@@ -31,6 +31,10 @@ function getFilterHref(
   if (filters.location) {
     parameters.set(propertySearchLocationParam, filters.location.toLowerCase());
   }
+  if (filters.dates) {
+    parameters.set("check-in", filters.dates.checkIn);
+    parameters.set("check-out", filters.dates.checkOut);
+  }
   if (filters.stayLength) {
     parameters.set(propertySearchStayLengthParam, filters.stayLength);
   }
@@ -63,6 +67,7 @@ function StayTypeLink({
 
 export function AllStaysPageNew({
   content,
+  invalidDates,
   design,
   filters,
   listingsContent,
@@ -71,6 +76,7 @@ export function AllStaysPageNew({
   searchContent,
 }: {
   content: PropertySearchContent;
+  invalidDates: boolean;
   design: SiteDesign;
   filters: PropertySearchFilters;
   listingsContent: PropertyListingsContent;
@@ -98,9 +104,12 @@ export function AllStaysPageNew({
           action={searchPathname}
           className="all-stays-search-form"
           content={{
+            ...searchContent,
             ...redesign.search,
             stayLengthLabels: searchContent.stayLengthLabels,
           }}
+          checkIn={filters.dates?.checkIn}
+          checkOut={filters.dates?.checkOut}
           design={design}
           locationLabels={listingsContent.cities}
           propertyType={filters.propertyType}
@@ -109,6 +118,8 @@ export function AllStaysPageNew({
           showLabels
         />
       </section>
+
+      {invalidDates ? <p role="alert" className="px-5 py-4">{searchContent.invalidDates}</p> : null}
 
       <nav
         aria-label={redesign.filterAriaLabel}

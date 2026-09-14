@@ -40,7 +40,11 @@
         "2-3-days": "2～3日",
         "4-5-days": "4～5日"
       },
-      "submit": "検索"
+      "submit": "検索",
+      "checkInLabel": "チェックイン",
+      "checkOutLabel": "チェックアウト",
+      "dateHint": "日付から滞在期間に合う施設を探せます。空室状況は各施設にご確認ください。",
+      "invalidDates": "有効なチェックイン日と、それより後のチェックアウト日を選んでください。"
     },
     "aboutImageAlt": "Ahuja Residencesのホテル外観",
     "title": "Ahuja Residencesへようこそ",

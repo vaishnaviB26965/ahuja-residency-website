@@ -19,8 +19,13 @@ import {
 import { ActionButton } from "./Action";
 
 import "./property-search-form.css";
+import { PropertySearchDates } from "./PropertySearchDates";
 
 type PropertySearchFormContent = {
+  checkInLabel: string;
+  checkOutLabel: string;
+  dateHint: string;
+  invalidDates: string;
   allLocations: string;
   allStayLengths: string;
   ariaLabel: string;
@@ -66,6 +71,8 @@ export function PropertySearchForm({
   design,
   locationLabels,
   propertyType,
+  checkIn,
+  checkOut,
   selectedLocation,
   selectedStayLength,
   showLabels,
@@ -76,6 +83,8 @@ export function PropertySearchForm({
   design?: SiteDesign;
   locationLabels: PropertyCityLabels;
   propertyType?: PropertySearchListing["propertyType"];
+  checkIn?: string;
+  checkOut?: string;
   selectedLocation?: string;
   selectedStayLength?: StayLength;
   showLabels: boolean;
@@ -118,25 +127,36 @@ export function PropertySearchForm({
           </option>
         ))}
       </SearchSelect>
-      <SearchSelect
-        defaultValue={selectedStayLength ?? ""}
-        label={content.stayLengthLabel}
-        name={propertySearchStayLengthParam}
-        showLabel={showLabels}
-      >
-        <option value="">{content.allStayLengths}</option>
-        {stayLengthOptions.map((value) => (
-          <option key={value} value={value}>
-            {content.stayLengthLabels[value]}
-          </option>
-        ))}
-      </SearchSelect>
+      {design === "new" ? (
+        <PropertySearchDates
+          key={`${checkIn ?? ""}:${checkOut ?? ""}`}
+          checkIn={checkIn}
+          checkOut={checkOut}
+          checkInLabel={content.checkInLabel}
+          checkOutLabel={content.checkOutLabel}
+        />
+      ) : (
+        <SearchSelect
+          defaultValue={selectedStayLength ?? ""}
+          label={content.stayLengthLabel}
+          name={propertySearchStayLengthParam}
+          showLabel={showLabels}
+        >
+          <option value="">{content.allStayLengths}</option>
+          {stayLengthOptions.map((value) => (
+            <option key={value} value={value}>
+              {content.stayLengthLabels[value]}
+            </option>
+          ))}
+        </SearchSelect>
+      )}
       <ActionButton
         className="property-search-submit h-[50px]"
         type="submit"
       >
         {content.submit}
       </ActionButton>
+      {design === "new" ? <p className="property-search-date-hint">{content.dateHint}</p> : null}
     </form>
   );
 }

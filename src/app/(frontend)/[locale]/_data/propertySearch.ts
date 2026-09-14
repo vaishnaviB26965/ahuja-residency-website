@@ -1,3 +1,4 @@
+import { resolveStayDates } from "@/property-stay-dates";
 import type { Locale } from "@/i18n/locales";
 import type { PropertyListing } from "@/content/property-listings";
 import {
@@ -58,6 +59,7 @@ export type PropertySearchFilters = {
   location?: string;
   propertyType?: PropertySearchListing["propertyType"];
   stayLength?: StayLength;
+  dates?: NonNullable<ReturnType<typeof resolveStayDates>>;
 };
 
 export function resolvePropertySearchFilters(
@@ -85,15 +87,20 @@ export function resolvePropertySearchFilters(
       ? requestedPropertyType
       : undefined;
 
+  const dates = parameters.design === "new"
+    ? resolveStayDates(parameters["check-in"], parameters["check-out"])
+    : undefined;
+
   return {
+    ...(dates ? { dates } : {}),
     ...(resolvedLocation ? { location: resolvedLocation } : {}),
     ...(resolvedPropertyType ? { propertyType: resolvedPropertyType } : {}),
-    ...(resolvedStayLength ? { stayLength: resolvedStayLength } : {}),
+    ...(!dates && resolvedStayLength ? { stayLength: resolvedStayLength } : {}),
   };
 }
 
 export async function getPropertySearchResults(
-  { location, propertyType, stayLength }: PropertySearchFilters,
+  { location, propertyType, stayLength, dates }: PropertySearchFilters,
   locale: Locale,
 ) {
   const [localizedHotels, localizedApartments] = await Promise.all([
@@ -125,7 +132,11 @@ export async function getPropertySearchResults(
             property.slug !== "ahuja-residency-parklane")
         : property.propertyType === "service-apartment");
 
-    return matchesLocation && matchesPropertyType && matchesStayLength;
+    const matchesDates = !dates || (dates.nights >= 30
+      ? property.propertyType === "service-apartment"
+      : property.propertyType === "hotel" &&
+        (dates.nights < 10 || property.slug !== "ahuja-residency-parklane"));
+    return matchesLocation && matchesPropertyType && matchesStayLength && matchesDates;
   });
 }
 
