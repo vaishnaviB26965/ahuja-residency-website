@@ -296,6 +296,15 @@ export const Properties: CollectionConfig = {
               relationTo: "media",
             },
             {
+              name: "redesignHomepageImage",
+              type: "upload",
+              label: "New design homepage image",
+              admin: {
+                description: "Homepage image for the opt-in design review. The current website keeps its existing image.",
+              },
+              relationTo: "media",
+            },
+            {
               name: "heroImages",
               type: "upload",
               hasMany: true,

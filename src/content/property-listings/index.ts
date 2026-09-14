@@ -14,6 +14,7 @@ export type PropertyListing<City extends string = string> = {
   accessibleName?: string;
   city: City;
   homepageImage?: string;
+  redesignHomepageImage?: string;
   image: string;
   slug: string;
   summary?: string;

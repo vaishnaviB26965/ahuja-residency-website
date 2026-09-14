@@ -292,7 +292,13 @@
   outline-offset: 4px;
 }
 
-@media (max-width: 59.999rem) {
+@media (max-width: 68.75rem) {
+  .events-new-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 53.75rem) {
   .events-new-introduction,
   .events-new-contact {
     grid-template-columns: 1fr;
@@ -303,9 +309,6 @@
     grid-template-columns: 1fr;
   }
 
-  .events-new-gallery-image {
-    min-height: clamp(13.75rem, 62vw, 24rem);
-  }
 
   .events-new-type-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

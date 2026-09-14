@@ -7,7 +7,7 @@ import type { MouseEvent } from "react";
 
 import { addDesignReviewToHref } from "@/design-review";
 import type { NavigationMessageKey } from "@/i18n/messages";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
@@ -57,6 +57,7 @@ export function SiteHeaderNew({
   showLanguageSwitcher?: boolean;
 }) {
   const t = useTranslations("navigation");
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -93,7 +94,10 @@ export function SiteHeaderNew({
   const closeMenu = () => dialogRef.current?.close();
 
   return (
-    <header className="site-header-new relative z-50">
+    <header
+      className="site-header-new relative z-50"
+      data-tone={pathname === "/" ? "over" : undefined}
+    >
       <a className="site-header-new-skip" href="#main-content">
         {t("skip")}
       </a>

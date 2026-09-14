@@ -202,6 +202,7 @@
 .about-new-leadership-image img {
   object-fit: cover;
   object-position: top center;
+  filter: saturate(0.92);
 }
 
 .about-new-board-copy {
@@ -337,7 +338,7 @@
   outline-offset: 0.25rem;
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 68.75rem) {
   .about-new-board-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -379,22 +380,10 @@
   }
 
   .about-new-history-image {
-    width: 100%;
-    min-height: 17.5rem;
     margin-bottom: 1.5rem;
   }
 
-  .about-new-board-grid {
-    grid-template-columns: 1fr;
-  }
 
-  .about-new-leadership-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .about-new-leadership-image {
-    min-height: 13.5rem;
-  }
 
 }
 
@@ -411,12 +400,14 @@
 
 .about-new-history-frame {
   position: relative;
-  height: clamp(17.5rem, 34vw, 30rem);
+  height: clamp(17.5rem, 32vw, 27.5rem);
 }
 
 .about-new-history-image figcaption {
-  padding-top: .5rem;
-  font-size: .8125rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--about-rule);
+  font-size: 0.8125rem;
+  line-height: 1.65;
   color: var(--about-muted);
 }
 
@@ -440,4 +431,14 @@
 .about-new-services h2 {
   font-size: clamp(1.625rem, 3vw, 2.375rem);
   font-weight: 300;
+}
+
+@media (max-width: 48.75rem) {
+  .about-new-board-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-new-leadership-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

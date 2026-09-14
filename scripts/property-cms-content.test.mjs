@@ -3789,6 +3789,7 @@ test("maps a published CMS listing into the public card contract", () => {
   const listing = mapCmsPropertyListing(
     property({
       homepageImage: media(5, "/api/media/file/home.webp", "Homepage"),
+      redesignHomepageImage: media(6, "/api/media/file/new-home.webp", "New homepage"),
       listingAccessibleName: "Accessible pilot",
       listingImage: media(4, "/api/media/file/listing.webp", "Listing"),
       listingTitle: "Listing title",
@@ -3799,6 +3800,7 @@ test("maps a published CMS listing into the public card contract", () => {
     accessibleName: "Accessible pilot",
     city: "Delhi",
     homepageImage: "/api/media/file/home.webp",
+    redesignHomepageImage: "/api/media/file/new-home.webp",
     image: "/api/media/file/listing.webp",
     slug: "pilot-property",
     sortOrder: 1,

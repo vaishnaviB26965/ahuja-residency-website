@@ -168,13 +168,15 @@
         "title": "Discover dining",
         "description": "Explore Japanese dining, all-day cafés and restaurants across Ahuja Residences.",
         "href": "/food-beverages/",
-        "linkLabel": "View restaurants"
+        "linkLabel": "View restaurants",
+        "imageAlt": "The all-day dining restaurant"
       },
       {
         "title": "Plan an event",
         "description": "Find meeting rooms, team-event spaces and venues for social celebrations.",
         "href": "/meetings/",
-        "linkLabel": "Explore meetings and events"
+        "linkLabel": "Explore meetings and events",
+        "imageAlt": "A meeting room set for a board meeting at AIR"
       }
     ]
   },

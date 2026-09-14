@@ -56,7 +56,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 - Review evidence for the completed meeting-feedback slices is recorded in
   [September 14 implementation review](research/redesign-feedback-2026-09-14.md).
-  Photo-by-photo approval of the six selected properties' CMS imagery remains open.
+  The image follow-up now selects the six exact supplied photographs in the local
+  CMS and restores their image sizing and homepage overlay header. Shared-CMS
+  migration/publication and final photo-rights approval remain open.
 - [x] Show full CMS publication dates on Blog/News cards and allow metadata wrapping.
   Keep unreliable tag/topic filters deferred; mobile cards retain UTC date formatting.
 - [x] Restore Dining's Café Breeze location heading and supplied editorial copy;
@@ -170,8 +172,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 - [ ] Complete the homepage content-readiness review before approval. Populate an
   approved review dataset with published Properties and Venues so their real
   new-design states can be checked. This includes AIR and Mayfield homepage images,
-  `air-cafe-breeze`, and `air-aura-meeting-room`. The complete isolated review
-  checkpoint now verifies those relationships. The Hotel and Serviced Apartment
+  while the two homepage dining/event tiles now use the exact supplied fixed artwork.
+  The complete isolated review checkpoint verifies the property relationships. The Hotel and Serviced Apartment
   category tiles use the exact supplied design artwork as fixed, optimized local
   assets rather than assigning those generic photographs to Property records. Before
   approval, confirm the same records and media rights in the owner-approved deployment
@@ -185,6 +187,11 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   already owns the complete published Hotel and Service Apartment ordering. The
   carousel selects the six supplied-design properties from that source and keeps each verified link; it does not copy the
   preliminary HTML's unverified sector, description, price, or rating placeholders.
+  Apply `20260914_193001_redesign_homepage_image` before deploying this slice and
+  publish the six approved `New design homepage image` selections through the
+  authenticated Production CMS; they are currently selected only in local review.
+  When consolidating the approved design, move these selections into `homepageImage`
+  and remove the temporary review field and superseded variant.
   Exit with no placeholder records, prices, ratings, unsupported actions, or
   migration-only image fallbacks.
 - [ ] Approve the All Stays redesign after product/design resolves its unsupported

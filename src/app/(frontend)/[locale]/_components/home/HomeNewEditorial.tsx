@@ -52,13 +52,15 @@ export function HomeNewEditorial({
           {content.story.press.map((item) => (
             <figure key={item.name}>
               <div className="home-new-press-logo">
-                <Image
-                  alt={item.name}
-                  className="object-contain"
-                  fill
-                  sizes="190px"
-                  src={item.image}
-                />
+                <span>
+                  <Image
+                    alt={item.name}
+                    className="object-contain"
+                    fill
+                    sizes="190px"
+                    src={item.image}
+                  />
+                </span>
               </div>
               <blockquote>“{item.quote}”</blockquote>
             </figure>

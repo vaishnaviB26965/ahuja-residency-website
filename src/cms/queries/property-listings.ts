@@ -37,6 +37,7 @@ async function queryPropertyListingsFromPayload(
     select: {
       city: true,
       homepageImage: true,
+      redesignHomepageImage: true,
       listingAccessibleName: true,
       listingImage: true,
       listingTitle: true,

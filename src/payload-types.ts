@@ -388,6 +388,10 @@ export interface Property {
    * Optional image used when this property appears on the homepage.
    */
   homepageImage?: (number | null) | Media;
+  /**
+   * Homepage image for the opt-in design review. The current website keeps its existing image.
+   */
+  redesignHomepageImage?: (number | null) | Media;
   heroImages: (number | Media)[];
   /**
    * Optional per-slide crop positions. When used, add one row for every hero image in the same order.
@@ -1111,6 +1115,7 @@ export interface PropertiesSelect<T extends boolean = true> {
       };
   listingImage?: T;
   homepageImage?: T;
+  redesignHomepageImage?: T;
   heroImages?: T;
   heroImageFocalPoints?:
     | T

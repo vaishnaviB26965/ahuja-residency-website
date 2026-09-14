@@ -146,7 +146,7 @@ export function HomeNewTrust({
           const image = media.journeys[index];
 
           if (!image) {
-            throw new Error(`Missing CMS media for journey ${item.title}`);
+            throw new Error(`Missing image for journey ${item.title}`);
           }
 
           return (
@@ -155,11 +155,11 @@ export function HomeNewTrust({
               key={item.href}
             >
               <Image
-                alt={image.alt}
+                alt={item.imageAlt}
                 className="object-cover transition-transform duration-500 hover:scale-[1.03]"
                 fill
                 sizes="(min-width: 64rem) 46vw, calc(100vw - 40px)"
-                src={image.url}
+                src={image}
               />
               <span aria-hidden="true" className="home-new-journey-overlay" />
               <span className="home-new-journey-copy">

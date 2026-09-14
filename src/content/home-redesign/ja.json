@@ -168,13 +168,15 @@
         "title": "ダイニングを楽しむ",
         "description": "日本料理、オールデイカフェ、Ahuja Residences各地のレストランをご紹介します。",
         "href": "/food-beverages/",
-        "linkLabel": "レストランを見る"
+        "linkLabel": "レストランを見る",
+        "imageAlt": "オールデイダイニングのレストラン"
       },
       {
         "title": "イベントを計画する",
         "description": "会議室、チームイベントのスペース、交流会に適した会場をご紹介します。",
         "href": "/meetings/",
-        "linkLabel": "ミーティングとイベントを見る"
+        "linkLabel": "ミーティングとイベントを見る",
+        "imageAlt": "AIRの会議室に設えられたボードミーティングのテーブル"
       }
     ]
   },

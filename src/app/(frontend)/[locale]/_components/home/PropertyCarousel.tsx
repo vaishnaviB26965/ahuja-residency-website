@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
+import type { SiteDesign } from "@/design-review";
 import { ActionLabel } from "../Action";
 
 export type PropertyCard = {
@@ -14,6 +15,7 @@ export type PropertyCard = {
 };
 
 type PropertyCarouselProps = {
+  design?: SiteDesign;
   autoplay?: boolean;
   cards: readonly PropertyCard[];
   description?: string;
@@ -38,6 +40,7 @@ export function PropertyCarousel({
   autoplay = true,
   cards,
   description,
+  design = "current",
   id,
   nextLabel,
   overline,
@@ -59,22 +62,29 @@ export function PropertyCarousel({
   const autoplayEnabled = autoplay && !userPaused && !reduceMotion;
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia("(min-width: 64rem)");
+    const desktopQuery = window.matchMedia(
+      design === "new" ? "(min-width: 1101px)" : "(min-width: 64rem)",
+    );
+    const tabletQuery = window.matchMedia("(min-width: 861px)");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updatePreferences = () => {
-      setCardsPerView(desktopQuery.matches ? 3 : 1);
+      setCardsPerView(
+        desktopQuery.matches ? 3 : design === "new" && tabletQuery.matches ? 2 : 1,
+      );
       setReduceMotion(motionQuery.matches);
     };
 
     updatePreferences();
     desktopQuery.addEventListener("change", updatePreferences);
+    tabletQuery.addEventListener("change", updatePreferences);
     motionQuery.addEventListener("change", updatePreferences);
 
     return () => {
       desktopQuery.removeEventListener("change", updatePreferences);
+      tabletQuery.removeEventListener("change", updatePreferences);
       motionQuery.removeEventListener("change", updatePreferences);
     };
-  }, []);
+  }, [design]);
 
   useEffect(() => {
     if (interactionPaused || !autoplayEnabled) {
@@ -152,7 +162,7 @@ export function PropertyCarousel({
       onMouseEnter={() => setInteractionPaused(true)}
       onMouseLeave={() => setInteractionPaused(false)}
     >
-      <div className="content-scroll-reveal mx-auto max-w-[1320px]">
+      <div className="home-property-carousel-inner content-scroll-reveal mx-auto max-w-[1320px]">
         <div className="home-property-carousel-heading mx-auto max-w-[770px] text-center">
           <div>
             {overline ? (
@@ -198,7 +208,7 @@ export function PropertyCarousel({
                   className="group block"
                   href={card.href}
                 >
-                  <div className="relative aspect-[1.42/1] overflow-hidden">
+                  <div className="home-property-card-image relative aspect-[1.42/1] overflow-hidden">
                     <Image
                       alt={card.title}
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"

@@ -34,8 +34,9 @@ No changes in this slice were pushed or deployed.
 Each slice was reviewed for scope, CSS cascade, existing callers, correctness,
 security, accessibility and data-loss risk. The separate Ponytail complexity pass
 removed superseded sections/styles and reused the native dialog, existing CMS
-queries, date inputs and shared table. No dependency, backend booking engine,
-guest-data handler or additional CMS schema was introduced.
+queries, date inputs and shared table. Those initial slices introduced no dependency,
+backend booking engine, guest-data handler or additional CMS schema. The image
+follow-up below adds one optional review image relationship to existing Properties.
 
 - Lint and TypeScript pass on the final code.
 - Production build completed using the verified local loopback database, including
@@ -87,11 +88,65 @@ third-party extension warnings, so this run does not establish a clean console
 in an extension-free browser. No booking, enquiry, phone or email transmission was
 performed. No application change was needed from this extended pass.
 
+## Image fidelity follow-up
+
+The interaction pass above did not establish image fidelity. A second comparison
+found and corrected the following differences against the supplied source HTML:
+
+- Restore the homepage header over the hero photo, with its white logo/navigation;
+  use the 50%/55% hero focal position, intended copy width and inset search overlap.
+- Use each publication logo's own 190×30, 150×54, 190×30 and 175×44 fitting box,
+  centered in the shared 56px row, with multiply blending. Remove the old content
+  width cap from the stay-type, journey and property images.
+- Use the supplied 200–280px property-card image heights and 3/2/1 responsive card
+  counts, rather than the current variant's aspect ratio and 3/1 breakpoint.
+- Restore the exact fixed homepage dining/event artwork and its lighter gradient;
+  remove the obsolete venue query used for these two unique editorial tiles.
+- Correct About history height/margins, portrait saturation and grid breakpoints,
+  Events gallery heights/breakpoints and All Stays fixed 210px image height.
+  Dining's 280–400px feature photos and Blog's 3:2 images already matched their
+  supplied sizing rules.
+
+A single optional versioned Property upload, `redesignHomepageImage`, keeps the
+review selection CMS-owned while preserving `listingImage` and `homepageImage` for
+current URLs. Six local Media records use the supplied files below; existing image
+relationships were checked before/after and remain unchanged. No shared data was
+written. Final shared rollout is tracked in ROADMAP.md and follows DEPLOYMENT.md.
+
+| Property | Supplied homepage image |
+| --- | --- |
+| HAYs AIR | `https://ahujaresidences.com/wp-content/uploads/2025/11/hays-new-image-15-scaled.jpg` |
+| SAGE | `uploads/pasted-1786654997970-0.png` |
+| AIR | `uploads/pasted-1786655094748-0.png` |
+| Jewels Royale | `uploads/pasted-1786655118137-0.png` |
+| KLJ Square | `uploads/pasted-1786655152265-0.png` |
+| Sohna Road | `uploads/pasted-1786655292071-0.png` |
+
+The live browser showed all six replacements loading, including AIR's guest room
+and KLJ's twin room. The HAYs source URL depicts a rooftop pool, despite its supplied
+HTML alt text calling it a suite. The existing hero photo matches the supplied
+facade artwork; its framing, rather than its subject, needed correction.
+
+Verification: homepage at 320, 390, 900 and 1440px; About, Events, Dining, Stays and
+Blog at 390, 900 and 1440px; no horizontal page overflow in those checks. Measured
+image heights and logo fitting boxes match the source rules. The mobile overlay
+menu still opens/closes, the carousel changes pages, and current-mode markup uses
+its original header/search and previous property images. The schema migration was
+first applied to an isolated database restore, then local review. Transactional
+rollback rehearsal succeeds with no selections and refuses to discard populated
+selections/versions. The mapper has regression coverage for separate current/new
+images and mixed local/shared media URLs. Lint, TypeScript, all 176 tests and the
+locale/route audits pass. A real local CMS upload automatically received a local
+storage prefix and its temporary test record/file was deleted afterward. Hosted
+upload/replacement guards were reviewed separately and remain intact. The final
+production build passed, generating 325 pages. A final 390px About check confirms
+the history image is 350px wide with 20px margins; the browser viewport was reset.
+
 ## Remaining boundaries
 
 Tracked in ROADMAP.md: unidentified replacement Discover Dining image, final
-Contact Us/Stays modal design, photo-by-photo approval of the six CMS property
-images, final fact/translation and asset-rights approval, plus unsupported booking
+Contact Us/Stays modal design, shared publication of the six CMS property
+image selections, final fact/translation and asset-rights approval, plus unsupported booking
 and enquiry contracts. Contact Us retains its existing directory and supported
 handoffs. No new Contact design, missing copy, rates, availability, response-time
 promise or backend submission flow has been invented.

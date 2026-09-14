@@ -21,6 +21,7 @@ type ListingProperty = Pick<
   Property,
   | "city"
   | "homepageImage"
+  | "redesignHomepageImage"
   | "listingAccessibleName"
   | "listingImage"
   | "listingTitle"
@@ -44,6 +45,14 @@ export function mapCmsPropertyListing(
           homepageImage: mapCmsMedia(
             document.homepageImage,
             "Homepage image",
+          ).url,
+        }
+      : {}),
+    ...(document.redesignHomepageImage
+      ? {
+          redesignHomepageImage: mapCmsMedia(
+            document.redesignHomepageImage,
+            "New design homepage image",
           ).url,
         }
       : {}),

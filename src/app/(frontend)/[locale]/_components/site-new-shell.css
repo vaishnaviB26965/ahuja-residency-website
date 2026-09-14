@@ -3,6 +3,42 @@
   color: #12253c;
 }
 
+.site-header-new[data-tone="over"] {
+  position: absolute;
+  inset: 0 0 auto;
+  background: transparent;
+}
+
+.site-header-new[data-tone="over"] .site-header-new-utility {
+  background: rgb(8 17 30 / 34%);
+  border-bottom: 1px solid rgb(255 255 255 / 16%);
+}
+
+.site-header-new[data-tone="over"] .site-header-new-bar {
+  border-bottom: 0;
+}
+
+.site-header-new[data-tone="over"] .site-header-new-logo img {
+  filter: brightness(0) invert(1);
+}
+
+.site-header-new[data-tone="over"] .site-header-new-desktop-nav > ul > li > a {
+  color: white;
+}
+
+.site-header-new[data-tone="over"] .site-header-new-cta {
+  background: #f5f4f1;
+  color: #123a66;
+}
+
+.site-header-new[data-tone="over"] .site-header-new-mobile-actions > button {
+  border-color: rgb(255 255 255 / 60%);
+}
+
+.site-header-new[data-tone="over"] .site-header-new-mobile-actions > button span {
+  background: white;
+}
+
 .site-header-new-skip {
   position: absolute;
   top: 0.75rem;

@@ -108,8 +108,8 @@ export async function HomeProperties({
       const listing = allProperties.find((property) => property.slug === slug);
       return listing ? [listing] : [];
     });
-    const allPropertyCards = featuredProperties.map((listing) =>
-      createPropertyCard(
+    const allPropertyCards = featuredProperties.map((listing) => ({
+      ...createPropertyCard(
         listing,
         addDesignReviewToHref(listing.href, "new"),
         locationLabels,
@@ -117,11 +117,14 @@ export async function HomeProperties({
           ? redesign.hotelLabel
           : redesign.apartmentLabel,
       ),
-    );
+      image:
+        listing.redesignHomepageImage ?? listing.homepageImage ?? listing.image,
+    }));
 
     return (
       <PropertyCarousel
         autoplay={false}
+        design="new"
         cards={allPropertyCards}
         id="explore-properties-title"
         nextLabel={redesign.next}

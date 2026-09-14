@@ -18,7 +18,7 @@
 
 .property-listing-card-new-image {
   position: relative;
-  min-height: 13.125rem;
+  height: 13.125rem;
   overflow: hidden;
   background: #e9e8e4;
 }
@@ -87,15 +87,10 @@
   color: #9c5b3f;
 }
 
-@media (max-width: 47.999rem) {
+@media (max-width: 53.75rem) {
   .property-listing-card-new-link {
     grid-template-columns: 1fr;
     gap: 1.125rem;
-  }
-
-  .property-listing-card-new-image {
-    min-height: 0;
-    aspect-ratio: 3 / 2;
   }
 
   .property-listing-card-new-heading {

@@ -26,13 +26,13 @@ export function AboutStoryNew({
 
       <figure className="about-new-history-image">
         <div className="about-new-history-frame">
-        <Image
-          alt={content.redesign.historyImageAlt}
-          fill
-          priority
-          sizes="(min-width: 64rem) 67vw, 100vw"
-          src="/images/about-new/ahuja-history.webp"
-        />
+          <Image
+            alt={content.redesign.historyImageAlt}
+            fill
+            priority
+            sizes="calc(100vw - 40px)"
+            src="/images/about-new/ahuja-history.webp"
+          />
         </div>
         <figcaption>{content.redesign.historyImageAlt}</figcaption>
       </figure>

@@ -48,6 +48,7 @@ const technicalAttributes = new Set([
   "className",
   "d",
   "direction",
+  "design",
   "fill",
   "heightClassName",
   "href",

@@ -117,7 +117,7 @@ export function HomeHero({
       <div
         className={
           usesNewLayout
-            ? "relative z-10 mx-auto w-full max-w-[1440px] px-[clamp(1.25rem,4vw,3.5rem)] pb-[120px] text-left text-white sm:pb-[135px] nav:pb-[150px]"
+            ? "home-hero-new-copy relative z-10 w-full text-left text-white"
             : "relative z-10 w-[calc(100%-0.5rem)] max-w-[1175px] text-white"
         }
         key={activeSlide}
