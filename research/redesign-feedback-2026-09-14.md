@@ -52,6 +52,41 @@ guest-data handler or additional CMS schema was introduced.
 - Blog cards visibly show complete dates. Header/footer/press logos already use
   contain sizing; inspected local press artwork needs no additional clipping rule.
 
+## Extended browser journey check
+
+The follow-up desktop/mobile pass visited 96 distinct URLs (including query
+variants and the Careers redirect), covering all 41 published property detail
+destinations. No not-found page or missing inspected section target was found.
+This is route coverage plus the interaction checks below, not a claim that every
+possible state or external service has been tested.
+
+- At 390px, clicked Hotels, Serviced Apartments, Managed Housing, Dining & Events,
+  Food & Beverages, Meetings & Conferences, Banquets, Blogs and Help in the mobile
+  drawer and confirmed each destination retained `design=new`. Escape closes the
+  drawer and returns focus to its opener. An isolated cross-page Our Team check
+  lands at the team section. A rapid navigation sequence briefly produced a
+  duplicated fragment; it did not reproduce in the isolated check.
+- Home carousel advances, returns and wraps through the six selected properties;
+  all six home FAQ disclosures were clicked open/closed.
+- All six director profiles open and close with Escape on mobile. Every gallery
+  thumbnail (48 hotel/suite and 11 apartment images) opens and closes. Gallery
+  previous/next wraps from the first image to the last and back.
+- AIR property gallery opens, advances, returns and closes. Room Type navigation
+  scrolls to its section; all six displayed property section targets exist.
+  Enquiry toggling exposes the existing disabled preview form and telephone option.
+- Mobile Find a stay and location selection return the two local Pune records;
+  apartment filtering preserves Pune and displays the supported empty state.
+  Blog pagination and article clicks work. Japanese switching retains the article
+  route and new-design flag with no horizontal overflow at 390px.
+- Current-mode search still submits the original length-of-stay parameter and
+  renders the original results/header. Temporary viewport overrides were reset.
+
+Initial navigation snapshots can expose the current-header Suspense fallback;
+settled new-mode header/footer links preserve the flag. Browser logs included
+third-party extension warnings, so this run does not establish a clean console
+in an extension-free browser. No booking, enquiry, phone or email transmission was
+performed. No application change was needed from this extended pass.
+
 ## Remaining boundaries
 
 Tracked in ROADMAP.md: unidentified replacement Discover Dining image, final
