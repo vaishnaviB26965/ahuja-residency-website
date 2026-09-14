@@ -54,6 +54,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 **Do**
 
+- [x] Show full CMS publication dates on Blog/News cards and allow metadata wrapping.
+  Keep unreliable tag/topic filters deferred; mobile cards retain UTC date formatting.
 - [x] Restore Dining's Café Breeze location heading and supplied editorial copy;
   restore the shorter Events composition around the combined ten-venue capacity
   table. Fixed page artwork is optimized from the supplied HTML's selected photos;
