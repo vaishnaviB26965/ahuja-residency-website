@@ -24,8 +24,7 @@
 }
 
 .restaurants-new-hero-image,
-.restaurants-new-feature-image img,
-.restaurants-new-more-image img {
+.restaurants-new-feature-image img{
   object-fit: cover;
 }
 
@@ -74,7 +73,6 @@
 
 .restaurants-new-feature,
 .restaurants-new-locations,
-.restaurants-new-more,
 .restaurants-new-contact {
   max-width: 90rem;
   margin-inline: auto;
@@ -87,8 +85,7 @@
   gap: clamp(1.75rem, 5vw, 5rem);
 }
 
-.restaurants-new-feature-image,
-.restaurants-new-more-image {
+.restaurants-new-feature-image{
   position: relative;
   min-height: clamp(17.5rem, 30vw, 25rem);
   overflow: hidden;
@@ -119,7 +116,6 @@
 
 .restaurants-new-feature h2,
 .restaurants-new-locations h2,
-.restaurants-new-more h2,
 .restaurants-new-contact h2 {
   font-family: var(--font-site-display);
   font-size: clamp(1.625rem, 3vw, 2.375rem);
@@ -244,8 +240,7 @@
   font-weight: 300;
 }
 
-.restaurants-new-location-grid h3,
-.restaurants-new-more h3 {
+.restaurants-new-location-grid h3{
   margin-top: 0.75rem;
   color: var(--restaurants-ink);
   font-size: 1.03125rem;
@@ -253,8 +248,7 @@
   font-weight: 500;
 }
 
-.restaurants-new-location-grid article > p:not(.restaurants-new-location-number),
-.restaurants-new-more article p {
+.restaurants-new-location-grid article > p:not(.restaurants-new-location-number){
   margin-top: 0.5rem;
   color: var(--restaurants-muted);
   font-size: 0.90625rem;
@@ -294,37 +288,11 @@
   color: var(--restaurants-accent);
 }
 
-.restaurants-new-more header {
-  max-width: 48rem;
-}
 
-.restaurants-new-more header > p:last-child {
-  margin-top: 0.875rem;
-  color: var(--restaurants-copy);
-  font-size: 0.96875rem;
-  line-height: 1.8;
-}
 
-.restaurants-new-more-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2.25rem);
-  margin-top: 1.5rem;
-}
 
-.restaurants-new-more-grid article {
-  border-top: 1px solid var(--restaurants-rule);
-}
 
-.restaurants-new-more-image {
-  min-height: 0;
-  margin-top: 1.25rem;
-  aspect-ratio: 16 / 10;
-}
 
-.restaurants-new-more-grid article > div:last-child {
-  padding-bottom: 1rem;
-}
 
 .restaurants-new-contact {
   display: grid;
@@ -378,9 +346,7 @@
 }
 
 @media (max-width: 47.999rem) {
-  .restaurants-new-more-grid {
-    grid-template-columns: 1fr;
-  }
+
 
   .restaurants-new-details > div {
     grid-template-columns: 1fr;
@@ -395,7 +361,6 @@
 html:lang(ja) .restaurants-new-hero h1,
 html:lang(ja) .restaurants-new-feature h2,
 html:lang(ja) .restaurants-new-locations h2,
-html:lang(ja) .restaurants-new-more h2,
 html:lang(ja) .restaurants-new-contact h2 {
   font-weight: 400;
   letter-spacing: 0;

@@ -25,9 +25,7 @@ export function EventsPageNew({
         <h1 id="events-new-title">{content.redesign.title}</h1>
         <div>
           <div className="events-new-introduction-copy">
-            {content.story.description.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+            <p>{content.redesign.description}</p>
           </div>
           <div className="events-new-actions">
             <a className="events-new-action" href={content.contact.href}>
@@ -41,14 +39,14 @@ export function EventsPageNew({
       </section>
 
       <section aria-label={content.redesign.title} className="events-new-gallery">
-        {content.eventTypes.slice(0, 3).map((eventType, index) => (
-          <div className="events-new-gallery-image" key={eventType.title}>
+        {content.redesign.gallery.map((image, index) => (
+          <div className="events-new-gallery-image" key={image.image}>
             <Image
-              alt={eventType.alt}
+              alt={image.alt}
               fill
               priority={index === 0}
               sizes="(min-width: 60rem) 33vw, 100vw"
-              src={eventType.image}
+              src={image.image}
             />
           </div>
         ))}
@@ -68,9 +66,7 @@ export function EventsPageNew({
               <p className="events-new-overline">{eventType.eyebrow}</p>
               <h3>{eventType.title}</h3>
               <div>
-                {eventType.description.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+                <p>{content.redesign.eventDescriptions[index]}</p>
               </div>
               <Link
                 href={addDesignReviewToHref(eventType.link.href, "new")}
@@ -78,59 +74,6 @@ export function EventsPageNew({
                 {eventType.link.label}
               </Link>
             </article>
-          ))}
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="events-new-locations-title"
-        className="events-new-locations"
-      >
-        <h2 id="events-new-locations-title">
-          {content.primeLocations.title}
-        </h2>
-        <div className="events-new-location-grid">
-          {content.venueLocations.map((location) => (
-            <article key={location.title}>
-              <div className="events-new-location-image">
-                <Image
-                  alt={location.alt}
-                  fill
-                  sizes="(min-width: 60rem) 31vw, (min-width: 40rem) 48vw, 100vw"
-                  src={location.image}
-                />
-              </div>
-              <p className="events-new-overline">{location.eyebrow}</p>
-              <h3>{location.title}</h3>
-              <div className="events-new-location-copy">
-                {location.description.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-              <Link
-                href={addDesignReviewToHref(location.link.href, "new")}
-              >
-                {location.link.label}
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="events-new-testimonials-title"
-        className="events-new-testimonials"
-      >
-        <p className="events-new-overline">{content.testimonials.overline}</p>
-        <h2 id="events-new-testimonials-title">
-          {content.testimonials.title}
-        </h2>
-        <div>
-          {content.testimonials.items.map((testimonial) => (
-            <figure key={testimonial.name}>
-              <blockquote>“{testimonial.quote}”</blockquote>
-              <figcaption>{testimonial.name}</figcaption>
-            </figure>
           ))}
         </div>
       </section>
@@ -145,7 +88,7 @@ export function EventsPageNew({
         aria-labelledby="events-new-contact-title"
         className="events-new-contact"
       >
-        <h2 id="events-new-contact-title">{content.contact.title}</h2>
+        <h2 id="events-new-contact-title">{content.redesign.contactTitle}</h2>
         <div>
           <p>{content.contact.copy}</p>
           <div className="events-new-actions">

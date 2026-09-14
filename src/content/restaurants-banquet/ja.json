@@ -10,7 +10,29 @@
     "title": "ミーティング＆バンケット",
     "requestProposal": "ご提案を依頼する",
     "seeCapacities": "収容人数を見る",
-    "eventTypesTitle": "ご利用シーン"
+    "eventTypesTitle": "ご利用シーン",
+    "description": "グルグラム、ニューデリー、プネに会場をご用意。スンダルナガルの250平方フィートの会議室から、800名収容のKLJスクエアの芝生会場まで。各施設のキッチンがケータリングを担当します。",
+    "contactTitle": "お問い合わせ",
+    "eventDescriptions": [
+      "プロジェクター、電話会議、高速インターネットを備え、議題に合わせたレイアウトをご用意します。",
+      "取締役会、四半期レビュー、研修、オフサイト会議に。十席の会議室から150名のホールまで対応します。",
+      "婚約式、メヘンディ、披露宴に、宴会場や芝生会場、装飾、ケータリングをご用意します。",
+      "誕生日、記念日、同窓会に。柔軟な座席配置とシェフと相談したメニューをご用意します。"
+    ],
+    "gallery": [
+      {
+        "alt": "ディナー用に設えられた宴会場",
+        "image": "/images/redesign-editorial/events-banquet.webp"
+      },
+      {
+        "alt": "会議用にコの字型に配置された会議室",
+        "image": "/images/redesign-editorial/events-conference.webp"
+      },
+      {
+        "alt": "AIRの会議用に設えられたボードルーム",
+        "image": "/images/redesign-editorial/events-boardroom.webp"
+      }
+    ]
   },
   "story": {
     "overline": "私たちのストーリー",

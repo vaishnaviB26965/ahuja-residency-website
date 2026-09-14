@@ -73,5 +73,17 @@
     "imageAlt": "Ahuja Residences courtyard seating",
     "phone": "+91 8899770770",
     "href": "tel:+918899770770"
+  },
+  "redesign": {
+    "eyebrow": "Dining at Ahuja Residences",
+    "description": "Café Breeze serves all-day dining at three Gurugram properties; Asagao is the Japanese kitchen and bar at AR Suites KLJ Square.",
+    "locationsTitle": "Where to find Café Breeze",
+    "locationsDescription": "Three locations across Gurugram",
+    "cafeDescription": "Indian, Chinese and Continental cooking from breakfast to late dinner, with vegan and gluten-free dishes on the same menu. Themed dinners and weekend chef specials run through the month.",
+    "asagaoTitle": "Asagao",
+    "asagaoDescription": "Sashimi, ramen and small plates, a bar running craft beer and cocktails, and live music nights. Service follows omotenashi: attentive, unhurried, out of the way.",
+    "contactTitle": "Get in touch",
+    "heroAlt": "The private dining room at Asagao",
+    "barAlt": "The bar at Asagao"
   }
 }

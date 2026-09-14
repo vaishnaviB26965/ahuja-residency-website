@@ -54,6 +54,11 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 **Do**
 
+- [x] Restore Dining's Café Breeze location heading and supplied editorial copy;
+  restore the shorter Events composition around the combined ten-venue capacity
+  table. Fixed page artwork is optimized from the supplied HTML's selected photos;
+  venue/property records and detail-page media remain CMS-owned. Verified phone
+  and local contact actions replace unsupported table-booking promises.
 - [x] Restore About's supplied story and director biographies, separate Sister
   Companies below the team with a dashed rule, and reuse accessible native profile
   dialogs. Remove superseded new-mode sections/CSS; retain the clean-URL content.

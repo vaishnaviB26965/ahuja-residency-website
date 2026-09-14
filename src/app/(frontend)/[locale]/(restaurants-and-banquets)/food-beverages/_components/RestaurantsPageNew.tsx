@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import {
   getVenueDisplayName,
-  getVenueImage,
   indexVenues,
   resolveVenueReference,
   type PublicVenue,
@@ -16,13 +15,6 @@ import { Link } from "@/i18n/navigation";
 import { ActionLink } from "../../../_components/Action";
 
 import "./restaurants-new.css";
-
-type ResolvedDiningVenue = {
-  href: string;
-  image: ReturnType<typeof getVenueImage>;
-  label: string;
-  venue: PublicVenue;
-};
 
 function resolveDiningVenues(
   content: FoodBeveragesContent,
@@ -43,18 +35,6 @@ function resolveDiningVenues(
         ]
       : [];
   });
-}
-
-function DiningAction({ venue }: { venue: ResolvedDiningVenue }) {
-  return (
-    <ActionLink
-      aria-label={`${venue.label}: ${getVenueDisplayName(venue.venue)}`}
-      className="restaurants-new-action restaurants-new-action-outline"
-      href={addDesignReviewToHref(venue.href, "new")}
-    >
-      {venue.label}
-    </ActionLink>
-  );
 }
 
 function TelephoneAction({ href, label }: { href: string; label: string }) {
@@ -80,9 +60,6 @@ export function RestaurantsPageNew({
   venues: readonly PublicVenue[];
 }) {
   const diningVenues = resolveDiningVenues(content, venues);
-  const cafeKeys = new Set(
-    cafeContent.locationPanel.locations.map(({ venueKey }) => venueKey),
-  );
   const cafeVenues = cafeContent.locationPanel.locations.flatMap(
     ({ venueKey }) => {
       const venue = diningVenues.find(({ venue }) => venue.key === venueKey);
@@ -92,20 +69,10 @@ export function RestaurantsPageNew({
   const asagaoVenue = diningVenues.find(
     ({ venue }) => venue.key === asagaoContent.hero.venueKey,
   );
-  const otherVenues = diningVenues.filter(
-    ({ venue }) =>
-      !cafeKeys.has(venue.key) && venue.key !== asagaoContent.hero.venueKey,
-  );
   const cafeLead = cafeVenues[0];
   const cafeHours = cafeContent.features.find(
     (feature) => typeof feature.venueKey === "string",
   )?.details[0];
-  const asagaoHero = asagaoVenue
-    ? getVenueImage(asagaoVenue.venue, asagaoContent.hero.imageKey)
-    : undefined;
-  const asagaoAtmosphere = asagaoVenue
-    ? getVenueImage(asagaoVenue.venue, asagaoContent.location.imageKey)
-    : undefined;
 
   return (
     <main className="restaurants-design-new" id="main-content">
@@ -113,24 +80,24 @@ export function RestaurantsPageNew({
         aria-labelledby="restaurants-new-title"
         className="restaurants-new-hero"
       >
-        {asagaoHero ? (
+        {asagaoVenue ? (
           <Image
-            alt={asagaoHero.alt}
+            alt={content.redesign.heroAlt}
             className="restaurants-new-hero-image"
             fill
             priority
             sizes="100vw"
-            src={asagaoHero.url}
+            src="/images/redesign-editorial/dining-hero.webp"
           />
         ) : null}
         <div aria-hidden="true" className="restaurants-new-hero-overlay" />
         <div className="restaurants-new-hero-copy">
           <p className="restaurants-new-overline">
-            {content.introduction.eyebrow}
+            {content.redesign.eyebrow}
           </p>
           <h1 id="restaurants-new-title">{content.hero.title}</h1>
           <div className="restaurants-new-hero-description">
-            <p>{content.introduction.description[0]}</p>
+            <p>{content.redesign.description}</p>
           </div>
         </div>
       </section>
@@ -146,7 +113,7 @@ export function RestaurantsPageNew({
                 alt={cafeLead.image.alt}
                 fill
                 sizes="(max-width: 53.75rem) calc(100vw - 40px), 50vw"
-                src={cafeLead.image.url}
+                src="/images/redesign-editorial/cafe-breeze.webp"
               />
             </div>
             <div className="restaurants-new-feature-copy">
@@ -158,7 +125,7 @@ export function RestaurantsPageNew({
               <h2 id="restaurants-new-cafe-title">
                 {cafeContent.introduction.title}
               </h2>
-              <p>{cafeContent.introduction.description}</p>
+              <p>{content.redesign.cafeDescription}</p>
               {cafeHours ? (
                 <dl className="restaurants-new-details">
                   <div>
@@ -180,9 +147,9 @@ export function RestaurantsPageNew({
           >
             <header>
               <h2 id="restaurants-new-cafe-locations-title">
-                {cafeContent.locationsIntroduction.title}
+                {content.redesign.locationsTitle}
               </h2>
-              <p>{cafeContent.locationsIntroduction.description}</p>
+              <p>{content.redesign.locationsDescription}</p>
             </header>
             <div className="restaurants-new-location-grid">
               {cafeVenues.map((venue, index) => {
@@ -218,10 +185,9 @@ export function RestaurantsPageNew({
               {asagaoContent.introduction.eyebrow}
             </p>
             <h2 id="restaurants-new-asagao-title">
-              {asagaoContent.introduction.title}
+              {content.redesign.asagaoTitle}
             </h2>
-            <p>{asagaoVenue.venue.summary}</p>
-            <p>{asagaoContent.features.experience.description[0]}</p>
+            <p>{content.redesign.asagaoDescription}</p>
             <dl className="restaurants-new-details">
               {asagaoContent.location.details.map((detail) => (
                 <div key={detail.label}>
@@ -241,52 +207,16 @@ export function RestaurantsPageNew({
               label={asagaoContent.features.experience.link.label}
             />
           </div>
-          {asagaoAtmosphere ? (
+          {asagaoVenue ? (
             <div className="restaurants-new-feature-image">
               <Image
-                alt={asagaoAtmosphere.alt}
+                alt={content.redesign.barAlt}
                 fill
                 sizes="(max-width: 53.75rem) calc(100vw - 40px), 50vw"
-                src={asagaoAtmosphere.url}
+                src="/images/redesign-editorial/asagao-bar.webp"
               />
             </div>
           ) : null}
-        </section>
-      ) : null}
-
-      {otherVenues.length > 0 ? (
-        <section
-          aria-labelledby="restaurants-new-more-title"
-          className="restaurants-new-section restaurants-new-more"
-        >
-          <header>
-            <p className="restaurants-new-overline restaurants-new-overline-accent">
-              {content.introduction.eyebrow}
-            </p>
-            <h2 id="restaurants-new-more-title">
-              {content.introduction.title}
-            </h2>
-            <p>{content.introduction.description[1]}</p>
-          </header>
-          <div className="restaurants-new-more-grid">
-            {otherVenues.map((venue) => (
-              <article key={venue.venue.key}>
-                <div className="restaurants-new-more-image">
-                  <Image
-                    alt={venue.image.alt}
-                    fill
-                    sizes="(max-width: 47.999rem) calc(100vw - 40px), 50vw"
-                    src={venue.image.url}
-                  />
-                </div>
-                <div>
-                  <h3>{getVenueDisplayName(venue.venue)}</h3>
-                  <p>{venue.venue.summary}</p>
-                  <DiningAction venue={venue} />
-                </div>
-              </article>
-            ))}
-          </div>
         </section>
       ) : null}
 
@@ -294,7 +224,7 @@ export function RestaurantsPageNew({
         aria-labelledby="restaurants-new-contact-title"
         className="restaurants-new-contact restaurants-new-section"
       >
-        <h2 id="restaurants-new-contact-title">{content.contact.title}</h2>
+        <h2 id="restaurants-new-contact-title">{content.redesign.contactTitle}</h2>
         <div>
           <p>{content.contact.copy}</p>
           <div className="restaurants-new-contact-actions">

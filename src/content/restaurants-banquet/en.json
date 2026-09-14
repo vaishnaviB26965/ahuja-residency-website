@@ -10,7 +10,29 @@
     "title": "Meetings & banquets",
     "requestProposal": "Request a proposal",
     "seeCapacities": "See capacities",
-    "eventTypesTitle": "What we host"
+    "eventTypesTitle": "What we host",
+    "description": "Venues across Gurugram, New Delhi and Pune, from a 250 sq ft board room in Sunder Nagar to lawns at KLJ Square that hold 800. Catering comes from the property’s own kitchen.",
+    "contactTitle": "Get in touch",
+    "eventDescriptions": [
+      "Projectors, conference calling and high-speed internet in every room, with layouts set to your agenda.",
+      "Board meetings, quarterly reviews, training and offsites, from ten seats to a hall for 150.",
+      "Engagements, mehndi and receptions across banquet halls and lawns, with décor and catering arranged.",
+      "Birthdays, anniversaries and reunions, with flexible seating and menus set with the chef."
+    ],
+    "gallery": [
+      {
+        "alt": "A banquet hall laid out for dinner",
+        "image": "/images/redesign-editorial/events-banquet.webp"
+      },
+      {
+        "alt": "A meeting room set U-shape for a conference",
+        "image": "/images/redesign-editorial/events-conference.webp"
+      },
+      {
+        "alt": "A boardroom set for a meeting at AIR",
+        "image": "/images/redesign-editorial/events-boardroom.webp"
+      }
+    ]
   },
   "story": {
     "overline": "Our Story",

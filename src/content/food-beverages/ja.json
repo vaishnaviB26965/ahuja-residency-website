@@ -73,5 +73,17 @@
     "imageAlt": "アフジャ・レジデンスの中庭に設けられた客席",
     "phone": "+91 8899770770",
     "href": "tel:+918899770770"
+  },
+  "redesign": {
+    "eyebrow": "Ahuja Residencesのダイニング",
+    "description": "Café Breezeはグルグラムの三施設で終日営業。AsagaoはAR Suites KLJ Squareにある日本料理のキッチン＆バーです。",
+    "locationsTitle": "Café Breezeの店舗",
+    "locationsDescription": "グルグラムの三つのロケーション",
+    "cafeDescription": "朝食から夜の食事まで、インド料理、中華料理、コンチネンタル料理をご用意。ビーガンやグルテンフリーのメニューもあり、テーマディナーや週末のシェフスペシャルも開催しています。",
+    "asagaoTitle": "Asagao",
+    "asagaoDescription": "刺身、ラーメン、小皿料理、クラフトビールやカクテル、ライブ音楽の夜を楽しめます。おもてなしの心で、丁寧で落ち着いたサービスをお届けします。",
+    "contactTitle": "お問い合わせ",
+    "heroAlt": "Asagaoのプライベートダイニング",
+    "barAlt": "Asagaoのバー"
   }
 }
