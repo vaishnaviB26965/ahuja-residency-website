@@ -67,4 +67,3 @@ runtime dependencies.
   Shared objects, property selections and image security checks were unchanged.
   Confirmed the facade and both remaining gallery photos load in the browser.
   This is review-machine data, not a release change.
-
