@@ -146,6 +146,7 @@
   },
   "propertyListings": {
     "location": " in {city}",
+    "staysHeading": "{count, plural, one {# stay{location}} other {# stays{location}}}",
     "status": "{count, plural, one {Showing # property{location}.} other {Showing # properties{location}.}}"
   },
   "news": {

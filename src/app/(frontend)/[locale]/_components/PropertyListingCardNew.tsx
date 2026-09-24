@@ -34,7 +34,7 @@ export function PropertyListingCardNew({
             className="object-cover transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
             fill
             loading={eager ? "eager" : "lazy"}
-            sizes="(max-width: 47.999rem) calc(100vw - 40px), 300px"
+            sizes="(max-width: 31.25rem) calc(100vw - 40px), (max-width: 53.75rem) 92vw, 300px"
             src={listing.image}
           />
         </div>

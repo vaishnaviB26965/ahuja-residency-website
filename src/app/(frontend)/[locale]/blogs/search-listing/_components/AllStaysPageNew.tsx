@@ -70,6 +70,7 @@ export function AllStaysPageNew({
   invalidDates,
   design,
   filters,
+  heading,
   listingsContent,
   locale,
   results,
@@ -79,6 +80,7 @@ export function AllStaysPageNew({
   invalidDates: boolean;
   design: SiteDesign;
   filters: PropertySearchFilters;
+  heading: string;
   listingsContent: PropertyListingsContent;
   locale: Locale;
   results: readonly PropertySearchListing[];
@@ -89,10 +91,17 @@ export function AllStaysPageNew({
     href: "/blogs/search-listing/",
     locale,
   });
-  const locationLabel = filters.location
-    ? getPropertyCityLabel(listingsContent.cities, filters.location)
+  const dateLabel = filters.dates
+    ? new Intl.DateTimeFormat(locale, {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      }).formatRange(
+        new Date(filters.dates.checkIn),
+        new Date(filters.dates.checkOut),
+      )
     : undefined;
-  const resultCount = new Intl.NumberFormat(locale).format(results.length);
 
   return (
     <main className="all-stays-design-new" id="main-content">
@@ -158,12 +167,8 @@ export function AllStaysPageNew({
         className="all-stays-results"
       >
         <header className="all-stays-results-heading">
-          <h1 id="all-stays-title">{redesign.title}</h1>
-          <p>
-            {resultCount}
-            {redesign.resultCountSuffix}
-            {locationLabel ? <span> · {locationLabel}</span> : null}
-          </p>
+          <h1 id="all-stays-title">{heading}</h1>
+          {dateLabel ? <p>{dateLabel}</p> : null}
         </header>
 
         {results.length > 0 ? (

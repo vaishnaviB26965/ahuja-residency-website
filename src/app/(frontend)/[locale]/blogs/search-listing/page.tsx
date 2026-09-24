@@ -62,6 +62,10 @@ export default async function SearchPage({
         invalidDates={Boolean(query["check-in"] || query["check-out"]) && !filters.dates}
         design={review.design}
         filters={filters}
+        heading={t("staysHeading", {
+          count: results.length,
+          location: locationLabel ? t("location", { city: locationLabel }) : "",
+        })}
         listingsContent={listingsContent}
         locale={locale}
         results={results}

@@ -146,6 +146,7 @@
   },
   "propertyListings": {
     "location": "{city}の",
+    "staysHeading": "{count, plural, one {{location}滞在先：#件} other {{location}滞在先：#件}}",
     "status": "{count, plural, one {{location}物件を#件表示しています。} other {{location}物件を#件表示しています。}}"
   },
   "news": {

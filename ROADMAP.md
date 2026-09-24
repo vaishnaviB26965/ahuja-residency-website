@@ -237,7 +237,11 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   images, and real detail links that preserve review mode. Current Production at
   `https://ahujaresidences.com/blogs/search-listing/` and the local `current` variant
   remain the simple established card grid. The new check-in/check-out browse filters
-  are implemented; decide whether the remaining guest, amenity, neighbourhood, sorting, price-pin map, nightly/monthly
+  now feed a design-aligned result-count/city heading and localized date caption.
+  The September 24 All Stays follow-up also aligns result width/spacing, stacks search
+  fields at tablet widths and corrects image source sizing at the 860px card boundary;
+  see the [slice review](research/designer-handoff-implementation-2026-09-24.md#all-stays-follow-up).
+  Decide whether the remaining guest, amenity, neighbourhood, sorting, price-pin map, nightly/monthly
   price, availability, long-stay quote, and mobile sticky actions should be omitted,
   relabeled to an existing local flow, or implemented with complete data and product
   contracts. Exit after that decision is recorded and English/Japanese desktop and

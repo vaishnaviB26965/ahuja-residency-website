@@ -102,3 +102,35 @@ application implementation.
 
 Use `/ja/` before the application path for the Japanese counterpart. Clean URLs
 retain the original experience; the review toolbar also provides Current/New.
+
+## All Stays follow-up
+
+A separate slice after `87ffd9b` aligns the supported result presentation with
+`all-stays.dc.html`: the heading now shows the real count and selected city, with
+a localized, UTC-formatted date range alongside it when valid dates are selected.
+The result column uses the supplied 1180px maximum, left alignment, 30/60px vertical
+padding and 26px image-to-copy gap. Obsolete fixed-title translation keys were removed.
+
+Search fields stack at 1100px and use one column below 560px. Because guest controls
+are deferred, Destination spans the tablet row above the two date fields. Type links
+have 44px tap targets and wrap instead of requiring horizontal scrolling. New-mode
+listing images now request an appropriate source width through the existing 860px
+card breakpoint; this shared correction also benefits Hotel/Apartment new-mode lists.
+At an 800px viewport, the inspected 736px-wide image requested the 750px source.
+
+The retained `scripts/check-all-stays.mjs` browser check passed in English/Japanese:
+320/800/1440px layouts, count headings, search submission, city/date retention through
+type filtering, empty/reset states, actual property-link navigation, invalid-date
+feedback and clean-URL isolation. Dates are seeded through the route because this
+browser tool did not reliably fill native segmented date inputs; native date editing
+and other browser engines remain outside this check. Desktop/mobile design and
+production references were inspected, along with local mobile/tablet results.
+Lint, type checks, locale/route audits and the production build passed, including
+all 176 tests. The built preview also rendered the filtered result heading and dates
+without horizontal overflow or browser errors.
+
+No CMS records, prices, guest controls, filtering rules or booking contracts changed.
+Counts and property copy continue to come from published CMS data, so they can differ
+from prototype records. Correctness/accessibility/security review and a separate
+complexity pass found no blocking issue. This slice adds no dependency, new client
+state or abstraction; outstanding product/content decisions remain in the roadmap.
