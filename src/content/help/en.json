@@ -12,7 +12,7 @@
       "title": "Staying with us now",
       "description": "Call the front desk at your property.",
       "label": "View contact directory",
-      "href": "/contact-us/"
+      "href": "/faqs/#direct"
     },
     {
       "title": "Corporate accommodation",
@@ -35,5 +35,14 @@
   ],
   "reservationsLabel": "Central reservations",
   "officeLabel": "Corporate office",
-  "faqsTitle": "Frequently asked"
+  "faqsTitle": "Frequently asked",
+  "direct": {
+    "title": "Direct contacts",
+    "description": "Speak to the person who looks after your city.",
+    "apartments": "Serviced apartments",
+    "hotels": "Hotels",
+    "hotelsDescription": "All hotel enquiries go through central reservations, for Gurugram, New Delhi, Noida and Pune.",
+    "events": "Banquets & events",
+    "eventsDescription": "The banquet team covers Gurugram, New Delhi and Pune."
+  }
 }

@@ -1,11 +1,11 @@
 .managed-housing-design-new {
-  --managed-page: #f5f4f1;
-  --managed-panel: #e9e8e4;
-  --managed-ink: #12253c;
-  --managed-copy: #3c4753;
-  --managed-muted: #5e6670;
+  --managed-page: var(--design-cream);
+  --managed-panel: var(--design-stone);
+  --managed-ink: var(--design-ink);
+  --managed-copy: var(--design-body);
+  --managed-muted: var(--design-secondary);
   --managed-rule: #cfcec8;
-  --managed-blue: #123a66;
+  --managed-blue: var(--design-primary);
   background: var(--managed-page);
   color: var(--managed-ink);
 }
@@ -25,12 +25,12 @@
 }
 
 .managed-housing-new-overline {
-  color: #9c5b3f;
-  font-size: 0.6875rem;
+  color: var(--design-link-hover);
+  font-size: var(--design-label);
   line-height: 1.4;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .managed-housing-new-hero h1,
@@ -38,14 +38,14 @@
 .managed-housing-new-feature h2,
 .managed-housing-new-contact h2 {
   font-family: var(--font-site-display);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.02em;
 }
 
 .managed-housing-new-hero h1 {
   max-width: 12ch;
   margin-top: 0.875rem;
-  font-size: clamp(2.125rem, 4.6vw, 3.75rem);
+  font-size: var(--design-page-title);
   line-height: 1.05;
 }
 
@@ -99,7 +99,7 @@
 
 .managed-housing-new-action:hover,
 .managed-housing-new-contact-actions > a:first-child:hover {
-  background: #9c5b3f;
+  background: var(--design-link-hover);
 }
 
 .managed-housing-new-text-action {
@@ -147,7 +147,7 @@
 .managed-housing-new-feature h2,
 .managed-housing-new-contact h2 {
   margin-top: 0.75rem;
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-size: var(--design-section);
   line-height: 1.12;
 }
 
@@ -167,8 +167,8 @@
   align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
   padding: clamp(3.75rem, 7vw, 5rem) clamp(1.25rem, 6vw, 6rem);
-  background: #12253c;
-  color: #f5f4f1;
+  background: var(--design-ink);
+  color: var(--design-cream);
 }
 
 .managed-housing-new-contact .managed-housing-new-overline {
@@ -192,7 +192,7 @@
 }
 
 .managed-housing-new-contact-actions > a:first-child {
-  background: #f5f4f1;
+  background: var(--design-cream);
   color: var(--managed-blue);
 }
 
@@ -206,7 +206,7 @@
 }
 
 .managed-housing-new-contact-actions strong {
-  color: #f5f4f1;
+  color: var(--design-cream);
   font-size: 1.125rem;
 }
 
@@ -225,7 +225,7 @@
 }
 
 .managed-housing-new-form-wrap > p a {
-  color: #f5f4f1;
+  color: var(--design-cream);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

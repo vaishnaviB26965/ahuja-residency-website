@@ -10,6 +10,30 @@
     "home": {
       "href": "/",
       "label": "Return Home"
+    },
+    "redesign": {
+      "title": "Thank you for your interest.",
+      "notice": "Online enquiries are not connected yet. Please call or email our team to discuss your stay.",
+      "nextTitle": "Planning your stay",
+      "steps": [
+        {
+          "title": "Contact our team",
+          "description": "Choose the contact for your city and request type."
+        },
+        {
+          "title": "Discuss your requirements",
+          "description": "Ask the team about availability, rates and your dates."
+        },
+        {
+          "title": "You confirm",
+          "description": "Nothing is booked or charged until you say yes."
+        }
+      ],
+      "contactTitle": "Need us sooner?",
+      "contactDescription": "Central reservations can help you find the right team.",
+      "directLabel": "All direct contacts",
+      "homeLabel": "Back to home",
+      "staysLabel": "Browse stays"
     }
   },
   "bookingConfirmation": {

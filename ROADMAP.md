@@ -54,13 +54,18 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 **Do**
 
-- [ ] Reconcile the September 24 designer handoff in small `?design=new` slices;
-  see the [handoff comparison](research/designer-handoff-audit-2026-09-24.md) for
-  page differences, evidence and proposed order. Start with scoped typography and
-  shared style tokens, then navigation and page refinements. Resolve conflicting
-  title rules, muted-text contrast, Team/Sister Companies presentation and contact
-  numbers before adopting those details. Preserve current-design behavior and the
-  existing product/integration gates below; the new pack supplies no new imagery.
+- [x] Port the supported September 24 handoff into the opt-in design: scoped style
+  tokens and typography, responsive navigation, editorial refinements, inline Team
+  biographies, Property amenities/actions, Help contacts and the Thank-you layout.
+  See the [implementation review and comparison links](research/designer-handoff-implementation-2026-09-24.md).
+  Clean URLs retain the current design. The written 60px/400 hero and 38px section
+  rules take precedence over contradictory template overrides; small muted text
+  uses an accessible darker color. Sister Companies stays on Team per the existing
+  decision. The pack supplies no new imagery.
+- [ ] Approve the rendered handoff refinements and intentional differences recorded
+  in that review before final design consolidation. Existing content, contact and
+  integration gates below remain open; the supported port does not approve claims
+  or implement prototype booking prices, guest controls or enquiry delivery.
 - [x] Render and compare all eleven supplied page designs plus the shared shell at
   desktop/mobile sizes; integrate supported composition fixes. See the
   [rendered fidelity audit](research/design-page-structure-audit-2026-09-15.md#rendered-fidelity-follow-up).
@@ -84,8 +89,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   venue/property records and detail-page media remain CMS-owned. Verified phone
   and local contact actions replace unsupported table-booking promises.
 - [x] Restore About's supplied story and director biographies, separate Sister
-  Companies below the team with a dashed rule, and reuse accessible native profile
-  dialogs. Remove superseded new-mode sections/CSS; retain the clean-URL content.
+  Companies below the team with a dashed rule, and provide biography expansion.
+  The September 24 new-mode handoff uses inline expansion; clean URLs retain native
+  profile dialogs. Remove superseded new-mode sections/CSS; retain clean-URL content.
 - [x] September 13 meeting follow-up: remove Destinations from the new V1 navigation
   and limit Explore Properties to the six supplied-design properties, retaining
   published CMS media and links. View All Stays reports the published record count.
@@ -101,6 +107,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 - [ ] Before final typography approval, complete 200% text-enlargement and exhaustive
   interactive-state clipping checks, physical font/fallback confirmation and a
   rendered comparison with the supplied designs; see the audit's verification limits.
+  September 24 checks cover 200% text on Home and Team in both languages plus
+  English Help and Thank-you, with rendered spot-checks recorded in the handoff
+  implementation review. Broader browser/device and interaction coverage remains.
 - Create the visual direction and design the homepage, search/listing, property page,
   and booking handoff.
 - Build a mobile-first prototype using representative real content.
@@ -177,11 +186,13 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   native validation and a real homepage-to-results submission were checked.
 - [ ] Resolve every preliminary-design action that has no verified local function
   before implementing it. The current unresolved shell set is WhatsApp, Manage
-  Booking, a universal Book a Stay action, the proposed mobile sticky booking bar,
+  Booking, the proposed mobile sticky booking bar,
   and any legal or governance link not present in the local route inventory. For each
   decision, compare the linked current Production page with the named preliminary
   HTML page and record whether the action is mapped, relabeled, implemented, or
-  deliberately omitted. Exit with no dead, placeholder, or misleading action.
+  deliberately omitted. The September 24 header's Book a Stay/Book action maps to
+  the implemented local stay search; it does not promise live availability or create
+  a booking. Exit with no dead, placeholder, or misleading action.
 - [ ] Review the proposed Blog filtering with Diya (design/product). The current
   Production `/blogs/` page has no archive filters, and the existing Post tags are
   optional, free-form SEO phrases rather than the normalized Hotels, Serviced
@@ -321,7 +332,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   forward to Team. The Team review route stays noindex and outside the sitemap until
   final design consolidation. Following the
   September 13 feedback, it uses the supplied story and director biographies, all
-  16 leadership records, native profile dialogs, and the current contact handoffs.
+  16 leadership records, and the current contact handoffs. The September 24 handoff
+  replaces new-mode profile dialogs with inline Know more/Less biography expansion;
+  current-mode profile dialogs remain unchanged.
   Superseded new-mode statistics, offerings, promises and values were removed;
   the current variant retains them. Sister-company cards reuse
   the three existing homepage records; LimeProp Care and Yuhi Hospitality resolved in
@@ -349,7 +362,10 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   Hotel & Suites and six Service Apartments records—plus current Site Settings and
   paired Contact telephone, email, office, and CTA data. Its five quick routes point
   only to verified local search, contact, managed-housing, events, and Japanese guest
-  service journeys. Product and the Ahuja operations owner must decide whether the
+  service journeys. The September 24 direct-contact section reuses seven existing
+  apartment contacts, central hotel reservations and event contacts; it introduces
+  no replacement phone records. Resolve the source-number conflicts in the content
+  approval gate below before launch. Product and the Ahuja operations owner must decide whether the
   target's Manage or change a booking, personal month-plus quote, WhatsApp, generic
   call-a-property, and universal Book a stay actions should be omitted, relabeled to
   verified local journeys, or implemented. They must also verify the proposed
@@ -547,7 +563,10 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   Also verify leadership roles, LPCS contacts, every Contact directory entry and
   legal/Japanese review of the Whistleblower Policy. The captured Mumbai and Bangalore
   telephone links differed from their displayed numbers; confirm the intended numbers
-  against current content with the owner. Apply the same
+  against current content with the owner. The September 24 handoff gives Ahmedabad's
+  Dharmesh `+91 99108 09659`, while the current contact source gives `+91 78389 47410`;
+  Help retains the existing source until the owner resolves the conflict. Also
+  confirm the office landline `+91 124 717746`. Apply the same
   verification rule to every inconsistency corrected during reconstruction and
   translation: resolve the English source first, record the approved source and
   decision, and only then require the Japanese counterpart to state the same fact.
@@ -639,6 +658,11 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   moving unique homepage or Service compositions into generic CMS records.
 - Rebuild enquiry submission after delivery, privacy, consent, retention, spam,
   analytics and failure contracts are approved; keep it separate from content migration.
+  The September 24 new-mode Thank-you layout explicitly says online enquiry delivery
+  is not connected and offers existing telephone/email contacts. Replace that notice
+  with a receipt only after verified submission success; never infer delivery, guest
+  identity or a reference from arbitrary query parameters. Verify response-time
+  promises before displaying them.
 - Map every indexable legacy URL to keep, redirect, replace, or retire.
 - Add metadata, canonical URLs, schema, sitemap, robots rules, and analytics.
 - Complete any professional copy, photography, legal, or translation work.

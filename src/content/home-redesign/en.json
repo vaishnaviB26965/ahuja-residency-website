@@ -1,6 +1,5 @@
 {
   "hero": {
-    "overline": "Since 1982",
     "slides": [
       {
         "description": "Eight cities. Book a room by the night, or ask for a monthly rate.",
@@ -74,7 +73,6 @@
     ]
   },
   "managedHousing": {
-    "eyebrow": "For companies",
     "title": "Dedicated housing, managed for your company",
     "description": "When a company needs accommodation exclusively for its own team, we can set up and operate a dedicated residence or guest house from end to end.",
     "imageAlt": "The atrium courtyard at Ahuja Residences Mayfield",
@@ -168,7 +166,7 @@
         "title": "Discover Dining",
         "description": "Asagao for Japanese, Café Breeze all day, Sage for a quiet table in Delhi.",
         "href": "/food-beverages/",
-        "linkLabel": "View Restaurants",
+        "linkLabel": "See the restaurants",
         "imageAlt": "The all-day dining restaurant"
       },
       {

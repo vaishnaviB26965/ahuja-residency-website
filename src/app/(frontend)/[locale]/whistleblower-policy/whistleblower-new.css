@@ -1,5 +1,5 @@
 .policy-design-new {
-  background: #f5f4f1;
+  background: var(--design-cream);
 }
 
 .policy-design-new > article {
@@ -10,7 +10,7 @@
 
 .policy-design-new > article > section {
   padding-top: clamp(1.75rem, 3vw, 2.5rem);
-  border-top: 1px solid #dcdbd5;
+  border-top: 1px solid var(--design-hairline);
 }
 
 .policy-design-new > article > section:first-child {
@@ -19,14 +19,14 @@
 }
 
 .policy-design-new > article h2 {
-  color: #12253c;
+  color: var(--design-ink);
   font-size: clamp(1.625rem, 3vw, 2.125rem);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.01em;
 }
 
 .policy-design-new > article section > div {
-  color: #3c4753;
+  color: var(--design-body);
   font-size: clamp(0.96875rem, 1.2vw, 1.0625rem);
   line-height: 1.8;
 }

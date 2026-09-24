@@ -126,7 +126,6 @@ export function HomeNewEditorial({
           />
         </div>
         <div className="home-new-managed-copy">
-          <p className="home-new-eyebrow">{content.managedHousing.eyebrow}</p>
           <h2 id="home-new-managed-title">{content.managedHousing.title}</h2>
           <p className="home-new-managed-introduction">
             {content.managedHousing.description}

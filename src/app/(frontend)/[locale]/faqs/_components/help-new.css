@@ -1,17 +1,17 @@
 .help-design-new {
-  --help-page: #f5f4f1;
-  --help-panel: #e9e8e4;
-  --help-ink: #12253c;
-  --help-copy: #3c4753;
-  --help-muted: #5e6670;
-  --help-rule: #dcdbd5;
-  --help-blue: #123a66;
+  --help-page: var(--design-cream);
+  --help-panel: var(--design-stone);
+  --help-ink: var(--design-ink);
+  --help-copy: var(--design-body);
+  --help-muted: var(--design-secondary);
+  --help-rule: var(--design-hairline);
+  --help-blue: var(--design-primary);
   background: var(--help-page);
   color: var(--help-ink);
 }
 
 .help-new-title {
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem) 0;
+  padding: var(--design-section-y-lg) var(--design-page) 0;
 }
 
 .help-new-title h1,
@@ -22,12 +22,12 @@
 .help-new-contact h2,
 .help-new-contact-summary > div > a:first-of-type {
   font-family: var(--font-site-display);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.015em;
 }
 
 .help-new-title h1 {
-  font-size: clamp(1.875rem, 3.6vw, 2.875rem);
+  font-size: var(--design-page-title);
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
@@ -36,7 +36,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 clamp(1.25rem, 3vw, 2.5rem);
-  padding: clamp(2.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(2.5rem, 4vw, 3.5rem) var(--design-page);
 }
 
 .help-new-routes article {
@@ -74,7 +74,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(2rem, 8vw, 8rem);
-  padding: clamp(2.75rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(2.75rem, 5vw, 4rem) var(--design-page);
   background: var(--help-panel);
 }
 
@@ -89,7 +89,7 @@
 
 .help-new-contact-summary p,
 .help-new-contact > div:first-child > p {
-  color: #737b85;
+  color: var(--design-muted);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -126,11 +126,11 @@
 }
 
 .help-new-faqs {
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
 }
 
 .help-new-faqs > h2 {
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-size: var(--design-section);
   line-height: 1.12;
 }
 
@@ -146,7 +146,7 @@
   padding-bottom: 0.875rem;
   border-bottom: 1px solid var(--help-rule);
   color: var(--help-blue);
-  font-size: clamp(1.3125rem, 2vw, 1.625rem);
+  font-size: var(--design-group);
   line-height: 1.2;
   font-weight: 400;
 }
@@ -174,7 +174,7 @@
 }
 
 .help-new-faq-columns summary > span:last-child::before {
-  color: #b4763a;
+  color: var(--design-bronze);
   content: "+";
 }
 
@@ -193,7 +193,7 @@
   display: grid;
   grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
   gap: clamp(2rem, 5vw, 5rem);
-  padding: clamp(3rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(3rem, 5vw, 4.5rem) var(--design-page);
   background: var(--help-ink);
   color: var(--help-page);
 }
@@ -204,7 +204,7 @@
 
 .help-new-contact h2 {
   margin-top: 0.625rem;
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-size: var(--design-section);
   line-height: 1.12;
 }
 
@@ -301,4 +301,88 @@
 .help-new-contact-summary p {
   font-size: 0.65625rem;
   font-weight: 400;
+}
+
+.help-new-direct {
+  padding: var(--design-section-y-lg) var(--design-page);
+}
+
+.help-new-direct h2 {
+  font-family: var(--font-site-display);
+  font-size: var(--design-section);
+  font-weight: 400;
+}
+
+.help-new-direct > p {
+  max-width: 35rem;
+  margin: .625rem 0 clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.help-new-direct h3 {
+  border-bottom: 1px solid var(--design-hairline);
+  padding-bottom: .875rem;
+  color: var(--design-primary);
+  font-family: var(--font-site-display);
+  font-size: var(--design-group);
+  font-weight: 400;
+}
+
+.help-new-direct-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0 var(--design-grid-gap);
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.help-new-direct article {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--design-hairline);
+}
+
+.help-new-direct h4 {
+  margin-bottom: .5rem;
+  color: var(--design-muted);
+  font-size: var(--design-eyebrow);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.help-new-direct p {
+  color: var(--design-secondary);
+  font-size: var(--design-body-size);
+  line-height: 1.65;
+}
+
+.help-new-direct a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--design-primary);
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.help-new-direct-teams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--design-grid-gap);
+}
+
+.help-new-direct-teams p {
+  padding-top: 1.25rem;
+}
+
+.help-new-direct-phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.75rem;
+}
+
+@media (max-width: 53.75rem) {
+  .help-new-direct-teams {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

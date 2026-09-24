@@ -46,7 +46,7 @@ export function PostListingCardNew({
           src={post.image}
         />
       </Link>
-      <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.71875rem] leading-[1.4] font-semibold tracking-[0.1em] text-[#737b85]">
+      <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[length:var(--design-label)] leading-[1.4] text-[var(--design-muted)]">
         <span>{categoryLabel}</span>
         <span aria-hidden="true" className="size-1 bg-[#c9c7c0]" />
         <time dateTime={post.date}>{dateLabel}</time>
@@ -59,7 +59,7 @@ export function PostListingCardNew({
           {post.title}
         </Link>
       </Heading>
-      <p className="mb-[1.125rem] flex-1 text-sm leading-[1.7] text-[#737b85]">
+      <p className="mb-[1.125rem] flex-1 text-sm leading-[1.7] text-[var(--design-muted)]">
         {post.excerpt}
       </p>
       <Link

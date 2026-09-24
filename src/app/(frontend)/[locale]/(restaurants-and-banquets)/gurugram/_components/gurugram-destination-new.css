@@ -1,11 +1,11 @@
 .gurugram-design-new {
-  --gurugram-page: #f5f4f1;
-  --gurugram-panel: #e9e8e4;
-  --gurugram-ink: #12253c;
-  --gurugram-copy: #3c4753;
-  --gurugram-muted: #737b85;
+  --gurugram-page: var(--design-cream);
+  --gurugram-panel: var(--design-stone);
+  --gurugram-ink: var(--design-ink);
+  --gurugram-copy: var(--design-body);
+  --gurugram-muted: var(--design-muted);
   --gurugram-rule: #cfcec8;
-  --gurugram-blue: #123a66;
+  --gurugram-blue: var(--design-primary);
   background: var(--gurugram-page);
   color: var(--gurugram-ink);
 }
@@ -33,7 +33,7 @@
 
 .gurugram-new-hero > div:last-child {
   width: 100%;
-  padding: 0 clamp(1.25rem, 4vw, 3.5rem) clamp(1.75rem, 4vw, 2.75rem);
+  padding: 0 var(--design-page) clamp(1.75rem, 4vw, 2.75rem);
   color: white;
 }
 
@@ -62,13 +62,13 @@
 .gurugram-new-cta h2,
 .gurugram-new-empty h3 {
   font-family: var(--font-site-display);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.015em;
 }
 
 .gurugram-new-hero h1 {
   margin-top: 0.875rem;
-  font-size: clamp(2.125rem, 4.6vw, 3.75rem);
+  font-size: var(--design-hero);
   line-height: 1.03;
   letter-spacing: -0.02em;
 }
@@ -77,7 +77,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(12rem, 0.55fr);
   gap: clamp(2rem, 6vw, 6rem);
-  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y) var(--design-page);
 }
 
 .gurugram-new-introduction > p:first-child {
@@ -100,12 +100,12 @@
   color: var(--gurugram-ink);
   font-family: var(--font-site-display);
   font-size: 1.75rem;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .gurugram-new-properties,
 .gurugram-new-events {
-  padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(3rem, 6vw, 5rem) var(--design-page);
 }
 
 .gurugram-new-properties > header {
@@ -118,7 +118,7 @@
 
 .gurugram-new-properties h2,
 .gurugram-new-events h2 {
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-size: var(--design-section);
   line-height: 1.12;
 }
 
@@ -209,7 +209,7 @@
 }
 
 .gurugram-new-property-card:hover .gurugram-new-property-action {
-  color: #9c5b3f;
+  color: var(--design-link-hover);
 }
 
 .gurugram-new-empty {
@@ -378,7 +378,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  padding: clamp(2.75rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(2.75rem, 5vw, 4rem) var(--design-page);
   background: var(--gurugram-ink);
   color: var(--gurugram-page);
 }

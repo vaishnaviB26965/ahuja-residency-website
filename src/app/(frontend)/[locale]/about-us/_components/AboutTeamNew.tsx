@@ -1,15 +1,9 @@
 import Image from "next/image";
-import { DirectorDialog } from "./AboutDirectors";
-import { DirectorDialogTrigger } from "./DirectorDialogTrigger";
+import { DirectorBiographyNew } from "./DirectorBiographyNew";
 import type { AboutContent } from "@/content/about";
 
 export function AboutTeamNew({ content }: { content: AboutContent }) {
-  const directors = content.directors.items.map((director) => ({
-    ...director,
-    biographyBeforeList: [content.redesign.directorBiographies[director.id as keyof typeof content.redesign.directorBiographies]],
-    biographyList: [],
-    biographyAfterList: [],
-  }));
+  const directors = content.directors.items;
   return (
     <>
       <section className="about-new-team" id="our_team">
@@ -32,9 +26,12 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
               <div className="about-new-board-copy">
                 <p className="about-new-role">{director.role}</p>
                 <h3>{director.name}</h3>
-                <p className="about-new-board-biography">{director.biographyBeforeList[0]}</p>
-                <div className="about-new-board-actions">
-                  <DirectorDialogTrigger dialogId={`director-${director.id}`} label={content.directors.knowMore} name={director.name} />
+                <DirectorBiographyNew
+                  biography={content.redesign.directorBiographies[director.id as keyof typeof content.redesign.directorBiographies]}
+                  name={director.name}
+                  moreLabel={content.directors.knowMore}
+                  lessLabel={content.redesign.lessLabel}
+                >
                   {director.linkedin ? (
                     <a
                       aria-label={`${director.name}: ${content.directors.linkedinLabel}`}
@@ -46,14 +43,11 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
                       {content.directors.linkedinLabel}
                     </a>
                   ) : null}
-                </div>
+                </DirectorBiographyNew>
               </div>
             </article>
           ))}
         </div>
-        {directors.map((director) => (
-          <DirectorDialog key={director.id} director={director} closeLabel={content.directors.closeProfile} />
-        ))}
       </section>
 
       <section

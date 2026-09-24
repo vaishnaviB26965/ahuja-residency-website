@@ -1,5 +1,5 @@
 .property-listing-card-new {
-  border-top: 1px solid #dcdbd5;
+  border-top: 1px solid var(--design-hairline);
   contain-intrinsic-block-size: auto 262px;
   content-visibility: auto;
 }
@@ -13,14 +13,14 @@
 }
 
 .property-listing-card-new-link:focus-visible {
-  outline: 2px solid #123a66;
+  outline: 2px solid var(--design-primary);
 }
 
 .property-listing-card-new-image {
   position: relative;
   height: 13.125rem;
   overflow: hidden;
-  background: #e9e8e4;
+  background: var(--design-stone);
 }
 
 .property-listing-card-new-copy {
@@ -45,7 +45,7 @@
 
 .property-listing-card-new-heading span {
   flex: none;
-  color: #737b85;
+  color: var(--design-muted);
   font-size: 0.6875rem;
   line-height: 1.4;
   font-weight: 400;
@@ -55,7 +55,7 @@
 
 .property-listing-card-new-location {
   margin-top: 0.5rem;
-  color: #5e6670;
+  color: var(--design-secondary);
   font-size: 0.84375rem;
 }
 
@@ -64,7 +64,7 @@
   max-width: 38rem;
   margin-top: 0.75rem;
   overflow: hidden;
-  color: #3c4753;
+  color: var(--design-body);
   font-size: 0.9375rem;
   line-height: 1.6;
   -webkit-box-orient: vertical;
@@ -76,7 +76,7 @@
   margin-top: auto;
   padding-top: 1.125rem;
   border-bottom: 1px solid currentcolor;
-  color: #123a66;
+  color: var(--design-primary);
   font-size: 0.8125rem;
   line-height: 1.4;
   font-weight: 600;
@@ -84,7 +84,7 @@
 }
 
 .property-listing-card-new-link:hover .property-listing-card-new-action {
-  color: #9c5b3f;
+  color: var(--design-link-hover);
 }
 
 @media (max-width: 53.75rem) {

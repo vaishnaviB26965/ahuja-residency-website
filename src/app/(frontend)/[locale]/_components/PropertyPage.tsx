@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { getContactContent } from "@/content/contact";
 import type { SiteDesign } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
@@ -196,9 +197,13 @@ export async function PropertyPage({
       {usesNewDesign ? (
         <PropertyPageNew
           booking={booking}
+          reservations={getContactContent(locale).hero}
           categoryLabel={categoryLabel}
           homeLabel={navigationT("home")}
           labels={{
+            amenities: t("redesign.amenities"),
+            bookingAction: t(booking ? "redesign.bookStay" : "redesign.enquire"),
+            callReservations: t("redesign.callReservations"),
             breadcrumb: t("breadcrumb"),
             faqs: t("faqs"),
             floorPlans: t("floorPlans"),

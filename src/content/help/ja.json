@@ -12,7 +12,7 @@
       "title": "現在ご滞在中のお客様",
       "description": "ご滞在先のフロントデスクにお電話ください。",
       "label": "連絡先一覧を見る",
-      "href": "/contact-us/"
+      "href": "/faqs/#direct"
     },
     {
       "title": "法人向け宿泊",
@@ -35,5 +35,14 @@
   ],
   "reservationsLabel": "中央予約窓口",
   "officeLabel": "本社",
-  "faqsTitle": "よくあるご質問"
+  "faqsTitle": "よくあるご質問",
+  "direct": {
+    "title": "担当者への直接のお問い合わせ",
+    "description": "ご希望の都市を担当するスタッフにご相談ください。",
+    "apartments": "サービスアパートメント",
+    "hotels": "ホテル",
+    "hotelsDescription": "グルグラム、ニューデリー、ノイダ、プネのホテルへのお問い合わせは、総合予約窓口で承ります。",
+    "events": "宴会・イベント",
+    "eventsDescription": "宴会担当チームがグルグラム、ニューデリー、プネのご相談を承ります。"
+  }
 }

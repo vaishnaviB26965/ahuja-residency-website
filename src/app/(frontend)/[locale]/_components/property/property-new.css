@@ -1,9 +1,9 @@
 .property-design-new {
-  --property-new-ink: #12253c;
-  --property-new-copy: #3c4753;
-  --property-new-muted: #737b85;
-  --property-new-rule: #dcdbd5;
-  background: #f5f4f1;
+  --property-new-ink: var(--design-ink);
+  --property-new-copy: var(--design-body);
+  --property-new-muted: var(--design-muted);
+  --property-new-rule: var(--design-hairline);
+  background: var(--design-cream);
   color: var(--property-new-ink);
   padding-bottom: clamp(3rem, 6vw, 5rem);
 }
@@ -14,7 +14,7 @@
 .property-new-related {
   width: min(100%, 89.5rem);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  padding-inline: var(--design-page);
 }
 
 .property-new-breadcrumb {
@@ -33,7 +33,7 @@
 
 .property-new-breadcrumb a:hover,
 .property-new-breadcrumb a:focus-visible {
-  color: #123a66;
+  color: var(--design-primary);
 }
 
 .property-new-breadcrumb [aria-current="page"] {
@@ -66,7 +66,7 @@
   bottom: 1rem;
   padding: 0.625rem 1rem;
   background: rgb(251 248 243 / 94%);
-  color: #123a66;
+  color: var(--design-primary);
   font-size: 0.78125rem;
   line-height: 1;
   font-weight: 600;
@@ -105,9 +105,9 @@
   margin-top: 0.625rem;
   color: var(--property-new-ink);
   font-family: var(--font-site-display);
-  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-size: var(--design-property-title);
   line-height: 1.06;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -121,8 +121,8 @@
   display: block;
   width: fit-content;
   margin-top: 0.75rem;
-  border-bottom: 1px solid #123a66;
-  color: #123a66;
+  border-bottom: 1px solid var(--design-primary);
+  color: var(--design-primary);
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -141,7 +141,7 @@
 }
 
 .property-new-section-nav a {
-  color: #5e6670;
+  color: var(--design-secondary);
 }
 
 .property-new-section-nav a:first-child,
@@ -171,7 +171,7 @@
 .property-new-related h2 {
   color: var(--property-new-ink);
   font-family: var(--font-site-display);
-  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-size: var(--design-subsection);
   line-height: 1.2;
   font-weight: 400;
   text-transform: none;
@@ -186,7 +186,7 @@
 }
 
 .property-new-content .text-muted {
-  color: #5e6670;
+  color: var(--design-secondary);
 }
 
 .property-new-content #property-details > div > div {
@@ -266,8 +266,8 @@
 }
 
 .property-new-content #location-map a {
-  border-color: #123a66;
-  color: #123a66;
+  border-color: var(--design-primary);
+  color: var(--design-primary);
   border-radius: 0;
 }
 
@@ -285,7 +285,7 @@
 
 .property-new-content #property-testimonials blockquote {
   margin: 0;
-  color: #5e6670;
+  color: var(--design-secondary);
   font-family: var(--font-site-display);
   font-size: 1.1875rem;
   line-height: 1.55;
@@ -293,7 +293,7 @@
 
 .property-new-content #property-testimonials [role="img"] {
   justify-content: flex-start;
-  color: #9c5b3f;
+  color: var(--design-link-hover);
 }
 
 .property-new-content #property-testimonials figcaption {
@@ -329,18 +329,18 @@
   overflow: hidden;
   border: 1px solid var(--property-new-rule);
   background: #fbfaf7;
-  box-shadow: 0 1.5rem 4rem rgb(9 20 34 / 14%);
+  box-shadow: none;
 }
 
 .property-new-action aside > div > [role="group"] {
   border-bottom: 1px solid var(--property-new-rule);
-  background: #e9e8e4;
+  background: var(--design-stone);
 }
 
 .property-new-action aside > div > [role="group"] button {
   min-height: 3.25rem;
-  background: #e9e8e4;
-  color: #5e6670;
+  background: var(--design-stone);
+  color: var(--design-secondary);
   font-size: 0.75rem;
   line-height: 1;
   font-weight: 600;
@@ -356,7 +356,7 @@
 
 .property-new-action aside > div > [role="group"] button[aria-pressed="true"] {
   background: #fbfaf7;
-  box-shadow: inset 0 3px 0 #123a66;
+  box-shadow: inset 0 3px 0 var(--design-primary);
   color: var(--property-new-ink);
 }
 
@@ -370,7 +370,7 @@
 }
 
 .property-new-action aside form button {
-  background: #123a66;
+  background: var(--design-primary);
 }
 
 .property-new-action aside h2 {
@@ -385,7 +385,7 @@
 .property-new-action aside select,
 .property-new-action aside textarea {
   border-color: var(--property-new-rule);
-  background: #f5f4f1;
+  background: var(--design-cream);
   border-radius: 0;
 }
 
@@ -458,7 +458,7 @@
   min-height: 3.125rem;
   padding: 0.5rem 0;
   border-top: 1px solid var(--property-new-rule);
-  color: #5e6670;
+  color: var(--design-secondary);
   font-size: 0.8125rem;
   line-height: 1.35;
 }
@@ -469,7 +469,7 @@
   height: 2rem;
   margin-top: 0;
   padding: 0 0.5rem;
-  border: 1px solid #c3c7cb;
+  border: 1px solid var(--design-control);
   background: transparent;
   color: var(--property-new-ink);
   text-align: center;
@@ -488,7 +488,7 @@
 }
 
 .property-new-action aside form.mt-6 > p:first-child {
-  border-color: #123a66;
+  border-color: var(--design-primary);
   color: var(--property-new-copy);
 }
 
@@ -662,4 +662,64 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.property-new-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.5rem;
+  margin-block: 1.25rem;
+}
+
+.property-new-heading-actions > a:not(.design-button) {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--design-primary);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.property-new-action {
+  scroll-margin-top: 1.5rem;
+}
+
+.property-new-content .property-new-amenities {
+  padding-block: var(--design-section-y);
+  border-bottom: 1px solid var(--design-hairline);
+}
+
+.property-new-content .property-new-amenities ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 2rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.property-new-content .property-new-amenities li {
+  color: var(--design-body);
+  font-size: var(--design-body-sm);
+}
+
+.property-new-content .property-new-amenities h3 {
+  margin-top: 1.5rem;
+  font-family: var(--font-site-sans);
+  font-size: var(--design-eyebrow);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.property-new-amenities button {
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  color: var(--design-primary);
+  font-size: var(--design-meta);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  cursor: pointer;
 }

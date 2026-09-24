@@ -105,7 +105,6 @@ export default async function Home({ params, searchParams }: HomeProps) {
               design={newDesign}
               imageOverride={redesignMedia.hero}
               key={newDesign}
-              overline={redesignContent.hero.overline}
             />
             <HomeSearch
               content={{

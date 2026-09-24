@@ -8,6 +8,7 @@ import type {
 } from "../../_data/propertyContent";
 import { PropertyImageGrid } from "./PropertyImageGallery";
 import { PropertyTestimonials } from "./PropertyTestimonials";
+import { PropertyAmenitiesNew } from "./PropertyAmenitiesNew";
 
 export async function PropertyDetailContent({
   design = "current",
@@ -78,7 +79,7 @@ export async function PropertyDetailContent({
         <>
           {detailSection}
           {roomSection}
-          {featureSections}
+          <PropertyAmenitiesNew groups={property.featureGroups} />
         </>
       ) : (
         <>

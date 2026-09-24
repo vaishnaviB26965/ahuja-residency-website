@@ -1,0 +1,104 @@
+.thank-you-design-new {
+  background: var(--design-cream);
+  color: var(--design-ink);
+}
+
+.thank-you-design-new h1,
+.thank-you-design-new h2 {
+  font-family: var(--font-site-display);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.thank-you-design-new p {
+  color: var(--design-secondary);
+  font-size: var(--design-body-sm);
+  line-height: 1.65;
+}
+
+.thank-you-new-intro {
+  padding: clamp(3.5rem, 8vw, 7rem) var(--design-page) var(--design-section-y-lg);
+  text-align: center;
+}
+
+.thank-you-new-intro h1 {
+  font-size: var(--design-page-title);
+  text-wrap: balance;
+}
+
+.thank-you-new-intro p {
+  max-width: 33.75rem;
+  margin: 1.125rem auto 0;
+  font-size: var(--design-body-lg);
+  line-height: 1.75;
+}
+
+.thank-you-new-steps {
+  display: grid;
+  max-width: 72rem;
+  margin: auto;
+  padding: 0 var(--design-page) var(--design-section-y-lg);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--design-grid-gap);
+}
+
+.thank-you-new-steps > div {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--design-hairline);
+}
+
+.thank-you-new-steps h2 {
+  margin-bottom: .5rem;
+  font-size: var(--design-card-title);
+}
+
+.thank-you-new-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
+  padding: var(--design-section-y) max(var(--design-page), calc((100% - 65rem) / 2));
+  background: var(--design-stone);
+}
+
+.thank-you-new-contact h2 {
+  margin-bottom: .625rem;
+  font-size: var(--design-section);
+}
+
+.thank-you-new-contact a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.thank-you-new-phone {
+  font-family: var(--font-site-display);
+  font-size: var(--design-subsection);
+}
+
+.thank-you-new-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem 1.375rem;
+  font-size: var(--design-label);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.thank-you-new-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .875rem;
+  padding: var(--design-section-y) var(--design-page);
+}
+
+@media (max-width: 53.75rem) {
+  .thank-you-new-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}

@@ -72,7 +72,7 @@ export function SiteHeaderNew({
       return;
     }
 
-    const desktopQuery = window.matchMedia("(min-width: 68.751rem)");
+    const desktopQuery = window.matchMedia("(width > 73.75rem)");
     const closeAtDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) {
         dialogRef.current?.close();
@@ -150,18 +150,18 @@ export function SiteHeaderNew({
           </ul>
           <Link
             className="site-header-new-cta"
-            href={reviewHref("/#find-a-stay")}
+            href={reviewHref("/blogs/search-listing/")}
           >
-            {t("findStay")}
+            {t("bookStay")}
           </Link>
         </nav>
 
         <div className="site-header-new-mobile-actions">
           <Link
             className="site-header-new-cta"
-            href={reviewHref("/#find-a-stay")}
+            href={reviewHref("/blogs/search-listing/")}
           >
-            {t("findStay")}
+            {t("bookMobile")}
           </Link>
           <button
             aria-controls="new-primary-navigation"
@@ -211,10 +211,13 @@ export function SiteHeaderNew({
             }
           }}
         >
-          {redesignNavigation.map((item) => (
-            <div className="site-header-new-mobile-group" key={item.labelKey}>
-              <Link href={reviewHref(item.href)}>{t(item.labelKey)}</Link>
-              {item.children ? (
+          {redesignNavigation.map((item) =>
+            item.children ? (
+              <details className="site-header-new-mobile-group" key={item.labelKey}>
+                <summary>
+                  {t(item.labelKey)}
+                  <span aria-hidden="true">+</span>
+                </summary>
                 <div>
                   {item.children.map((child) => (
                     <Link href={reviewHref(child.href)} key={child.labelKey}>
@@ -222,9 +225,13 @@ export function SiteHeaderNew({
                     </Link>
                   ))}
                 </div>
-              ) : null}
-            </div>
-          ))}
+              </details>
+            ) : (
+              <div className="site-header-new-mobile-group" key={item.labelKey}>
+                <Link href={reviewHref(item.href)}>{t(item.labelKey)}</Link>
+              </div>
+            ),
+          )}
           <div className="site-header-new-mobile-utility">
             <a href="tel:+918899770770">{t("centralReservations")}</a>
             <Link href={reviewHref("/faqs/")}>{t("help")}</Link>

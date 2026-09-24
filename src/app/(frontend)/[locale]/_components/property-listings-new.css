@@ -1,9 +1,9 @@
 .property-listings-design-new {
   min-height: 70vh;
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem)
+  padding: var(--design-section-y-lg) var(--design-page)
     clamp(4rem, 7vw, 6rem);
-  background: #f5f4f1;
-  color: #12253c;
+  background: var(--design-cream);
+  color: var(--design-ink);
 }
 
 .property-listings-new-heading,
@@ -21,7 +21,7 @@
 }
 
 .property-listings-new-heading p {
-  color: #737b85;
+  color: var(--design-muted);
   font-size: 0.6875rem;
   line-height: 1.4;
   font-weight: 600;
@@ -32,16 +32,16 @@
 .property-listings-new-heading h1 {
   margin-top: 0.625rem;
   font-family: var(--font-site-display);
-  font-size: clamp(1.875rem, 3.6vw, 2.875rem);
+  font-size: var(--design-page-title);
   line-height: 1.1;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 .property-listings-new-heading > span {
   flex: none;
-  color: #737b85;
+  color: var(--design-muted);
   font-size: 0.8125rem;
 }
 
@@ -52,8 +52,8 @@
   gap: 2rem;
   margin-top: clamp(2rem, 4vw, 3rem);
   padding-block: 1.25rem;
-  border-top: 1px solid #dcdbd5;
-  border-bottom: 1px solid #dcdbd5;
+  border-top: 1px solid var(--design-hairline);
+  border-bottom: 1px solid var(--design-hairline);
 }
 
 .property-listings-new-filter h2 {
@@ -68,7 +68,7 @@
   border: 1px solid #c9c7c0;
   border-radius: 0;
   background: white;
-  color: #12253c;
+  color: var(--design-ink);
   font-family: var(--font-site-display);
   font-size: 1rem;
   line-height: 1.25;
@@ -76,12 +76,12 @@
 }
 
 .property-listings-new-list {
-  border-bottom: 1px solid #dcdbd5;
+  border-bottom: 1px solid var(--design-hairline);
 }
 
 .property-listings-new-empty {
   padding-block: 3rem;
-  border-top: 1px solid #dcdbd5;
+  border-top: 1px solid var(--design-hairline);
 }
 
 .property-listings-new-empty h2 {
@@ -93,7 +93,7 @@
 .property-listings-new-empty p {
   max-width: 38rem;
   margin-top: 0.75rem;
-  color: #3c4753;
+  color: var(--design-body);
   line-height: 1.7;
 }
 

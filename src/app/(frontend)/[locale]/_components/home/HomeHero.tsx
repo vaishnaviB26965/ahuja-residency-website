@@ -19,12 +19,10 @@ export function HomeHero({
   content,
   design = "current",
   imageOverride,
-  overline,
 }: {
   content: HomeHeroContent;
   design?: SiteDesign;
   imageOverride?: string;
-  overline?: string;
 }) {
   const { slides } = content;
   const [activeSlide, setActiveSlide] = useState(0);
@@ -122,9 +120,6 @@ export function HomeHero({
         }
         key={activeSlide}
       >
-        {usesNewLayout && overline ? (
-          <p className="home-hero-overline">{overline}</p>
-        ) : null}
         <h1
           className={`home-hero-title font-display max-w-full font-light ${
             usesNewLayout ? "" : "mx-auto w-fit"

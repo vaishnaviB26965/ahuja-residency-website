@@ -1,7 +1,7 @@
 .contact-cta-new {
   padding-top: clamp(3rem, 6vw, 5rem);
   padding-bottom: clamp(3rem, 6vw, 5rem);
-  background: #e9e8e4;
+  background: var(--design-stone);
 }
 
 .contact-cta-new > img {
@@ -9,7 +9,7 @@
 }
 
 .contact-cta-new > div {
-  border: 1px solid #dcdbd5;
+  border: 1px solid var(--design-hairline);
 }
 
 .contact-cta-new > div > div:first-child {
@@ -17,7 +17,7 @@
 }
 
 .contact-cta-new > div > div:last-child {
-  background: #f5f4f1;
+  background: var(--design-cream);
 }
 
 .contact-cta-new a.rounded-full {
@@ -26,9 +26,9 @@
 
 .contact-cta-new .section-heading-title,
 .testimonials-typography-new .section-heading-title {
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-size: var(--design-section);
   line-height: 1.12;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.01em;
   text-transform: none;
 }

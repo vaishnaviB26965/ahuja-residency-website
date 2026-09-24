@@ -63,6 +63,39 @@ export function HelpPageNew({
         </address>
       </section>
 
+      <section aria-labelledby="direct" className="help-new-direct">
+        <h2 id="direct">{content.direct.title}</h2>
+        <p>{content.direct.description}</p>
+        <h3>{content.direct.apartments}</h3>
+        <div className="help-new-direct-grid">
+          {contactContent.directories.serviceApartments.items.map((person) => (
+            <article key={person.label}>
+              <h4>{person.label}</h4>
+              <p>{person.contactName}</p>
+              <a href={`tel:${person.phone}`}>{person.phone}</a>
+            </article>
+          ))}
+        </div>
+        <div className="help-new-direct-teams">
+          <div>
+            <h3>{content.direct.hotels}</h3>
+            <p>{content.direct.hotelsDescription}</p>
+            <a href={`tel:${contactContent.directories.hotels.phone}`}>
+              {contactContent.directories.hotels.phoneDisplay}
+            </a>
+          </div>
+          <div>
+            <h3>{content.direct.events}</h3>
+            <p>{content.direct.eventsDescription}</p>
+            <div className="help-new-direct-phones">
+              {contactContent.directories.events.phones.map((phone) => (
+                <a href={`tel:${phone.phone}`} key={phone.phone}>{phone.phoneDisplay}</a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section
         aria-labelledby="help-new-faqs-title"
         className="help-new-faqs"

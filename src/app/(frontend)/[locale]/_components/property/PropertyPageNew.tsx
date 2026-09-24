@@ -15,6 +15,9 @@ import { PropertyGalleryNew } from "./PropertyImageGallery";
 import { PropertyRelatedProperties } from "./PropertyRelatedProperties";
 
 type PropertyNewLabels = {
+  amenities: string;
+  bookingAction: string;
+  callReservations: string;
   breadcrumb: string;
   faqs: string;
   floorPlans: string;
@@ -32,6 +35,7 @@ type PropertyNewLabels = {
 
 export function PropertyPageNew({
   booking,
+  reservations,
   categoryLabel,
   homeLabel,
   labels,
@@ -39,6 +43,7 @@ export function PropertyPageNew({
   relatedListings,
 }: {
   booking: BookingConfig | null;
+  reservations: { phone: string; phoneDisplay: string };
   categoryLabel: string;
   homeLabel: string;
   labels: PropertyNewLabels;
@@ -58,8 +63,8 @@ export function PropertyPageNew({
     },
     {
       href: "#amenities-1",
-      label: property.featureGroups[0]?.title ?? "",
-      visible: property.featureGroups.length > 0,
+      label: labels.amenities,
+      visible: property.featureGroups.some((group) => group.items.some((item) => item.label.trim())),
     },
     {
       href: `#${locationId}`,
@@ -109,6 +114,12 @@ export function PropertyPageNew({
               : labels.serviceApartment}
           </p>
           <h1>{property.name}</h1>
+          <div className="property-new-heading-actions">
+            <a className="design-button" href="#property-booking">{labels.bookingAction}</a>
+            <a href={`tel:${reservations.phone}`} aria-label={labels.callReservations}>
+              {reservations.phoneDisplay}
+            </a>
+          </div>
           <p className="property-new-city">{property.city}</p>
           {property.googleReviewsUrl ? (
             <a
@@ -131,7 +142,7 @@ export function PropertyPageNew({
           ))}
         </nav>
 
-        <div className="property-new-action">
+        <div className="property-new-action" id="property-booking" tabIndex={-1}>
           <PropertyActionCard
             booking={booking}
             propertyName={property.name}

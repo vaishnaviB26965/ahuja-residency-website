@@ -1,0 +1,117 @@
+/* September 2026 handoff. Keep the review system out of clean-URL pages. */
+html:has([data-site-design="new"]) {
+  --design-ink: #12253c;
+  --design-primary: #123a66;
+  --design-cream: #f5f4f1;
+  --design-stone: #e9e8e4;
+  --design-white: #fff;
+  --design-hairline: #dcdbd5;
+  --design-hairline-soft: #e2e0da;
+  --design-control: #c3c7cb;
+  --design-body: #3c4753;
+  --design-secondary: #5e6670;
+  /* The supplied #737b85 is only 3.90:1 on cream. This is 5.29:1. */
+  --design-muted: #5e6670;
+  --design-bronze: #b4763a;
+  --design-sand: #c9b896;
+  --design-link-hover: #9c5b3f;
+
+  --design-hero: clamp(2.125rem, 4.6vw, 3.75rem);
+  --design-page-title: clamp(1.875rem, 3.6vw, 2.875rem);
+  --design-property-title: clamp(2rem, 4.4vw, 3.5rem);
+  --design-section: clamp(1.625rem, 3vw, 2.375rem);
+  --design-subsection: clamp(1.5rem, 2.4vw, 1.875rem);
+  --design-group: clamp(1.3125rem, 2vw, 1.625rem);
+  --design-card-title: 1.375rem;
+  --design-body-lg: 1rem;
+  --design-body-size: 0.9375rem;
+  --design-body-sm: 0.90625rem;
+  --design-label: 0.84375rem;
+  --design-meta: 0.8125rem;
+  --design-eyebrow: 0.65625rem;
+  --design-button: 0.8125rem;
+
+  --design-page: clamp(1.25rem, 4vw, 3.5rem);
+  --design-section-y: clamp(2.5rem, 5vw, 4rem);
+  --design-section-y-lg: clamp(2.75rem, 5vw, 4.5rem);
+  --design-grid-gap: 2.5rem;
+  --design-shadow-dropdown: 0 1rem 2.375rem rgb(9 20 34 / 14%);
+  --design-ease: cubic-bezier(.2, .6, .2, 1);
+  --design-duration-ui: .2s;
+
+  --color-page: var(--design-cream);
+  --color-surface: var(--design-white);
+  --color-ink: var(--design-ink);
+  --color-muted: var(--design-secondary);
+  --color-brand: var(--design-primary);
+  --color-brand-deep: var(--design-ink);
+  --color-rule: var(--design-hairline);
+}
+
+html:has([data-site-design="new"]) :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.design-page-intro {
+  border-bottom: 1px solid var(--design-hairline);
+  padding: var(--design-section-y-lg) var(--design-page);
+  background: var(--design-cream);
+  text-align: center;
+}
+
+.design-page-intro h1 {
+  color: var(--design-ink);
+  font-family: var(--font-site-display);
+  font-size: var(--design-page-title);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+.design-label {
+  font-size: var(--design-label);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.design-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--design-primary);
+  padding: 1rem 2rem;
+  background: var(--design-primary);
+  color: var(--design-white);
+  font-size: var(--design-button);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background-color var(--design-duration-ui) var(--design-ease);
+}
+
+.design-button-outline {
+  background: transparent;
+  color: var(--design-primary);
+}
+
+.design-button:hover {
+  border-color: var(--design-link-hover);
+  background: var(--design-link-hover);
+  color: var(--design-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has([data-site-design="new"]) *,
+  html:has([data-site-design="new"]) *::before,
+  html:has([data-site-design="new"]) *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

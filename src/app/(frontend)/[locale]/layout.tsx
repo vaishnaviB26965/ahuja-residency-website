@@ -12,6 +12,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import "../../globals.css";
 import "../../design-fonts.css";
+import "../../design-system.css";
 import { DesignReviewToolbar } from "@/app/_components/DesignReviewToolbar";
 import { isPublicLocale, publicLocales } from "@/i18n/locales";
 import { metadataBase } from "@/i18n/page-metadata";

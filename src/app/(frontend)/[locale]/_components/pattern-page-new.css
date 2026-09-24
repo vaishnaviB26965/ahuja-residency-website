@@ -1,18 +1,18 @@
 .pattern-page-new {
-  --pattern-page: #f5f4f1;
-  --pattern-panel: #e9e8e4;
-  --pattern-ink: #12253c;
-  --pattern-copy: #3c4753;
-  --pattern-muted: #737b85;
-  --pattern-rule: #dcdbd5;
-  --pattern-blue: #123a66;
+  --pattern-page: var(--design-cream);
+  --pattern-panel: var(--design-stone);
+  --pattern-ink: var(--design-ink);
+  --pattern-copy: var(--design-body);
+  --pattern-muted: var(--design-muted);
+  --pattern-rule: var(--design-hairline);
+  --pattern-blue: var(--design-primary);
   background: var(--pattern-page);
   color: var(--pattern-ink);
 }
 
 .pattern-page-new .centered-intro {
   min-height: 0;
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
   border-bottom: 1px solid var(--pattern-rule);
 }
 
@@ -21,7 +21,7 @@
 }
 
 .pattern-page-new .centered-intro p:first-child {
-  color: #9c5b3f;
+  color: var(--design-link-hover);
   font-family: var(--font-site-sans);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -31,8 +31,8 @@
 
 .pattern-page-new .centered-intro h2 {
   color: var(--pattern-ink);
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
-  font-weight: 300;
+  font-size: var(--design-section);
+  font-weight: 400;
   letter-spacing: -0.015em;
 }
 
@@ -59,7 +59,7 @@
   min-height: 0;
   margin-inline: auto;
   gap: clamp(1.75rem, 4vw, 4rem);
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--design-page);
 }
 
 .pattern-page-new .feature-panel-image {
@@ -77,7 +77,7 @@
 }
 
 .pattern-page-new .feature-panel-copy > p:first-child {
-  color: #9c5b3f;
+  color: var(--design-link-hover);
   font-family: var(--font-site-sans);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -87,7 +87,7 @@
 .pattern-page-new .feature-panel-copy h2 {
   color: var(--pattern-ink);
   font-size: clamp(1.625rem, 3vw, 2.125rem);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.01em;
 }
 
@@ -102,7 +102,7 @@
 
 .pattern-page-new .dining-contact-new {
   height: auto;
-  padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(3rem, 6vw, 5rem) var(--design-page);
   background: var(--pattern-panel);
 }
 
@@ -122,8 +122,8 @@
 
 .pattern-page-new .dining-contact-new h2 {
   color: var(--pattern-ink);
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
-  font-weight: 300;
+  font-size: var(--design-section);
+  font-weight: 400;
 }
 
 .pattern-page-new .dining-contact-new a.rounded-\[25px\] {
@@ -131,7 +131,7 @@
 }
 
 .pattern-page-new .event-location-intro {
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
   border-bottom: 1px solid var(--pattern-rule);
 }
 
@@ -141,14 +141,14 @@
 
 .pattern-page-new .event-location-intro h2 {
   color: var(--pattern-ink);
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
-  font-weight: 300;
+  font-size: var(--design-section);
+  font-weight: 400;
   letter-spacing: -0.015em;
   text-transform: none;
 }
 
 .pattern-page-new .event-location-intro > div > p:first-child {
-  color: #9c5b3f;
+  color: var(--design-link-hover);
   font-family: var(--font-site-sans);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -161,7 +161,7 @@
 }
 
 .pattern-page-new .event-location-groups {
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
 }
 
 .pattern-page-new .event-location-groups section + section {
@@ -170,8 +170,8 @@
 
 .pattern-page-new .event-location-groups h2 {
   color: var(--pattern-ink);
-  font-weight: 300;
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-weight: 400;
+  font-size: var(--design-section);
 }
 
 .pattern-page-new .event-location-groups article {
@@ -184,7 +184,7 @@
 
 .pattern-page-new .facts-grid {
   min-height: 0;
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
 }
 
 .pattern-page-new .facts-grid > div {
@@ -200,7 +200,7 @@
 
 .pattern-page-new .facts-grid h3 {
   color: var(--pattern-ink);
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .pattern-page-new .facts-grid p {
@@ -212,20 +212,20 @@
 }
 
 .pattern-page-new .location-band h2 {
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
-  font-weight: 300;
+  font-size: var(--design-section);
+  font-weight: 400;
 }
 
 .pattern-page-new .location-map-panel {
   height: auto;
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
   background: var(--pattern-panel);
 }
 
 .pattern-page-new .location-map-panel h2 {
   color: var(--pattern-ink);
   font-size: clamp(1.625rem, 3vw, 2.125rem);
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .pattern-page-new .location-map-panel a {
@@ -236,7 +236,7 @@
 
 .pattern-page-new .cafe-reservation-notice {
   height: auto;
-  padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(3rem, 6vw, 5rem) var(--design-page);
 }
 
 .pattern-page-new .cafe-reservation-notice > div {
@@ -249,8 +249,8 @@
 .pattern-page-new .banquets-introduction h2,
 .pattern-page-new .banquet-halls-heading h2 {
   color: var(--pattern-ink);
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
-  font-weight: 300;
+  font-size: var(--design-section);
+  font-weight: 400;
   text-transform: none;
 }
 
@@ -266,7 +266,7 @@
 
 .pattern-page-new .cafe-locations-panel {
   height: auto;
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
   background: var(--pattern-panel);
 }
 
@@ -290,7 +290,7 @@
   min-height: 0;
   height: auto;
   margin-top: 0;
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
   border-bottom: 1px solid var(--pattern-rule);
 }
 
@@ -299,18 +299,18 @@
   height: auto;
   margin-top: 0;
   align-items: center;
-  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(2rem, 4vw, 3rem) var(--design-page);
 }
 
 .pattern-page-new .service-lead-label {
   min-height: 0;
   margin: 0;
-  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(2rem, 4vw, 3rem) var(--design-page);
   border-bottom: 1px solid var(--pattern-rule);
 }
 
 .pattern-page-new .service-lead-label p {
-  color: #9c5b3f;
+  color: var(--design-link-hover);
   font-family: var(--font-site-sans);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -321,14 +321,14 @@
 .pattern-page-new .service-lead-panel {
   min-height: 0;
   gap: clamp(2rem, 5vw, 5rem);
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
   text-align: left;
 }
 
 .pattern-page-new .service-lead-panel h2 {
   color: var(--pattern-ink);
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
-  font-weight: 300;
+  font-size: var(--design-section);
+  font-weight: 400;
   letter-spacing: -0.015em;
 }
 
@@ -364,7 +364,7 @@
 .pattern-page-new .service-feature > div {
   min-height: 0;
   gap: clamp(1.75rem, 4vw, 4rem);
-  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--design-page);
 }
 
 .pattern-page-new .service-feature > div > div {
@@ -381,7 +381,7 @@
 .pattern-page-new .service-feature h2 {
   color: var(--pattern-ink);
   font-size: clamp(1.625rem, 3vw, 2.125rem);
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .pattern-page-new .service-feature p,
@@ -392,12 +392,12 @@
 .pattern-page-new .hospitality-services {
   min-height: 0;
   margin: 0;
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
 }
 
 .pattern-page-new .hospitality-services > div:first-child p,
 .pattern-page-new .partner-differences > div > div:first-child > p {
-  color: #9c5b3f;
+  color: var(--design-link-hover);
   font-family: var(--font-site-sans);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -412,8 +412,8 @@
 .pattern-page-new .partner-reasons h2,
 .pattern-page-new .partner-leadership h2 {
   color: var(--pattern-ink);
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
-  font-weight: 300;
+  font-size: var(--design-section);
+  font-weight: 400;
   letter-spacing: -0.015em;
 }
 
@@ -432,7 +432,7 @@
 .pattern-page-new .hospitality-services article h3,
 .pattern-page-new .hospitality-contacts article h3 {
   color: var(--pattern-ink);
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .pattern-page-new .hospitality-services article p,
@@ -443,13 +443,13 @@
 .pattern-page-new .asset-management-heading {
   min-height: 0;
   margin: 0;
-  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(2rem, 4vw, 3rem) var(--design-page);
   background: var(--pattern-page);
 }
 
 .pattern-page-new .hospitality-contacts {
   margin: 0;
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
 }
 
 .pattern-page-new .hospitality-contacts > div:last-child {
@@ -467,7 +467,7 @@
 .pattern-page-new .partner-differences {
   min-height: 0;
   margin: 0;
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
   background: var(--pattern-ink);
   color: var(--pattern-page);
 }
@@ -488,7 +488,7 @@
 
 .pattern-page-new .partner-reasons,
 .pattern-page-new .partner-leadership {
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
 }
 
 .pattern-page-new .partner-reasons > h2,
@@ -511,7 +511,7 @@
 
 .pattern-page-new .partner-reasons article h3 {
   color: var(--pattern-ink);
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .pattern-page-new .partner-reasons article p,
@@ -536,14 +536,14 @@
 }
 
 .pattern-page-new .events-new-capacity {
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
 }
 
 .pattern-page-new .events-new-capacity h2 {
   color: var(--pattern-ink);
   text-align: left;
-  font-size: clamp(1.75rem, 3vw, 2.375rem);
-  font-weight: 300;
+  font-size: var(--design-section);
+  font-weight: 400;
 }
 
 .pattern-page-new .events-new-capacity table {
@@ -621,9 +621,9 @@
 }
 
 .contact-typography-new h2.font-display {
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-size: var(--design-section);
   line-height: 1.12;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.01em;
 }
 
@@ -655,9 +655,9 @@
 }
 
 .status-typography-new h2 {
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-size: var(--design-section);
   line-height: 1.12;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.01em;
 }
 

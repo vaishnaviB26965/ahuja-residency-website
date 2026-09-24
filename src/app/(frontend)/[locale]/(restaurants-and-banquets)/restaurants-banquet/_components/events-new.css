@@ -1,11 +1,11 @@
 .events-design-new {
-  --events-page: #f5f4f1;
-  --events-panel: #e9e8e4;
-  --events-ink: #12253c;
-  --events-copy: #3c4753;
-  --events-muted: #5e6670;
-  --events-rule: #dcdbd5;
-  --events-blue: #123a66;
+  --events-page: var(--design-cream);
+  --events-panel: var(--design-stone);
+  --events-ink: var(--design-ink);
+  --events-copy: var(--design-body);
+  --events-muted: var(--design-secondary);
+  --events-rule: var(--design-hairline);
+  --events-blue: var(--design-primary);
   background: var(--events-page);
   color: var(--events-ink);
 }
@@ -16,7 +16,7 @@
   grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
   align-items: start;
   gap: clamp(2rem, 5vw, 5rem);
-  padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y-lg) var(--design-page);
 }
 
 .events-new-introduction {
@@ -29,12 +29,12 @@
 .events-new-capacity h2,
 .events-new-type-grid h3 {
   font-family: var(--font-site-display);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.015em;
 }
 
 .events-new-introduction h1 {
-  font-size: clamp(1.875rem, 3.6vw, 2.875rem);
+  font-size: var(--design-page-title);
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
@@ -76,7 +76,7 @@
 }
 
 .events-new-action:hover {
-  background: #9c5b3f;
+  background: var(--design-link-hover);
 }
 
 .events-new-text-action {
@@ -92,7 +92,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.75rem, 1.4vw, 1.125rem);
-  padding: 0 clamp(1.25rem, 4vw, 3.5rem) clamp(2.5rem, 4.6vw, 4rem);
+  padding: 0 var(--design-page) var(--design-section-y);
 }
 
 .events-new-gallery-image {
@@ -107,15 +107,15 @@
 }
 
 .events-new-types {
-  padding: clamp(2.5rem, 4.6vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
-  background: #12253c;
-  color: #f5f4f1;
+  padding: var(--design-section-y) var(--design-page);
+  background: var(--design-ink);
+  color: var(--design-cream);
 }
 
 .events-new-types > h2,
 .events-new-contact h2,
 .events-new-capacity h2 {
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-size: var(--design-section);
   line-height: 1.12;
 }
 
@@ -140,12 +140,12 @@
   width: 1.875rem;
   height: 1.875rem;
   margin-bottom: 1.25rem;
-  color: #c9b896;
+  color: var(--design-sand);
 }
 
 .events-new-type-grid h3 {
   margin-top: 0;
-  color: #f5f4f1;
+  color: var(--design-cream);
   font-size: 1.3125rem;
   line-height: 1.2;
   font-weight: 400;
@@ -166,7 +166,7 @@
   align-self: flex-start;
   margin-top: auto;
   padding-top: 1rem;
-  color: #f5f4f1;
+  color: var(--design-cream);
   font-size: 0.75rem;
   font-weight: 600;
   text-decoration: underline;
@@ -192,7 +192,7 @@
 
 
 .events-design-new .events-new-capacity {
-  padding: clamp(2.5rem, 4.6vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding: var(--design-section-y) var(--design-page);
 }
 
 .events-design-new .events-new-capacity > div {
@@ -242,7 +242,7 @@
 .events-design-new .events-new-capacity thead th {
   border-top: 0;
   padding-top: 0;
-  color: #737b85;
+  color: var(--design-muted);
   font-size: 0.6875rem;
   line-height: 1.4;
   font-weight: 600;
@@ -272,7 +272,7 @@
 }
 
 .events-new-contact {
-  padding-block: clamp(2.5rem, 4.6vw, 4rem);
+  padding-block: var(--design-section-y);
   background: var(--events-panel);
 }
 

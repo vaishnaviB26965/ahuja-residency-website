@@ -68,7 +68,9 @@
     "japaneseGuestServices": "Japanese Guest Services",
     "japaneseGuestServicesDescription": "Learn about Yuhi Hospitality",
     "limePropCare": "LimeProp Care",
-    "yuhiHospitality": "Yuhi Hospitality"
+    "yuhiHospitality": "Yuhi Hospitality",
+    "bookStay": "Book a stay",
+    "bookMobile": "Book"
   },
   "footer": {
     "summary": "Established in 1982, Ahuja Residences is one of India's leading providers of diverse and quality accommodation solutions.",
@@ -133,7 +135,13 @@
       "apartmentsHeading": "Apartments",
       "hotelOverview": "About this hotel",
       "apartmentOverview": "A place to settle in",
-      "location": "Location"
+      "location": "Location",
+      "amenities": "Amenities",
+      "allAmenities": "View all {count} amenities",
+      "fewerAmenities": "Show fewer",
+      "bookStay": "Book a stay",
+      "enquire": "Enquire about this stay",
+      "callReservations": "Call central reservations"
     }
   },
   "propertyListings": {

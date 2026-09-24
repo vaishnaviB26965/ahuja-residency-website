@@ -68,7 +68,9 @@
     "japaneseGuestServices": "日本人ゲスト向けサービス",
     "japaneseGuestServicesDescription": "Yuhi Hospitalityについて",
     "limePropCare": "LimeProp Care",
-    "yuhiHospitality": "Yuhi Hospitality"
+    "yuhiHospitality": "Yuhi Hospitality",
+    "bookStay": "宿泊予約",
+    "bookMobile": "予約"
   },
   "footer": {
     "summary": "1982年創業のAhuja Residencesは、多様で質の高い宿泊ソリューションを提供するインド有数の企業です。",
@@ -133,7 +135,13 @@
       "apartmentsHeading": "アパートメント",
       "hotelOverview": "このホテルについて",
       "apartmentOverview": "暮らすように過ごす場所",
-      "location": "所在地"
+      "location": "所在地",
+      "amenities": "設備・サービス",
+      "allAmenities": "すべての設備・サービス（{count}件）を見る",
+      "fewerAmenities": "表示を減らす",
+      "bookStay": "宿泊予約",
+      "enquire": "この施設に問い合わせる",
+      "callReservations": "総合予約窓口に電話する"
     }
   },
   "propertyListings": {

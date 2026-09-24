@@ -92,9 +92,6 @@ export function RestaurantsPageNew({
         ) : null}
         <div aria-hidden="true" className="restaurants-new-hero-overlay" />
         <div className="restaurants-new-hero-copy">
-          <p className="restaurants-new-overline">
-            {content.redesign.eyebrow}
-          </p>
           <h1 id="restaurants-new-title">{content.hero.title}</h1>
           <div className="restaurants-new-hero-description">
             <p>{content.redesign.description}</p>
@@ -181,9 +178,6 @@ export function RestaurantsPageNew({
           className="restaurants-new-feature restaurants-new-feature-muted restaurants-new-section"
         >
           <div className="restaurants-new-feature-copy">
-            <p className="restaurants-new-overline restaurants-new-overline-accent">
-              {content.redesign.asagaoEyebrow}
-            </p>
             <h2 id="restaurants-new-asagao-title">
               {content.redesign.asagaoTitle}
             </h2>

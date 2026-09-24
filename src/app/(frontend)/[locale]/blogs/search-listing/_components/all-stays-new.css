@@ -1,16 +1,16 @@
 .all-stays-design-new {
-  --all-stays-page: #f5f4f1;
-  --all-stays-ink: #12253c;
-  --all-stays-copy: #3c4753;
-  --all-stays-muted: #737b85;
-  --all-stays-rule: #dcdbd5;
+  --all-stays-page: var(--design-cream);
+  --all-stays-ink: var(--design-ink);
+  --all-stays-copy: var(--design-body);
+  --all-stays-muted: var(--design-muted);
+  --all-stays-rule: var(--design-hairline);
   min-height: 70vh;
   background: var(--all-stays-page);
   color: var(--all-stays-ink);
 }
 
 .all-stays-search {
-  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  padding-inline: var(--design-page);
   border-bottom: 1px solid var(--all-stays-rule);
   background: white;
 }
@@ -23,7 +23,7 @@
 }
 
 .all-stays-type-nav {
-  padding: 1.125rem clamp(1.25rem, 4vw, 3.5rem);
+  padding: 1.125rem var(--design-page);
   border-bottom: 1px solid var(--all-stays-rule);
 }
 
@@ -39,7 +39,7 @@
   display: block;
   padding-bottom: 0.25rem;
   border-bottom: 1px solid transparent;
-  color: #5e6670;
+  color: var(--design-secondary);
   font-size: 0.875rem;
   line-height: 1.4;
 }
@@ -54,7 +54,7 @@
 .all-stays-results {
   max-width: 82.5rem;
   margin-inline: auto;
-  padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem)
+  padding: clamp(2rem, 4vw, 3.5rem) var(--design-page)
     clamp(4rem, 7vw, 6rem);
 }
 
@@ -70,7 +70,7 @@
   font-family: var(--font-site-display);
   font-size: clamp(1.625rem, 3vw, 2.25rem);
   line-height: 1.1;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.015em;
 }
 
@@ -103,7 +103,7 @@
   display: inline-block;
   margin-top: 1.25rem;
   border-bottom: 1px solid currentColor;
-  color: #123a66;
+  color: var(--design-primary);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.06em;

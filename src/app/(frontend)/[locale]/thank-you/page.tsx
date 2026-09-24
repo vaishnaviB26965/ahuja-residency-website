@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { getContactContent } from "@/content/contact";
 import { getStatusPagesContent } from "@/content/status-pages";
 import { addDesignReviewToHref, resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
-import { PageIntroNew } from "../_components/PageIntroNew";
 import { PageHero } from "../_components/PageHero";
+import { ThankYouPageNew } from "./ThankYouPageNew";
 
 type ThankYouPageProps = {
   params: Promise<{ locale: Locale }>;
@@ -37,16 +38,13 @@ export default async function ThankYouPage({
   const review = resolveDesignReview(query.design);
   const usesNewDesign = review.design === "new";
 
+  if (usesNewDesign) {
+    return <ThankYouPageNew content={content.redesign} contact={getContactContent(locale).hero} />;
+  }
+
   return (
-    <main
-      className={usesNewDesign ? "blog-design-system status-typography-new" : undefined}
-      id="main-content"
-    >
-      {usesNewDesign ? (
-        <PageIntroNew title={content.heroTitle} />
-      ) : (
-        <PageHero title={content.heroTitle} />
-      )}
+    <main id="main-content">
+      <PageHero title={content.heroTitle} />
       <section className="relative isolate flex min-h-[540px] items-center justify-center overflow-hidden px-5 py-20 text-center text-white nav:min-h-[690px]">
         <Image
           alt={content.imageAlt}
@@ -61,7 +59,7 @@ export default async function ThankYouPage({
             {content.message}
           </h2>
           <Link
-            className={`mt-10 inline-flex min-h-12 items-center justify-center border border-white px-7 font-semibold transition-colors hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${usesNewDesign ? "rounded-none" : "rounded-full"}`}
+            className="mt-10 inline-flex min-h-12 items-center justify-center rounded-full border border-white px-7 font-semibold transition-colors hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             href={
               review.enabled
                 ? addDesignReviewToHref(content.home.href, review.design)
