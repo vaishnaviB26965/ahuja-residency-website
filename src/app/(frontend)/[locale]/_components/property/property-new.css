@@ -578,16 +578,8 @@
     display: none;
   }
 
-  .property-new-gallery {
-    padding-inline: 0;
-  }
-
   .property-gallery-new-image:not(:first-child) {
-    display: none;
-  }
-
-  .property-gallery-new-image:first-child {
-    height: clamp(16rem, 75vw, 21rem);
+    height: clamp(6.5625rem, 26vw, 10rem);
   }
 
   .property-new-content [id^="amenities-"] ul {

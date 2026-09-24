@@ -82,7 +82,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(1.75rem, 5vw, 5rem);
+  gap: clamp(1.25rem, 2.4vw, 2.125rem);
 }
 
 .restaurants-new-feature-image{
@@ -93,7 +93,7 @@
 }
 
 .restaurants-new-feature-copy {
-  padding-top: clamp(0rem, 2vw, 1.5rem);
+  padding-top: 0;
 }
 
 .restaurants-new-labels {
@@ -204,6 +204,10 @@
   color: white;
 }
 
+.restaurants-new-feature:not(.restaurants-new-feature-muted) {
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
 .restaurants-new-locations {
   padding-top: 0;
 }
@@ -280,7 +284,7 @@
 .restaurants-new-feature-muted {
   max-width: none;
   padding-inline: max(clamp(1.25rem, 4vw, 3.5rem), calc((100% - 90rem) / 2 + 3.5rem));
-  background: #e9e8e4;
+  background: var(--restaurants-page);
 }
 
 .restaurants-new-overline-accent {
@@ -298,6 +302,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: clamp(1.75rem, 5vw, 5rem);
+  margin-inline: clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(2rem, 3.6vw, 3rem) 0 clamp(2.5rem, 4.6vw, 4rem);
   border-top: 1px solid var(--restaurants-rule);
 }
 

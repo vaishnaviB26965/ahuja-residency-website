@@ -125,6 +125,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         </div>
         <NewFooterLinks
           links={[
+            [navigation("allStays"), redesignLink("/blogs/search-listing/")],
             [navigation("hotels"), redesignLink("/hotels/")],
             [navigation("apartments"), redesignLink("/service-apartments/")],
             [navigation("managedHousing"), redesignLink("/managed-housing/")],
@@ -134,6 +135,10 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         <NewFooterLinks
           links={[
             [footer("redesign.story"), redesignLink("/about-us/")],
+            [navigation("leadership"), redesignLink("/our-team/")],
+            [navigation("managedHousing"), redesignLink("/managed-housing/")],
+            [navigation("limePropCare"), redesignLink("/our-team/#sister-companies")],
+            [navigation("yuhiHospitality"), redesignLink("/our-team/#sister-companies")],
             [navigation("partner"), redesignLink("/partner-with-us/")],
             [navigation("careers"), redesignLink("/careers/")],
           ]}
@@ -175,7 +180,7 @@ function FooterLinks({
       <h2 className="font-display text-[1.3125rem] leading-[1.2] font-normal text-[#e8e8de]">{title}</h2>
       <ul className="mt-5 space-y-3 text-[0.9375rem] leading-[1.65] text-white">
         {links.map(([label, href]) => (
-          <li key={href}>
+          <li key={`${label}-${href}`}>
             <Link className="hover:underline" href={href}>
               {label}
             </Link>
@@ -218,7 +223,7 @@ function NewFooterLinks({
       <h2>{title}</h2>
       <ul>
         {links.map(([label, href]) => (
-          <li key={href}>
+          <li key={`${label}-${href}`}>
             <Link href={href}>{label}</Link>
           </li>
         ))}

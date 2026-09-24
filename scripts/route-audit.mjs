@@ -16,12 +16,14 @@ const frontendRoot = resolve("src/app/(frontend)/[locale]");
 const webStoriesRoot = resolve("src/app/(web-stories)");
 const manifestPath = resolve("src/i18n/public-routes.txt");
 const noindexPaths = new Set([
+  "/our-team/",
   "/blogs/search-listing/",
   "/booking-confirmation/",
   "/thank-you/",
 ]);
 const redirectPaths = new Set(["/careers/"]);
 const policySourcePaths = new Map([
+  ["/our-team/", resolve("src/app/(frontend)/[locale]/our-team/page.tsx")],
   [
     "/blogs/search-listing/",
     resolve(

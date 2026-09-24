@@ -156,6 +156,47 @@ deletion and role changes run only through Production.
 
 ## Rollback and recovery
 
+- The rendered design-fidelity follow-up was released and promoted as
+  `dpl_GhTMLUaHUParixsdaS7Z35hMckrU` on 2026-09-15 (2026-09-16 UTC).
+  This source-only CLI snapshot includes the Story/Team split below plus the
+  supported visual and responsive fixes recorded in the
+  [audit](research/design-page-structure-audit-2026-09-15.md#rendered-fidelity-follow-up).
+  All 22 EN/JA redesigned page checks and the runnable Story/Team route checks
+  passed against the public alias. Browser verification of the old About Team
+  fragment reached the new Team page with six biography previews, no mobile
+  overflow and no browser errors. Deployment-scoped error logs were empty during
+  verification. No migration or shared-CMS content write was performed.
+  The September 24 baseline commit captures this source snapshot on top of
+  `88065a7`. Push that baseline before a later Git-triggered release so the
+  deployed Story/Team and fidelity fixes remain included.
+  The preceding compatible release is `dpl_Epuc5jV3tqekPpJ3GXUSZxpgmZYE`.
+
+- The Story/Team split and navigation correction was released from a source-only
+  snapshot of the reviewed working tree as `dpl_Epuc5jV3tqekPpJ3GXUSZxpgmZYE`
+  on 2026-09-15 (2026-09-16 UTC). Its source changes on top of `88065a7` are
+  included in the September 24 baseline commit described above. Hosted checks
+  passed before promotion: separate EN Story/Team and JA
+  Team return 200, current Team redirects to About, Admin returns 200 and anonymous
+  Users returns 403. No new migration or CMS content write was needed for this slice.
+
+- On 2026-09-15 (2026-09-16 UTC), Git deployment `88065a7` reached Ready but
+  property queries failed because shared PostgreSQL lacked
+  `properties.redesign_homepage_image_id`. Production was temporarily rolled back
+  to `4286da0`. A fresh private public-schema backup was restored into an isolated
+  local database; the migration passed there before it was applied to the shared
+  CMS. All 17 migrations now report applied. Properties (41), Media (1,079), Posts
+  (62), and Venues (16) retained their counts. Backup SHA-256:
+  `38f25650aedbdd6f67610299411cb6f814f9bf55f8bf611ea1922d24651ea357`.
+  Deployment `dpl_CzbE9qRA7w8E6LWaVsDZgameJzJM` (`88065a7`) was then promoted
+  again after its new homepage returned 200 with the expected content. Live checks
+  passed for current/new English homepages, the Japanese new homepage, Stays,
+  Dining, Events, Blog and Admin. Anonymous Users remained 403 and GraphQL 404.
+  Desktop and 390px homepage checks showed no overflow or browser errors; the
+  AIR Property route also rendered successfully at 390px. Publishing
+  the six approved image selections remains a separate authenticated CMS step
+  tracked in ROADMAP.md. A Ready build alone does not establish runtime schema
+  compatibility.
+
 - For an isolated migration rehearsal without a scheduled provider backup, retain a
   reviewed same-project in-database rollback copy of its existing public tables and schema
   metadata until the migration and validation checks pass, then remove it explicitly.

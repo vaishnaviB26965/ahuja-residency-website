@@ -14,10 +14,10 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
     <>
       <section className="about-new-team" id="our_team">
         <header>
-          <h2>{content.redesign.teamTitle}</h2>
+          <h1>{content.redesign.teamTitle}</h1>
           <p>{content.redesign.teamIntroduction}</p>
-          <h2>{content.redesign.boardTitle}</h2>
         </header>
+        <h2 className="about-new-board-title">{content.redesign.boardTitle}</h2>
         <div className="about-new-board-grid">
           {directors.map((director) => (
             <article key={director.id}>
@@ -32,18 +32,21 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
               <div className="about-new-board-copy">
                 <p className="about-new-role">{director.role}</p>
                 <h3>{director.name}</h3>
-                <DirectorDialogTrigger dialogId={`director-${director.id}`} label={content.directors.knowMore} name={director.name} />
-                {director.linkedin ? (
-                  <a
-                    aria-label={`${director.name}: ${content.directors.linkedinLabel}`}
-                    className="about-new-linkedin"
-                    href={director.linkedin}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    {content.directors.linkedinLabel}
-                  </a>
-                ) : null}
+                <p className="about-new-board-biography">{director.biographyBeforeList[0]}</p>
+                <div className="about-new-board-actions">
+                  <DirectorDialogTrigger dialogId={`director-${director.id}`} label={content.directors.knowMore} name={director.name} />
+                  {director.linkedin ? (
+                    <a
+                      aria-label={`${director.name}: ${content.directors.linkedinLabel}`}
+                      className="about-new-linkedin"
+                      href={director.linkedin}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      {content.directors.linkedinLabel}
+                    </a>
+                  ) : null}
+                </div>
               </div>
             </article>
           ))}

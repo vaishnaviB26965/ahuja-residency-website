@@ -54,11 +54,22 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 **Do**
 
+- [ ] Reconcile the September 24 designer handoff in small `?design=new` slices;
+  see the [handoff comparison](research/designer-handoff-audit-2026-09-24.md) for
+  page differences, evidence and proposed order. Start with scoped typography and
+  shared style tokens, then navigation and page refinements. Resolve conflicting
+  title rules, muted-text contrast, Team/Sister Companies presentation and contact
+  numbers before adopting those details. Preserve current-design behavior and the
+  existing product/integration gates below; the new pack supplies no new imagery.
+- [x] Render and compare all eleven supplied page designs plus the shared shell at
+  desktop/mobile sizes; integrate supported composition fixes. See the
+  [rendered fidelity audit](research/design-page-structure-audit-2026-09-15.md#rendered-fidelity-follow-up).
+  This closes that comparison pass, not the content approvals and product decisions below.
 - Review evidence for the completed meeting-feedback slices is recorded in
   [September 14 implementation review](research/redesign-feedback-2026-09-14.md).
   The image follow-up now selects the six exact supplied photographs in the local
   CMS and restores their image sizing and homepage overlay header. Shared-CMS
-  migration/publication and final photo-rights approval remain open.
+  schema migration is complete; image publication and final photo-rights approval remain open.
 - [x] Audit all supplied imagery: [file-by-file image audit](research/supplied-image-audit-2026-09-14.md).
   Restore the complete ET logo, contain Blog cover artwork instead of clipping
   printed branding, use the supplied larger conference master, and share the
@@ -199,8 +210,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   already owns the complete published Hotel and Service Apartment ordering. The
   carousel selects the six supplied-design properties from that source and keeps each verified link; it does not copy the
   preliminary HTML's unverified sector, description, price, or rating placeholders.
-  Apply `20260914_193001_redesign_homepage_image` before deploying this slice and
-  publish the six approved `New design homepage image` selections through the
+  Migration `20260914_193001_redesign_homepage_image` was applied to the shared CMS
+  on 2026-09-15 after backup/restore rehearsal; see [DEPLOYMENT.md](DEPLOYMENT.md).
+  Publish the six approved `New design homepage image` selections through the
   authenticated Production CMS; they are currently selected only in local review.
   When consolidating the approved design, move these selections into `homepageImage`
   and remove the temporary review field and superseded variant.
@@ -299,12 +311,15 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   guest data. Exit when counts and facts are approved and product either accepts the
   current phone/Contact Us proposal handoff or an end-to-end local event form passes
   safe test-recipient delivery plus English/Japanese desktop/mobile review.
-- [ ] Approve the combined About redesign, historical asset, and sister-company
+- [ ] Approve the separate Story/Team redesign, historical asset, and sister-company
   destinations. Current Production is `https://ahujaresidences.com/about-us/`, the
   local route is `/about-us/`, and the paired targets are `AR preliminary
   designs/story.dc.html` and `AR preliminary designs/team.dc.html`. The opt-in
-  composition keeps the established single route and its `#overview` and `#our_team`
-  anchors rather than creating speculative Story and Team URLs. Following the
+  composition now separates Story at `/about-us/?design=new` from Team at
+  `/our-team/?design=new`, matching the supplied page boundary. Clean About URLs
+  retain their established composition and anchors; old new-design `#our_team` links
+  forward to Team. The Team review route stays noindex and outside the sitemap until
+  final design consolidation. Following the
   September 13 feedback, it uses the supplied story and director biographies, all
   16 leadership records, native profile dialogs, and the current contact handoffs.
   Superseded new-mode statistics, offerings, promises and values were removed;
@@ -320,7 +335,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   two children at founding; that the company had seven properties and 27 rooms in
   2002; and that the pictured child and room have the precise identity claimed by the
   preliminary caption. These supplied-design details are now in the opt-in review
-  composition, not independently verified business records. Exit when the content owner approves the quantitative About
+  composition, not independently verified business records. The September 15
+  [page-structure audit](research/design-page-structure-audit-2026-09-15.md) also
+  corrects supported header/footer destinations. Exit when the content owner approves the quantitative About
   claims and people roster, asset rights and caption, final Story/Team information
   architecture, and every sister-company destination, with English/Japanese desktop,
   mobile, expansion-control, and link review passing.

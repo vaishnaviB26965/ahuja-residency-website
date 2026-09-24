@@ -7,6 +7,7 @@ import type { SiteDesign } from "@/design-review";
 import { ActionLabel } from "../Action";
 
 export type PropertyCard = {
+  description?: string;
   category?: string;
   city: string;
   href: string;
@@ -236,6 +237,9 @@ export function PropertyCarousel({
                         </h3>
                       </>
                     )}
+                    {design === "new" && card.description ? (
+                      <p className="home-property-card-description">{card.description}</p>
+                    ) : null}
                     <ActionLabel className="mt-5">
                       {viewMoreLabel}
                     </ActionLabel>

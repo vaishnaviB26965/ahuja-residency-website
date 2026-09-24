@@ -41,7 +41,6 @@
 
 .help-new-routes article {
   display: flex;
-  min-height: 13.5rem;
   flex-direction: column;
   padding: 1.5rem 0;
   border-top: 1px solid var(--help-rule);
@@ -62,8 +61,7 @@
 
 .help-new-routes a {
   width: fit-content;
-  margin-top: auto;
-  padding-top: 1rem;
+  margin-top: 1rem;
   color: var(--help-blue);
   font-size: 0.8125rem;
   font-weight: 600;

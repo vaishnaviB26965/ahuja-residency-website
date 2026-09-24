@@ -13,7 +13,7 @@
 .gurugram-new-hero {
   position: relative;
   display: flex;
-  min-height: clamp(19rem, 42vw, 28.75rem);
+  min-height: clamp(18.75rem, 42vh, 28.75rem);
   isolation: isolate;
   align-items: flex-end;
   overflow: hidden;
@@ -33,7 +33,7 @@
 
 .gurugram-new-hero > div:last-child {
   width: 100%;
-  padding: 0 clamp(1.25rem, 4vw, 3.5rem) clamp(2rem, 4vw, 2.75rem);
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem) clamp(1.75rem, 4vw, 2.75rem);
   color: white;
 }
 

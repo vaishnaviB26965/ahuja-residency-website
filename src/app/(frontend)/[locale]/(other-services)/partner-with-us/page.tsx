@@ -164,7 +164,7 @@ export default async function PartnerWithUsPage({
                   <ActionLink
                     href={
                       design
-                        ? addDesignReviewToHref("/about-us/#our_team", design)
+                        ? addDesignReviewToHref(design === "new" ? "/our-team/" : "/about-us/#our_team", design)
                         : "/about-us/#our_team"
                     }
                   >

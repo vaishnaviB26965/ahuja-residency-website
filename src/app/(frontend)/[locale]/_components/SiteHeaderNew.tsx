@@ -14,33 +14,38 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 type RedesignNavigationItem = {
   children?: readonly RedesignNavigationItem[];
   href: string;
+  descriptionKey?: NavigationMessageKey;
+  separatorBefore?: boolean;
   labelKey: NavigationMessageKey;
 };
 
 const redesignNavigation: readonly RedesignNavigationItem[] = [
   {
     children: [
-      { href: "/about-us/#overview", labelKey: "storyNew" },
-      { href: "/about-us/#our_team", labelKey: "team" },
+      { href: "/about-us/", labelKey: "storyNew", descriptionKey: "storyDescription" },
+      { href: "/our-team/", labelKey: "team", descriptionKey: "teamDescription" },
+      { href: "/our-team/#sister-companies", labelKey: "sisterCompanies", descriptionKey: "sisterDescription", separatorBefore: true },
     ],
     href: "/about-us/",
     labelKey: "about",
   },
   {
     children: [
-      { href: "/hotels/", labelKey: "hotels" },
-      { href: "/service-apartments/", labelKey: "apartments" },
-      { href: "/managed-housing/", labelKey: "managedHousing" },
+      { href: "/blogs/search-listing/", labelKey: "allStays", descriptionKey: "allStaysDescription" },
+      { href: "/hotels/", labelKey: "hotels", descriptionKey: "hotelsDescription" },
+      { href: "/service-apartments/", labelKey: "apartments", descriptionKey: "apartmentsDescription" },
+      { href: "/managed-housing/", labelKey: "managedHousing", descriptionKey: "managedHousingDescription" },
+      { href: "/our-team/#sister-companies", labelKey: "japaneseGuestServices", descriptionKey: "japaneseGuestServicesDescription", separatorBefore: true },
     ],
-    href: "/hotels/",
+    href: "/blogs/search-listing/",
     labelKey: "stay",
   },
   {
     children: [
-      { href: "/food-beverages/", labelKey: "restaurantsNew" },
-      { href: "/restaurants-banquet/", labelKey: "eventsNew" },
+      { href: "/food-beverages/", labelKey: "restaurantsNew", descriptionKey: "restaurantsDescription" },
+      { href: "/restaurants-banquet/", labelKey: "eventsNew", descriptionKey: "eventsDescription" },
     ],
-    href: "/restaurants-banquet/",
+    href: "/food-beverages/",
     labelKey: "diningEvents",
   },
   { href: "/blogs/", labelKey: "blogNew" },
@@ -67,7 +72,7 @@ export function SiteHeaderNew({
       return;
     }
 
-    const desktopQuery = window.matchMedia("(min-width: 60rem)");
+    const desktopQuery = window.matchMedia("(min-width: 68.751rem)");
     const closeAtDesktop = (event: MediaQueryListEvent) => {
       if (event.matches) {
         dialogRef.current?.close();
@@ -130,9 +135,13 @@ export function SiteHeaderNew({
                 {item.children ? (
                   <div className="site-header-new-panel">
                     {item.children.map((child) => (
-                      <Link href={reviewHref(child.href)} key={child.labelKey}>
-                        {t(child.labelKey)}
-                      </Link>
+                      <div key={child.labelKey}>
+                        {child.separatorBefore ? <div className="site-header-new-panel-separator" aria-hidden="true" /> : null}
+                        <Link href={reviewHref(child.href)}>
+                          <span className="site-header-new-panel-title">{t(child.labelKey)}</span>
+                          {child.descriptionKey ? <span className="site-header-new-panel-description">{t(child.descriptionKey)}</span> : null}
+                        </Link>
+                      </div>
                     ))}
                   </div>
                 ) : null}

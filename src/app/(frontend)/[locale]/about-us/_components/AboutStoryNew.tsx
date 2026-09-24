@@ -30,7 +30,7 @@ export function AboutStoryNew({
             alt={content.redesign.historyImageAlt}
             fill
             priority
-            sizes="calc(100vw - 40px)"
+            sizes="(min-width: 54rem) 60vw, calc(100vw - 40px)"
             src="/images/about-new/ahuja-history.webp"
           />
         </div>

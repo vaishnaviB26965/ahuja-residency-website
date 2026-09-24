@@ -473,3 +473,14 @@ canonical. Production-equivalent links identify the path, not a new live observa
 - Never point an unfinished local journey back to WordPress.
 - Refresh the sitemap and translated-link evidence immediately before launch.
 - Keep transactional utility pages `noindex`; connect them only to validated, authenticated provider or form outcomes.
+
+## Story and Team design review (2026-09-15)
+
+The legacy `/about-us/` and `/ja/about-us/` routes retain their clean-URL content
+and `#overview`/`#our_team` anchors. In the new design, Story remains at About and
+Team has separate `/our-team/?design=new` and `/ja/our-team/?design=new` pages.
+The new Team routes are noindex and excluded from the sitemap during review;
+without an explicit single `design=new`, they temporarily redirect to the matching
+legacy About Team anchor. Previously shared new-design About `#our_team` links
+forward in the browser because fragments are not sent to the server. At final
+consolidation, remove these review-only mappings and approve Team indexing.

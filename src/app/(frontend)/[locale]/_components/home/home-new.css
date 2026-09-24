@@ -93,7 +93,7 @@
 .home-design-new .home-new-story-summary {
   display: flex;
   width: 100%;
-  max-width: 46rem;
+  max-width: 41.25rem;
   margin: clamp(1.5rem, 2.6vw, 2rem) auto 0;
   align-items: center;
   gap: clamp(1.25rem, 3vw, 2.5rem);
@@ -154,8 +154,12 @@
   color: white;
 }
 
+.home-design-new .home-new-story {
+  padding-bottom: 0.875rem;
+}
+
 .home-design-new .home-new-featured {
-  padding-top: 1rem;
+  padding-bottom: 0;
 }
 
 .home-design-new .home-new-rule-heading {
@@ -195,6 +199,7 @@
 
 .home-design-new .home-new-press-logo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   height: 3.5rem;
   place-items: center;
 }
@@ -498,7 +503,6 @@
 }
 
 .home-design-new .home-new-expectations article {
-  min-height: 13.75rem;
   padding: clamp(1.625rem, 2.4vw, 2rem);
   border: 1px solid rgb(245 244 241 / 14%);
   background: rgb(245 244 241 / 6%);
@@ -528,7 +532,7 @@
 }
 
 .home-design-new .home-new-testimonials {
-  background: white;
+  background: var(--color-page);
   text-align: center;
 }
 
@@ -551,7 +555,6 @@
 
 .home-design-new .home-new-testimonial-grid figure {
   display: flex;
-  min-height: 17rem;
   flex-direction: column;
   padding: clamp(1.625rem, 2.4vw, 2rem);
   border: 1px solid #e2e0da;
@@ -898,4 +901,11 @@
   .home-design-new .home-new-press-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.home-design-new .home-property-card-description {
+  margin-top: 0.875rem;
+  color: #5e6670;
+  font-size: 0.90625rem;
+  line-height: 1.65;
 }

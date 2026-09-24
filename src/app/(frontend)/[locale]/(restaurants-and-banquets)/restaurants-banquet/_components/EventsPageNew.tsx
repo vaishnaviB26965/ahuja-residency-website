@@ -60,9 +60,12 @@ export function EventsPageNew({
         <div className="events-new-type-grid">
           {content.eventTypes.map((eventType, index) => (
             <article key={eventType.title}>
-              <span aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              <svg aria-hidden="true" className="events-new-type-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
+                {index === 0 ? <><rect x="4" y="6" width="24" height="15" /><path d="M16 21v5M11 26h10" /></> : null}
+                {index === 1 ? <><rect x="5" y="12" width="22" height="9" rx="1.5" /><path d="M9 12V9M23 12V9M9 21v3M23 21v3" /><circle cx="10" cy="7" r="1.8" /><circle cx="16" cy="7" r="1.8" /><circle cx="22" cy="7" r="1.8" /></> : null}
+                {index === 2 ? <path d="M16 27s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z" /> : null}
+                {index === 3 ? <path d="M8 7h16l-2 6a6 6 0 0 1-12 0zM16 19v6M11 25h10" /> : null}
+              </svg>
               <h3>{content.redesign.eventTitles[index]}</h3>
               <div>
                 <p>{content.redesign.eventDescriptions[index]}</p>

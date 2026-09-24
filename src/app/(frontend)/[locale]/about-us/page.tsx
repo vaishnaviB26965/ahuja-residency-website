@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { getAboutContent } from "@/content/about";
-import { getContactContent } from "@/content/contact";
-import { getHomeContent } from "@/content/home";
 import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
@@ -22,9 +20,14 @@ type AboutUsPageProps = {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: AboutUsPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const { metadata } = getAboutContent(locale);
+  const content = getAboutContent(locale);
+  const query = await searchParams;
+  const metadata = resolveDesignReview(query.design).design === "new"
+    ? { ...content.metadata, title: content.redesign.storyTitle }
+    : content.metadata;
 
   return getLocalizedPageMetadata({ locale, metadata, path: "/about-us/" });
 }
@@ -40,8 +43,6 @@ export default async function AboutUsPage({
     return (
       <AboutPageNew
         content={content}
-        contactDetails={getContactContent(locale).hero}
-        hospitalityServices={getHomeContent(locale).hospitalityServices}
       />
     );
   }
