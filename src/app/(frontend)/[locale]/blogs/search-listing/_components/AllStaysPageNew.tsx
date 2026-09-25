@@ -1,3 +1,4 @@
+import { MobileStayActions } from "../../../_components/MobileStayActions";
 import type { HomeContent } from "@/content/home";
 import {
   getPropertyCityLabel,
@@ -108,6 +109,8 @@ export function AllStaysPageNew({
       <section
         aria-label={redesign.search.ariaLabel}
         className="all-stays-search"
+        id="stay-filters"
+        tabIndex={-1}
       >
         <PropertySearchForm
           action={searchPathname}
@@ -200,6 +203,7 @@ export function AllStaysPageNew({
           </div>
         )}
       </section>
+      <MobileStayActions filters />
     </main>
   );
 }

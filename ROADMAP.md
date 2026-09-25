@@ -215,13 +215,16 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   native validation and a real homepage-to-results submission were checked.
 - [ ] Resolve every preliminary-design action that has no verified local function
   before implementing it. The current unresolved shell set is WhatsApp, Manage
-  Booking, the proposed mobile sticky booking bar,
+  Booking, property-specific live-rate/room actions,
   and any legal or governance link not present in the local route inventory. For each
   decision, compare the linked current Production page with the named preliminary
   HTML page and record whether the action is mapped, relabeled, implemented, or
   deliberately omitted. The September 24 header's Book a Stay/Book action maps to
   the implemented local stay search; it does not promise live availability or create
-  a booking. Exit with no dead, placeholder, or misleading action.
+  a booking. The mobile action bars now use this search on Home/Help and the
+  Gurugram-filtered search on Gurugram; All Stays links to its existing filters.
+  All four link to the CMS Long Stays page and verified reservations telephone.
+  Exit with no dead, placeholder, or misleading action.
 - [ ] Review the proposed Blog filtering with Diya (design/product). The current
   Production `/blogs/` page has no archive filters, and the existing Post tags are
   optional, free-form SEO phrases rather than the normalized Hotels, Serviced
@@ -242,10 +245,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   approval, confirm the same records and media rights in the owner-approved deployment
   dataset and confirm sources and usage approval for the two category images and four
   supplied review excerpts. The product owner confirmed the static 500+ Properties,
-  2,500 Rooms, and 8 Cities figures for this redesign slice on 2026-09-02. Decide
-  whether the omitted
-  mobile booking actions should map to a local function, be relabeled, or remain
-  absent. The redesign's single `Explore properties` carousel and `View all stays`
+  2,500 Rooms, and 8 Cities figures for this redesign slice on 2026-09-02. The
+  mobile booking actions now map to local stay search, Long Stays and reservations
+  calling after the September 24 supported-function approval. The redesign's single `Explore properties` carousel and `View all stays`
   action are carried forward because the existing unfiltered property-search route
   already owns the complete published Hotel and Service Apartment ordering. The
   carousel selects the six supplied-design properties from that source and keeps each verified link; it does not copy the

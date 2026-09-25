@@ -242,5 +242,12 @@
     "explore": "サービスアパートメントを見る",
     "view": "施設を見る",
     "contactTitle": "長期滞在のお問い合わせ"
+  },
+  "mobileStayActions": {
+    "label": "ご宿泊のご案内",
+    "book": "宿泊を予約",
+    "filters": "絞り込み",
+    "longStay": "長期滞在",
+    "call": "電話"
   }
 }

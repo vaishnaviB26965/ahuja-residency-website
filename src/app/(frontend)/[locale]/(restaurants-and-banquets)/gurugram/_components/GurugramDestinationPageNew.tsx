@@ -1,3 +1,4 @@
+import { MobileStayActions } from "../../../_components/MobileStayActions";
 import Image from "next/image";
 
 import type { ResolvedVenueGroup } from "../../_components/EventLocationPage";
@@ -247,6 +248,7 @@ export function GurugramDestinationPageNew({
           </Link>
         </div>
       </section>
+      <MobileStayActions bookingHref={staysHref} />
     </main>
   );
 }

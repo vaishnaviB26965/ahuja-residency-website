@@ -1,3 +1,4 @@
+import { MobileStayActions } from "./_components/MobileStayActions";
 import { queryResourcePage } from "@/cms/queries/resource-pages";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -168,6 +169,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
             />
           </>
         )}
+        {usesNewDesign ? <MobileStayActions /> : null}
       </main>
     </>
   );

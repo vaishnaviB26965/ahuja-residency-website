@@ -242,5 +242,12 @@
     "explore": "Explore Serviced Apartments",
     "view": "View Property",
     "contactTitle": "Long-stay contacts"
+  },
+  "mobileStayActions": {
+    "label": "Stay actions",
+    "book": "Book a stay",
+    "filters": "Filters",
+    "longStay": "Long stay",
+    "call": "Call"
   }
 }

@@ -114,3 +114,29 @@ import guards and the populated rollback refusal. The complexity review removed 
 unused media-upload path and duplicate homepage FAQ strings; no dependency or
 speculative page-builder layer was added. CMS content remains local; visual approval, shared CMS publication and the recorded unsupported
 integrations remain follow-up work in ROADMAP.md.
+
+
+## Mobile action-bar correction
+
+The follow-up screenshot exposed an omission in the previous visual audit: the
+three-action mobile bars were missing on Home, Help, Gurugram and All Stays. One
+shared server-rendered component now implements them at the supplied 860px
+breakpoint. Home/Help use local stay search; Gurugram preserves its city filter;
+All Stays' Filters action focuses the existing search section rather than adding a
+second filter drawer. All four provide local Long Stays and the existing central
+reservations telephone. No booking, phone call or enquiry was submitted by the test.
+
+The bar reserves space beneath the footer, respects the device safe area and keeps
+the review toggle above its buttons. Native links and a focusable search landmark
+provide keyboard access without new client state or dependencies. Current/unknown
+design modes omit the component. The separate property rate/room action remains
+subject to the existing booking-contract limitations in ROADMAP.md.
+
+Browser verification passed on all four pages in English/Japanese at 320, 390, 860,
+861 and 1440px, plus 200% text: visibility, overflow, pointer hit targets, primary
+action keyboard navigation, Filters focus, Gurugram query preservation, Long Stays
+clicks and current/unknown isolation. The mobile menu still traps/restores focus;
+Home/footer screenshots were inspected and no uncaught browser errors appeared.
+Build (181 tests, locale/routes, TypeScript), lint and diff whitespace checks passed.
+The previous audit did not cover these missing bars; this is the correction, not
+a claim that the earlier visual review was complete.

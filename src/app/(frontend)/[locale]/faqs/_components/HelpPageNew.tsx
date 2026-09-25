@@ -1,3 +1,4 @@
+import { MobileStayActions } from "../../_components/MobileStayActions";
 import type { PublicFaqPage } from "@/cms/resource-page-data";
 import type { PublicContactCta } from "@/cms/site-settings-data";
 import type { ContactContent } from "@/content/contact";
@@ -140,6 +141,7 @@ export function HelpPageNew({
           </div>
         </div>
       </section>
+      <MobileStayActions />
     </main>
   );
 }
