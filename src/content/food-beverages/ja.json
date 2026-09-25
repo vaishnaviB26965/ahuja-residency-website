@@ -83,6 +83,11 @@
     "asagaoDescription": "刺身、ラーメン、小皿料理、クラフトビールやカクテル、ライブ音楽の夜を楽しめます。おもてなしの心で、丁寧で落ち着いたサービスをお届けします。",
     "contactTitle": "お問い合わせ",
     "heroAlt": "Asagaoのプライベートダイニング",
+    "cafeAlt": "Café Breezeのダイニングルーム",
+    "cafeDetails": [
+      { "label": "料理", "value": "インド料理、中華料理、コンチネンタル料理" },
+      { "label": "食事への対応", "value": "ビーガン・グルテンフリーの選択肢" }
+    ],
     "barAlt": "Asagaoのバー",
     "cafeEyebrow": "オールデイダイニング",
     "cafeLocationsLabel": "三つの店舗",

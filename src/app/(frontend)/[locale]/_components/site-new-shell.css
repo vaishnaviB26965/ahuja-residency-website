@@ -240,11 +240,16 @@
   color: rgb(245 244 241 / 72%);
 }
 
+/* Leave room to reach footer controls above the temporary comparison toolbar. */
+html:has([data-site-design="new"]) .site-footer-new {
+  padding-bottom: 6rem;
+}
+
 .site-footer-new-grid {
   display: grid;
   max-width: 82.5rem;
   margin-inline: auto;
-  grid-template-columns: minmax(16rem, 1.7fr) repeat(3, minmax(8rem, 1fr));
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
   gap: 2.5rem;
   padding-bottom: 3.25rem;
   border-bottom: 1px solid rgb(245 244 241 / 16%);
@@ -286,8 +291,10 @@
 }
 
 .site-footer-new-email {
+  max-width: 100%;
   margin-top: 0.375rem;
   font-size: 0.8125rem;
+  overflow-wrap: anywhere;
 }
 
 .site-footer-new-links h2 {

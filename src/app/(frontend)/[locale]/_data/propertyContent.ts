@@ -75,6 +75,7 @@ export type PropertyContent = {
   };
   slug: string;
   summary: string;
+  redesignOverview?: string;
   surroundings: Array<{
     heading: string;
     items: Array<{

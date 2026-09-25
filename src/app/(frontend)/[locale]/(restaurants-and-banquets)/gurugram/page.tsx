@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getPropertyPageData } from "@/app/(frontend)/[locale]/_data/propertyPageData";
 import { getPropertySearchResults } from "@/app/(frontend)/[locale]/_data/propertySearch";
 import { getGurugramDestinationContent } from "@/content/destination-gurugram";
 import { getEventLocationsContent } from "@/content/event-locations";
@@ -46,15 +47,17 @@ export default async function GurugramPage({
   const location = content.locations.gurugram;
 
   if (resolveDesignReview(query.design).design === "new") {
-    const [eventGroups, listings] = await Promise.all([
+    const [eventGroups, listings, mayfieldPage] = await Promise.all([
       resolveEventLocationGroups(locale, location),
       getPropertySearchResults({ location: "Gurugram" }, locale),
+      getPropertyPageData(locale, "ahuja-residency-mayfield-garden", "hotel"),
     ]);
 
     return (
       <GurugramDestinationPageNew
         content={getGurugramDestinationContent(locale)}
         eventGroups={eventGroups}
+        heroImage={mayfieldPage?.property.heroImages[0]?.url}
         events={content}
         listings={listings}
         listingsContent={getPropertyListingsContent(locale)}

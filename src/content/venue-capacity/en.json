@@ -11,6 +11,11 @@
     "uShape": "U-shape",
     "floating": "Floating"
   },
+  "redesign": {
+    "title": "Capacity and dimensions",
+    "hotelVenueLabel": "Venue",
+    "area": "Area sq ft"
+  },
   "rows": [
     {
       "area": 2000,

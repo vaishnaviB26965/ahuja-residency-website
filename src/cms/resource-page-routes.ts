@@ -2,12 +2,14 @@ export const resourcePageKeys = [
   "our-gallery",
   "faqs",
   "testimonials",
+  "long-stays",
 ] as const;
 
 export type ResourcePageKey = (typeof resourcePageKeys)[number];
 
 const resourcePagePaths: Record<ResourcePageKey, string> = {
   faqs: "/faqs/",
+  "long-stays": "/long-stays/",
   "our-gallery": "/our-gallery/",
   testimonials: "/testimonials/",
 };

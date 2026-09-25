@@ -11,6 +11,7 @@ export function ThankYouPageNew({ content, contact }: {
   return (
     <main className="thank-you-design-new" id="main-content">
       <section className="thank-you-new-intro">
+        <div aria-hidden="true" className="thank-you-new-mark">✓</div>
         <h1>{content.title}</h1>
         <p>{content.notice}</p>
       </section>

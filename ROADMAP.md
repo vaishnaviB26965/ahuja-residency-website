@@ -66,6 +66,34 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   in that review before final design consolidation. Existing content, contact and
   integration gates below remain open; the supported port does not approve claims
   or implement prototype booking prices, guest controls or enquiry delivery.
+- Page-by-page finish pass after the shared-system port (supported implementation
+  and verification; content/product approvals below remain separate):
+
+  | Page | Follow-up status |
+  | --- | --- |
+  | Home | Supported refinements verified; [evidence](research/designer-handoff-implementation-2026-09-24.md#home-follow-up) |
+  | All Stays | Verified and committed in `83d4826`; [evidence](research/designer-handoff-implementation-2026-09-24.md#all-stays-follow-up) |
+  | Property | Supported refinements verified; [evidence and media limit](research/designer-handoff-implementation-2026-09-24.md#property-follow-up) |
+  | Dining | Supported refinements verified; [evidence](research/designer-handoff-implementation-2026-09-24.md#dining-follow-up) |
+  | Events | Supported refinements verified; [evidence and detail-photo limit](research/designer-handoff-implementation-2026-09-24.md#events-follow-up) |
+  | Long Stays | Separate CMS-backed page with supported contact handoff; [reconciliation](research/design-cms-reconciliation-2026-09-24.md) |
+  | Gurugram | Supported refinements verified; [evidence and remaining limits](research/designer-handoff-implementation-2026-09-24.md#gurugram-follow-up) |
+  | Story | Supported refinements verified; [evidence](research/designer-handoff-implementation-2026-09-24.md#story-follow-up) |
+  | Team | Supported refinements verified; [evidence and approval limits](research/designer-handoff-implementation-2026-09-24.md#team-follow-up) |
+  | Help | Supported refinements verified; [evidence and approval limits](research/designer-handoff-implementation-2026-09-24.md#help-follow-up) |
+  | Blog | Layout/navigation and all 53 covers verified in both languages after local media repair; [current audit](research/design-copy-and-image-reaudit-2026-09-24.md#asset-identity-and-local-loading) |
+  | Thank-you | Supported refinements verified; [evidence and delivery boundary](research/designer-handoff-implementation-2026-09-24.md#thank-you-follow-up) |
+  | Shared header/footer | Initial-render mismatch fixed; navigation, language switching and review-toolbar clearance verified; [evidence](research/designer-handoff-implementation-2026-09-24.md#shared-shell-follow-up) |
+
+  The initial finish pass covered the supported page and shell layouts. The user's
+  subsequent comparison exposed omitted Thank-you details and Dining/Events email
+  links, corrected in the [page-by-page copy/image re-audit](research/design-copy-and-image-reaudit-2026-09-24.md).
+  The subsequent [CMS reconciliation](research/design-cms-reconciliation-2026-09-24.md)
+  adds eleven property editorial variants, nine Blog excerpts, twelve new Help FAQs
+  and the separate Long Stays page. The original audit records pre-reconciliation
+  differences; the follow-up identifies what remains. Visual acceptance,
+  CMS editorial/factual reconciliation, product decisions and final consolidation
+  remain open; the layouts are not a blanket literal-copy or launch sign-off.
 - [x] Render and compare all eleven supplied page designs plus the shared shell at
   desktop/mobile sizes; integrate supported composition fixes. See the
   [rendered fidelity audit](research/design-page-structure-audit-2026-09-15.md#rendered-fidelity-follow-up).
@@ -128,8 +156,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   new homepage composition adds the supported supplied story, press, stay-type,
   managed-housing, trust, dining, meetings, and FAQ sections. Property cards and
   shared media remain CMS-driven; the supplied four-review presentation, approved
-  statistics, and exact homepage FAQ subset are paired homepage editorial content,
-  while the standalone Testimonials and FAQ routes remain CMS-owned. It does not
+  statistics remain paired homepage editorial content. The homepage now reuses six
+  answers from the new CMS Help selections; Testimonials and Help remain CMS-owned. It does not
   adopt the HTML files' broken mobile widths, fixed heights, placeholder property
   facts, unsupported prices, or invented booking actions. Review the homepage at
   mobile, tablet, and desktop sizes before
@@ -172,8 +200,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   the explicit mode so sitewide navigation and footer styling can be compared. Once
   a variant is approved, delete the
   rejected composition, promote the approved composition to the normal page owner,
-  remove the shared query resolver, comparison toolbar and review-only indexing
-  header, and remove any flag-specific tests or documentation. Verify clean URLs at
+  remove the shared query resolver, comparison toolbar, its footer clearance,
+  the layout's request-rendering guard and review-only indexing header, and remove
+  any flag-specific tests or documentation. Verify clean URLs at
   mobile, tablet and desktop sizes, confirm the discarded query values can no longer
   change rendered output, and prove the site has returned to its intended caching and
   rendering behavior.
@@ -269,35 +298,23 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   those facts are approved and product either accepts phone-only reservations or an
   end-to-end local form passes safe test-recipient delivery, duplicate prevention,
   privacy, failure, and English/Japanese desktop/mobile review.
-- [ ] Approve the Managed Housing/Long Stays information architecture and enquiry
-  contract. The comparable Production page is
-  `https://ahujaresidences.com/managed-housing/`, the local route is
-  `/managed-housing/`, and the target is `AR preliminary
-  designs/long-stays.dc.html`. The opt-in composition currently adopts the target's
-  split hero, neutral editorial sections, display hierarchy, and dark conversion
-  panel while preserving only the route's existing paired corporate-housing copy,
-  imagery, local Contact Us link, and Central Reservations telephone handoff. It
-  adds no CMS query, live guest-data submission, WhatsApp action, response-time
-  promise, or frontend fallback content. The visible disabled enquiry surface mirrors
-  Production form `26687`'s five public fields and clearly directs guests to the
-  working phone handoff while delivery is unresolved. Product/design must first confirm whether the existing
-  company-dedicated Managed Housing route is intended to become the target's broader
-  individual-and-corporate month-plus Long Stays product. The content owner must
-  verify the proposed guest segments, universal service inclusions, quote process,
-  Japanese-support claims, and `Where people stay longest` property selection before
-  any of those sections are introduced. Separately, Akshay and the Ahuja operations
-  owner must inspect the page-specific WordPress Contact Form 7 form `26687` and its
-  Mail, Additional Settings, redirect/integration, SMTP, reCAPTCHA, analytics, and
-  any CRM, Google Sheets, Salesforce, or other connector configuration. Its public
-  form currently collects `full-name`, `email-id`, `phone`, `services`, and
-  `message`; global popup forms `26585` and `23418` are also present on the page, but
-  public markup does not establish which one owns a long-stay enquiry or where any
-  submission goes. Record recipients, routing rules, storage, retention/deletion,
-  consent, validation, accessible errors, spam protection, duplicate handling,
-  analytics, success/failure states, owner, and escalation path without using real
-  guest data. Exit when the route scope is approved and product either accepts the
-  current Contact Us/phone handoff or an end-to-end local long-stay form passes safe
-  test-recipient delivery plus English/Japanese desktop/mobile review.
+- [ ] Approve Long Stays visually and complete its eventual delivery integration.
+  On September 24 Akshay authorized dedicated CMS pages and clearly labeled working
+  alternatives for unsupported prototype functions. `/long-stays/?design=new` is
+  now a separate EN/JA CMS Page: six audience sections, property-qualified services,
+  three steps, contact section and three real property cards. Managed Housing keeps
+  its current company-housing scope and clean URLs. The new page uses phone/email
+  contact rather than claiming to send a quote form. Home, Help and new navigation
+  link to it; [URL_MIGRATION.md](URL_MIGRATION.md#long-stays-design-review-2026-09-24)
+  owns its noindex review/redirect outcome. See the [CMS reconciliation](research/design-cms-reconciliation-2026-09-24.md).
+  Before replacing the contact handoff with a delivered form, Akshay and operations
+  must confirm recipients, routing, storage/retention, consent, validation, spam and
+  duplicate handling, success/failure behavior and a test recipient. The original
+  Managed Housing form `26687` and popup forms `26585`/`23418` do not establish that
+  contract. Keep unverified response deadlines, consolidated billing, flexible lease
+  promises, Japanese-speaking staffing and popularity rankings out of guest copy.
+  Exit with visual approval, reviewed shared-CMS publication and either acceptance
+  of the existing phone/email flow or verified end-to-end delivery.
 - [ ] Approve the combined Events redesign and reconcile its venue inventory and
   enquiry contract. The comparable Production page is
   `https://ahujaresidences.com/restaurants-banquet/`, the local route is
@@ -362,11 +379,12 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   operating claims. Current Production is `https://ahujaresidences.com/faqs/`, the
   local route is `/faqs/`, and the target is `AR preliminary designs/help.dc.html`;
   the separate `/contact-us/` route remains the full property directory and enquiry
-  page. The opt-in composition renders all 19 FAQs from the published CMS Page—13
-  Hotel & Suites and six Service Apartments records—plus current Site Settings and
-  paired Contact telephone, email, office, and CTA data. Its five quick routes point
-  only to verified local search, contact, managed-housing, events, and Japanese guest
-  service journeys. The September 24 direct-contact section reuses seven existing
+  page. The opt-in composition renders twelve supplied-design FAQs from separate
+  CMS selections; current mode retains its nineteen original answers. Home reuses
+  three new answers per group. Current Site Settings and paired Contact data supply
+  telephone, email, office and CTA details. Its six quick routes point
+  only to verified local search, contact, Long Stays, managed-housing, events and
+  Japanese guest service journeys. The September 24 direct-contact section reuses seven existing
   apartment contacts, central hotel reservations and event contacts; it introduces
   no replacement phone records. Resolve the source-number conflicts in the content
   approval gate below before launch. Product and the Ahuja operations owner must decide whether the
@@ -416,6 +434,11 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   enquiry/phone state remain unchanged while these decisions are open. Exit when every
   proposed section and action has a verified owner and source or is explicitly omitted,
   with no `TO VERIFY` text, invented facts, placeholder prices, or dead controls.
+  The September 24 re-audit resolved the local image-optimizer restriction through
+  the documented public-original fixture repair; all 22 HAYs and 17 AIR full-size
+  gallery photos decoded locally. See the [media evidence](research/design-copy-and-image-reaudit-2026-09-24.md#asset-identity-and-local-loading).
+  Shared storage is unchanged. Recheck shared-media delivery on the deployment
+  network before release; retain private-address protection.
 
 **Exit when**
 
@@ -508,8 +531,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   approval; the 41 listed Properties and seven CMS Cities are not evidence of the full
   business portfolio. Exit with consistent, sourced claims across both languages.
 - [x] Keep homepage-only `stayFeatures`, provider-card presentation, the exact
-  preliminary-design FAQ subset, approved statistics, and supplied review excerpts in
-  paired frontend content. The redesign's six-property carousel selects from the
+  approved statistics and supplied review excerpts in paired frontend content.
+  The redesigned Home and Help now share the CMS FAQ selections; the duplicate
+  homepage FAQ strings were removed. The redesign's six-property carousel selects from the
   canonical unfiltered search results and links to the complete route; the current composition retains its
   curated Hotel and Service Apartment carousels. Do not create separate card, Service,
   FAQ, or Testimonial records for this one composition until the same business content

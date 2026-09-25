@@ -59,6 +59,7 @@ export async function PropertyDetailContent({
                   }),
                 )}
                 images={room.images}
+                sizes={design === "new" ? "(min-width: 1280px) 16.25rem, (min-width: 861px) 55vw, (min-width: 501px) 92vw, calc(100vw - 40px)" : undefined}
                 title={`${property.name} ${room.name}`}
               />
             ) : null}
@@ -67,9 +68,12 @@ export async function PropertyDetailContent({
       </div>
     </PropertySection>
   ) : null;
-  const detailSection = property.detailBlocks.length > 0 ? (
+  const detailBlocks = design === "new" && property.redesignOverview
+    ? property.detailBlocks.filter((block) => block.type === "list")
+    : property.detailBlocks;
+  const detailSection = detailBlocks.length > 0 ? (
     <PropertySection id="property-details" title={t("moreDetails")}>
-      <PropertyDetails blocks={property.detailBlocks} />
+      <PropertyDetails blocks={detailBlocks} />
     </PropertySection>
   ) : null;
 

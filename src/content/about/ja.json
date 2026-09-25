@@ -154,7 +154,8 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/Rashmi-Ahuja.jpg",
         "id": "rashmi-ahuja",
         "name": "Mrs. Rashmi Ahuja",
-        "role": "会長（Ahuja Residences）"
+        "role": "会長（Ahuja Residences）",
+        "redesignRole": "会長"
       },
       {
         "biographyBeforeList": [
@@ -250,7 +251,8 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/57776.png",
         "linkedin": "https://www.linkedin.com/in/rudra001/",
         "name": "Mr. Rudra Pratap Singh",
-        "role": "ホテル部門 最高執行責任者"
+        "role": "ホテル部門 最高執行責任者",
+        "redesignRole": "ホテル部門 最高執行責任者"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/09/Sonal-Pathak_new.webp",
@@ -268,7 +270,8 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/1715840435-3-1.jpg",
         "linkedin": "https://www.linkedin.com/in/sidharth-talwar-915340109/",
         "name": "Mr. Sidharth Talwar",
-        "role": "不動産部門 最高経営責任者"
+        "role": "不動産部門 最高経営責任者",
+        "redesignRole": "不動産部門 最高経営責任者"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1714377452-1-1.jpg",
@@ -285,7 +288,8 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1714378973-1-1.jpg",
         "linkedin": "https://www.linkedin.com/in/parul-wadhwa-86b1b348/",
         "name": "Ms. Parul Wadhwa",
-        "role": "全インド日本デスク責任者"
+        "role": "全インド日本デスク責任者",
+        "redesignRole": "全インド日本デスク責任者"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/63276-1.jpg",
@@ -302,13 +306,15 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/45703-1.jpg",
         "linkedin": "https://www.linkedin.com/in/sunil-verma-0996b3163/",
         "name": "Mr. Sunil Verma",
-        "role": "長期滞在部門 ハウスキーピング責任者"
+        "role": "長期滞在部門 ハウスキーピング責任者",
+        "redesignRole": "長期滞在部門 ハウスキーピング責任者"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/57486.jpg",
         "linkedin": "https://www.linkedin.com/in/mamta-pratap-9567b514/",
         "name": "Ms. Mamta Pratap",
-        "role": "ホテル部門 営業責任者"
+        "role": "ホテル部門 営業責任者",
+        "redesignRole": "ホテル部門 営業責任者"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/90586.jpg",
@@ -326,12 +332,14 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/1717655540-1.jpg",
         "linkedin": "https://www.linkedin.com/in/rai-singh-singhal-2a45b14b/",
         "name": "Mr. Rai Singh Singhal",
-        "role": "エンジニアリング・プロジェクト担当取締役"
+        "role": "エンジニアリング・プロジェクト担当取締役",
+        "redesignRole": "エンジニアリング・プロジェクト担当取締役"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/pradeep-sharma.jpg",
         "name": "Mr. Pradeep Sharma",
-        "role": "ホテル部門 ハウスキーピング総支配人"
+        "role": "ホテル部門 ハウスキーピング総支配人",
+        "redesignRole": "ホテル部門 ハウスキーピング総支配人"
       }
     ]
   },
@@ -371,7 +379,8 @@
       "インドに滞在・居住する日本人駐在員やビジネスパーソンのための宿泊とサービス。",
       "購入に代わる選択肢として、高品質でモダンな家具をレンタル。"
     ],
-    "lessLabel": "閉じる"
+    "lessLabel": "閉じる",
+    "linkedinLabel": "LinkedInで見る"
   },
   "contact": {
     "overline": "お問い合わせ",

@@ -70,7 +70,9 @@
     "limePropCare": "LimeProp Care",
     "yuhiHospitality": "Yuhi Hospitality",
     "bookStay": "宿泊予約",
-    "bookMobile": "予約"
+    "bookMobile": "予約",
+    "longStays": "長期滞在",
+    "longStaysDescription": "仕事や暮らしのための1か月以上の滞在。"
   },
   "footer": {
     "summary": "1982年創業のAhuja Residencesは、多様で質の高い宿泊ソリューションを提供するインド有数の企業です。",
@@ -106,7 +108,6 @@
     "openImage": "{description}を拡大表示",
     "enlargedImage": "拡大した施設画像",
     "closeImage": "拡大画像を閉じる",
-    "photoCount": "{count, plural, one {写真#枚} other {写真#枚}}",
     "googleReviewsLink": "{propertyName}のGoogleレビューを読む（新しいタブで開きます）",
     "googleReviewsAlt": "Googleレビュー",
     "overview": "概要",
@@ -138,8 +139,11 @@
       "location": "所在地",
       "amenities": "設備・サービス",
       "allAmenities": "すべての設備・サービス（{count}件）を見る",
-      "fewerAmenities": "表示を減らす",
+      "fewerAmenities": "設備・サービスの表示を減らす",
       "bookStay": "宿泊予約",
+      "checkDatesHeading": "{propertyName}の宿泊日を確認。",
+      "enquireHeading": "{propertyName}についてのお問い合わせ。",
+      "allPhotos": "{count, plural, one {写真#枚を見る} other {すべての写真（#枚）を見る}}",
       "enquire": "この施設に問い合わせる",
       "callReservations": "総合予約窓口に電話する"
     }
@@ -226,5 +230,17 @@
     "message": "メッセージ",
     "submit": "送信",
     "routingNotice": "オンライン送信は現在ご利用いただけないため、入力内容は送信されていません。お問い合わせは<phone>+91 8899770770</phone>へお電話ください。"
+  },
+  "longStays": {
+    "eyebrow": "1か月以上の滞在",
+    "enquire": "長期滞在の相談",
+    "call": "電話",
+    "email": "予約担当へメール",
+    "contactNote": "ご希望の都市、日程、人数を予約担当へお知らせください。宿泊先と料金をご相談いただけます。",
+    "cityContacts": "都市別のお問い合わせ先",
+    "companyHousing": "企業向け住宅管理を見る",
+    "explore": "サービスアパートメントを見る",
+    "view": "施設を見る",
+    "contactTitle": "長期滞在のお問い合わせ"
   }
 }

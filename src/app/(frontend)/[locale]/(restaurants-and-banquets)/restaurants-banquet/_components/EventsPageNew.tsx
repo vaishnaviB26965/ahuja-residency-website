@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getContactContent } from "@/content/contact";
 import type { RestaurantsBanquetContent } from "@/content/restaurants-banquet";
 import type { VenueCapacityContent } from "@/content/venue-capacity";
 import { addDesignReviewToHref } from "@/design-review";
@@ -16,6 +17,8 @@ export function EventsPageNew({
   content: RestaurantsBanquetContent;
   locale: Locale;
 }) {
+  const email = getContactContent(locale).hero.email;
+
   return (
     <main className="events-design-new" id="main-content">
       <section
@@ -45,7 +48,7 @@ export function EventsPageNew({
               alt={image.alt}
               fill
               priority={index === 0}
-              sizes="(min-width: 60rem) 33vw, 100vw"
+              sizes="(max-width: 53.75rem) 100vw, (max-width: 68.75rem) 50vw, 33vw"
               src={image.image}
             />
           </div>
@@ -103,6 +106,9 @@ export function EventsPageNew({
             >
               {content.contact.contactLabel}
             </Link>
+            <a className="events-new-text-action" href={`mailto:${email}`}>
+              {email}
+            </a>
           </div>
         </div>
       </section>

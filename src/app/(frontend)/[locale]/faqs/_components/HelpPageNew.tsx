@@ -106,10 +106,7 @@ export function HelpPageNew({
             <section aria-labelledby={`help-${group.key}-title`} key={group.key}>
               <h3 id={`help-${group.key}-title`}>{group.title}</h3>
               {group.items.map((faq) => (
-                <details
-                  key={faq.question}
-                  name="help-faq"
-                >
+                <details key={faq.question}>
                   <summary>
                     <span>{faq.question}</span>
                     <span aria-hidden="true" />

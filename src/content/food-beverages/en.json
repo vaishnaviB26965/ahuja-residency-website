@@ -83,6 +83,11 @@
     "asagaoDescription": "Sashimi, ramen and small plates, a bar running craft beer and cocktails, and live music nights. Service follows omotenashi: attentive, unhurried, out of the way.",
     "contactTitle": "Get in touch",
     "heroAlt": "The private dining room at Asagao",
+    "cafeAlt": "The dining room at Café Breeze",
+    "cafeDetails": [
+      { "label": "Cuisine", "value": "Indian, Chinese, Continental" },
+      { "label": "Dietary", "value": "Vegan and gluten-free options" }
+    ],
     "barAlt": "The bar at Asagao",
     "cafeEyebrow": "All-day dining",
     "cafeLocationsLabel": "Three locations",

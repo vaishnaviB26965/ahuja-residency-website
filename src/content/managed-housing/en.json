@@ -45,6 +45,9 @@
     "contactLabel": "Contact Us",
     "expertLabel": "Need Help? Talk To An Expert"
   },
+  "redesign": {
+    "heroImageAlt": "Dining area with tables, chairs and a decorative wooden ceiling"
+  },
   "form": {
     "ariaLabel": "Managed housing enquiry",
     "statusBeforePhone": "Online submission is not connected in this preview. Please call",

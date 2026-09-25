@@ -1,11 +1,11 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { resolveDesignReviewValues } from "@/design-review";
 
-function SiteFooterVariant({
+export function SiteFooterDesignSwitch({
   current,
   redesign,
 }: {
@@ -16,18 +16,4 @@ function SiteFooterVariant({
   const review = resolveDesignReviewValues(searchParams.getAll("design"));
 
   return review.enabled && review.design === "new" ? redesign : current;
-}
-
-export function SiteFooterDesignSwitch({
-  current,
-  redesign,
-}: {
-  current: ReactNode;
-  redesign: ReactNode;
-}) {
-  return (
-    <Suspense fallback={current}>
-      <SiteFooterVariant current={current} redesign={redesign} />
-    </Suspense>
-  );
 }

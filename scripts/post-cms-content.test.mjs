@@ -207,3 +207,11 @@ test("removes only unpublished Post details from the sitemap", () => {
     ["/blogs/unpublished-post/"],
   );
 });
+
+test("editorial excerpt leaves current article text and excerpt intact", () => {
+  const source = post({ redesignExcerpt: "New-design excerpt." });
+  const result = mapCmsPost(source);
+  assert.equal(result.excerpt, source.excerpt);
+  assert.equal(result.redesignExcerpt, "New-design excerpt.");
+  assert.equal(mapCmsPost(post()).redesignExcerpt, undefined);
+});

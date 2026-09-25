@@ -348,6 +348,11 @@ export interface Property {
    * The introduction shown near the property name on the public page.
    */
   summary: string;
+  /**
+   * Optional editorial copy for new-design cards. Empty uses the current description.
+   */
+  redesignSummary?: string | null;
+  redesignOverview?: string | null;
   detailBlocks?:
     | (
         | {
@@ -384,6 +389,7 @@ export interface Property {
       )[]
     | null;
   listingImage: number | Media;
+  redesignListingImage?: (number | null) | Media;
   /**
    * Optional image used when this property appears on the homepage.
    */
@@ -532,6 +538,10 @@ export interface Post {
    */
   author?: string | null;
   excerpt: string;
+  /**
+   * Optional excerpt for the new-design Blog cards.
+   */
+  redesignExcerpt?: string | null;
   featuredImage: number | Media;
   content: (
     | {
@@ -624,7 +634,7 @@ export interface Page {
   /**
    * The public route and template. Change only through an approved URL migration.
    */
-  pageKey: 'our-gallery' | 'faqs' | 'testimonials';
+  pageKey: 'our-gallery' | 'faqs' | 'testimonials' | 'long-stays';
   title: string;
   heroImage: number | Media;
   galleryGroups?:
@@ -644,12 +654,57 @@ export interface Page {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Separate ordered FAQ selections for the new design; empty uses the current groups.
+   */
+  redesignFaqGroups?:
+    | {
+        key: 'hotel-suites' | 'service-apartments';
+        title: string;
+        openFirst?: boolean | null;
+        items: (number | Faq)[];
+        id?: string | null;
+      }[]
+    | null;
   introduction?: {
     overline: string;
     title: string;
   };
   sideImage?: (number | null) | Media;
   testimonialItems?: (number | Testimonial)[] | null;
+  longStay?: {
+    introduction?: string | null;
+    note?: string | null;
+    audiencesTitle?: string | null;
+    audiencesIntroduction?: string | null;
+    audiences?:
+      | {
+          title: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    amenitiesTitle?: string | null;
+    amenities?:
+      | {
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    amenitiesNote?: string | null;
+    stepsTitle?: string | null;
+    steps?:
+      | {
+          title: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    contactTitle?: string | null;
+    contactDescription?: string | null;
+    featuredTitle?: string | null;
+    featuredProperties?: (number | Property)[] | null;
+  };
   seo: {
     title: string;
     description: string;
@@ -1079,6 +1134,8 @@ export interface PropertiesSelect<T extends boolean = true> {
   listingAccessibleName?: T;
   sortOrder?: T;
   summary?: T;
+  redesignSummary?: T;
+  redesignOverview?: T;
   detailBlocks?:
     | T
     | {
@@ -1114,6 +1171,7 @@ export interface PropertiesSelect<T extends boolean = true> {
             };
       };
   listingImage?: T;
+  redesignListingImage?: T;
   homepageImage?: T;
   redesignHomepageImage?: T;
   heroImages?: T;
@@ -1226,6 +1284,7 @@ export interface PostsSelect<T extends boolean = true> {
   publishedAt?: T;
   author?: T;
   excerpt?: T;
+  redesignExcerpt?: T;
   featuredImage?: T;
   content?:
     | T
@@ -1358,6 +1417,15 @@ export interface PagesSelect<T extends boolean = true> {
         items?: T;
         id?: T;
       };
+  redesignFaqGroups?:
+    | T
+    | {
+        key?: T;
+        title?: T;
+        openFirst?: T;
+        items?: T;
+        id?: T;
+      };
   introduction?:
     | T
     | {
@@ -1366,6 +1434,41 @@ export interface PagesSelect<T extends boolean = true> {
       };
   sideImage?: T;
   testimonialItems?: T;
+  longStay?:
+    | T
+    | {
+        introduction?: T;
+        note?: T;
+        audiencesTitle?: T;
+        audiencesIntroduction?: T;
+        audiences?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+        amenitiesTitle?: T;
+        amenities?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        amenitiesNote?: T;
+        stepsTitle?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+        contactTitle?: T;
+        contactDescription?: T;
+        featuredTitle?: T;
+        featuredProperties?: T;
+      };
   seo?:
     | T
     | {

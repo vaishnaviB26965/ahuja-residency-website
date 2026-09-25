@@ -49,7 +49,7 @@ export function CapacityTable({
           }`}
           id="capacity-title"
         >
-          {content.title}
+          {redesign ? content.redesign.title : content.title}
         </h2>
         <div
           aria-label={content.caption}
@@ -61,23 +61,25 @@ export function CapacityTable({
         >
           <table className="h-[1551px] w-full min-w-[846px] table-fixed border-separate [border-spacing:2px] text-left text-sm font-semibold text-black nav:h-[1016px] nav:[border-spacing:2px_1.91px]">
             <caption className="sr-only">{content.caption}</caption>
-            <colgroup>
-              <col className="w-[34.2%]" />
-              <col className="w-[9.7%]" />
-              <col className="w-[8.1%]" />
-              <col className="w-[8.1%]" />
-              <col className="w-[10.5%]" />
-              <col className="w-[11.6%]" />
-              <col className="w-[8.1%]" />
-              <col className="w-[9.7%]" />
-            </colgroup>
+            {!redesign ? (
+              <colgroup>
+                <col className="w-[34.2%]" />
+                <col className="w-[9.7%]" />
+                <col className="w-[8.1%]" />
+                <col className="w-[8.1%]" />
+                <col className="w-[10.5%]" />
+                <col className="w-[11.6%]" />
+                <col className="w-[8.1%]" />
+                <col className="w-[9.7%]" />
+              </colgroup>
+            ) : null}
             <thead className="bg-panel-sage-soft text-[#134677]">
               <tr>
                 <th
                   className="px-[15px] py-5 text-base leading-none font-semibold"
                   scope="col"
                 >
-                  {content.hotelVenueLabel}
+                  {redesign ? content.redesign.hotelVenueLabel : content.hotelVenueLabel}
                 </th>
                 {columnKeys.map((key) => (
                   <th
@@ -85,7 +87,7 @@ export function CapacityTable({
                     key={key}
                     scope="col"
                   >
-                    {content.columns[key]}
+                    {redesign && key === "area" ? content.redesign.area : content.columns[key]}
                   </th>
                 ))}
               </tr>

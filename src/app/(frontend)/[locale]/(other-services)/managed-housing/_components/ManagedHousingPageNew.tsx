@@ -43,10 +43,10 @@ export function ManagedHousingPageNew({
         </div>
         <div className="managed-housing-new-hero-image">
           <Image
-            alt={content.features.customized.imageAlt}
+            alt={content.redesign.heroImageAlt}
             fill
             priority
-            sizes="(min-width: 60rem) 50vw, 100vw"
+            sizes="(max-width: 53.75rem) 100vw, 50vw"
             src={content.features.customized.image}
           />
         </div>
@@ -79,7 +79,7 @@ export function ManagedHousingPageNew({
           <Image
             alt={content.features.duration.imageAlt}
             fill
-            sizes="(min-width: 60rem) 50vw, 100vw"
+            sizes="(max-width: 53.75rem) 100vw, 50vw"
             src={content.features.duration.image}
           />
         </div>

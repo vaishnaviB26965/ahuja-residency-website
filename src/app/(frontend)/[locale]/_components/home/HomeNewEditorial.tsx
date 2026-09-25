@@ -91,7 +91,7 @@ export function HomeNewEditorial({
                     alt={item.imageAlt}
                     className="object-cover transition-transform duration-500 hover:scale-[1.03]"
                     fill
-                    sizes="(min-width: 64rem) 46vw, calc(100vw - 40px)"
+                    sizes="(min-width: 861px) 46vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
                     src={image}
                   />
                 </Link>
@@ -121,7 +121,7 @@ export function HomeNewEditorial({
             alt={content.managedHousing.imageAlt}
             className="object-cover"
             fill
-            sizes="(min-width: 64rem) 46vw, 100vw"
+            sizes="(min-width: 861px) 46vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
             src={media.managedHousing}
           />
         </div>

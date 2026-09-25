@@ -8,6 +8,7 @@
   --gurugram-blue: var(--design-primary);
   background: var(--gurugram-page);
   color: var(--gurugram-ink);
+  overflow-wrap: anywhere;
 }
 
 .gurugram-new-hero {
@@ -33,7 +34,7 @@
 
 .gurugram-new-hero > div:last-child {
   width: 100%;
-  padding: 0 var(--design-page) clamp(1.75rem, 4vw, 2.75rem);
+  padding: 1.75rem var(--design-page) clamp(1.75rem, 4vw, 2.75rem);
   color: white;
 }
 
@@ -75,8 +76,8 @@
 
 .gurugram-new-introduction {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(12rem, 0.55fr);
-  gap: clamp(2rem, 6vw, 6rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.375rem);
   padding: var(--design-section-y) var(--design-page);
 }
 
@@ -110,6 +111,7 @@
 
 .gurugram-new-properties > header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.25rem;
@@ -124,8 +126,12 @@
 
 .gurugram-new-properties > header > a,
 .gurugram-new-event-group a {
-  flex: none;
-  border-bottom: 1px solid currentcolor;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
   color: var(--gurugram-blue);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -135,7 +141,7 @@
 .gurugram-new-property-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem);
+  gap: 1.75rem;
 }
 
 .gurugram-new-property-card {
@@ -144,23 +150,30 @@
 }
 
 .gurugram-new-property-card > a {
-  display: block;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
   outline-offset: 0.25rem;
 }
 
 .gurugram-new-property-image {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 3 / 2;
+  height: clamp(12.5rem, 22vw, 16.25rem);
+  flex: none;
   background: var(--gurugram-panel);
 }
 
 .gurugram-new-property-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding-top: 1.25rem;
 }
 
 .gurugram-new-property-copy > div {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
@@ -173,7 +186,7 @@
 }
 
 .gurugram-new-property-copy > div > span {
-  flex: none;
+  max-width: 100%;
   color: var(--gurugram-muted);
   font-size: 0.65625rem;
   font-weight: 600;
@@ -189,7 +202,7 @@
 
 .gurugram-new-property-summary {
   display: -webkit-box;
-  margin-top: 0.75rem;
+  margin-block: 0.75rem 0.875rem;
   overflow: hidden;
   color: var(--gurugram-copy);
   font-size: 0.90625rem;
@@ -199,9 +212,10 @@
 }
 
 .gurugram-new-property-action {
-  display: inline-block;
-  margin-top: 1rem;
+  display: block;
+  margin-top: auto;
   padding-top: 0.875rem;
+  text-align: right;
   border-top: 1px solid var(--gurugram-rule);
   color: var(--gurugram-blue);
   font-size: 0.8125rem;
@@ -345,9 +359,10 @@
 
 .gurugram-new-event-contact a:first-child {
   display: inline-flex;
+  max-width: 100%;
   min-height: 3rem;
   align-items: center;
-  padding-inline: 1.5rem;
+  padding: 0.875rem 1.5rem;
   background: var(--gurugram-blue);
   color: white;
   font-size: 0.75rem;
@@ -358,6 +373,8 @@
 
 .gurugram-new-event-contact a:last-child {
   display: flex;
+  min-height: 2.75rem;
+  justify-content: center;
   flex-direction: column;
   color: var(--gurugram-muted);
   font-size: 0.75rem;
@@ -375,6 +392,7 @@
 
 .gurugram-new-cta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
@@ -390,6 +408,7 @@
 
 .gurugram-new-cta > div {
   display: flex;
+  max-width: 100%;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem 1.5rem;
@@ -397,9 +416,10 @@
 
 .gurugram-new-cta a:first-child {
   display: inline-flex;
+  max-width: 100%;
   min-height: 3.25rem;
   align-items: center;
-  padding-inline: 2rem;
+  padding: 1rem 2.25rem;
   background: var(--gurugram-page);
   color: var(--gurugram-blue);
   font-size: 0.84375rem;
@@ -409,7 +429,11 @@
 }
 
 .gurugram-new-cta a:last-child {
-  border-bottom: 1px solid rgb(245 244 241 / 55%);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
   color: var(--gurugram-page);
   font-size: 0.84375rem;
 }
@@ -419,30 +443,25 @@
   outline-offset: 0.25rem;
 }
 
-@media (max-width: 70rem) {
+@media (max-width: 68.75rem) {
   .gurugram-new-property-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .gurugram-new-event-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 53.75rem) {
   .gurugram-new-introduction,
   .gurugram-new-events-heading,
   .gurugram-new-event-contact {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gurugram-new-property-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gurugram-new-property-copy > div {
-    align-items: flex-start;
-    flex-direction: column-reverse;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gurugram-new-event-group {
@@ -455,14 +474,14 @@
   }
 }
 
-@media (max-width: 34rem) {
-  .gurugram-new-properties > header,
+@media (max-width: 35rem) {
   .gurugram-new-event-group {
     align-items: flex-start;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gurugram-new-properties > header {
+    align-items: flex-start;
     flex-direction: column;
   }
 

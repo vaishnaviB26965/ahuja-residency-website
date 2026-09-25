@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/locales";
 import { PageIntroNew } from "../../_components/PageIntroNew";
 import { PageHero } from "../../_components/PageHero";
 import { BlogListings } from "./BlogListings";
+import "./blog-new.css";
 
 export function BlogPageView({
   content,
@@ -20,7 +21,7 @@ export function BlogPageView({
 
   return (
     <main
-      className={usesNewDesign ? "blog-design-system" : undefined}
+      className={usesNewDesign ? "blog-design-system blog-archive-new" : undefined}
       id="main-content"
     >
       {usesNewDesign ? (

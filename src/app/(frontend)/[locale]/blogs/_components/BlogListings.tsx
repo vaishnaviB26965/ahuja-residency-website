@@ -43,7 +43,7 @@ function paginationItems(currentPage: number) {
 const pageLinkClassName =
   "flex h-10 min-w-10 items-center justify-center rounded-full border border-rule bg-white px-3 text-brand transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 const redesignPaginationLinkClassName =
-  "border border-brand px-9 py-4 text-[0.8125rem] font-semibold tracking-[0.08em] text-brand uppercase transition-colors hover:border-accent hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand";
+  "max-w-full border border-brand px-[min(2.25rem,8vw)] py-4 text-center text-[0.8125rem] font-semibold tracking-[0.08em] text-brand uppercase transition-colors hover:border-accent hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand";
 
 export async function BlogListings({
   categoryLabel,

@@ -24,7 +24,7 @@ export function PropertyAmenitiesNew({ groups }: { groups: PropertyContent["feat
   return (
     <section className="property-new-amenities" id="amenities-1" aria-labelledby="amenities-title">
       <h2 id="amenities-title">{t("amenities")}</h2>
-      <div id="property-amenities-list">
+      <div id="property-amenities-list" className={expanded ? "property-new-amenity-groups" : undefined}>
         {expanded ? uniqueGroups.map((group) => (
           <div key={group.title}>
             <h3>{group.title}</h3>

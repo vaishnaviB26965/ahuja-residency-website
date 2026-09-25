@@ -71,11 +71,14 @@ export default async function FaqsPage({
   searchParams,
 }: FaqsPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const [page, settings] = await Promise.all([
+  const [sourcePage, settings] = await Promise.all([
     queryResourcePage(locale, "faqs"),
     querySiteSettings(locale),
   ]);
-  if (!page || page.pageKey !== "faqs") notFound();
+  if (!sourcePage || sourcePage.pageKey !== "faqs") notFound();
+  const page = resolveDesignReview(query.design).design === "new" && sourcePage.redesignFaqGroups
+    ? { ...sourcePage, faqGroups: sourcePage.redesignFaqGroups }
+    : sourcePage;
   const contact = mapCmsContactCta(settings);
   const structuredData = {
     "@context": "https://schema.org",

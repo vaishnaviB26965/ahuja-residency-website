@@ -45,6 +45,9 @@
     "contactLabel": "お問い合わせ",
     "expertLabel": "ご相談はこちら"
   },
+  "redesign": {
+    "heroImageAlt": "テーブルと椅子、装飾的な木製天井のあるダイニングエリア"
+  },
   "form": {
     "ariaLabel": "法人向け住宅管理のお問い合わせ",
     "statusBeforePhone": "このプレビューではオンライン送信を利用できません。サポートが必要な場合は",

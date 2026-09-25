@@ -9,6 +9,7 @@ import {
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import "../../globals.css";
 import "../../design-fonts.css";
@@ -100,6 +101,8 @@ export default async function RootLayout({
     notFound();
   }
 
+  // The shared shell reads the request's design query before its first render.
+  await connection();
   setRequestLocale(locale);
   const messages = await getMessages({ locale });
 

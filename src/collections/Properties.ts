@@ -268,6 +268,19 @@ export const Properties: CollectionConfig = {
               required: true,
             },
             {
+              name: "redesignSummary",
+              type: "textarea",
+              label: "New design card description",
+              localized: true,
+              admin: { description: "Optional editorial copy for new-design cards. Empty uses the current description." },
+            },
+            {
+              name: "redesignOverview",
+              type: "textarea",
+              label: "New design overview",
+              localized: true,
+            },
+            {
               name: "detailBlocks",
               type: "blocks",
               blocks: [HeadingBlock, ParagraphBlock, ListBlock],
@@ -284,6 +297,12 @@ export const Properties: CollectionConfig = {
               label: "Listing card image",
               relationTo: "media",
               required: true,
+            },
+            {
+              name: "redesignListingImage",
+              type: "upload",
+              label: "New design listing image",
+              relationTo: "media",
             },
             {
               name: "homepageImage",

@@ -4090,7 +4090,9 @@ test("refreshes versioned dependencies only across a published lifecycle", () =>
 test("deduplicates all aggregate Property paths for dependency changes", () => {
   const paths = getAllPropertyRevalidationPaths();
 
-  assert.equal(paths.length, 26);
+  assert.equal(paths.length, 28);
+  assert.ok(paths.includes("/en/long-stays"));
+  assert.ok(paths.includes("/ja/long-stays"));
   assert.equal(new Set(paths).size, paths.length);
   assert.deepEqual(paths, [
     "/en/hotels",
@@ -4099,6 +4101,7 @@ test("deduplicates all aggregate Property paths for dependency changes", () => {
     "/en/hotels/noida",
     "/en/hotels/pune",
     "/en/blogs/search-listing",
+    "/en/long-stays",
     "/en",
     "/ja/hotels",
     "/ja/hotels/delhi",
@@ -4106,6 +4109,7 @@ test("deduplicates all aggregate Property paths for dependency changes", () => {
     "/ja/hotels/noida",
     "/ja/hotels/pune",
     "/ja/blogs/search-listing",
+    "/ja/long-stays",
     "/ja",
     "/en/service-apartments",
     "/en/service-apartments/ahmedabad",
@@ -4137,4 +4141,21 @@ test("reads only Property detail identities from the public route manifest", () 
     getPropertyIdentityFromPath("/service-apartments/delhi/"),
     undefined,
   );
+});
+
+test("new-design property copy and photos do not replace current content", () => {
+  const source = property({
+    redesignSummary: "A short editorial description.",
+    redesignOverview: "The supplied editorial overview.",
+    redesignListingImage: media(902, "/new-card.jpg", "New listing photo"),
+  });
+  const listing = mapCmsPropertyListing(source);
+  const detail = mapCmsPropertyPageData(source).property;
+  assert.equal(listing.summary, source.summary);
+  assert.equal(listing.redesignSummary, source.redesignSummary);
+  assert.equal(listing.redesignListingImage, "/new-card.jpg");
+  assert.notEqual(listing.image, listing.redesignListingImage);
+  assert.equal(detail.summary, source.summary);
+  assert.equal(detail.redesignOverview, source.redesignOverview);
+  assert.equal(mapCmsPropertyListing(property()).redesignSummary, undefined);
 });

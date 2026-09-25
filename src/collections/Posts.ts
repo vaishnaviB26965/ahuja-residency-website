@@ -230,6 +230,13 @@ export const Posts: CollectionConfig = {
               required: true,
             },
             {
+              name: "redesignExcerpt",
+              type: "textarea",
+              label: "New design excerpt",
+              localized: true,
+              admin: { description: "Optional excerpt for the new-design Blog cards." },
+            },
+            {
               name: "featuredImage",
               type: "upload",
               relationTo: "media",

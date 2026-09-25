@@ -11,6 +11,11 @@
     "uShape": "コの字型",
     "floating": "立食"
   },
+  "redesign": {
+    "title": "収容人数と会場寸法",
+    "hotelVenueLabel": "会場",
+    "area": "面積（平方フィート）"
+  },
   "rows": [
     {
       "area": 2000,

@@ -31,10 +31,12 @@ export function PropertyGalleryNew({
 export function PropertyImageGrid({
   fallbackAlts,
   images,
+  sizes,
   title,
 }: {
   fallbackAlts: string[];
   images: PropertyImage[];
+  sizes?: string;
   title: string;
 }) {
   return (
@@ -42,6 +44,7 @@ export function PropertyImageGrid({
       fallbackAlts={fallbackAlts}
       images={images}
       layout="grid"
+      sizes={sizes}
       title={title}
     />
   );
@@ -51,11 +54,13 @@ function PropertyImageCollection({
   fallbackAlts = [],
   images,
   layout,
+  sizes,
   title,
 }: {
   fallbackAlts?: string[];
   images: PropertyImage[];
   layout: "carousel" | "grid" | "mosaic";
+  sizes?: string;
   title: string;
 }) {
   const t = useTranslations("propertyTemplate");
@@ -146,21 +151,24 @@ function PropertyImageCollection({
                       ? "eager"
                       : "lazy"
                   }
-                  sizes={
+                  sizes={sizes ?? (
                     layout === "carousel"
                       ? "(min-width: 960px) 47vw, calc(100vw - 40px)"
                       : layout === "mosaic"
                         ? visibleIndex === 0
-                          ? "(min-width: 960px) 62vw, calc(100vw - 40px)"
-                          : "(min-width: 960px) 31vw, calc(100vw - 40px)"
+                          ? "(min-width: 861px) 62vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
+                          : "(min-width: 861px) 31vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
                       : "(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 45vw"
-                  }
+                  )}
                   src={image.url}
+                  style={layout === "mosaic" && image.focalX !== undefined && image.focalY !== undefined
+                    ? { objectPosition: `${image.focalX}% ${image.focalY}%` }
+                    : undefined}
                 />
                 {layout === "mosaic" &&
                 visibleIndex === visibleIndices.length - 1 ? (
                   <span className="property-gallery-new-count">
-                    {t("photoCount", { count: images.length })}
+                    {t("redesign.allPhotos", { count: images.length })}
                   </span>
                 ) : null}
               </button>
@@ -200,6 +208,11 @@ function PropertyImageCollection({
         aria-label={selectedImage?.alt || t("enlargedImage")}
         className="m-auto h-[min(86vh,900px)] w-[min(92vw,1200px)] max-w-none overflow-visible border-0 bg-transparent p-0 backdrop:bg-black/80"
         onClose={() => setSelectedImageIndex(undefined)}
+        onKeyDown={(event) => {
+          if (layout !== "mosaic" || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+          event.preventDefault();
+          changeSelectedImage(event.key === "ArrowRight" ? 1 : -1);
+        }}
         ref={dialogRef}
       >
         {selectedImage ? (

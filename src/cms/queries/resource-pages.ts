@@ -47,7 +47,7 @@ async function queryResourcePageFromPayload(
   const payload = await getCmsPayload();
   const result = await payload.find({
     collection: "pages",
-    depth: 1,
+    depth: pageKey === "long-stays" ? 2 : 1,
     draft,
     fallbackLocale: false,
     limit: 1,

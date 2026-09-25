@@ -17,12 +17,14 @@ const webStoriesRoot = resolve("src/app/(web-stories)");
 const manifestPath = resolve("src/i18n/public-routes.txt");
 const noindexPaths = new Set([
   "/our-team/",
+  "/long-stays/",
   "/blogs/search-listing/",
   "/booking-confirmation/",
   "/thank-you/",
 ]);
 const redirectPaths = new Set(["/careers/"]);
 const policySourcePaths = new Map([
+  ["/long-stays/", resolve("src/app/(frontend)/[locale]/long-stays/page.tsx")],
   ["/our-team/", resolve("src/app/(frontend)/[locale]/our-team/page.tsx")],
   [
     "/blogs/search-listing/",

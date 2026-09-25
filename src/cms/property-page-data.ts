@@ -95,6 +95,7 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
       },
       slug: document.slug,
       summary: document.summary,
+      ...(document.redesignOverview?.trim() ? { redesignOverview: document.redesignOverview } : {}),
       surroundings: (document.nearbyGroups ?? []).map((group) => ({
         heading: group.heading,
         items: group.places.map(({ distance, name }) => ({ distance, name })),

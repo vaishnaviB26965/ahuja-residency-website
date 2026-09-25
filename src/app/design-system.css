@@ -53,6 +53,11 @@ html:has([data-site-design="new"]) :focus-visible {
   outline-offset: 3px;
 }
 
+[data-site-design="new"] {
+  max-width: calc(100% - 1.5rem);
+  flex-wrap: wrap;
+}
+
 .design-page-intro {
   border-bottom: 1px solid var(--design-hairline);
   padding: var(--design-section-y-lg) var(--design-page);

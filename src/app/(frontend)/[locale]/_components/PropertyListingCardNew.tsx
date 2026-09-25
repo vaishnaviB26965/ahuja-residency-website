@@ -35,7 +35,7 @@ export function PropertyListingCardNew({
             fill
             loading={eager ? "eager" : "lazy"}
             sizes="(max-width: 31.25rem) calc(100vw - 40px), (max-width: 53.75rem) 92vw, 300px"
-            src={listing.image}
+            src={listing.redesignListingImage ?? listing.image}
           />
         </div>
         <div className="property-listing-card-new-copy">
@@ -46,9 +46,9 @@ export function PropertyListingCardNew({
           <p className="property-listing-card-new-location">
             {locationLabel}
           </p>
-          {listing.summary ? (
+          {(listing.redesignSummary ?? listing.summary) ? (
             <p className="property-listing-card-new-summary">
-              {listing.summary}
+              {listing.redesignSummary ?? listing.summary}
             </p>
           ) : null}
           <span className="property-listing-card-new-action">

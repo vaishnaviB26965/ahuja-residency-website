@@ -7,6 +7,7 @@ import {
 } from "@/cms/venue-data";
 import { getAsagaoContent } from "@/content/asagao";
 import { getCafeBreezeContent } from "@/content/cafe-breeze";
+import { getContactContent } from "@/content/contact";
 import { getFoodBeveragesContent } from "@/content/food-beverages";
 import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
@@ -140,6 +141,7 @@ export default async function FoodBeveragesPage({
         asagaoContent={getAsagaoContent(locale)}
         cafeContent={getCafeBreezeContent(locale)}
         content={content}
+        contactEmail={getContactContent(locale).hero.email}
         venues={venues}
       />
     );

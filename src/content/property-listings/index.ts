@@ -18,6 +18,8 @@ export type PropertyListing<City extends string = string> = {
   image: string;
   slug: string;
   summary?: string;
+  redesignSummary?: string;
+  redesignListingImage?: string;
   title: string;
 };
 

@@ -1,4 +1,4 @@
-import type { CollectionBeforeValidateHook, CollectionConfig } from "payload";
+import type { CollectionBeforeValidateHook, CollectionConfig, Field } from "payload";
 import { APIError } from "payload";
 
 import {
@@ -24,6 +24,16 @@ import {
 import type { Locale } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/public-urls.mjs";
 
+const faqGroupFields: Field[] = [
+  { name: "key", type: "select", required: true, options: [
+    { label: "Hotels and suites", value: "hotel-suites" },
+    { label: "Service apartments", value: "service-apartments" },
+  ] },
+  { name: "title", type: "text", localized: true, required: true },
+  { name: "openFirst", type: "checkbox", defaultValue: false, label: "Open the first item initially" },
+  { name: "items", type: "relationship", hasMany: true, relationTo: "faqs", required: true },
+];
+
 function hasItems(value: unknown) {
   return Array.isArray(value) && value.length > 0;
 }
@@ -36,6 +46,8 @@ const validateResourcePageStructure: CollectionBeforeValidateHook = ({ data }) =
       ? !hasItems(data.galleryGroups)
       : data.pageKey === "faqs"
         ? !hasItems(data.faqGroups)
+        : data.pageKey === "long-stays"
+          ? !data.longStay?.introduction || !hasItems(data.longStay?.audiences) || !hasItems(data.longStay?.steps)
         : !data.introduction || !data.sideImage || !hasItems(data.testimonialItems);
 
   if (missing) {
@@ -50,7 +62,7 @@ const validateResourcePageStructure: CollectionBeforeValidateHook = ({ data }) =
 
 function getPagePreviewPath(doc: Record<string, unknown>, locale: Locale) {
   return isResourcePageKey(doc.pageKey)
-    ? localizedPath(getResourcePagePath(doc.pageKey), locale)
+    ? localizedPath(getResourcePagePath(doc.pageKey), locale) + (doc.pageKey === "long-stays" ? "?design=new" : "")
     : null;
 }
 
@@ -88,6 +100,7 @@ export const Pages: CollectionConfig = {
                 { label: "Gallery", value: "our-gallery" },
                 { label: "Frequently asked questions", value: "faqs" },
                 { label: "Testimonials", value: "testimonials" },
+                { label: "Long stays", value: "long-stays" },
               ],
               required: true,
               unique: true,
@@ -150,36 +163,14 @@ export const Pages: CollectionConfig = {
               name: "faqGroups",
               type: "array",
               admin: { condition: (data) => data?.pageKey === "faqs" },
-              fields: [
-                {
-                  name: "key",
-                  type: "select",
-                  options: [
-                    { label: "Hotels and suites", value: "hotel-suites" },
-                    { label: "Service apartments", value: "service-apartments" },
-                  ],
-                  required: true,
-                },
-                {
-                  name: "title",
-                  type: "text",
-                  localized: true,
-                  required: true,
-                },
-                {
-                  name: "openFirst",
-                  type: "checkbox",
-                  defaultValue: false,
-                  label: "Open the first item initially",
-                },
-                {
-                  name: "items",
-                  type: "relationship",
-                  hasMany: true,
-                  relationTo: "faqs",
-                  required: true,
-                },
-              ],
+              fields: faqGroupFields,
+            },
+            {
+              name: "redesignFaqGroups",
+              type: "array",
+              label: "New design questions",
+              admin: { condition: (data) => data?.pageKey === "faqs", description: "Separate ordered FAQ selections for the new design; empty uses the current groups." },
+              fields: faqGroupFields,
             },
           ],
         },
@@ -219,6 +210,38 @@ export const Pages: CollectionConfig = {
               relationTo: "testimonials",
             },
           ],
+        },
+        {
+          label: "Long stays",
+          fields: [{
+            name: "longStay",
+            type: "group",
+            admin: { condition: (data) => data?.pageKey === "long-stays" },
+            fields: [
+              { name: "introduction", type: "textarea", localized: true },
+              { name: "note", type: "textarea", localized: true },
+              { name: "audiencesTitle", type: "text", localized: true },
+              { name: "audiencesIntroduction", type: "textarea", localized: true },
+              { name: "audiences", type: "array", fields: [
+                { name: "title", type: "text", localized: true, required: true },
+                { name: "description", type: "textarea", localized: true, required: true },
+              ] },
+              { name: "amenitiesTitle", type: "text", localized: true },
+              { name: "amenities", type: "array", fields: [
+                { name: "label", type: "text", localized: true, required: true },
+              ] },
+              { name: "amenitiesNote", type: "textarea", localized: true },
+              { name: "stepsTitle", type: "text", localized: true },
+              { name: "steps", type: "array", fields: [
+                { name: "title", type: "text", localized: true, required: true },
+                { name: "description", type: "textarea", localized: true, required: true },
+              ] },
+              { name: "contactTitle", type: "text", localized: true },
+              { name: "contactDescription", type: "textarea", localized: true },
+              { name: "featuredTitle", type: "text", localized: true },
+              { name: "featuredProperties", type: "relationship", relationTo: "properties", hasMany: true },
+            ],
+          }],
         },
         {
           label: "Search and sharing",

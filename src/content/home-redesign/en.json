@@ -66,7 +66,7 @@
         "eyebrow": "Weeks to months",
         "title": "Serviced apartments",
         "description": "A separate living room, a full kitchen and terms by the month.",
-        "href": "/service-apartments/",
+        "href": "/long-stays/",
         "linkLabel": "Explore Serviced Apartments",
         "imageAlt": "The living room of a serviced apartment"
       }
@@ -163,10 +163,10 @@
     "ariaLabel": "Dining and events",
     "items": [
       {
-        "title": "Discover Dining",
+        "title": "See the restaurants",
         "description": "Asagao for Japanese, Café Breeze all day, Sage for a quiet table in Delhi.",
         "href": "/food-beverages/",
-        "linkLabel": "See the restaurants",
+        "linkLabel": "View Restaurants",
         "imageAlt": "The all-day dining restaurant"
       },
       {
@@ -181,44 +181,12 @@
   "faqs": {
     "title": "Frequently asked",
     "viewAll": "All Questions & Contact",
-    "groups": [
-      {
-        "title": "Hotels",
-        "items": [
-          {
-            "question": "How do I request early check-in or late checkout?",
-            "answer": "Typical check-in is 2:00 PM and checkout is 12:00 noon. Early check-in and late checkout requests should be made in advance by contacting Central Reservations at +91 8899 770770 or the hotel directly. Availability is not guaranteed."
-          },
-          {
-            "question": "What is the cancellation policy?",
-            "answer": "Reservations can be cancelled or modified according to the cancellation terms shown during the booking process. Guests can contact Central Reservations at +91 8899 770770 for assistance."
-          },
-          {
-            "question": "Are pets allowed at hotels?",
-            "answer": "Some hotels may accommodate pets subject to specific conditions, but most Ahuja Residences properties currently do not. Guests should contact Central Reservations at +91 8899 770770 or the individual hotel to confirm before booking."
-          }
-        ]
-      },
-      {
-        "title": "Serviced Apartments",
-        "items": [
-          {
-            "question": "What types of serviced apartments does Ahuja Residences offer?",
-            "answer": "Ahuja Residences offers fully furnished accommodation ranging from studios to 1–5 BHK apartments, as well as select penthouses, for both short and extended stays."
-          },
-          {
-            "question": "Are the serviced apartments suitable for long-term stays?",
-            "answer": "Yes. The apartments are intended for extended stays and may include fully equipped kitchens, private workspaces and other everyday amenities suitable for stays lasting weeks or months."
-          },
-          {
-            "question": "Do the apartments include housekeeping?",
-            "answer": "Yes. Regular housekeeping is included. Additional services may also be arranged on request."
-          }
-        ]
-      }
-    ],
     "contactLabel": "Contact us",
     "phoneDisplay": "+91 8899 770770",
     "phoneNumber": "+918899770770"
+  },
+  "longStaySearch": {
+    "prompt": "Staying a month or longer?",
+    "label": "Request a Monthly Rate"
   }
 }

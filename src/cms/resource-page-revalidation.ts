@@ -27,7 +27,10 @@ export function getResourcePageRevalidationPaths(
 
   for (const key of keys) {
     const path = getResourcePagePath(key).replace(/\/$/, "");
-    for (const locale of publicLocales) paths.add(`/${locale}${path}`);
+    for (const locale of publicLocales) {
+      paths.add(`/${locale}${path}`);
+      if (key === "faqs") paths.add(`/${locale}`);
+    }
   }
 
   return [...paths];
@@ -38,7 +41,10 @@ export function getAllResourcePageRevalidationPaths() {
 
   for (const pageKey of resourcePageKeys) {
     const path = getResourcePagePath(pageKey).replace(/\/$/, "");
-    for (const locale of publicLocales) paths.add(`/${locale}${path}`);
+    for (const locale of publicLocales) {
+      paths.add(`/${locale}${path}`);
+      if (pageKey === "faqs") paths.add(`/${locale}`);
+    }
   }
 
   return [...paths];

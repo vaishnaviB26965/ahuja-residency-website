@@ -7,6 +7,7 @@
   --restaurants-accent: var(--design-bronze);
   background: var(--restaurants-page);
   color: var(--restaurants-ink);
+  overflow-wrap: anywhere;
 }
 
 .restaurants-new-section {
@@ -24,7 +25,7 @@
 }
 
 .restaurants-new-hero-image,
-.restaurants-new-feature-image img{
+.restaurants-new-feature-image img {
   object-fit: cover;
 }
 
@@ -38,6 +39,7 @@
   position: relative;
   z-index: 1;
   max-width: 41.25rem;
+  min-width: 0;
   color: white;
 }
 
@@ -64,13 +66,6 @@
   text-wrap: pretty;
 }
 
-.restaurants-new-feature,
-.restaurants-new-locations,
-.restaurants-new-contact {
-  max-width: 90rem;
-  margin-inline: auto;
-}
-
 .restaurants-new-feature {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -78,15 +73,11 @@
   gap: clamp(1.25rem, 2.4vw, 2.125rem);
 }
 
-.restaurants-new-feature-image{
+.restaurants-new-feature-image {
   position: relative;
   min-height: clamp(17.5rem, 30vw, 25rem);
   overflow: hidden;
   background: var(--design-stone);
-}
-
-.restaurants-new-feature-copy {
-  padding-top: 0;
 }
 
 .restaurants-new-labels {
@@ -117,13 +108,13 @@
   letter-spacing: -0.01em;
 }
 
-.restaurants-new-feature h2 {
+.restaurants-new-labels + h2 {
   margin-top: 0.75rem;
 }
 
 .restaurants-new-feature-copy > p {
   max-width: 56ch;
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   color: var(--restaurants-copy);
   font-size: 0.96875rem;
   line-height: 1.8;
@@ -156,15 +147,17 @@
 .restaurants-design-new .restaurants-new-action {
   display: inline-flex;
   min-height: 3.125rem;
+  max-width: 100%;
   margin-top: 1.5rem;
   align-items: center;
   justify-content: center;
   border-radius: 0;
-  padding-inline: 2rem;
+  padding: .9375rem 2rem;
   background: var(--design-primary);
   color: white;
   font-size: 0.8125rem;
-  line-height: 1;
+  line-height: 1.4;
+  text-align: center;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -180,7 +173,7 @@
 
 .restaurants-design-new .restaurants-new-action:focus-visible,
 .restaurants-new-location-grid article > a:focus-visible,
-.restaurants-new-contact-actions > a:last-child:focus-visible {
+.restaurants-new-contact-actions > a[href^="tel:"]:focus-visible {
   outline: 2px solid var(--design-primary);
   outline-offset: 3px;
 }
@@ -237,7 +230,7 @@
   font-weight: 400;
 }
 
-.restaurants-new-location-grid h3{
+.restaurants-new-location-grid h3 {
   margin-top: 0.75rem;
   color: var(--restaurants-ink);
   font-size: 1.03125rem;
@@ -245,46 +238,30 @@
   font-weight: 500;
 }
 
-.restaurants-new-location-grid article > p:not(.restaurants-new-location-number){
+.restaurants-new-location-grid article > p:not(.restaurants-new-location-number) {
   margin-top: 0.5rem;
   color: var(--restaurants-muted);
   font-size: 0.90625rem;
   line-height: 1.7;
 }
 
-.restaurants-new-location-grid article > p + p {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-}
-
 .restaurants-new-location-grid article > a {
-  display: inline-block;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
   margin-top: 0.75rem;
-  border-bottom: 1px solid currentColor;
   color: var(--design-primary);
   font-size: 0.8125rem;
   line-height: 1.5;
   font-weight: 600;
   letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }
 
 .restaurants-new-location-grid article > a:hover {
   color: var(--design-link-hover);
 }
-
-.restaurants-new-feature-muted {
-  max-width: none;
-  padding-inline: max(var(--design-page), calc((100% - 90rem) / 2 + 3.5rem));
-  background: var(--restaurants-page);
-}
-
-
-
-
-
-
 
 .restaurants-new-contact {
   display: grid;
@@ -309,7 +286,7 @@
   gap: 1.25rem;
 }
 
-.restaurants-new-contact-actions > a:last-child {
+.restaurants-new-contact-actions > a[href^="tel:"] {
   display: flex;
   margin-top: 1.5rem;
   flex-direction: column;
@@ -333,15 +310,9 @@
     grid-template-columns: 1fr;
     gap: 1.375rem;
   }
-
-  .restaurants-new-feature-muted {
-    padding-inline: var(--design-page);
-  }
 }
 
 @media (max-width: 47.999rem) {
-
-
   .restaurants-new-details > div {
     grid-template-columns: 1fr;
     gap: 0.25rem;
@@ -371,7 +342,17 @@ html:lang(ja) .restaurants-new-contact h2 {
   line-height: 1.2;
 }
 
-.restaurants-new-hero .restaurants-new-action,
 .restaurants-new-contact .restaurants-new-action {
   font-size: 0.84375rem;
+}
+
+.restaurants-new-contact-email {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--design-primary);
+  font-size: var(--design-label);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }

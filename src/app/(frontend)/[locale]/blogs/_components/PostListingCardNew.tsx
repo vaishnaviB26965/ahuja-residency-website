@@ -31,7 +31,7 @@ export function PostListingCardNew({
   }).format(new Date(post.date));
 
   return (
-    <article className="flex h-full flex-col">
+    <article className="flex h-full min-w-0 flex-col [overflow-wrap:anywhere]">
       <Link
         aria-label={accessibleLabel}
         className="relative mb-5 block aspect-video overflow-hidden bg-[#e9e8e4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
@@ -60,7 +60,7 @@ export function PostListingCardNew({
         </Link>
       </Heading>
       <p className="mb-[1.125rem] flex-1 text-sm leading-[1.7] text-[var(--design-muted)]">
-        {post.excerpt}
+        {post.redesignExcerpt ?? post.excerpt}
       </p>
       <Link
         className="self-start border-b border-brand pb-0.5 text-[0.84375rem] font-semibold text-brand transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"

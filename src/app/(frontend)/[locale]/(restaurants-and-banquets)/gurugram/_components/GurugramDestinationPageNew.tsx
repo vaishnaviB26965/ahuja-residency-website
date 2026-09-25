@@ -47,8 +47,8 @@ function PropertyCard({
             className="object-cover transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
             fill
             loading={eager ? "eager" : "lazy"}
-            sizes="(max-width: 47.999rem) calc(100vw - 40px), (max-width: 69.999rem) 45vw, 30vw"
-            src={listing.image}
+            sizes="(max-width: 53.75rem) 100vw, (max-width: 68.75rem) 50vw, 33vw"
+            src={listing.redesignListingImage ?? listing.redesignHomepageImage ?? listing.image}
           />
         </div>
         <div className="gurugram-new-property-copy">
@@ -59,8 +59,8 @@ function PropertyCard({
           <p className="gurugram-new-property-location">
             {getPropertyCityLabel(locationLabels, listing.city)}
           </p>
-          {listing.summary ? (
-            <p className="gurugram-new-property-summary">{listing.summary}</p>
+          {(listing.redesignSummary ?? listing.summary) ? (
+            <p className="gurugram-new-property-summary">{listing.redesignSummary ?? listing.summary}</p>
           ) : null}
           <span className="gurugram-new-property-action">
             {content.viewProperty}
@@ -87,7 +87,7 @@ function EventGroup({
           alt=""
           className="object-cover"
           fill
-          sizes="(max-width: 47.999rem) calc(100vw - 40px), 24vw"
+          sizes="(max-width: 35rem) 100vw, (max-width: 68.75rem) 35vw, 18vw"
           src={group.featuredCard.image}
         />
       </div>
@@ -110,6 +110,7 @@ export function GurugramDestinationPageNew({
   content,
   eventGroups,
   events,
+  heroImage,
   listings,
   listingsContent,
   locale,
@@ -118,15 +119,12 @@ export function GurugramDestinationPageNew({
   content: GurugramDestinationContent;
   eventGroups: readonly ResolvedVenueGroup[];
   events: EventLocationsContent;
+  heroImage?: string;
   listings: readonly PropertySearchListing[];
   listingsContent: PropertyListingsContent;
   locale: Locale;
   searchContent: PropertySearchContent;
 }) {
-  const hero =
-    listings.find(
-      (listing) => listing.slug === "ahuja-residency-mayfield-garden",
-    ) ?? listings[0];
   const location = events.locations.gurugram;
   const resultCount = new Intl.NumberFormat(locale).format(listings.length);
   const staysParameters = new URLSearchParams({
@@ -138,14 +136,14 @@ export function GurugramDestinationPageNew({
   return (
     <main className="gurugram-design-new" id="main-content">
       <section className="gurugram-new-hero">
-        {hero ? (
+        {heroImage ? (
           <Image
             alt=""
             className="object-cover"
             fill
             priority
             sizes="100vw"
-            src={hero.homepageImage ?? hero.image}
+            src={heroImage}
           />
         ) : null}
         <div aria-hidden="true" />
@@ -157,7 +155,7 @@ export function GurugramDestinationPageNew({
             <span aria-hidden="true">/</span>
             <span>{content.breadcrumbSection}</span>
             <span aria-hidden="true">/</span>
-            <span>{content.title}</span>
+            <span aria-current="page">{content.title}</span>
           </nav>
           <h1>{content.title}</h1>
         </div>
@@ -176,7 +174,7 @@ export function GurugramDestinationPageNew({
         className="gurugram-new-properties"
       >
         <header>
-          <h2 id="gurugram-properties-title">{content.propertiesTitle}</h2>
+          <h2 id="gurugram-properties-title">{content.propertiesTitle.replace("{count}", resultCount)}</h2>
           <Link href={staysHref}>{content.viewAllStays}</Link>
         </header>
         {listings.length > 0 ? (

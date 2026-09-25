@@ -1,0 +1,7 @@
+.blog-archive-new > .design-page-intro {
+  padding-block: clamp(1.875rem, 3.2vw, 2.875rem) clamp(1.625rem, 2.8vw, 2.375rem);
+}
+
+.blog-archive-new > .design-page-intro > div {
+  max-width: 40rem;
+}

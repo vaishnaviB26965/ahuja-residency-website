@@ -41,3 +41,10 @@ test("rejects external, malformed, and unimplemented preview paths", () => {
     assert.equal(isAllowedPreviewPath(path), false, String(path));
   }
 });
+
+test("Long Stays preview accepts only the exact local review route", () => {
+  assert.equal(isAllowedPreviewPath("/long-stays/?design=new"), true);
+  assert.equal(isAllowedPreviewPath("/ja/long-stays/?design=new"), true);
+  assert.equal(isAllowedPreviewPath("/long-stays/?design=new&redirect=https://example.com"), false);
+  assert.equal(isAllowedPreviewPath("//example.com/long-stays/?design=new"), false);
+});

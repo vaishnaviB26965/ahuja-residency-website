@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import type { PublicFaqPage } from "@/cms/resource-page-data";
 import type { HomeRedesignContent } from "@/content/home-redesign";
 import { addDesignReviewToHref } from "@/design-review";
 import { Link } from "@/i18n/navigation";
@@ -82,9 +83,11 @@ function StarIcon() {
 
 export function HomeNewTrust({
   content,
+  faqGroups,
   media,
 }: {
   content: HomeRedesignContent;
+  faqGroups: PublicFaqPage["faqGroups"];
   media: HomeRedesignMedia;
 }) {
   return (
@@ -158,7 +161,7 @@ export function HomeNewTrust({
                 alt={item.imageAlt}
                 className="object-cover transition-transform duration-500 hover:scale-[1.03]"
                 fill
-                sizes="(min-width: 64rem) 46vw, calc(100vw - 40px)"
+                sizes="(min-width: 861px) 46vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
                 src={image}
               />
               <span aria-hidden="true" className="home-new-journey-overlay" />
@@ -186,7 +189,7 @@ export function HomeNewTrust({
           </Link>
         </div>
         <div className="home-new-faq-grid">
-          {content.faqs.groups.map((group) => (
+          {faqGroups.map((group) => (
             <div key={group.title}>
               <h3>{group.title}</h3>
               {group.items.map((faq) => (

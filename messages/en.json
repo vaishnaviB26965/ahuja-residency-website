@@ -70,7 +70,9 @@
     "limePropCare": "LimeProp Care",
     "yuhiHospitality": "Yuhi Hospitality",
     "bookStay": "Book a stay",
-    "bookMobile": "Book"
+    "bookMobile": "Book",
+    "longStays": "Long Stays",
+    "longStaysDescription": "A month or longer, for work or home."
   },
   "footer": {
     "summary": "Established in 1982, Ahuja Residences is one of India's leading providers of diverse and quality accommodation solutions.",
@@ -106,7 +108,6 @@
     "openImage": "Enlarge {description}",
     "enlargedImage": "Enlarged property image",
     "closeImage": "Close enlarged image",
-    "photoCount": "{count, plural, one {# photo} other {# photos}}",
     "googleReviewsLink": "Read Google reviews for {propertyName} (opens in a new tab)",
     "googleReviewsAlt": "Google Reviews",
     "overview": "Overview",
@@ -138,8 +139,11 @@
       "location": "Location",
       "amenities": "Amenities",
       "allAmenities": "View all {count} amenities",
-      "fewerAmenities": "Show fewer",
+      "fewerAmenities": "Show fewer amenities",
       "bookStay": "Book a stay",
+      "checkDatesHeading": "Check dates at {propertyName}.",
+      "enquireHeading": "Enquire about {propertyName}.",
+      "allPhotos": "{count, plural, one {View # photo} other {View all # photos}}",
       "enquire": "Enquire about this stay",
       "callReservations": "Call central reservations"
     }
@@ -226,5 +230,17 @@
     "message": "Message",
     "submit": "Submit",
     "routingNotice": "Online submission is not connected yet, so no details were sent. Please call <phone>+91 8899770770</phone>."
+  },
+  "longStays": {
+    "eyebrow": "A month or longer",
+    "enquire": "Discuss a long stay",
+    "call": "Call",
+    "email": "Email reservations",
+    "contactNote": "Contact reservations with your city, dates and number of guests to discuss options and a rate.",
+    "cityContacts": "Find your city contact",
+    "companyHousing": "Explore managed company housing",
+    "explore": "Explore Serviced Apartments",
+    "view": "View Property",
+    "contactTitle": "Long-stay contacts"
   }
 }

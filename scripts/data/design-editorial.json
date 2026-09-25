@@ -1,0 +1,507 @@
+{
+  "properties": [
+    {
+      "slug": "hays-air-by-ahuja-residences",
+      "en": {
+        "redesignSummary": "38 rooms above a café, with an indoor pool, a sauna and dining on the open terrace.",
+        "redesignOverview": "HAYs AIR is the design-led hotel in the Ahuja portfolio, built around wellness, sustainability and simplicity. 38 rooms and suites sit above a restaurant and café. Upstairs there is a gym, a sauna, an indoor pool with outdoor splash pools, and dining on the open terrace."
+      },
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/11/hays-new-image-2-scaled.jpg",
+      "ja": {
+        "redesignSummary": "カフェの上に38室を備え、屋内プール、サウナ、屋外テラスでの食事を楽しめます。",
+        "redesignOverview": "HAYs AIRは、ウェルネス、サステナビリティ、シンプルさを軸とするアフジャのデザインホテルです。レストランとカフェの上に38室の客室とスイートがあり、ジム、サウナ、屋内プール、屋外スプラッシュプール、屋外テラスでの食事を楽しめます。"
+      }
+    },
+    {
+      "slug": "ahuja-residences-gcr",
+      "en": {
+        "redesignSummary": "21 superior rooms reached through a bamboo grove, with a patio garden for small gatherings.",
+        "redesignOverview": "21 superior rooms behind a grove of bamboo, two kilometres from Galleria Market and a short walk from Golf Course Road. There is an in-house restaurant, a function space for fifty, and a landscaped patio garden."
+      },
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/10/Ahuja-Residency-GCR-8-scaled.webp",
+      "ja": {
+        "redesignSummary": "竹林の先に21室のスーペリアルーム。小規模な集まりに使えるパティオガーデンもあります。",
+        "redesignOverview": "竹林の奥に21室のスーペリアルームがあり、ガレリアマーケットから2キロ、ゴルフコースロードから徒歩圏内に位置します。館内レストラン、50名規模のイベントスペース、緑豊かなパティオガーデンを備えています。"
+      }
+    },
+    {
+      "slug": "ahuja-residency-cyber-city-1",
+      "en": {
+        "redesignSummary": "Rooms with a private dining area, near Rapid Metro and Cyber Hub.",
+        "redesignOverview": "A hotel inside Gurugram’s business district, a short distance from Rapid Metro and Cyber Hub with direct access to NH-8. Rooms include a private dining area. Conference halls and business facilities are on site."
+      },
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/Copy-of-DSC06464-scaled.jpg",
+      "ja": {
+        "redesignSummary": "ラピッドメトロやサイバーハブに近く、専用ダイニングスペース付きの広々とした客室を備えています。",
+        "redesignOverview": "グルグラムのビジネス街にあり、ラピッドメトロやサイバーハブに近く、NH-8へのアクセスも便利です。客室には専用ダイニングスペースを備え、館内に会議室とビジネス設備があります。"
+      }
+    },
+    {
+      "slug": "ahuja-residency-mayfield-garden",
+      "en": {
+        "redesignSummary": "Rooms open onto a full-height atrium; the superior rooms are the ones with private balconies.",
+        "redesignOverview": "Rooms and studios arranged around a full-height atrium on Golf Course Extension Road. Superior rooms have private balconies, and all rooms are soundproofed with work desks. Café Breeze is downstairs and room service is available."
+      },
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/MAYFIELD_ATRIUM_VIEW-FROM-TOP-FLOOR_4-scaled.jpg",
+      "ja": {
+        "redesignSummary": "吹き抜けのアトリウムを囲む客室。スーペリアルームには専用バルコニーがあります。",
+        "redesignOverview": "ゴルフコース・エクステンションロードに位置し、吹き抜けのアトリウムを囲む客室とスタジオを備えています。スーペリアルームには専用バルコニーがあり、客室には防音設備とワークデスクを備えています。館内にカフェブリーズがあり、ルームサービスを利用できます。"
+      }
+    },
+    {
+      "slug": "ahuja-residency-dlf-phase-2",
+      "en": {
+        "redesignSummary": "Deluxe rooms of 240 sq ft, and executive suites of 400 sq ft for guests staying a while.",
+        "redesignOverview": "A hotel in DLF Phase 2 with deluxe rooms and larger executive suites, a kitchen on site, and a fitness centre. Rooms include a dining area, tea and coffee maker and high-speed Wi-Fi."
+      },
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/07/Copy-of-DSC03065-scaled.jpg",
+      "ja": {
+        "redesignSummary": "240平方フィートのデラックスルームと、長期滞在に適した400平方フィートのエグゼクティブスイート。",
+        "redesignOverview": "DLFフェーズ2にあるホテルで、デラックスルームと広めのエグゼクティブスイート、館内キッチン、フィットネスセンターを備えています。客室にはダイニングスペース、紅茶・コーヒーメーカー、高速Wi-Fiがあります。"
+      }
+    },
+    {
+      "slug": "ahuja-residency-cybercity-2",
+      "en": {
+        "redesignSummary": "Deluxe rooms of 290 sq ft with a banquet hall, close to NH-8 and Rapid Metro.",
+        "redesignOverview": "A second Cyber City address, near NH-8 and Rapid Metro, with deluxe rooms, conference halls and a banquet hall. There is an open restaurant and in-room dining, with power backup and security around the clock."
+      },
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/07/2M9A5440-copy-scaled.jpg",
+      "ja": {
+        "redesignSummary": "290平方フィートのデラックスルームと宴会場を備え、NH-8やラピッドメトロに近いホテルです。",
+        "redesignOverview": "NH-8やラピッドメトロに近いサイバーシティのもう一つの拠点です。デラックスルーム、会議室、宴会場、オープンレストラン、客室内ダイニングを備え、電源バックアップと24時間のセキュリティがあります。"
+      }
+    },
+    {
+      "slug": "ar-suites-sohna-road",
+      "en": {
+        "redesignSummary": "33 suites with Café Breeze downstairs and Aria and Ellan malls five minutes on foot.",
+        "redesignOverview": "33 suites on Sohna Road with Café Breeze downstairs. Aria and Ellan malls are five minutes on foot, and the KMP and Mumbai expressways, NH-8 and Cyber Hub are all within easy reach."
+      },
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/10/AR-Suites-Sohna-Road-1-scaled.webp",
+      "ja": {
+        "redesignSummary": "ソーナロードに33室のスイート。館内にカフェブリーズがあり、主要道路やビジネス拠点へのアクセスも便利です。",
+        "redesignOverview": "ソーナロードに33室のスイートを備え、館内にはカフェブリーズがあります。アリアモールとエランモールは徒歩5分。KMP・ムンバイ両高速道路、NH-8、サイバーハブへのアクセスも便利です。"
+      }
+    },
+    {
+      "slug": "ahuja-residency-parklane",
+      "en": {
+        "redesignSummary": "Overlooks the landscaped gardens of Strawn Park.",
+        "redesignOverview": "A hotel overlooking the landscaped gardens of Strawn Park."
+      },
+      "image": null,
+      "ja": {
+        "redesignSummary": "手入れされたストローンパークの庭園を望むホテルです。",
+        "redesignOverview": "手入れされたストローンパークの庭園を望むホテルです。"
+      }
+    },
+    {
+      "slug": "ahuja-residency-sage",
+      "en": {
+        "redesignSummary": "Park-facing apartments with kitchens, close to hospitals and made for stays of weeks or months.",
+        "redesignOverview": "A park-facing property in South Delhi, quiet and set back from the road, taking guests for weeks and months at a time. Apartments have kitchens and a dining area; the restaurant is open through the day and there is a travel desk and doctor on call. Hospitals, business hubs and shopping are all a short drive away."
+      },
+      "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/DSC01863-scaled.jpg",
+      "ja": {
+        "redesignSummary": "公園を望むキッチン付きアパートメント。病院に近く、数週間から数か月の滞在に適しています。",
+        "redesignOverview": "南デリーの静かな公園に面した施設で、数週間から数か月の滞在に適しています。キッチンとダイニングスペースを備え、館内レストラン、トラベルデスク、医師のオンコールサービスを利用できます。病院、ビジネス拠点、商業施設への移動も便利です。"
+      }
+    },
+    {
+      "slug": "dlf-crest-sector-54-gurgaon",
+      "en": {
+        "redesignSummary": "Furnished apartments in a residential tower with modular kitchens, a pool and a clubhouse.",
+        "redesignOverview": "Furnished apartments inside the DLF Crest development, with modular kitchens and fitted wardrobes. Residents use the pool, gym, sports courts, jogging track and community hall, and the building runs 24-hour security, power and water."
+      },
+      "image": null,
+      "ja": {
+        "redesignSummary": "DLFクレストの家具付きアパートメント。モジュラーキッチンと共用のプール、ジム、スポーツ施設を備えています。",
+        "redesignOverview": "DLFクレスト内の家具付きアパートメントには、モジュラーキッチンと備え付け収納があります。プール、ジム、スポーツコート、ジョギングコース、コミュニティホールを利用でき、24時間のセキュリティ、電力・給水設備を備えています。"
+      }
+    },
+    {
+      "slug": "mahindra-luminare",
+      "en": {
+        "redesignSummary": "Furnished apartments in Sector 59, off Golf Course Extension Road.",
+        "redesignOverview": "Furnished apartments in the Mahindra Luminare development in Sector 59."
+      },
+      "image": null,
+      "ja": {
+        "redesignSummary": "ゴルフコース・エクステンションロード近くのセクター59にある家具付きアパートメント。",
+        "redesignOverview": "セクター59のマヒンドラ・ルミネア内にある家具付きアパートメントです。"
+      }
+    }
+  ],
+  "posts": [
+    {
+      "slug": "luxury-living-defined-explore-premier-apartment-rentals-ahmedabad",
+      "en": "Unlocking the Ultimate Guide to Apartments Rentals in Ahmedabad. Ahmedabad’s transformation into one of Western India’s most dynamic commercial powerhouses has fundamentally reshaped its urban…",
+      "ja": "アーメダバードでのアパートメント選びを詳しくご紹介。インド西部の活気ある商業都市として発展するアーメダバードでは、都市の暮らしも変化しています…"
+    },
+    {
+      "slug": "independence-day-staycations-book-the-best-hotels-in-gurgaon",
+      "en": "Best Hotels in Gurgaon for Independence Weekend Travel: The Ultimate Staycation Guide. The arrival of the August long weekend across the National Capital Region offers…",
+      "ja": "独立記念日の週末をグルガオンのホテルで過ごすためのガイド。首都圏に訪れる8月の連休を、身近な場所でゆっくり楽しみませんか…"
+    },
+    {
+      "slug": "intimate-exclusive-discover-boutique-banquet-halls-in-gurgaon",
+      "en": "Exploring Banquet Halls in Gurgaon for Small Social Events and Intimate Celebrations. Planning a milestone birthday, an engagement dinner, a baby shower, or an anniversary…",
+      "ja": "小規模な社交イベントや親しい方々とのお祝いに適したグルガオンの宴会場をご紹介。誕生日、婚約の食事会、ベビーシャワー、記念日など…"
+    },
+    {
+      "slug": "built-for-long-stays-best-serviced-apartments-in-delhi",
+      "en": "Finding the right place to stay in a fast-moving city like Delhi can completely change how your trip turns out. A standard hotel works fine…",
+      "ja": "デリーのように変化の速い都市では、滞在先選びが旅の印象を大きく左右します。短期なら一般的なホテルも便利ですが…"
+    },
+    {
+      "slug": "host-your-next-big-event-at-banquet-halls-in-gurgaon",
+      "en": "The execution of an Annual General Meeting (AGM) or a high-level leadership summit leaves zero margin for operational error. Unlike typical social gatherings, corporate governance…",
+      "ja": "株主総会や経営幹部の会議では、運営上の小さなミスも避けたいもの。一般的な社交イベントとは異なる、企業の重要な集まりには…"
+    },
+    {
+      "slug": "monsoon-escapes-discover-top-boutique-hotels-delhi",
+      "en": "The arrival of the monsoon across the National Capital Region brings a welcome relief from the brutal summer heat, but it also introduces its own…",
+      "ja": "首都圏に訪れるモンスーンは厳しい夏の暑さを和らげる一方、旅の計画には新たな工夫が必要になります…"
+    },
+    {
+      "slug": "indoor-wedding-planning-the-benefits-of-a-managed-conference-hall-in-gurgaon",
+      "en": "A monsoon wedding sounds incredibly romantic on paper. You imagine cool breezes, a light drizzle, and beautiful green backdrops. But anyone who has lived through…",
+      "ja": "涼しい風、小雨、美しい緑を思い浮かべると、モンスーンの結婚式はロマンチックに感じられます。しかし実際には…"
+    },
+    {
+      "slug": "relocating-for-work-why-serviced-apartments-gurgaon-beat-traditional-hotels",
+      "en": "Living out of a suitcase for a week is fine. It can even feel a bit like an adventure. But when a project stretches into…",
+      "ja": "1週間のスーツケース生活は、少し冒険気分で楽しめるかもしれません。でも、仕事のプロジェクトが長引くと…"
+    },
+    {
+      "slug": "staying-productive-the-best-hotels-in-gurgaon-for-a-summer-business-stay",
+      "en": "Traveling to Gurgaon for work is challenging at the best of times. But when summer hits, the city becomes a different beast entirely. Temperatures regularly…",
+      "ja": "仕事でグルガオンを訪れるのは、過ごしやすい季節でも忙しいもの。夏になると、厳しい暑さがさらに加わります…"
+    }
+  ],
+  "faqs": [
+    {
+      "en": {
+        "question": "How do I request early check-in or late checkout?",
+        "answer": "Typical check-in is 2:00 PM and checkout is 12:00 noon. Early check-in and late checkout requests should be made in advance by contacting Central Reservations at +91 8899 770770 or the hotel directly. Availability is not guaranteed."
+      },
+      "key": "design-help-01",
+      "ja": {
+        "question": "アーリーチェックインやレイトチェックアウトはどう依頼できますか？",
+        "answer": "通常のチェックインは午後2時、チェックアウトは正午です。ご希望の場合は中央予約窓口（+91 8899 770770）またはホテルに事前にご相談ください。空室状況により対応できない場合があります。"
+      }
+    },
+    {
+      "en": {
+        "question": "What is the cancellation policy?",
+        "answer": "Reservations can be cancelled or modified according to the cancellation terms shown during the booking process. Guests can contact Central Reservations at +91 8899 770770 for assistance."
+      },
+      "key": "design-help-02",
+      "ja": {
+        "question": "キャンセルポリシーを教えてください。",
+        "answer": "予約手続きの際に表示されるキャンセル条件に従い、予約の取消しや変更ができます。中央予約窓口（+91 8899 770770）でもご案内します。"
+      }
+    },
+    {
+      "en": {
+        "question": "Are pets allowed at hotels?",
+        "answer": "Some hotels may accommodate pets subject to specific conditions, but most Ahuja Residences properties currently do not. Guests should contact Central Reservations at +91 8899 770770 or the individual hotel to confirm before booking."
+      },
+      "key": "design-help-03",
+      "ja": {
+        "question": "ホテルにペットを同伴できますか？",
+        "answer": "一部ホテルでは条件付きで受け入れる場合がありますが、現在は多くの施設で対応していません。ご予約前に中央予約窓口（+91 8899 770770）または各ホテルにご確認ください。"
+      }
+    },
+    {
+      "en": {
+        "question": "Can I get a GST e-invoice for my stay?",
+        "answer": "Yes. A GST e-invoice should be requested when making the reservation or during check-in. Accurate company GST details must be provided so the invoice can be generated at checkout."
+      },
+      "key": "design-help-04",
+      "ja": {
+        "question": "宿泊のGST電子請求書を発行してもらえますか？",
+        "answer": "はい。予約時またはチェックイン時にご依頼ください。チェックアウト時に発行できるよう、正確な会社のGST情報をお知らせください。"
+      }
+    },
+    {
+      "en": {
+        "question": "Do I have to prepay for my room at check-in?",
+        "answer": "The hotel may swipe a credit card at check-in to confirm that sufficient funds are available to settle the final bill. Additional payment may be required during the stay if the reservation is extended. The hotel manager can clarify the payment process if needed."
+      },
+      "key": "design-help-05",
+      "ja": {
+        "question": "チェックイン時に宿泊料金の前払いが必要ですか？",
+        "answer": "最終精算に必要な利用可能額を確認するため、チェックイン時にクレジットカードを確認する場合があります。滞在を延長する場合は追加のお支払いが必要になることがあります。詳しくはホテルマネージャーにご確認ください。"
+      }
+    },
+    {
+      "en": {
+        "question": "How do I get help with an item I left or lost at the hotel?",
+        "answer": "Contact the relevant hotel’s Front Desk directly for help with lost or forgotten belongings. Property phone numbers are available on the Ahuja Residences website."
+      },
+      "key": "design-help-06",
+      "ja": {
+        "question": "ホテルに忘れ物をした場合はどうすればよいですか？",
+        "answer": "ご宿泊ホテルのフロントデスクへ直接お問い合わせください。各施設の電話番号はアフジャ・レジデンシーズのウェブサイトでご確認いただけます。"
+      }
+    },
+    {
+      "en": {
+        "question": "What types of serviced apartments does Ahuja Residences offer?",
+        "answer": "Ahuja Residences offers fully furnished accommodation ranging from studios to 1–5 BHK apartments, as well as select penthouses, for both short and extended stays."
+      },
+      "key": "design-help-07",
+      "ja": {
+        "question": "どのようなサービスアパートメントがありますか？",
+        "answer": "家具付きスタジオ、1～5ベッドルームのアパートメント、一部ペントハウスをご用意しています。短期・長期のどちらの滞在にも対応しています。"
+      }
+    },
+    {
+      "en": {
+        "question": "Are the serviced apartments suitable for long-term stays?",
+        "answer": "Yes. The apartments are intended for extended stays and may include fully equipped kitchens, private workspaces and other everyday amenities suitable for stays lasting weeks or months."
+      },
+      "key": "design-help-08",
+      "ja": {
+        "question": "サービスアパートメントは長期滞在に適していますか？",
+        "answer": "はい。数週間から数か月の滞在を想定し、設備の整ったキッチンや専用ワークスペースなど、日常生活に必要な設備を備えた施設があります。"
+      }
+    },
+    {
+      "en": {
+        "question": "Do the apartments include housekeeping?",
+        "answer": "Yes. Regular housekeeping is included. Additional services may also be arranged on request."
+      },
+      "key": "design-help-09",
+      "ja": {
+        "question": "ハウスキーピングは含まれますか？",
+        "answer": "はい。定期的なハウスキーピングが含まれます。追加サービスもご要望に応じて手配できる場合があります。"
+      }
+    },
+    {
+      "en": {
+        "question": "Is parking available for residents?",
+        "answer": "Secure on-site parking is available at most properties. Availability should be confirmed for the specific property."
+      },
+      "key": "design-help-10",
+      "ja": {
+        "question": "駐車場はありますか？",
+        "answer": "多くの施設に安全な敷地内駐車場があります。ご利用予定の施設に空き状況をご確認ください。"
+      }
+    },
+    {
+      "en": {
+        "question": "Do Ahuja Residences serviced apartments offer dining options?",
+        "answer": "Some properties have in-house restaurants or other dining options. Guests may also be able to cook in their apartment’s equipped kitchen or use partnered food services, depending on the property."
+      },
+      "key": "design-help-11",
+      "ja": {
+        "question": "サービスアパートメントに食事のサービスはありますか？",
+        "answer": "館内レストランなどを備えた施設があります。施設によっては、アパートメントのキッチンで調理したり、提携の食事サービスを利用したりできます。"
+      }
+    },
+    {
+      "en": {
+        "question": "Are wellness and recreational facilities available?",
+        "answer": "Selected properties offer facilities such as fitness centres, swimming pools, landscaped gardens and wellness areas. Amenities vary by property."
+      },
+      "key": "design-help-12",
+      "ja": {
+        "question": "ウェルネスやレクリエーションの設備はありますか？",
+        "answer": "一部施設にはフィットネスセンター、プール、庭園、ウェルネスエリアがあります。設備は施設により異なります。"
+      }
+    }
+  ],
+  "longStay": {
+    "heroImage": "https://ahujaresidences.com/wp-content/uploads/2025/10/AR-Suites-Sohna-Road-9-scaled.webp",
+    "featuredSlugs": [
+      "ahuja-residency-sage",
+      "ar-suites-sohna-road",
+      "ahuja-residency-dlf-phase-2"
+    ],
+    "en": {
+      "title": "Stays of a month or longer",
+      "seo": {
+        "title": "Long Stays | Ahuja Residences",
+        "description": "Furnished apartments and hotel suites for extended stays. Discuss your city, dates and requirements with Ahuja Residences."
+      },
+      "longStay": {
+        "introduction": "Furnished apartments and hotel suites in Gurugram, Delhi, Noida, Manesar, Pune, Mumbai, Ahmedabad and Chennai. Discuss housekeeping, kitchen facilities and your length of stay with the team.",
+        "note": "Send the city, the dates and the number of people to discuss options and a rate for your stay.",
+        "audiencesTitle": "Who this works for",
+        "audiencesIntroduction": "Most long-stay guests arrive through one of these routes.",
+        "audiences": [
+          {
+            "title": "Extended assignments",
+            "description": "One person posted to a city for a few months, in a serviced apartment rather than a hotel room."
+          },
+          {
+            "title": "Employee relocation",
+            "description": "A furnished place to land while the family finds a permanent home."
+          },
+          {
+            "title": "Project teams",
+            "description": "Several rooms or apartments for people working on the same project. Discuss availability and billing with reservations."
+          },
+          {
+            "title": "Managed company housing",
+            "description": "Apartments held and run for a company year-round. Lime Services handles the property management."
+          },
+          {
+            "title": "Japanese guests",
+            "description": "Yuhi Hospitality looks after Japanese residents, with Asagao for meals."
+          },
+          {
+            "title": "Medical and family stays",
+            "description": "SAGE in South Delhi is quiet and park-facing, close to hospitals, and takes guests for weeks at a time."
+          }
+        ],
+        "amenitiesTitle": "What is included",
+        "amenities": [
+          {
+            "label": "Furnished apartment or suite"
+          },
+          {
+            "label": "Fitted kitchen"
+          },
+          {
+            "label": "Daily housekeeping"
+          },
+          {
+            "label": "Laundry service"
+          },
+          {
+            "label": "High-speed Wi-Fi"
+          },
+          {
+            "label": "24-hour power backup"
+          },
+          {
+            "label": "Security and CCTV"
+          },
+          {
+            "label": "Travel desk"
+          },
+          {
+            "label": "Restaurant or in-room dining"
+          },
+          {
+            "label": "Doctor on call"
+          }
+        ],
+        "amenitiesNote": "Included services vary by property. Confirm kitchen facilities, service frequency, billing terms, notice periods and minimum stay with reservations.",
+        "stepsTitle": "How it works",
+        "steps": [
+          {
+            "title": "Tell us the requirement",
+            "description": "City, area, arrival date, how long, how many people."
+          },
+          {
+            "title": "Discuss suitable options",
+            "description": "Ask reservations about suitable properties, photographs and a rate for the length of stay."
+          },
+          {
+            "title": "Confirm and move in",
+            "description": "Confirm availability, terms and arrangements with the team before your stay."
+          }
+        ],
+        "contactTitle": "Request a long-stay quote",
+        "contactDescription": "Contact the reservations team to discuss options and a rate.",
+        "featuredTitle": "Places for a longer stay"
+      }
+    },
+    "ja": {
+      "title": "1か月以上の長期滞在",
+      "seo": {
+        "title": "長期滞在 | アフジャ・レジデンシーズ",
+        "description": "長期滞在向けの家具付きアパートメントとホテルスイート。都市や日程、ご要望をアフジャ・レジデンシーズにご相談ください。"
+      },
+      "longStay": {
+        "introduction": "グルグラム、デリー、ノイダ、マネサール、プネー、ムンバイ、アーメダバード、チェンナイの家具付きアパートメントとホテルスイート。清掃サービス、キッチン設備、滞在期間を担当者にご相談ください。",
+        "note": "ご希望の都市、日程、人数をお知らせいただき、宿泊先と料金をご相談ください。",
+        "audiencesTitle": "こんな滞在に",
+        "audiencesIntroduction": "長期滞在のお客様には、次のような目的でご利用いただいています。",
+        "audiences": [
+          {
+            "title": "長期の出張・赴任",
+            "description": "数か月の赴任に、ホテルの客室とは違った暮らしを送れるサービスアパートメント。"
+          },
+          {
+            "title": "転勤に伴う滞在",
+            "description": "ご家族の新しい住まいが決まるまで、家具付きの住居で落ち着いてお過ごしいただけます。"
+          },
+          {
+            "title": "プロジェクトチーム",
+            "description": "同じプロジェクトに取り組むチーム向けに複数の客室やアパートメントを検討できます。空室や請求については予約担当へご相談ください。"
+          },
+          {
+            "title": "企業向け住宅管理",
+            "description": "企業向けに通年で確保・運営するアパートメント。ライムサービスが物件管理を担当します。"
+          },
+          {
+            "title": "日本のお客様",
+            "description": "ユウヒ・ホスピタリティが日本のお客様をサポートし、お食事にはアサガオをご利用いただけます。"
+          },
+          {
+            "title": "通院やご家族での滞在",
+            "description": "南デリーのSAGEは静かな公園に面し、病院にも近く、数週間の滞在にも適しています。"
+          }
+        ],
+        "amenitiesTitle": "設備・サービス",
+        "amenities": [
+          {
+            "label": "家具付きアパートメントまたはスイート"
+          },
+          {
+            "label": "備え付けキッチン"
+          },
+          {
+            "label": "毎日のハウスキーピング"
+          },
+          {
+            "label": "ランドリーサービス"
+          },
+          {
+            "label": "高速Wi-Fi"
+          },
+          {
+            "label": "24時間の電源バックアップ"
+          },
+          {
+            "label": "セキュリティと防犯カメラ"
+          },
+          {
+            "label": "トラベルデスク"
+          },
+          {
+            "label": "レストランまたは客室内ダイニング"
+          },
+          {
+            "label": "医師のオンコールサービス"
+          }
+        ],
+        "amenitiesNote": "含まれるサービスは施設により異なります。キッチン設備、清掃頻度、請求条件、解約予告期間、最低滞在日数は予約担当にご確認ください。",
+        "stepsTitle": "ご利用の流れ",
+        "steps": [
+          {
+            "title": "ご希望をお知らせください",
+            "description": "都市、エリア、到着日、滞在期間、人数をお知らせください。"
+          },
+          {
+            "title": "候補をご相談ください",
+            "description": "ご希望に合う施設、写真、滞在期間に応じた料金を予約担当にご相談ください。"
+          },
+          {
+            "title": "確認してご入居",
+            "description": "空室、条件、必要な手配を担当者と確認してからご滞在ください。"
+          }
+        ],
+        "contactTitle": "長期滞在のお見積り相談",
+        "contactDescription": "宿泊先と料金について予約担当へご相談ください。",
+        "featuredTitle": "長期滞在に適した宿泊先"
+      }
+    }
+  }
+}

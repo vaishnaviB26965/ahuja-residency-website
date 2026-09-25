@@ -199,7 +199,7 @@ test("revalidates exact Resource consumers only when published", () => {
   const paths = getResourcePageRevalidationPaths(
     page({ _status: "published", pageKey: "faqs" }),
   );
-  assert.deepEqual(paths.sort(), ["/en/faqs", "/ja/faqs"]);
+  assert.deepEqual(paths.sort(), ["/en", "/en/faqs", "/ja", "/ja/faqs"]);
 
   const allPaths = getAllResourcePageRevalidationPaths();
   assert.ok(allPaths.includes("/en/our-gallery"));
@@ -221,4 +221,24 @@ test("removes only unpublished Resource pages from the sitemap", () => {
     ),
     ["/our-gallery/"],
   );
+});
+
+test("new Help selections remain separate from current reusable FAQs", () => {
+  const group = { key: "hotel-suites", title: "Hotels", openFirst: false, items: [faq(1)] };
+  const result = mapCmsResourcePage(page({ pageKey: "faqs", faqGroups: [group], redesignFaqGroups: [{ ...group, items: [faq(2), faq(3)] }] }));
+  assert.deepEqual(result.faqGroups[0].items.map(item => item.question), ["Question 1"]);
+  assert.deepEqual(result.redesignFaqGroups[0].items.map(item => item.question), ["Question 2", "Question 3"]);
+  assert.equal(mapCmsResourcePage(page({ pageKey: "faqs", faqGroups: [group] })).redesignFaqGroups, undefined);
+});
+
+test("Long Stays requires CMS copy and omits unavailable property relationships", () => {
+  assert.throws(() => mapCmsResourcePage(page({ pageKey: "long-stays" })), /Required editorial content/);
+  const result = mapCmsResourcePage(page({ pageKey: "long-stays", longStay: {
+    introduction: "A month or longer", audiences: [{ title: "Work", description: "For a longer assignment" }],
+    steps: [{ title: "Discuss options", description: "Call reservations" }], featuredProperties: [999, null],
+  } }));
+  assert.equal(result.pageKey, "long-stays");
+  assert.deepEqual(result.properties, []);
+  assert.equal(getResourcePagePath("long-stays"), "/long-stays/");
+  assert.deepEqual(getResourcePageRevalidationPaths(page({ pageKey: "long-stays", _status: "published" })).sort(), ["/en/long-stays", "/ja/long-stays"]);
 });

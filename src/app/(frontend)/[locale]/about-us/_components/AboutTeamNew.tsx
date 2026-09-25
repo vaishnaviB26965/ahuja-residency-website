@@ -19,12 +19,12 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
                 <Image
                   alt={director.name}
                   fill
-                  sizes="(min-width: 64rem) 31vw, (min-width: 42rem) 48vw, 100vw"
+                  sizes="(max-width: 48.75rem) 100vw, (max-width: 68.75rem) 50vw, 33vw"
                   src={director.image}
                 />
               </div>
               <div className="about-new-board-copy">
-                <p className="about-new-role">{director.role}</p>
+                <p className="about-new-role">{"redesignRole" in director ? director.redesignRole : director.role}</p>
                 <h3>{director.name}</h3>
                 <DirectorBiographyNew
                   biography={content.redesign.directorBiographies[director.id as keyof typeof content.redesign.directorBiographies]}
@@ -40,7 +40,7 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
                       rel="noreferrer"
                       target="_blank"
                     >
-                      {content.directors.linkedinLabel}
+                      {content.redesign.linkedinLabel}
                     </a>
                   ) : null}
                 </DirectorBiographyNew>
@@ -63,12 +63,12 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
                 <Image
                   alt={member.name}
                   fill
-                  sizes="(min-width: 64rem) 23vw, (min-width: 42rem) 31vw, 48vw"
+                  sizes="(max-width: 48.75rem) 50vw, (max-width: 68.75rem) 33vw, 25vw"
                   src={member.image}
                 />
               </div>
               <h3>{member.name}</h3>
-              <p>{member.role}</p>
+              <p>{"redesignRole" in member ? member.redesignRole : member.role}</p>
               {member.linkedin ? (
                 <a
                   aria-label={`${member.name}: ${content.team.linkedinLabel}`}
@@ -76,7 +76,7 @@ export function AboutTeamNew({ content }: { content: AboutContent }) {
                   rel="noreferrer"
                   target="_blank"
                 >
-                  {content.team.linkedinLabel}
+                  {content.redesign.linkedinLabel}
                 </a>
               ) : null}
             </article>

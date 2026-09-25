@@ -214,7 +214,9 @@ export function PropertyCarousel({
                       alt={card.title}
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       fill
-                      sizes="(min-width: 1024px) 31vw, calc(100vw - 40px)"
+                      sizes={design === "new"
+                        ? "(min-width: 1101px) 31vw, (min-width: 861px) 46vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
+                        : "(min-width: 1024px) 31vw, calc(100vw - 40px)"}
                       src={card.image}
                     />
                   </div>

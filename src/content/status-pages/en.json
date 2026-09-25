@@ -12,17 +12,17 @@
       "label": "Return Home"
     },
     "redesign": {
-      "title": "Thank you for your interest.",
+      "title": "Thank you for getting in touch.",
       "notice": "Online enquiries are not connected yet. Please call or email our team to discuss your stay.",
-      "nextTitle": "Planning your stay",
+      "nextTitle": "What happens next",
       "steps": [
         {
-          "title": "Contact our team",
-          "description": "Choose the contact for your city and request type."
+          "title": "We read your enquiry",
+          "description": "It goes to the team that handles your city and request type."
         },
         {
-          "title": "Discuss your requirements",
-          "description": "Ask the team about availability, rates and your dates."
+          "title": "We get in touch",
+          "description": "Expect availability, rates and any questions we have about your dates."
         },
         {
           "title": "You confirm",
@@ -30,7 +30,7 @@
         }
       ],
       "contactTitle": "Need us sooner?",
-      "contactDescription": "Central reservations can help you find the right team.",
+      "contactDescription": "Central reservations can help with anything else.",
       "directLabel": "All direct contacts",
       "homeLabel": "Back to home",
       "staysLabel": "Browse stays"

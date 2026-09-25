@@ -154,7 +154,8 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/Rashmi-Ahuja.jpg",
         "id": "rashmi-ahuja",
         "name": "Mrs. Rashmi Ahuja",
-        "role": "Chairperson, Ahuja Residences"
+        "role": "Chairperson, Ahuja Residences",
+        "redesignRole": "Chairperson"
       },
       {
         "biographyBeforeList": [
@@ -250,7 +251,8 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/57776.png",
         "linkedin": "https://www.linkedin.com/in/rudra001/",
         "name": "Mr. Rudra Pratap Singh",
-        "role": "COO - Hotels Division"
+        "role": "COO - Hotels Division",
+        "redesignRole": "COO Hotels Division"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/09/Sonal-Pathak_new.webp",
@@ -268,7 +270,8 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/1715840435-3-1.jpg",
         "linkedin": "https://www.linkedin.com/in/sidharth-talwar-915340109/",
         "name": "Mr. Sidharth Talwar",
-        "role": "CEO - Real Estate"
+        "role": "CEO - Real Estate",
+        "redesignRole": "CEO Real Estate"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1714377452-1-1.jpg",
@@ -285,7 +288,8 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/1714378973-1-1.jpg",
         "linkedin": "https://www.linkedin.com/in/parul-wadhwa-86b1b348/",
         "name": "Ms. Parul Wadhwa",
-        "role": "Head Japan Desk - PAN India"
+        "role": "Head Japan Desk - PAN India",
+        "redesignRole": "Head Japan Desk, PAN India"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/63276-1.jpg",
@@ -302,13 +306,15 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/45703-1.jpg",
         "linkedin": "https://www.linkedin.com/in/sunil-verma-0996b3163/",
         "name": "Mr. Sunil Verma",
-        "role": "Housekeeping Head - Extended Stay"
+        "role": "Housekeeping Head - Extended Stay",
+        "redesignRole": "Housekeeping Head, Extended Stay"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/57486.jpg",
         "linkedin": "https://www.linkedin.com/in/mamta-pratap-9567b514/",
         "name": "Ms. Mamta Pratap",
-        "role": "Sales Head - Hotels Division"
+        "role": "Sales Head - Hotels Division",
+        "redesignRole": "Sales Head, Hotels Division"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/90586.jpg",
@@ -326,12 +332,14 @@
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/1717655540-1.jpg",
         "linkedin": "https://www.linkedin.com/in/rai-singh-singhal-2a45b14b/",
         "name": "Mr. Rai Singh Singhal",
-        "role": "Director of Engg. and Projects"
+        "role": "Director of Engg. and Projects",
+        "redesignRole": "Director of Engineering and Projects"
       },
       {
         "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/pradeep-sharma.jpg",
         "name": "Mr. Pradeep Sharma",
-        "role": "General Manager HK - Hotels Division"
+        "role": "General Manager HK - Hotels Division",
+        "redesignRole": "General Manager Housekeeping, Hotels Division"
       }
     ]
   },
@@ -371,7 +379,8 @@
       "Stays and services designed for Japanese expatriates and professionals visiting or living in India.",
       "High-quality modern furniture on rent, as an alternative to buying."
     ],
-    "lessLabel": "Less"
+    "lessLabel": "Less",
+    "linkedinLabel": "LinkedIn"
   },
   "contact": {
     "overline": "Contact Us",

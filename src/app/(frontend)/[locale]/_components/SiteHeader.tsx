@@ -541,8 +541,8 @@ function SiteHeaderCurrent({
   );
 }
 
-function SiteHeaderVariant({
-  showLanguageSwitcher,
+export function SiteHeader({
+  showLanguageSwitcher = true,
 }: {
   showLanguageSwitcher?: boolean;
 }) {
@@ -553,21 +553,5 @@ function SiteHeaderVariant({
     <SiteHeaderNew showLanguageSwitcher={showLanguageSwitcher} />
   ) : (
     <SiteHeaderCurrent showLanguageSwitcher={showLanguageSwitcher} />
-  );
-}
-
-export function SiteHeader({
-  showLanguageSwitcher = true,
-}: {
-  showLanguageSwitcher?: boolean;
-}) {
-  return (
-    <Suspense
-      fallback={
-        <SiteHeaderCurrent showLanguageSwitcher={showLanguageSwitcher} />
-      }
-    >
-      <SiteHeaderVariant showLanguageSwitcher={showLanguageSwitcher} />
-    </Suspense>
   );
 }

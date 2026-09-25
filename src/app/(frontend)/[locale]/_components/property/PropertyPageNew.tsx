@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { RelatedPropertyListing } from "@/cms/property-listing-data";
 import { addDesignReviewToHref } from "@/design-review";
 import { Link } from "@/i18n/navigation";
@@ -18,6 +19,7 @@ type PropertyNewLabels = {
   amenities: string;
   bookingAction: string;
   callReservations: string;
+  closingHeading: string;
   breadcrumb: string;
   faqs: string;
   floorPlans: string;
@@ -53,6 +55,7 @@ export function PropertyPageNew({
   const categoryPath =
     property.propertyType === "hotel" ? "/hotels/" : "/service-apartments/";
   const galleryImages = getPropertyGalleryImages(property);
+  const closingImage = property.heroImages.at(-1);
   const locationId = property.mapEmbedUrl ? "location-map" : "surroundings";
   const sectionLinks = [
     { href: "#overview", label: labels.overview, visible: true },
@@ -114,13 +117,13 @@ export function PropertyPageNew({
               : labels.serviceApartment}
           </p>
           <h1>{property.name}</h1>
+          <p className="property-new-city">{property.city}</p>
           <div className="property-new-heading-actions">
             <a className="design-button" href="#property-booking">{labels.bookingAction}</a>
             <a href={`tel:${reservations.phone}`} aria-label={labels.callReservations}>
               {reservations.phoneDisplay}
             </a>
           </div>
-          <p className="property-new-city">{property.city}</p>
           {property.googleReviewsUrl ? (
             <a
               aria-label={labels.googleReviewsLink}
@@ -153,12 +156,22 @@ export function PropertyPageNew({
         <div className="property-new-content">
           <section aria-labelledby="overview-title" id="overview">
             <h2 id="overview-title">{labels.overviewHeading}</h2>
-            <p>{property.summary}</p>
+            <p>{property.redesignOverview ?? property.summary}</p>
           </section>
           <PropertyDetailContent design="new" property={property} />
           <PropertySupplementaryContent property={property} />
         </div>
       </div>
+
+      {closingImage ? (
+        <section className="property-new-closing" aria-labelledby="property-closing-title">
+          <Image alt="" fill sizes="100vw" src={closingImage.url} />
+          <div>
+            <h2 id="property-closing-title">{labels.closingHeading}</h2>
+            <a className="design-button" href="#property-booking">{labels.bookingAction}</a>
+          </div>
+        </section>
+      ) : null}
 
       <div className="property-new-related">
         <PropertyRelatedProperties design="new" listings={relatedListings} />

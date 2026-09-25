@@ -1,3 +1,4 @@
+import { queryResourcePage } from "@/cms/queries/resource-pages";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { isLocale } from "@/i18n/locales";
@@ -78,9 +79,12 @@ export default async function Home({ params, searchParams }: HomeProps) {
   const listingsContent = getPropertyListingsContent(locale);
   const review = resolveDesignReview(query.design);
   const usesNewDesign = review.design === newDesign;
-  const redesignMedia = usesNewDesign
-    ? await getHomeRedesignMedia(locale)
-    : undefined;
+  const [redesignMedia, faqPage] = usesNewDesign
+    ? await Promise.all([getHomeRedesignMedia(locale), queryResourcePage(locale, "faqs")])
+    : [undefined, undefined];
+  const faqGroups = faqPage?.pageKey === "faqs"
+    ? (faqPage.redesignFaqGroups ?? faqPage.faqGroups).map(group => ({ ...group, items: group.items.slice(0, 3) }))
+    : [];
 
   return (
     <>
@@ -127,6 +131,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
             />
             <HomeNewTrust
               content={redesignContent}
+              faqGroups={faqGroups}
               media={redesignMedia}
             />
           </>

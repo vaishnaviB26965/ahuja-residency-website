@@ -1,9 +1,7 @@
 import Image from "next/image";
 
 import {
-  getVenueDisplayName,
   indexVenues,
-  resolveVenueReference,
   type PublicVenue,
 } from "@/cms/venue-data";
 import type { AsagaoContent } from "@/content/asagao";
@@ -23,14 +21,13 @@ function resolveDiningVenues(
   const venueIndex = indexVenues(venues);
 
   return content.restaurants.flatMap((reference) => {
-    const resolved = resolveVenueReference(venueIndex, reference);
-    return resolved
+    const venue = venueIndex.get(reference.venueKey);
+    return venue
       ? [
           {
             href: reference.link.href,
-            image: resolved.image,
             label: reference.link.label,
-            venue: resolved.venue,
+            venue,
           },
         ]
       : [];
@@ -52,11 +49,13 @@ export function RestaurantsPageNew({
   asagaoContent,
   cafeContent,
   content,
+  contactEmail,
   venues,
 }: {
   asagaoContent: AsagaoContent;
   cafeContent: CafeBreezeContent;
   content: FoodBeveragesContent;
+  contactEmail: string;
   venues: readonly PublicVenue[];
 }) {
   const diningVenues = resolveDiningVenues(content, venues);
@@ -107,9 +106,9 @@ export function RestaurantsPageNew({
           >
             <div className="restaurants-new-feature-image">
               <Image
-                alt={cafeLead.image.alt}
+                alt={content.redesign.cafeAlt}
                 fill
-                sizes="(max-width: 53.75rem) calc(100vw - 40px), 50vw"
+                sizes="(min-width: 861px) 46vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
                 src="/images/redesign-editorial/cafe-breeze.webp"
               />
             </div>
@@ -123,14 +122,20 @@ export function RestaurantsPageNew({
                 {cafeContent.introduction.title}
               </h2>
               <p>{content.redesign.cafeDescription}</p>
-              {cafeHours ? (
-                <dl className="restaurants-new-details">
+              <dl className="restaurants-new-details">
+                {cafeHours ? (
                   <div>
                     <dt>{cafeHours.label}</dt>
                     <dd>{cafeHours.value}</dd>
                   </div>
-                </dl>
-              ) : null}
+                ) : null}
+                {content.redesign.cafeDetails.map((detail) => (
+                  <div key={detail.label}>
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.value}</dd>
+                  </div>
+                ))}
+              </dl>
               <TelephoneAction
                 href={cafeContent.reservation.href}
                 label={content.redesign.bookTable}
@@ -158,9 +163,8 @@ export function RestaurantsPageNew({
                     <p className="restaurants-new-location-number">
                       {String(index + 1).padStart(2, "0")}
                     </p>
-                    <h3>{getVenueDisplayName(venue.venue)}</h3>
+                    <h3>{venue.venue.property.name}</h3>
                     {location ? <p>{location.address}</p> : null}
-                    <p>{venue.venue.summary}</p>
                     <Link href={addDesignReviewToHref(venue.href, "new")}>
                       {venue.label}
                     </Link>
@@ -189,28 +193,20 @@ export function RestaurantsPageNew({
                   <dd>{detail.value}</dd>
                 </div>
               ))}
-              {asagaoContent.facts.items.map((fact) => (
-                <div key={fact.title}>
-                  <dt>{fact.title}</dt>
-                  <dd>{fact.description}</dd>
-                </div>
-              ))}
             </dl>
             <TelephoneAction
               href={asagaoContent.features.experience.link.href}
               label={content.redesign.bookTable}
             />
           </div>
-          {asagaoVenue ? (
-            <div className="restaurants-new-feature-image">
-              <Image
-                alt={content.redesign.barAlt}
-                fill
-                sizes="(max-width: 53.75rem) calc(100vw - 40px), 50vw"
-                src="/images/redesign-editorial/asagao-bar.webp"
-              />
-            </div>
-          ) : null}
+          <div className="restaurants-new-feature-image">
+            <Image
+              alt={content.redesign.barAlt}
+              fill
+              sizes="(min-width: 861px) 46vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
+              src="/images/redesign-editorial/asagao-bar.webp"
+            />
+          </div>
         </section>
       ) : null}
 
@@ -231,6 +227,9 @@ export function RestaurantsPageNew({
             <a href={content.contact.href}>
               <span>{content.redesign.callLabel}</span>
               <strong>{content.contact.phone}</strong>
+            </a>
+            <a className="restaurants-new-contact-email" href={`mailto:${contactEmail}`}>
+              {contactEmail}
             </a>
           </div>
         </div>

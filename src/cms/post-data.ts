@@ -7,6 +7,7 @@ export type PublicPost = {
   blocks: PostBlock[];
   date: string;
   excerpt: string;
+  redesignExcerpt?: string;
   image: string;
   imageAlt: string;
   postType: Post["postType"];
@@ -29,6 +30,7 @@ export function mapCmsPost(document: Post): PublicPost {
     blocks: document.content.map(mapPostBlock),
     date: document.publishedAt,
     excerpt: document.excerpt,
+    ...(document.redesignExcerpt?.trim() ? { redesignExcerpt: document.redesignExcerpt } : {}),
     image: image.url,
     imageAlt: image.alt,
     postType: document.postType,

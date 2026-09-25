@@ -117,7 +117,7 @@ export async function HomeProperties({
           ? redesign.hotelLabel
           : redesign.apartmentLabel,
       ),
-      description: listing.summary,
+      description: listing.redesignSummary ?? listing.summary,
       image:
         listing.redesignHomepageImage ?? listing.homepageImage ?? listing.image,
     }));
