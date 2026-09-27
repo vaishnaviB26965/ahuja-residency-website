@@ -474,6 +474,52 @@ canonical. Production-equivalent links identify the path, not a new live observa
 - Refresh the sitemap and translated-link evidence immediately before launch.
 - Keep transactional utility pages `noindex`; connect them only to validated, authenticated provider or form outcomes.
 
+## Newly discovered legacy URLs — 2026-09-26
+
+The [read-only WordPress audit](research/wordpress-functionality-audit-2026-09-26.md)
+found 204 configured redirect rows and six public job links outside the earlier
+sitemap inventory. This is a targeted addition, not a fresh sitemap reconciliation.
+The entries below are **Pending**: no redirects were implemented by the audit.
+Observed WordPress destinations are evidence, not approved migration outcomes.
+Reconcile remaining old article/property rules, duplicates, query matching and
+wildcards before declaring the legacy-link inventory complete.
+
+| Production source | Observed WordPress destination / behavior | Status | Required outcome |
+| --- | --- | --- | --- |
+| `/contact/` | `/contact-us/` | Pending | Preserve the contact alias locally. |
+| `/picture-gallery/` | `/our-gallery/` | Pending | Preserve the gallery alias locally. |
+| `/public/hotels` | `/hotels/` | Pending | Preserve the hotel-list alias locally. |
+| `/publicc/picture-gallery` | `/our-gallery/` | Pending | Confirm and preserve the misspelled legacy alias. |
+| `/public/managed-housing` | `/managed-housing/` | Pending | Preserve the housing alias locally. |
+| `/public/partners-with-us` | Partner page | Pending | Resolve to local `/partner-with-us/`. |
+| `/public/news` | `/blogs/news/` | Pending | Preserve the news archive alias locally. |
+| `/property/golf-links-guest-house/` | `/hotels/ahuja-residences-gcr/` | Pending | Confirm property identity before carrying forward this target. |
+| `/hotels/gcr-gurugram/` | `/hotels/ahuja-residences-gcr/` | Pending | Confirm the retained GCR property target. |
+| `/hotels/hays-air-gurugram/` | HAYs property | Pending | Resolve to the verified local HAYs identity. |
+| `/hotels/jmd-suburbio-2-gurugram/` | Sohna Road property | Pending | Confirm the retained property identity. |
+| `/hotels/ar-suites-klj-square-gurugram` | KLJ Square property | Pending | Resolve to the verified local KLJ identity. |
+| `/hotels/ahuja-residences-dlf-phase-2` | Ahuja Residency property | Pending | Confirm property identity. |
+| `/hotels/ahuja-residences-cybercity-2` | Ahuja Residency property | Pending | Confirm property identity. |
+| `/hotels/ahuja-residences-cyber-city-1/` | Cyber City 1 property | Pending | Confirm target and tracking-query variants. |
+| `/hotels/ahuja-residences-sunder-nagar/` | Ahuja Residency property | Pending | Confirm property identity. |
+| `/hotels/ahuja-residences-parklane` | Ahuja Residency property | Pending | Confirm property identity. |
+| `/service/ahuja-residences-noida/` | Noida hotel | Pending | Confirm target. |
+| `/service/ahuja-residences-cyber-city-1/` | Cyber City 1 hotel | Pending | Reconcile duplicated/tracking-query rules. |
+| `/service-apartments/central-park-1` | Central Park apartment | Pending | Confirm target. |
+| `/service-apartments/dlf-belaire-sector-54-gurgaon` | Gurugram apartment route | Pending | Confirm target property identity. |
+| `/privacy-policy/` | Whistleblower page | Pending | Resolve privacy-notice content explicitly; do not copy the unrelated target. |
+| `/jobs/sales-manager-hotels-vertical/` | Native job/application page | Pending | Approve corresponding replacement job or retirement outcome. |
+| `/blogs/jobs/sales-manager-banquet-mice-events/` | Job link from live Careers | Pending | Approve corresponding replacement job or retirement outcome. |
+| `/blogs/jobs/head-of-sales-korean-desk/` | Job link from live Careers | Pending | Approve corresponding replacement job or retirement outcome. |
+| `/blogs/jobs/sales-manager-service-apartment/` | Job link from live Careers | Pending | Approve corresponding replacement job or retirement outcome. |
+| `/blogs/jobs/japanese-restaurant-manager/` | Job link from live Careers | Pending | Approve corresponding replacement job or retirement outcome. |
+| `/blogs/jobs/front-office-manager/` | Job link from live Careers | Pending | Approve corresponding replacement job or retirement outcome. |
+
+The existing `/banquets-and-lawns/` redirect remains implemented. Its distinct
+campaign form and downstream processing still need a preserve/replace/retire
+decision under the enquiry activation checklist; route compatibility is not proof
+of equivalent lead handling.
+
 ## Story and Team design review (2026-09-15)
 
 The legacy `/about-us/` and `/ja/about-us/` routes retain their clean-URL content

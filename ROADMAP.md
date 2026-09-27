@@ -638,6 +638,18 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   do not port Elementor, TemPlaza/UIkit, Revolution Slider, Owl/Slick, Contact Form 7,
   Popup Maker, TranslatePress runtime, WP Job Openings, Advanced Product, duplicate
   jQuery stacks, or legacy tracking packages merely because production loads them.
+  The [September 26 read-only functionality audit](research/wordpress-functionality-audit-2026-09-26.md)
+  covers forms/integrations, booking scripts, popups, recruitment, tracking and
+  204 redirect rows; it does not establish end-to-end parity. Close these findings:
+  reconcile the Mumbai/Ahmedabad/Bangalore contact numbers; approve replacement
+  of native job applications and map all six old job
+  URLs; reconcile useful legacy redirects in `URL_MIGRATION.md`; preserve or retire
+  campaign attribution, distinct restaurant/banquet lead flows, WhatsApp and any
+  active social feed. The six disabled virtual tours require keep/retire decisions,
+  not automatic restoration. Complete the remaining public interaction checks
+  and authorized delivery tests listed in the audit before closing this item.
+  Partner (both designs) and current Managed Housing now disclose unavailable
+  delivery before accepting input; their visible fields are disabled.
 - [x] Activate the shared CMS data plane accepted in decision 0004. On 2026-09-02,
   Preview and Production were connected to the reviewed shared PostgreSQL database and
   Blob store after all 16 migrations matched, the database dump restored with exact
@@ -688,6 +700,19 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   moving unique homepage or Service compositions into generic CMS records.
 - Rebuild enquiry submission after delivery, privacy, consent, retention, spam,
   analytics and failure contracts are approved; keep it separate from content migration.
+  The [September 26 authenticated WordPress inspection](research/wordpress-enquiry-routing-2026-09-26.md)
+  establishes the eight main forms' staff recipients and guest acknowledgements,
+  Microsoft 365 transport, enabled Google Sheets/Salesforce rules and evidence of
+  stored WordPress entries. Recipient/integration discovery is no longer wholly
+  unknown; configuration does not prove delivery or approve reuse. Confirm current
+  owners and agency CCs, confirm whether both Contact Us worksheet destinations
+  remain needed, resolve the observed banquet mail-tag mismatch and decide
+  whether the legacy Book a table form is used, and approve which downstream
+  consumers/storage must be retained or replaced. Finish remaining
+  mappings, consent/retention and failure handling, then verify with authorized
+  test recipients before enabling the rebuilt forms.
+  Use the [enquiry activation checklist](#enquiry-activation-checklist) below for
+  the operations/agency confirmation and implementation handoff.
   The September 24 new-mode Thank-you layout explicitly says online enquiry delivery
   is not connected and offers existing telephone/email contacts. Replace that notice
   with a receipt only after verified submission success; never infer delivery, guest
@@ -704,6 +729,64 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   audited. Each import has reconciled before/after counts and a reviewed rollback
   boundary, editors can complete the representative Blog and Property workflows,
   launch content is approved, and every existing indexed URL has an explicit outcome.
+
+### Enquiry activation checklist
+
+Working proposal, pending operations confirmation: the new site receives enquiries
+directly and replaces the WordPress form integrations. Preserve the required business
+destinations; do not proxy submissions through WordPress. Existing configuration is
+documented in the [September 26 inspection](research/wordpress-enquiry-routing-2026-09-26.md).
+No live form activation or test submission has been approved by this checklist.
+
+Local preparation on 2026-09-27 added validation for the eight observed enquiry
+shapes, [header-verified worksheet row plans](research/enquiry-integration-2026-09-27.md)
+and low-level Google Sheets, Salesforce and Microsoft Graph request clients.
+These are not connected to a public submission route; no provider credentials,
+guest data or live write was used. Partner/current Managed Housing now disclose
+unavailable delivery before accepting input, matching the other disabled forms.
+
+**Quick confirmation with Ahuja operations and the current agency**
+
+| Confirm | Specific answer needed | Suggested person |
+| --- | --- | --- |
+| Which workflows stay? | For hotels, apartments, Contact Us, managed housing, partnerships, restaurants and the two banquet forms: keep email, guest acknowledgement, Salesforce and Sheets, or explicitly replace/retire any? Identify the system staff actually use to follow up. | Reservations/operations owner |
+| Who receives and handles enquiries? | Approve or correct the recorded To/CC/Reply-To list, including agency copies. Confirm any property-specific routing, lead assignment and who monitors failures. | Operations owner + agency |
+| Where do Salesforce leads go? | Confirm the Ahuja Salesforce organisation, current administrator, required fields/record types and assignment rules. Check why standard Lead Email and Phone are blank in all eight AFI mappings. Identify who can authorize the new site's integration and provide a sandbox or approved test route. | Salesforce administrator |
+| Which spreadsheets stay? | Confirm the inspected [tracker and nine worksheet destinations](research/wordpress-enquiry-routing-2026-09-26.md#follow-up-inspection-of-all-eight-main-forms), their owner and whether both Contact Us worksheet writes are intentional. Identify who can grant the new integration write access. | Tracker owner + agency |
+| Which mailbox sends? | Confirm whether the new site should continue sending through the Microsoft 365 reservations mailbox and who can authorize it. Approve guest acknowledgement text and reply destination. | Microsoft 365 administrator + operations |
+| What is retained and how is success handled? | Decide whether separate website entry storage is required beyond Salesforce/Sheets, what happens to old WordPress entries, retention/deletion periods, guest privacy wording, and what guests/staff see if one destination fails. No guest enquiry storage in Payload by default. | Operations/privacy owner |
+
+Ask for named owners, corrections and access arrangements; passwords, API keys and
+guest records must not be pasted into this document or the confirmation message.
+
+**Remaining work after those answers**
+
+1. [ ] Confirm the inspected per-form mappings and finish any missing field,
+   subject/template, property identifier, UTM and success-action details. Resolve
+   the blank Salesforce Email/Phone mappings, banquet mail-tag mismatch, intent
+   behind the second Contact Us worksheet write, and usage of legacy Book a
+   table and Contact Us copy forms. Verify the anomalous first-column headers,
+   row placement and date formats in the tracker. Fix Book a table's two configuration errors
+   if it remains in use. Preserve intended behavior, not accidental mistakes.
+2. [ ] Set up authorized server-side Salesforce, Sheets and email connections under
+   approved ownership. Verify permissions and test destinations; keep credentials
+   in the deployment's secret store. WordPress browser access alone is insufficient.
+3. [ ] Connect the prepared server-side validation and provider request clients
+   to an approved submission route with spam protection and privacy copy. Connect
+   staff email, guest acknowledgement and approved downstream destinations.
+   Define durable acceptance, minimal delivery tracking,
+   duplicate prevention, safe retries and an alert owner before claiming success.
+   Any temporary guest-data storage needs an explicit retention/deletion outcome.
+4. [ ] Run approved synthetic tests for each retained form: correct recipients,
+   acknowledgement, Salesforce fields/assignment, Sheets tab/columns, property and
+   campaign context. Test invalid submissions, repeat clicks and partial outages;
+   a failed destination must not silently lose an enquiry or duplicate successful
+   writes. Verify English/Japanese and mobile success/error states.
+5. [ ] Review results with operations, authorize release, enable the forms and
+   replace the disconnected Thank-you notice with verified receipt behavior.
+   Assign monitoring and rollback ownership; retire old integrations only after
+   confirming no live WordPress pages still depend on them. Treat historical entry
+   migration/deletion as a separate approved action.
 
 ## 7. Verify and launch
 
