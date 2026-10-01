@@ -816,3 +816,35 @@ The later [page-by-page copy/image re-audit](design-copy-and-image-reaudit-2026-
 supersedes any implication of complete literal design parity above. It records the
 user's Thank-you correction, restored decoration/copy and Dining/Events email links,
 and distinguishes CMS editorial differences from unsupported delivery claims.
+
+## Dropdown styling follow-up — September 30, 2026
+
+The user authorized matching dropdowns to the existing new-design direction
+without separate supplied artwork. Desktop navigation, mobile submenus and the
+shared language switcher now use the existing cream, navy, hairline and type tokens,
+with square panels, clearer arrows and visible hover/focus states. Desktop panels
+scroll within short viewports; the mobile language popup stays inside the drawer.
+The language popup no longer inherits white hover text from the dark utility bar.
+
+Single-value form selects retain their native elements, labels, values and disabled
+states. Supporting browsers use CSS `base-select` for the open picker; other browsers
+retain their native picker with a styled closed control. This follows the platform's
+[progressive-enhancement model](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select).
+Forced-colors mode restores native appearance. Search and listing filters continue
+to use their existing local routes and preserve `design=new`.
+
+Verification: lint, TypeScript and diff checks passed. Chromium interaction checks
+covered city search submission, hotel filtering with mouse and keyboard, navigation
+panels and keyboard focus, language hover/link targets, English/Japanese drawers at
+320/390/960/1180px, Escape/focus return, disabled enquiry controls, forced colors and
+current-design isolation. Rendered desktop/mobile open states were inspected.
+The release build also passed: 198 tests, 226 translated messages, 1,638 paired
+content values, 178 route identities and 329 generated pages. Local verification
+used the existing loopback database and two build workers to stay within its
+connection limit; no hosted environment values or database settings were changed.
+Safari/Firefox and assistive-technology testing remain part of launch verification;
+their native picker appearance is an intentional fallback, not custom-style parity.
+
+Cleanup found no new content, assets, routes, dependencies, CMS changes or enabled
+enquiry integrations. The changes remain within the opt-in review variant. Final
+visual acceptance and removal of that variant remain in the roadmap.

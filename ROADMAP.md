@@ -83,7 +83,7 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   | Help | Supported refinements verified; [evidence and approval limits](research/designer-handoff-implementation-2026-09-24.md#help-follow-up) |
   | Blog | Layout/navigation and all 53 covers verified in both languages after local media repair; [current audit](research/design-copy-and-image-reaudit-2026-09-24.md#asset-identity-and-local-loading) |
   | Thank-you | Supported refinements verified; [evidence and delivery boundary](research/designer-handoff-implementation-2026-09-24.md#thank-you-follow-up) |
-  | Shared header/footer | Initial-render mismatch fixed; navigation, language switching and review-toolbar clearance verified; [evidence](research/designer-handoff-implementation-2026-09-24.md#shared-shell-follow-up) |
+  | Shared header/footer | Initial-render mismatch fixed; navigation, language switching and review-toolbar clearance verified; [evidence](research/designer-handoff-implementation-2026-09-24.md#shared-shell-follow-up). Dropdown styling aligned with the new system; [follow-up and browser limits](research/designer-handoff-implementation-2026-09-24.md#dropdown-styling-follow-up--september-30-2026) |
 
   The initial finish pass covered the supported page and shell layouts. The user's
   subsequent comparison exposed omitted Thank-you details and Dining/Events email
