@@ -93,7 +93,7 @@ test("provider clients form documented requests and never make network calls dur
     if (String(url).includes("sheets.googleapis.com")) {
       return Response.json({ updates: { updatedRows: 1, updatedRange: "'Hotels Enquiries'!A2:J2" } });
     }
-    if (String(url).includes("salesforce.com")) return Response.json({ id: "00Q123" }, { status: 201 });
+    if (String(url).includes("salesforce.com")) return Response.json({ id: "00Q123", success: true }, { status: 201 });
     return new Response(null, { status: 202 });
   }) as typeof fetch;
 
@@ -117,6 +117,18 @@ test("provider clients form documented requests and never make network calls dur
   assert.deepEqual(JSON.parse(String(calls[1].init.body)), { LastName: "Ada", Company: "Ahuja" });
   assert.match(calls[2].url, /\/users\/reservations%40example.com\/sendMail$/);
   assert.equal(JSON.parse(String(calls[2].init.body)).message.replyTo[0].emailAddress.address, "guest@example.com");
+  for (const call of calls) {
+    assert.equal(call.init.redirect, "error");
+    assert.ok(call.init.signal instanceof AbortSignal);
+  }
+});
+
+test("requires the observed apartment message and rejects blank or non-decimal counts", () => {
+  assert.equal(validateEnquiry({ ...person, kind: "apartment", checkIn: "2026-10-01", duration: "1-month" }).ok, false);
+  for (const children of [" ", "\n", "0x10", "1e1", "1.0", false, null]) {
+    assert.equal(validateEnquiry({ ...person, kind: "hotel", checkIn: "2026-10-01",
+      checkOut: "2026-10-03", adults: "2", children, message: "Stay" }).ok, false);
+  }
 });
 
 test("provider failures do not expose response bodies or claim delivery", async () => {

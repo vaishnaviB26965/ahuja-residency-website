@@ -78,7 +78,7 @@ export function validateEnquiry(input: unknown): EnquiryValidation {
       const checkIn = date(raw, "checkIn", fields);
       const duration = singleLine(raw, "duration", 30, fields);
       if (duration && !/^(?:[1-9]|1[0-2])-month$|^12-plus-months$/.test(duration)) fields.push("duration");
-      const message = optionalText(raw, "message", 2000, fields);
+      const message = text(raw, "message", 2000, fields);
       return finish(fields, { ...base, kind, checkIn, duration, message });
     }
     case "contact": {
@@ -155,7 +155,8 @@ function optionalText(raw: Record<string, unknown>, key: string, max: number, er
 function integer(raw: Record<string, unknown>, key: string, min: number, max: number, errors: string[]) {
   const value = raw[key];
   const number = typeof value === "number" || typeof value === "string" ? Number(value) : NaN;
-  if (!Number.isInteger(number) || number < min || number > max || value === "") {
+  if (!Number.isInteger(number) || number < min || number > max ||
+    (typeof value === "string" && !/^\d+$/.test(value))) {
     errors.push(key);
     return 0;
   }

@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 import { getVercelBlobImageHostname } from "./src/cms/vercel-blob.ts";
+import { legacyPageRedirects } from "./src/i18n/legacy-page-redirects.ts";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -52,6 +53,7 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [
+      ...legacyPageRedirects,
       ...redirectWithSlashVariants(
         "/service-apartments/gurgoan",
         "/service-apartments/gurugram/",

@@ -479,20 +479,23 @@ canonical. Production-equivalent links identify the path, not a new live observa
 The [read-only WordPress audit](research/wordpress-functionality-audit-2026-09-26.md)
 found 204 configured redirect rows and six public job links outside the earlier
 sitemap inventory. This is a targeted addition, not a fresh sitemap reconciliation.
-The entries below are **Pending**: no redirects were implemented by the audit.
+The audit itself implemented no redirects. The seven page aliases marked
+**Redirect** below were added locally on 2026-09-30, including slash/non-slash and
+Japanese equivalents; query parameters are preserved. Property and job decisions
+remain **Pending**.
 Observed WordPress destinations are evidence, not approved migration outcomes.
 Reconcile remaining old article/property rules, duplicates, query matching and
 wildcards before declaring the legacy-link inventory complete.
 
 | Production source | Observed WordPress destination / behavior | Status | Required outcome |
 | --- | --- | --- | --- |
-| `/contact/` | `/contact-us/` | Pending | Preserve the contact alias locally. |
-| `/picture-gallery/` | `/our-gallery/` | Pending | Preserve the gallery alias locally. |
-| `/public/hotels` | `/hotels/` | Pending | Preserve the hotel-list alias locally. |
-| `/publicc/picture-gallery` | `/our-gallery/` | Pending | Confirm and preserve the misspelled legacy alias. |
-| `/public/managed-housing` | `/managed-housing/` | Pending | Preserve the housing alias locally. |
-| `/public/partners-with-us` | Partner page | Pending | Resolve to local `/partner-with-us/`. |
-| `/public/news` | `/blogs/news/` | Pending | Preserve the news archive alias locally. |
+| `/contact/` | `/contact-us/` | Redirect | Local permanent alias. |
+| `/picture-gallery/` | `/our-gallery/` | Redirect | Local permanent alias. |
+| `/public/hotels` | `/hotels/` | Redirect | Local permanent alias. |
+| `/publicc/picture-gallery` | `/our-gallery/` | Redirect | Local permanent alias for the observed misspelling. |
+| `/public/managed-housing` | `/managed-housing/` | Redirect | Local permanent alias. |
+| `/public/partners-with-us` | Partner page | Redirect | Local permanent redirect to `/partner-with-us/`. |
+| `/public/news` | `/blogs/news/` | Redirect | Local permanent alias. |
 | `/property/golf-links-guest-house/` | `/hotels/ahuja-residences-gcr/` | Pending | Confirm property identity before carrying forward this target. |
 | `/hotels/gcr-gurugram/` | `/hotels/ahuja-residences-gcr/` | Pending | Confirm the retained GCR property target. |
 | `/hotels/hays-air-gurugram/` | HAYs property | Pending | Resolve to the verified local HAYs identity. |

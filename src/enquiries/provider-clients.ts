@@ -1,5 +1,57 @@
 type Http = typeof fetch;
 
+export class ProviderRequestError extends Error {
+  readonly outcome: "rejected" | "unknown";
+  readonly retryable: boolean;
+  readonly retryAfterMs?: number;
+
+  constructor(message: string, outcome: "rejected" | "unknown", retryAfterMs?: number) {
+    super(message);
+    this.outcome = outcome;
+    this.retryable = retryAfterMs !== undefined;
+    this.retryAfterMs = retryAfterMs;
+  }
+}
+
+// A timeout or malformed success may follow a completed non-idempotent write.
+// Do not automatically repeat those requests: reconcile with the provider first.
+async function request(http: Http, url: string | URL, init: RequestInit, label: string) {
+  let response: Response;
+  try {
+    response = await http(url, {
+      ...init,
+      cache: "no-store",
+      redirect: "error",
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch {
+    throw new ProviderRequestError(`${label} outcome unknown`, "unknown");
+  }
+  if (!response.ok) {
+    const rejected = response.status >= 400 && response.status < 500 && response.status !== 408;
+    throw new ProviderRequestError(
+      `${label} failed (${response.status})`,
+      rejected ? "rejected" : "unknown",
+      response.status === 429 ? retryDelay(response.headers.get("retry-after")) : undefined,
+    );
+  }
+  return response;
+}
+
+function retryDelay(value: string | null) {
+  if (!value) return 60_000;
+  const delay = /^\d+$/.test(value) ? Number(value) * 1000 : Date.parse(value) - Date.now();
+  return Number.isSafeInteger(delay) ? Math.max(60_000, delay) : 60_000;
+}
+
+async function readReceipt(response: Response, message: string): Promise<unknown> {
+  try {
+    return await response.json();
+  } catch {
+    throw new ProviderRequestError(message, "unknown");
+  }
+}
+
 /** Low-level transports only. Callers must supply approved tokens, routing and idempotency. */
 export async function appendGoogleSheetRow(
   input: {
@@ -16,7 +68,7 @@ export async function appendGoogleSheetRow(
   url.searchParams.set("valueInputOption", "RAW");
   url.searchParams.set("insertDataOption", "INSERT_ROWS");
 
-  const response = await http(url, {
+  const response = await request(http, url, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${input.accessToken}`,
@@ -24,12 +76,11 @@ export async function appendGoogleSheetRow(
     },
     body: JSON.stringify({ values: [input.values] }),
     cache: "no-store",
-  });
-  if (!response.ok) throw new Error(`Google Sheets append failed (${response.status})`);
-  const result: unknown = await response.json();
+  }, "Google Sheets append");
+  const result = await readReceipt(response, "Google Sheets receipt unknown");
   if (!isObject(result) || !isObject(result.updates) || result.updates.updatedRows !== 1 ||
     typeof result.updates.updatedRange !== "string" || !result.updates.updatedRange) {
-    throw new Error("Google Sheets did not confirm one appended row");
+    throw new ProviderRequestError("Google Sheets did not confirm one appended row", "unknown");
   }
   return { updatedRange: result.updates.updatedRange };
 }
@@ -43,13 +94,8 @@ export async function createSalesforceLead(
   },
   http: Http = fetch,
 ) {
-  if (!/^v\d{2}\.0$/.test(input.apiVersion)) throw new Error("Invalid Salesforce API version");
-  const base = new URL(input.instanceUrl);
-  if (base.protocol !== "https:" || base.username || base.password || base.search || base.hash) {
-    throw new Error("Invalid Salesforce instance URL");
-  }
-  const url = new URL(`/services/data/${input.apiVersion}/sobjects/Lead/`, base);
-  const response = await http(url, {
+  const url = salesforceLeadUrl(input.instanceUrl, input.apiVersion);
+  const response = await request(http, url, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${input.accessToken}`,
@@ -57,13 +103,23 @@ export async function createSalesforceLead(
     },
     body: JSON.stringify(input.fields),
     cache: "no-store",
-  });
-  if (response.status !== 201) throw new Error(`Salesforce Lead create failed (${response.status})`);
-  const result: unknown = await response.json();
-  if (!isObject(result) || typeof result.id !== "string" || !result.id) {
-    throw new Error("Salesforce did not return a Lead ID");
+  }, "Salesforce Lead create");
+  if (response.status !== 201) throw new ProviderRequestError(`Salesforce Lead create failed (${response.status})`, "unknown");
+  const result = await readReceipt(response, "Salesforce receipt unknown");
+  if (!isObject(result) || result.success !== true || typeof result.id !== "string" || !result.id) {
+    throw new ProviderRequestError("Salesforce did not confirm a Lead ID", "unknown");
   }
   return { leadId: result.id };
+}
+
+export function salesforceLeadUrl(instanceUrl: string, apiVersion: string) {
+  if (!/^v\d{2}\.0$/.test(apiVersion)) throw new Error("Invalid Salesforce API version");
+  const base = new URL(instanceUrl);
+  if (base.protocol !== "https:" || base.username || base.password || base.search || base.hash ||
+    base.port || base.pathname !== "/" || !base.hostname.endsWith(".salesforce.com")) {
+    throw new Error("Invalid Salesforce instance URL");
+  }
+  return new URL(`/services/data/${apiVersion}/sobjects/Lead/`, base);
 }
 
 type Mail = {
@@ -80,7 +136,7 @@ type Mail = {
 export async function sendMicrosoftMail(input: Mail, http: Http = fetch) {
   const recipients = (addresses: string[]) =>
     addresses.map((address) => ({ emailAddress: { address } }));
-  const response = await http(
+  const response = await request(http,
     `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(input.sender)}/sendMail`,
     {
       method: "POST",
@@ -98,9 +154,10 @@ export async function sendMicrosoftMail(input: Mail, http: Http = fetch) {
         },
       }),
       cache: "no-store",
-    },
+    }, "Microsoft Graph sendMail",
   );
-  if (response.status !== 202) throw new Error(`Microsoft Graph sendMail failed (${response.status})`);
+  if (response.status !== 202) throw new ProviderRequestError(`Microsoft Graph sendMail failed (${response.status})`, "unknown");
+  return { accepted: true as const };
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {

@@ -159,6 +159,7 @@ const approvedJapaneseLatinTerms = [
   "Nestlé",
   "Facebook",
   "Instagram",
+  "WhatsApp",
   "LinkedIn",
   "YouTube",
   "Café Breeze",

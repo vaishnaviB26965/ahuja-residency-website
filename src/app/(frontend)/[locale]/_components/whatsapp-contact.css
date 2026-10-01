@@ -1,0 +1,27 @@
+.whatsapp-contact {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right, 0px));
+  bottom: calc(20px + var(--mobile-stay-bar-height, env(safe-area-inset-bottom, 0px)));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25d366;
+  color: white;
+  box-shadow: 0 4px 10px #0000004d;
+}
+
+.whatsapp-contact:hover { background: #1da851; }
+.whatsapp-contact:focus-visible {
+  outline: 3px solid #12253c;
+  outline-offset: 4px;
+}
+
+/* Keep the temporary design comparison controls clear of the guest action. */
+body:has(.whatsapp-contact) [data-site-design] {
+  right: auto;
+  left: max(20px, env(safe-area-inset-left, 0px));
+}

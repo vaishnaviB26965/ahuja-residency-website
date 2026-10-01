@@ -47,7 +47,8 @@
 }
 @media (max-width: 31.25rem) {
   .long-stays-audience-grid, .long-stays-amenities { grid-template-columns: minmax(0,1fr); }
-  .long-stays-mobile-actions { position: sticky; bottom: 4.5rem; z-index: 20; display: grid; grid-template-columns: 1.6fr .7fr; background: var(--design-cream); box-shadow: 0 -8px 24px #0914221f; }
+  /* Clear the global 60px WhatsApp action and its 20px bottom offset. */
+  .long-stays-mobile-actions { position: sticky; bottom: calc(100px + env(safe-area-inset-bottom, 0px)); z-index: 20; display: grid; grid-template-columns: 1.6fr .7fr; background: var(--design-cream); box-shadow: 0 -8px 24px #0914221f; }
   .long-stays-mobile-actions a { padding: 1rem .5rem; text-align: center; }
   .long-stays-mobile-actions a:first-child { background: var(--design-primary); color: white; }
 }

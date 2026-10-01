@@ -214,7 +214,7 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   Current-mode stay-length URLs and controls remain compatible. Date arithmetic,
   native validation and a real homepage-to-results submission were checked.
 - [ ] Resolve every preliminary-design action that has no verified local function
-  before implementing it. The current unresolved shell set is WhatsApp, Manage
+  before implementing it. The current unresolved shell set is Manage
   Booking, property-specific live-rate/room actions,
   and any legal or governance link not present in the local route inventory. For each
   decision, compare the linked current Production page with the named preliminary
@@ -223,6 +223,10 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   the implemented local stay search; it does not promise live availability or create
   a booking. The mobile action bars now use this search on Home/Help and the
   Gurugram-filtered search on Gurugram; All Stays links to its existing filters.
+  The shared shell includes the verified production WhatsApp destination and
+  preset message in both designs/locales, through footer links and the original
+  bottom-right floating action. The floating link opens WhatsApp in a new tab,
+  clears mobile booking bars and uses a local SVG without a third-party widget.
   All four link to the CMS Long Stays page and verified reservations telephone.
   Exit with no dead, placeholder, or misleading action.
 - [ ] Review the proposed Blog filtering with Diya (design/product). The current
@@ -644,12 +648,19 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   reconcile the Mumbai/Ahmedabad/Bangalore contact numbers; approve replacement
   of native job applications and map all six old job
   URLs; reconcile useful legacy redirects in `URL_MIGRATION.md`; preserve or retire
-  campaign attribution, distinct restaurant/banquet lead flows, WhatsApp and any
+  cross-page campaign attribution, distinct restaurant/banquet lead flows and any
   active social feed. The six disabled virtual tours require keep/retire decisions,
   not automatic restoration. Complete the remaining public interaction checks
   and authorized delivery tests listed in the audit before closing this item.
   Partner (both designs) and current Managed Housing now disclose unavailable
   delivery before accepting input; their visible fields are disabled.
+  Seven verified page aliases, footer WhatsApp links and the site-wide floating
+  WhatsApp action are implemented locally. The number, like the footer phone, remains a
+  fixed verified contact pending the existing Site Settings consumer migration.
+  Release review found and corrected an 8px overlap with the separate Long Stays
+  mobile call bar. Hosted release is blocked until the September 24 CMS migration
+  and editorial publication complete: the existing enquiry preview returns 500
+  because `pages_redesign_faq_groups` is absent in the shared database.
 - [x] Activate the shared CMS data plane accepted in decision 0004. On 2026-09-02,
   Preview and Production were connected to the reviewed shared PostgreSQL database and
   Blob store after all 16 migrations matched, the database dump restored with exact
@@ -745,6 +756,20 @@ These are not connected to a public submission route; no provider credentials,
 guest data or live write was used. Partner/current Managed Housing now disclose
 unavailable delivery before accepting input, matching the other disabled forms.
 
+September 30 preparation adds explicit delivery plans for all eight forms and a
+processor tested with mock providers/journals. It requires a previously persisted
+immutable plan and atomic per-destination claims: accepted writes are skipped,
+known quota rejections can be retried after backoff, and uncertain/time-out writes
+remain blocked for reconciliation. Provider calls have timeouts, refuse redirects
+and verify receipts; Microsoft acceptance is not inbox delivery. Current-URL
+campaign values are allowlisted and bounded for booking/enquiry use. No public
+submission route, persistent guest store, scheduler, token acquisition or analytics
+storage was activated; existing form/booking states were preserved in this pass.
+Verification: 198 tests, locale/route audits, lint/type checks and the production
+build passed using the existing local PostgreSQL container. Footer checks covered
+both designs and English/Japanese at mobile/desktop sizes, keyboard focus and the
+Contact alias with query preservation; no live enquiry was sent.
+
 **Quick confirmation with Ahuja operations and the current agency**
 
 | Confirm | Specific answer needed | Suggested person |
@@ -771,11 +796,12 @@ guest records must not be pasted into this document or the confirmation message.
 2. [ ] Set up authorized server-side Salesforce, Sheets and email connections under
    approved ownership. Verify permissions and test destinations; keep credentials
    in the deployment's secret store. WordPress browser access alone is insufficient.
-3. [ ] Connect the prepared server-side validation and provider request clients
+3. [ ] Connect the prepared validation, delivery-plan builder and processor
    to an approved submission route with spam protection and privacy copy. Connect
    staff email, guest acknowledgement and approved downstream destinations.
-   Define durable acceptance, minimal delivery tracking,
-   duplicate prevention, safe retries and an alert owner before claiming success.
+   Implement the durable journal/immutable-plan contract in `src/enquiries/delivery.ts`,
+   plus acceptance, request rate limits/spam checks, scheduled backoff, reconciliation
+   and alerts. The mock journal is test-only, not a production storage adapter.
    Any temporary guest-data storage needs an explicit retention/deletion outcome.
 4. [ ] Run approved synthetic tests for each retained form: correct recipients,
    acknowledgement, Salesforce fields/assignment, Sheets tab/columns, property and

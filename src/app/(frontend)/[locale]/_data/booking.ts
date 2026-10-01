@@ -1,3 +1,5 @@
+import { campaignParameterNames, readCampaignParameters, type CampaignParameters } from "../../../../campaign-parameters.ts";
+
 export type BookingConfig =
   | {
       hotelId: string;
@@ -17,26 +19,13 @@ export type BookingSelection = {
   rooms: number;
 };
 
-const trackingParameterNames = [
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_term",
-  "utm_content",
-  "gclid",
-  "fbclid",
-] as const;
-
-type TrackingParameter = (typeof trackingParameterNames)[number];
-type TrackingParameters = Partial<Record<TrackingParameter, string>>;
-
 export function buildBookingUrl(
   booking: BookingConfig,
   selection: BookingSelection,
   sourceSearchParams = new URLSearchParams(),
 ) {
   assertSelection(selection);
-  const tracking = getTrackingParameters(sourceSearchParams);
+  const tracking = readCampaignParameters(sourceSearchParams);
 
   return booking.provider === "bookmystay"
     ? buildBookMyStayUrl(booking, selection, tracking)
@@ -46,7 +35,7 @@ export function buildBookingUrl(
 function buildBookMyStayUrl(
   booking: Extract<BookingConfig, { provider: "bookmystay" }>,
   selection: BookingSelection,
-  tracking: TrackingParameters,
+  tracking: CampaignParameters,
 ) {
   const params = new URLSearchParams();
   appendTrackingParameters(params, tracking, "brandWebsite");
@@ -57,7 +46,7 @@ function buildBookMyStayUrl(
 function buildSynxisUrl(
   booking: Extract<BookingConfig, { provider: "synxis" }>,
   selection: BookingSelection,
-  tracking: TrackingParameters,
+  tracking: CampaignParameters,
 ) {
   const rooms = Math.min(selection.rooms, selection.adults);
   const params = new URLSearchParams();
@@ -75,22 +64,9 @@ function buildSynxisUrl(
   return `https://be.synxis.com/?${params}`;
 }
 
-function getTrackingParameters(searchParams: URLSearchParams) {
-  const tracking: TrackingParameters = {};
-
-  for (const name of trackingParameterNames) {
-    const value = searchParams.get(name);
-    if (value) {
-      tracking[name] = value;
-    }
-  }
-
-  return tracking;
-}
-
 function appendTrackingParameters(
   params: URLSearchParams,
-  tracking: TrackingParameters,
+  tracking: CampaignParameters,
   defaultSource: string,
 ) {
   if (Object.keys(tracking).length === 0) {
@@ -98,7 +74,7 @@ function appendTrackingParameters(
     return;
   }
 
-  for (const name of trackingParameterNames) {
+  for (const name of campaignParameterNames) {
     const value = tracking[name];
     if (value) {
       params.set(name, value);
