@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import type { PublicImage } from "@/cms/media-data";
 import type { GalleryContent } from "@/content/gallery";
 import type { SiteDesign } from "@/design-review";
+import "./gallery-lightbox.css";
 
 type GalleryCategory = "hotels" | "apartments";
 
@@ -124,7 +125,7 @@ export function GalleryTabs({
 
       <dialog
         aria-label={selectedImage?.alt || content.genericImageLabel}
-        className="m-auto h-[min(86vh,900px)] w-[min(92vw,1200px)] max-w-none overflow-visible border-0 bg-transparent p-0 backdrop:bg-black/80"
+        className={`m-auto h-[min(86vh,900px)] w-[min(92vw,1200px)] max-w-none overflow-visible border-0 bg-transparent p-0 backdrop:bg-black/80 ${usesNewDesign ? "gallery-lightbox-new" : ""}`}
         onClose={() => setSelectedIndex(undefined)}
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft") {
@@ -152,7 +153,7 @@ export function GalleryTabs({
               onClick={() => selectOffset(-1)}
               type="button"
             >
-              ‹
+              {usesNewDesign ? <GalleryControlIcon type="previous" /> : "‹"}
             </button>
             <button
               aria-label={content.nextImageLabel}
@@ -160,22 +161,43 @@ export function GalleryTabs({
               onClick={() => selectOffset(1)}
               type="button"
             >
-              ›
+              {usesNewDesign ? <GalleryControlIcon type="next" /> : "›"}
             </button>
             <p className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-sm text-white sm:bottom-4">
               {imageCount}
             </p>
             <button
               aria-label={content.closeImageLabel}
-              className="absolute -top-10 right-0 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-2xl leading-none text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="gallery-lightbox-close absolute -top-10 right-0 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-2xl leading-none text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               onClick={() => dialogRef.current?.close()}
               type="button"
             >
-              ×
+              {usesNewDesign ? <GalleryControlIcon type="close" /> : "×"}
             </button>
           </div>
         ) : null}
       </dialog>
     </>
+  );
+}
+
+function GalleryControlIcon({ type }: { type: "previous" | "next" | "close" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={type === "previous" ? "rotate-180" : undefined}
+      fill="none"
+      height="20"
+      viewBox="0 0 16 16"
+      width="20"
+    >
+      <path
+        d={type === "close" ? "m4 4 8 8m0-8-8 8" : "m5 2 6 6-6 6"}
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+    </svg>
   );
 }

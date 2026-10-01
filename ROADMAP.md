@@ -94,6 +94,11 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   differences; the follow-up identifies what remains. Visual acceptance,
   CMS editorial/factual reconciliation, product decisions and final consolidation
   remain open; the layouts are not a blanket literal-copy or launch sign-off.
+- [x] Align the remaining reviewed component states with the opt-in design:
+  Gallery lightbox controls/counter, Search-button hover, Partner enquiry submit
+  typography and the invalid-date notice. Preserve native gallery keyboard behavior,
+  disabled enquiry delivery and the clean-URL design. Broader browser/device and
+  interactive-state coverage remains part of the final typography review below.
 - [x] Render and compare all eleven supplied page designs plus the shared shell at
   desktop/mobile sizes; integrate supported composition fixes. See the
   [rendered fidelity audit](research/design-page-structure-audit-2026-09-15.md#rendered-fidelity-follow-up).
@@ -734,6 +739,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   promises before displaying them.
 - Map every indexable legacy URL to keep, redirect, replace, or retire.
 - Add metadata, canonical URLs, schema, sitemap, robots rules, and analytics.
+- [ ] Add an approved browser favicon. Component-state verification found
+  `/favicon.ico` returning `404` on both localhost and the deployed baseline.
 - Complete any professional copy, photography, legal, or translation work.
 
 **Exit when**

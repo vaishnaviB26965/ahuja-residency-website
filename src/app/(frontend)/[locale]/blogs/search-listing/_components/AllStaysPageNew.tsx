@@ -131,7 +131,11 @@ export function AllStaysPageNew({
         />
       </section>
 
-      {invalidDates ? <p role="alert" className="px-5 py-4">{searchContent.invalidDates}</p> : null}
+      {invalidDates ? (
+        <div className="all-stays-search-notice">
+          <p role="alert">{searchContent.invalidDates}</p>
+        </div>
+      ) : null}
 
       <nav
         aria-label={redesign.filterAriaLabel}

@@ -1,0 +1,49 @@
+.gallery-lightbox-new {
+  /* Keep the close control inside the viewport, including landscape phones. */
+  height: min(calc(100dvh - 8rem), 900px);
+}
+
+.gallery-lightbox-new::backdrop {
+  background: color-mix(in srgb, var(--design-ink) 92%, transparent);
+}
+
+.gallery-lightbox-new button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--design-hairline);
+  border-radius: 0;
+  background: var(--design-cream);
+  color: var(--design-primary);
+  box-shadow: none;
+  transition:
+    background-color var(--design-duration-ui) var(--design-ease),
+    border-color var(--design-duration-ui) var(--design-ease),
+    color var(--design-duration-ui) var(--design-ease);
+}
+
+.gallery-lightbox-new button:hover {
+  border-color: var(--design-link-hover);
+  background: var(--design-link-hover);
+  color: var(--design-white);
+}
+
+.gallery-lightbox-new button:focus-visible {
+  outline: 2px solid var(--design-cream);
+  outline-offset: 4px;
+}
+
+.gallery-lightbox-new .gallery-lightbox-close {
+  top: -3.25rem;
+}
+
+.gallery-lightbox-new p {
+  max-width: calc(100% - 2rem);
+  border: 1px solid var(--design-hairline);
+  border-radius: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--design-cream);
+  color: var(--design-ink);
+  font-size: var(--design-meta);
+  line-height: 1.4;
+  text-align: center;
+}
