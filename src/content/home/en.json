@@ -42,8 +42,7 @@
       },
       "submit": "Search",
       "checkInLabel": "Check-in",
-      "checkOutLabel": "Check-out",
-      "invalidDates": "Choose a valid check-in date and a later check-out date."
+      "checkOutLabel": "Check-out"
     },
     "aboutImageAlt": "Ahuja Residences hotel exterior",
     "title": "Welcome To Ahuja Residences",

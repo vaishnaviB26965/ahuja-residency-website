@@ -24,7 +24,6 @@ import { PropertySearchDates } from "./PropertySearchDates";
 type PropertySearchFormContent = {
   checkInLabel: string;
   checkOutLabel: string;
-  invalidDates: string;
   allLocations: string;
   allStayLengths: string;
   ariaLabel: string;

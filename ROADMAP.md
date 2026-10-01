@@ -95,14 +95,16 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   CMS editorial/factual reconciliation, product decisions and final consolidation
   remain open; the layouts are not a blanket literal-copy or launch sign-off.
 - [x] Align the remaining reviewed component states with the opt-in design:
-  Gallery lightbox controls/counter, Search-button hover, Partner enquiry submit
-  typography and the invalid-date notice. Preserve native gallery keyboard behavior,
+  Gallery lightbox controls/counter, Search-button hover and Partner enquiry submit
+  typography. Preserve native gallery keyboard behavior,
   disabled enquiry delivery and the clean-URL design. Broader browser/device and
   interactive-state coverage remains part of the final typography review below.
 - [x] Remove the city-count statistic and matching hero claim from the opt-in
   homepage in English and Japanese; keep the current homepage unchanged.
 - [x] Remove the date-helper sentence from the shared opt-in search bar in both
   languages while retaining date validation and search behavior.
+- [x] Remove the invalid-date warning from opt-in search results in both languages;
+  keep native date constraints and server-side date parsing intact.
 - [x] Render and compare all eleven supplied page designs plus the shared shell at
   desktop/mobile sizes; integrate supported composition fixes. See the
   [rendered fidelity audit](research/design-page-structure-audit-2026-09-15.md#rendered-fidelity-follow-up).

@@ -42,8 +42,7 @@
       },
       "submit": "検索",
       "checkInLabel": "チェックイン",
-      "checkOutLabel": "チェックアウト",
-      "invalidDates": "有効なチェックイン日と、それより後のチェックアウト日を選んでください。"
+      "checkOutLabel": "チェックアウト"
     },
     "aboutImageAlt": "Ahuja Residencesのホテル外観",
     "title": "Ahuja Residencesへようこそ",

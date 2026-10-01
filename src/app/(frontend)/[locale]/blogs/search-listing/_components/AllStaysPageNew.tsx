@@ -68,7 +68,6 @@ function StayTypeLink({
 
 export function AllStaysPageNew({
   content,
-  invalidDates,
   design,
   filters,
   heading,
@@ -78,7 +77,6 @@ export function AllStaysPageNew({
   searchContent,
 }: {
   content: PropertySearchContent;
-  invalidDates: boolean;
   design: SiteDesign;
   filters: PropertySearchFilters;
   heading: string;
@@ -130,12 +128,6 @@ export function AllStaysPageNew({
           showLabels
         />
       </section>
-
-      {invalidDates ? (
-        <div className="all-stays-search-notice">
-          <p role="alert">{searchContent.invalidDates}</p>
-        </div>
-      ) : null}
 
       <nav
         aria-label={redesign.filterAriaLabel}
