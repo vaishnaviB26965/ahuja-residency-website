@@ -37,7 +37,8 @@ Guest acknowledgement headers differ:
 
 WP Mail SMTP selects Microsoft 365 / Outlook and shows the connected identity
 `AhujaResidences Reservations <reservations@ahujaresidency.com>`.
-Force From Email is **off** on reinspection; Backup Connection is None. This is
+Force From Email was **off** at the September 26 inspection; the September 30
+recheck below found it **on**. Backup Connection is None. This is
 the configured transport, not an inbox-delivery test. Form-level From templates
 vary between WordPress and info addresses, and the connected Microsoft account
 may have permitted aliases; the actual delivered sender was not tested.
@@ -141,7 +142,47 @@ The WordPress dashboard's Contact Form Entries widget reports stored entries,
 including 327 Hotel and 324 Service Apartment entries at inspection. No individual
 guest record was opened. Counts and unread markers do not prove delivery or whether
 staff have followed up through email or Salesforce. Storage retention/deletion
-settings were not inspected.
+settings were not inspected in that initial audit; see the September 30 recheck.
+
+## Managed Housing live recheck — September 30, 2026
+
+Read-only reinspection in the owner's authenticated WordPress session confirmed
+Managed Housing form `26687` and the five original visible fields: name, email,
+phone, service and message, plus five hidden campaign fields. No settings were
+saved, test enquiry sent, individual guest entry opened or export downloaded.
+
+- **WordPress storage:** the active **Contact Form Entries** plugin by CRM Perks,
+  version **1.4.5**, explicitly saves submissions to the WordPress database. Its
+  menu is **CRM Entries**. **Entries Stats**, with All Forms / All Times selected,
+  showed **7 Managed Housing entries and 7 unread**. This is a dated count and
+  WordPress read status, not evidence that staff did not follow up elsewhere.
+- **Storage settings:** Managed Housing is unchecked under **Do Not Track Forms**,
+  so it is included in capture. **Disable Cookies**, **Disable User Details**
+  (IP address/browser tracking), and **Remove all plugin data during plugin
+  uninstall** are unchecked. The inspected General and GDPR Settings panel exposes
+  no timed retention/deletion setting. No retention period or database table name
+  was established by this UI inspection.
+- **Staff/guest mail:** the Managed Housing To/CC/Reply-To recipients in the table
+  above are unchanged. Mail (2) is enabled for the guest acknowledgement. WP Mail
+  SMTP selects **365 / Outlook**, connected as the reservations mailbox; **Force
+  From Email is ON** and Backup Connection is **None**. This supersedes the older
+  Force From observation without changing settings.
+- **Sheets:** AFI rule **8**, Managed Housing Enquiries, is enabled. It selects
+  **AR - Automated Lead Tracker → Managed Housing Enquiries** (worksheet
+  `146539346`) through Default Account (Legacy). The mappings remain submission
+  date, name, email, phone, service, message and page URL; Status is blank.
+- **Salesforce:** AFI rule **16**, Managed Housing SF Form, is enabled and selects
+  **Add new lead**, owner **Shelly Bhutani**, record type `012OW000002LIIXYA4`.
+  Name, site title as Company, message, service, campaign and page URL mappings
+  remain visible. Standard Email and Phone values were masked during this recheck,
+  so the earlier reported blank mappings were not revalidated; their correct
+  delivery remains an open verification item.
+
+The newly supplied eleven-field design has no established mapping for its extra
+company, location, date, duration, resident and unit fields into these original
+integrations. The rebuilt form remains disabled and stores/sends no enquiry.
+Configuration and stored-entry counts do not prove recent Sheets/Salesforce writes
+or inbox receipt. Activation still follows the canonical ROADMAP checklist.
 
 ## Redirects and observed inconsistencies
 

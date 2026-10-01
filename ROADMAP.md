@@ -324,7 +324,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   phone/email alternatives. Confirm property-specific service scope, meal/cook
   availability, lead times, billing/account arrangements and Japanese copy before
   publication; do not restore prototype response promises or fake receipts. The
-  existing recipient, delivery, privacy and safe-test gates apply before activation.
+  [enquiry activation checklist](#enquiry-activation-checklist) owns field mapping,
+  recipient, delivery, storage/privacy and safe-test gates before activation,
+  including the expanded eleven-field form.
 - [ ] Approve Long Stays visually and complete its eventual delivery integration.
   The [September 30 rendered recheck](research/long-stays-design-recheck-2026-09-30.md)
   confirms the separate page and records remaining fidelity work: bottom action-bar
@@ -780,6 +782,12 @@ destinations; do not proxy submissions through WordPress. Existing configuration
 documented in the [September 26 inspection](research/wordpress-enquiry-routing-2026-09-26.md).
 No live form activation or test submission has been approved by this checklist.
 
+The [September 30 Managed Housing recheck](research/wordpress-enquiry-routing-2026-09-26.md#managed-housing-live-recheck--september-30-2026)
+confirms WordPress entry storage and enabled Sheets/Salesforce/email configuration.
+It records storage/tracking settings and current entry counts, not end-to-end
+delivery. The eleven-field redesign still needs mappings beyond the original
+five-field form; its controls remain disabled until the steps below pass.
+
 Local preparation on 2026-09-27 added validation for the eight observed enquiry
 shapes, [header-verified worksheet row plans](research/enquiry-integration-2026-09-27.md)
 and low-level Google Sheets, Salesforce and Microsoft Graph request clients.
@@ -807,10 +815,10 @@ Contact alias with query preservation; no live enquiry was sent.
 | --- | --- | --- |
 | Which workflows stay? | For hotels, apartments, Contact Us, managed housing, partnerships, restaurants and the two banquet forms: keep email, guest acknowledgement, Salesforce and Sheets, or explicitly replace/retire any? Identify the system staff actually use to follow up. | Reservations/operations owner |
 | Who receives and handles enquiries? | Approve or correct the recorded To/CC/Reply-To list, including agency copies. Confirm any property-specific routing, lead assignment and who monitors failures. | Operations owner + agency |
-| Where do Salesforce leads go? | Confirm the Ahuja Salesforce organisation, current administrator, required fields/record types and assignment rules. Check why standard Lead Email and Phone are blank in all eight AFI mappings. Identify who can authorize the new site's integration and provide a sandbox or approved test route. | Salesforce administrator |
+| Where do Salesforce leads go? | Confirm the Ahuja Salesforce organisation, current administrator, required fields/record types and assignment rules. Verify current Lead Email and Phone mappings against the September 26 findings; Managed Housing values were masked in the September 30 recheck. Identify who can authorize the new site's integration and provide a sandbox or approved test route. | Salesforce administrator |
 | Which spreadsheets stay? | Confirm the inspected [tracker and nine worksheet destinations](research/wordpress-enquiry-routing-2026-09-26.md#follow-up-inspection-of-all-eight-main-forms), their owner and whether both Contact Us worksheet writes are intentional. Identify who can grant the new integration write access. | Tracker owner + agency |
 | Which mailbox sends? | Confirm whether the new site should continue sending through the Microsoft 365 reservations mailbox and who can authorize it. Approve guest acknowledgement text and reply destination. | Microsoft 365 administrator + operations |
-| What is retained and how is success handled? | Decide whether separate website entry storage is required beyond Salesforce/Sheets, what happens to old WordPress entries, retention/deletion periods, guest privacy wording, and what guests/staff see if one destination fails. No guest enquiry storage in Payload by default. | Operations/privacy owner |
+| What is retained and how is success handled? | Decide whether separate website entry storage is required beyond Salesforce/Sheets, what happens to old WordPress entries, retention/deletion periods across retained destinations, guest privacy wording, and what guests/staff see if one destination fails. Explicitly decide whether tracking cookies, IP addresses and browser details are needed instead of copying WordPress defaults. No guest enquiry storage in Payload by default. | Operations/privacy owner |
 
 Ask for named owners, corrections and access arrangements; passwords, API keys and
 guest records must not be pasted into this document or the confirmation message.
@@ -819,11 +827,17 @@ guest records must not be pasted into this document or the confirmation message.
 
 1. [ ] Confirm the inspected per-form mappings and finish any missing field,
    subject/template, property identifier, UTM and success-action details. Resolve
-   the blank Salesforce Email/Phone mappings, banquet mail-tag mismatch, intent
+   the unverified Salesforce Email/Phone mappings, banquet mail-tag mismatch, intent
    behind the second Contact Us worksheet write, and usage of legacy Book a
    table and Contact Us copy forms. Verify the anomalous first-column headers,
    row placement and date formats in the tracker. Fix Book a table's two configuration errors
    if it remains in use. Preserve intended behavior, not accidental mistakes.
+   For Managed Housing, map all eleven design fields into validation, each retained
+   delivery destination and any approved entry store: company, name, work email,
+   phone, city, area, start date, duration, residents, rooms/apartments and note.
+   Define required/optional fields,
+   Salesforce Company/custom-field mapping, Sheet columns and email templates;
+   the existing five-field validator and row plan do not cover the expanded form.
 2. [ ] Set up authorized server-side Salesforce, Sheets and email connections under
    approved ownership. Verify permissions and test destinations; keep credentials
    in the deployment's secret store. WordPress browser access alone is insufficient.
