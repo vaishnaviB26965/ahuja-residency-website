@@ -658,9 +658,12 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   WhatsApp action are implemented locally. The number, like the footer phone, remains a
   fixed verified contact pending the existing Site Settings consumer migration.
   Release review found and corrected an 8px overlap with the separate Long Stays
-  mobile call bar. Hosted release is blocked until the September 24 CMS migration
-  and editorial publication complete: the existing enquiry preview returns 500
-  because `pages_redesign_faq_groups` is absent in the shared database.
+  mobile call bar. The September 24 CMS migration was applied on September 30
+  after a fresh backup and isolated restore/up/down/up rehearsal; all 18 migrations
+  are applied with existing record counts unchanged (see `DEPLOYMENT.md`).
+  Reviewed editorial publication still needs an authenticated Production CMS
+  administrator; the new Long Stays page remains unavailable until that content
+  is published.
 - [x] Activate the shared CMS data plane accepted in decision 0004. On 2026-09-02,
   Preview and Production were connected to the reviewed shared PostgreSQL database and
   Blob store after all 16 migrations matched, the database dump restored with exact

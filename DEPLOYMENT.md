@@ -156,6 +156,19 @@ deletion and role changes run only through Production.
 
 ## Rollback and recovery
 
+- On 2026-09-30 (2026-10-01 UTC), migration
+  `20260924_205237_design_editorial_content` was applied once to the shared CMS
+  after a fresh private public-schema backup, isolated PostgreSQL 17 restore,
+  and successful up/down/up rehearsal. All 18 migrations are applied. Properties
+  (41), Media (1,079), Posts (62), Pages (3), and Venues (16) retained their counts
+  both in the rehearsal and after the shared migration. Backup SHA-256:
+  `ece8fee168b701c7af857e635904b3dd973bff485be8b13a5e9a8fb759cda6e7`.
+  Connections and credentials were not changed. The provider-managed Production
+  non-pooling reference still points to the retired tenant; the working shared
+  non-pooling connection remains in the Preview scope, as established during the
+  September 2 activation. Reviewed design editorial content still requires an
+  authenticated Production CMS publication; schema application does not publish it.
+
 - The rendered design-fidelity follow-up was released and promoted as
   `dpl_GhTMLUaHUParixsdaS7Z35hMckrU` on 2026-09-15 (2026-09-16 UTC).
   This source-only CLI snapshot includes the Story/Team split below plus the
