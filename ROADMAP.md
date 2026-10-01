@@ -77,6 +77,7 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   | Dining | Supported refinements verified; [evidence](research/designer-handoff-implementation-2026-09-24.md#dining-follow-up) |
   | Events | Supported refinements verified; [evidence and detail-photo limit](research/designer-handoff-implementation-2026-09-24.md#events-follow-up) |
   | Long Stays | Separate CMS-backed page with supported contact handoff; [reconciliation](research/design-cms-reconciliation-2026-09-24.md) |
+  | Managed Housing | Later standalone design implemented in the opt-in EN/JA page; [scope and delivery boundary](research/managed-housing-handoff-2026-09-30.md). Visual approval and enquiry delivery remain open. |
   | Gurugram | Supported refinements verified; [evidence and remaining limits](research/designer-handoff-implementation-2026-09-24.md#gurugram-follow-up) |
   | Story | Supported refinements verified; [evidence](research/designer-handoff-implementation-2026-09-24.md#story-follow-up) |
   | Team | Supported refinements verified; [evidence and approval limits](research/designer-handoff-implementation-2026-09-24.md#team-follow-up) |
@@ -315,7 +316,21 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   those facts are approved and product either accepts phone-only reservations or an
   end-to-end local form passes safe test-recipient delivery, duplicate prevention,
   privacy, failure, and English/Japanese desktop/mobile review.
+- [ ] Approve the separate Managed Housing standalone design and complete its
+  eventual enquiry integration. The September 30 update adopts the newly supplied
+  split hero, services/process layout, company form panel and mobile contact bar;
+  [implementation evidence](research/managed-housing-handoff-2026-09-30.md) records
+  supported copy and intentional differences. The form remains disabled with
+  phone/email alternatives. Confirm property-specific service scope, meal/cook
+  availability, lead times, billing/account arrangements and Japanese copy before
+  publication; do not restore prototype response promises or fake receipts. The
+  existing recipient, delivery, privacy and safe-test gates apply before activation.
 - [ ] Approve Long Stays visually and complete its eventual delivery integration.
+  The [September 30 rendered recheck](research/long-stays-design-recheck-2026-09-30.md)
+  confirms the separate page and records remaining fidelity work: bottom action-bar
+  placement/visibility, tablet grid breakpoints, property-image heights, and
+  reconciliation of hero/section spacing with the handoff. Resolve these before
+  visual sign-off; the existing contact/content decisions below remain applicable.
   On September 24 Akshay authorized dedicated CMS pages and clearly labeled working
   alternatives for unsupported prototype functions. `/long-stays/?design=new` is
   now a separate EN/JA CMS Page: six audience sections, property-qualified services,

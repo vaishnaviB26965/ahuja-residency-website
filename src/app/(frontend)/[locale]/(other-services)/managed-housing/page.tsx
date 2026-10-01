@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getContactContent } from "@/content/contact";
 import { getManagedHousingContent } from "@/content/managed-housing";
 import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
@@ -35,7 +36,12 @@ export default async function ManagedHousingPage({
   const content = getManagedHousingContent(locale);
 
   if (resolveDesignReview(query.design).design === "new") {
-    return <ManagedHousingPageNew content={content} />;
+    return (
+      <ManagedHousingPageNew
+        contact={getContactContent(locale).hero}
+        content={content.redesign}
+      />
+    );
   }
 
   return (

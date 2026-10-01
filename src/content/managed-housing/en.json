@@ -46,38 +46,141 @@
     "expertLabel": "Need Help? Talk To An Expert"
   },
   "redesign": {
-    "heroImageAlt": "Dining area with tables, chairs and a decorative wooden ceiling"
-  },
-  "form": {
-    "ariaLabel": "Managed housing enquiry",
-    "statusBeforePhone": "Online submission is not connected in this preview. Please call",
-    "statusAfterPhone": "for assistance.",
-    "phone": "+918899770770",
-    "phoneDisplay": "+91 8899 770770",
-    "fullNameLabel": "Full Name",
-    "fullNamePlaceholder": "Full Name",
-    "emailLabel": "Email ID",
-    "emailPlaceholder": "Email ID",
-    "phoneLabel": "Contact Number",
-    "phonePlaceholder": "Contact Number",
-    "servicesLabel": "Services",
-    "servicesPlaceholder": "Services",
-    "serviceOptions": [
-      {
-        "id": "hotel",
-        "label": "Hotel"
-      },
-      {
-        "id": "suites",
-        "label": "Suites"
-      },
-      {
-        "id": "apartment",
-        "label": "Apartment"
-      }
-    ],
-    "messageLabel": "Message",
-    "messagePlaceholder": "Message",
-    "submitLabel": "Send the enquiry"
+    "hero": {
+      "title": "Managed housing for companies",
+      "description": "When a company needs accommodation only for its own people, we set up and run a dedicated residence or guest house, from furnishing to daily housekeeping.",
+      "image": "/images/redesign-editorial/managed-housing-hero.webp",
+      "imageAlt": "Dining room at Ahuja Residences GCR, Gurugram, with patterned seating and garden views",
+      "enquiryLabel": "Talk to us about company housing"
+    },
+    "services": {
+      "title": "What we look after",
+      "items": [
+        "Furnishing and fit-out",
+        "Kitchens and workspaces",
+        "High-speed Wi-Fi",
+        "Check-ins and check-outs",
+        "Housekeeping and laundry",
+        "Maintenance requests",
+        "Security and CCTV",
+        "Power backup",
+        "Resident support"
+      ],
+      "note": "Services depend on the property and agreed housing plan. Discuss meal arrangements and other requirements with our team.",
+      "managementPrefix": "Property management is handled by",
+      "managementLabel": "Lime Services",
+      "managementSuffix": ", part of the Ahuja group.",
+      "japanesePrefix": "Japanese teams can be housed through",
+      "japaneseLabel": "Yuhi Hospitality",
+      "japaneseSuffix": "."
+    },
+    "process": {
+      "title": "How it works",
+      "steps": [
+        {
+          "title": "Tell us the requirement",
+          "description": "City, number of people, how long, and anything your employees need nearby."
+        },
+        {
+          "title": "We propose a property and a plan",
+          "description": "Where it is, how it will be set up and run, and the monthly cost."
+        },
+        {
+          "title": "Set-up and handover",
+          "description": "Furnishing, staffing and a move-in date for the first residents. Confirm the lead time with our team."
+        },
+        {
+          "title": "Run day to day",
+          "description": "Ongoing management and resident support. Discuss account contacts and billing arrangements with our team."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Talk to us about company housing",
+      "description": "Online enquiries are currently unavailable. Please call or email us to discuss your company’s housing requirements."
+    },
+    "form": {
+      "ariaLabel": "Managed housing enquiry preview",
+      "companyLabel": "Company",
+      "nameLabel": "Your name",
+      "emailLabel": "Work email",
+      "emailPlaceholder": "name@company.com",
+      "phoneLabel": "Phone (optional)",
+      "phonePlaceholder": "+91",
+      "cityLabel": "City",
+      "cityPlaceholder": "Select a city",
+      "cities": [
+        {
+          "id": "gurugram",
+          "label": "Gurugram"
+        },
+        {
+          "id": "delhi",
+          "label": "New Delhi"
+        },
+        {
+          "id": "noida",
+          "label": "Noida"
+        },
+        {
+          "id": "manesar",
+          "label": "Manesar"
+        },
+        {
+          "id": "pune",
+          "label": "Pune"
+        },
+        {
+          "id": "mumbai",
+          "label": "Mumbai"
+        },
+        {
+          "id": "ahmedabad",
+          "label": "Ahmedabad"
+        },
+        {
+          "id": "chennai",
+          "label": "Chennai"
+        },
+        {
+          "id": "other",
+          "label": "Another city"
+        }
+      ],
+      "areaLabel": "Preferred area (optional)",
+      "areaPlaceholder": "Golf Course Road",
+      "startLabel": "Start date",
+      "durationLabel": "Duration",
+      "durationPlaceholder": "Select a duration",
+      "durations": [
+        {
+          "id": "six-to-twelve-months",
+          "label": "6–12 months"
+        },
+        {
+          "id": "one-to-two-years",
+          "label": "1–2 years"
+        },
+        {
+          "id": "two-plus-years",
+          "label": "2 years or more"
+        },
+        {
+          "id": "undecided",
+          "label": "Not sure yet"
+        }
+      ],
+      "residentsLabel": "Number of residents",
+      "unitsLabel": "Rooms or apartments",
+      "messageLabel": "Anything else (optional)",
+      "messagePlaceholder": "Budget, facilities needed nearby, meals",
+      "submitLabel": "Send the enquiry",
+      "status": "Online submission unavailable."
+    },
+    "mobile": {
+      "ariaLabel": "Company housing contacts",
+      "enquiryLabel": "Talk to us",
+      "callLabel": "Call"
+    }
   }
 }

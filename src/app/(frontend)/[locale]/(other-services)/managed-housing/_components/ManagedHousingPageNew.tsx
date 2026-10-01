@@ -1,127 +1,93 @@
 import Image from "next/image";
+import type { ContactContent } from "@/content/contact";
 import type { ManagedHousingContent } from "@/content/managed-housing";
 import { addDesignReviewToHref } from "@/design-review";
 import { Link } from "@/i18n/navigation";
-import "./managed-housing-new.css";
 import { ManagedHousingEnquiryForm } from "./ManagedHousingEnquiryForm";
+import "./managed-housing-new.css";
 
 export function ManagedHousingPageNew({
+  contact,
   content,
 }: {
-  content: ManagedHousingContent;
+  contact: ContactContent["hero"];
+  content: ManagedHousingContent["redesign"];
 }) {
+  const sisterCompaniesHref = addDesignReviewToHref("/our-team/#sister-companies", "new");
+
   return (
     <main className="managed-housing-design-new" id="main-content">
-      <section
-        aria-labelledby="managed-housing-new-title"
-        className="managed-housing-new-hero"
-      >
+      <section aria-labelledby="managed-housing-new-title" className="managed-housing-new-hero">
         <div className="managed-housing-new-hero-copy">
-          <p className="managed-housing-new-overline">{content.lead.label}</p>
-          <h1 id="managed-housing-new-title">{content.lead.title}</h1>
-          <p className="managed-housing-new-lede">{content.lead.heading}</p>
-          <div className="managed-housing-new-prose">
-            {content.lead.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+          <h1 id="managed-housing-new-title">{content.hero.title}</h1>
+          <p className="managed-housing-new-lede">{content.hero.description}</p>
           <div className="managed-housing-new-actions">
-            <Link
-              className="managed-housing-new-action"
-              href={addDesignReviewToHref("/contact-us/", "new")}
-            >
-              {content.contact.contactLabel}
-            </Link>
-            <a
-              className="managed-housing-new-text-action"
-              href={`tel:${content.form.phone}`}
-            >
-              {content.contact.expertLabel}
-              <span>{content.form.phoneDisplay}</span>
+            <a className="managed-housing-new-action" href="#enquiry">
+              {content.hero.enquiryLabel}
             </a>
+            <a href={`tel:${contact.phone}`}>{contact.phoneDisplay}</a>
           </div>
         </div>
         <div className="managed-housing-new-hero-image">
           <Image
-            alt={content.redesign.heroImageAlt}
+            alt={content.hero.imageAlt}
             fill
             priority
-            sizes="(max-width: 53.75rem) 100vw, 50vw"
-            src={content.features.customized.image}
+            sizes="(max-width: 860px) 100vw, 50vw"
+            src={content.hero.image}
           />
         </div>
       </section>
 
-      <section
-        aria-labelledby="managed-housing-new-customized-title"
-        className="managed-housing-new-statement"
-      >
-        <div>
-          <p className="managed-housing-new-overline">
-            {content.features.customized.overline}
+      <div className="managed-housing-new-details">
+        <section aria-labelledby="managed-housing-new-services-title">
+          <h2 id="managed-housing-new-services-title">{content.services.title}</h2>
+          <ul className="managed-housing-new-services">
+            {content.services.items.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          <p className="managed-housing-new-note">{content.services.note}</p>
+          <p className="managed-housing-new-note">
+            {content.services.managementPrefix}{" "}
+            <Link href={sisterCompaniesHref}>{content.services.managementLabel}</Link>
+            {content.services.managementSuffix}{" "}
+            {content.services.japanesePrefix}{" "}
+            <Link href={sisterCompaniesHref}>{content.services.japaneseLabel}</Link>
+            {content.services.japaneseSuffix}
           </p>
-          <h2 id="managed-housing-new-customized-title">
-            {content.features.customized.title}
-          </h2>
-        </div>
-        <div className="managed-housing-new-prose">
-          {content.features.customized.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="managed-housing-new-duration-title"
-        className="managed-housing-new-feature"
-      >
-        <div className="managed-housing-new-feature-image">
-          <Image
-            alt={content.features.duration.imageAlt}
-            fill
-            sizes="(max-width: 53.75rem) 100vw, 50vw"
-            src={content.features.duration.image}
-          />
-        </div>
-        <div className="managed-housing-new-feature-copy">
-          <p className="managed-housing-new-overline">
-            {content.features.duration.overline}
-          </p>
-          <h2 id="managed-housing-new-duration-title">
-            {content.features.duration.title}
-          </h2>
-          <div className="managed-housing-new-prose">
-            {content.features.duration.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+        </section>
+        <section aria-labelledby="managed-housing-new-process-title">
+          <h2 id="managed-housing-new-process-title">{content.process.title}</h2>
+          <ol className="managed-housing-new-steps">
+            {content.process.steps.map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ol>
+        </section>
+      </div>
 
       <section
         aria-labelledby="managed-housing-new-contact-title"
         className="managed-housing-new-contact"
+        id="enquiry"
+        tabIndex={-1}
       >
         <div className="managed-housing-new-contact-copy">
-          <p className="managed-housing-new-overline">
-            {content.contact.overline}
-          </p>
-          <h2 id="managed-housing-new-contact-title">
-            {content.contact.title}
-          </h2>
-          <p>{content.contact.description}</p>
+          <h2 id="managed-housing-new-contact-title">{content.contact.title}</h2>
+          <p id="managed-housing-form-status">{content.contact.description}</p>
           <div className="managed-housing-new-contact-actions">
-            <Link href={addDesignReviewToHref("/contact-us/", "new")}>
-              {content.contact.contactLabel}
-            </Link>
-            <a href={`tel:${content.form.phone}`}>
-              <span>{content.contact.expertLabel}</span>
-              <strong>{content.form.phoneDisplay}</strong>
-            </a>
+            <a href={`tel:${contact.phone}`}>{contact.phoneDisplay}</a>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </div>
         </div>
         <ManagedHousingEnquiryForm content={content.form} />
       </section>
+      <nav aria-label={content.mobile.ariaLabel} className="managed-housing-mobile-actions">
+        <a href="#enquiry">{content.mobile.enquiryLabel}</a>
+        <a href={`tel:${contact.phone}`}>{content.mobile.callLabel}</a>
+      </nav>
     </main>
   );
 }

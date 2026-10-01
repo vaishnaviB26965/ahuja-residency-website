@@ -293,41 +293,62 @@ for (const locale of ['', '/ja']) {
 
   for (const locale of ["", "/ja"]) {
     open(`${locale}/managed-housing/?design=new`);
-    for (const width of [1440, 1000, 861, 860, 560, 390, 320]) {
+    for (const width of [1440, 1180, 1024, 861, 860, 768, 561, 560, 390, 320]) {
       browser("set", "viewport", String(width), "1000");
       evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))");
       assert.equal(evaluate("document.documentElement.scrollWidth > innerWidth + 1"), false, `${locale}: Managed Housing overflow at ${width}`);
-      for (const selector of [".managed-housing-new-hero", ".managed-housing-new-feature", ".managed-housing-new-statement", ".managed-housing-new-contact"]) {
+      for (const selector of [".managed-housing-new-hero", ".managed-housing-new-details", ".managed-housing-new-services", ".managed-housing-new-contact"]) {
         assert.equal(evaluate(`getComputedStyle(document.querySelector(${JSON.stringify(selector)})).gridTemplateColumns.split(' ').length`), width > 860 ? 2 : 1, `${locale}: ${selector} columns at ${width}`);
       }
-      assert.equal(evaluate("(()=>{const [a,b]=document.querySelectorAll('.managed-housing-new-field');return Math.abs(a.getBoundingClientRect().top-b.getBoundingClientRect().top)<1})()"), width > 860, `${locale}: enquiry field columns at ${width}`);
+      assert.equal(evaluate("getComputedStyle(document.querySelector('.managed-housing-new-form-grid')).gridTemplateColumns.split(' ').length"), width > 560 ? 2 : 1, `${locale}: enquiry field columns at ${width}`);
+      assert.equal(evaluate("getComputedStyle(document.querySelector('.managed-housing-mobile-actions')).display"), width > 860 ? "none" : "grid");
+      if (width <= 860) {
+        assert.equal(evaluate("Math.abs(document.querySelector('.managed-housing-mobile-actions').getBoundingClientRect().bottom-innerHeight)<1"), true, `${locale}: bar must sit at bottom at ${width}`);
+        assert.equal(evaluate("document.querySelector('.whatsapp-contact').getBoundingClientRect().bottom < document.querySelector('.managed-housing-mobile-actions').getBoundingClientRect().top"), true, `${locale}: WhatsApp overlaps bar`);
+        assert.equal(evaluate("document.querySelector('[data-site-design]').getBoundingClientRect().bottom < document.querySelector('.managed-housing-mobile-actions').getBoundingClientRect().top"), true, `${locale}: review toolbar overlaps bar`);
+        assert.equal(evaluate("[...document.querySelectorAll('.managed-housing-mobile-actions a')].every(a=>{const r=a.getBoundingClientRect();return r.height>=44&&a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})"), true, `${locale}: mobile actions are covered`);
+      }
     }
-    for (const selector of [".managed-housing-new-hero-image img", ".managed-housing-new-feature-image img"]) {
-      assert.equal(evaluate(`(async()=>{const img=document.querySelector(${JSON.stringify(selector)});img.scrollIntoView({block:'center'});return Promise.race([img.decode().then(()=>true).catch(()=>false),new Promise(r=>setTimeout(()=>r(false),5000))]);})()`), true, `${locale}: Managed Housing photo failed to load`);
-    }
+    assert.equal(evaluate("(async()=>{const img=document.querySelector('.managed-housing-new-hero-image img');return Promise.race([img.decode().then(()=>true).catch(()=>false),new Promise(r=>setTimeout(()=>r(false),5000))]);})()"), true, `${locale}: Managed Housing photo failed to load`);
+    assert.equal(evaluate("document.querySelectorAll('.managed-housing-new-steps li').length"), 4);
     assert.equal(evaluate("[...document.querySelectorAll('main a[href^=tel]')].every(a=>a.getAttribute('href')==='tel:+918899770770')"), true);
-    assert.equal(evaluate("document.querySelectorAll('main a[href^=tel]').length"), 3);
+    assert.equal(evaluate("document.querySelector('.managed-housing-new-contact a[href^=mailto]').getAttribute('href')"), "mailto:info@ahujaresidency.com");
     assert.equal(evaluate("document.querySelector('form').getAttribute('aria-describedby')"), "managed-housing-form-status");
-    assert.equal(evaluate("document.querySelectorAll('form input,form select,form textarea').length"), 5);
+    assert.equal(evaluate("!!document.querySelector('#managed-housing-form-status').textContent.trim()"), true);
+    assert.equal(evaluate("document.querySelectorAll('form input,form select,form textarea').length"), 11);
     assert.equal(evaluate("[...document.querySelectorAll('form input,form select,form textarea,form button')].every(n=>n.matches(':disabled'))"), true);
     assert.equal(evaluate("document.querySelector('form button').type"), "button");
+    assert.equal(evaluate("[...document.querySelectorAll('form input,form select,form textarea')].every(n=>n.value==='')"), true, `${locale}: prototype guest values must not be prefilled`);
+    assert.equal(evaluate("document.querySelector('main').textContent.includes('TO VERIFY')"), false);
     assert.equal(evaluate("[...document.querySelectorAll('.managed-housing-new-actions a,.managed-housing-new-contact-actions a')].every(a=>a.getBoundingClientRect().height>=44)"), true);
     evaluate("document.documentElement.style.fontSize='200%'");
     evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))");
-    assert.equal(evaluate("document.documentElement.scrollWidth > innerWidth + 1"), false);
+    assert.equal(evaluate("document.documentElement.scrollWidth > innerWidth + 1"), false, `${locale}: enlarged Managed Housing overflow`);
     assert.equal(evaluate("[...document.querySelectorAll('main h1,main h2,main p,main a,main button,main fieldset,main label')].every(n=>n.scrollWidth<=n.clientWidth+1 && n.getBoundingClientRect().right<=innerWidth+1)"), true, `${locale}: enlarged Managed Housing content clips`);
-    for (const selector of [".managed-housing-new-action", ".managed-housing-new-contact-actions > a:first-child"]) {
+    evaluate("document.documentElement.style.fontSize=''");
+    for (const selector of [".managed-housing-new-action", ".managed-housing-mobile-actions a:first-child"]) {
       open(`${locale}/managed-housing/?design=new`);
       evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center'});document.querySelector(${JSON.stringify(selector)}).focus()`);
       browser("press", "Enter");
-      browser("wait", "--url", `**${locale}/contact-us/?design=new`);
+      assert.equal(evaluate("location.hash"), "#enquiry");
+      assert.equal(evaluate("document.activeElement.id"), "enquiry", `${locale}: enquiry link must move keyboard focus`);
     }
-    browser("open", `${origin}${locale}/managed-housing/`);
-    assert.equal(evaluate("!!document.querySelector('.managed-housing-design-new')"), false);
-    assert.equal(evaluate("!!document.querySelector('.managed-housing-new-form-wrap')"), false);
-    assert.equal(evaluate("getComputedStyle(document.documentElement).getPropertyValue('--design-primary').trim()"), "");
+    for (const linkIndex of [0, 1]) {
+      open(`${locale}/managed-housing/?design=new`);
+      evaluate(`const a=document.querySelectorAll('.managed-housing-new-note a')[${linkIndex}];a.scrollIntoView({block:'center'});a.focus()`);
+      browser("press", "Enter");
+      browser("wait", "--url", `**${locale}/our-team/?design=new#sister-companies`);
+      assert.equal(evaluate("!!document.querySelector('#sister-companies')"), true);
+    }
+    for (const query of ["", "?design=current", "?design=unknown"]) {
+      browser("open", `${origin}${locale}/managed-housing/${query}`);
+      assert.equal(evaluate("!!document.querySelector('.managed-housing-design-new')"), false);
+      assert.equal(evaluate("!!document.querySelector('.managed-housing-new-form')"), false);
+      assert.equal(evaluate("!!document.querySelector('.managed-housing-mobile-actions')"), false);
+      assert.equal(evaluate("getComputedStyle(document.documentElement).getPropertyValue('--design-primary').trim()"), "");
+    }
   }
-  console.log("Managed Housing layouts, images, disabled form, telephone destinations, keyboard contact navigation, enlarged text and current-design isolation pass in both languages.");
+  console.log("Managed Housing desktop/mobile layouts, local image, disabled company form, contact links, keyboard anchors, sister-company links, enlarged text and current-design isolation pass in both languages.");
 
   for (const locale of ["", "/ja"]) {
     open(`${locale}/gurugram/?design=new`);
