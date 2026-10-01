@@ -47,7 +47,7 @@ export function LanguageSwitcher({ overlay }: { overlay: boolean }) {
   const targetIndicator = localeIndicators[targetLocale];
 
   return (
-    <details className="group relative w-full nav:w-auto nav:shrink-0">
+    <details className="site-language-switcher group relative w-full nav:w-auto nav:shrink-0">
       <summary
         aria-label={localeLabels[currentLocale]}
         className={`font-display flex min-h-[47px] w-full min-w-[clamp(60px,5.583vw,67px)] cursor-pointer items-center justify-start gap-1 px-2.5 py-2.5 text-[clamp(13px,calc(0.833vw+5px),15px)] leading-[1.8] transition-colors focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 nav:w-auto nav:justify-center ${
@@ -68,7 +68,7 @@ export function LanguageSwitcher({ overlay }: { overlay: boolean }) {
         <span lang={currentLocale}>{currentIndicator.shortLabel}</span>
         <span
           aria-hidden="true"
-          className="ml-auto h-2 w-2 -rotate-45 border-r border-b border-current nav:hidden"
+          className="ml-auto h-2 w-2 transform-[rotate(-45deg)] border-r border-b border-current nav:hidden"
         />
       </summary>
 
