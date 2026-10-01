@@ -24,7 +24,6 @@ import { PropertySearchDates } from "./PropertySearchDates";
 type PropertySearchFormContent = {
   checkInLabel: string;
   checkOutLabel: string;
-  dateHint: string;
   invalidDates: string;
   allLocations: string;
   allStayLengths: string;
@@ -156,7 +155,6 @@ export function PropertySearchForm({
       >
         {content.submit}
       </ActionButton>
-      {design === "new" ? <p className="property-search-date-hint">{content.dateHint}</p> : null}
     </form>
   );
 }

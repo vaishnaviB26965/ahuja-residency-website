@@ -43,7 +43,6 @@
       "submit": "Search",
       "checkInLabel": "Check-in",
       "checkOutLabel": "Check-out",
-      "dateHint": "Dates help find stays by length. Confirm availability with the property.",
       "invalidDates": "Choose a valid check-in date and a later check-out date."
     },
     "aboutImageAlt": "Ahuja Residences hotel exterior",

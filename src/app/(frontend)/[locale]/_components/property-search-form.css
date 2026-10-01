@@ -74,4 +74,3 @@
 
 .property-search-form-new .property-search-date::after { content: none; }
 .property-search-form-new .property-search-date input { width: 100%; min-width: 0; padding-right: 0; }
-.property-search-date-hint { grid-column: 1 / -1; padding: .5rem 1.5rem; background: #f5f4f1; color: #5e6670; font-size: .8125rem; line-height: 1.5; }
