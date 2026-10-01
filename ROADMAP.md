@@ -314,11 +314,6 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   end-to-end local form passes safe test-recipient delivery, duplicate prevention,
   privacy, failure, and English/Japanese desktop/mobile review.
 - [ ] Approve Long Stays visually and complete its eventual delivery integration.
-  The [September 30 rendered recheck](research/long-stays-design-recheck-2026-09-30.md)
-  confirms the separate page and records remaining fidelity work: bottom action-bar
-  placement/visibility, tablet grid breakpoints, property-image heights, and
-  reconciliation of hero/section spacing with the handoff. Resolve these before
-  visual sign-off; the existing contact/content decisions below remain applicable.
   On September 24 Akshay authorized dedicated CMS pages and clearly labeled working
   alternatives for unsupported prototype functions. `/long-stays/?design=new` is
   now a separate EN/JA CMS Page: six audience sections, property-qualified services,
