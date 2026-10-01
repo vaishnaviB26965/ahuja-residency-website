@@ -99,6 +99,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   typography and the invalid-date notice. Preserve native gallery keyboard behavior,
   disabled enquiry delivery and the clean-URL design. Broader browser/device and
   interactive-state coverage remains part of the final typography review below.
+- [x] Remove the city-count statistic and matching hero claim from the opt-in
+  homepage in English and Japanese; keep the current homepage unchanged.
 - [x] Render and compare all eleven supplied page designs plus the shared shell at
   desktop/mobile sizes; integrate supported composition fixes. See the
   [rendered fidelity audit](research/design-page-structure-audit-2026-09-15.md#rendered-fidelity-follow-up).

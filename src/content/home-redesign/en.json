@@ -2,7 +2,7 @@
   "hero": {
     "slides": [
       {
-        "description": "Eight cities. Book a room by the night, or ask for a monthly rate.",
+        "description": "Book a room by the night, or ask for a monthly rate.",
         "title": "Family-run hotels and serviced apartments across India."
       }
     ],
@@ -20,10 +20,6 @@
       {
         "value": "2,500",
         "label": "Rooms"
-      },
-      {
-        "value": "8",
-        "label": "Cities"
       }
     ],
     "moreAboutUs": "More about us",
