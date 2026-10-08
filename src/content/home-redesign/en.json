@@ -62,7 +62,7 @@
         "eyebrow": "Weeks to months",
         "title": "Serviced apartments",
         "description": "A separate living room, a full kitchen and terms by the month.",
-        "href": "/long-stays/",
+        "href": "/service-apartments/",
         "linkLabel": "Explore Serviced Apartments",
         "imageAlt": "The living room of a serviced apartment"
       }
@@ -180,9 +180,5 @@
     "contactLabel": "Contact us",
     "phoneDisplay": "+91 8899 770770",
     "phoneNumber": "+918899770770"
-  },
-  "longStaySearch": {
-    "prompt": "Staying a month or longer?",
-    "label": "Request a Monthly Rate"
   }
 }

@@ -17,12 +17,11 @@ const webStoriesRoot = resolve("src/app/(web-stories)");
 const manifestPath = resolve("src/i18n/public-routes.txt");
 const noindexPaths = new Set([
   "/our-team/",
-  "/long-stays/",
   "/blogs/search-listing/",
   "/booking-confirmation/",
   "/thank-you/",
 ]);
-const redirectPaths = new Set(["/careers/"]);
+const redirectPaths = new Set(["/careers/", "/long-stays/"]);
 const policySourcePaths = new Map([
   ["/long-stays/", resolve("src/app/(frontend)/[locale]/long-stays/page.tsx")],
   ["/our-team/", resolve("src/app/(frontend)/[locale]/our-team/page.tsx")],
@@ -78,7 +77,7 @@ export function sourceImplementsPolicy(source, policy) {
   }
 
   if (policy === "redirect") {
-    return /\bredirect\s*\(/.test(source);
+    return /\b(?:redirect|permanentRedirect)\s*\(/.test(source);
   }
 
   return true;

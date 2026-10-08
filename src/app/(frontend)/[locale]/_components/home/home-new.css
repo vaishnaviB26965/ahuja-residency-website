@@ -958,6 +958,3 @@
 .home-design-new .home-new-journeys > a:hover img {
   transform: scale(1.03);
 }
-
-.home-design-new .home-new-long-stay-search { padding-top: 1rem; font-size: .84375rem; color: var(--design-secondary); }
-.home-new-long-stay-search a { text-decoration: underline; text-underline-offset: .25em; }

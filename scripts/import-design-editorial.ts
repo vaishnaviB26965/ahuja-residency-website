@@ -29,7 +29,6 @@ try {
   };
   // Resolve every existing record before the first write; do not create stand-in properties.
   content.properties.forEach((item) => propertyId(item.slug));
-  content.longStay.featuredSlugs.forEach(propertyId);
   const posts = await payload.find({ collection: "posts", limit: 100, depth: 0, ...access });
   for (const post of content.posts) if (!posts.docs.some((item) => item.slug === post.slug)) throw new Error(`Missing post: ${post.slug}`);
   const faqPage = (await payload.find({ collection: "pages", where: { pageKey: { equals: "faqs" } }, depth: 0, ...access })).docs[0];
@@ -74,7 +73,6 @@ try {
     }
     if (id) faqIds.push(id);
   }
-  const hero = await media(content.longStay.heroImage);
   for (const locale of locales) {
     const groups = [
       { id: rowId("design-help-hotels"), key: "hotel-suites" as const, title: locale === "en" ? "Hotels" : "ホテル", openFirst: false, items: faqIds.slice(0, 6) },
@@ -86,20 +84,6 @@ try {
         await payload.update({ collection: "pages", id: faqPage.id, locale, ...access, data: { redesignFaqGroups: groups } }); writes++;
       }
     }
-    const input = content.longStay[locale];
-    const data = { ...input, heroImage: hero, longStay: { ...input.longStay,
-      audiences: input.longStay.audiences.map((row, index) => ({ ...row, id: rowId(`long-stay-audience-${index}`) })),
-      amenities: input.longStay.amenities.map((row, index) => ({ ...row, id: rowId(`long-stay-amenity-${index}`) })),
-      steps: input.longStay.steps.map((row, index) => ({ ...row, id: rowId(`long-stay-step-${index}`) })),
-      featuredProperties: content.longStay.featuredSlugs.map(propertyId),
-    } };
-    if (apply) {
-      const existing = (await payload.find({ collection: "pages", where: { pageKey: { equals: "long-stays" } }, locale, depth: 0, limit: 1, ...access })).docs[0];
-      if (existing) {
-        const same = existing.title === data.title && existing.heroImage === hero && isDeepStrictEqual(existing.longStay, data.longStay) && isDeepStrictEqual(existing.seo, data.seo);
-        if (!same) { await payload.update({ collection: "pages", id: existing.id, locale, ...access, data }); writes++; }
-      } else { await payload.create({ collection: "pages", locale, ...access, data: { ...data, pageKey: "long-stays", _status: "published" } }); writes++; }
-    }
   }
-  console.log(`${apply ? "Imported" : "Validated"}: ${content.properties.length} properties, ${content.posts.length} excerpts, ${content.faqs.length} FAQs and Long Stays in EN/JA. ${writes} local writes.`);
+  console.log(`${apply ? "Imported" : "Validated"}: ${content.properties.length} properties, ${content.posts.length} excerpts, ${content.faqs.length} FAQs in EN/JA. ${writes} local writes.`);
 } finally { await payload.destroy(); }

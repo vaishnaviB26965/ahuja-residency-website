@@ -61,8 +61,8 @@ const validateResourcePageStructure: CollectionBeforeValidateHook = ({ data }) =
 };
 
 function getPagePreviewPath(doc: Record<string, unknown>, locale: Locale) {
-  return isResourcePageKey(doc.pageKey)
-    ? localizedPath(getResourcePagePath(doc.pageKey), locale) + (doc.pageKey === "long-stays" ? "?design=new" : "")
+  return isResourcePageKey(doc.pageKey) && doc.pageKey !== "long-stays"
+    ? localizedPath(getResourcePagePath(doc.pageKey), locale)
     : null;
 }
 
@@ -100,7 +100,7 @@ export const Pages: CollectionConfig = {
                 { label: "Gallery", value: "our-gallery" },
                 { label: "Frequently asked questions", value: "faqs" },
                 { label: "Testimonials", value: "testimonials" },
-                { label: "Long stays", value: "long-stays" },
+                { label: "Long stays (retired)", value: "long-stays" },
               ],
               required: true,
               unique: true,
@@ -212,7 +212,7 @@ export const Pages: CollectionConfig = {
           ],
         },
         {
-          label: "Long stays",
+          label: "Long stays (retired)",
           fields: [{
             name: "longStay",
             type: "group",

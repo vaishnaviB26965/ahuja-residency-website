@@ -22,7 +22,7 @@ export async function MobileStayActions({
       ) : (
         <Link href={addDesignReviewToHref(bookingHref, "new")}>{t("book")}</Link>
       )}
-      <Link href={addDesignReviewToHref("/long-stays/", "new")}>{t("longStay")}</Link>
+      <Link href={addDesignReviewToHref("/contact-us/", "new")}>{t("contact")}</Link>
       <a href={`tel:${phone}`}>{t("call")}</a>
     </nav>
   );

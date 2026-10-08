@@ -26,36 +26,12 @@ function images() {
 try {
   for (const locale of ["en", "ja"]) {
     const prefix = locale === "en" ? "" : "/ja";
-    open(`${prefix}/long-stays/?design=new`);
-    assert.equal(evaluate("document.querySelector('h1').textContent"), content.longStay[locale].title);
-    assert.equal(evaluate("document.querySelectorAll('.long-stays-audience-grid article').length"), 6);
-    assert.equal(evaluate("document.querySelectorAll('.long-stays-steps li').length"), 3);
-    assert.equal(evaluate("document.querySelectorAll('.long-stays-property-grid article').length"), 3);
-    for (const value of [content.longStay[locale].longStay.introduction, ...content.longStay[locale].longStay.audiences.flatMap(item => [item.title, item.description])]) assert.ok(mainText().includes(value));
-    assert.equal(evaluate("!!document.querySelector('main form')"), false);
-    assert.equal(evaluate("document.querySelector('meta[name=robots]').content.includes('noindex')"), true);
-    assert.equal(evaluate("document.querySelector('.long-stays-contact a[href^=mailto]').getAttribute('href')"), "mailto:info@ahujaresidency.com");
-    for (const width of [1440, 1100, 861, 860, 560, 390, 320]) { browser("set", "viewport", String(width), "1000"); overflow(); }
-    images();
-    browser("set", "viewport", "390", "844");
-    evaluate("document.documentElement.style.fontSize='200%'"); overflow();
-    evaluate("document.documentElement.style.fontSize=''");
-    browser("click", ".long-stays-hero a[href='#quote']");
-    assert.equal(evaluate("location.hash"), "#quote");
-    const links = evaluate("Array.from(document.querySelectorAll('main a')).map(a=>a.getAttribute('href')).filter(h=>h.startsWith('/'))");
-    for (const href of new Set(links)) {
-      const response = await fetch(new URL(href, origin));
-      assert.equal(response.status, 200, href);
-      assert.ok(href.includes("design=new"), href);
+    for (const query of ["", "?design=new", "?design=current", "?design=unknown", "?design=new&design=current"]) {
+      open(`${prefix}/long-stays/${query}`);
+      assert.equal(evaluate("location.pathname"), `${prefix}/service-apartments/`);
+      assert.equal(evaluate("location.search"), ["?design=new", "?design=current"].includes(query) ? query : "");
+      assert.equal(evaluate("!!document.querySelector('.long-stays-new')"), false);
     }
-    // Bring the full card into view before pointer input; its center can be below the viewport.
-    evaluate("document.querySelector('.long-stays-property-grid article:first-child a').scrollIntoView({block:'center',behavior:'instant'})");
-    browser("click", ".long-stays-property-grid article:first-child a");
-    browser("wait", ".property-design-new");
-    assert.ok(evaluate("location.pathname.includes('ahuja-residency-sage')"));
-    open(`${prefix}/long-stays/`);
-    assert.equal(evaluate("location.pathname"), `${prefix}/managed-housing/`);
-    assert.equal(evaluate("!!document.querySelector('.long-stays-new')"), false);
 
     open(`${prefix}/faqs/?design=new`);
     assert.equal(evaluate("document.querySelectorAll('main details').length"), 12);
@@ -67,8 +43,8 @@ try {
     assert.equal(evaluate("document.querySelectorAll('main details').length"), 19);
     open(`${prefix}/?design=new`);
     assert.equal(evaluate("document.querySelectorAll('.home-new-faqs details').length"), 6);
-    assert.ok(evaluate("document.querySelector('.home-new-long-stay-search a').getAttribute('href').includes('/long-stays/')"));
-    browser("click", ".home-new-long-stay-search a"); browser("wait", ".long-stays-new");
+    assert.equal(evaluate("!!document.querySelector('.home-new-long-stay-search')"), false);
+    assert.equal(evaluate("Array.from(document.querySelectorAll('a')).some(a=>/^(?:\\/ja)?\\/long-stays\\//.test(new URL(a.href).pathname))"), false);
 
     open(`${prefix}/blogs/search-listing/?design=new`);
     for (const property of content.properties) assert.ok(mainText().includes(property[locale].redesignSummary), property.slug);
@@ -81,6 +57,6 @@ try {
     open(`${prefix}/blogs/?design=new`);
     for (const post of content.posts) assert.ok(mainText().includes(post[locale]), post.slug);
     images();
-    console.log(`${locale}: Long Stays copy, seven widths, enlarged text, local links and fallback; 12 new/19 current FAQs; Home CMS answers; 11 property overviews and cards; nine Blog excerpts and images pass.`);
+    console.log(`${locale}: retired Long Stays redirects and navigation; 12 new/19 current FAQs; Home CMS answers; 11 property overviews and cards; nine Blog excerpts and images pass.`);
   }
 } finally { browser("close"); }

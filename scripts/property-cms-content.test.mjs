@@ -4090,9 +4090,9 @@ test("refreshes versioned dependencies only across a published lifecycle", () =>
 test("deduplicates all aggregate Property paths for dependency changes", () => {
   const paths = getAllPropertyRevalidationPaths();
 
-  assert.equal(paths.length, 28);
-  assert.ok(paths.includes("/en/long-stays"));
-  assert.ok(paths.includes("/ja/long-stays"));
+  assert.equal(paths.length, 26);
+  assert.ok(!paths.includes("/en/long-stays"));
+  assert.ok(!paths.includes("/ja/long-stays"));
   assert.equal(new Set(paths).size, paths.length);
   assert.deepEqual(paths, [
     "/en/hotels",
@@ -4101,7 +4101,6 @@ test("deduplicates all aggregate Property paths for dependency changes", () => {
     "/en/hotels/noida",
     "/en/hotels/pune",
     "/en/blogs/search-listing",
-    "/en/long-stays",
     "/en",
     "/ja/hotels",
     "/ja/hotels/delhi",
@@ -4109,7 +4108,6 @@ test("deduplicates all aggregate Property paths for dependency changes", () => {
     "/ja/hotels/noida",
     "/ja/hotels/pune",
     "/ja/blogs/search-listing",
-    "/ja/long-stays",
     "/ja",
     "/en/service-apartments",
     "/en/service-apartments/ahmedabad",

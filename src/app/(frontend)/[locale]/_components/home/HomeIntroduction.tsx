@@ -1,10 +1,9 @@
 import Image from "next/image";
-import { getHomeRedesignContent } from "@/content/home-redesign";
 import type { HomeContent } from "@/content/home";
 import type { PropertyCityLabels } from "@/content/property-listings";
 import type { Locale } from "@/i18n/locales";
 import { getPathname, Link } from "@/i18n/navigation";
-import { addDesignReviewToHref, type SiteDesign } from "@/design-review";
+import type { SiteDesign } from "@/design-review";
 import { ActionLink } from "../Action";
 import { PropertySearchForm } from "../PropertySearchForm";
 import { HomeStatistics } from "./HomeStatistics";
@@ -89,7 +88,6 @@ export function HomeSearch({
     locale,
   });
   const usesNewLayout = design === "new";
-  const longStay = usesNewLayout ? getHomeRedesignContent(locale).longStaySearch : null;
 
   return (
     <section
@@ -105,7 +103,6 @@ export function HomeSearch({
         locationLabels={locationLabels}
         showLabels={usesNewLayout}
       />
-      {longStay ? <p className="home-new-long-stay-search">{longStay.prompt} <Link href={addDesignReviewToHref("/long-stays/#quote", "new")}>{longStay.label}</Link></p> : null}
     </section>
   );
 }

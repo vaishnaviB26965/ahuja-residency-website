@@ -70,9 +70,7 @@
     "limePropCare": "LimeProp Care",
     "yuhiHospitality": "Yuhi Hospitality",
     "bookStay": "Book a stay",
-    "bookMobile": "Book",
-    "longStays": "Long Stays",
-    "longStaysDescription": "A month or longer, for work or home."
+    "bookMobile": "Book"
   },
   "footer": {
     "summary": "Established in 1982, Ahuja Residences is one of India's leading providers of diverse and quality accommodation solutions.",
@@ -232,23 +230,11 @@
     "submit": "Submit",
     "routingNotice": "Online submission is not connected yet. Please call <phone>+91 8899770770</phone> for help."
   },
-  "longStays": {
-    "eyebrow": "A month or longer",
-    "enquire": "Discuss a long stay",
-    "call": "Call",
-    "email": "Email reservations",
-    "contactNote": "Contact reservations with your city, dates and number of guests to discuss options and a rate.",
-    "cityContacts": "Find your city contact",
-    "companyHousing": "Explore managed company housing",
-    "explore": "Explore Serviced Apartments",
-    "view": "View Property",
-    "contactTitle": "Long-stay contacts"
-  },
   "mobileStayActions": {
     "label": "Stay actions",
     "book": "Book a stay",
     "filters": "Filters",
-    "longStay": "Long stay",
-    "call": "Call"
+    "call": "Call",
+    "contact": "Contact"
   }
 }

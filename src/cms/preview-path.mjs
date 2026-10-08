@@ -3,7 +3,7 @@ const propertyPreviewPath =
 const postPreviewPath =
   /^\/(?:ja\/)?blogs\/(?!news\/|page\/|search-listing\/)[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
 const resourceOrVenuePreviewPath =
-  /^\/(?:ja\/)?(?:our-gallery|faqs|testimonials|long-stays|food-beverages|meetings|banquets)\/$/;
+  /^\/(?:ja\/)?(?:our-gallery|faqs|testimonials|food-beverages|meetings|banquets)\/$/;
 const webStoryPreviewPath =
   /^\/web-stories\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
 
@@ -22,7 +22,6 @@ export function isAllowedPreviewPath(path) {
     propertyPreviewPath.test(path) ||
     postPreviewPath.test(path) ||
     resourceOrVenuePreviewPath.test(path) ||
-    /^\/(?:ja\/)?long-stays\/\?design=new$/.test(path) ||
     webStoryPreviewPath.test(path)
   );
 }

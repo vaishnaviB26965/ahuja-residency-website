@@ -20,7 +20,7 @@ message-delivery integration.
 
 New header/footer Stay navigation links to Long Stays; company navigation keeps
 Managed Housing. Clean/current pages retain existing content. Review-only route
-behavior and indexing live in [URL_MIGRATION.md](../URL_MIGRATION.md#long-stays-design-review-2026-09-24).
+behavior and indexing live in [URL_MIGRATION.md](../URL_MIGRATION.md#long-stays-retirement-2026-10-07).
 
 ## Database and editorial evidence
 

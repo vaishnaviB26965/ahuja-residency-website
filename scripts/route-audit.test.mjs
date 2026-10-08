@@ -178,6 +178,7 @@ test("verifies noindex and redirect source behavior", () => {
     sourceImplementsPolicy("redirect(careersUrl);", "redirect"),
     true,
   );
+  assert.equal(sourceImplementsPolicy("permanentRedirect(destination);", "redirect"), true);
   assert.equal(sourceImplementsPolicy("return null;", "redirect"), false);
 });
 

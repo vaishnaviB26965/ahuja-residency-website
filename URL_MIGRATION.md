@@ -534,14 +534,20 @@ legacy About Team anchor. Previously shared new-design About `#our_team` links
 forward in the browser because fragments are not sent to the server. At final
 consolidation, remove these review-only mappings and approve Team indexing.
 
-## Long Stays design review (2026-09-24)
+## Long Stays retirement (2026-10-07)
 
-`/long-stays/?design=new` and `/ja/long-stays/?design=new` are new CMS-backed
-editorial pages approved during the design reconciliation. They do not replace
-`/managed-housing/` or its company-housing content. Clean/current/unknown review
-values temporarily redirect to the corresponding locale's Managed Housing page.
-Long Stays remains noindex and outside the sitemap until design consolidation.
-The new header, footer, Home monthly-rate link and Help card use this local route;
-its enquiry action goes to its phone/email section. No WordPress form fallback or
-new delivery/booking contract is implied. CMS preview allows only the exact local
-Long Stays review URL.
+At Akshay's request, the new-design Long Stays page and its guest-facing entry
+points have been removed in English and Japanese. `/long-stays/` and
+`/ja/long-stays/` permanently redirect to the corresponding `/service-apartments/`
+route. Exact `design=new` and `design=current` selections survive the redirect;
+unknown or repeated design parameters are dropped. The retired route is excluded
+from the sitemap and no longer reads CMS content.
+
+Header/footer entries, the Home monthly-rate promotion and the Help card are
+removed. The Home Serviced Apartments tile opens the actual Serviced Apartments
+listing; the shared mobile contact action opens `/contact-us/`. Managed Housing
+retains its separate company-housing page and enquiry activation work.
+
+Saved CMS content and schema remain for data compatibility, with retired labels
+and no public preview. The local editorial importer no longer creates or publishes
+Long Stays. No shared CMS records or media were deleted for this retirement.

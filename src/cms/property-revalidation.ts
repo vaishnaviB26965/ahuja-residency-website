@@ -52,7 +52,6 @@ function addPropertyAggregatePaths(
       paths.add(`/${locale}/${directory}/${city.toLowerCase()}`);
     }
     paths.add(`/${locale}/blogs/search-listing`);
-    paths.add(`/${locale}/long-stays`);
     paths.add(`/${locale}`);
   }
 }

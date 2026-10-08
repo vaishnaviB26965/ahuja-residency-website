@@ -76,7 +76,7 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   | Property | Supported refinements verified; [evidence and media limit](research/designer-handoff-implementation-2026-09-24.md#property-follow-up) |
   | Dining | Supported refinements verified; [evidence](research/designer-handoff-implementation-2026-09-24.md#dining-follow-up) |
   | Events | Supported refinements verified; [evidence and detail-photo limit](research/designer-handoff-implementation-2026-09-24.md#events-follow-up) |
-  | Long Stays | Separate CMS-backed page with supported contact handoff; [reconciliation](research/design-cms-reconciliation-2026-09-24.md) |
+  | Long Stays | Retired at Akshay’s request on October 7; [redirect outcome](URL_MIGRATION.md#long-stays-retirement-2026-10-07) |
   | Managed Housing | Later standalone design implemented in the opt-in EN/JA page; [scope and delivery boundary](research/managed-housing-handoff-2026-09-30.md). Visual approval and enquiry delivery remain open. |
   | Gurugram | Supported refinements verified; [evidence and remaining limits](research/designer-handoff-implementation-2026-09-24.md#gurugram-follow-up) |
   | Story | Supported refinements verified; [evidence](research/designer-handoff-implementation-2026-09-24.md#story-follow-up) |
@@ -91,7 +91,7 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   links, corrected in the [page-by-page copy/image re-audit](research/design-copy-and-image-reaudit-2026-09-24.md).
   The subsequent [CMS reconciliation](research/design-cms-reconciliation-2026-09-24.md)
   adds eleven property editorial variants, nine Blog excerpts, twelve new Help FAQs
-  and the separate Long Stays page. The original audit records pre-reconciliation
+  and the former Long Stays page (retired October 7). The original audit records pre-reconciliation
   differences; the follow-up identifies what remains. Visual acceptance,
   CMS editorial/factual reconciliation, product decisions and final consolidation
   remain open; the layouts are not a blanket literal-copy or launch sign-off.
@@ -178,7 +178,7 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   [`research/preliminary-design-system-2026-09-01.md`](research/preliminary-design-system-2026-09-01.md).
 - [x] Implement the supported portion of every supplied standalone preliminary page
   direction as an incremental review slice. The shared Header and Footer, Home, All
-  Stays, Property, Restaurants, Events, Managed Housing/Long Stays, Blog/News, About
+  Stays, Property, Restaurants, Events, Managed Housing, Blog/News, About
   Story and Team, Help, and Gurugram destination directions now have a mapped local
   owner. The large redesign board and media library remain visual/reference
   inventories rather than guest routes. Unsupported facts, filters, prices, and
@@ -239,7 +239,7 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   preset message in both designs/locales, through footer links and the original
   bottom-right floating action. The floating link opens WhatsApp in a new tab,
   clears mobile booking bars and uses a local SVG without a third-party widget.
-  All four link to the CMS Long Stays page and verified reservations telephone.
+  All four mobile action bars link to Contact and the verified reservations telephone.
   Exit with no dead, placeholder, or misleading action.
 - [ ] Review the proposed Blog filtering with Diya (design/product). The current
   Production `/blogs/` page has no archive filters, and the existing Post tags are
@@ -262,7 +262,7 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   dataset and confirm sources and usage approval for the two category images and four
   supplied review excerpts. The product owner confirmed the static 500+ Properties,
   2,500 Rooms, and 8 Cities figures for this redesign slice on 2026-09-02. The
-  mobile booking actions now map to local stay search, Long Stays and reservations
+  mobile booking actions now map to local stay search, Contact and reservations
   calling after the September 24 supported-function approval. The redesign's single `Explore properties` carousel and `View all stays`
   action are carried forward because the existing unfiltered property-search route
   already owns the complete published Hotel and Service Apartment ordering. The
@@ -327,28 +327,18 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   [enquiry activation checklist](#enquiry-activation-checklist) owns field mapping,
   recipient, delivery, storage/privacy and safe-test gates before activation,
   including the expanded eleven-field form.
-- [ ] Approve Long Stays visually and complete its eventual delivery integration.
-  The [September 30 rendered recheck](research/long-stays-design-recheck-2026-09-30.md)
-  confirms the separate page and records remaining fidelity work: bottom action-bar
-  placement/visibility, tablet grid breakpoints, property-image heights, and
-  reconciliation of hero/section spacing with the handoff. Resolve these before
-  visual sign-off; the existing contact/content decisions below remain applicable.
-  On September 24 Akshay authorized dedicated CMS pages and clearly labeled working
-  alternatives for unsupported prototype functions. `/long-stays/?design=new` is
-  now a separate EN/JA CMS Page: six audience sections, property-qualified services,
-  three steps, contact section and three real property cards. Managed Housing keeps
-  its current company-housing scope and clean URLs. The new page uses phone/email
-  contact rather than claiming to send a quote form. Home, Help and new navigation
-  link to it; [URL_MIGRATION.md](URL_MIGRATION.md#long-stays-design-review-2026-09-24)
-  owns its noindex review/redirect outcome. See the [CMS reconciliation](research/design-cms-reconciliation-2026-09-24.md).
-  Before replacing the contact handoff with a delivered form, Akshay and operations
-  must confirm recipients, routing, storage/retention, consent, validation, spam and
-  duplicate handling, success/failure behavior and a test recipient. The original
-  Managed Housing form `26687` and popup forms `26585`/`23418` do not establish that
-  contract. Keep unverified response deadlines, consolidated billing, flexible lease
-  promises, Japanese-speaking staffing and popularity rankings out of guest copy.
-  Exit with visual approval, reviewed shared-CMS publication and either acceptance
-  of the existing phone/email flow or verified end-to-end delivery.
+- [x] Retire Long Stays from the new design at Akshay's request (2026-10-07).
+  Removed its page layout, header/footer entries, Home monthly-rate promotion and
+  Help card in EN/JA. The Home Serviced Apartments tile now opens that listing;
+  the shared mobile action opens Contact. Old URLs permanently redirect to the
+  localized Serviced Apartments page, preserving valid design selection.
+  [URL_MIGRATION.md](URL_MIGRATION.md#long-stays-retirement-2026-10-07) owns the route outcome.
+  Existing CMS records and schema remain for persisted-data compatibility, labeled
+  retired with preview disabled; the local editorial importer no longer creates
+  this page. There is no Long Stays publication or enquiry-integration work remaining.
+  Removal verification passed lint, TypeScript, all 198 tests, locale/route audits
+  and the production build; local checks covered ten redirect variants, fourteen
+  EN/JA page responses, sitemap exclusion and desktop/mobile navigation.
 - [ ] Approve the combined Events redesign and reconcile its venue inventory and
   enquiry contract. The comparable Production page is
   `https://ahujaresidences.com/restaurants-banquet/`, the local route is
@@ -416,8 +406,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   page. The opt-in composition renders twelve supplied-design FAQs from separate
   CMS selections; current mode retains its nineteen original answers. Home reuses
   three new answers per group. Current Site Settings and paired Contact data supply
-  telephone, email, office and CTA details. Its six quick routes point
-  only to verified local search, contact, Long Stays, managed-housing, events and
+  telephone, email, office and CTA details. Its five quick routes point
+  only to verified local search, contact, managed-housing, events and
   Japanese guest service journeys. The September 24 direct-contact section reuses seven existing
   apartment contacts, central hotel reservations and event contacts; it introduces
   no replacement phone records. Resolve the source-number conflicts in the content
@@ -690,8 +680,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   after a fresh backup and isolated restore/up/down/up rehearsal; all 18 migrations
   are applied with existing record counts unchanged (see `DEPLOYMENT.md`).
   Reviewed editorial publication still needs an authenticated Production CMS
-  administrator; the new Long Stays page remains unavailable until that content
-  is published.
+  administrator. Long Stays was subsequently retired on October 7 and no longer
+  requires publication.
 - [x] Activate the shared CMS data plane accepted in decision 0004. On 2026-09-02,
   Preview and Production were connected to the reviewed shared PostgreSQL database and
   Blob store after all 16 migrations matched, the database dump restored with exact

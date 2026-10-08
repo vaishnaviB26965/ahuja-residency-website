@@ -62,7 +62,7 @@
         "eyebrow": "数週間から数か月",
         "title": "サービスアパートメント",
         "description": "独立したリビング、設備の整ったキッチン、月単位の滞在プラン。",
-        "href": "/long-stays/",
+        "href": "/service-apartments/",
         "linkLabel": "サービスアパートメントを見る",
         "imageAlt": "サービスアパートメントのリビングルーム"
       }
@@ -180,9 +180,5 @@
     "contactLabel": "お問い合わせ",
     "phoneDisplay": "+91 8899 770770",
     "phoneNumber": "+918899770770"
-  },
-  "longStaySearch": {
-    "prompt": "ひと月以上のご滞在ですか？",
-    "label": "月額料金を相談する"
   }
 }

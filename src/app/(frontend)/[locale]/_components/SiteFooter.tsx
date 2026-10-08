@@ -140,7 +140,6 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
             [navigation("allStays"), redesignLink("/blogs/search-listing/")],
             [navigation("hotels"), redesignLink("/hotels/")],
             [navigation("apartments"), redesignLink("/service-apartments/")],
-            [navigation("longStays"), redesignLink("/long-stays/")],
           ]}
           title={footer("stay")}
         />
