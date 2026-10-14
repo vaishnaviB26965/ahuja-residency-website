@@ -1,0 +1,141 @@
+{
+  "property": "ar-suites-sohna-road",
+  "source": {
+    "tab": "AR Suites, Sohna Road",
+    "rows": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      9,
+      10
+    ]
+  },
+  "removeMedia": [
+    "dsc01343-copy-scaled-f125e492de-OnDBl1RXGvatRG0W31IGgsT1VDIRoo.jpeg",
+    "dsc01804-scaled-b0a4f8fb76-rny5uyjlkPVczmVNyD4gpZPE6S3PRT.jpeg",
+    "dsc01448-scaled-582e5cade4-N7mD6zrFe6tbnZT5qVyWkZoAoxUaEz.jpeg",
+    "dsc01486-scaled-3589ce7a0d-h8Y0137BknXennxNmcAuRnLfFI8KmH.jpeg",
+    "dsc01498-scaled-4e23ada733-Y6HN9iZQ8P6UH2vfGeGfsabyWghJUj.jpeg",
+    "dsc01649-scaled-18c8e240b3-YwM6k28XUhI5qfMKnEruaHFqhbBVzw.jpeg",
+    "dsc01809-scaled-8d0d55f47e-4POxIlWOHiiClOvAxEXLY4xi0l1NNO.jpeg",
+    "dsc01826-scaled-98794d29ee-4LSlcT0C7UUtvv5xHrJwYhrWOXLCGb.jpeg",
+    "dsc01926-scaled-920cd8e48e-Vjn5YnWsHo02mTnFG87ryEFQ808aS6.jpeg",
+    "dsc01891-scaled-c3ccb2fb9e-d7n4uEfj0ciFGnHYNEHHHiypivZvO2.jpeg",
+    "dsc01886-scaled-6dc56412f0-uCcofAjBpaPahfpSqy9XJXp2srY4PZ.jpeg",
+    "dsc01314-copy-scaled-6a9c8410fa-RWfere8o0N4fPi7nTpEfDWb3ujnO8F.jpeg",
+    "dsc01334-copy-scaled-7c7dff9656-55fZRj9RDuZYti1R8xPKLmoxp5JNjD.jpeg",
+    "ar-suites-sohna-road-11-scaled-4fa0736493-NSOEe3vqTpNFVtZDAUQT7CjKFrklWn.webp"
+  ],
+  "addAmenities": [
+    {
+      "en": "Travel desk",
+      "ja": "トラベルデスク"
+    },
+    {
+      "en": "Doctor on call",
+      "ja": "医師の往診手配"
+    },
+    {
+      "en": "High-speed Wi-Fi",
+      "ja": "高速Wi-Fi"
+    },
+    {
+      "en": "24/7 hot and cold water",
+      "ja": "24時間温水・冷水"
+    },
+    {
+      "en": "Laundry service",
+      "ja": "ランドリーサービス"
+    },
+    {
+      "en": "In-house kitchen",
+      "ja": "館内キッチン"
+    }
+  ],
+  "sections": [
+    {
+      "key": "sohna-dining",
+      "heading": {
+        "en": "Dining at Sohna Road",
+        "ja": "お食事・施設のご案内"
+      },
+      "paragraphs": [
+        {
+          "en": "Café Breeze: Multi-cuisine restaurant serving Indian, Chinese, Continental & Asian delights. Open 7:00 AM to 10:30 PM, 32 covers. In-room dining is available 7:00 AM to 10:30 PM.",
+          "ja": "Café Breezeではインド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。営業時間は午前7時から午後10時30分まで、席数は32席です。ルームダイニングの営業時間も午前7時から午後10時30分までです。"
+        }
+      ]
+    },
+    {
+      "key": "sohna-attractions",
+      "heading": {
+        "en": "Nearby attractions",
+        "ja": "周辺のショッピング"
+      },
+      "paragraphs": [
+        {
+          "en": "Aria Mall and Ellan Mall are approximately a five-minute walk away.",
+          "ja": "Aria MallとEllan Mallは徒歩約5分です。"
+        }
+      ]
+    },
+    {
+      "key": "sohna-airport",
+      "heading": {
+        "en": "Airport connections",
+        "ja": "空港へのアクセス"
+      },
+      "paragraphs": [
+        {
+          "en": "Indira Gandhi International Airport is approximately 45 minutes away by car. Travel times vary with traffic and route.",
+          "ja": "インディラ・ガンディー国際空港へは車で約45分です。所要時間は交通状況や経路によって異なります。"
+        }
+      ]
+    },
+    {
+      "key": "sohna-transit",
+      "heading": {
+        "en": "Public transport",
+        "ja": "公共交通機関"
+      },
+      "paragraphs": [
+        {
+          "en": "Nearby transit stops include Power Colony (approximately six minutes on foot) and Near Pyramid Urban Sector 67A (approximately seven minutes on foot). Check current services and directions before travelling.",
+          "ja": "最寄りの交通機関の停留所はPower Colony（徒歩約6分）、Near Pyramid Urban Sector 67A（徒歩約7分）です。ご出発前に最新の運行情報と経路をご確認ください。"
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "items": [
+      {
+        "key": "ar-suites-sohna-road-review-suites",
+        "question": {
+          "en": "How many suites does AR Suites Sohna Road have?",
+          "ja": "スイートの室数を教えてください。"
+        },
+        "answer": {
+          "en": "The hotel has 33 suites and an in-house Café Breeze restaurant.",
+          "ja": "当ホテルは33室のスイートと館内レストランCafé Breezeをご用意しています。"
+        }
+      },
+      {
+        "key": "ar-suites-sohna-road-review-dining",
+        "question": {
+          "en": "When are Café Breeze and in-room dining available?",
+          "ja": "レストランとルームダイニングの営業時間は？"
+        },
+        "answer": {
+          "en": "Café Breeze: Multi-cuisine restaurant serving Indian, Chinese, Continental & Asian delights. Open 7:00 AM to 10:30 PM, 32 covers. In-room dining is available 7:00 AM to 10:30 PM.",
+          "ja": "Café Breezeではインド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。営業時間は午前7時から午後10時30分まで、席数は32席です。ルームダイニングの営業時間も午前7時から午後10時30分までです。"
+        }
+      }
+    ]
+  },
+  "set": {
+    "googleReviewsUrl": "https://www.google.com/maps/place/AR+Suites+Sohna+Road/@28.382189,77.05483,17z/data=!4m11!3m10!1s0x390d22ff137624c9:0xf5d7034aedfa4ca0!5m2!4m1!1i2!8m2!3d28.382189!4d77.05483!9m1!1b1!16s%2Fg%2F11zkdcr0kz"
+  },
+  "textEdits": []
+}
