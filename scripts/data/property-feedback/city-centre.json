@@ -1,0 +1,50 @@
+{
+  "property": "ahuja-residency-city-centre",
+  "source": {
+    "tab": "Ahuja Residency CITY CENTRE",
+    "rows": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "removeAmenities": [
+    "Fitness centre",
+    "Conference room",
+    "Meeting room",
+    "Banquet hall"
+  ],
+  "removeMedia": [
+    "city-centre-lobby-area-1-scaled-202422114c-dsbKX9WaWlKzW3uG044NZgOkDy25b7.jpeg"
+  ],
+  "addAmenities": [
+    {
+      "en": "Dining room",
+      "ja": "ダイニングルーム"
+    }
+  ],
+  "textEdits": [
+    {
+      "from": "With elegant meeting rooms and efficient business services",
+      "to": "With efficient business services"
+    }
+  ],
+  "sections": [
+    {
+      "key": "city-dining",
+      "heading": {
+        "en": "Dining at City Centre",
+        "ja": "お食事・施設のご案内"
+      },
+      "paragraphs": [
+        {
+          "en": "The Dining Room has 24 covers and is open from 7:00 AM to 10:30 PM. In-room dining is available during the same hours.",
+          "ja": "ダイニングルームは24席、営業時間は午前7時から午後10時30分までです。ルームダイニングも同時間帯にご利用いただけます。"
+        }
+      ]
+    }
+  ]
+}
