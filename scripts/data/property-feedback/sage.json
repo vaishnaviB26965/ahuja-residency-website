@@ -1,0 +1,70 @@
+{
+  "property": "ahuja-residency-sage",
+  "source": {
+    "tab": "Ahuja Residency SAGE",
+    "rows": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "removeAmenities": [
+    "Fitness centre",
+    "Air quality index (AQI)",
+    "Green building",
+    "Meeting room",
+    "Conference room",
+    "Travel desk"
+  ],
+  "clearNearby": true,
+  "textEdits": [
+    {
+      "from": "Tucked away in a serene, park-facing location",
+      "to": "Set in South Delhi"
+    },
+    {
+      "from": "A park-facing property in South Delhi, quiet and set back from the road, taking guests for weeks and months at a time.",
+      "to": "A property in South Delhi welcoming guests for weeks and months at a time."
+    },
+    {
+      "from": "and there is a travel desk and doctor on call",
+      "to": "and a doctor is available on call"
+    },
+    {
+      "from": "With daily housekeeping, in-room dining, and a dedicated travel desk",
+      "to": "With daily housekeeping and in-room dining"
+    },
+    {
+      "from": "Guest House Near Saket Malls | Ahuja Residences Saket",
+      "to": "Hotel Near Saket Malls | Ahuja Residences Saket"
+    },
+    {
+      "from": "Park-facing apartments with kitchens, close to hospitals and made for stays of weeks or months.",
+      "to": "Apartments with kitchens in South Delhi, close to hospitals and suited to stays of weeks or months."
+    },
+    {
+      "from": "Enjoy house accommodations, convenient access to shopping and entertainment venues at Ahuja Residences, which is close to Saket malls.",
+      "to": "Enjoy hotel accommodations, convenient access to shopping and entertainment venues at Ahuja Residences, which is close to Saket malls."
+    }
+  ],
+  "sections": [
+    {
+      "key": "sage-dining",
+      "heading": {
+        "en": "Dining and events",
+        "ja": "お食事・施設のご案内"
+      },
+      "paragraphs": [
+        {
+          "en": "The Dining Room has 36 covers and is open from 7:00 AM to 10:30 PM. In-room dining is available during the same hours. Oasis Banquet Hall offers 600 sq ft for up to 70 guests (floating). Banquet enquiries: +91 93117 51847.",
+          "ja": "ダイニングルームは36席、営業時間は午前7時から午後10時30分までです。ルームダイニングも同時間帯に対応しています。Oasis宴会場は600平方フィート、立食70名まで対応。宴会のお問い合わせ：+91 93117 51847。"
+        }
+      ]
+    }
+  ]
+}
