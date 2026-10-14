@@ -1,0 +1,108 @@
+{
+  "property": "hays-air-by-ahuja-residences",
+  "source": {
+    "tab": "Hays AIR",
+    "rows": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "textEdits": [
+    {
+      "from": "Indoor swimming pool & outdoor splash pools",
+      "to": "Indoor all-weather pool & outdoor splash pools"
+    },
+    {
+      "from": "38 Rooms property which includes 23 Deluxe Rooms, 9 Superior, and 6 Premium suites with luxury and comfort for transient & extended stays with in-room dining experience and high speed WIFI.",
+      "to": "38 rooms: 23 Deluxe Rooms, 9 Studio Rooms and 6 Premium Suites, with in-room dining and high-speed Wi-Fi."
+    },
+    {
+      "from": "Banquet Hall for up to 100 people and meeting rooms ideal for board meetings or team get-togethers. Gym and Sauna",
+      "to": "Oasis Banquet Hall offers 2,000 sq ft for up to 120 guests (floating). Sky Pavilion rooftop lounge and meeting rooms are also available. Banquet enquiries: +91 93117 51847. Gym and sauna."
+    },
+    {
+      "from": "an indoor pool with outdoor splash pools",
+      "to": "an indoor all-weather pool with outdoor splash pools"
+    },
+    {
+      "from": "38 rooms above a café, with an indoor pool, a sauna and dining on the open terrace.",
+      "to": "38 rooms above a café, with an indoor all-weather pool, a sauna and dining on the open terrace."
+    },
+    {
+      "from": "Restaurant, Café, and “In Room Dining” serving Indian and International cuisine.",
+      "to": "Café Breeze serves Indian, Chinese, Continental and Asian cuisine. In-room dining is available from 7:00 AM to 10:30 PM."
+    },
+    {
+      "from": "38 rooms and suites sit above a restaurant and café.",
+      "to": "38 rooms and suites sit above Café Breeze."
+    }
+  ],
+  "removeMedia": [
+    "dsc01343-copy-scaled-f125e492de-OnDBl1RXGvatRG0W31IGgsT1VDIRoo.jpeg",
+    "dsc01804-scaled-b0a4f8fb76-rny5uyjlkPVczmVNyD4gpZPE6S3PRT.jpeg",
+    "dsc01448-scaled-582e5cade4-N7mD6zrFe6tbnZT5qVyWkZoAoxUaEz.jpeg",
+    "dsc01486-scaled-3589ce7a0d-h8Y0137BknXennxNmcAuRnLfFI8KmH.jpeg",
+    "dsc01498-scaled-4e23ada733-Y6HN9iZQ8P6UH2vfGeGfsabyWghJUj.jpeg",
+    "dsc01649-scaled-18c8e240b3-YwM6k28XUhI5qfMKnEruaHFqhbBVzw.jpeg",
+    "dsc01809-scaled-8d0d55f47e-4POxIlWOHiiClOvAxEXLY4xi0l1NNO.jpeg",
+    "dsc01826-scaled-98794d29ee-4LSlcT0C7UUtvv5xHrJwYhrWOXLCGb.jpeg",
+    "dsc01926-scaled-920cd8e48e-Vjn5YnWsHo02mTnFG87ryEFQ808aS6.jpeg",
+    "dsc01891-scaled-c3ccb2fb9e-d7n4uEfj0ciFGnHYNEHHHiypivZvO2.jpeg",
+    "dsc01886-scaled-6dc56412f0-uCcofAjBpaPahfpSqy9XJXp2srY4PZ.jpeg",
+    "dsc01314-copy-scaled-6a9c8410fa-RWfere8o0N4fPi7nTpEfDWb3ujnO8F.jpeg",
+    "dsc01334-copy-scaled-7c7dff9656-55fZRj9RDuZYti1R8xPKLmoxp5JNjD.jpeg"
+  ],
+  "addAmenities": [
+    {
+      "en": "Banquet hall",
+      "ja": "宴会場"
+    }
+  ],
+  "sections": [
+    {
+      "key": "hays-dining",
+      "heading": {
+        "en": "Dining at HAYs AIR",
+        "ja": "お食事・施設のご案内"
+      },
+      "paragraphs": [
+        {
+          "en": "Café Breeze: Multi-cuisine restaurant serving Indian, Chinese, Continental & Asian delights. Open 7:00 AM to 10:30 PM, 36 covers. Open-terrace dining is available. In-room dining is available 7:00 AM to 10:30 PM.",
+          "ja": "Café Breezeではインド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。営業時間は午前7時から午後10時30分まで、席数は36席です。ルームダイニングの営業時間も午前7時から午後10時30分までです。オープンテラス席もございます。"
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "items": [
+      {
+        "key": "hays-air-by-ahuja-residences-review-rooms",
+        "question": {
+          "en": "What room types are available at HAYs AIR?",
+          "ja": "客室の種類と室数を教えてください。"
+        },
+        "answer": {
+          "en": "HAYs AIR has 38 rooms: 23 Deluxe Rooms, 9 Studio Rooms and 6 Premium Suites.",
+          "ja": "HAYs AIRは全38室で、デラックスルーム23室、スタジオルーム9室、プレミアムスイート6室をご用意しています。"
+        }
+      },
+      {
+        "key": "hays-air-by-ahuja-residences-review-dining",
+        "question": {
+          "en": "What are the restaurant and in-room dining hours?",
+          "ja": "レストランとルームダイニングの営業時間は？"
+        },
+        "answer": {
+          "en": "Café Breeze: Multi-cuisine restaurant serving Indian, Chinese, Continental & Asian delights. Open 7:00 AM to 10:30 PM, 36 covers. Open-terrace dining is available. In-room dining is available 7:00 AM to 10:30 PM.",
+          "ja": "Café Breezeではインド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。営業時間は午前7時から午後10時30分まで、席数は36席です。ルームダイニングの営業時間も午前7時から午後10時30分までです。"
+        }
+      }
+    ]
+  }
+}
