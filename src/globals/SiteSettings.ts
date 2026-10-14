@@ -200,6 +200,23 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          label: "Upcoming hotels",
+          fields: [
+            {
+              name: "upcomingHotels",
+              label: "Coming soon",
+              type: "array",
+              admin: {
+                description: "Announcements only. Add opening dates only after they are confirmed; booking remains on published Property records.",
+              },
+              fields: [
+                { name: "name", type: "text", localized: true, required: true },
+                { name: "description", type: "textarea", localized: true, required: true },
+              ],
+            },
+          ],
+        },
+        {
           label: "Footer",
           fields: [
             {

@@ -1,0 +1,101 @@
+{
+  "sortProperties": [
+    {
+      "slug": "air-by-ahuja-residences",
+      "sortOrder": 1
+    },
+    {
+      "slug": "hays-air-by-ahuja-residences",
+      "sortOrder": 2
+    },
+    {
+      "slug": "ar-suites-klj-square",
+      "sortOrder": 3
+    },
+    {
+      "slug": "ar-suites-fontana-bay",
+      "sortOrder": 4
+    },
+    {
+      "slug": "ar-suites-jewels-royale",
+      "sortOrder": 5
+    },
+    {
+      "slug": "ar-suites-sohna-road",
+      "sortOrder": 6
+    },
+    {
+      "slug": "ahuja-residency-parklane",
+      "sortOrder": 7
+    },
+    {
+      "slug": "ahuja-residency-city-centre",
+      "sortOrder": 8
+    },
+    {
+      "slug": "ahuja-residency-sunder-nagar",
+      "sortOrder": 9
+    },
+    {
+      "slug": "ahuja-residency-noida",
+      "sortOrder": 10
+    },
+    {
+      "slug": "ahuja-residency-cybercity-2",
+      "sortOrder": 11
+    },
+    {
+      "slug": "ahuja-residency-dlf-phase-2",
+      "sortOrder": 12
+    },
+    {
+      "slug": "ahuja-residency-mayfield-garden",
+      "sortOrder": 13
+    },
+    {
+      "slug": "ahuja-residency-cyber-city-1",
+      "sortOrder": 14
+    },
+    {
+      "slug": "ahuja-residency-sage",
+      "sortOrder": 15
+    },
+    {
+      "slug": "ahuja-residences-gcr",
+      "sortOrder": 16
+    }
+  ],
+  "email": "reservations@ahujaresidency.com",
+  "upcomingHotels": [
+    {
+      "name": {
+        "en": "AR Greater Noida",
+        "ja": "AR グレーターノイダ"
+      },
+      "description": {
+        "en": "Café Breeze with 35 covers, in-room dining and a banquet hall. Opening details to be confirmed.",
+        "ja": "35席のCafé Breeze、ルームダイニング、宴会場を予定しています。開業の詳細は確定次第ご案内いたします。"
+      }
+    },
+    {
+      "name": {
+        "en": "ANVARAT AIR by AR Haridwar",
+        "ja": "ANVARAT AIR by AR ハリドワール"
+      },
+      "description": {
+        "en": "Coming to Haridwar with Café Breeze. Opening details to be confirmed.",
+        "ja": "ハリドワールにCafé Breezeを併設して開業予定です。詳細は確定次第ご案内いたします。"
+      }
+    },
+    {
+      "name": {
+        "en": "Levante, Greater Noida",
+        "ja": "Levante、グレーターノイダ"
+      },
+      "description": {
+        "en": "Coming to Greater Noida with Café Breeze. Opening details to be confirmed.",
+        "ja": "グレーターノイダにCafé Breezeを併設して開業予定です。詳細は確定次第ご案内いたします。"
+      }
+    }
+  ]
+}

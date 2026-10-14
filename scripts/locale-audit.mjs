@@ -91,7 +91,7 @@ const approvedInvariantTextValues = new Set([
   "ONE49",
   "Room Details",
   "Yuhi Hospitality",
-  "info@ahujaresidency.com",
+  "reservations@ahujaresidency.com",
 ]);
 
 const japaneseScriptPattern =

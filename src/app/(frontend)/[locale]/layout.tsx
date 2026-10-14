@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import {
-  Archivo,
   Jost,
   Marcellus,
-  Newsreader,
   Shippori_Mincho,
 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
@@ -35,23 +33,6 @@ const marcellus = Marcellus({
   subsets: ["latin"],
   variable: "--font-marcellus",
   weight: "400",
-});
-
-const archivo = Archivo({
-  display: "swap",
-  preload: false,
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-archivo",
-});
-
-const newsreader = Newsreader({
-  axes: ["opsz"],
-  display: "swap",
-  preload: false,
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-newsreader",
 });
 
 const shipporiMincho = Shippori_Mincho({
@@ -109,7 +90,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${jost.variable} ${marcellus.variable} ${archivo.variable} ${newsreader.variable} ${shipporiMincho.variable}`}
+      className={`${jost.variable} ${marcellus.variable} ${shipporiMincho.variable}`}
     >
       <body className="font-sans">
         <NextIntlClientProvider

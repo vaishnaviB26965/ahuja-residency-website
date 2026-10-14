@@ -1,7 +1,7 @@
 /* September 2026 handoff. Keep the review system out of clean-URL pages. */
 html:has([data-site-design="new"]) {
   --design-ink: #12253c;
-  --design-primary: #123a66;
+  --design-primary: #063a72;
   --design-cream: #f5f4f1;
   --design-stone: #e9e8e4;
   --design-white: #fff;
@@ -12,9 +12,9 @@ html:has([data-site-design="new"]) {
   --design-secondary: #5e6670;
   /* The supplied #737b85 is only 3.90:1 on cream. This is 5.29:1. */
   --design-muted: #5e6670;
-  --design-bronze: #b4763a;
-  --design-sand: #c9b896;
-  --design-link-hover: #9c5b3f;
+  --design-bronze: #063a72;
+  --design-sand: #bdd5ea;
+  --design-link-hover: #063a72;
 
   --design-hero: clamp(2.125rem, 4.6vw, 3.75rem);
   --design-page-title: clamp(1.875rem, 3.6vw, 2.875rem);

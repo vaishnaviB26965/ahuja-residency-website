@@ -122,6 +122,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
             />
             <HomeNewEditorial
               content={redesignContent}
+              introduction={content.introduction.description}
               media={redesignMedia}
             />
             <HomeProperties

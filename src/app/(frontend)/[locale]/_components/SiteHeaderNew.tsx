@@ -33,6 +33,7 @@ const redesignNavigation: readonly RedesignNavigationItem[] = [
     children: [
       { href: "/blogs/search-listing/", labelKey: "allStays", descriptionKey: "allStaysDescription" },
       { href: "/hotels/", labelKey: "hotels", descriptionKey: "hotelsDescription" },
+      { href: "/hotels/#coming-soon", labelKey: "upcoming" },
       { href: "/service-apartments/", labelKey: "apartments", descriptionKey: "apartmentsDescription" },
       { href: "/managed-housing/", labelKey: "managedHousing", descriptionKey: "managedHousingDescription" },
       { href: "/our-team/#sister-companies", labelKey: "japaneseGuestServices", descriptionKey: "japaneseGuestServicesDescription", separatorBefore: true },
@@ -45,6 +46,7 @@ const redesignNavigation: readonly RedesignNavigationItem[] = [
     children: [
       { href: "/food-beverages/", labelKey: "restaurantsNew", descriptionKey: "restaurantsDescription" },
       { href: "/restaurants-banquet/", labelKey: "eventsNew", descriptionKey: "eventsDescription" },
+      { href: "/banquets/", labelKey: "weddings" },
     ],
     href: "/food-beverages/",
     labelKey: "diningEvents",

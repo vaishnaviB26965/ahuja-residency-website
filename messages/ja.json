@@ -73,7 +73,9 @@
     "bookMobile": "予約",
     "articles": "記事",
     "blogsDescription": "旅のアイデアとストーリー",
-    "newsDescription": "メディア掲載とお知らせ"
+    "newsDescription": "メディア掲載とお知らせ",
+    "upcoming": "近日オープン",
+    "weddings": "ウェディング"
   },
   "footer": {
     "summary": "1982年創業のAhuja Residencesは、多様で質の高い宿泊ソリューションを提供するインド有数の企業です。",
@@ -83,7 +85,7 @@
     "stay": "滞在",
     "company": "企業情報",
     "guestSupport": "ゲストサポート",
-    "email": "info@ahujaresidency.com",
+    "email": "reservations@ahujaresidency.com",
     "socialFacebook": "Ahuja ResidencesのFacebook公式ページ",
     "socialInstagram": "Ahuja ResidencesのInstagram公式ページ",
     "socialYouTube": "Ahuja ResidencesのYouTube公式ページ",

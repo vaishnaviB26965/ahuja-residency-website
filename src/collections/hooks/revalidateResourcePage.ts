@@ -100,7 +100,7 @@ export const revalidateResourceSiteSettings: GlobalAfterChangeHook = ({
     !context.disableRevalidate &&
     (doc._status === "published" || previousDoc?._status === "published")
   ) {
-    revalidateResourcePagePaths(getAllResourcePageRevalidationPaths(), payload);
+    revalidateResourcePagePaths([...getAllResourcePageRevalidationPaths(), "/en/hotels", "/ja/hotels"], payload);
   }
   return doc;
 };

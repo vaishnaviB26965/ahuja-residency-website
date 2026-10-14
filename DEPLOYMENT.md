@@ -235,3 +235,25 @@ deletion and role changes run only through Production.
 
 Automated migration gating, backup and restore rehearsal, external error
 monitoring, and custom-domain cutover remain launch requirements.
+
+### October feedback release
+
+On 2026-10-14, `20261014_050934_upcoming_hotels` was applied once to the shared
+CMS before merging the Overall application changes. A fresh private public-schema
+backup was restored into an isolated PostgreSQL 17 database; up/down/up and the
+exact Payload migration passed there first. All 19 migrations report applied.
+Properties (41), Media (1,079), Posts (62), Venues (16), FAQs (69), Pages (3),
+Site Settings (1), and Settings versions (5) retained their counts during both the
+rehearsal and shared application. Backup SHA-256:
+`78d5a27c068d4bf2883721f5bb0b83d2cca6e757b337188f38975c9bc6790d48`.
+The active shared non-pooling connection came from Preview, as documented above;
+the retired provider-managed Production reference and all credentials were unchanged.
+
+The four additive tables store localized Coming Soon announcements and versions.
+No shared editorial content was published. Publish the reviewed announcements,
+property ordering, Property and Venue plans through authenticated Production CMS,
+then verify their detail, aggregate and sitemap consumers. The local editorial
+runners remain restricted to Docker. A rollback that drops these tables also drops
+announcement content; preserve it before rollback.
+See [the feedback review](research/feedback-2026-10-13/overall.md) for scope and
+remaining content/design inputs.

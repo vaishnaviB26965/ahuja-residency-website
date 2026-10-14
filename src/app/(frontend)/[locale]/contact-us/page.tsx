@@ -240,7 +240,7 @@ function ContactDirectory({
           {note}
         </div>
       ) : null}
-      <div className={`grid md:grid-cols-2 nav:grid-cols-3 ${usesNewDesign ? "mt-8 gap-px bg-rule" : "mt-12 gap-y-5 md:mt-[51px] md:gap-x-0 md:gap-y-10"}`}>
+      <div className={`grid md:grid-cols-2 nav:grid-cols-3 ${usesNewDesign ? "mt-8 gap-4" : "mt-12 gap-y-5 md:mt-[51px] md:gap-x-0 md:gap-y-10"}`}>
         {contacts.map((contact) => {
           const cardContent = (
             <>
@@ -267,7 +267,7 @@ function ContactDirectory({
           );
 
           return (
-            <article key={contact.label}>
+            <article className={usesNewDesign ? "border border-rule" : undefined} key={contact.label}>
               {"phone" in contact ? (
                 <a
                   className={`${contactLinkClassName} ${usesNewDesign ? "bg-page p-5 md:min-h-[110px] md:items-center" : ""}`}
