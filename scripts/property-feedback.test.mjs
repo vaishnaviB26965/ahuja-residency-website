@@ -16,7 +16,7 @@ test("copy edits preserve identifiers, URLs and other properties, reject drift, 
   assert.throws(() => editVisibleText(before, [{ from: "Old", to: "Old and new" }]), /must not contain/);
 });
 
-test("localized sections retain existing IDs and surrounding copy during repeated updates", () => {
+test("localized facts remain visible in both page variants and retain IDs during repeated updates", () => {
   const property = { slug: "air-by-ahuja-residences", detailBlocks: [{ id: "existing", blockType: "paragraph", text: "Keep this introduction" }] };
   const plan = { property: property.slug, sections: [{ key: "dining", heading: { en: "Dining", ja: "お食事" }, paragraphs: [{ en: "Reviewed dining facts", ja: "確認済みのお食事情報" }] }] };
   const first = propertyCopyChanges(property, plan, "en");
@@ -25,7 +25,9 @@ test("localized sections retain existing IDs and surrounding copy during repeate
   const japanese = propertyCopyChanges(saved, plan, "ja");
   assert.deepEqual(japanese.detailBlocks.map((block) => block.id), saved.detailBlocks.map((block) => block.id));
   assert.equal(japanese.detailBlocks[0].text, "Keep this introduction");
-  assert.equal(japanese.detailBlocks[2].text, "確認済みのお食事情報");
+  assert.equal(japanese.detailBlocks[1].blockType, "list");
+  assert.equal(japanese.detailBlocks[1].items[0].text, "確認済みのお食事情報");
+  assert.equal(japanese.detailBlocks[1].items[0].lead, "お食事");
   assert.throws(() => propertyCopyChanges({ ...property, slug: "different-property" }, plan, "en"), /different property/);
 });
 
@@ -62,4 +64,10 @@ test("checked-in feedback targets retained property URLs and includes complete l
     for (const copy of [...(plan.addAmenities ?? []), ...(plan.renameAmenities ?? []).map((item) => item.to), ...(plan.sections ?? []).flatMap((section) => [section.heading, ...section.paragraphs]), ...(plan.faqs?.items ?? []).flatMap((faq) => [faq.question, faq.answer])]) assert.ok(copy.en?.trim() && copy.ja?.trim(), file);
     for (const edit of plan.textEdits ?? []) assert.ok(edit.from && (edit.from === edit.to || !edit.to.includes(edit.from)), file);
   }
+});
+
+test("reviewed copy corrections also reach hotel listing summaries", () => {
+  const property = { slug: "example", summary: "Existing property", redesignSummary: "Incorrect park-facing claim" };
+  const plan = { property: "example", source: { tab: "SAGE", rows: [2] }, textEdits: [{ from: "Incorrect park-facing claim", to: "South Delhi apartments" }] };
+  assert.deepEqual(propertyCopyChanges(property, plan, "en"), { redesignSummary: "South Delhi apartments" });
 });
