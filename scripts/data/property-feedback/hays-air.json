@@ -33,6 +33,14 @@
     {
       "from": "38 rooms above a café, with an indoor pool, a sauna and dining on the open terrace.",
       "to": "38 rooms above a café, with an indoor all-weather pool, a sauna and dining on the open terrace."
+    },
+    {
+      "from": "Restaurant, Café, and “In Room Dining” serving Indian and International cuisine.",
+      "to": "Café Breeze serves Indian, Chinese, Continental and Asian cuisine. In-room dining is available from 7:00 AM to 10:30 PM."
+    },
+    {
+      "from": "38 rooms and suites sit above a restaurant and café.",
+      "to": "38 rooms and suites sit above Café Breeze."
     }
   ],
   "removeMedia": [
