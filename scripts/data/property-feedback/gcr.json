@@ -1,0 +1,38 @@
+{
+  "property": "ahuja-residences-gcr",
+  "source": {
+    "tab": "Ahja Residency GCR",
+    "rows": [
+      2,
+      3
+    ]
+  },
+  "removeMedia": [
+    "dsc01343-copy-scaled-f125e492de-OnDBl1RXGvatRG0W31IGgsT1VDIRoo.jpeg",
+    "dsc01804-scaled-b0a4f8fb76-rny5uyjlkPVczmVNyD4gpZPE6S3PRT.jpeg",
+    "dsc01448-scaled-582e5cade4-N7mD6zrFe6tbnZT5qVyWkZoAoxUaEz.jpeg",
+    "dsc01486-scaled-3589ce7a0d-h8Y0137BknXennxNmcAuRnLfFI8KmH.jpeg",
+    "dsc01498-scaled-4e23ada733-Y6HN9iZQ8P6UH2vfGeGfsabyWghJUj.jpeg",
+    "dsc01649-scaled-18c8e240b3-YwM6k28XUhI5qfMKnEruaHFqhbBVzw.jpeg",
+    "dsc01809-scaled-8d0d55f47e-4POxIlWOHiiClOvAxEXLY4xi0l1NNO.jpeg",
+    "dsc01826-scaled-98794d29ee-4LSlcT0C7UUtvv5xHrJwYhrWOXLCGb.jpeg",
+    "dsc01926-scaled-920cd8e48e-Vjn5YnWsHo02mTnFG87ryEFQ808aS6.jpeg",
+    "dsc01891-scaled-c3ccb2fb9e-d7n4uEfj0ciFGnHYNEHHHiypivZvO2.jpeg",
+    "dsc01886-scaled-6dc56412f0-uCcofAjBpaPahfpSqy9XJXp2srY4PZ.jpeg",
+    "dsc01314-copy-scaled-6a9c8410fa-RWfere8o0N4fPi7nTpEfDWb3ujnO8F.jpeg",
+    "dsc01334-copy-scaled-7c7dff9656-55fZRj9RDuZYti1R8xPKLmoxp5JNjD.jpeg"
+  ],
+  "removeAmenities": [
+    "Meeting room"
+  ],
+  "textEdits": [
+    {
+      "from": "There is an in-house restaurant, a function space for fifty, and a landscaped patio garden.",
+      "to": "There is an in-house restaurant and a landscaped patio garden. The 25-person conference room is not currently available while its setup is completed."
+    },
+    {
+      "from": "Meeting function space for small meetings/parties of up to 50 people",
+      "to": "The conference room has a capacity of 25 guests; it is not currently available while its setup is completed."
+    }
+  ]
+}
