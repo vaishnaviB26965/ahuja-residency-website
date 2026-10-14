@@ -206,6 +206,7 @@ export async function PropertyPage({
             callReservations: t("redesign.callReservations"),
             closingHeading: t(booking ? "redesign.checkDatesHeading" : "redesign.enquireHeading", { propertyName: property.name }),
             breadcrumb: t("breadcrumb"),
+            faqs: t("faqs"),
             floorPlans: t("floorPlans"),
             googleReviews: t("googleReviewsAlt"),
             googleReviewsLink: t("googleReviewsLink", {

@@ -88,7 +88,11 @@ try {
         browser("wait", "dialog[open]");
         browser("press", "Escape");
         settle();
-        assert.equal(evaluate("document.querySelector('#property-faqs')"), null);
+        const faqOpen = evaluate("document.querySelector('#property-faqs details').open");
+        evaluate("document.querySelector('#property-faqs summary').focus()");
+        browser("press", "Enter");
+        settle();
+        assert.equal(evaluate("document.querySelector('#property-faqs details').open"), !faqOpen);
       }
       if (route === apartment) {
         assert.equal(evaluate("!!document.querySelector('#property-booking-check-in')"), false);
