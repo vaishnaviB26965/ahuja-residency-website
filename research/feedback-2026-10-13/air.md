@@ -46,3 +46,5 @@ The local build used two workers to respect the disposable database connection
 limit. Replaying AIR's plan reported no further changes. Desktop (1440 px) and
 mobile (390 px) preview checks confirmed the supplied facts and native FAQ keyboard
 expansion. Shared publication has not been performed.
+
+Final cross-tab browser verification found that redesigned pages intentionally hide legacy prose when a new overview exists. Reviewed additions now use the existing localized fact-list block, so they remain visible in both variants without exposing superseded introductory copy. Regression coverage includes this rendering contract and replay stability.

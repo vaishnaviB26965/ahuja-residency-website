@@ -16,7 +16,7 @@ test("copy edits preserve identifiers, URLs and other properties, reject drift, 
   assert.throws(() => editVisibleText(before, [{ from: "Old", to: "Old and new" }]), /must not contain/);
 });
 
-test("localized sections retain existing IDs and surrounding copy during repeated updates", () => {
+test("localized facts remain visible in both page variants and retain IDs during repeated updates", () => {
   const property = { slug: "air-by-ahuja-residences", detailBlocks: [{ id: "existing", blockType: "paragraph", text: "Keep this introduction" }] };
   const plan = { property: property.slug, sections: [{ key: "dining", heading: { en: "Dining", ja: "お食事" }, paragraphs: [{ en: "Reviewed dining facts", ja: "確認済みのお食事情報" }] }] };
   const first = propertyCopyChanges(property, plan, "en");
@@ -25,7 +25,9 @@ test("localized sections retain existing IDs and surrounding copy during repeate
   const japanese = propertyCopyChanges(saved, plan, "ja");
   assert.deepEqual(japanese.detailBlocks.map((block) => block.id), saved.detailBlocks.map((block) => block.id));
   assert.equal(japanese.detailBlocks[0].text, "Keep this introduction");
-  assert.equal(japanese.detailBlocks[2].text, "確認済みのお食事情報");
+  assert.equal(japanese.detailBlocks[1].blockType, "list");
+  assert.equal(japanese.detailBlocks[1].items[0].text, "確認済みのお食事情報");
+  assert.equal(japanese.detailBlocks[1].items[0].lead, "お食事");
   assert.throws(() => propertyCopyChanges({ ...property, slug: "different-property" }, plan, "en"), /different property/);
 });
 

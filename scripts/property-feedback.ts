@@ -65,12 +65,20 @@ export function propertyCopyChanges(property: Property, plan: PropertyFeedback, 
     const previous = blocks.filter((block) => block.blockName?.startsWith(prefix));
     const first = blocks.findIndex((block) => block.blockName?.startsWith(prefix));
     blocks = blocks.filter((block) => !block.blockName?.startsWith(prefix));
-    const heading = { ...previous.find((block) => block.blockName === `${prefix}heading`), blockType: "heading" as const, blockName: `${prefix}heading`, level: "3" as const, text: section.heading[locale] };
-    const paragraphs = section.paragraphs.map((paragraph, index) => ({
-      ...previous.find((block) => block.blockName === `${prefix}${index + 1}`),
-      blockType: "paragraph" as const, blockName: `${prefix}${index + 1}`, text: paragraph[locale],
-    }));
-    blocks.splice(first < 0 ? blocks.length : first, 0, heading, ...paragraphs);
+    // The redesigned page keeps fact lists while replacing legacy prose with its overview.
+    const oldFacts = previous.find((block) => block.blockType === "list" && block.blockName === `${prefix}facts`);
+    const facts = {
+      ...oldFacts,
+      blockType: "list" as const,
+      blockName: `${prefix}facts`,
+      ordered: false,
+      items: section.paragraphs.map((paragraph, index) => ({
+        ...(oldFacts?.blockType === "list" ? oldFacts.items[index] : undefined),
+        lead: index === 0 ? section.heading[locale] : null,
+        text: paragraph[locale],
+      })),
+    };
+    blocks.splice(first < 0 ? blocks.length : first, 0, facts);
   }
   if (copy.detailBlocks || plan.sections?.length || plan.removeSections?.length) copy.detailBlocks = blocks;
   const changes: Partial<Property> = {};
