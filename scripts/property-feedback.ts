@@ -20,8 +20,8 @@ export type PropertyFeedback = {
   faqEdits?: { key: string; edits: TextEdit[] }[];
 };
 
-const textFields = ["summary", "redesignOverview", "name", "listingTitle", "listingAccessibleName", "detailBlocks", "rooms", "seo", "googleReviewsUrl"] as const;
-const textKeys = new Set(["summary", "redesignOverview", "name", "listingTitle", "listingAccessibleName", "text", "lead", "description", "title", "label", "question", "answer"]);
+const textFields = ["summary", "redesignSummary", "redesignOverview", "name", "listingTitle", "listingAccessibleName", "detailBlocks", "rooms", "seo", "googleReviewsUrl"] as const;
+const textKeys = new Set(["summary", "redesignSummary", "redesignOverview", "name", "listingTitle", "listingAccessibleName", "text", "lead", "description", "title", "label", "question", "answer"]);
 export const normalizeAmenity = (name: string) => name.trim().toLocaleLowerCase("en");
 
 /** Edit visible copy only: IDs, route keys, media names and URLs remain untouched. */
@@ -72,7 +72,7 @@ export function propertyCopyChanges(property: Property, plan: PropertyFeedback, 
     }));
     blocks.splice(first < 0 ? blocks.length : first, 0, heading, ...paragraphs);
   }
-  copy.detailBlocks = blocks;
+  if (copy.detailBlocks || plan.sections?.length || plan.removeSections?.length) copy.detailBlocks = blocks;
   const changes: Partial<Property> = {};
   for (const key of textFields) if (!isDeepStrictEqual(copy[key], property[key])) Object.assign(changes, { [key]: copy[key] });
   if (locale === "en" && plan.clearNearby && property.nearbyGroups?.length) changes.nearbyGroups = [];
