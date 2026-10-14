@@ -1,0 +1,45 @@
+{
+  "property": "ahuja-residency-noida",
+  "source": {
+    "tab": "Ahuja Residency NOIDA",
+    "rows": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "removeAmenities": [
+    "Fitness centre"
+  ],
+  "sections": [
+    {
+      "key": "noida-dining",
+      "heading": {
+        "en": "Dining at Noida",
+        "ja": "お食事・施設のご案内"
+      },
+      "paragraphs": [
+        {
+          "en": "The park-facing Dining Room has 36 covers and is open from 7:00 AM to 10:30 PM. In-room dining is available during the same hours.",
+          "ja": "公園に面したダイニングルームは36席、営業時間は午前7時から午後10時30分までです。ルームダイニングも同時間帯にご利用いただけます。"
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "items": [
+      {
+        "key": "ahuja-residency-noida-faq-4",
+        "question": {
+          "en": "Does Ahuja Residences have a property in New Delhi?",
+          "ja": "ニューデリーにも施設はありますか？"
+        },
+        "answer": {
+          "en": "Ahuja Residences operates across Delhi NCR, including Ahuja Residency Sunder Nagar in New Delhi. The Noida property is in Sector 44, Noida.",
+          "ja": "Ahuja Residencesはデリー首都圏で展開しており、ニューデリーにはAhuja Residency Sunder Nagarがございます。ノイダの施設はノイダのセクター44に位置しています。"
+        }
+      }
+    ]
+  }
+}
