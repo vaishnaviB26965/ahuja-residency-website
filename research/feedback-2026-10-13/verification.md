@@ -14,10 +14,11 @@ all 15 tabs; source links, tab names/order and feedback remain in place.
 
 ## Review map
 
-Review AIR foundation #11 first. The other tab PRs use it as their base; after it
-is merged, retarget them to main as appropriate. No feedback PR was merged into
-main during this task. The previous cleanup requested before this task was merged
-separately in #10.
+Akshay authorized merging all 15 tab PRs on October 14. AIR foundation #11 was
+merged first and the dependent PRs were retargeted to main. The Overall migration
+was backed up, rehearsed against a fresh isolated shared restore, and applied before
+its application changes were merged. The previous cleanup was merged separately
+in #10. CMS editorial publication and missing inputs remain open.
 
 | Source tab | PR |
 | --- | --- |
@@ -35,12 +36,12 @@ separately in #10.
 | Ahja Residency GCR | [#22](https://github.com/akshay-patel-y/ahuja-residency-website/pull/22) |
 | F&B - cafe & banquet | [#23](https://github.com/akshay-patel-y/ahuja-residency-website/pull/23) |
 | Overall Website Feedback | [#24](https://github.com/akshay-patel-y/ahuja-residency-website/pull/24) |
-| Ref Pics | [#25 — draft, access pending](https://github.com/akshay-patel-y/ahuja-residency-website/pull/25) |
+| Ref Pics | [#25 — access pending](https://github.com/akshay-patel-y/ahuja-residency-website/pull/25) |
 
 ## Checks and findings closed
 
-The branches were combined on a local verification branch, without publishing
-that combination or merging any review PR. The combined source passed 211 Node
+Before release, the branches were combined on a local verification branch.
+The combined source passed 211 Node
 tests, lint, TypeScript, locale audit and the 178-identity route audit, plus a
 production build. The local build used two workers to stay within the disposable
 database connection limit. Each property plan was applied locally and replayed
@@ -62,10 +63,17 @@ and approximate airport/transit travel information were independently verified.
 
 ## Remaining release and input boundaries
 
-No shared CMS content or schema was written. The Overall migration's additive
-up/down/up passed on an isolated full local restore before local application;
-[DEPLOYMENT.md](../../DEPLOYMENT.md) owns the shared migration/publication sequence.
-PR preview readiness alone does not establish shared schema/content publication.
+No shared CMS editorial content was published. The Overall migration's additive
+up/down/up passed on an isolated full local restore, then on a fresh isolated
+restore of the shared database before its one-time shared application. Existing
+core content counts were preserved and all 19 migrations report applied.
+[DEPLOYMENT.md](../../DEPLOYMENT.md) records the backup and publication sequence.
+PR preview readiness alone does not establish shared content publication.
+
+The final SAGE content-plan amendment was also applied and replayed locally. Its
+earlier application preview passed; the newer preview remained queued at merge.
+The Overall application preview passed before its documentation-only follow-up.
+The final Production deployment must be checked against the resulting main commit.
 
 Viewer access requests were confirmed for the reference folder and 13 restricted
 screenshots; the folder remained inaccessible on recheck. Replacement photos and

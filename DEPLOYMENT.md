@@ -236,16 +236,24 @@ deletion and role changes run only through Production.
 Automated migration gating, backup and restore rehearsal, external error
 monitoring, and custom-domain cutover remain launch requirements.
 
-### Pending October feedback release
+### October feedback release
 
-The Overall feedback PR adds `20261014_050934_upcoming_hotels`, four additive
-Site Settings/version tables for localized Coming Soon announcements. It passed
-up/down/up on a fresh isolated copy of the disposable fixture, preserving existing
-core content counts, and was applied only to that local fixture. It has **not**
-been applied to the shared CMS. Review and back up the shared database, apply this
-migration before deploying code that queries the new array, then publish the
-reviewed announcements and property ordering through authenticated Production CMS.
-The local rehearsal script is intentionally restricted to Docker. A rollback that
-drops these tables also drops announcement content; preserve it before rollback.
+On 2026-10-14, `20261014_050934_upcoming_hotels` was applied once to the shared
+CMS before merging the Overall application changes. A fresh private public-schema
+backup was restored into an isolated PostgreSQL 17 database; up/down/up and the
+exact Payload migration passed there first. All 19 migrations report applied.
+Properties (41), Media (1,079), Posts (62), Venues (16), FAQs (69), Pages (3),
+Site Settings (1), and Settings versions (5) retained their counts during both the
+rehearsal and shared application. Backup SHA-256:
+`78d5a27c068d4bf2883721f5bb0b83d2cca6e757b337188f38975c9bc6790d48`.
+The active shared non-pooling connection came from Preview, as documented above;
+the retired provider-managed Production reference and all credentials were unchanged.
+
+The four additive tables store localized Coming Soon announcements and versions.
+No shared editorial content was published. Publish the reviewed announcements,
+property ordering, Property and Venue plans through authenticated Production CMS,
+then verify their detail, aggregate and sitemap consumers. The local editorial
+runners remain restricted to Docker. A rollback that drops these tables also drops
+announcement content; preserve it before rollback.
 See [the feedback review](research/feedback-2026-10-13/overall.md) for scope and
 remaining content/design inputs.

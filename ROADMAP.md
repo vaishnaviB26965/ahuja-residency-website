@@ -903,8 +903,9 @@ guest records must not be pasted into this document or the confirmation message.
 ### October feedback release
 
 The [Overall review](research/feedback-2026-10-13/overall.md) records the additive
-Coming Soon schema and brand/contact changes. Apply the reviewed migration before
-deploying its application code, following [DEPLOYMENT.md](DEPLOYMENT.md). Property
+Coming Soon schema and brand/contact changes. Its migration was backed up,
+rehearsed on a fresh isolated shared restore and applied before the October 14
+application merge; [DEPLOYMENT.md](DEPLOYMENT.md) owns the release evidence. Property
 and Venue corrections are rehearsed local editorial plans; the source Sheet's
 Codex status column distinguishes prepared CMS changes from published content.
 The remaining approved-media, genuine-review, outlet-phone, capacity, profile,

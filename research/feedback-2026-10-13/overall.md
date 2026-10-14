@@ -9,7 +9,7 @@ Source: [Overall tab](https://docs.google.com/spreadsheets/d/1xkNLxPJpgDc476qDUI
 | 2 | Waiting for image access: approved AIR / AR Suites / Ahuja Residency sub-brand logo artwork is needed. |
 | 3 | Retained the long homepage, following the explicit decision in the review meeting. |
 | 4 | Needs product/design input: approved offers, package terms, validity and booking destination are required before publishing an Offers page. |
-| 5 | Implemented: CMS-managed Coming Soon section and Stay navigation link for the three supplied upcoming hotels. New schema/content await shared release; unconfirmed date omitted. |
+| 5 | Implemented: CMS-managed Coming Soon section and Stay navigation link for the three supplied upcoming hotels. Shared schema applied October 14; announcement publication remains pending. Unconfirmed date omitted. |
 | 6 | Implemented: Weddings is now explicit in Dining & Events navigation, linking to the existing local banquets page. |
 | 7 | Needs booking-engine integration: same-page rates require the certified provider availability/rates API. Existing booking handoff preserved. |
 | 8 | Implemented: Careers redirects to the supplied PeopleStrong portal; browser verified the Candidate Portal destination. |
@@ -44,13 +44,16 @@ links or a promised opening date. Editors can update it without code changes.
 The additive migration is `20261014_050934_upcoming_hotels`; its up/down/up
 statements were rehearsed on an isolated full local restore, preserving core
 content counts (41 Properties, 1,085 Media, 21 Venues, 89 FAQs, 4 Pages). It was
-applied only to the disposable fixture. No shared schema/content write occurred.
+also rehearsed against a fresh isolated restore of the shared CMS, then applied
+once to the shared schema before the Overall merge. Existing shared core counts
+were preserved; [DEPLOYMENT.md](../../DEPLOYMENT.md) records the backup evidence.
+No shared editorial content was published.
 
 `scripts/data/overall-feedback.json` owns the reviewed local content plan. The
 runner refuses hosted/shared targets. Its dry-run, local application and replay
 passed; replay reported zero changes. Follow DEPLOYMENT.md for the pending
-shared migration and authenticated Production CMS publication after review and
-merge. The new array must be migrated before the application queries it. A down
+authenticated Production CMS publication. The new array was migrated before the
+application queries it. A down
 migration drops announcement data; retain a backup if rollback is required.
 
 ## Verification
