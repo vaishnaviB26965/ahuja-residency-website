@@ -29,6 +29,10 @@
     {
       "from": "an indoor pool with outdoor splash pools",
       "to": "an indoor all-weather pool with outdoor splash pools"
+    },
+    {
+      "from": "38 rooms above a café, with an indoor pool, a sauna and dining on the open terrace.",
+      "to": "38 rooms above a café, with an indoor all-weather pool, a sauna and dining on the open terrace."
     }
   ],
   "removeMedia": [
