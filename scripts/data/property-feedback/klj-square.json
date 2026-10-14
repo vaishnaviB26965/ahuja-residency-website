@@ -1,0 +1,76 @@
+{
+  "property": "ar-suites-klj-square",
+  "source": {
+    "tab": "AR Suites, KLJ Sqaure",
+    "rows": [
+      3,
+      7,
+      11,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "set": {
+    "summary": "Welcome to AR Suites KLJ SQUARE, a premier hotel in Manesar, Gurugram, strategically located just off the Delhi-Jaipur National Highway 48. Our property offers unmatched access to the dynamic corporate business hubs of Gurugram and Manesar, making it a prime choice for business travelers."
+  },
+  "removeMedia": [
+    "copy-32-scaled-262021e700-JKbHgEr9bvxDF4zKqd8HbMlA7IsXUA.webp"
+  ],
+  "removeAmenities": [
+    "Fitness centre"
+  ],
+  "removeSections": [
+    "The Warm Welcome Café"
+  ],
+  "removeTestimonials": [
+    "Rupali Palekar"
+  ],
+  "textEdits": [
+    {
+      "from": "three distinct dining venues",
+      "to": "two dining venues"
+    },
+    {
+      "from": "With its comprehensive bar, Asagao is the perfect setting for a sophisticated night out.",
+      "to": "Asagao serves wine and beer only, from noon to 10:30 PM, and has a private dining room for 10 guests."
+    }
+  ],
+  "sections": [
+    {
+      "key": "klj-dining",
+      "heading": {
+        "en": "Dining and events",
+        "ja": "お食事・施設のご案内"
+      },
+      "paragraphs": [
+        {
+          "en": "Café Breeze: Multi-cuisine restaurant serving Indian, Chinese, Continental & Asian delights. Open 7:00 AM to 10:30 PM, 54 covers. In-room dining is available with a midnight menu. Café Breeze is on the second floor, Sector 83, Gurugram. Oasis Banquet Hall accommodates 100 guests (floating), and the lawn accommodates 800 guests. Banquet enquiries: +91 93117 51847.",
+          "ja": "Café Breezeではインド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。営業時間は午前7時から午後10時30分まで、席数は54席です。ルームダイニングの営業時間も午前7時から午後10時30分までです。ルームダイニングには深夜メニューがございます。Café Breezeはグルグラムのセクター83、2階にございます。Oasis宴会場は立食100名、芝生会場は800名まで対応。宴会のお問い合わせ：+91 93117 51847。"
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "items": [
+      {
+        "key": "ar-suites-klj-square-faq-3",
+        "question": {
+          "en": "Is AR Suites KLJ Square suitable for a weekend stay?",
+          "ja": "週末の滞在にも利用できますか？"
+        },
+        "answer": {
+          "en": "AR Suites KLJ Square offers rooms, dining at Café Breeze and Asagao, and a location near NH-48 in Gurugram.",
+          "ja": "AR Suites KLJ Squareでは客室、Café BreezeとAsagaoでのお食事をご用意しています。グルグラムのNH-48近くに位置しています。"
+        }
+      }
+    ]
+  }
+}
