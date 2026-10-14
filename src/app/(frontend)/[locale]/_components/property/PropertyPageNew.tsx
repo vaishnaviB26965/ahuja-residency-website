@@ -21,6 +21,7 @@ type PropertyNewLabels = {
   callReservations: string;
   closingHeading: string;
   breadcrumb: string;
+  faqs: string;
   floorPlans: string;
   googleReviews: string;
   googleReviewsLink: string;
@@ -77,6 +78,11 @@ export function PropertyPageNew({
       href: "#floor-plans",
       label: labels.floorPlans,
       visible: property.floorPlans.length > 0,
+    },
+    {
+      href: "#property-faqs",
+      label: labels.faqs,
+      visible: property.faqs.length > 0,
     },
     {
       href: "#property-testimonials",

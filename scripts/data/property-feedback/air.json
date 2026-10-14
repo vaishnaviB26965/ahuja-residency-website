@@ -1,0 +1,58 @@
+{
+  "property": "air-by-ahuja-residences",
+  "source": {
+    "tab": "AIR",
+    "rows": [
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "textEdits": [
+    {
+      "from": "A family-friendly in-house restaurant serves Indian and American fare in a cosy indoor or breezy terrace setting.",
+      "to": "Café Breeze: Multi-cuisine restaurant serving Indian, Chinese, Continental & Asian delights. Open 7:00 AM to 10:30 PM, 36 covers, indoor and terrace seating. In-room dining is available round the clock."
+    },
+    {
+      "from": "A banquet space allows for small, meaningful gatherings, while the 24-hour front desk ensures you’re supported at any hour.",
+      "to": "Host up to 120 guests (floating) at Oasis Banquet Hall (2,000 sq ft), meet in the Aura 1 & 2 smart meeting rooms, or gather at Sky Pavilion, our rooftop lounge. Banquet enquiries: +91 93117 51847. The 24-hour front desk ensures you’re supported at any hour."
+    }
+  ],
+  "renameAmenities": [
+    {
+      "from": "Rooftop lounge",
+      "to": {
+        "en": "Sky Pavilion (Rooftop Lounge)",
+        "ja": "Sky Pavilion（屋上ラウンジ）"
+      }
+    }
+  ],
+  "faqs": {
+    "replace": true,
+    "items": [
+      {
+        "key": "air-by-ahuja-residences-restaurant",
+        "question": {
+          "en": "Does AIR have a restaurant?",
+          "ja": "AIRにレストランはありますか？"
+        },
+        "answer": {
+          "en": "Yes. Café Breeze serves Indian, Chinese, Continental and Asian cuisine from 7:00 AM to 10:30 PM. It has 36 covers with indoor and terrace seating. In-room dining is available round the clock.",
+          "ja": "はい。Café Breezeではインド料理、中国料理、コンチネンタル料理、アジア料理を午前7時から午後10時30分まで提供しています。屋内とテラスに計36席を備えています。ルームダイニングは24時間ご利用いただけます。"
+        }
+      },
+      {
+        "key": "air-by-ahuja-residences-events",
+        "question": {
+          "en": "Can I host an event at AIR?",
+          "ja": "AIRでイベントを開催できますか？"
+        },
+        "answer": {
+          "en": "Oasis Banquet Hall offers 2,000 sq ft for up to 120 guests (floating). AIR also has the Aura 1 & 2 smart meeting rooms and Sky Pavilion rooftop lounge. For banquet enquiries, call +91 93117 51847.",
+          "ja": "Oasis Banquet Hallは2,000平方フィートの広さで、立食形式で最大120名に対応します。Aura 1 & 2会議室と屋上ラウンジSky Pavilionも備えています。宴会のお問い合わせは+91 93117 51847までお電話ください。"
+        }
+      }
+    ]
+  }
+}

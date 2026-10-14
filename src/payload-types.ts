@@ -496,9 +496,6 @@ export interface Property {
         id?: string | null;
       }[]
     | null;
-  /**
-   * Retained for content history; no longer displayed on property pages.
-   */
   faqs?: (number | Faq)[] | null;
   testimonials?: (number | Testimonial)[] | null;
   booking: {

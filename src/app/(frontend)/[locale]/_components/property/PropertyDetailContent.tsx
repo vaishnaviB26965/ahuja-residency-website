@@ -192,6 +192,31 @@ export async function PropertySupplementaryContent({
         </PropertySection>
       ) : null}
 
+      {property.faqs.length > 0 ? (
+        <PropertySection id="property-faqs" title={t("faqs")}>
+          <div className="border-rule border-t">
+            {property.faqs.map((faq, faqIndex) => (
+              <details
+                className="group border-rule border-b"
+                key={`${faq.question}-${faqIndex}`}
+                open={faqIndex === 0}
+              >
+                <summary className="text-brand flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+                  {faq.question}
+                  <span
+                    aria-hidden="true"
+                    className="text-2xl font-normal transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="text-muted max-w-3xl pb-5 leading-7">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </PropertySection>
+      ) : null}
+
       <PropertyTestimonials testimonials={property.testimonials} />
     </div>
   );

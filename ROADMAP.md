@@ -501,9 +501,21 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 - [x] Separate Blog and News in the redesigned Articles navigation, archive links
   and footer. News cards reuse an HTTPS publisher link from the final CMS content
-  paragraph when one is present; local article routes remain available. Property
-  FAQs are retired from both property compositions while their CMS relationships
-  remain intact for content history.
+  paragraph when one is present; local article routes remain available.
+- [ ] Complete the October 13 owner feedback, one review PR per original tab, in
+  the [feedback tracker](https://docs.google.com/spreadsheets/d/1xkNLxPJpgDc476qDUIRtj90cWPHbTr-F3qXCybirASI/edit).
+  Its Codex implementation status column owns each row's review and dependency
+  state. Akshay approved restoring the requested Property FAQs on October 13;
+  both compositions again use the existing CMS-selected FAQ relationships.
+  Property corrections are checked-in editorial plans under
+  `scripts/data/property-feedback/`, rehearsed only against the disposable Docker
+  fixture by `scripts/apply-property-feedback.ts`. After review and merge, apply
+  their changes through authenticated Production CMS and verify the affected guest
+  pages; a PR deployment alone does not publish these CMS edits. Keep source
+  screenshots, private fixture snapshots and inaccessible replacement media out of
+  Git. Do not replace missing approved photos with generic imagery. The dated
+  [AIR review](research/feedback-2026-10-13/air.md) records the initial verification
+  and source-access boundary; other tab reviews are added in their own PRs.
 - [ ] Publish the reviewed amenity copy/deduplication and localized News source
   links through authenticated Production CMS. The checked-in editorial rehearsal
   script is restricted to the disposable Docker fixture; committing its copy/link
