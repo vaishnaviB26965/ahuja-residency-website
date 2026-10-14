@@ -6,24 +6,23 @@
   "hero": {
     "venueKey": "klj-asagao",
     "imageKey": "hero",
-    "title": "あさがお – 日本料理キッチン＆バー"
+    "title": "Asagao – 日本料理"
   },
   "introduction": {
     "eyebrow": "本格的な日本料理",
-    "title": "あさがお – 日本料理キッチン＆バー",
+    "title": "Asagao – 日本料理",
     "description": "グルグラムの中心で、上品な雰囲気と洗練されたダイニング体験をお楽しみください。"
   },
   "features": {
     "experience": {
       "imageKey": "hero",
       "description": [
-        "AR Suites KLJ Square内に静かに佇む「あさがお」は、日本の文化と料理への敬意を込めたレストランです。わずか58席のくつろいだ空間で、一人ひとりに寄り添う、ゆったりとした食事の時間をお過ごしいただけます。",
-        "繊細な刺身、心まで温まるラーメン、調和の取れたカクテルを味わいながら、料理や大切な方、そしてご自身と向き合う穏やかなひとときをお楽しみください。"
+        "AR Suites KLJ SquareのAsagaoでは、正午から午後10:30まで日本料理をご提供しています。アルコールはワインとビールのみ。10名用の個室もございます。"
       ],
       "eyebrow": "一皿ごとに、日本の物語を",
       "link": {
         "href": "tel:+919311751847",
-        "label": "テーブルを予約"
+        "label": "お食事のお問い合わせ"
       },
       "title": "あさがおで味わうひととき"
     },
@@ -52,25 +51,25 @@
       },
       {
         "title": "バーのメニュー",
-        "description": "IFL、IMFL、クラフトビール、カクテル、モクテル。"
+        "description": "アルコールはワインとビールのみです。"
       },
       {
-        "title": "特別イベント",
-        "description": "ライブ音楽、テーマディナー、週末限定のシェフ特製メニュー。"
+        "title": "個室",
+        "description": "10名用の個室をご用意しています。"
       }
     ]
   },
   "location": {
     "imageKey": "atmosphere",
-    "title": "あさがお – 日本料理キッチン＆バー",
+    "title": "Asagao – 日本料理",
     "details": [
       {
         "label": "営業時間",
-        "value": "午前7:30～午後10:30"
+        "value": "午後12:00 – 午後10:30"
       },
       {
         "label": "所在地",
-        "value": "ハリヤナ州グルグラム、NH-8、セクター83、122004"
+        "value": "AR Suites KLJ Square、2階、セクター83、グルグラム"
       }
     ],
     "map": {
@@ -86,7 +85,7 @@
     "imageAlt": "Ahuja Residencesの中庭にあるシーティングエリア",
     "contactLabel": "お問い合わせ",
     "expertLabel": "お困りですか？専門スタッフに相談する",
-    "phone": "+91 9311751847 / 9773796460",
+    "phone": "+91 9311751847 / 9217799245",
     "href": "tel:+919311751847"
   }
 }

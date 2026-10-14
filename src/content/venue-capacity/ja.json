@@ -22,12 +22,12 @@
       "boardroom": 30,
       "classroom": 48,
       "cluster": 72,
-      "floating": 150,
+      "floating": 120,
       "location": "AIR by Ahuja Residences、グルグラム、セクター25",
-      "spacerAfter": true,
+      "spacerAfter": false,
       "theatre": 120,
       "uShape": 30,
-      "venue": "オアシス",
+      "venue": "オアシス宴会場",
       "venueKey": "air-oasis-banquet"
     },
     {
@@ -48,9 +48,9 @@
       "boardroom": null,
       "classroom": null,
       "cluster": null,
-      "floating": 50,
+      "floating": null,
       "location": "AIR by Ahuja Residences、グルグラム、セクター25",
-      "spacerAfter": true,
+      "spacerAfter": false,
       "theatre": 30,
       "uShape": null,
       "venue": "スカイ・パビリオン",
@@ -61,7 +61,7 @@
       "boardroom": 50,
       "classroom": 60,
       "cluster": 96,
-      "floating": 175,
+      "floating": 150,
       "location": "アフジャ・レジデンシー・メイフィールド・ガーデン、グルグラム、セクター51",
       "spacerAfter": false,
       "theatre": 150,
@@ -74,12 +74,12 @@
       "boardroom": null,
       "classroom": 24,
       "cluster": 48,
-      "floating": 120,
+      "floating": 100,
       "location": "ARスイーツKLJスクエア、グルグラム、セクター83",
       "spacerAfter": false,
       "theatre": 80,
       "uShape": null,
-      "venue": "ガーデニア・バンケットホール",
+      "venue": "オアシス宴会場",
       "venueKey": "klj-oasis-banquet"
     },
     {
@@ -97,14 +97,14 @@
     },
     {
       "area": 250,
-      "boardroom": 10,
+      "boardroom": 20,
       "classroom": null,
       "cluster": null,
-      "floating": 25,
+      "floating": null,
       "location": "アフジャ・レジデンス、デリー、スンダー・ナガル",
       "spacerAfter": false,
-      "theatre": 20,
-      "uShape": 10,
+      "theatre": null,
+      "uShape": null,
       "venue": "スンダー・ナガル・ミーティングホール",
       "venueKey": "sunder-nagar-meeting-room"
     },
@@ -146,6 +146,32 @@
       "uShape": 10,
       "venue": "ジュエルズ・ロワイヤル・ミーティングホール",
       "venueKey": "jewels-meeting-room"
+    },
+    {
+      "venueKey": "hays-oasis-banquet",
+      "venue": "オアシス宴会場",
+      "location": "HAYs AIR by Ahuja Residences, グルグラム",
+      "area": 2000,
+      "floating": 120,
+      "cluster": null,
+      "theatre": null,
+      "classroom": null,
+      "boardroom": null,
+      "uShape": null,
+      "spacerAfter": false
+    },
+    {
+      "venueKey": "sage-oasis-banquet",
+      "venue": "オアシス宴会場",
+      "location": "Ahuja Residency SAGE, ニューデリー",
+      "area": 600,
+      "floating": 70,
+      "cluster": null,
+      "theatre": null,
+      "classroom": null,
+      "boardroom": null,
+      "uShape": null,
+      "spacerAfter": false
     }
   ]
 }

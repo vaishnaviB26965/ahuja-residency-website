@@ -8,8 +8,8 @@ import type { AsagaoContent } from "@/content/asagao";
 import type { CafeBreezeContent } from "@/content/cafe-breeze";
 import type { FoodBeveragesContent } from "@/content/food-beverages";
 import { addDesignReviewToHref } from "@/design-review";
-import { Link } from "@/i18n/navigation";
 
+import { CafeLocations } from "../../_components/CafeLocations";
 import { ActionLink } from "../../../_components/Action";
 
 import "./restaurants-new.css";
@@ -59,12 +59,7 @@ export function RestaurantsPageNew({
   venues: readonly PublicVenue[];
 }) {
   const diningVenues = resolveDiningVenues(content, venues);
-  const cafeVenues = cafeContent.locationPanel.locations.flatMap(
-    ({ venueKey }) => {
-      const venue = diningVenues.find(({ venue }) => venue.key === venueKey);
-      return venue ? [venue] : [];
-    },
-  );
+  const cafeVenues = venues.filter((venue) => cafeContent.locationPanel.locations.some(({ venueKey }) => venue.key === venueKey));
   const asagaoVenue = diningVenues.find(
     ({ venue }) => venue.key === asagaoContent.hero.venueKey,
   );
@@ -153,25 +148,7 @@ export function RestaurantsPageNew({
               </h2>
               <p>{content.redesign.locationsDescription}</p>
             </header>
-            <div className="restaurants-new-location-grid">
-              {cafeVenues.map((venue, index) => {
-                const location = cafeContent.locationPanel.locations.find(
-                  ({ venueKey }) => venueKey === venue.venue.key,
-                );
-                return (
-                  <article key={venue.venue.key}>
-                    <p className="restaurants-new-location-number">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <h3>{venue.venue.property.name}</h3>
-                    {location ? <p>{location.address}</p> : null}
-                    <Link href={addDesignReviewToHref(venue.href, "new")}>
-                      {venue.label}
-                    </Link>
-                  </article>
-                );
-              })}
-            </div>
+            <CafeLocations content={cafeContent.locationPanel} venues={cafeVenues} design="new" />
           </section>
         </>
       ) : null}

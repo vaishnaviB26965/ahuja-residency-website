@@ -14,6 +14,7 @@ import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PageIntroNew } from "../../_components/PageIntroNew";
 import { CenteredIntroSection } from "../_components/CenteredIntroSection";
+import { CafeLocations } from "../_components/CafeLocations";
 import { DiningContact } from "../_components/DiningContact";
 import {
   FeatureSections,
@@ -198,17 +199,7 @@ export default async function CafeBreezePage({
       <div aria-hidden="true" className="hidden h-10 nav:block" />
       <CafeReservationNotice content={content.reservation} />
       <div aria-hidden="true" className="hidden h-10 nav:block" />
-      <CafeLocationsPanel
-        content={{
-          ...content.locationPanel,
-          locations: content.locationPanel.locations.flatMap((location) => {
-            const venue = venueIndex.get(location.venueKey);
-            return venue
-              ? [{ ...location, title: getVenueDisplayName(venue) }]
-              : [];
-          }),
-        }}
-      />
+      <CafeLocations content={content.locationPanel} venues={[...venueIndex.values()]} design={design} />
       <DiningContact
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
@@ -253,52 +244,6 @@ function CafeReservationNotice({
         >
           {content.label}
         </a>
-      </div>
-    </section>
-  );
-}
-
-function CafeLocationsPanel({
-  content,
-}: {
-  content: Omit<CafeBreezeContent["locationPanel"], "locations"> & {
-    locations: readonly {
-      address: string;
-      href: string;
-      title: string;
-      venueKey: string;
-    }[];
-  };
-}) {
-  return (
-    <section
-      aria-label={content.ariaLabel}
-      className="cafe-locations-panel h-[1238px] bg-panel-blue sm:h-[320px] nav:h-[426px]"
-    >
-      <div className="grid h-[278px] px-5 py-6 sm:h-[106px] sm:grid-cols-3 sm:gap-5 sm:px-10 sm:py-5 nav:px-[50px]">
-        {content.locations.map((location) => (
-          <div key={location.title}>
-            <p className="font-display text-brand text-base leading-tight">
-              {location.title}
-            </p>
-            <p className="mt-2 text-sm leading-5 text-black">
-              {location.address}
-            </p>
-          </div>
-        ))}
-      </div>
-      <div className="grid h-[960px] gap-5 px-5 pb-5 sm:h-[214px] sm:grid-cols-3 sm:px-10 nav:h-[320px] nav:px-[50px]">
-        {content.locations.map((location) => (
-          <a
-            className="font-display text-brand flex h-[300px] items-center justify-center bg-white/55 px-8 text-center text-xl transition-colors hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:h-[194px] nav:h-[300px]"
-            href={location.href}
-            key={location.href}
-            rel="noreferrer"
-            target="_blank"
-          >
-            {content.linkLabel.replace("{title}", location.title)}
-          </a>
-        ))}
       </div>
     </section>
   );

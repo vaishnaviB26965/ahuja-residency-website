@@ -53,7 +53,7 @@
         },
         {
           "label": "Capacity",
-          "value": "100 people"
+          "value": "100 floating"
         }
       ],
       "eyebrow": "AR Suites KLJ Square, Sector 83",
@@ -76,7 +76,7 @@
         },
         {
           "label": "Capacity",
-          "value": "500 seated"
+          "value": "800 floating"
         }
       ],
       "eyebrow": "AR Suites KLJ Square, Sector 83",
@@ -99,7 +99,7 @@
         },
         {
           "label": "Capacity",
-          "value": "150 people"
+          "value": "150 floating"
         }
       ],
       "eyebrow": "Ahuja Residency Mayfield Garden, Sector 51",
@@ -116,7 +116,7 @@
     "contactLabel": "Contact Us",
     "expertLabel": "Need help? Talk to an Expert",
     "imageAlt": "Ahuja Residences courtyard seating",
-    "phone": "+91 9311751847 / 9773796460",
+    "phone": "+91 9311751847 / 9217799245",
     "href": "tel:+919311751847"
   }
 }

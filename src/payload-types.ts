@@ -734,14 +734,19 @@ export interface Venue {
   venueType: 'restaurant' | 'banquet' | 'meeting' | 'event-space';
   property: number | Property;
   summary?: string | null;
-  images: {
-    /**
-     * Stable role used by a page, such as dining-card or location-card.
-     */
-    key: string;
-    image: number | Media;
-    id?: string | null;
-  }[];
+  /**
+   * Optional for text-only location listings. Pages that show a photo still require the matching image role.
+   */
+  images?:
+    | {
+        /**
+         * Stable role used by a page, such as dining-card or location-card.
+         */
+        key: string;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
   importSource?: {
     system?: string | null;
     recordId?: string | null;

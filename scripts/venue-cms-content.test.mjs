@@ -123,7 +123,6 @@ test("frontend pages retain presentation copy while reusable Venue fields come f
     primaryReferences.map(({ venueKey }) => venueKey),
     [
       "air-cafe-breeze",
-      "klj-warm-welcome-cafe",
       "klj-asagao",
       "klj-cafe-breeze",
       "mayfield-cafe-breeze",
@@ -160,13 +159,13 @@ test("frontend pages retain presentation copy while reusable Venue fields come f
   assert.deepEqual(asagao.hero, {
     venueKey: "klj-asagao",
     imageKey: "hero",
-    title: "Asagao – The Japanese Kitchen & Bar",
+    title: "Asagao – The Japanese Kitchen",
   });
   assert.deepEqual(
     Object.values(asagao.features).map(({ imageKey }) => imageKey),
     ["hero", "menu", "atmosphere"],
   );
-  assert.equal(capacity.rows.length, 10);
+  assert.equal(capacity.rows.length, 12);
   assert.ok(capacity.rows.every(({ venueKey }) => typeof venueKey === "string"));
 });
 
@@ -181,7 +180,7 @@ test("city event pages reference reusable Venues without replacing bespoke cards
   const venueCards = cards.filter(({ venueKey }) => typeof venueKey === "string");
   const bespokeCards = cards.filter(({ venueKey }) => venueKey === undefined);
 
-  assert.equal(venueCards.length, 14);
+  assert.equal(venueCards.length, 13);
   assert.ok(
     venueCards.every(
       (card) =>
@@ -253,4 +252,29 @@ test("protects a persisted Venue key", () => {
       }),
     /approved content migration/,
   );
+});
+
+test("text-only venues remain visible in a location directory without fabricating a photo", () => {
+  const result = mapCmsVenue(venue({ images: undefined }));
+  assert.equal(result.property.slug, "parent-property");
+  assert.deepEqual(result.images, {});
+  assert.throws(() => getVenueImage(result, "dining-card"), /missing Venue image/);
+});
+
+test("reviewed dining locations have real property routes and preserve supplied capacities", () => {
+  const plan = readJson("scripts/data/venue-feedback.json");
+  const cafe = readJson("src/content/cafe-breeze/en.json");
+  const routes = readFileSync(new URL("../src/i18n/public-routes.txt", import.meta.url), "utf8");
+  const keys = cafe.locationPanel.locations.map(({ venueKey }) => venueKey);
+  assert.equal(new Set(keys).size, 7);
+  for (const key of keys) {
+    const venue = plan.find((item) => item.key === key);
+    assert.ok(venue?.summary.en && venue.summary.ja);
+    assert.ok(routes.includes(`/hotels/${venue.property}/`));
+  }
+  const capacity = readJson("src/content/venue-capacity/en.json");
+  for (const [key, floating] of [["air-oasis-banquet",120],["mayfield-oasis-banquet",150],["klj-oasis-banquet",100],["klj-lawns",800],["hays-oasis-banquet",120],["sage-oasis-banquet",70]]) {
+    assert.equal(capacity.rows.find((row) => row.venueKey === key).floating, floating);
+  }
+  assert.equal(capacity.rows.find((row) => row.venueKey === "air-sky-pavilion").floating, null);
 });
