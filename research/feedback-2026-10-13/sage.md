@@ -30,3 +30,5 @@ review of existing Japanese editorial copy.
 Reference access was requested for the linked folder and restricted screenshots.
 Items that require those assets remain open in the Sheet; do not substitute
 unrelated photos or invent unsupported facts.
+
+Final verification also corrected the new-design hotel listing teaser, so the removed park-facing claim is not retained outside the detail page.
