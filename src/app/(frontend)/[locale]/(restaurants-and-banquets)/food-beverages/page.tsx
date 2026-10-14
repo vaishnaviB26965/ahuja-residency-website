@@ -13,6 +13,7 @@ import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { CenteredIntroSection } from "../_components/CenteredIntroSection";
+import { CafeLocations } from "../_components/CafeLocations";
 import { DiningContact } from "../_components/DiningContact";
 import {
   FeatureSections,
@@ -129,9 +130,10 @@ export default async function FoodBeveragesPage({
 }: FoodBeveragesPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
   const content = getFoodBeveragesContent(locale);
+  const cafeContent = getCafeBreezeContent(locale);
   const venues = await queryVenues(
     locale,
-    content.restaurants.map(({ venueKey }) => venueKey),
+    [...content.restaurants.map(({ venueKey }) => venueKey), ...cafeContent.locationPanel.locations.map(({ venueKey }) => venueKey)],
   );
   const review = resolveDesignReview(query.design);
 
@@ -139,7 +141,7 @@ export default async function FoodBeveragesPage({
     return (
       <RestaurantsPageNew
         asagaoContent={getAsagaoContent(locale)}
-        cafeContent={getCafeBreezeContent(locale)}
+        cafeContent={cafeContent}
         content={content}
         contactEmail={getContactContent(locale).hero.email}
         venues={venues}
@@ -182,6 +184,7 @@ export default async function FoodBeveragesPage({
         ))}
       </CenteredIntroSection>
       <FeatureSections idPrefix="restaurant" items={restaurants} />
+      <CafeLocations content={cafeContent.locationPanel} venues={venues} />
       <DiningContact
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}

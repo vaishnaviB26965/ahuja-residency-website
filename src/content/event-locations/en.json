@@ -7,8 +7,8 @@
     "contactLabel": "Contact Us",
     "expertLabel": "Need help? Talk to an Expert",
     "imageAlt": "Ahuja Residences courtyard seating",
-    "phone": "+91 8899770770",
-    "href": "tel:+918899770770"
+    "phone": "+91 9311751847 / 9217799245",
+    "href": "tel:+919311751847"
   },
   "locations": {
     "gurugram": {
@@ -24,44 +24,40 @@
       "groups": [
         {
           "href": "/hotels/air-by-ahuja-residences/",
-      "featuredCard": {
-        "venueKey": "air-oasis-banquet",
-        "imageKey": "location-card"
+          "featuredCard": {
+            "venueKey": "air-oasis-banquet",
+            "imageKey": "location-card"
           },
           "supportingCards": [
-        {
-          "venueKey": "air-aura-meeting-room",
-          "imageKey": "location-card"
+            {
+              "venueKey": "air-aura-meeting-room",
+              "imageKey": "location-card"
             },
             {
-          "venueKey": "air-cafe-breeze",
-          "imageKey": "location-card"
+              "venueKey": "air-cafe-breeze",
+              "imageKey": "location-card"
             },
             {
-          "venueKey": "air-sky-pavilion",
-          "imageKey": "location-card"
+              "venueKey": "air-sky-pavilion",
+              "imageKey": "location-card"
             }
           ],
           "title": "AIR By Ahuja Residences, Sec- 25, Gurugram"
         },
         {
           "href": "/hotels/ar-suites-klj-square/",
-      "featuredCard": {
-        "venueKey": "klj-oasis-banquet",
-        "imageKey": "location-card"
+          "featuredCard": {
+            "venueKey": "klj-oasis-banquet",
+            "imageKey": "location-card"
           },
           "supportingCards": [
             {
-          "venueKey": "klj-lawns",
-          "imageKey": "location-card"
+              "venueKey": "klj-lawns",
+              "imageKey": "location-card"
             },
             {
-          "venueKey": "klj-asagao",
-          "imageKey": "location-card"
-            },
-            {
-          "venueKey": "klj-warm-welcome-cafe",
-          "imageKey": "location-card"
+              "venueKey": "klj-asagao",
+              "imageKey": "location-card"
             }
           ],
           "title": "AR Suites, KLJ Square, Gurugram"
@@ -74,21 +70,21 @@
           },
           "supportingCards": [
             {
-          "venueKey": "mayfield-cafe-breeze",
-          "imageKey": "location-card"
+              "venueKey": "mayfield-cafe-breeze",
+              "imageKey": "location-card"
             },
             {
-          "venueKey": "mayfield-oasis-banquet",
-          "imageKey": "location-card"
+              "venueKey": "mayfield-oasis-banquet",
+              "imageKey": "location-card"
             }
           ],
           "title": "Ahuja Residency Mayfield Garden, Gurugram"
         },
         {
           "href": "/hotels/ahuja-residency-parklane/",
-      "featuredCard": {
-        "venueKey": "parklane-meeting-hall",
-        "imageKey": "location-card"
+          "featuredCard": {
+            "venueKey": "parklane-meeting-hall",
+            "imageKey": "location-card"
           },
           "supportingCards": [
             {
@@ -110,8 +106,8 @@
           },
           "supportingCards": [
             {
-          "venueKey": "cyber-city-2-conference-hall",
-          "imageKey": "location-card"
+              "venueKey": "cyber-city-2-conference-hall",
+              "imageKey": "location-card"
             },
             {
               "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/478c4e18.jpg",
@@ -140,8 +136,8 @@
           },
           "supportingCards": [
             {
-          "venueKey": "sunder-nagar-meeting-room",
-          "imageKey": "location-card"
+              "venueKey": "sunder-nagar-meeting-room",
+              "imageKey": "location-card"
             },
             {
               "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/220315986.jpg",
@@ -164,9 +160,9 @@
       "groups": [
         {
           "href": "/hotels/ar-suites-jewels-royale/",
-      "featuredCard": {
-        "venueKey": "jewels-meeting-room",
-        "imageKey": "location-card"
+          "featuredCard": {
+            "venueKey": "jewels-meeting-room",
+            "imageKey": "location-card"
           },
           "supportingCards": [
             {

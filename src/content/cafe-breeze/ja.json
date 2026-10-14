@@ -10,7 +10,7 @@
   "introduction": {
     "eyebrow": "あらゆるお好みに",
     "title": "カフェ・ブリーズ",
-    "description": "朝食からディナーまで、ヴィーガンやグルテンフリーにも対応した本格的で多彩な料理を、心を込めたおもてなしとともにお楽しみください。"
+    "description": "グルグラムとプネーの七ホテルで、インド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。"
   },
   "features": [
     {
@@ -22,7 +22,7 @@
       "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/2M9A5747-copy-1-1536x987.webp",
       "link": {
         "href": "tel:+919311751847",
-        "label": "お電話で席を予約"
+        "label": "お食事のお問い合わせ"
       },
       "title": "心までほっとするカフェ"
     },
@@ -30,63 +30,64 @@
       "venueKey": "air-cafe-breeze",
       "imageKey": "detail-card",
       "description": [
-        "AIR by Ahuja Residencesの落ち着いた雰囲気に包まれたカフェ・ブリーズでは、朝食、ランチ、ディナーにインド料理、中華料理、コンチネンタル料理の人気メニューをお楽しみいただけます。",
-        "テーマディナーや週末限定のシェフ特製メニューが、いつもの食卓に新しい楽しみを添えます。"
+        "インド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。",
+        "席数は36席です。"
       ],
       "details": [
         {
           "label": "営業時間",
-          "value": "午前7:30～午後10:30"
+          "value": "午前7:00 – 午後10:30"
         }
       ],
       "eyebrow": "グルグラム、サルホル、セクター25",
       "link": {
-        "href": "tel:+919311751847",
-        "label": "お電話で席を予約"
+        "href": "/hotels/air-by-ahuja-residences/",
+        "label": "ホテルの詳細"
       }
     },
     {
       "venueKey": "mayfield-cafe-breeze",
       "imageKey": "detail-card",
       "description": [
-        "くつろげる定番料理と、インド料理、中華料理、コンチネンタル料理の多彩な味わいを組み合わせた居心地のよいレストランです。ヴィーガンやグルテンフリーの選択肢もご用意しています。",
-        "週替わりのテーマディナーやシェフ特製メニューで、さまざまなシーンに気軽にご利用いただけます。"
+        "インド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。",
+        "席数は36席です。"
       ],
       "details": [
         {
           "label": "営業時間",
-          "value": "午前7:30～午後10:30"
+          "value": "午前7:00 – 午後10:30"
         }
       ],
       "eyebrow": "グルグラム、セクター51",
       "link": {
-        "href": "tel:+919311751847",
-        "label": "お電話で席を予約"
+        "href": "/hotels/ahuja-residency-mayfield-garden/",
+        "label": "ホテルの詳細"
       }
     },
     {
       "venueKey": "klj-cafe-breeze",
       "imageKey": "detail-card",
       "description": [
-        "ARスイーツKLJスクエアのカフェ・ブリーズでは、新鮮な食材と調和の取れた味わいを大切にしています。しっかりしたお食事から軽食まで、ヴィーガンやグルテンフリーを含む多彩なメニューを一日を通してお楽しみいただけます。"
+        "インド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。",
+        "席数は54席です。"
       ],
       "details": [
         {
           "label": "営業時間",
-          "value": "午前7:30～午後10:30"
+          "value": "午前7:00 – 午後10:30"
         }
       ],
-      "eyebrow": "グルグラム、NH-8、セクター83",
+      "eyebrow": "AR Suites KLJ Square 2階、セクター83、グルグラム",
       "link": {
-        "href": "tel:+919311751847",
-        "label": "お電話で席を予約"
+        "href": "/hotels/ar-suites-klj-square/",
+        "label": "ホテルの詳細"
       }
     }
   ],
   "locationsIntroduction": {
-    "eyebrow": "グルグラムの三店舗",
+    "eyebrow": "七つのホテルで展開",
     "title": "店舗のご案内",
-    "description": "セクター25、セクター51、セクター83の各店舗で、カフェ・ブリーズならではのくつろぎをお届けします。"
+    "description": "AIR、HAYs AIR、KLJスクエア、ソーナロード、メイフィールドガーデン、フォンタナベイ、ジュエルズロワイヤルにCafé Breezeがございます。全店舗の営業時間は午前7:00から午後10:30までです。"
   },
   "menu": {
     "alt": "オールデイダイニングのために用意されたカフェ・ブリーズの料理",
@@ -94,8 +95,7 @@
       "インド料理のメインディッシュと屋台風の前菜",
       "中華丼と炒め料理",
       "コンチネンタル料理のグリルとオーブン料理",
-      "フレッシュジュース、こだわりのドリンク、デザート",
-      "ヴィーガン＆グルテンフリーにも対応"
+      "フレッシュジュース、こだわりのドリンク、デザート"
     ],
     "image": "https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-2.6-1-1024x682.webp",
     "title": "旅する味わい。いつまでも続く心地よさ。"
@@ -105,28 +105,49 @@
     "title": "次のカフェ・ブリーズでのお食事を計画",
     "copy": "オンライン予約は現在、このサイトの予約導線に接続準備中です。それまでは、レストランチームがお電話で直接ご予約を承ります。",
     "href": "tel:+919311751847",
-    "label": "お電話で席を予約"
+    "label": "お食事のお問い合わせ"
   },
   "locationPanel": {
     "ariaLabel": "カフェ・ブリーズの店舗一覧",
     "linkLabel": "Googleマップで{title}を表示",
     "locations": [
       {
-        "address": "ハリヤナ州グルグラム、サルホル、セクター25",
-        "href": "https://maps.google.com/?q=Cafe+Breeze+Air+by+Ahuja+Residences",
-        "venueKey": "air-cafe-breeze"
+        "venueKey": "air-cafe-breeze",
+        "address": "AIR by Ahuja Residences、セクター25、サルホル、グルグラム",
+        "href": "https://www.google.com/maps/search/?api=1&query=Cafe%20Breeze%20AIR%20by%20Ahuja%20Residences%2C%20Sector%2025%2C%20Sarhol%2C%20Gurugram"
       },
       {
-        "address": "ハリヤナ州グルグラム、セクター51",
-        "href": "https://maps.google.com/?q=Cafe+Breeze+Ahuja+Residences+Mayfield+Garden",
-        "venueKey": "mayfield-cafe-breeze"
+        "venueKey": "hays-cafe-breeze",
+        "address": "HAYs AIR by Ahuja Residences、グルグラム",
+        "href": "https://www.google.com/maps/search/?api=1&query=Cafe%20Breeze%20HAYs%20AIR%20by%20Ahuja%20Residences%2C%20Gurugram"
       },
       {
-        "address": "ハリヤナ州グルグラム、NH-8、セクター83",
-        "href": "https://maps.google.com/?q=Cafe+Breeze+AR+Suites+KLJ+Square+Gurugram",
-        "venueKey": "klj-cafe-breeze"
+        "venueKey": "klj-cafe-breeze",
+        "address": "AR Suites KLJ Square 2階、セクター83、グルグラム",
+        "href": "https://www.google.com/maps/search/?api=1&query=Cafe%20Breeze%202nd%20floor%2C%20AR%20Suites%20KLJ%20Square%2C%20Sector%2083%2C%20Gurugram"
+      },
+      {
+        "venueKey": "sohna-cafe-breeze",
+        "address": "AR Suites Sohna Road、JMD サバービオ 2、グルグラム",
+        "href": "https://www.google.com/maps/search/?api=1&query=Cafe%20Breeze%20AR%20Suites%20Sohna%20Road%2C%20JMD%20Suburbio%202%2C%20Gurugram"
+      },
+      {
+        "venueKey": "mayfield-cafe-breeze",
+        "address": "Ahuja Residency Mayfield Garden、セクター51、グルグラム",
+        "href": "https://www.google.com/maps/search/?api=1&query=Cafe%20Breeze%20Ahuja%20Residency%20Mayfield%20Garden%2C%20Sector%2051%2C%20Gurugram"
+      },
+      {
+        "venueKey": "fontana-cafe-breeze",
+        "address": "ARスイート フォンタナベイ、カリヤニナガル、プネー",
+        "href": "https://www.google.com/maps/search/?api=1&query=Cafe%20Breeze%20AR%20Suites%20Fontana%20Bay%2C%20Kalyani%20Nagar%2C%20Pune"
+      },
+      {
+        "venueKey": "jewels-atrium-restaurant",
+        "address": "AR Suites Jewels Royale、ムンドワ、プネー",
+        "href": "https://www.google.com/maps/search/?api=1&query=Cafe%20Breeze%20AR%20Suites%20Jewels%20Royale%2C%20Mundhwa%2C%20Pune"
       }
-    ]
+    ],
+    "propertyLinkLabel": "ホテルの詳細"
   },
   "contact": {
     "overline": "お問い合わせ",
@@ -135,7 +156,7 @@
     "contactLabel": "お問い合わせ",
     "expertLabel": "ご相談はお電話で",
     "imageAlt": "アフジャ・レジデンスの中庭に設けられた客席",
-    "phone": "+91 9311751847 / 9773796460",
+    "phone": "+91 9311751847 / 9217799245",
     "href": "tel:+919311751847"
   }
 }

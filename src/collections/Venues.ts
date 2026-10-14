@@ -136,8 +136,10 @@ export const Venues: CollectionConfig = {
                   required: true,
                 },
               ],
-              minRows: 1,
-              required: true,
+              admin: {
+                description:
+                  "Optional for text-only location listings. Pages that show a photo still require the matching image role.",
+              },
             },
           ],
         },

@@ -22,13 +22,13 @@ export type VenueReference = {
 export function mapCmsVenue(document: Venue): PublicVenue {
   const property = requireProperty(document.property, document.key);
   const images = Object.fromEntries(
-    document.images.map(({ image, key }) => [
+    (document.images ?? []).map(({ image, key }) => [
       key,
       mapCmsMedia(image, `${document.key}:${key}`),
     ]),
   );
 
-  if (Object.keys(images).length !== document.images.length) {
+  if (Object.keys(images).length !== (document.images ?? []).length) {
     throw new Error(`${document.key}: Venue image keys must be unique`);
   }
 
