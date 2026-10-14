@@ -60,3 +60,6 @@ Browser checks confirmed Marcellus/Jost and #063A72, hotel category order, the
 three CMS announcements, corrected contact email/phones, and removal of the
 empty grey grid backgrounds at desktop/mobile sizes. The Careers redirect reached
 the supplied PeopleStrong Candidate Portal. Shared publication remains pending.
+
+[Final cross-tab verification and PR map](verification.md) records the combined
+checks and spreadsheet preservation evidence.
