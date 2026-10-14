@@ -1,0 +1,69 @@
+{
+  "property": "ahuja-residency-mayfield-garden",
+  "source": {
+    "tab": "Ahuja Residency MAYFIELD GARDEN",
+    "rows": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "removeAmenities": [
+    "Fitness centre"
+  ],
+  "textEdits": [
+    {
+      "from": "The hotel also provides 24/7 room service, ensuring that delicious meals are available whenever you need them.",
+      "to": "In-room dining is available from 7:00 AM to 10:30 PM."
+    }
+  ],
+  "sections": [
+    {
+      "key": "mayfield-dining",
+      "heading": {
+        "en": "Dining and events",
+        "ja": "お食事・施設のご案内"
+      },
+      "paragraphs": [
+        {
+          "en": "Café Breeze: Multi-cuisine restaurant serving Indian, Chinese, Continental & Asian delights. Open 7:00 AM to 10:30 PM, 36 covers. In-room dining is available 7:00 AM to 10:30 PM. Oasis Banquet Hall offers 2,500 sq ft for up to 150 guests (floating). Banquet enquiries: +91 93117 51847.",
+          "ja": "Café Breezeではインド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。営業時間は午前7時から午後10時30分まで、席数は36席です。ルームダイニングの営業時間も午前7時から午後10時30分までです。Oasis宴会場は2,500平方フィート、立食150名まで対応しています。宴会のお問い合わせ：+91 93117 51847。"
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "items": [
+      {
+        "key": "ahuja-residency-mayfield-garden-review-dining",
+        "question": {
+          "en": "What are the restaurant timings?",
+          "ja": "レストランの営業時間は？"
+        },
+        "answer": {
+          "en": "Café Breeze: Multi-cuisine restaurant serving Indian, Chinese, Continental & Asian delights. Open 7:00 AM to 10:30 PM, 36 covers. In-room dining is available 7:00 AM to 10:30 PM.",
+          "ja": "Café Breezeではインド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。営業時間は午前7時から午後10時30分まで、席数は36席です。ルームダイニングの営業時間も午前7時から午後10時30分までです。"
+        }
+      },
+      {
+        "key": "ahuja-residency-mayfield-garden-review-events",
+        "question": {
+          "en": "How can I book Oasis Banquet Hall?",
+          "ja": "Oasis宴会場の予約方法を教えてください。"
+        },
+        "answer": {
+          "en": "Oasis Banquet Hall offers 2,500 sq ft for up to 150 guests (floating). Call +91 93117 51847 for banquet enquiries.",
+          "ja": "Oasis宴会場は2,500平方フィート、立食150名まで対応しています。宴会のご予約・お問い合わせは+91 93117 51847までお電話ください。"
+        }
+      }
+    ]
+  }
+}
