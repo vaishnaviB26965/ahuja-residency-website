@@ -63,3 +63,9 @@ test("checked-in feedback targets retained property URLs and includes complete l
     for (const edit of plan.textEdits ?? []) assert.ok(edit.from && (edit.from === edit.to || !edit.to.includes(edit.from)), file);
   }
 });
+
+test("reviewed copy corrections also reach hotel listing summaries", () => {
+  const property = { slug: "example", summary: "Existing property", redesignSummary: "Incorrect park-facing claim" };
+  const plan = { property: "example", source: { tab: "SAGE", rows: [2] }, textEdits: [{ from: "Incorrect park-facing claim", to: "South Delhi apartments" }] };
+  assert.deepEqual(propertyCopyChanges(property, plan, "en"), { redesignSummary: "South Delhi apartments" });
+});
