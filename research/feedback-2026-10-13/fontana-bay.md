@@ -11,7 +11,7 @@ This PR depends on the AIR feedback foundation (PR #11). The reviewed editorial 
 | 4 | Prepared in CMS plan: LED TVs replaces LCD TVs. |
 | 5 | Prepared in CMS plan: remove round-the-clock dining claim; hours 7:00 AM–10:30 PM. |
 | 6 | Prepared in CMS plan: remove Fitness centre amenity. |
-| 7 | Verified existing local amenity is already “Kitchen” with a capital K; no redundant global rename. |
+| 7 | Prepared in merged PR #10 amenity copy edits: Kitchen capitalization. Verified locally; shared CMS publication pending. |
 | 8 | Prepared in CMS plan: Café Breeze 36 covers and restaurant/IRD hours 7:00 AM–10:30 PM. |
 
 ## Publication and verification
@@ -29,3 +29,5 @@ review of existing Japanese editorial copy.
 Reference access was requested for the linked folder and restricted screenshots.
 Items that require those assets remain open in the Sheet; do not substitute
 unrelated photos or invent unsupported facts.
+
+The capitalization change is already recorded in `scripts/data/amenity-copy-edits.json` from merged PR #10. Include that reviewed CMS edit at publication; its local rehearsal is not evidence of shared publication.
