@@ -1,0 +1,56 @@
+{
+  "property": "ar-suites-jewels-royale",
+  "source": {
+    "tab": "AR Suites, Jewels Royale",
+    "rows": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "removeAmenities": [
+    "Lush patio garden"
+  ],
+  "removeTestimonials": [
+    "Rupali Palekar"
+  ],
+  "sections": [
+    {
+      "key": "jewels-dining",
+      "heading": {
+        "en": "Dining and meetings",
+        "ja": "お食事・施設のご案内"
+      },
+      "paragraphs": [
+        {
+          "en": "Café Breeze: Multi-cuisine restaurant serving Indian, Chinese, Continental & Asian delights. Open 7:00 AM to 10:30 PM, 46 covers. In-room dining is available round the clock. The meeting room offers 375 sq ft for up to 50 guests (floating). Banquet enquiries: +91 93117 51847.",
+          "ja": "Café Breezeではインド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。営業時間は午前7時から午後10時30分まで、席数は46席です。ルームダイニングは24時間ご利用いただけます。会議室は375平方フィート、立食50名まで対応しています。宴会のお問い合わせ：+91 93117 51847。"
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "items": [
+      {
+        "key": "ar-suites-jewels-royale-faq-4",
+        "question": {
+          "en": "What room types are available at AR Suites Jewels Royale?",
+          "ja": "客室の種類を教えてください。"
+        },
+        "answer": {
+          "en": "Choose Single Room Studios, Premium Studios with or without a balcony, 1 BHK Suites with a balcony, or Premium Suites on higher floors.",
+          "ja": "シングルルームスタジオ、バルコニー付き・なしのプレミアムスタジオ、バルコニー付き1ベッドルームスイート、高層階のプレミアムスイートをご用意しています。"
+        }
+      }
+    ]
+  },
+  "textEdits": [
+    {
+      "from": "Stay in our Studios and Suite Rooms from AR Suites JEWELS ROYALE that boast a king-sized bed, a spacious living area, a work desk, a kitchenette, and a balcony offering stunning city views.",
+      "to": "AR Suites JEWELS ROYALE offers Single Room Studios, Premium Studios with or without a balcony, 1 BHK Suites with a balcony, and Premium Suites on higher floors."
+    }
+  ]
+}
