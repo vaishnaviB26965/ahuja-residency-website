@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PageIntroNew } from "../../_components/PageIntroNew";
 import { PageHero } from "../../_components/PageHero";
+import { ArticleSections } from "../_components/ArticleSections";
 import { PostListingCardNew } from "../_components/PostListingCardNew";
 import { getNewsPosts } from "./data";
 
@@ -45,6 +46,7 @@ export default async function NewsPage({
           description={content.metadata.description}
           title={content.title}
         />
+        <ArticleSections activeSection="news" locale={locale} />
         <section
           aria-label={t("listingLabel")}
           className="px-[clamp(1.25rem,4vw,3.5rem)] pt-[clamp(1.375rem,2.4vw,2rem)] pb-[clamp(3rem,5.4vw,5rem)]"

@@ -6,7 +6,6 @@ import type {
 import type {
   Amenity,
   City,
-  Faq,
   Property,
   Testimonial,
 } from "../payload-types.ts";
@@ -35,13 +34,6 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
       actionMode: document.booking.mode,
       city: city.name,
       detailBlocks: (document.detailBlocks ?? []).map(mapDetailBlock),
-      faqs: (document.faqs ?? []).map((faq, index) => {
-        const populated = requireCmsRelationship(faq, `FAQ ${index + 1}`);
-        return {
-          answer: populated.answer,
-          question: populated.question,
-        };
-      }),
       featureGroups: (document.featureGroups ?? []).map((group, groupIndex) => ({
         items: group.amenities.map((amenity, amenityIndex) => {
           const populated = requireCmsRelationship(
@@ -168,7 +160,7 @@ function mapDetailBlock(
 }
 
 export function requireCmsRelationship<
-  T extends Amenity | City | Faq | Testimonial,
+  T extends Amenity | City | Testimonial,
 >(
   value: number | T,
   label: string,

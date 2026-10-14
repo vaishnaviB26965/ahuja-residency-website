@@ -48,7 +48,14 @@ const redesignNavigation: readonly RedesignNavigationItem[] = [
     href: "/food-beverages/",
     labelKey: "diningEvents",
   },
-  { href: "/blogs/", labelKey: "blogNew" },
+  {
+    children: [
+      { href: "/blogs/", labelKey: "blogs", descriptionKey: "blogsDescription" },
+      { href: "/blogs/news/", labelKey: "news", descriptionKey: "newsDescription" },
+    ],
+    href: "/blogs/",
+    labelKey: "articles",
+  },
 ];
 
 function reviewHref(href: string) {

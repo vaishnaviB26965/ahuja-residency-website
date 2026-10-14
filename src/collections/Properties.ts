@@ -619,6 +619,8 @@ export const Properties: CollectionConfig = {
             },
             {
               name: "faqs",
+              label: "Property FAQs (retired)",
+              admin: { description: "Retained for content history; no longer displayed on property pages." },
               type: "relationship",
               hasMany: true,
               relationTo: "faqs",

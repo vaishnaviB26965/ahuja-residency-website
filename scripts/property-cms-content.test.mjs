@@ -200,6 +200,11 @@ test("maps a populated Payload Property into the public page contract", () => {
   assert.equal(result.property.testimonials[0].rating, null);
 });
 
+test("retired property FAQs are not exposed or required to render a property", () => {
+  const result = mapCmsPropertyPageData(property({ faqs: [12345] }));
+  assert.equal("faqs" in result.property, false);
+});
+
 test("preserves an amenity that intentionally has no icon", () => {
   const source = property();
   source.featureGroups[0].amenities[0].icon = null;
@@ -1122,7 +1127,6 @@ test("maps Mayfield's complete media, amenity, room, related-card, and BookMySta
     result.property.surroundings.map(({ items }) => items.length),
     [8, 4, 2],
   );
-  assert.equal(result.property.faqs.length, 0);
   assert.equal(result.property.testimonials.length, 4);
   assert.deepEqual(result.property.relatedProperties, [
     { propertyType: "hotel", slug: "ar-suites-sohna-road" },
@@ -1248,7 +1252,6 @@ test("maps Cyber City 1's complete media, content, related-card, and BookMyStay 
     result.property.surroundings.map(({ items }) => items.length),
     [5, 5, 4, 2],
   );
-  assert.equal(result.property.faqs.length, 3);
   assert.equal(result.property.testimonials.length, 4);
   assert.deepEqual(result.property.relatedProperties, [
     { propertyType: "hotel", slug: "ar-suites-sohna-road" },
@@ -1341,7 +1344,6 @@ test("maps AR Suites Sohna Road's complete media, related-card, and BookMyStay c
   );
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.surroundings, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, [
     { propertyType: "hotel", slug: "hays-air-by-ahuja-residences" },
@@ -1454,7 +1456,6 @@ test("maps Mahindra Luminare's complete media, content, and enquiry contracts fr
   );
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(listing.image, result.property.seo.image);
@@ -1557,7 +1558,6 @@ test("maps The Room's visible media, content, and enquiry contracts from Payload
   );
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -1684,7 +1684,6 @@ test("maps La Lagune's visible media, content, and enquiry contracts from Payloa
   );
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -1808,7 +1807,6 @@ test("maps Castle Rock's visible media, content, and enquiry contracts from Payl
   );
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -1946,7 +1944,6 @@ test("maps Metrozone's live media, related-card, content, and enquiry contracts 
   );
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, [
     { propertyType: "hotel", slug: "ar-suites-sohna-road" },
@@ -2057,7 +2054,6 @@ test("maps Suncity Platinum Towers' visible media, content, and enquiry contract
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -2174,7 +2170,6 @@ test("maps Defence Colony's shared hero media and visible enquiry content from P
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -2289,7 +2284,6 @@ test("maps Vasant Vihar's shared hero media and visible enquiry content from Pay
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -2407,7 +2401,6 @@ test("maps 78@Gokuldham's six-image hero and visible enquiry content from Payloa
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -2536,7 +2529,6 @@ test("maps ONE49's three-image hero and visible enquiry content from Payload", (
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -2667,7 +2659,6 @@ test("maps Shanti Niketan's shared hero, content, and enquiry contracts from Pay
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -2805,7 +2796,6 @@ test("maps Anand Niketan's shared hero and corrected neighbourhood content from 
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -2957,7 +2947,6 @@ test("maps Emaar Digi Home's 18-image hero and corrected visible content from Pa
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -3076,7 +3065,6 @@ test("maps The Crest's five-image hero and visible enquiry content from Payload"
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -3193,7 +3181,6 @@ test("maps Hines Elevate's visible media, content, and enquiry contracts from Pa
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -3297,7 +3284,6 @@ test("maps Ireo Grand Arch's visible media, content, and enquiry contracts from 
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -3411,7 +3397,6 @@ test("maps DLF Primus's corrected visible content and enquiry contract from Payl
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -3538,7 +3523,6 @@ test("maps Kalhaar's six-image focal, map, and visible enquiry contracts from Pa
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -3668,7 +3652,6 @@ test("maps The Vilas's corrected identity, live hero, and enquiry content from P
   assert.deepEqual(result.property.galleryImages, []);
   assert.deepEqual(result.property.roomTypes, []);
   assert.deepEqual(result.property.floorPlans, []);
-  assert.deepEqual(result.property.faqs, []);
   assert.deepEqual(result.property.testimonials, []);
   assert.deepEqual(result.property.relatedProperties, []);
   assert.equal(result.property.googleReviewsUrl, "");
@@ -3763,7 +3746,6 @@ for (const [contractIndex, contract] of finalSnapshotProperties.entries()) {
     assert.deepEqual(result.property.featureGroups.map(({ items }) => items.length), contract.groupCounts);
     assert.equal(result.property.detailBlocks.length, contract.detailCount);
     assert.equal(result.property.floorPlans.length, contract.floorPlanCount);
-    assert.equal(result.property.faqs.length, faqCount);
     assert.equal(result.property.testimonials.length, testimonialCount);
     assert.deepEqual(
       result.property.surroundings.map(({ items }) => items.length),

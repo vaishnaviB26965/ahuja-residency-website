@@ -637,23 +637,6 @@
   line-height: 1.2;
 }
 
-.property-new-content #property-faqs summary {
-  font-family: var(--font-site-display);
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-  line-height: 1.35;
-  font-weight: 400;
-}
-
-.property-new-content #property-faqs summary span {
-  font-family: var(--font-site-sans);
-  font-size: 0.9375rem;
-}
-
-.property-new-content #property-faqs details > p {
-  font-size: 0.90625rem;
-  line-height: 1.75;
-}
-
 .property-new-action aside form.mt-6 label {
   font-size: 0.6875rem;
   line-height: 1.4;
