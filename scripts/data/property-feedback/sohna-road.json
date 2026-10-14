@@ -76,8 +76,8 @@
       },
       "paragraphs": [
         {
-          "en": "Aria Mall and Ellan Mall are within a five-minute walk, as described in the property information.",
-          "ja": "施設のご案内にあるとおり、Aria MallとEllan Mallは徒歩約5分の場所にございます。"
+          "en": "Aria Mall and Ellan Mall are approximately a five-minute walk away.",
+          "ja": "Aria MallとEllan Mallは徒歩約5分です。"
         }
       ]
     },
@@ -136,5 +136,6 @@
   },
   "set": {
     "googleReviewsUrl": "https://www.google.com/maps/place/AR+Suites+Sohna+Road/@28.382189,77.05483,17z/data=!4m11!3m10!1s0x390d22ff137624c9:0xf5d7034aedfa4ca0!5m2!4m1!1i2!8m2!3d28.382189!4d77.05483!9m1!1b1!16s%2Fg%2F11zkdcr0kz"
-  }
+  },
+  "textEdits": []
 }
