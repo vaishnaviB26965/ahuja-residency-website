@@ -9,6 +9,12 @@
       "href": "/#find-a-stay"
     },
     {
+      "title": "サービスアパートメント",
+      "description": "短期・長期滞在向けの家具付きアパートメント。",
+      "label": "アパートメントを見る",
+      "href": "/service-apartments/"
+    },
+    {
       "title": "現在ご滞在中のお客様",
       "description": "ご滞在先のフロントデスクにお電話ください。",
       "label": "連絡先一覧を見る",
@@ -22,7 +28,7 @@
     },
     {
       "title": "会議・イベント",
-      "description": "グルグラムとデリーの宴会場・会議室。",
+      "description": "グルグラム、ニューデリー、プネーの宴会場と会議室をご案内します。",
       "label": "イベントを見る",
       "href": "/restaurants-banquet/"
     },

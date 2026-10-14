@@ -9,6 +9,12 @@
       "href": "/#find-a-stay"
     },
     {
+      "title": "Serviced apartments",
+      "description": "Furnished apartments for short and extended stays.",
+      "label": "Explore apartments",
+      "href": "/service-apartments/"
+    },
+    {
       "title": "Staying with us now",
       "description": "Call the front desk at your property.",
       "label": "View contact directory",
@@ -22,7 +28,7 @@
     },
     {
       "title": "Meetings and events",
-      "description": "Banquet halls and meeting rooms in Gurugram and Delhi.",
+      "description": "Banquet halls and meeting rooms in Gurugram, New Delhi and Pune.",
       "label": "Explore events",
       "href": "/restaurants-banquet/"
     },

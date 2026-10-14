@@ -224,7 +224,7 @@ for (const locale of ['', '/ja']) {
     assert.equal(evaluate("document.querySelectorAll('.restaurants-new-feature-muted .restaurants-new-details > div').length"), 2);
     assert.equal(evaluate("[...document.querySelectorAll('.restaurants-new-action-outline')].every(a=>a.getAttribute('href')==='tel:+919311751847')"), true);
     assert.equal(evaluate("document.querySelector('.restaurants-new-contact-actions > a[href^=tel]').getAttribute('href')"), "tel:+918899770770");
-    assert.equal(evaluate("document.querySelector('.restaurants-new-contact-email').getAttribute('href')"), "mailto:info@ahujaresidency.com");
+    assert.equal(evaluate("document.querySelector('.restaurants-new-contact-email').getAttribute('href')"), "mailto:reservations@ahujaresidency.com");
     assert.equal(evaluate("[...document.querySelectorAll('.restaurants-new-location-grid a')].every(a=>a.getBoundingClientRect().height>=44)"), true);
     for (const selector of [".restaurants-new-hero-image", ".restaurants-new-feature:not(.restaurants-new-feature-muted) img", ".restaurants-new-feature-muted img"]) {
       assert.equal(evaluate(`(async()=>{const img=document.querySelector(${JSON.stringify(selector)});img.scrollIntoView({block:'center'});return Promise.race([img.decode().then(()=>true).catch(()=>false),new Promise(r=>setTimeout(()=>r(false),5000))]);})()`), true, `${locale}: Dining photo failed to load`);
@@ -245,7 +245,7 @@ for (const locale of ['', '/ja']) {
 
   for (const locale of ["", "/ja"]) {
     open(`${locale}/restaurants-banquet/?design=new`);
-    assert.equal(evaluate("document.querySelector('.events-new-contact a[href^=mailto]').getAttribute('href')"), "mailto:info@ahujaresidency.com");
+    assert.equal(evaluate("document.querySelector('.events-new-contact a[href^=mailto]').getAttribute('href')"), "mailto:reservations@ahujaresidency.com");
     const capacityRows = evaluate("[...document.querySelectorAll('.events-new-capacity tbody')].map(n=>n.textContent)");
     for (const width of [1440, 1101, 1100, 861, 860, 560, 320]) {
       browser("set", "viewport", String(width), "1000");
@@ -312,7 +312,7 @@ for (const locale of ['', '/ja']) {
     assert.equal(evaluate("(async()=>{const img=document.querySelector('.managed-housing-new-hero-image img');return Promise.race([img.decode().then(()=>true).catch(()=>false),new Promise(r=>setTimeout(()=>r(false),5000))]);})()"), true, `${locale}: Managed Housing photo failed to load`);
     assert.equal(evaluate("document.querySelectorAll('.managed-housing-new-steps li').length"), 4);
     assert.equal(evaluate("[...document.querySelectorAll('main a[href^=tel]')].every(a=>a.getAttribute('href')==='tel:+918899770770')"), true);
-    assert.equal(evaluate("document.querySelector('.managed-housing-new-contact a[href^=mailto]').getAttribute('href')"), "mailto:info@ahujaresidency.com");
+    assert.equal(evaluate("document.querySelector('.managed-housing-new-contact a[href^=mailto]').getAttribute('href')"), "mailto:reservations@ahujaresidency.com");
     assert.equal(evaluate("document.querySelector('form').getAttribute('aria-describedby')"), "managed-housing-form-status");
     assert.equal(evaluate("!!document.querySelector('#managed-housing-form-status').textContent.trim()"), true);
     assert.equal(evaluate("document.querySelectorAll('form input,form select,form textarea').length"), 11);

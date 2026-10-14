@@ -7,12 +7,12 @@
   --color-surface: #ffffff;
   --color-ink: #1f2124;
   --color-muted: #555555;
-  --color-brand: #003970;
-  --color-brand-deep: #00386e;
+  --color-brand: #063a72;
+  --color-brand-deep: #063a72;
   --color-panel-sage: #e3e7af;
   --color-panel-sage-soft: #e1e7b4;
-  --color-panel-blue: #bbd5e9;
-  --color-contact-blue: #b9d5e8;
+  --color-panel-blue: #bdd5ea;
+  --color-contact-blue: #bdd5ea;
   --color-accent: #4cbcdc;
   --color-rule: #e8e8de;
 }
@@ -27,17 +27,17 @@
 }
 
 html {
-  --font-site-display: var(--font-newsreader), serif;
-  --font-site-sans: var(--font-archivo), sans-serif;
+  --font-site-display: var(--font-marcellus), serif;
+  --font-site-sans: var(--font-jost), sans-serif;
   background: var(--color-page);
 }
 
 html:lang(ja) {
   --font-site-display:
-    var(--font-newsreader), var(--font-shippori-mincho), "Yu Mincho", YuMincho,
+    var(--font-marcellus), var(--font-shippori-mincho), "Yu Mincho", YuMincho,
     "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --font-site-sans:
-    var(--font-archivo), "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans",
+    var(--font-jost), "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   line-break: strict;
   word-break: normal;

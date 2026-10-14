@@ -13,16 +13,16 @@ html:lang(ja) {
 }
 
 html:has([data-site-design="new"]) {
-  --font-site-display: var(--font-newsreader), serif;
-  --font-site-sans: var(--font-archivo), sans-serif;
+  --font-site-display: var(--font-marcellus), serif;
+  --font-site-sans: var(--font-jost), sans-serif;
 }
 
 html:lang(ja):has([data-site-design="new"]) {
   --font-site-display:
-    var(--font-newsreader), var(--font-shippori-mincho), "Yu Mincho", YuMincho,
+    var(--font-marcellus), var(--font-shippori-mincho), "Yu Mincho", YuMincho,
     "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --font-site-sans:
-    var(--font-archivo), "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans",
+    var(--font-jost), "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
 }
 

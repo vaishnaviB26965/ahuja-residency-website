@@ -16,6 +16,7 @@ import * as migration_20260831_195848_web_story_font_weight from './20260831_195
 import * as migration_20260831_233243_web_story_visual_layers from './20260831_233243_web_story_visual_layers';
 import * as migration_20260914_193001_redesign_homepage_image from './20260914_193001_redesign_homepage_image';
 import * as migration_20260924_205237_design_editorial_content from './20260924_205237_design_editorial_content';
+import * as migration_20261014_050934_upcoming_hotels from './20261014_050934_upcoming_hotels';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20260924_205237_design_editorial_content.up,
     down: migration_20260924_205237_design_editorial_content.down,
-    name: '20260924_205237_design_editorial_content'
+    name: '20260924_205237_design_editorial_content',
+  },
+  {
+    up: migration_20261014_050934_upcoming_hotels.up,
+    down: migration_20261014_050934_upcoming_hotels.down,
+    name: '20261014_050934_upcoming_hotels'
   },
 ];

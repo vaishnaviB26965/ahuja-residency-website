@@ -10,9 +10,11 @@ import { ActionLink } from "../Action";
 export function HomeNewEditorial({
   content,
   media,
+  introduction,
 }: {
   content: HomeRedesignContent;
   media: HomeRedesignMedia;
+  introduction: string;
 }) {
   return (
     <>
@@ -22,7 +24,7 @@ export function HomeNewEditorial({
       >
         <div className="content-scroll-reveal home-new-story-inner">
           <h2 id="home-new-story-title">{content.story.title}</h2>
-          <p>{content.story.description}</p>
+          <p>{introduction}</p>
           <div className="home-new-story-summary">
             <dl>
               {content.story.statistics.map((statistic) => (

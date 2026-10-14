@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-const careersUrl = "https://ahujaresidences.zohorecruit.in/jobs/Careers";
+const careersUrl = "https://ahujaresidencycareers.peoplestrong.com/home";
 
 export default function CareersPage() {
   redirect(careersUrl);

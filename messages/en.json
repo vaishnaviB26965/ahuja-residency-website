@@ -73,7 +73,9 @@
     "bookMobile": "Book",
     "articles": "Articles",
     "blogsDescription": "Travel ideas and stories",
-    "newsDescription": "Press coverage and announcements"
+    "newsDescription": "Press coverage and announcements",
+    "upcoming": "Coming soon",
+    "weddings": "Weddings"
   },
   "footer": {
     "summary": "Established in 1982, Ahuja Residences is one of India's leading providers of diverse and quality accommodation solutions.",
@@ -83,7 +85,7 @@
     "stay": "Stay",
     "company": "Company",
     "guestSupport": "Guest Support",
-    "email": "info@ahujaresidency.com",
+    "email": "reservations@ahujaresidency.com",
     "socialFacebook": "Ahuja Residences on Facebook",
     "socialInstagram": "Ahuja Residences on Instagram",
     "socialYouTube": "Ahuja Residences on YouTube",

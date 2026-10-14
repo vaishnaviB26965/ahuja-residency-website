@@ -1669,6 +1669,16 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Announcements only. Add opening dates only after they are confirmed; booking remains on published Property records.
+   */
+  upcomingHotels?:
+    | {
+        name: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
   footerSummary?: string | null;
   /**
    * Do not include the year; the public site supplies it automatically.
@@ -1717,6 +1727,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         platform?: T;
         url?: T;
+        id?: T;
+      };
+  upcomingHotels?:
+    | T
+    | {
+        name?: T;
+        description?: T;
         id?: T;
       };
   footerSummary?: T;

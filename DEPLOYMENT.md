@@ -235,3 +235,17 @@ deletion and role changes run only through Production.
 
 Automated migration gating, backup and restore rehearsal, external error
 monitoring, and custom-domain cutover remain launch requirements.
+
+### Pending October feedback release
+
+The Overall feedback PR adds `20261014_050934_upcoming_hotels`, four additive
+Site Settings/version tables for localized Coming Soon announcements. It passed
+up/down/up on a fresh isolated copy of the disposable fixture, preserving existing
+core content counts, and was applied only to that local fixture. It has **not**
+been applied to the shared CMS. Review and back up the shared database, apply this
+migration before deploying code that queries the new array, then publish the
+reviewed announcements and property ordering through authenticated Production CMS.
+The local rehearsal script is intentionally restricted to Docker. A rollback that
+drops these tables also drops announcement content; preserve it before rollback.
+See [the feedback review](research/feedback-2026-10-13/overall.md) for scope and
+remaining content/design inputs.

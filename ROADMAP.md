@@ -899,3 +899,14 @@ guest records must not be pasted into this document or the confirmation message.
 **Exit when**
 
 - The site has a stable operating baseline and a data-backed improvement backlog.
+
+### October feedback release
+
+The [Overall review](research/feedback-2026-10-13/overall.md) records the additive
+Coming Soon schema and brand/contact changes. Apply the reviewed migration before
+deploying its application code, following [DEPLOYMENT.md](DEPLOYMENT.md). Property
+and Venue corrections are rehearsed local editorial plans; the source Sheet's
+Codex status column distinguishes prepared CMS changes from published content.
+The remaining approved-media, genuine-review, outlet-phone, capacity, profile,
+offer and booking-engine inputs stay open in that tracker. Retire the review
+flag and superseded variants only after the redesigned site is approved.
