@@ -1,0 +1,88 @@
+{
+  "property": "ar-suites-fontana-bay",
+  "source": {
+    "tab": "AR Suites, Fontana Bay",
+    "rows": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "removeAmenities": [
+    "Fitness centre"
+  ],
+  "textEdits": [
+    {
+      "from": "With 19 one-bedroom suites and five spacious two-bedroom suites, AR Suites FONTANA BAY offers a welcoming home-away-from-home vibe.",
+      "to": "AR Suites FONTANA BAY offers 24 One BHK Suites and 5 Single Deluxe Rooms for a welcoming home-away-from-home stay."
+    },
+    {
+      "from": "Only Studio Rooms with well equipped kitchenettes.",
+      "to": "Suites have well-equipped kitchenettes."
+    },
+    {
+      "from": "LCD TVs with cable channels",
+      "to": "LED TVs with cable channels"
+    },
+    {
+      "from": "In-room service remains available at all hours for those seeking private meals.",
+      "to": "In-room dining is available from 7:00 AM to 10:30 PM for those seeking private meals."
+    }
+  ],
+  "sections": [
+    {
+      "key": "fontana-dining",
+      "heading": {
+        "en": "Dining at Fontana Bay",
+        "ja": "お食事・施設のご案内"
+      },
+      "paragraphs": [
+        {
+          "en": "Café Breeze: Multi-cuisine restaurant serving Indian, Chinese, Continental & Asian delights. Open 7:00 AM to 10:30 PM, 36 covers. In-room dining is available 7:00 AM to 10:30 PM.",
+          "ja": "Café Breezeではインド料理、中華料理、コンチネンタル料理、アジア料理をご提供しています。営業時間は午前7時から午後10時30分まで、席数は36席です。ルームダイニングの営業時間も午前7時から午後10時30分までです。"
+        }
+      ]
+    }
+  ],
+  "faqs": {
+    "items": [
+      {
+        "key": "ar-suites-fontana-bay-faq-2",
+        "question": {
+          "en": "Is Fontana Bay suitable for an extended stay?",
+          "ja": "長期滞在にも利用できますか？"
+        },
+        "answer": {
+          "en": "Fontana Bay offers One BHK Suites with kitchenettes and Single Deluxe Rooms for short or extended stays.",
+          "ja": "Fontana Bayは簡易キッチン付き1ベッドルームスイートとシングルデラックスルームをご用意しており、短期・長期滞在に対応しています。"
+        }
+      },
+      {
+        "key": "ar-suites-fontana-bay-faq-3",
+        "question": {
+          "en": "What accommodation is available at Fontana Bay?",
+          "ja": "客室の構成を教えてください。"
+        },
+        "answer": {
+          "en": "The property has 24 One BHK Suites and 5 Single Deluxe Rooms. The suites have kitchenettes.",
+          "ja": "1ベッドルームスイート24室とシングルデラックスルーム5室をご用意しています。スイートには簡易キッチンが付いています。"
+        }
+      },
+      {
+        "key": "ar-suites-fontana-bay-faq-4",
+        "question": {
+          "en": "What amenities are available at Fontana Bay?",
+          "ja": "Fontana Bayの設備を教えてください。"
+        },
+        "answer": {
+          "en": "Guests have high-speed Wi-Fi, LED TVs, 24/7 hot and cold water, daily housekeeping and in-room tea/coffee makers. One BHK Suites have kitchenettes. Café Breeze and in-room dining are available from 7:00 AM to 10:30 PM.",
+          "ja": "高速Wi-Fi、LEDテレビ、24時間温水・冷水、毎日のハウスキーピング、客室内の紅茶・コーヒーメーカーをご利用いただけます。1ベッドルームスイートには簡易キッチンがございます。Café Breezeとルームダイニングの営業時間は午前7時から午後10時30分までです。"
+        }
+      }
+    ]
+  }
+}
