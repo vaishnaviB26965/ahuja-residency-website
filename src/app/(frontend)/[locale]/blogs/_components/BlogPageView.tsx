@@ -3,6 +3,7 @@ import type { SiteDesign } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { PageIntroNew } from "../../_components/PageIntroNew";
 import { PageHero } from "../../_components/PageHero";
+import { ArticleSections } from "./ArticleSections";
 import { BlogListings } from "./BlogListings";
 import "./blog-new.css";
 
@@ -32,6 +33,7 @@ export function BlogPageView({
       ) : (
         <PageHero title={content.title} />
       )}
+      {usesNewDesign ? <ArticleSections activeSection="blogs" locale={locale} /> : null}
       <BlogListings
         categoryLabel={content.redesign.categoryLabel}
         design={design}

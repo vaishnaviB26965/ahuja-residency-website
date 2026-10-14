@@ -152,6 +152,8 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
             [navigation("yuhiHospitality"), redesignLink("/our-team/#sister-companies")],
             [navigation("partner"), redesignLink("/partner-with-us/")],
             [navigation("careers"), redesignLink("/careers/")],
+            [navigation("blogs"), redesignLink("/blogs/")],
+            [navigation("news"), redesignLink("/blogs/news/")],
           ]}
           title={footer("company")}
         />

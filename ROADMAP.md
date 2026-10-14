@@ -499,6 +499,16 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 **Current reconstruction cleanup ledger**
 
+- [x] Separate Blog and News in the redesigned Articles navigation, archive links
+  and footer. News cards reuse an HTTPS publisher link from the final CMS content
+  paragraph when one is present; local article routes remain available. Property
+  FAQs are retired from both property compositions while their CMS relationships
+  remain intact for content history.
+- [ ] Publish the reviewed amenity copy/deduplication and localized News source
+  links through authenticated Production CMS. The checked-in editorial rehearsal
+  script is restricted to the disposable Docker fixture; committing its copy/link
+  inputs does not change shared content. Verify published property amenities and
+  News detail/archive links in both languages after publication.
 - [ ] Close the post-migration credential and administrator handover with the
   operator. Verify whether the deferred rotation and migration-account replacement
   were completed; record safe evidence or complete the outstanding authorized work.

@@ -39,10 +39,6 @@ export type PropertyContent = {
   actionMode: "booking" | "enquiry";
   city: string;
   detailBlocks: PropertyDetailBlock[];
-  faqs: Array<{
-    answer: string;
-    question: string;
-  }>;
   featureGroups: Array<{
     items: Array<{
       icon: string;

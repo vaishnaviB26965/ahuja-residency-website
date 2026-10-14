@@ -14,6 +14,7 @@ const localizedSourceRoots = [
   "src/app/(frontend)/[locale]/booking-confirmation",
   "src/app/(frontend)/[locale]/blogs/search-listing",
   "src/app/(frontend)/[locale]/blogs/news",
+  "src/app/(frontend)/[locale]/blogs/_components/ArticleSections.tsx",
   "src/app/(frontend)/[locale]/blogs/_components/BlogListings.tsx",
   "src/app/(frontend)/[locale]/blogs/_components/PostContent.tsx",
   "src/app/(frontend)/[locale]/blogs/[slug]/page.tsx",
@@ -35,6 +36,7 @@ const localizedSourceRoots = [
 ];
 
 const technicalAttributes = new Set([
+  "activeSection",
   "align",
   "aria-atomic",
   "aria-controls",
