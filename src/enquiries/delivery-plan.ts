@@ -2,8 +2,8 @@ import { validateEnquiry, type Enquiry } from "./enquiry.ts";
 import { buildTrackerRow, sheetColumn } from "./tracker-rows.ts";
 import { getTrackerDestination } from "./tracker-destinations.ts";
 import type { SheetsEnvironment } from "./google-identity.ts";
-import { campaignParameterNames, readCampaignParameters, type CampaignParameters } from "../campaign-parameters.ts";
-import { salesforceLeadUrl } from "./provider-clients.ts";
+import { readCampaignParameters, type CampaignParameters } from "../campaign-parameters.ts";
+import { prepareSalesforceLead, type SalesforceLeadDraft } from "./salesforce-mapping.ts";
 import { staffNotificationRecipients } from "./notification-routing.ts";
 import { STAGING_MAIL } from "./staging-mail.ts";
 import { MICROSOFT_STAGING_SENDER } from "./microsoft-mail.ts";
@@ -24,21 +24,11 @@ export type DeliveryContext = {
 };
 
 type FieldValue = string | number;
-type LeadSource = keyof Enquiry | "message" | "query" | "checkIn" | "checkOut" |
-  "adults" | "children" | "duration" | "service" | "bookingDate" | "location" |
-  "attendees" | "eventDate" | "eventType" | "details" | "pageUrl" | "reference" |
-  "locale" | "propertyName" | "submittedAt" | "company" | "city" | "area" | "start" | "residents" | "units" | keyof CampaignParameters;
-
 /** Destinations remain opt-in; staff recipients come from the approved form policy. */
 export type EnquiryRouting = {
   sheets: { environment: SheetsEnvironment } | null;
-  salesforce: {
-    instanceUrl: string;
-    apiVersion: string;
-    /** Salesforce API field name -> enquiry/context field. Unknown fields fail closed. */
-    fields: Record<string, LeadSource>;
-    constants: Record<string, FieldValue>;
-  } | null;
+  /** Offline Preview preparation only. Runtime dispatch has a separate, closed gate. */
+  salesforce: { environment: "preview" } | null;
   staffMail: { sender: string; subject: string } | { transport: "resend-staging" | "microsoft-staging" } | null;
   guestMail: { sender: string; replyTo: string[]; subject: string; text: string } | null;
 };
@@ -49,7 +39,7 @@ type MailPayload = {
 
 export type DeliveryTask =
   | { id: string; provider: "sheets"; payload: ReturnType<typeof getTrackerDestination> & { range: string; values: FieldValue[] } }
-  | { id: string; provider: "salesforce"; payload: { instanceUrl: string; apiVersion: string; fields: Record<string, FieldValue> } }
+  | { id: string; provider: "salesforce"; payload: SalesforceLeadDraft }
   | { id: "staff-email" | "guest-email"; provider: "mail"; payload: MailPayload }
   | { id: "staff-email"; provider: "resend"; payload: MailPayload };
 
@@ -80,28 +70,13 @@ export function buildEnquiryDeliveryPlan(
   }
 
   if (routing.salesforce) {
-    salesforceLeadUrl(routing.salesforce.instanceUrl, routing.salesforce.apiVersion);
-    const source: Record<string, FieldValue> = {
-      ...Object.fromEntries(campaignParameterNames.map((key) => [key, ""])),
-      ...enquiry, ...context.campaign,
-      reference: context.reference, pageUrl: context.pageUrl, locale: context.locale,
-      submittedAt: context.submittedAt.toISOString(), propertyName: context.propertyName ?? "",
-    };
-    const fields: Record<string, FieldValue> = Object.assign(Object.create(null), routing.salesforce.constants);
-    for (const [field, from] of Object.entries(routing.salesforce.fields)) {
-      if (!Object.hasOwn(source, from) || Object.hasOwn(fields, field)) {
-        throw new Error("Salesforce mapping is missing a source or overrides a constant");
-      }
-      fields[field] = source[from];
+    if (routing.salesforce.environment !== "preview" || routing.sheets?.environment === "production") {
+      throw new Error("Salesforce preparation is Preview only");
     }
-    if (Object.keys(fields).some((field) => !/^[A-Za-z][A-Za-z0-9_]*$/.test(field)) ||
-      typeof fields.LastName !== "string" || !fields.LastName.trim() ||
-      typeof fields.Company !== "string" || !fields.Company.trim()) {
-      throw new Error("Salesforce routing requires valid fields, LastName and Company");
-    }
-    tasks.push({ id: "salesforce-lead", provider: "salesforce", payload: {
-      instanceUrl: routing.salesforce.instanceUrl, apiVersion: routing.salesforce.apiVersion, fields,
-    } });
+    // Existing standard/custom Lead flows already send email. Require a reviewed
+    // notification contract before combining CRM with either application mail path.
+    if (routing.staffMail || routing.guestMail) throw new Error("Salesforce and application mail require a reviewed notification policy");
+    tasks.push({ id: "salesforce-lead", provider: "salesforce", payload: prepareSalesforceLead(enquiry, context) });
   }
 
   if (routing.staffMail) {

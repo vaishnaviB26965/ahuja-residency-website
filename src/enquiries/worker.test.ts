@@ -34,7 +34,7 @@ test("worker blocks cross-environment Sheets and every Salesforce/mail task befo
   const mail=buildEnquiryDeliveryPlan(input,context,{sheets:null,salesforce:null,guestMail:null,
     staffMail:{sender:"sender@example.invalid",subject:"Synthetic"}});
   const crm=buildEnquiryDeliveryPlan(input,context,{sheets:null,staffMail:null,guestMail:null,
-    salesforce:{instanceUrl:"https://example.my.salesforce.com",apiVersion:"v66.0",fields:{LastName:"fullName"},constants:{Company:"Synthetic"}}});
+    salesforce:{environment:"preview"}});
   for(const plan of [production,mail,crm]) {
     const journal={...store(),async processBatch(run:Parameters<PostgresEnquiryJournal["processBatch"]>[0]){
       await run({reference,plan},{async verifyPlan(){throw new Error("Must not reach delivery");},async claim(){throw new Error("Must not claim");},async record(){}});

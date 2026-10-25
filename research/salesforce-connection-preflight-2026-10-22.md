@@ -6,8 +6,8 @@ No Salesforce record, flow, app, grant or credential was created or changed.
 Public website acceptance, Salesforce dispatch and the WordPress integration
 remain unchanged.
 
-This file records successive dated checkpoints. The latest outcome is the
-[October 24 hosted read-only verification](#october-24-hosted-read-only-verification);
+This file records successive dated checkpoints. The latest implementation is the
+[October 24 mapping and duplicate safeguards](#october-24-mapping-and-duplicate-safeguards);
 earlier pending/denied checks below describe their state at that time.
 
 ## Connection inventory and proposed next step
@@ -390,3 +390,176 @@ previously stopped Docker service was stopped again afterward. No application
 code change, hosted database call, deployment, Salesforce/Sheets write or real
 email send was needed. This verifies local logic and database behavior; the
 separate controlled Salesforce Lead submission gate remains open.
+
+## October 24 mapping and duplicate safeguards
+
+Akshay explicitly requested finishing Salesforce mappings and duplicate handling
+while keeping the website in staging and **sending no leads**. The changes are
+uncommitted application preparation, not CRM activation or a Salesforce schema,
+flow, owner, permission or email-policy change.
+
+### New read-only evidence
+
+The protected metadata Preview `dpl_DjvQpy5fRfbTuvZnAvrAkQbinwAb` used the approved
+actual Preview OIDC → Connect → Sohan identity. Detailed probe GET returned HTTP
+200 and read standard/custom describe data plus the two standard record types'
+[UI API picklist collections](https://developer.salesforce.com/docs/platform/lwc/guide/reference-wire-adapters-picklist-values-record.html).
+No guest Lead records or WordPress entries were queried. Relevant discoveries:
+
+- Apartment source is **Website inquiries**; Hotel source is **Website**. Both
+  types allow Status **New**. Choice API values are used, not translated labels.
+- Apartment duration values are `1 month` through `12 month`, plus `12+ month`.
+  The website's `2-month` therefore maps to `2 month`; unsupported Housing ranges
+  retain their exact meaning in the summary rather than being guessed.
+- Type choices include Hotel, Suites and Apartment; Contact query choices include
+  Hotels, Service Apartments, Banquets, Meeting Rooms and Others. Event/location
+  restricted choices also differ from arbitrary website free text. Unsupported
+  optional choices stay in the summary with a mapping note.
+- Standard `Queries__c` is not exposed for this identity and is not used. Standard
+  `Hotels__c` is long text while custom `Hotels__c` is a reference/lookup. That
+  existing resolution contract remains unverified, so the new draft omits the
+  field and preserves property identity/name/URL in Description instead.
+- Custom Location is 80 characters, Comments 100000 and Mobile 40. These supplement
+  the earlier verified custom Full Name 40, Lead Name 80 and Company 50 limits.
+
+The selected non-secret field definitions and record-type values are retained as
+`src/enquiries/salesforce-schema.json`; the full inspection result is private
+temporary metadata, not a guest-data export. New required fields, permission/type
+or lower-bound drift, removed choices and dependent picklists must fail the
+mapping preflight. The pinned create API is v68.0 even when a newer API is listed.
+
+### Prepared form mappings
+
+The canonical runtime, safety and release contract is in
+[DEPLOYMENT](../DEPLOYMENT.md#prepared-salesforce-mapping-and-duplicate-contract).
+The draft adds the normalized full enquiry and source context to Description,
+including its reference and source fingerprint; the inspected redirect copies
+Description into custom Comments. Common structured fields include bounded
+name/company labels, verified email/phone, Status and record-type-specific source.
+Five UTM values use the observed plural API field names when they fit. GCLID,
+FBCLID, locale, consent evidence and property/venue identity remain in the summary.
+
+| Form | Preserved standard record type | Additional structured mapping / preserved summary |
+| --- | --- | --- |
+| Hotel | Hotel Sales | Check-in/out, adult/child counts; complete message/context in summary |
+| Apartment | Apartment Sales | Check-in and exact month choice; complete message/context in summary |
+| Contact | Apartment Sales | Exact query-service choice; full query/context in summary |
+| Managed Housing, legacy | Hotel Sales | Exact Hotel/Suites/Apartment service choice; full message/context in summary |
+| Company Housing v1 | Hotel Sales, preserving legacy routing | Actual company and start/city where supported; full company, area, duration range, residents, units, optional phone and message in summary |
+| Partner | Apartment Sales | Exact service choice; full message/context in summary |
+| Restaurant | Hotel Sales | Booking date; full query/context in summary |
+| Banquet | Hotel Sales | Event date/type text, attendees and supported exact location/type choices; full details in summary |
+| Banquets landing | Hotel Sales | Event date/type text and supported exact location/type choices; full details in summary |
+
+Long names/companies receive an explicit `… [full in comments]` display suffix,
+respecting the narrower downstream limits and Unicode graphemes. The full values
+remain in the summary and original Sheet/journal input. Oversized optional email,
+URL or UTM values are not shortened into a false structured value. The draft
+validator reconstructs the allowed mapping from its saved source and rejects
+changed fields, destinations, references, fingerprints or summaries before HTTP.
+The previous generic arbitrary field mapping has been removed.
+
+### Duplicate and notification handling
+
+The standard Lead create transport honors duplicate rules with `allowSave=false`,
+returns no matching-record fields, respects the current user's sharing and treats
+duplicate rejection as non-retryable. It accepts only HTTP 201 with a successful
+standard Lead ID. Existing durable claims block concurrent/restarted attempts
+after accepted, unknown or interrupted results; only confirmed quota rejection
+can back off. No PATCH/upsert or direct custom-object create is implemented.
+
+The new read-only reconciliation helper narrows candidates by record type,
+original submission time and email (or bounded display name when email did not
+fit), then requires the full saved reference/fingerprint/summary. Its limit of
+201 detects an incomplete candidate set. Deleted/converted records are considered;
+missing, ambiguous, changed, deleted, paginated or unavailable results remain
+held, and no result enables another create. Same email alone never merges two
+independent enquiries. This helper was tested with mocked responses and was
+**not called against Salesforce records**. Description supplies evidence, not an
+externally unique key; no package-owned field was repurposed.
+
+The plan builder rejects combining a CRM task with either app staff or guest mail
+until the native Salesforce notification behavior has an approved policy. This
+does not disable or change any current Salesforce flow. Current Sheets/Microsoft
+staging routing still has `salesforce: null`, and the queue still rejects every
+CRM task. No runtime enable flag, token acquisition for a sender, new public
+delivery route, Supabase job/URL change or Production/Development grant was added.
+
+### Local verification and remaining gate
+
+The normal suite passed 274 tests with five explicit database skips. All five
+database tests then passed on a fresh disposable local PostgreSQL database,
+including a new Salesforce regression covering concurrent delivery, success,
+timeout, duplicate rejection and a receipt-storage outage. Every scenario made
+only one mocked provider POST per saved reference after retry/restart. Thus all
+279 tests passed across local runs. Lint, TypeScript and `git diff --check` passed.
+Temporary test databases/roles were removed and the local Docker service stopped.
+
+Before any controlled Lead submission, review the preserved legacy date meanings
+(Apartment check-in → custom Event Date; Restaurant booking → Follow-up Date),
+expanded Housing's existing Hotel Sales route, effective owners and native email
+actions. A controlled test must verify complete propagation into the operational
+custom object and notification behavior. No new login is needed for the completed
+code preparation; lead-test approval and any later Production access remain
+separate. Existing WordPress and Salesforce configurations were left unchanged.
+
+### Final protected Preview verification
+
+The final working-tree deployment is **`dpl_44fJu5HZx7vyGsqJjUKHiUkEaMvX`**,
+Ready in Preview/Mumbai, at
+[the protected staging URL](https://ahuja-residences-website-3rxt2ed72-akshaypatelys-projects.vercel.app).
+The hosted build passed TypeScript, locale/route audits and all 329 static pages,
+with zero test failures and five explicit local-database skips. The five database
+tests were separately verified locally as described above. No commit or push was made.
+
+| Hosted check | Result |
+| --- | --- |
+| No / wrong probe credential | HTTP 401 / 401 before Salesforce access |
+| POST to the private probe | HTTP 405, no Lead payload supplied |
+| Authenticated `GET ?details=mappings` | HTTP 200; `ready`, `mappingVerified` and `identityVerified` true |
+| Contract API / record types | v68.0; Apartment and Hotel both available |
+| Required fields from full Lead describe | LastName and Company only |
+| Selected mapping metadata | 31 inspected field definitions; snapshot, bounds and record-type choices matched |
+| Lead delivery | `leadDeliveryEnabled: false`, probe mode `read-only`; runtime CRM route null and queue gate unchanged |
+| Preview enquiry capabilities | HTTP 200, synthetic-only, `synthetic-test-only-v1`, recovery ready |
+| Public Production probe | HTTP 404 |
+| Production baseline | Same 20 deployment URLs as before the Preview work |
+
+No actual standard/custom Lead records were queried or created, no Sheet row or
+mail was sent, and no provider write was invoked during hosted checks. Only
+describe/picklist/identity/version GETs reached Salesforce. The read-only
+reconciliation helper and all create/error scenarios used local mocked responses.
+Existing Supabase recovery/alert jobs, Vault URLs, worker credentials, project
+environment configuration and Salesforce/WordPress automation were unchanged.
+The probe key stayed deployment-only and outside Git/process arguments; upload
+review covered 547 source files and excluded local credentials/environment files.
+
+## October 25 independent review and local integration
+
+Akshay authorized a subagent code review followed by integration into main, while
+retaining the staging-only boundary and withholding approval for any Salesforce
+test submissions. An independent reviewer inspected the pending mapping,
+metadata, duplicate-handling and reconciliation changes in an isolated worktree,
+tracing the surrounding delivery journal, worker and runtime. It reported no
+actionable findings. The review was static: no external calls, credentials or
+Salesforce records were used.
+
+Local verification used Node 24.18.0 and a disposable localhost PostgreSQL 17.10
+container, with hosted credentials and delivery settings blanked:
+
+- Lint, TypeScript and whitespace checks passed.
+- All **279 Node tests passed with zero skips**, including real local database
+  claim, permission-isolation and interrupted-delivery regressions. Provider
+  requests remained mocked.
+- Locale and route audits passed; the optimized Next build compiled and generated
+  all **329 static pages**. The first build reached the disposable database's
+  default 100-client limit during prerendering; increasing only that container's
+  limit to 300 allowed a build-only retry to pass. No application change was needed.
+- The pending slice's credential-signature check found no matches. Environment
+  files, local verification tooling and credentials are excluded from the commit.
+
+Integration is limited to **local main**. Pushing remote main is held because it
+automatically triggers Production deployment. No deployment, live CRM test,
+Salesforce/WordPress configuration change or lead email is authorized by this
+review. The [notification review](salesforce-test-notification-review-2026-10-25.md)
+records the remaining sandbox, native-automation and recipient gates.

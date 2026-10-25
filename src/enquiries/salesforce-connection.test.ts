@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { ConnectTokenResponse } from "@vercel/connect";
 import { GOOGLE_SHEETS_PROJECT } from "./google-identity.ts";
-import { checkSalesforceStagingConnection, SALESFORCE_STAGING } from "./salesforce-connection.ts";
+import { checkSalesforceStagingConnection } from "./salesforce-connection.ts";
+import { SALESFORCE_STAGING } from "./salesforce-contract.ts";
 
 const now = () => Date.parse("2026-10-24T12:00:00Z");
 const env = { VERCEL_ENV: "preview", VERCEL_PROJECT_ID: GOOGLE_SHEETS_PROJECT.vercelProjectId };
@@ -77,6 +78,28 @@ test("Production, Development, missing environment and another project never req
       oidcToken: async () => { assert.fail("must not acquire credentials"); } });
     assert.deepEqual(result, { ready: false, mode: "read-only", leadDeliveryEnabled: false, phase: "environment" });
   }
+});
+
+test("mapping inspection reads only fixed record-type picklist metadata and selected field definitions", async () => {
+  const responses = replies();
+  const paths: string[] = [];
+  const result = await checkSalesforceStagingConnection({ ...deps, includeMappingMetadata: true,
+    http: (async (url, init) => {
+      const path = new URL(url as URL).pathname;
+      paths.push(path);
+      assert.equal(init?.method, "GET");
+      assert.equal(init?.body, undefined);
+      if (responses.length) return responses.shift()!;
+      return Response.json({ picklistFieldValues: {
+        Duration__c: { controllerValues: {}, values: [{ value: "1 Month", label: "1 Month", validFor: [] }] },
+        Unrelated_Private_Field__c: { values: [{ value: "unused-private" }] },
+      } });
+    }) as typeof fetch });
+  assert.equal(result.ready, false, "Incomplete mapping metadata must not authorize a future write");
+  assert.deepEqual(paths.slice(4).sort(), Object.values(SALESFORCE_STAGING.recordTypes).map(id =>
+    `/services/data/v68.0/ui-api/object-info/Lead/picklist-values/${id}`).sort());
+  assert.ok("mapping" in result);
+  assert.doesNotMatch(JSON.stringify(result), /Unrelated_Private|unused-private/);
 });
 
 test("wrong or expired Vercel assertions never reach Connect or Salesforce", async () => {

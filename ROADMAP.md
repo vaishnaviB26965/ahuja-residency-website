@@ -848,28 +848,29 @@ cross-access denials, scoped Vercel secrets and browser → journal → immediat
 Sheets delivery passed. Supabase runs minute-level recovery using the explicitly
 approved dedicated protection credential in private Vault; the four website SQL
 identities cannot read Vault or invoke its owner-only function. Public Production
-flags remain off and its domain was not promoted. Salesforce/mail are disconnected.
+flags remain off and its domain was not promoted. At that October 18 checkpoint,
+Salesforce/mail were disconnected; later Preview-only extensions are recorded below.
 The normal suite and real PostgreSQL regressions cover duplicate races,
 interrupted claims, changed payloads, maintenance, authentication, real role grants,
 logical-database isolation and environment drift. Five-minute Supabase staging
-health checks and failure/recovery alerts now run in the cloud through temporary
-Resend to Akshay's Gmail; scheduled delivery reached his inbox and the local
-monitor is paused. Company-domain Resend sending is deferred as of October 20;
-staging keeps its existing Vercel hosting and temporary Gmail alerts. DNS and
-sender verification remain tracked in the
+health checks and failure/recovery alerts initially used temporary Resend to
+Akshay's Gmail. The approved October 20 Microsoft connection replaced those
+alerts with Reservations delivery; the local monitor remains paused. Company-domain
+Resend is a deferred alternative, while current staging keeps its existing Vercel
+hosting and verified Microsoft delivery. Optional DNS/sender setup is tracked in the
 [email handover](#email-sender-and-lead-notification-handover). Both journals passed a
 consistent backup/restore rehearsal. Independent production incident coverage,
 scheduled backup/inactivity handling and public data-handling/release decisions
 remain open.
 See the [October 18 connection evidence](research/website-sheets-connection-2026-10-18.md). Authenticated Salesforce browser inspection became available
 on October 18; Akshay then explicitly restricted Salesforce to **read-only**.
-Website OAuth authorization and CRM writes remain pending and must not be set up
-or tested under that instruction. Akshay subsequently authorized finishing the
-website/Sheets connection while keeping Salesforce read-only. The current
-hosted runtime remains **Sheets only**. Source additionally prepares an opt-in
-synthetic Preview Resend mode pinned to Akshay's Gmail; it is not deployed or
-enabled. Salesforce, guest mail and real staff delivery remain disconnected.
-Their future integration retains separate authorization and acceptance gates.
+The later explicit approvals completed the separate Preview OAuth connection and
+read-only metadata verification. October 24 also prepared the fixed mappings and
+duplicate safeguards without sending leads. The current hosted runtime delivers
+to Sheets and its approved synthetic Preview Microsoft mail mode, pinned to
+Akshay's Gmail. Salesforce sending, guest mail and real staff delivery remain
+inactive and retain separate test/release gates. Optional Resend Preview mail is
+prepared but inactive.
 
 The [October 18 Salesforce inspection](research/salesforce-readonly-inspection-2026-10-18.md)
 confirms standard Lead ingress with the two legacy record types, followed by an
@@ -881,17 +882,24 @@ Event Date, and downstream field lengths are narrower than the new website's
 input bounds. These are planning findings, not changes to Salesforce or verified
 historical delivery failures.
 
-- [ ] Before any CRM activation, reconcile the existing standard-to-custom path,
-  record-type assignment, effective owner flow and notification recipients with
-  the new site's retained form contracts. Do not create both object types.
-- [ ] Resolve the apartment Event Date mapping, 40-character apartment Full Name,
-  80-character Lead Name and 50-character custom Company limits without silently
-  losing full guest input. Verify record-type-specific picklists and the expanded
-  Company Housing contract; use the evidence file for exact observed fields.
-- [ ] Approve a stable reference/reconciliation contract. External Lead ID is a
-  package-owned unique external ID; External Record ID is ordinary text. Neither
-  may be repurposed without checking ownership/access. Prevent updates/replays
-  from creating additional custom leads or sending duplicate notifications.
+- [x] Prepare fixed, validated mappings for all eight kinds and expanded Company
+  Housing against actual field and record-type picklist metadata. Full input and
+  context are preserved in Description → Comments; short name/company labels are
+  explicitly marked when abbreviated. Optional values without an exact supported
+  structured field stay in the summary. The full hosted mapping metadata preflight
+  passed with delivery disabled. No ownership/flow/schema change is made.
+- [x] Implement reference/fingerprint reconciliation and duplicate safeguards:
+  immutable journal claims, create-only transport honoring duplicate rules, no
+  blind retry/upsert after uncertainty, and no merge on guest email alone. The
+  read-only candidate helper never authorizes another create. Package-owned fields
+  remain unused. See the [prepared contract](DEPLOYMENT.md#prepared-salesforce-mapping-and-duplicate-contract).
+- [ ] Before any CRM test/activation, confirm preserved legacy business semantics:
+  expanded Housing still selects Hotel Sales; Apartment check-in becomes custom
+  Event Date; Restaurant booking date becomes Follow-up Date. Verify effective
+  ownership, all custom-record propagation and native email actions. The plan
+  builder blocks combining CRM with app staff/guest email until that policy is
+  reviewed. Resolve the legacy Hotels text-to-lookup mapping before using it;
+  current drafts preserve property context in the summary instead.
 - [x] Create and authorize the separate Salesforce connector for website Preview
   only, using the explicitly approved Sohan identity/API/offline grant. Dashboard
   token issuance and the new app's 365-day refresh policy are verified.
@@ -899,8 +907,9 @@ historical delivery failures.
   read-only check: the approved identity, both standard record types and selected
   standard/custom field metadata passed. Development token access was denied.
   See the [hosted evidence](research/salesforce-connection-preflight-2026-10-22.md#october-24-hosted-read-only-verification).
-- [ ] Keep Salesforce lead delivery disabled until the retained form mappings,
-  reconciliation and isolated CRM/mail effects are verified, and lead submission
+- [ ] Keep Salesforce lead delivery disabled until the prepared mappings and
+  reconciliation pass a separately approved controlled test of CRM/mail effects,
+  and lead submission
   is separately approved. Review any Production identity/environment grant
   separately; the current credential is write-capable in the live org. No browser
   session, WordPress token or unrelated existing OAuth app is transferable access.
@@ -1288,8 +1297,10 @@ limit and IP restrictions. Production/Development links and triggers are off.
 Runtime CRM routing remains null, and no leads have been sent. The actual hosted
 Preview SDK exchange, asserted Salesforce identity and both objects' selected
 metadata passed; Development project OIDC access was denied. The earlier local
-CLI-session denial does not apply to the verified Preview runtime. Field mappings,
-reconciliation and downstream CRM/mail effects remain open. A staging website or
+CLI-session denial does not apply to the verified Preview runtime. Fixed mappings
+and duplicate/reconciliation safeguards are implemented and tested; the controlled
+test of complete custom-record propagation and native CRM/mail effects remains
+open. A staging website or
 connector name does not isolate live Salesforce data and automation. Do not submit
 live test leads without separate approval. Identifiers and approval/verification evidence are recorded in
 [the connection evidence](research/salesforce-connection-preflight-2026-10-22.md#october-24-hosted-read-only-verification).
@@ -1313,18 +1324,24 @@ Use the same reference in Sheet rows, Salesforce data and email subjects.
    Keep a single Contact row with attribution for the new site. Any legacy
    consumer or historical-storage audit belongs to a separately authorized
    retirement effort and does not block the replacement tracker plan.
-   Staff To/CC routing is approved with SEM excluded. Confirm guest wording, Salesforce Email/Phone/Company/Duration,
-   record types/owners, Managed Housing fields and intended lead follow-up process.
+   Staff To/CC routing is approved with SEM excluded. Salesforce's field mappings,
+   record-type choices and complete Housing summary are prepared; confirm the
+   preserved legacy routing/date meanings, effective owner/native notifications,
+   guest wording and intended lead follow-up process before a controlled test.
+   The [October 25 notification review](research/salesforce-test-notification-review-2026-10-25.md)
+   identifies potential delayed staff escalations and unresolved dynamic users;
+   a fully staging-only write test needs verified Salesforce sandbox/email
+   isolation. Akshay has explicitly held all test submissions pending approval.
    Do not ask for legacy sheet permissions merely to begin a clean tracker.
 2. **Finish identity access and retention.** Akshay's Google ownership is settled.
    Google Cloud identities, trust and file/source grants are configured and TEST
    access/isolation is verified. Confirm acceptance of the saved staff invitations,
    the external agency contract and offboarding owners. Approve notice/consent
    wording and retention/deletion periods for Sheets, temporary outbox payloads,
-   Salesforce and mail, including backup expiry. Salesforce is currently read-only;
-   its OAuth/app/permission setup requires a later explicit scope change.
-   Historical WordPress records
-   remain outside the new-site implementation scope.
+   Salesforce and mail, including backup expiry. Salesforce's approved Preview
+   OAuth connection and read-only metadata verification are complete; record
+   submissions remain disabled and require separate test/release approval.
+   Historical WordPress records remain outside the new-site implementation scope.
    Successful payloads must be purged on the agreed schedule; unresolved records
    must be escalated before their deadline, never silently discarded.
 3. **TEST connection and QA sharing complete.** Its nine tabs, native tables,
@@ -1348,8 +1365,8 @@ Use the same reference in Sheet rows, Salesforce data and email subjects.
    handling, live notice/privacy route and journal/Sheet/backup retention before
    collecting guest details. The prepared seven-day Production journal setting is
    for synthetic staging, not business retention approval. No new account login
-   is needed for the current Sheets hookup. Salesforce and real staff/guest mail
-   remain disconnected; synthetic Preview mail is verified.
+   is needed for the current Sheets hookup. Salesforce sending and real staff/guest
+   mail remain inactive; synthetic Preview mail is verified.
 5. **Confirm staff acceptance of saved sharing.** All planned staff invitations
    are saved to the approved business addresses using Google's non-Google invite
    method, following Akshay's explicit forwarding-risk approval. Do not wait for

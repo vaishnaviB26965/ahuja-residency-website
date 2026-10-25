@@ -1,22 +1,13 @@
 import { getVercelOidcToken } from "@vercel/oidc";
 import { getTokenResponse, type ConnectTokenResponse } from "@vercel/connect";
 import { GOOGLE_SHEETS_PROJECT } from "./google-identity.ts";
-
-/** Approved live-org authorization; application access is Preview only. */
-export const SALESFORCE_STAGING = {
-  connector: "salesforce/ahuja-website-staging",
-  connectorId: "scl_zCUWsxh3bx1C3teaPD0QA",
-  instance: "https://app-connect-2215.my.salesforce.com",
-  orgId: "00Df6000009BydCEAS",
-  userId: "005OW00000CzPYrYAN",
-  username: "sohan.sharma@ahujaresidency.com",
-  recordTypes: { apartment: "012OW000002LIGvYAO", hotel: "012OW000002LIIXYA4" },
-} as const;
+import { SALESFORCE_STAGING, SALESFORCE_MAPPING_FIELDS } from "./salesforce-contract.ts";
+import { salesforceMappingMetadataMatches } from "./salesforce-mapping.ts";
 
 const fieldsToInspect = ["LastName", "Company", "Email", "Phone",
   "Duration__c", "Event_Date__c", "Check_in_Date__c", "Check_out_Date__c"] as const;
 type Phase = "environment" | "identity" | "authentication" | "token-binding" |
-  "salesforce-identity" | "api-versions" | "lead-metadata" | "downstream-metadata";
+  "salesforce-identity" | "api-versions" | "lead-metadata" | "downstream-metadata" | "mapping-metadata";
 
 export function salesforceStagingEnabled(env: Readonly<Record<string, string | undefined>>) {
   return env.VERCEL_ENV === "preview" && env.VERCEL_PROJECT_ID === GOOGLE_SHEETS_PROJECT.vercelProjectId;
@@ -38,6 +29,7 @@ function inspectFields(fields: unknown[], names: readonly string[]) {
         type: typeof field.type === "string" ? field.type : null,
         length: typeof field.length === "number" ? field.length : null,
         createable: field.createable === true, required: field.nillable === false && field.defaultedOnCreate === false,
+        restrictedPicklist: field.restrictedPicklist === true,
       } : {}),
     };
   });
@@ -46,13 +38,14 @@ function inspectFields(fields: unknown[], names: readonly string[]) {
 /** Manual read-only probe. Never returns credentials or queries/creates Lead records. */
 export async function checkSalesforceStagingConnection({
   env = process.env, oidcToken = getVercelOidcToken, acquireToken = getTokenResponse,
-  http = fetch, now = Date.now,
+  http = fetch, now = Date.now, includeMappingMetadata = false,
 }: {
   env?: Readonly<Record<string, string | undefined>>;
   oidcToken?: typeof getVercelOidcToken;
   acquireToken?: typeof getTokenResponse;
   http?: typeof fetch;
   now?: () => number;
+  includeMappingMetadata?: boolean;
 } = {}) {
   let phase: Phase = "environment";
   let httpStatus: number | undefined;
@@ -106,8 +99,8 @@ export async function checkSalesforceStagingConnection({
     if (!Array.isArray(versions)) throw new Error("Missing versions");
     const supported = versions.filter(object).map(item => item.version)
       .filter((value): value is string => typeof value === "string" && /^\d{2}\.0$/.test(value));
-    const version = supported.sort((a, b) => Number(b) - Number(a))[0];
-    if (!version) throw new Error("Missing supported version");
+    const version = includeMappingMetadata ? binding.apiVersion.slice(1) : supported.sort((a, b) => Number(b) - Number(a))[0];
+    if (!version || !supported.includes(version)) throw new Error("Missing supported version");
     phase = "lead-metadata";
     const lead = await get(`/services/data/v${version}/sobjects/Lead/describe`);
     if (!object(lead) || lead.name !== "Lead" || !Array.isArray(lead.fields) ||
@@ -132,6 +125,29 @@ export async function checkSalesforceStagingConnection({
       throw new Error("Missing downstream Lead metadata");
     }
     const downstreamFields = inspectFields(downstream.fields, ["Full_Name__c", "Name", "Company__c"]);
+    if (includeMappingMetadata) {
+      phase = "mapping-metadata";
+      const recordTypePicklists = Object.fromEntries(await Promise.all(Object.entries(binding.recordTypes).map(async ([name, id]) => {
+        const response = await get(`/services/data/v${version}/ui-api/object-info/Lead/picklist-values/${id}`);
+        if (!object(response) || !object(response.picklistFieldValues)) throw new Error("Missing record-type choices");
+        const choices = Object.fromEntries(Object.entries(response.picklistFieldValues)
+          .filter(([field]) => (SALESFORCE_MAPPING_FIELDS as readonly string[]).includes(field))
+          .map(([field, detail]) => {
+            if (!object(detail) || !Array.isArray(detail.values)) throw new Error("Invalid choices");
+            return [field, { controllerValues: detail.controllerValues,
+              values: detail.values.filter(object).map(value => ({ value: value.value, label: value.label, validFor: value.validFor })) }];
+          }));
+        return [name, choices];
+      })));
+      const mapping = { leadCreateable: lead.createable === true,
+          requiredFields: leadFields.filter(object).filter(field => field.createable === true &&
+          field.nillable === false && field.defaultedOnCreate === false).map(field => String(field.name)),
+          fields: inspectFields(leadFields, SALESFORCE_MAPPING_FIELDS),
+          downstreamFields: inspectFields(downstream.fields, [...SALESFORCE_MAPPING_FIELDS, "Full_Name__c", "Name", "Company__c", "Comments__c", "Mobile__c"]),
+          recordTypePicklists };
+      const mappingVerified = salesforceMappingMetadataMatches(mapping);
+      return { ...summary, ready: mappingVerified, phase: "complete" as const, downstreamFields, mappingVerified, mapping };
+    }
     return { ...summary, ready: downstreamFields.every(field => field.available),
       phase: "complete" as const, downstreamFields };
   } catch {

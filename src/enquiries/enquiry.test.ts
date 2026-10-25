@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { validateEnquiry } from "./enquiry.ts";
+import { prepareSalesforceLead } from "./salesforce-mapping.ts";
 import {
   appendGoogleSheetRow,
   createSalesforceLead,
@@ -58,7 +59,7 @@ test("provider clients form documented requests and never make network calls dur
     if (String(url).includes("sheets.googleapis.com")) {
       return Response.json({ updates: { updatedRows: 1, updatedRange: "'Hotels Enquiries'!A2:J2" } });
     }
-    if (String(url).includes("salesforce.com")) return Response.json({ id: "00Q123", success: true }, { status: 201 });
+    if (String(url).includes("salesforce.com")) return Response.json({ id: "00Q000000000001AAA", success: true }, { status: 201 });
     return new Response(null, { status: 202 });
   }) as typeof fetch;
 
@@ -66,10 +67,11 @@ test("provider clients form documented requests and never make network calls dur
     accessToken: "test-token", spreadsheetId: "sheet-id", range: "'Hotels Enquiries'!A1:J1",
     values: ["2026-09-27", "Ada"],
   }, fakeHttp);
-  await createSalesforceLead({
-    accessToken: "test-token", apiVersion: "v66.0",
-    instanceUrl: "https://ahuja.my.salesforce.com", fields: { LastName: "Ada", Company: "Ahuja" },
-  }, fakeHttp);
+  const draft = prepareSalesforceLead({ ...person, kind: "contact", service: "hotels", query: "Synthetic" }, {
+    reference: "enq-transport-test", submittedAt: new Date("2026-10-24T00:00:00Z"), pageUrl: "https://example.invalid/contact-us/",
+    locale: "en", campaign: {}, privacyNoticeVersion: "synthetic-only", noticeAcknowledgedAt: new Date("2026-10-24T00:00:00Z"),
+  });
+  await createSalesforceLead({ accessToken: "test-token", draft }, fakeHttp);
   await sendMicrosoftMail({
     accessToken: "test-token", sender: "reservations@example.com",
     to: ["team@example.com"], replyTo: ["guest@example.com"],
@@ -78,8 +80,8 @@ test("provider clients form documented requests and never make network calls dur
 
   assert.match(calls[0].url, /valueInputOption=RAW&insertDataOption=INSERT_ROWS/);
   assert.deepEqual(JSON.parse(String(calls[0].init.body)), { values: [["2026-09-27", "Ada"]] });
-  assert.match(calls[1].url, /\/services\/data\/v66\.0\/sobjects\/Lead\/$/);
-  assert.deepEqual(JSON.parse(String(calls[1].init.body)), { LastName: "Ada", Company: "Ahuja" });
+  assert.match(calls[1].url, /\/services\/data\/v68\.0\/sobjects\/Lead\/$/);
+  assert.deepEqual(JSON.parse(String(calls[1].init.body)), draft.fields);
   assert.match(calls[2].url, /\/users\/reservations%40example.com\/sendMail$/);
   assert.equal(JSON.parse(String(calls[2].init.body)).message.replyTo[0].emailAddress.address, "guest@example.com");
   for (const call of calls) {

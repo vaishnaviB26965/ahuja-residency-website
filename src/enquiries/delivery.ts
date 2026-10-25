@@ -81,7 +81,7 @@ export async function deliverEnquiry(
           break;
         }
         case "salesforce": {
-          const result = await createSalesforceLead({ ...task.payload, accessToken }, http);
+          const result = await createSalesforceLead({ draft: task.payload, accessToken }, http);
           outcome = { state: "accepted", receipt: result.leadId };
           break;
         }

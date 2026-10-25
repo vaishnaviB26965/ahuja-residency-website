@@ -75,8 +75,8 @@ databases and limited identities; no billing change was made. Public acceptance
 remains off pending the reviewed release and data-handling decisions in the
 [roadmap](ROADMAP.md#enquiry-activation-checklist). Existing telephone actions stay
 usable. Salesforce is authorized for Preview only, with hosted read-only identity
-and field-metadata access verified; its lead delivery and real guest/staff mail
-remain inactive.
+and field-metadata access verified. Its mappings and duplicate safeguards are
+prepared; lead delivery and real guest/staff mail remain inactive.
 Supabase checks both protected stages every five minutes and sends failure/recovery
 alerts through Microsoft 365 to Reservations, without a computer running.
 Cloud renewal and inbox delivery are verified; the old local monitor is paused.

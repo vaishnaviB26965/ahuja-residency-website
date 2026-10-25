@@ -1,0 +1,101 @@
+# Salesforce controlled-test notification review — October 25, 2026
+
+## Boundary
+
+Akshay requested an explanation of the proposed controlled test and everyone it
+could notify, with everything held in staging and **nothing sent until approval**.
+Only visible Setup/Flow Builder metadata was inspected. No Lead record was
+opened, queried, submitted, updated or deleted. No flow was run, debugged, saved,
+activated or deactivated. The website's CRM delivery remains disabled.
+
+The protected Vercel Preview connection targets the **live app-connect-2215
+Salesforce org**. A staging connector name is not a Salesforce sandbox. The
+existing [connection evidence](salesforce-connection-preflight-2026-10-22.md)
+does not authorize a controlled write or its notifications.
+
+## Owner and immediate notification evidence
+
+The current Flows list still opens active **Lead Auto Owner Assignment V1**,
+[`301OW000013WPtuYAG`](https://app-connect-2215.lightning.force.com/builder_platform_interaction/flowBuilder.app?flowId=301OW000013WPtuYAG).
+Its decision compares the triggering standard Lead's RecordTypeId:
+
+| Record type | Assignment label | Assigned OwnerId literal |
+| --- | --- | --- |
+| Apartment Sales `012OW000002LIGvYAO` | Assign Owner - Apartment (Sandeep) | `005OW00000CbwHRYAZ` |
+| Hotel Sales `012OW000002LIIXYA4` | Assign Owner - Hotel (Shelly) | `005OW00000CYnHBYA1` |
+
+The literal-to-user-email resolution was not independently inspected. The flow
+labels identify Sandeep/Shelly; they are not proof of the effective owner after
+every other automation. The earlier [redirect inspection](salesforce-readonly-inspection-2026-10-18.md)
+establishes email to the triggering standard Lead owner's Email in each branch.
+
+The current Flows list additionally contains active **Lead - Hotel Sales Record
+Type by UTM Campaign** (before-save; last modified October 23) and **Lead -
+One-time Hotel Sales Backfill by UTM Campaign** (scheduled; last modified October
+21). Their conditions/actions were not inspected. Their presence is another
+reason not to infer all live effects from the earlier two-flow inspection.
+
+## Assignment and delayed escalation evidence
+
+Active **Lead Assignment Notification V1**,
+[`301OW00000pCG0dYAG`](https://app-connect-2215.lightning.force.com/builder_platform_interaction/flowBuilder.app?flowId=301OW00000pCG0dYAG),
+shows an **update-only** trigger on the custom Lead, one entry condition, then
+Owner is User? → Set Recipient → Get Notif Type → Notification. Its entry
+condition and full recipient/action configuration were not resolved in this
+inspection; do not describe it as a confirmed initial-create email.
+
+Active **Lead Escalation Matrix V16**,
+[`301OW000012mXWMYA2`](https://app-connect-2215.lightning.force.com/builder_platform_interaction/flowBuilder.app?flowId=301OW000012mXWMYA2),
+shows a custom Lead create-or-update trigger. The canvas exposes paths labeled
+4, 12 and 24 hours. For each branch inspected, user IDs are added to
+`varRecipientids` before a custom notification action, and the same users' Email
+fields are added to `varEmailAddresses` before a Send Email action.
+
+| Path label | Hotel recipient collection | Apartment recipient collection |
+| --- | --- | --- |
+| 4 hours | Users looked up by Username `mamta.pratap@ahujaresidency.com` and `shelly.bhutani@ahujaresidency.com` | User whose ID equals the custom Lead owner's ManagerId |
+| 12 hours | Users looked up by Username `rudra.singh@ahujaresidency.com`, `namrata.bhujel@ahujaresidency.com`, `medha.tiwari@ahujaresidency.com` | User looked up by Username `sandeep@ahujaresidency.com` |
+| 24 hours | First User with ProfileId `00ef6000001A2JJAA0`, unsorted | First User with that same ProfileId, unsorted |
+
+These are **User lookup criteria**, not verified actual User.Email values or
+proof of delivery. In particular, the manager and the unsorted profile match
+cannot yet be named reliably. Do not claim the 24-hour branch notifies all admins.
+
+Hotel decisions at all three path labels require custom record type developer
+name `Hotel_Sales` AND Lead Status `New`. The inspected four-hour Apartment
+decision requires `Apartment_Sales` AND `Not Contacted`; this differs from the
+earlier redirect's configured initial status `New`. The twelve-/twenty-four-hour
+Apartment outcome conditions were not inspected. The four-hour Hotel email
+action resolves Recipient Addresses to `varEmailAddresses`, has empty CC/BCC,
+Sender Type `CurrentUser`, and subject `Level 1 Escalation – Lead Pending for 4
+Hours`. Other Send Email/custom-notification actions' complete inputs remain
+unverified.
+
+The Start menu reports **four scheduled paths**, although only three labeled
+paths were visible on the inspected canvas. Exact offsets, time source and the
+fourth path were not resolved. These findings establish potential delayed
+notifications, not a complete automation audit or a safe test-recipient allowlist.
+
+## Proposed test, not approved or executed
+
+The first CRM write rehearsal would use one plainly marked synthetic Hotel
+request and one Apartment request, sequentially, each with a unique saved
+reference and controlled contact details. Expected baseline: one standard Lead
+per request and one operational custom Lead from the existing redirect, followed
+by read-only field/owner verification. Replaying the **same saved submission**
+would test the website journal's duplicate guard; it must not issue a new create
+or PATCH/upsert. Live timeout/error injection is outside this proposal.
+
+Website staff/guest mail would be excluded from this CRM-only rehearsal; the
+plan guard already rejects combining those channels with CRM. Production Sheet
+writes, ordinary staff mail, Production deployment and WordPress changes are
+outside scope. Existing cloud failure alerts to Reservations are separate and
+could still report an incident.
+
+To satisfy full staging isolation, verify a Salesforce sandbox connection and
+its email/automation isolation before requesting write approval. If a live-org
+test is ever proposed instead, approval must explicitly identify the live org,
+record effects, effective recipients including delayed actions, and disposition
+of test records. A TEST label does not suppress native Salesforce automation.
+Do not assume that editing/closing/deleting records is harmless cleanup: the
+standard Lead redirect runs on updates too. Unknown outcomes remain held.

@@ -1,24 +1,27 @@
+import { assertSalesforceLeadDraft, type SalesforceLeadDraft } from "./salesforce-mapping.ts";
+
 type Http = typeof fetch;
 
 export class ProviderRequestError extends Error {
   readonly outcome: "rejected" | "unknown";
   readonly retryable: boolean;
   readonly retryAfterMs?: number;
+  readonly reason?: "salesforce-duplicate";
 
-  constructor(message: string, outcome: "rejected" | "unknown", retryAfterMs?: number) {
+  constructor(message: string, outcome: "rejected" | "unknown", retryAfterMs?: number, reason?: "salesforce-duplicate") {
     super(message);
     this.outcome = outcome;
     this.retryable = retryAfterMs !== undefined;
     this.retryAfterMs = retryAfterMs;
+    this.reason = reason;
   }
 }
 
 // A timeout or malformed success may follow a completed non-idempotent write.
 // Do not automatically repeat those requests: reconcile with the provider first.
-async function request(http: Http, url: string | URL, init: RequestInit, label: string) {
-  let response: Response;
+async function transport(http: Http, url: string | URL, init: RequestInit, label: string) {
   try {
-    response = await http(url, {
+    return await http(url, {
       ...init,
       cache: "no-store",
       redirect: "error",
@@ -27,6 +30,10 @@ async function request(http: Http, url: string | URL, init: RequestInit, label: 
   } catch {
     throw new ProviderRequestError(`${label} outcome unknown`, "unknown");
   }
+}
+
+async function request(http: Http, url: string | URL, init: RequestInit, label: string) {
+  const response = await transport(http, url, init, label);
   if (!response.ok) {
     const rejected = response.status >= 400 && response.status < 500 && response.status !== 408;
     throw new ProviderRequestError(
@@ -88,25 +95,41 @@ export async function appendGoogleSheetRow(
 export async function createSalesforceLead(
   input: {
     accessToken: string;
-    apiVersion: string;
-    instanceUrl: string;
-    fields: Record<string, string | number>;
+    draft: SalesforceLeadDraft;
   },
   http: Http = fetch,
 ) {
-  const url = salesforceLeadUrl(input.instanceUrl, input.apiVersion);
-  const response = await request(http, url, {
+  assertSalesforceLeadDraft(input.draft);
+  const url = salesforceLeadUrl(input.draft.instanceUrl, input.draft.apiVersion);
+  const response = await transport(http, url, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${input.accessToken}`,
       "Content-Type": "application/json",
+      "Sforce-Duplicate-Rule-Header": "allowSave=false; includeRecordDetails=false; runAsCurrentUser=true",
     },
-    body: JSON.stringify(input.fields),
+    body: JSON.stringify(input.draft.fields),
     cache: "no-store",
   }, "Salesforce Lead create");
+  if (!response.ok) {
+    // Inspect only stable error codes; never return duplicate record details/messages.
+    let duplicate = false;
+    if (response.status === 400) {
+      try {
+        const errors: unknown = await response.json();
+        duplicate = Array.isArray(errors) && errors.some(error => isObject(error) &&
+          (error.errorCode === "DUPLICATES_DETECTED" || error.errorCode === "DUPLICATE_VALUE"));
+      } catch { /* A malformed rejection still cannot authorize a retry. */ }
+    }
+    if (duplicate) throw new ProviderRequestError("Salesforce duplicate blocked", "rejected", undefined, "salesforce-duplicate");
+    const rejected = response.status >= 400 && response.status < 500 && response.status !== 408;
+    throw new ProviderRequestError(`Salesforce Lead create failed (${response.status})`, rejected ? "rejected" : "unknown",
+      response.status === 429 ? retryDelay(response.headers.get("retry-after")) : undefined);
+  }
   if (response.status !== 201) throw new ProviderRequestError(`Salesforce Lead create failed (${response.status})`, "unknown");
   const result = await readReceipt(response, "Salesforce receipt unknown");
-  if (!isObject(result) || result.success !== true || typeof result.id !== "string" || !result.id) {
+  if (!isObject(result) || result.success !== true || typeof result.id !== "string" || !/^00Q[A-Za-z0-9]{12}(?:[A-Za-z0-9]{3})?$/.test(result.id) ||
+    (result.errors !== undefined && (!Array.isArray(result.errors) || result.errors.length !== 0))) {
     throw new ProviderRequestError("Salesforce did not confirm a Lead ID", "unknown");
   }
   return { leadId: result.id };

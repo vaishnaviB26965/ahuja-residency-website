@@ -112,18 +112,24 @@ the `salesforce/ahuja-website-staging` connector, its identity/API/offline grant
 `ahuja-residences-website` **Preview**. The connector and authorized installation
 are created, dashboard token issuance passed, and the new Salesforce app's
 365-day refresh-token limit and enforced IP restrictions were verified. The
-protected Preview `dpl_2eaGSdk4L4oHHVkmH33QPJDDoayG` subsequently passed the actual
-hosted OIDC → Connect → Salesforce identity and metadata check for both standard
-record types and the downstream custom object's name/company bounds.
+protected Preview `dpl_44fJu5HZx7vyGsqJjUKHiUkEaMvX` subsequently passed the actual
+hosted OIDC → Connect → Salesforce identity and complete prepared-mapping
+metadata check for both standard record types and downstream field bounds.
 Production and Development links and triggers are off; a real Development OIDC
 exchange was denied. The credential is write-capable within Sohan's permissions;
 the staging name does not isolate the live org. No Lead records were queried or
 submitted, and the Production deployment list and recovery URLs were unchanged.
-See the [hosted connection evidence](research/salesforce-connection-preflight-2026-10-22.md#october-24-hosted-read-only-verification)
+See the [mapping and verification evidence](research/salesforce-connection-preflight-2026-10-22.md#october-24-mapping-and-duplicate-safeguards)
 for the protected URL, identifiers and verification limits, and ROADMAP.md for
-the remaining mapping/reconciliation checks before CRM activation. This setup
+the remaining controlled CRM/automation checks before activation. This setup
 does not authorize live CRM dispatch or changes to existing Salesforce/WordPress
 automation.
+
+On October 25 Akshay authorized independent code review and local-main integration
+of the prepared Salesforce slice. The [review and isolated verification evidence](research/salesforce-connection-preflight-2026-10-22.md#october-25-independent-review-and-local-integration)
+records the result. Remote main must remain unpushed while the staging-only
+instruction applies: its Git integration triggers Production deployment. This
+code integration does not enable CRM dispatch or approve a controlled Lead test.
 
 ### Salesforce read-only Preview check
 
@@ -154,6 +160,86 @@ probe checks the name/company limits on that downstream object. Errors expose
 only a check phase and safe HTTP status, without provider bodies or exceptions.
 The route is a manual verification tool; it is not attached to a cron or monitor.
 The normal enquiry runtime still sets Salesforce routing to null.
+
+With `?details=mappings`, the same protected GET also reads both standard record
+types' UI API picklist metadata. It uses the mapping contract's pinned API v68.0,
+requires Lead create capability, and checks every selected field's type, access
+and lower bound, all non-default required fields, downstream name/company/comment
+bounds and the approved record-type choices against `salesforce-schema.json`.
+New required fields, removed choices, reduced limits or new picklist dependencies
+fail `mappingVerified`; this is still a read-only preflight, not permission to send.
+The default check remains four fixed GETs; detailed mapping inspection adds two.
+A future sender must require this preflight before enabling dispatch; draft
+validation itself is deliberately offline and does not re-read provider metadata.
+
+### Prepared Salesforce mapping and duplicate contract
+
+`salesforce-mapping.ts` owns `ahuja-website-lead-v1`, an offline draft builder for
+the eight legacy form kinds and the expanded Company Housing variant. The only
+planned write is standard Lead creation in the approved Preview-connected org.
+The generic arbitrary field/destination mapping has been removed. Runtime CRM
+routing remains null and the normal queue rejects every Salesforce task; there
+is no environment flag, public request field or automatic job that activates it.
+
+The draft retains legacy record types: Apartment Sales for Apartment, Contact
+and Partner; Hotel Sales for Hotel, Managed Housing, Restaurant and both Banquet
+forms. It does not set Owner ID or change the existing ownership/redirect flows.
+Both types use Status `New`; Apartment uses source `Website inquiries`, while
+Hotel uses `Website`, matching the actual UI API choices. A controlled write test
+must still confirm actual ownership and downstream automation.
+
+All normalized form fields, form/version, reference, locale, source page,
+property/venue context, consented attribution and notice acknowledgement are
+retained in standard Description, which the existing redirect maps to custom
+Comments. A reference and SHA-256 of that complete source precede the summary.
+Structured fields additionally receive the verified email/phone, date/count,
+service and exact picklist values. Source-specific details without a dedicated
+verified field remain in the summary: Housing residents/units are not guessed
+to be adult/attendee counts, nor are duration ranges forced into month choices.
+
+Structured names use the narrowest downstream bound (Apartment 40, Hotel 80),
+and Company uses 50. Longer values have a grapheme-safe abbreviated label ending
+`… [full in comments]`; the full value remains in the summary and unchanged
+Sheet/journal input. Oversized optional email, tracking values or URLs are omitted
+from their short structured fields with an explicit mapping note, rather than
+altered into a false value. Unknown optional picklist values also remain in the
+summary. No package-owned external ID field is reused. Lead `Hotels__c` is
+deliberately omitted: its text definition differs from the custom object's lookup,
+whose resolution contract is unverified. Property name/ID/page remain in the summary.
+
+Duplicate safeguards are independent of Salesforce's matching heuristics:
+
+- The immutable plan and atomic `(reference, task)` claim commit before sending.
+  Accepted, unknown and interrupted attempts cannot create another Lead on retry.
+  Only a confirmed quota rejection is eligible for backoff; duplicate-rule
+  rejections are non-retryable. HTTP 201 must contain a successful standard Lead ID.
+- The create transport requests `allowSave=false`, `includeRecordDetails=false`
+  and `runAsCurrentUser=true` through Salesforce's
+  [Duplicate Rule Header](https://developer.salesforce.com/docs/platform/api-rest/guide/headers-duplicaterules.html).
+  It never bypasses a duplicate alert, performs PATCH/upsert, or writes custom Lead.
+  It discards provider messages and matching-record details.
+- `reconcileSalesforceLead` is an unattached read-only operator helper using the
+  saved draft. It bounds standard Lead candidates by type, original submission
+  time and email (or the display name when email could not fit), reads at most
+  201 candidates including deleted records, then requires the complete reference,
+  fingerprint and summary match. It never merges on email alone. Missing,
+  ambiguous, changed, deleted, paginated or unavailable results remain held;
+  even an exact match does not authorize another create or mutate the journal.
+  Keep query URLs, candidate bodies and credentials out of logs.
+- Description is not a unique/filterable Salesforce key. The journal supplies
+  the atomic claim; the summary supplies reconciliation evidence. It does not
+  establish distributed exactly-once delivery. A new independent enquiry from
+  the same guest is not automatically merged with an earlier request.
+
+The plan builder rejects combining Salesforce with either application staff or
+guest mail until a reviewed notification policy resolves the existing CRM email
+actions. Current synthetic Sheets/Microsoft delivery is unchanged because its CRM
+route is null. Keep the legacy Apartment check-in → custom Event Date and
+Restaurant booking date → Follow-up Date behavior visible for business review;
+expanded Housing retains the legacy Hotel Sales route. These choices, owner/mail
+effects and complete custom-record propagation must be confirmed before a
+separately approved controlled Lead test. No test Lead is approved by preparing
+this code, and no Salesforce configuration or Production grant was changed.
 
 ### Runtime and activation contract
 

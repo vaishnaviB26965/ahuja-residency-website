@@ -4,8 +4,49 @@ import { randomUUID, createHash } from "node:crypto";
 import { Pool } from "pg";
 import { PostgresEnquiryJournal, EnquiryConflict } from "./journal.ts";
 import { buildEnquiryDeliveryPlan } from "./delivery-plan.ts";
+import { deliverEnquiry } from "./delivery.ts";
 
 const database = process.env.ENQUIRY_TEST_DATABASE_URL;
+
+test("durable Salesforce claims prevent replay after success, timeout, duplicate rejection or receipt outage", { skip: !database }, async () => {
+  const url = new URL(database!);
+  assert.ok(["localhost", "127.0.0.1"].includes(url.hostname) && url.pathname.endsWith("_enquiry_rehearsal"));
+  const pool = new Pool({ connectionString: database, max: 5 });
+  const references: string[] = [];
+  try {
+    for (const mode of ["accepted", "timeout", "duplicate", "receipt-outage"] as const) {
+      const reference = `enq-${randomUUID()}`; references.push(reference);
+      const now = new Date();
+      const plan = buildEnquiryDeliveryPlan({ kind: "contact", fullName: "TEST CRM Journal", email: "synthetic@example.invalid",
+        phone: "00123456789", service: "hotels", query: "Synthetic only" }, {
+        reference, submittedAt: now, noticeAcknowledgedAt: now, privacyNoticeVersion: "synthetic-only",
+        pageUrl: "https://example.invalid/contact-us/", locale: "en", campaign: {},
+      }, { sheets: null, salesforce: { environment: "preview" }, staffMail: null, guestMail: null });
+      const store = new PostgresEnquiryJournal(pool);
+      await store.accept({ key: randomUUID(), reference, payloadHash: "synthetic", plan, retentionDays: 1 });
+      let calls = 0;
+      const http = (async (_url, init) => {
+        calls++; assert.equal(init?.method, "POST");
+        if (mode === "timeout") throw new Error("Synthetic timeout after a possibly accepted create");
+        if (mode === "duplicate") return Response.json([{ errorCode: "DUPLICATES_DETECTED", message: "Private details" }], { status: 400 });
+        return Response.json({ success: true, id: "00Q000000000001AAA" }, { status: 201 });
+      }) as typeof fetch;
+      const journal = store.deliveryJournal();
+      const active = mode === "receipt-outage" ? { ...journal, async record() { throw new Error("Synthetic storage outage"); } } : journal;
+      const attempts = await Promise.allSettled([1, 2].map(() => deliverEnquiry(reference, plan, active, { salesforce: "synthetic" }, http)));
+      assert.equal(attempts.filter(attempt => attempt.status === "rejected").length, mode === "receipt-outage" ? 1 : 0);
+      await deliverEnquiry(reference, plan, new PostgresEnquiryJournal(pool).deliveryJournal(), { salesforce: "synthetic" }, http);
+      assert.equal(calls, 1, `${mode} must not cause another provider create`);
+      const state = (await pool.query("SELECT state,retryable,receipt FROM enquiry.tasks WHERE reference=$1", [reference])).rows[0];
+      assert.equal(state.state, { accepted: "accepted", timeout: "unknown", duplicate: "rejected", "receipt-outage": "in_flight" }[mode]);
+      assert.equal(state.retryable, false);
+      assert.equal(state.receipt, mode === "accepted" ? "00Q000000000001AAA" : null);
+    }
+  } finally {
+    await pool.query("DELETE FROM enquiry.requests WHERE reference=ANY($1::text[])", [references]);
+    await pool.end();
+  }
+});
 test("PostgreSQL acceptance survives restart, duplicate races and interrupted delivery", { skip: !database }, async () => {
   const url = new URL(database!);
   assert.ok(["localhost", "127.0.0.1"].includes(url.hostname) && url.pathname.endsWith("_enquiry_rehearsal"), "Use the isolated local rehearsal database only");

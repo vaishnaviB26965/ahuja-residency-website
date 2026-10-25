@@ -1,0 +1,320 @@
+{
+  "verifiedOn": "2026-10-24",
+  "fields": {
+    "RecordTypeId": {
+      "type": "reference",
+      "length": 18,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "LastName": {
+      "type": "string",
+      "length": 80,
+      "createable": true,
+      "required": true,
+      "restrictedPicklist": false
+    },
+    "Company": {
+      "type": "string",
+      "length": 255,
+      "createable": true,
+      "required": true,
+      "restrictedPicklist": false
+    },
+    "Email": {
+      "type": "email",
+      "length": 80,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Phone": {
+      "type": "phone",
+      "length": 40,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Description": {
+      "type": "textarea",
+      "length": 32000,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "LeadSource": {
+      "type": "picklist",
+      "length": 255,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Status": {
+      "type": "picklist",
+      "length": 255,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Check_in_Date__c": {
+      "type": "date",
+      "length": 0,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Check_out_Date__c": {
+      "type": "date",
+      "length": 0,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Booking_Date__c": {
+      "type": "date",
+      "length": 0,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Duration__c": {
+      "type": "picklist",
+      "length": 255,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Type__c": {
+      "type": "picklist",
+      "length": 255,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": true
+    },
+    "What_is_Your_Query_About__c": {
+      "type": "picklist",
+      "length": 255,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": true
+    },
+    "Banquets_Location__c": {
+      "type": "picklist",
+      "length": 255,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": true
+    },
+    "Event_Date__c": {
+      "type": "date",
+      "length": 0,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Event_Type__c": {
+      "type": "textarea",
+      "length": 255,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Event_Type_Banquet__c": {
+      "type": "picklist",
+      "length": 255,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": true
+    },
+    "Hotel__c": {
+      "type": "url",
+      "length": 255,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Location__c": {
+      "type": "string",
+      "length": 255,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "No_of_Adult__c": {
+      "type": "double",
+      "length": 0,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "No_of_Child__c": {
+      "type": "double",
+      "length": 0,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "Number_of_Attendees__c": {
+      "type": "double",
+      "length": 0,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "utm_sources__c": {
+      "type": "string",
+      "length": 100,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "utm_mediums__c": {
+      "type": "string",
+      "length": 100,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "utm_campaigns__c": {
+      "type": "string",
+      "length": 100,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "utm_terms__c": {
+      "type": "string",
+      "length": 100,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    },
+    "utm_contents__c": {
+      "type": "string",
+      "length": 100,
+      "createable": true,
+      "required": false,
+      "restrictedPicklist": false
+    }
+  },
+  "picklists": {
+    "apartment": {
+      "Banquets_Location__c": [
+        "Banquet Location",
+        "Oasis Banquet Hall, AR Suites, KLJ Square (Sector 83, Gurugram)",
+        "KLJ, Lawns, AR Suites, KLJ Square (Sector 83, Gurugram)",
+        "Oasis Banquet Hall, AIR by Ahuja Residences (Sector 25, Gurugram)",
+        "Oasis Banquet Hall, Ahuja Residency Mayfield Garden (Sector 51, Gurugram)"
+      ],
+      "Duration__c": [
+        "1 month",
+        "2 month",
+        "3 month",
+        "4 month",
+        "5 month",
+        "6 month",
+        "7 month",
+        "8 month",
+        "9 month",
+        "10 month",
+        "11 month",
+        "12 month",
+        "12+ month"
+      ],
+      "Event_Type_Banquet__c": [
+        "Event Type",
+        "Wedding",
+        "Corporate",
+        "Christmas Party",
+        "New Year Party",
+        "Others"
+      ],
+      "LeadSource": [
+        "Website inquiries",
+        "Social Media",
+        "OTAs (Airbnb, booking.com) Out of Scope",
+        "Brokers",
+        "Referrals",
+        "Online Channel Partners",
+        "Outlook"
+      ],
+      "Status": [
+        "New",
+        "Qualified",
+        "Unqualified",
+        "In Progress"
+      ],
+      "Type__c": [
+        "Services",
+        "Hotel",
+        "Suites",
+        "Apartment"
+      ],
+      "What_is_Your_Query_About__c": [
+        "Hotels",
+        "Service Apartments",
+        "Banquets",
+        "Meeting Rooms",
+        "Others"
+      ]
+    },
+    "hotel": {
+      "Banquets_Location__c": [
+        "Banquet Location",
+        "Oasis Banquet Hall, AR Suites, KLJ Square (Sector 83, Gurugram)",
+        "KLJ, Lawns, AR Suites, KLJ Square (Sector 83, Gurugram)",
+        "Oasis Banquet Hall, AIR by Ahuja Residences (Sector 25, Gurugram)",
+        "Oasis Banquet Hall, Ahuja Residency Mayfield Garden (Sector 51, Gurugram)"
+      ],
+      "Duration__c": [
+        "1 month",
+        "2 month",
+        "3 month",
+        "4 month",
+        "5 month",
+        "6 month",
+        "7 month",
+        "8 month",
+        "9 month",
+        "10 month",
+        "11 month",
+        "12 month",
+        "12+ month"
+      ],
+      "Event_Type_Banquet__c": [
+        "Event Type",
+        "Wedding",
+        "Corporate",
+        "Christmas Party",
+        "New Year Party",
+        "Others"
+      ],
+      "LeadSource": [
+        "Website",
+        "Instagram",
+        "Email",
+        "Whatsapp"
+      ],
+      "Status": [
+        "New",
+        "Qualified",
+        "Unqualified",
+        "In Progress"
+      ],
+      "Type__c": [
+        "Services",
+        "Hotel",
+        "Suites",
+        "Apartment"
+      ],
+      "What_is_Your_Query_About__c": [
+        "Hotels",
+        "Service Apartments",
+        "Banquets",
+        "Meeting Rooms",
+        "Others"
+      ]
+    }
+  }
+}

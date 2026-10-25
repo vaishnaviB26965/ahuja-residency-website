@@ -15,18 +15,21 @@ const context: DeliveryContext = {
 const contact = { ...person, kind: "contact" as const, service: "hotels", query: "A room, please." };
 const routing: EnquiryRouting = {
   sheets: { environment: "preview" },
-  salesforce: {
-    instanceUrl: "https://example.my.salesforce.com", apiVersion: "v66.0",
-    fields: { LastName: "fullName", Email: "email", Phone: "phone", Description: "query" },
-    constants: { Company: "Test Company" },
-  },
+  salesforce: null,
   staffMail: { sender: "sender@example.com", subject: "Enquiry" },
   guestMail: { sender: "sender@example.com", replyTo: ["team@example.com"],
     subject: "Enquiry received", text: "Your enquiry was received. This is not a booking confirmation." },
 };
 
-test("routes Contact once to the provisioned TEST schema with attribution and reference", () => {
+// Exercise processor fan-out independently of the closed CRM/mail activation policy.
+function buildTestDeliveryPlan() {
   const plan = buildEnquiryDeliveryPlan(contact, context, routing);
+  const crm = buildEnquiryDeliveryPlan(contact, context, { sheets: null, salesforce: { environment: "preview" }, staffMail: null, guestMail: null });
+  return [plan[0], ...crm, ...plan.slice(1)];
+}
+
+test("routes Contact once to the provisioned TEST schema with attribution and reference", () => {
+  const plan = buildTestDeliveryPlan();
   assert.deepEqual(plan.map((task) => task.id), ["sheet-1713927453", "salesforce-lead", "staff-email", "guest-email"]);
   assert.equal(plan[0].provider, "sheets");
   if (plan[0].provider !== "sheets") return;
@@ -48,7 +51,7 @@ test("routes Contact once to the provisioned TEST schema with attribution and re
   const production = buildEnquiryDeliveryPlan(contact, context, {
     ...routing, sheets: { environment: "production" },
   });
-  assert.equal(production.length, 4);
+  assert.equal(production.length, 3);
   assert.equal(production[0].provider, "sheets");
   if (production[0].provider === "sheets") assert.equal(production[0].payload.sheetId, 164694091);
 });
@@ -96,8 +99,8 @@ test("fails closed on incomplete routing, wrong worksheets and unsafe context", 
   }), /Unknown Google tracker environment/);
   assert.throws(() => buildEnquiryDeliveryPlan(contact, { ...context, privacyNoticeVersion: undefined }, routing), /privacy notice/);
   assert.throws(() => buildEnquiryDeliveryPlan(contact, context, {
-    ...routing, salesforce: { ...routing.salesforce!, fields: { LastName: "eventType" } },
-  }), /missing a source/);
+    ...routing, salesforce: { environment: "preview" },
+  }), /reviewed notification policy/);
   assert.throws(() => buildEnquiryDeliveryPlan(contact, context, {
     ...routing, staffMail: { ...routing.staffMail!, sender: "x@example.com\nBcc:y@example.com" },
   }), /Invalid email routing/);
@@ -111,7 +114,7 @@ test("fails closed on incomplete routing, wrong worksheets and unsafe context", 
 // reconciliation; none of these fixtures is imported by application code.
 function mockJournal() {
   const entries = new Map<string, { fingerprint: string; outcome?: DeliveryOutcome }>();
-  const acceptedPlan = enquiryPlanFingerprint(buildEnquiryDeliveryPlan(contact, context, routing));
+  const acceptedPlan = enquiryPlanFingerprint(buildTestDeliveryPlan());
   const journal: DeliveryJournal = {
     async verifyPlan(ref, fingerprint) {
       if (ref !== context.reference || fingerprint !== acceptedPlan) throw new Error("Plan changed or not accepted");
@@ -149,14 +152,14 @@ function fakeProvider(calls: string[], failing?: "timeout" | "quota" | "rejected
       if (failing) return new Response("private response", { status: failing === "quota" ? 429 : 400 });
       return Response.json({ updates: { updatedRows: 1, updatedRange: "'Contact Us Enquiries'!A2:AF2" } });
     }
-    if (href.includes("salesforce.com")) return Response.json({ success: true, id: "test-lead" }, { status: 201 });
+    if (href.includes("salesforce.com")) return Response.json({ success: true, id: "00Q000000000001AAA" }, { status: 201 });
     return new Response(null, { status: 202 });
   }) as typeof fetch;
 }
 const tokens = { sheets: "test", salesforce: "test", mail: "test" };
 
 test("concurrent and repeated delivery does not repeat accepted destinations", async () => {
-  const plan = buildEnquiryDeliveryPlan(contact, context, routing);
+  const plan = buildTestDeliveryPlan();
   const { journal } = mockJournal();
   const calls: string[] = [];
   const run = () => deliverEnquiry(context.reference, plan, journal, tokens, fakeProvider(calls));
@@ -168,7 +171,7 @@ test("concurrent and repeated delivery does not repeat accepted destinations", a
 });
 
 test("uncertain delivery is held for reconciliation while other destinations complete", async () => {
-  const plan = buildEnquiryDeliveryPlan(contact, context, routing);
+  const plan = buildTestDeliveryPlan();
   const { journal, entries } = mockJournal();
   const calls: string[] = [];
   const first = await deliverEnquiry(context.reference, plan, journal, tokens, fakeProvider(calls, "timeout"));
@@ -182,7 +185,7 @@ test("uncertain delivery is held for reconciliation while other destinations com
 });
 
 test("only a known retryable rejection is eligible for later retry", async () => {
-  const plan = buildEnquiryDeliveryPlan(contact, context, routing);
+  const plan = buildTestDeliveryPlan();
   const { journal, entries } = mockJournal();
   const calls: string[] = [];
   await deliverEnquiry(context.reference, plan, journal, tokens, fakeProvider(calls, "quota"));
@@ -195,7 +198,7 @@ test("only a known retryable rejection is eligible for later retry", async () =>
 });
 
 test("one unavailable identity leaves its task pending while other destinations finish", async () => {
-  const plan = buildEnquiryDeliveryPlan(contact, context, routing);
+  const plan = buildTestDeliveryPlan();
   const { journal, entries } = mockJournal();
   const calls: string[] = [];
   const result = await deliverEnquiry(context.reference, plan, journal, { ...tokens, salesforce: "" }, fakeProvider(calls));
@@ -208,7 +211,7 @@ test("one unavailable identity leaves its task pending while other destinations 
 });
 
 test("missing access, changed plans and journal outages cannot silently send or resend", async () => {
-  const plan = buildEnquiryDeliveryPlan(contact, context, routing);
+  const plan = buildTestDeliveryPlan();
   const { journal } = mockJournal();
   const calls: string[] = [];
   assert.equal((await deliverEnquiry(context.reference, plan, journal, {}, fakeProvider(calls))).complete, false);
@@ -226,17 +229,18 @@ test("missing access, changed plans and journal outages cannot silently send or 
 
 test("provider clients reject unsafe endpoints and treat malformed success as uncertain", async () => {
   const calls: string[] = [];
-  const sf = { accessToken: "test", apiVersion: "v66.0", fields: { LastName: "Test", Company: "Test" } };
+  const crm = buildTestDeliveryPlan().find(task => task.provider === "salesforce")!;
+  const sf = { accessToken: "test", draft: crm.payload };
   for (const instanceUrl of ["http://example.my.salesforce.com", "https://example.com", "https://example.my.salesforce.com/other", "https://example.my.salesforce.com:1234"] ) {
-    await assert.rejects(createSalesforceLead({ ...sf, instanceUrl }, fakeProvider(calls)), /Invalid Salesforce/);
+    await assert.rejects(createSalesforceLead({ ...sf, draft: { ...sf.draft, instanceUrl } }, fakeProvider(calls)), /Invalid Salesforce/);
   }
   assert.equal(calls.length, 0);
   const malformed = (async () => new Response("not json", { status: 200 })) as typeof fetch;
   await assert.rejects(appendGoogleSheetRow({ accessToken: "test", spreadsheetId: "test", range: "A:G", values: [] }, malformed),
     (error: unknown) => error instanceof ProviderRequestError && error.outcome === "unknown" && !error.retryable);
   const falseSuccess = (async () => Response.json({ id: "test", success: false }, { status: 201 })) as typeof fetch;
-  await assert.rejects(createSalesforceLead({ ...sf, instanceUrl: "https://example.my.salesforce.com" }, falseSuccess), /did not confirm/);
+  await assert.rejects(createSalesforceLead(sf, falseSuccess), /did not confirm/);
   const quota = (async () => new Response(null, { status: 429, headers: { "Retry-After": "300" } })) as typeof fetch;
-  await assert.rejects(createSalesforceLead({ ...sf, instanceUrl: "https://example.my.salesforce.com" }, quota),
+  await assert.rejects(createSalesforceLead(sf, quota),
     (error: unknown) => error instanceof ProviderRequestError && error.retryAfterMs === 300_000);
 });
