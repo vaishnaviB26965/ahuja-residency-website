@@ -17,8 +17,7 @@ const routing: EnquiryRouting = {
   sheets: { environment: "preview" },
   salesforce: null,
   staffMail: { sender: "sender@example.com", subject: "Enquiry" },
-  guestMail: { sender: "sender@example.com", replyTo: ["team@example.com"],
-    subject: "Enquiry received", text: "Your enquiry was received. This is not a booking confirmation." },
+  guestMail: { sender: "sender@example.com" },
 };
 
 // Exercise processor fan-out independently of the closed CRM/mail activation policy.

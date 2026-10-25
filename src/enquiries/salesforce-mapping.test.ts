@@ -111,7 +111,7 @@ test("CRM plans cannot combine with application mail or production Sheets; norma
   assert.throws(() => buildEnquiryDeliveryPlan(forms[2], context, { ...routing, sheets: { environment: "production" } }), /Preview only/);
   assert.throws(() => buildEnquiryDeliveryPlan(forms[2], context, { ...routing, staffMail: { transport: "microsoft-staging" } }), /notification policy/);
   assert.throws(() => buildEnquiryDeliveryPlan(forms[2], context, { ...routing,
-    guestMail: { sender: "a@example.invalid", replyTo: [], subject: "Synthetic", text: "Synthetic" } }), /notification policy/);
+    guestMail: { sender: "a@example.invalid" } }), /notification policy/);
 });
 
 function metadata() {

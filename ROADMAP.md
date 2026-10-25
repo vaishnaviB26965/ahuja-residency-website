@@ -1112,14 +1112,17 @@ and staff routing remains inactive, and Salesforce remains read-only.
   message were observed; a repeated submission produced no duplicate.
 - [ ] Enable real staff recipients only in a reviewed release. Current Preview
   sends synthetic leads only to Gmail, with intended To/CC in the body.
-  Guest acknowledgement wording is recovered from WordPress: "Thank you for your
-  enquiry! Our team will get back to you shortly." The old site's auto-reply is
-  enabled; October 20 read-only checks confirmed Hotel, Contact and Managed Housing
-  and recorded the exact subject/body in
-  [the routing evidence](research/wordpress-enquiry-routing-2026-09-26.md#guest-acknowledgement-recheck--october-20-2026).
-  Carrying forward that copy, the proposed guest-only recipients and team Reply-To,
-  and testing guest inbox delivery remain the new-site mail contract. Salesforce notification overlap
-  remains subject to read-only inspection and a future CRM integration approval.
+- [x] Prepare guest acknowledgement wording and offline envelope checks. English
+  and Japanese copy now includes the saved reference, receipt-only disclaimer
+  and invitation to reply, without promising a response time. The inactive plan
+  uses one guest To, no CC and the operational team's Reply-To. All eight kinds
+  plus expanded Housing have offline copy/recipient coverage; see the
+  [October 25 wording and form checks](research/enquiry-form-qa-2026-10-25/README.md).
+- [ ] Approve the guest-only envelope's deliberate replacement of legacy CCs and
+  personal Reply-To headers, then separately verify real provider/inbox delivery.
+  Runtime guest sending remains disabled. Existing WordPress wording/headers are
+  preserved as [historical evidence](research/wordpress-enquiry-routing-2026-09-26.md#guest-acknowledgement-recheck--october-20-2026).
+  Salesforce notification overlap remains a separate activation gate.
 
 #### Row schemas and staff workflow
 
@@ -1386,6 +1389,12 @@ Use the same reference in Sheet rows, Salesforce data and email subjects.
    Cover invalid/missing fields, new Housing optional phone, non-ASCII/Japanese
    text, formula-looking input, repeat clicks, concurrent requests, changed keys,
    unauthorized IDs, spam/rate/body-size limits and forged origins.
+   The [October 25 no-send review](research/enquiry-form-qa-2026-10-25/README.md)
+   completes 41 dimension-verified layouts, 12 local-intercepted receipt flows,
+   browser failure/retry/keyboard states and adapter-to-row-plan regressions for
+   the six existing placements. These checks do not claim live provider writes,
+   hosted journal acceptance or guest inbox receipt. The new QA Preview has all
+   submission/dispatch/mail modes off; existing recovery targets remain intact.
 7. **Prove failure and recovery.** Simulate expired tokens, removed Sheet access,
    renamed/reordered/missing tabs or headers, quotas, provider timeouts, ambiguous
    writes, database failures before/after dispatch, overlapping workers and

@@ -1,0 +1,2477 @@
+{
+  "deployment": "dpl_A6qJTboZR9HfJAyNqEkJVaFumhDm",
+  "readOnlyStagingPages": true,
+  "localInterceptedSubmissionsOnly": true,
+  "layouts": [
+    {
+      "path": "/contact-us/",
+      "locale": "en",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full Name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email ID",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Contact Number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "What is your query about?",
+          "name": "queryType",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Queries",
+          "name": "query",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Contact enquiry",
+      "overflow": false
+    },
+    {
+      "path": "/contact-us/?design=new",
+      "locale": "en",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full Name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email ID",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Contact Number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "What is your query about?",
+          "name": "queryType",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Queries",
+          "name": "query",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Contact enquiry",
+      "overflow": false
+    },
+    {
+      "path": "/hotels/ahuja-residency-dlf-phase-2/",
+      "locale": "en",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email address",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Phone number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Check-in date",
+          "name": "checkIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Check-out date",
+          "name": "checkOut",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Adults",
+          "name": "adults",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Children",
+          "name": "children",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Enquiry for Ahuja Residency DLF PHASE-2 – Gurugram",
+      "overflow": false
+    },
+    {
+      "path": "/hotels/ahuja-residency-dlf-phase-2/?design=new",
+      "locale": "en",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email address",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Phone number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Check-in date",
+          "name": "checkIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Check-out date",
+          "name": "checkOut",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Adults",
+          "name": "adults",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Children",
+          "name": "children",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Enquiry for Ahuja Residency DLF PHASE-2 – Gurugram",
+      "overflow": false
+    },
+    {
+      "path": "/service-apartments/anand-niketan/",
+      "locale": "en",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email address",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Phone number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Preferred move-in date",
+          "name": "moveIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Expected stay lengthSelect stay length1 month2 months3 months4 months5 months6 months7 months8 months9 months10 months11 months12 months12+ months",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Enquiry for Anand Niketan -DELHI",
+      "overflow": false
+    },
+    {
+      "path": "/service-apartments/anand-niketan/?design=new",
+      "locale": "en",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email address",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Phone number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Preferred move-in date",
+          "name": "moveIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Expected stay lengthSelect stay length1 month2 months3 months4 months5 months6 months7 months8 months9 months10 months11 months12 months12+ months",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Enquiry for Anand Niketan -DELHI",
+      "overflow": false
+    },
+    {
+      "path": "/managed-housing/",
+      "locale": "en",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full Name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Contact Number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Service",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Service enquiry",
+      "overflow": false
+    },
+    {
+      "path": "/managed-housing/?design=new",
+      "locale": "en",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Company",
+          "name": "company",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Your name",
+          "name": "full-name",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Work email",
+          "name": "email-id",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Phone (optional)",
+          "name": "phone",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "CitySelect a cityGurugramNew DelhiNoidaManesarPuneMumbaiAhmedabadChennaiAnother city",
+          "name": "city",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Preferred area (optional)",
+          "name": "area",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "Start date",
+          "name": "start",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "DurationSelect a duration6–12 months1–2 years2 years or moreNot sure yet",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Number of residents",
+          "name": "residents",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Rooms or apartments",
+          "name": "units",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Anything else (optional)",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Managed housing enquiry preview",
+      "overflow": false
+    },
+    {
+      "path": "/partner-with-us/",
+      "locale": "en",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full Name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Contact Number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Service",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Service enquiry",
+      "overflow": false
+    },
+    {
+      "path": "/partner-with-us/?design=new",
+      "locale": "en",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full Name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Contact Number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Service",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Service enquiry",
+      "overflow": false
+    },
+    {
+      "path": "/ja/contact-us/",
+      "locale": "ja",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "お問い合わせ内容を選択してください",
+          "name": "queryType",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "お問い合わせ内容",
+          "name": "query",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "お問い合わせフォーム",
+      "overflow": false
+    },
+    {
+      "path": "/ja/contact-us/?design=new",
+      "locale": "ja",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "お問い合わせ内容を選択してください",
+          "name": "queryType",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "お問い合わせ内容",
+          "name": "query",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "お問い合わせフォーム",
+      "overflow": false
+    },
+    {
+      "path": "/ja/hotels/ahuja-residency-dlf-phase-2/",
+      "locale": "ja",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "チェックイン日",
+          "name": "checkIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "チェックアウト日",
+          "name": "checkOut",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "大人",
+          "name": "adults",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "子ども",
+          "name": "children",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Ahuja Residency DLFフェーズ-2 – グルグラムへのお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/hotels/ahuja-residency-dlf-phase-2/?design=new",
+      "locale": "ja",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "チェックイン日",
+          "name": "checkIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "チェックアウト日",
+          "name": "checkOut",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "大人",
+          "name": "adults",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "子ども",
+          "name": "children",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Ahuja Residency DLFフェーズ-2 – グルグラムへのお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/service-apartments/anand-niketan/",
+      "locale": "ja",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "入居希望日",
+          "name": "moveIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "滞在予定期間滞在期間を選択1か月2か月3か月4か月5か月6か月7か月8か月9か月10か月11か月12か月12か月以上",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "アナンド・ニケタン – デリーへのお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/service-apartments/anand-niketan/?design=new",
+      "locale": "ja",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "入居希望日",
+          "name": "moveIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "滞在予定期間滞在期間を選択1か月2か月3か月4か月5か月6か月7か月8か月9か月10か月11か月12か月12か月以上",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "アナンド・ニケタン – デリーへのお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/managed-housing/",
+      "locale": "ja",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "サービス",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "サービスに関するお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/managed-housing/?design=new",
+      "locale": "ja",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "会社名",
+          "name": "company",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "full-name",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "勤務先のメールアドレス",
+          "name": "email-id",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号（任意）",
+          "name": "phone",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "都市都市を選択グルグラムニューデリーノイダマネサールプネームンバイアーメダバードチェンナイその他の都市",
+          "name": "city",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "ご希望のエリア（任意）",
+          "name": "area",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "入居開始日",
+          "name": "start",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "期間期間を選択6〜12か月1〜2年2年以上未定",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "入居者数",
+          "name": "residents",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "客室・アパートメント数",
+          "name": "units",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "その他のご要望（任意）",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "企業専用住宅のお問い合わせプレビュー",
+      "overflow": false
+    },
+    {
+      "path": "/ja/partner-with-us/",
+      "locale": "ja",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "サービス",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "サービスに関するお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/partner-with-us/?design=new",
+      "locale": "ja",
+      "width": 1440,
+      "actualHeight": 1000,
+      "actualWidth": 1440,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "サービス",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "サービスに関するお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/contact-us/",
+      "locale": "en",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full Name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email ID",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Contact Number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "What is your query about?",
+          "name": "queryType",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Queries",
+          "name": "query",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Contact enquiry",
+      "overflow": false
+    },
+    {
+      "path": "/contact-us/?design=new",
+      "locale": "en",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full Name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email ID",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Contact Number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "What is your query about?",
+          "name": "queryType",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Queries",
+          "name": "query",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Contact enquiry",
+      "overflow": false
+    },
+    {
+      "path": "/hotels/ahuja-residency-dlf-phase-2/",
+      "locale": "en",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email address",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Phone number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Check-in date",
+          "name": "checkIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Check-out date",
+          "name": "checkOut",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Adults",
+          "name": "adults",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Children",
+          "name": "children",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Enquiry for Ahuja Residency DLF PHASE-2 – Gurugram",
+      "overflow": false
+    },
+    {
+      "path": "/hotels/ahuja-residency-dlf-phase-2/?design=new",
+      "locale": "en",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email address",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Phone number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Check-in date",
+          "name": "checkIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Check-out date",
+          "name": "checkOut",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Adults",
+          "name": "adults",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Children",
+          "name": "children",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Enquiry for Ahuja Residency DLF PHASE-2 – Gurugram",
+      "overflow": false
+    },
+    {
+      "path": "/service-apartments/anand-niketan/",
+      "locale": "en",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email address",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Phone number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Preferred move-in date",
+          "name": "moveIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Expected stay lengthSelect stay length1 month2 months3 months4 months5 months6 months7 months8 months9 months10 months11 months12 months12+ months",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Enquiry for Anand Niketan -DELHI",
+      "overflow": false
+    },
+    {
+      "path": "/service-apartments/anand-niketan/?design=new",
+      "locale": "en",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email address",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Phone number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Preferred move-in date",
+          "name": "moveIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Expected stay lengthSelect stay length1 month2 months3 months4 months5 months6 months7 months8 months9 months10 months11 months12 months12+ months",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Enquiry for Anand Niketan -DELHI",
+      "overflow": false
+    },
+    {
+      "path": "/managed-housing/",
+      "locale": "en",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full Name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Contact Number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Service",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Service enquiry",
+      "overflow": false
+    },
+    {
+      "path": "/managed-housing/?design=new",
+      "locale": "en",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Company",
+          "name": "company",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Your name",
+          "name": "full-name",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Work email",
+          "name": "email-id",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Phone (optional)",
+          "name": "phone",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "CitySelect a cityGurugramNew DelhiNoidaManesarPuneMumbaiAhmedabadChennaiAnother city",
+          "name": "city",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Preferred area (optional)",
+          "name": "area",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "Start date",
+          "name": "start",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "DurationSelect a duration6–12 months1–2 years2 years or moreNot sure yet",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Number of residents",
+          "name": "residents",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Rooms or apartments",
+          "name": "units",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Anything else (optional)",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Managed housing enquiry preview",
+      "overflow": false
+    },
+    {
+      "path": "/partner-with-us/",
+      "locale": "en",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full Name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Contact Number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Service",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Service enquiry",
+      "overflow": false
+    },
+    {
+      "path": "/partner-with-us/?design=new",
+      "locale": "en",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full Name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Contact Number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Service",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Message",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Service enquiry",
+      "overflow": false
+    },
+    {
+      "path": "/ja/contact-us/",
+      "locale": "ja",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "お問い合わせ内容を選択してください",
+          "name": "queryType",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "お問い合わせ内容",
+          "name": "query",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "お問い合わせフォーム",
+      "overflow": false
+    },
+    {
+      "path": "/ja/contact-us/?design=new",
+      "locale": "ja",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "お問い合わせ内容を選択してください",
+          "name": "queryType",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "お問い合わせ内容",
+          "name": "query",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "お問い合わせフォーム",
+      "overflow": false
+    },
+    {
+      "path": "/ja/hotels/ahuja-residency-dlf-phase-2/",
+      "locale": "ja",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "チェックイン日",
+          "name": "checkIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "チェックアウト日",
+          "name": "checkOut",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "大人",
+          "name": "adults",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "子ども",
+          "name": "children",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Ahuja Residency DLFフェーズ-2 – グルグラムへのお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/hotels/ahuja-residency-dlf-phase-2/?design=new",
+      "locale": "ja",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "チェックイン日",
+          "name": "checkIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "チェックアウト日",
+          "name": "checkOut",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "大人",
+          "name": "adults",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "子ども",
+          "name": "children",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Ahuja Residency DLFフェーズ-2 – グルグラムへのお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/service-apartments/anand-niketan/",
+      "locale": "ja",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "入居希望日",
+          "name": "moveIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "滞在予定期間滞在期間を選択1か月2か月3か月4か月5か月6か月7か月8か月9か月10か月11か月12か月12か月以上",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "アナンド・ニケタン – デリーへのお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/service-apartments/anand-niketan/?design=new",
+      "locale": "ja",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "入居希望日",
+          "name": "moveIn",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "滞在予定期間滞在期間を選択1か月2か月3か月4か月5か月6か月7か月8か月9か月10か月11か月12か月12か月以上",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "アナンド・ニケタン – デリーへのお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/managed-housing/",
+      "locale": "ja",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "サービス",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "サービスに関するお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/managed-housing/?design=new",
+      "locale": "ja",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "会社名",
+          "name": "company",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "full-name",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "勤務先のメールアドレス",
+          "name": "email-id",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号（任意）",
+          "name": "phone",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "都市都市を選択グルグラムニューデリーノイダマネサールプネームンバイアーメダバードチェンナイその他の都市",
+          "name": "city",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "ご希望のエリア（任意）",
+          "name": "area",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "入居開始日",
+          "name": "start",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "期間期間を選択6〜12か月1〜2年2年以上未定",
+          "name": "duration",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "入居者数",
+          "name": "residents",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "客室・アパートメント数",
+          "name": "units",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "その他のご要望（任意）",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "企業専用住宅のお問い合わせプレビュー",
+      "overflow": false
+    },
+    {
+      "path": "/ja/partner-with-us/",
+      "locale": "ja",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "サービス",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "サービスに関するお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/ja/partner-with-us/?design=new",
+      "locale": "ja",
+      "width": 390,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "お名前",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メールアドレス",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "電話番号",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "サービス",
+          "name": "service",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "メッセージ",
+          "name": "message",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "架空のテスト情報のみを送信します。",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "サービスに関するお問い合わせ",
+      "overflow": false
+    },
+    {
+      "path": "/contact-us/",
+      "locale": "en",
+      "width": 320,
+      "actualHeight": 844,
+      "actualWidth": 320,
+      "descriptions": true,
+      "fields": [
+        {
+          "disabled": false,
+          "label": "Full Name",
+          "name": "fullName",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Email ID",
+          "name": "email",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Contact Number",
+          "name": "phone",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "What is your query about?",
+          "name": "queryType",
+          "required": true
+        },
+        {
+          "disabled": false,
+          "label": "Queries",
+          "name": "query",
+          "required": false
+        },
+        {
+          "disabled": false,
+          "label": "I will submit synthetic test details only.",
+          "name": "noticeAcknowledged",
+          "required": true
+        }
+      ],
+      "formLabel": "Contact enquiry",
+      "overflow": false
+    }
+  ],
+  "submissions": [
+    {
+      "kind": "hotel",
+      "version": "legacy",
+      "locale": "en",
+      "path": "/hotels/ahuja-residency-dlf-phase-2/?design=new",
+      "receipt": "Test enquiry received. This is not a confirmed reservation. Reference: enq-4d3dc848-674c-494e-beea-4d74f53fb890",
+      "requests": 1,
+      "saved": 1
+    },
+    {
+      "kind": "apartment",
+      "version": "legacy",
+      "locale": "en",
+      "path": "/service-apartments/anand-niketan/?design=new",
+      "receipt": "Test enquiry received. This is not a confirmed reservation. Reference: enq-74846992-dfc7-4966-8ea8-b3ee45f40a87",
+      "requests": 1,
+      "saved": 1
+    },
+    {
+      "kind": "contact",
+      "version": "legacy",
+      "locale": "en",
+      "path": "/contact-us/?design=new",
+      "receipt": "Test enquiry received. This is not a confirmed reservation. Reference: enq-8a467f4b-9377-47a4-a649-0ee7d596f3e9",
+      "requests": 1,
+      "saved": 1
+    },
+    {
+      "kind": "managed-housing",
+      "version": "legacy",
+      "locale": "en",
+      "path": "/managed-housing/",
+      "receipt": "Test enquiry received. This is not a confirmed reservation. Reference: enq-0c293b32-842b-4d19-ba60-d59debc8013e",
+      "requests": 1,
+      "saved": 1
+    },
+    {
+      "kind": "managed-housing",
+      "version": "company-housing-v1",
+      "locale": "en",
+      "path": "/managed-housing/?design=new",
+      "receipt": "Test enquiry received. This is not a confirmed reservation. Reference: enq-75eff3d4-6774-4940-bfed-953a798659e9",
+      "requests": 1,
+      "saved": 1
+    },
+    {
+      "kind": "partner",
+      "version": "legacy",
+      "locale": "en",
+      "path": "/partner-with-us/?design=new",
+      "receipt": "Test enquiry received. This is not a confirmed reservation. Reference: enq-5bf4b251-2d4c-4184-9b2b-6806b6c4df18",
+      "requests": 1,
+      "saved": 1
+    },
+    {
+      "kind": "hotel",
+      "version": "legacy",
+      "locale": "ja",
+      "path": "/ja/hotels/ahuja-residency-dlf-phase-2/?design=new",
+      "receipt": "テストのお問い合わせを受け付けました。予約は確定していません。受付番号： enq-16b3bd75-05b9-4f32-bfc1-200a8c0b8c2a",
+      "requests": 1,
+      "saved": 1
+    },
+    {
+      "kind": "apartment",
+      "version": "legacy",
+      "locale": "ja",
+      "path": "/ja/service-apartments/anand-niketan/?design=new",
+      "receipt": "テストのお問い合わせを受け付けました。予約は確定していません。受付番号： enq-e4ba9024-d6d0-4938-a129-6c4598ab8147",
+      "requests": 1,
+      "saved": 1
+    },
+    {
+      "kind": "contact",
+      "version": "legacy",
+      "locale": "ja",
+      "path": "/ja/contact-us/?design=new",
+      "receipt": "テストのお問い合わせを受け付けました。予約は確定していません。受付番号： enq-a60f6771-51a7-405d-8b54-f0fa2d288ac7",
+      "requests": 1,
+      "saved": 1
+    },
+    {
+      "kind": "managed-housing",
+      "version": "legacy",
+      "locale": "ja",
+      "path": "/ja/managed-housing/",
+      "receipt": "テストのお問い合わせを受け付けました。予約は確定していません。受付番号： enq-2b9ec296-22cd-40f6-b42f-fc4701847958",
+      "requests": 1,
+      "saved": 1
+    },
+    {
+      "kind": "managed-housing",
+      "version": "company-housing-v1",
+      "locale": "ja",
+      "path": "/ja/managed-housing/?design=new",
+      "receipt": "テストのお問い合わせを受け付けました。予約は確定していません。受付番号： enq-69dda69c-7465-4bf3-80ac-e827f8e53ed1",
+      "requests": 1,
+      "saved": 1
+    },
+    {
+      "kind": "partner",
+      "version": "legacy",
+      "locale": "ja",
+      "path": "/ja/partner-with-us/?design=new",
+      "receipt": "テストのお問い合わせを受け付けました。予約は確定していません。受付番号： enq-daf10d95-7091-499d-9af8-3f8870c25d52",
+      "requests": 1,
+      "saved": 1
+    }
+  ],
+  "behaviors": [
+    {
+      "case": "double-click/busy/receipt",
+      "status": "Test enquiry received. This is not a confirmed reservation. Reference: enq-0bef0994-4f5f-4185-b605-f416f97008be",
+      "disabled": true
+    },
+    {
+      "case": "response failure after local save",
+      "text": "We could not confirm receipt. Please retry with the same details, or use the phone/email contacts above."
+    },
+    {
+      "case": "notice-changed",
+      "text": "The enquiry notice has changed. Reload the page before submitting.",
+      "retryEnabled": true
+    },
+    {
+      "case": "malformed-success",
+      "text": "We could not confirm receipt. Please retry with the same details, or use the phone/email contacts above.",
+      "retryEnabled": true
+    },
+    {
+      "case": "changed payload after failed response",
+      "text": "These details differ from the previous attempt. Reload the page before starting a new enquiry."
+    },
+    {
+      "case": "invalid browser phone",
+      "requests": 0,
+      "saved": 0
+    },
+    {
+      "case": "required notice",
+      "focused": true,
+      "missing": true,
+      "requests": 0
+    },
+    {
+      "case": "disabled capabilities",
+      "submitDisabled": true,
+      "phoneFallback": true
+    },
+    {
+      "case": "non-synthetic identity rejected",
+      "saved": 0
+    },
+    {
+      "case": "keyboard traversal",
+      "order": [
+        "email",
+        "phone",
+        "queryType",
+        "query",
+        "noticeAcknowledged",
+        "submit"
+      ]
+    }
+  ]
+}

@@ -76,7 +76,7 @@ export default async function ContactUsPage({
                 href={`mailto:${content.hero.email}`}
               >
                 <EnvelopeIcon />
-                <span>{content.hero.email}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">{content.hero.email}</span>
               </a>
             </div>
           </section>
@@ -103,7 +103,7 @@ export default async function ContactUsPage({
                 href={`mailto:${content.hero.email}`}
               >
                 <EnvelopeIcon />
-                <span>{content.hero.email}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">{content.hero.email}</span>
               </a>
             </div>
           </div>

@@ -7,6 +7,7 @@ import { prepareSalesforceLead, type SalesforceLeadDraft } from "./salesforce-ma
 import { staffNotificationRecipients } from "./notification-routing.ts";
 import { STAGING_MAIL } from "./staging-mail.ts";
 import { MICROSOFT_STAGING_SENDER } from "./microsoft-mail.ts";
+import { guestAcknowledgement } from "./guest-acknowledgement.ts";
 
 export type DeliveryContext = {
   reference: string;
@@ -30,7 +31,7 @@ export type EnquiryRouting = {
   /** Offline Preview preparation only. Runtime dispatch has a separate, closed gate. */
   salesforce: { environment: "preview" } | null;
   staffMail: { sender: string; subject: string } | { transport: "resend-staging" | "microsoft-staging" } | null;
-  guestMail: { sender: string; replyTo: string[]; subject: string; text: string } | null;
+  guestMail: { sender: string } | null;
 };
 
 type MailPayload = {
@@ -101,7 +102,7 @@ export function buildEnquiryDeliveryPlan(
   }
   if (routing.guestMail) {
     tasks.push({ id: "guest-email", provider: "mail", payload: {
-      ...routing.guestMail, to: [enquiry.email], cc: [],
+      ...routing.guestMail, ...guestAcknowledgement(enquiry, context),
     } });
   }
   for (const task of tasks) {

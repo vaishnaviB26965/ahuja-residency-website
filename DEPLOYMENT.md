@@ -131,6 +131,13 @@ records the result. Remote main must remain unpushed while the staging-only
 instruction applies: its Git integration triggers Production deployment. This
 code integration does not enable CRM dispatch or approve a controlled Lead test.
 
+The October 25 [form/copy review](research/enquiry-form-qa-2026-10-25/README.md)
+uses protected Preview `dpl_A6qJTboZR9HfJAyNqEkJVaFumhDm` with deployment-only
+acceptance, dispatch and staff-mail modes explicitly `off`. It is a no-send QA
+deployment, not a replacement for the existing cloud recovery/monitoring targets.
+Its browser rehearsals intercepted submissions on localhost and ran no provider
+delivery. The public alias and existing project/recovery settings were unchanged.
+
 ### Salesforce read-only Preview check
 
 `GET /api/internal/enquiries/salesforce/` is an operator-only metadata check.
@@ -281,6 +288,15 @@ confirms acceptance only, never a booking or completed provider delivery. Change
 require reloading before resubmission. Fields disable during/after success.
 
 ### Local synthetic website rehearsal
+
+The guest acknowledgement envelope is now prepared by
+`src/enquiries/guest-acknowledgement.ts`: English/Japanese plain text, saved
+reference, one guest To, no CC and Reply-To from the approved operational To
+route. It acknowledges receipt only and omits the private request/phone/tracking
+data. Runtime guest routing remains null and the worker rejects guest tasks.
+Copy preparation and local mock verification do not approve sending or settle
+the legacy guest-CC replacement; real inbox/provider activation stays a reviewed
+release gate. See the [copy and no-send test evidence](research/enquiry-form-qa-2026-10-25/README.md#guest-acknowledgement-copy).
 
 Use the existing local Docker PostgreSQL settings with
 `node --env-file=.env scripts/prepare-enquiry-rehearsal.ts /private/tmp/ahuja-enquiry-rehearsal.env`
