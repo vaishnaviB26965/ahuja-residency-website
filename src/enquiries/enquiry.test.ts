@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { validateEnquiry, type Enquiry } from "./enquiry.ts";
-import { buildObservedSheetRows } from "./observed-sheet-rows.ts";
+import { validateEnquiry } from "./enquiry.ts";
 import {
   appendGoogleSheetRow,
   createSalesforceLead,
@@ -12,12 +11,6 @@ const person = {
   fullName: " Ada Guest ",
   email: " ADA@example.com ",
   phone: "+91 98765 43210",
-};
-const context = {
-  submittedAt: new Date("2026-09-27T09:00:00.000Z"),
-  pageUrl: "https://example.com/contact-us/",
-  utmSource: "search",
-  utmCampaign: "autumn",
 };
 
 test("validates and normalizes a hotel enquiry without accepting unsafe input", () => {
@@ -31,10 +24,7 @@ test("validates and normalizes a hotel enquiry without accepting unsafe input", 
   assert.equal(result.value.fullName, "Ada Guest");
   assert.equal(result.value.email, "ada@example.com");
   assert.equal(result.value.kind, "hotel");
-  assert.deepEqual(buildObservedSheetRows(result.value, context)[0].values, [
-    "2026-09-27T09:00:00.000Z", "Ada Guest", "ada@example.com", "+91 98765 43210",
-    "2026-10-01", "2026-10-03", 2, 0, "Two rooms, please.", context.pageUrl,
-  ]);
+  assert.equal(result.value.phone, "+91 98765 43210");
 
   for (const change of [
     { checkOut: "2026-10-01" },
@@ -45,31 +35,6 @@ test("validates and normalizes a hotel enquiry without accepting unsafe input", 
   ]) {
     assert.equal(validateEnquiry({ ...input, ...change }).ok, false);
   }
-});
-
-test("prepares each observed tracker route while leaving follow-up columns empty", () => {
-  const cases: [Enquiry, number, number][] = [
-    [{ ...person, kind: "apartment", checkIn: "2026-10-01", duration: "3-month", message: "Stay" }, 386089327, 8],
-    [{ ...person, kind: "contact", service: "hotels", query: "Question" }, 659348363, 7],
-    [{ ...person, kind: "managed-housing", service: "hotel", message: "Team" }, 146539346, 7],
-    [{ ...person, kind: "partner", service: "apartment", message: "Proposal" }, 12253718, 7],
-    [{ ...person, kind: "restaurant", bookingDate: "2026-10-01", query: "Table" }, 234681113, 7],
-    [{ ...person, kind: "banquet", location: "Delhi", attendees: 50, eventDate: "2026-10-01", eventType: "Meeting", details: "AV" }, 816057040, 10],
-    [{ ...person, kind: "banquets-landing", location: "Pune", eventDate: "2026-10-01", eventType: "Wedding", details: "Dinner" }, 931153094, 9],
-  ];
-  for (const [enquiry, sheetId, width] of cases) {
-    const rows = buildObservedSheetRows(enquiry, context);
-    assert.equal(rows[0].sheetId, sheetId);
-    assert.equal(rows[0].values.length, width);
-    assert.equal(rows[0].values.at(-1), context.pageUrl);
-  }
-  const banquet = buildObservedSheetRows(cases.at(-1)![0], context)[0];
-  assert.equal(banquet.values[2], person.phone);
-  assert.equal(banquet.values[3], person.email);
-  const contact = buildObservedSheetRows(cases[1][0], context);
-  assert.deepEqual(contact.map((row) => row.sheetId), [659348363, 180584958]);
-  assert.equal(contact[1].needsRoutingDecision, true);
-  assert.deepEqual(contact[1].values.slice(-2), ["search", "autumn"]);
 });
 
 test("rejects malformed or unsupported form variants", () => {

@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import type { DeliveryTask } from "./delivery-plan.ts";
+import { verifyGoogleTracker, synchronizeGoogleTrackerTable } from "./google-tracker.ts";
 import {
-  appendGoogleSheetRow, createSalesforceLead, sendMicrosoftMail, ProviderRequestError,
+  appendGoogleSheetRow, createSalesforceLead, sendMicrosoftMail, sendResendMail, ProviderRequestError,
 } from "./provider-clients.ts";
 
 export type DeliveryOutcome =
-  | { state: "accepted"; receipt: string }
+  | { state: "accepted"; receipt: string; maintenancePending?: boolean }
   | { state: "rejected"; retryable: boolean; retryAfterMs?: number }
   | { state: "unknown" };
 
@@ -24,6 +25,7 @@ export type DeliveryJournal = {
   verifyPlan(reference: string, fingerprint: string): Promise<void>;
   claim(reference: string, taskId: string, fingerprint: string): Promise<DeliveryClaim>;
   record(reference: string, taskId: string, outcome: DeliveryOutcome): Promise<void>;
+  recordMaintenance?(reference: string, taskId: string, pending: boolean): Promise<void>;
 };
 
 /**
@@ -41,17 +43,28 @@ export async function deliverEnquiry(
     new Set(tasks.map((task) => task.id)).size !== tasks.length) {
     throw new Error("Invalid enquiry delivery plan");
   }
-  // Missing access must not result in a partly sent plan.
-  for (const task of tasks) {
-    if (!tokens[task.provider]?.trim()) throw new Error("Enquiry provider access is missing");
-  }
   await journal.verifyPlan(reference, enquiryPlanFingerprint(tasks));
-  const results: { taskId: string; state: DeliveryOutcome["state"] | "blocked" }[] = [];
+  const results: { taskId: string; state: DeliveryOutcome["state"] | "blocked"; maintenancePending?: boolean }[] = [];
   for (const task of tasks) {
+    // Authentication can fail independently; leave this task pending without
+    // preventing other explicitly accepted destinations from progressing.
+    if (!tokens[task.provider]?.trim()) {
+      results.push({ taskId: task.id, state: "blocked" });
+      continue;
+    }
     const fingerprint = createHash("sha256").update(JSON.stringify(task)).digest("hex");
     const claim = await journal.claim(reference, task.id, fingerprint);
     if (claim !== "claimed") {
-      results.push({ taskId: task.id, state: claim });
+      // Accepted appends stay accepted even when a table update needs recovery.
+      let maintenancePending: boolean | undefined;
+      if (claim === "accepted" && task.provider === "sheets") {
+        try {
+          await synchronizeGoogleTrackerTable(task.payload, tokens.sheets!, http);
+          maintenancePending = false;
+        } catch { maintenancePending = true; }
+        await journal.recordMaintenance?.(reference, task.id, maintenancePending);
+      }
+      results.push({ taskId: task.id, state: claim, ...(maintenancePending === undefined ? {} : { maintenancePending }) });
       continue;
     }
     let outcome: DeliveryOutcome;
@@ -59,8 +72,12 @@ export async function deliverEnquiry(
       const accessToken = tokens[task.provider]!;
       switch (task.provider) {
         case "sheets": {
+          await verifyGoogleTracker(task.payload, accessToken, http);
           const result = await appendGoogleSheetRow({ ...task.payload, accessToken }, http);
           outcome = { state: "accepted", receipt: result.updatedRange };
+          try {
+            await synchronizeGoogleTrackerTable(task.payload, accessToken, http);
+          } catch { outcome.maintenancePending = true; }
           break;
         }
         case "salesforce": {
@@ -72,6 +89,12 @@ export async function deliverEnquiry(
           await sendMicrosoftMail({ ...task.payload, accessToken }, http);
           outcome = { state: "accepted", receipt: "graph-accepted" };
           break;
+        case "resend": {
+          const result = await sendResendMail({ ...task.payload, apiKey: accessToken,
+            idempotencyKey: `ahuja-enquiry/${reference}/${task.id}` }, http);
+          outcome = { state: "accepted", receipt: result.emailId };
+          break;
+        }
       }
     } catch (error) {
       outcome = error instanceof ProviderRequestError && error.outcome === "rejected"
@@ -81,10 +104,11 @@ export async function deliverEnquiry(
     // If this fails, stop. The durable in-flight claim must continue to block a
     // retry even if the provider completed its write before the storage outage.
     await journal.record(reference, task.id, outcome);
-    results.push({ taskId: task.id, state: outcome.state });
+    results.push({ taskId: task.id, state: outcome.state,
+      ...(outcome.state === "accepted" && outcome.maintenancePending ? { maintenancePending: true } : {}) });
   }
   return {
-    complete: results.every((result) => result.state === "accepted"),
+    complete: results.every((result) => result.state === "accepted" && !result.maintenancePending),
     results,
   };
 }

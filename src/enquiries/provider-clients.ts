@@ -160,6 +160,27 @@ export async function sendMicrosoftMail(input: Mail, http: Http = fetch) {
   return { accepted: true as const };
 }
 
+/** The durable journal, not the provider's 24-hour key window, prevents replay. */
+export async function sendResendMail(
+  input: Omit<Mail, "accessToken"> & { apiKey: string; idempotencyKey: string },
+  http: Http = fetch,
+) {
+  if (!/^[A-Za-z0-9_/-]{8,256}$/.test(input.idempotencyKey)) throw new Error("Invalid email idempotency key");
+  const response = await request(http, "https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${input.apiKey}`, "Content-Type": "application/json",
+      "Idempotency-Key": input.idempotencyKey },
+    body: JSON.stringify({ from: input.sender, to: input.to, cc: input.cc ?? [],
+      reply_to: input.replyTo ?? [], subject: input.subject, text: input.text }),
+  }, "Resend email");
+  const result = await readReceipt(response, "Resend email receipt unknown");
+  if (!isObject(result) || typeof result.id !== "string" ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(result.id)) {
+    throw new ProviderRequestError("Resend did not confirm an email ID", "unknown");
+  }
+  return { emailId: result.id };
+}
+
 function isObject(value: unknown): value is Record<string, unknown> {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));
 }

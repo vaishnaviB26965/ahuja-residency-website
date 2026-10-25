@@ -74,15 +74,7 @@ export function ManagedHousingPageNew({
         id="enquiry"
         tabIndex={-1}
       >
-        <div className="managed-housing-new-contact-copy">
-          <h2 id="managed-housing-new-contact-title">{content.contact.title}</h2>
-          <p id="managed-housing-form-status">{content.contact.description}</p>
-          <div className="managed-housing-new-contact-actions">
-            <a href={`tel:${contact.phone}`}>{contact.phoneDisplay}</a>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          </div>
-        </div>
-        <ManagedHousingEnquiryForm content={content.form} />
+        <ManagedHousingEnquiryForm content={content.form} contactContent={content.contact} contact={contact} />
       </section>
       <nav aria-label={content.mobile.ariaLabel} className="managed-housing-mobile-actions">
         <a href="#enquiry">{content.mobile.enquiryLabel}</a>

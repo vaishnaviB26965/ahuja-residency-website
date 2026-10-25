@@ -201,6 +201,37 @@ or inbox receipt. Activation still follows the canonical ROADMAP checklist.
   `no-of-attendees` and `type-of-event`, which are absent from that displayed tag
   list. This is a template mismatch to investigate, not proof of a failed delivery.
 
+## Guest acknowledgement recheck — October 20, 2026
+
+Read-only browser reinspection of Managed Housing `26687`, Hotel `25070` and
+Contact `26668` confirmed **Use Mail (2)** enabled, recipient `[email-id]`, HTML
+content enabled, no attachment and this subject:
+**Thank You For Your Enquiry - Ahuja Residences**.
+
+All three use this message (Hotel omits the final period after the brand):
+
+> Dear [full-name],
+>
+> Thank you for your enquiry! Our team will get back to you shortly.
+>
+> Best Regards,
+>
+> Ahuja Residences.
+
+Hotel still has Reply-To `disha.makkar@ahujaresidency.com` and CC Reservations.
+Contact and Managed Housing still have Reply-To `sandeep@ahujaresidency.com`
+and CC Reservations plus `seo@digitactix.com`. These are guest acknowledgement
+headers, distinct from the approved new-site staff notification policy. The
+earlier all-eight enablement inspection remains the evidence for the other five
+forms; their exact bodies/headers were not freshly revalidated in this recheck.
+
+This resolves whether the old site configures an automatic acknowledgement and
+recovers its wording; it does not prove current WordPress inbox delivery or
+approve changed new-site Reply-To/CC behavior. The proposed guest-only recipient
+and appropriate team Reply-To remain a deliberate migration choice in ROADMAP.md.
+No WordPress field was edited or saved, no enquiry submitted and no email sent.
+New-site guest mail remains inactive.
+
 ## Limits and migration outcome
 
 This supersedes the earlier uncertainty about whether Sheets and Salesforce rules

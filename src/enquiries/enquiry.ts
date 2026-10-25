@@ -20,7 +20,9 @@ export type Enquiry = Base & (
   | { kind: "hotel"; checkIn: string; checkOut: string; adults: number; children: number; message: string }
   | { kind: "apartment"; checkIn: string; duration: string; message: string }
   | { kind: "contact"; service: string; query: string }
-  | { kind: "managed-housing" | "partner"; service: string; message: string }
+  | { kind: "managed-housing" | "partner"; version?: "legacy"; service: string; message: string }
+  | { kind: "managed-housing"; version: "company-housing-v1"; company: string; city: string; area: string;
+      start: string; duration: string; residents: number; units: number; message: string }
   | { kind: "restaurant"; bookingDate: string; query: string }
   | { kind: "banquet"; location: string; attendees: number; eventDate: string; eventType: string; details: string }
   | { kind: "banquets-landing"; location: string; eventDate: string; eventType: string; details: string }
@@ -55,7 +57,8 @@ export function validateEnquiry(input: unknown): EnquiryValidation {
 
   const fullName = singleLine(raw, "fullName", 100, fields);
   const email = singleLine(raw, "email", 254, fields).toLowerCase();
-  const phone = singleLine(raw, "phone", 20, fields);
+  const expandedHousing = raw.kind === "managed-housing" && raw.version === "company-housing-v1";
+  const phone = expandedHousing && (raw.phone === undefined || raw.phone === "") ? "" : singleLine(raw, "phone", 20, fields);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.push("email");
   if (phone && (!/^[0-9+() .-]+$/.test(phone) || phone.replace(/\D/g, "").length < 7)) {
     fields.push("phone");
@@ -89,6 +92,20 @@ export function validateEnquiry(input: unknown): EnquiryValidation {
     }
     case "managed-housing":
     case "partner": {
+      if (expandedHousing) {
+        const company = singleLine(raw, "company", 150, fields);
+        const city = singleLine(raw, "city", 30, fields);
+        if (!["gurugram", "delhi", "noida", "manesar", "pune", "mumbai", "ahmedabad", "chennai", "other"].includes(city)) fields.push("city");
+        const duration = singleLine(raw, "duration", 30, fields);
+        if (!["six-to-twelve-months", "one-to-two-years", "two-plus-years", "undecided"].includes(duration)) fields.push("duration");
+        const area = optionalText(raw, "area", 150, fields);
+        const start = date(raw, "start", fields);
+        const residents = integer(raw, "residents", 1, 1000, fields);
+        const units = integer(raw, "units", 1, 1000, fields);
+        const message = optionalText(raw, "message", 2000, fields);
+        return finish(fields, { ...base, kind: "managed-housing", version: "company-housing-v1", company, city, duration, area, start, residents, units, message });
+      }
+      if (raw.version !== undefined && raw.version !== "legacy") fields.push("version");
       const service = singleLine(raw, "service", 40, fields);
       if (service && !serviceOptions.has(service)) fields.push("service");
       const message = optionalText(raw, "message", 2000, fields);

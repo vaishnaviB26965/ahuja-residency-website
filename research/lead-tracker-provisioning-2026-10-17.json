@@ -1,0 +1,1985 @@
+{
+  "schemaVersion": "1",
+  "provisionedOn": "2026-10-17",
+  "owner": "akshaypatel.y@gmail.com",
+  "ownershipDecision": "Akshay explicitly authorized this connected Google account for all five workbooks.",
+  "parentFolderId": "1P89L_xiSGmaoUfAKOpJzargWtOqiIe24",
+  "appConnected": true,
+  "runtimeIdentityProvisioned": true,
+  "googleCloud": {
+    "projectName": "Ahuja Website Leads",
+    "projectId": "ahuja-website-leads",
+    "projectNumber": "235288499709",
+    "ownerVerified": "akshaypatel.y@gmail.com",
+    "sheetsApi": "enabled-verified",
+    "iamCredentialsApi": "enabled-verified",
+    "stsApi": "enabled-verified",
+    "iamApi": "enabled-verified-successful-console-operation-receipt",
+    "serviceAccounts": {
+      "test": {
+        "email": "ahuja-sheets-test@ahuja-website-leads.iam.gserviceaccount.com",
+        "created": true,
+        "uniqueId": "106682572946073482653",
+        "keys": []
+      },
+      "production": {
+        "email": "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com",
+        "created": true,
+        "uniqueId": "116908901741061650238",
+        "keys": []
+      }
+    },
+    "federation": {
+      "status": "configured-and-test-verified",
+      "poolId": "vercel-ahuja",
+      "providerId": "vercel",
+      "issuer": "https://oidc.vercel.com/akshaypatelys-projects",
+      "audience": "https://iam.googleapis.com/projects/235288499709/locations/global/workloadIdentityPools/vercel-ahuja/providers/vercel",
+      "vercelTeamId": "team_IaA7ejPKM9WPiBGuWZQhmGe7",
+      "vercelProjectId": "prj_dipBp6ca5io9uyoUsXosZ8mKfvkN",
+      "vercelProjectName": "ahuja-residences-website",
+      "vercelIssuerModeVerified": "team",
+      "developmentTokenClaimsVerified": true,
+      "googleTokenExchangeVerified": true,
+      "serviceAccountRole": "roles/iam.workloadIdentityUser",
+      "testSubjects": [
+        "owner:akshaypatelys-projects:project:ahuja-residences-website:environment:preview",
+        "owner:akshaypatelys-projects:project:ahuja-residences-website:environment:development"
+      ],
+      "productionSubjects": [
+        "owner:akshaypatelys-projects:project:ahuja-residences-website:environment:production"
+      ],
+      "stsExchangeVerified": true,
+      "stsAudience": "//iam.googleapis.com/projects/235288499709/locations/global/workloadIdentityPools/vercel-ahuja/providers/vercel",
+      "attributeCondition": "assertion.owner_id == 'team_IaA7ejPKM9WPiBGuWZQhmGe7' && assertion.project_id == 'prj_dipBp6ca5io9uyoUsXosZ8mKfvkN' && assertion.environment in ['production', 'preview', 'development']",
+      "serviceAccountIamBindingsVerified": true,
+      "developmentProductionImpersonationDenied": true
+    },
+    "approvalBlock": null,
+    "accessApproval": "Akshay explicitly approved both exact service accounts, keyless Vercel project/environment federation, and TEST-only/four-production-only Writer access including protected source columns on 2026-10-17.",
+    "staticKeysCreated": false,
+    "billingActivated": false,
+    "verificationCommand": "node scripts/verify-google-trackers.ts",
+    "liveSheetsVerificationRun": true,
+    "protectedSourceGrantsVerified": true,
+    "productionRuntimeVerified": false
+  },
+  "productionContainsGuestData": false,
+  "schemaSource": "src/enquiries/tracker-schema.ts",
+  "files": [
+    {
+      "environment": "test",
+      "group": "test",
+      "title": "Ahuja Website Leads - TEST",
+      "spreadsheetId": "1Lz8cdAhMg1Cn-7rCoW1Sw_Eo7iTiQwCgkdBqhDedBDE",
+      "url": "https://docs.google.com/spreadsheets/d/1Lz8cdAhMg1Cn-7rCoW1Sw_Eo7iTiQwCgkdBqhDedBDE/edit?usp=drivesdk",
+      "creationMarker": "ahuja-leads-test-2026-10-17-01",
+      "locale": "en_GB",
+      "timeZone": "Asia/Calcutta",
+      "generalAccess": "restricted",
+      "permissions": [
+        {
+          "email": "diyais@stanford.edu",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "akshaypatel.y@gmail.com",
+          "role": "owner",
+          "type": "user"
+        },
+        {
+          "email": "ahuja-sheets-test@ahuja-website-leads.iam.gserviceaccount.com",
+          "role": "writer",
+          "type": "user"
+        }
+      ],
+      "permissionIdsAvailable": false,
+      "syntheticLeadRows": 21,
+      "sheets": [
+        {
+          "title": "Overview",
+          "sheetId": 2038906034,
+          "tables": [],
+          "protections": [
+            {
+              "protectedRangeId": 279656617,
+              "range": {
+                "sheetId": 2038906034
+              },
+              "unprotectedRanges": [],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Hotels Enquiries",
+          "sheetId": 439255636,
+          "kind": "hotel",
+          "machineColumns": 27,
+          "staffColumns": 8,
+          "totalColumns": 35,
+          "tables": [
+            {
+              "tableId": "777188187",
+              "name": "Test_hotel",
+              "range": {
+                "sheetId": 439255636,
+                "startRowIndex": 0,
+                "endRowIndex": 3,
+                "startColumnIndex": 0,
+                "endColumnIndex": 35
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 1280098843,
+              "range": {
+                "sheetId": 439255636
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 439255636,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 27,
+                  "endColumnIndex": 35
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-test@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Service Apartments Enquiries",
+          "sheetId": 1518957913,
+          "kind": "apartment",
+          "machineColumns": 25,
+          "staffColumns": 8,
+          "totalColumns": 33,
+          "tables": [
+            {
+              "tableId": "1103746153",
+              "name": "Test_apartment",
+              "range": {
+                "sheetId": 1518957913,
+                "startRowIndex": 0,
+                "endRowIndex": 3,
+                "startColumnIndex": 0,
+                "endColumnIndex": 33
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 724424876,
+              "range": {
+                "sheetId": 1518957913
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 1518957913,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 25,
+                  "endColumnIndex": 33
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-test@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Contact Us Enquiries",
+          "sheetId": 1713927453,
+          "kind": "contact",
+          "machineColumns": 24,
+          "staffColumns": 8,
+          "totalColumns": 32,
+          "tables": [
+            {
+              "tableId": "727686682",
+              "name": "Test_contact",
+              "range": {
+                "sheetId": 1713927453,
+                "startRowIndex": 0,
+                "endRowIndex": 8,
+                "startColumnIndex": 0,
+                "endColumnIndex": 32
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 510630272,
+              "range": {
+                "sheetId": 1713927453
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 1713927453,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 24,
+                  "endColumnIndex": 32
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-test@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Managed Housing Enquiries",
+          "sheetId": 704783492,
+          "kind": "managed-housing",
+          "machineColumns": 31,
+          "staffColumns": 8,
+          "totalColumns": 39,
+          "tables": [
+            {
+              "tableId": "581645456",
+              "name": "Test_managed_housing",
+              "range": {
+                "sheetId": 704783492,
+                "startRowIndex": 0,
+                "endRowIndex": 6,
+                "startColumnIndex": 0,
+                "endColumnIndex": 39
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 1037991125,
+              "range": {
+                "sheetId": 704783492
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 704783492,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 31,
+                  "endColumnIndex": 39
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-test@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Partner With Us Enquiries",
+          "sheetId": 732653746,
+          "kind": "partner",
+          "machineColumns": 24,
+          "staffColumns": 8,
+          "totalColumns": 32,
+          "tables": [
+            {
+              "tableId": "435339159",
+              "name": "Test_partner",
+              "range": {
+                "sheetId": 732653746,
+                "startRowIndex": 0,
+                "endRowIndex": 3,
+                "startColumnIndex": 0,
+                "endColumnIndex": 32
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 366282510,
+              "range": {
+                "sheetId": 732653746
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 732653746,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 24,
+                  "endColumnIndex": 32
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-test@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Restaurant Enquiries",
+          "sheetId": 319815646,
+          "kind": "restaurant",
+          "machineColumns": 24,
+          "staffColumns": 8,
+          "totalColumns": 32,
+          "tables": [
+            {
+              "tableId": "400300076",
+              "name": "Test_restaurant",
+              "range": {
+                "sheetId": 319815646,
+                "startRowIndex": 0,
+                "endRowIndex": 2,
+                "startColumnIndex": 0,
+                "endColumnIndex": 32
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 1027392365,
+              "range": {
+                "sheetId": 319815646
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 319815646,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 24,
+                  "endColumnIndex": 32
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-test@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Banquet Enquiries",
+          "sheetId": 1541129046,
+          "kind": "banquet",
+          "machineColumns": 27,
+          "staffColumns": 8,
+          "totalColumns": 35,
+          "tables": [
+            {
+              "tableId": "1345834502",
+              "name": "Test_banquet",
+              "range": {
+                "sheetId": 1541129046,
+                "startRowIndex": 0,
+                "endRowIndex": 2,
+                "startColumnIndex": 0,
+                "endColumnIndex": 35
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 515021680,
+              "range": {
+                "sheetId": 1541129046
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 1541129046,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 27,
+                  "endColumnIndex": 35
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-test@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Banquets and Lawns Page",
+          "sheetId": 1902857320,
+          "kind": "banquets-landing",
+          "machineColumns": 26,
+          "staffColumns": 8,
+          "totalColumns": 34,
+          "tables": [
+            {
+              "tableId": "535271276",
+              "name": "Test_banquets_landing",
+              "range": {
+                "sheetId": 1902857320,
+                "startRowIndex": 0,
+                "endRowIndex": 2,
+                "startColumnIndex": 0,
+                "endColumnIndex": 34
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 1104312743,
+              "range": {
+                "sheetId": 1902857320
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 1902857320,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 26,
+                  "endColumnIndex": 34
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-test@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        }
+      ],
+      "editorResharingDisabled": true,
+      "appConnectionLabel": "Hosted TEST connected; synthetic only",
+      "appConnectionCell": "Overview!B3",
+      "originalSyntheticFixtures": 9,
+      "appVerificationRows": 1,
+      "websiteVerificationRows": 6,
+      "staffSharingReadbackOn": "2026-10-18"
+    },
+    {
+      "environment": "production",
+      "group": "reservations",
+      "title": "Ahuja Website Leads - Reservations",
+      "spreadsheetId": "1W4868ehG7sdSMAvfqe7n51xz7AR_630l9An7_JreCi4",
+      "url": "https://docs.google.com/spreadsheets/d/1W4868ehG7sdSMAvfqe7n51xz7AR_630l9An7_JreCi4/edit?usp=drivesdk",
+      "creationMarker": "ahuja-leads-reservations-2026-10-17-01",
+      "locale": "en_GB",
+      "timeZone": "Asia/Calcutta",
+      "generalAccess": "restricted",
+      "permissions": [
+        {
+          "email": "sohan.sharma@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "reservations@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "namrata.bhujel@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "jaideep@ahujaresidency.com",
+          "role": "reader",
+          "type": "user"
+        },
+        {
+          "email": "akshaypatel.y@gmail.com",
+          "role": "owner",
+          "type": "user"
+        },
+        {
+          "email": "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com",
+          "role": "writer",
+          "type": "user"
+        }
+      ],
+      "permissionIdsAvailable": false,
+      "syntheticLeadRows": 1,
+      "sheets": [
+        {
+          "title": "Overview",
+          "sheetId": 383226115,
+          "tables": [],
+          "protections": [
+            {
+              "protectedRangeId": 1730822671,
+              "range": {
+                "sheetId": 383226115
+              },
+              "unprotectedRanges": [],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Hotels Enquiries",
+          "sheetId": 229868005,
+          "kind": "hotel",
+          "machineColumns": 27,
+          "staffColumns": 8,
+          "totalColumns": 35,
+          "tables": [
+            {
+              "tableId": "1455410258",
+              "name": "Leads_hotel",
+              "range": {
+                "sheetId": 229868005,
+                "startRowIndex": 0,
+                "endRowIndex": 2,
+                "startColumnIndex": 0,
+                "endColumnIndex": 35
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 476772634,
+              "range": {
+                "sheetId": 229868005
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 229868005,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 27,
+                  "endColumnIndex": 35
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Contact Us Enquiries",
+          "sheetId": 164694091,
+          "kind": "contact",
+          "machineColumns": 24,
+          "staffColumns": 8,
+          "totalColumns": 32,
+          "tables": [
+            {
+              "tableId": "2093470543",
+              "name": "Leads_contact",
+              "range": {
+                "sheetId": 164694091,
+                "startRowIndex": 0,
+                "endRowIndex": 3,
+                "startColumnIndex": 0,
+                "endColumnIndex": 32
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 2096269455,
+              "range": {
+                "sheetId": 164694091
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 164694091,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 24,
+                  "endColumnIndex": 32
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        }
+      ],
+      "editorResharingDisabled": true,
+      "appConnectionLabel": "Connected in staging; public forms off",
+      "appConnectionCell": "Overview!B2",
+      "staffSharingReadbackOn": "2026-10-18",
+      "recipientAccessVerified": false
+    },
+    {
+      "environment": "production",
+      "group": "corporate-housing",
+      "title": "Ahuja Website Leads - Corporate Housing",
+      "spreadsheetId": "1JCVUxm1eT7VdEmMV2GLd8CMv_LiqMehF04XWMbOAbyg",
+      "url": "https://docs.google.com/spreadsheets/d/1JCVUxm1eT7VdEmMV2GLd8CMv_LiqMehF04XWMbOAbyg/edit?usp=drivesdk",
+      "creationMarker": "ahuja-leads-corporate-housing-2026-10-17-01",
+      "locale": "en_GB",
+      "timeZone": "Asia/Calcutta",
+      "generalAccess": "restricted",
+      "permissions": [
+        {
+          "email": "sandeep@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "sohan.sharma@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "namrata.bhujel@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "jaideep@ahujaresidency.com",
+          "role": "reader",
+          "type": "user"
+        },
+        {
+          "email": "akshaypatel.y@gmail.com",
+          "role": "owner",
+          "type": "user"
+        },
+        {
+          "email": "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com",
+          "role": "writer",
+          "type": "user"
+        }
+      ],
+      "permissionIdsAvailable": false,
+      "syntheticLeadRows": 0,
+      "sheets": [
+        {
+          "title": "Overview",
+          "sheetId": 400281802,
+          "tables": [],
+          "protections": [
+            {
+              "protectedRangeId": 1457107357,
+              "range": {
+                "sheetId": 400281802
+              },
+              "unprotectedRanges": [],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Service Apartments Enquiries",
+          "sheetId": 897245025,
+          "kind": "apartment",
+          "machineColumns": 25,
+          "staffColumns": 8,
+          "totalColumns": 33,
+          "tables": [
+            {
+              "tableId": "630263043",
+              "name": "Leads_apartment",
+              "range": {
+                "sheetId": 897245025,
+                "startRowIndex": 0,
+                "endRowIndex": 2,
+                "startColumnIndex": 0,
+                "endColumnIndex": 33
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 1836261839,
+              "range": {
+                "sheetId": 897245025
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 897245025,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 25,
+                  "endColumnIndex": 33
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Managed Housing Enquiries",
+          "sheetId": 95435133,
+          "kind": "managed-housing",
+          "machineColumns": 31,
+          "staffColumns": 8,
+          "totalColumns": 39,
+          "tables": [
+            {
+              "tableId": "702222945",
+              "name": "Leads_managed_housing",
+              "range": {
+                "sheetId": 95435133,
+                "startRowIndex": 0,
+                "endRowIndex": 2,
+                "startColumnIndex": 0,
+                "endColumnIndex": 39
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 785044524,
+              "range": {
+                "sheetId": 95435133
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 95435133,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 31,
+                  "endColumnIndex": 39
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        }
+      ],
+      "editorResharingDisabled": true,
+      "appConnectionLabel": "Connected in staging; public forms off",
+      "appConnectionCell": "Overview!B2",
+      "staffSharingReadbackOn": "2026-10-18",
+      "recipientAccessVerified": false
+    },
+    {
+      "environment": "production",
+      "group": "dining-events",
+      "title": "Ahuja Website Leads - Dining and Events",
+      "spreadsheetId": "1a6Caj20tHccnlPA9mTK4zgoeMz3ysXR9tXhfooSG0L0",
+      "url": "https://docs.google.com/spreadsheets/d/1a6Caj20tHccnlPA9mTK4zgoeMz3ysXR9tXhfooSG0L0/edit?usp=drivesdk",
+      "creationMarker": "ahuja-leads-dining-events-2026-10-17-01",
+      "locale": "en_GB",
+      "timeZone": "Asia/Calcutta",
+      "generalAccess": "restricted",
+      "permissions": [
+        {
+          "email": "jai.nautiyal@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "namrata.bhujel@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "sohan.sharma@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "jaideep@ahujaresidency.com",
+          "role": "reader",
+          "type": "user"
+        },
+        {
+          "email": "akshaypatel.y@gmail.com",
+          "role": "owner",
+          "type": "user"
+        },
+        {
+          "email": "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com",
+          "role": "writer",
+          "type": "user"
+        }
+      ],
+      "permissionIdsAvailable": false,
+      "syntheticLeadRows": 0,
+      "sheets": [
+        {
+          "title": "Overview",
+          "sheetId": 1986355713,
+          "tables": [],
+          "protections": [
+            {
+              "protectedRangeId": 756718791,
+              "range": {
+                "sheetId": 1986355713
+              },
+              "unprotectedRanges": [],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Restaurant Enquiries",
+          "sheetId": 1448868007,
+          "kind": "restaurant",
+          "machineColumns": 24,
+          "staffColumns": 8,
+          "totalColumns": 32,
+          "tables": [
+            {
+              "tableId": "41617759",
+              "name": "Leads_restaurant",
+              "range": {
+                "sheetId": 1448868007,
+                "startRowIndex": 0,
+                "endRowIndex": 2,
+                "startColumnIndex": 0,
+                "endColumnIndex": 32
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 1146880260,
+              "range": {
+                "sheetId": 1448868007
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 1448868007,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 24,
+                  "endColumnIndex": 32
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Banquet Enquiries",
+          "sheetId": 2098640118,
+          "kind": "banquet",
+          "machineColumns": 27,
+          "staffColumns": 8,
+          "totalColumns": 35,
+          "tables": [
+            {
+              "tableId": "1973141511",
+              "name": "Leads_banquet",
+              "range": {
+                "sheetId": 2098640118,
+                "startRowIndex": 0,
+                "endRowIndex": 2,
+                "startColumnIndex": 0,
+                "endColumnIndex": 35
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 1201770533,
+              "range": {
+                "sheetId": 2098640118
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 2098640118,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 27,
+                  "endColumnIndex": 35
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Banquets and Lawns Page",
+          "sheetId": 86872386,
+          "kind": "banquets-landing",
+          "machineColumns": 26,
+          "staffColumns": 8,
+          "totalColumns": 34,
+          "tables": [
+            {
+              "tableId": "658951367",
+              "name": "Leads_banquets_landing",
+              "range": {
+                "sheetId": 86872386,
+                "startRowIndex": 0,
+                "endRowIndex": 2,
+                "startColumnIndex": 0,
+                "endColumnIndex": 34
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 2005310652,
+              "range": {
+                "sheetId": 86872386
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 86872386,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 26,
+                  "endColumnIndex": 34
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        }
+      ],
+      "editorResharingDisabled": true,
+      "appConnectionLabel": "Connected in staging; public forms off",
+      "appConnectionCell": "Overview!B2",
+      "staffSharingReadbackOn": "2026-10-18",
+      "recipientAccessVerified": false
+    },
+    {
+      "environment": "production",
+      "group": "partnerships",
+      "title": "Ahuja Website Leads - Partnerships",
+      "spreadsheetId": "1JPjZ-goGNiTi7TsAYpxkEFR4lgcuvByjKyhMKvN8v80",
+      "url": "https://docs.google.com/spreadsheets/d/1JPjZ-goGNiTi7TsAYpxkEFR4lgcuvByjKyhMKvN8v80/edit?usp=drivesdk",
+      "creationMarker": "ahuja-leads-partnerships-2026-10-17-01",
+      "locale": "en_GB",
+      "timeZone": "Asia/Calcutta",
+      "generalAccess": "restricted",
+      "permissions": [
+        {
+          "email": "namrata.bhujel@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "medha.tiwari@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "sohan.sharma@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "jaideep@ahujaresidency.com",
+          "role": "writer",
+          "type": "user"
+        },
+        {
+          "email": "akshaypatel.y@gmail.com",
+          "role": "owner",
+          "type": "user"
+        },
+        {
+          "email": "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com",
+          "role": "writer",
+          "type": "user"
+        }
+      ],
+      "permissionIdsAvailable": false,
+      "syntheticLeadRows": 0,
+      "sheets": [
+        {
+          "title": "Overview",
+          "sheetId": 504083767,
+          "tables": [],
+          "protections": [
+            {
+              "protectedRangeId": 1671960065,
+              "range": {
+                "sheetId": 504083767
+              },
+              "unprotectedRanges": [],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        },
+        {
+          "title": "Partner With Us Enquiries",
+          "sheetId": 1563424680,
+          "kind": "partner",
+          "machineColumns": 24,
+          "staffColumns": 8,
+          "totalColumns": 32,
+          "tables": [
+            {
+              "tableId": "257311871",
+              "name": "Leads_partner",
+              "range": {
+                "sheetId": 1563424680,
+                "startRowIndex": 0,
+                "endRowIndex": 2,
+                "startColumnIndex": 0,
+                "endColumnIndex": 32
+              }
+            }
+          ],
+          "protections": [
+            {
+              "protectedRangeId": 661026344,
+              "range": {
+                "sheetId": 1563424680
+              },
+              "unprotectedRanges": [
+                {
+                  "sheetId": 1563424680,
+                  "startRowIndex": 1,
+                  "startColumnIndex": 24,
+                  "endColumnIndex": 32
+                }
+              ],
+              "editors": {
+                "users": [
+                  "akshaypatel.y@gmail.com",
+                  "ahuja-sheets-prod@ahuja-website-leads.iam.gserviceaccount.com"
+                ]
+              },
+              "warningOnly": false
+            }
+          ]
+        }
+      ],
+      "editorResharingDisabled": true,
+      "appConnectionLabel": "Connected in staging; public forms off",
+      "appConnectionCell": "Overview!B2",
+      "staffSharingReadbackOn": "2026-10-18",
+      "recipientAccessVerified": false
+    }
+  ],
+  "diyaTestAccess": {
+    "email": "diyais@stanford.edu",
+    "status": "granted-verified",
+    "reason": "Akshay explicitly approved this exact external address as TEST Editor after the initial approval rejection. Drive readback verified writer access.",
+    "approvedOn": "2026-10-17"
+  },
+  "verification": {
+    "appendPreservedStaffNotes": true,
+    "summaryRespondedToStatusChange": true,
+    "leadingZeroPhonePreserved": true,
+    "formulaLookingTextStayedLiteral": true,
+    "appendAutoExpandedTable": false,
+    "explicitTableExpansionVerified": true,
+    "temporaryRowRestored": true,
+    "nativeVisualReview": "All 21 tabs reviewed during provisioning; app-written TEST Contact row and all five updated Overview status labels reviewed in native Google Sheets after connection verification.",
+    "typecheckPassed": true,
+    "schemaLintPassed": true,
+    "hostingProjectReadAccessible": true,
+    "limits": [
+      "No second-human-user login/denial test performed; actual SQL runtime cross-environment and Vault denials passed, and Google TEST-to-production denials passed.",
+      "No real guest, booking, Salesforce or email submission. Production Reservations contains one clearly marked synthetic connection row; other production files remain empty.",
+      "Dedicated dining/campaign form UI remains deferred; current phone/Contact handoffs are unchanged. All eight production tracker layouts are verified with the deployed Production identity.",
+      "Public Production acceptance flags remain off; independent incident notification coverage, privacy/retention, Free-resource backup/restore and public release decisions remain open."
+    ],
+    "liveApplicationConnection": {
+      "verifiedOn": "2026-10-17",
+      "authentication": "Vercel Development OIDC -> Google STS -> TEST service account impersonation -> Sheets scope",
+      "allEightTestSchemasPassed": true,
+      "testDeniedAllFourProductionFiles": true,
+      "developmentDeniedProductionImpersonation": true,
+      "reference": "test-app-4d6d2e61-afe4-4f93-8795-5ef773885f7a",
+      "spreadsheetId": "1Lz8cdAhMg1Cn-7rCoW1Sw_Eo7iTiQwCgkdBqhDedBDE",
+      "updatedRange": "'Contact Us Enquiries'!A3:AF3",
+      "matchingReferenceRows": [
+        3
+      ],
+      "exactReadbackPassed": true,
+      "leadingZeroPhonePreserved": true,
+      "formulaLookingTextStoredAsString": true,
+      "isoTimestampsPreserved": true,
+      "nativeTableCoverageVerified": {
+        "tableId": "727686682",
+        "endRowIndex": 3,
+        "endColumnIndex": 32
+      },
+      "productionValuesWritten": false,
+      "mailOrCrmSent": false
+    },
+    "overviewStatusReadbackPassed": true,
+    "nodeTestsPassed": 235,
+    "websiteFlow": {
+      "verifiedOn": "2026-10-17",
+      "scope": "Local browser -> website API -> isolated local PostgreSQL -> authenticated manual worker -> TEST Sheets -> exact readback",
+      "receipts": [
+        {
+          "kind": "contact",
+          "reference": "enq-61142a53-b30d-45df-8962-e80f4edc5061",
+          "range": "'Contact Us Enquiries'!A4:AF4",
+          "exactlyOneRow": true,
+          "fieldMappingVerified": true
+        },
+        {
+          "kind": "hotel",
+          "reference": "enq-2ae9cf32-27fa-4570-9fa0-902061358d97",
+          "range": "'Hotels Enquiries'!A3:AI3",
+          "exactlyOneRow": true,
+          "fieldMappingVerified": true
+        },
+        {
+          "kind": "apartment",
+          "reference": "enq-4f730c18-33db-43a7-8c96-11137036894e",
+          "range": "'Service Apartments Enquiries'!A3:AG3",
+          "exactlyOneRow": true,
+          "fieldMappingVerified": true
+        },
+        {
+          "kind": "managed-housing",
+          "reference": "enq-8e936265-7bf6-4717-9454-237e0cda0d39",
+          "range": "'Managed Housing Enquiries'!A4:AM4",
+          "exactlyOneRow": true,
+          "fieldMappingVerified": true
+        },
+        {
+          "kind": "partner",
+          "reference": "enq-343692b1-bd38-4a65-a657-b644993a36e9",
+          "range": "'Partner With Us Enquiries'!A3:AF3",
+          "exactlyOneRow": true,
+          "fieldMappingVerified": true
+        },
+        {
+          "kind": "managed-housing",
+          "reference": "enq-86d21202-2abb-4f33-93b5-02cdb91fe59e",
+          "range": "'Managed Housing Enquiries'!A5:AM5",
+          "exactlyOneRow": true,
+          "fieldMappingVerified": true
+        }
+      ],
+      "publishedPropertyContextVerified": true,
+      "expandedHousingJapaneseAndBlankPhoneVerified": true,
+      "repeatedWorkerDidNotAppend": true,
+      "salesforceOrMailSent": false,
+      "productionDataWritten": false,
+      "hostedAcceptanceOrDispatchEnabled": false,
+      "normalSuite": {
+        "passed": 220,
+        "integrationSkippedWithoutExplicitLocalDatabase": 1
+      },
+      "localPostgresRegressionPassed": true,
+      "remainingLiveGates": "See nextRuntimeRequirements; current authorized activation scope is Sheets only, with Salesforce read-only and mail disconnected.",
+      "productionBuildPassed": true,
+      "typecheckPassed": true,
+      "targetedLintPassed": true,
+      "localeAndRouteAuditsPassed": true,
+      "finalWorkerAuthenticationAndZeroDuplicateCheckPassed": true
+    },
+    "hostedConnectionPreparation": {
+      "verifiedOn": "2026-10-18",
+      "scope": "Hosted-ready Sheets-only contract; actual database-role regressions and local browser-to-TEST verification",
+      "salesforceReadOnly": true,
+      "mailDisconnected": true,
+      "deployed": false,
+      "configurationAndEnvironmentTestsPassed": true,
+      "verifiedTlsAndCertificateOverrideTestPassed": true,
+      "realLocalRoleGrantAndBindingTestsPassed": true,
+      "workerIdentityAndSheetsOnlyBoundaryTestsPassed": true,
+      "normalSuite": {
+        "passed": 228,
+        "integrationSkippedWithoutExplicitLocalDatabase": 2
+      },
+      "explicitPostgresIntegrationTestsPassed": 2,
+      "productionBuildPassed": true,
+      "typecheckPassed": true,
+      "fullLintPassed": true,
+      "localeAndRouteAuditsPassed": true,
+      "privateHealthAuthenticatedAndHealthy": true,
+      "repeatedWorkerProcessed": 0,
+      "receipts": [
+        {
+          "kind": "contact",
+          "locale": "en",
+          "reference": "enq-8b93cb19-5599-498a-ad5c-a6be2c7d1e5e",
+          "range": "'Contact Us Enquiries'!A5:AF5",
+          "exactlyOneRow": true,
+          "fieldMappingVerified": true,
+          "noticeVersion": "synthetic-test-only-v1"
+        },
+        {
+          "kind": "managed-housing",
+          "formVersion": "company-housing-v1",
+          "locale": "ja",
+          "reference": "enq-c38c47d9-05d4-4c11-933d-9e731890df1f",
+          "range": "'Managed Housing Enquiries'!A6:AM6",
+          "exactlyOneRow": true,
+          "fieldMappingVerified": true,
+          "blankOptionalPhoneVerified": true,
+          "noticeVersion": "synthetic-test-only-v1"
+        }
+      ],
+      "existingAccountAudit": {
+        "vercelPlan": "hobby",
+        "supabasePlan": "free",
+        "supabaseDashboardAccess": "Existing Vercel Marketplace SSO verified",
+        "cmsPreviewCredentialUnsuitableForLiveEnquiryIsolation": true,
+        "newResourcesOrBillingChanged": false
+      },
+      "evidence": "research/website-sheets-connection-2026-10-18.md"
+    },
+    "immediateSubmissionDelivery": {
+      "verifiedOn": "2026-10-18",
+      "reference": "enq-7f9e5145-fe54-4329-9a86-9ac1a8b5c98b",
+      "range": "'Contact Us Enquiries'!A6:AF6",
+      "trigger": "Saved website submission -> Next.js after -> same guarded dispatcher -> TEST",
+      "manualWorkerInvocations": 0,
+      "exactReadbackPassed": true,
+      "matchingReferenceRows": 1,
+      "repeatedSubmissionKeptReferenceAndOneRow": true,
+      "taskState": "accepted",
+      "maintenancePending": false,
+      "immediateAttemptDoesNotRefreshRecoveryHeartbeat": true,
+      "normalSuite": {
+        "passed": 231,
+        "explicitDatabaseTestsSkipped": 3
+      },
+      "explicitPostgresTestsPassed": 3,
+      "typecheckPassed": true,
+      "targetedLintPassed": true,
+      "productionBuildPassed": true,
+      "hostedEnabled": false,
+      "salesforceOrMailSent": false,
+      "evidence": "research/website-sheets-connection-2026-10-18.md#immediate-submit-delivery-follow-up"
+    },
+    "hostedWebsiteConnection": {
+      "verifiedOn": "2026-10-18",
+      "scope": "Hosted Preview and protected staged Production; Sheets only",
+      "supabase": {
+        "installationId": "icfg_XdZo5GwHJyCEaPefhwmYcFDW",
+        "resourceName": "ahuja-website-enquiries",
+        "projectRef": "oeomkitthcqjrhywpiay",
+        "storeId": "store_VTaSb5EDUAR3YuLF",
+        "plan": "Supabase Free Plan",
+        "quotedMonthlyBaseUsd": 0,
+        "region": "bom1",
+        "billingChanged": false,
+        "automaticProjectConnection": false,
+        "cmsResourceUntouched": true,
+        "databases": {
+          "preview": "ahuja_enquiries_test",
+          "production": "ahuja_enquiries_prod"
+        },
+        "limitedRoles": [
+          "ahuja_enquiry_accept_test",
+          "ahuja_enquiry_worker_test",
+          "ahuja_enquiry_accept_prod",
+          "ahuja_enquiry_worker_prod"
+        ],
+        "crossEnvironmentConnectionDenialsPassed": 4,
+        "vaultReadAndRecoveryExecutionDenialsPassed": 4,
+        "strictTlsPassed": true,
+        "runtimePoolerPort": 6543,
+        "runtimeRoleConnectionLimit": 5,
+        "preparedJournalRetentionDays": {
+          "preview": 1,
+          "production": 7
+        },
+        "productionRetentionBusinessApproved": false
+      },
+      "deployments": {
+        "preview": {
+          "id": "dpl_Dy7KsAqYkrMj1mHjUbQTWvvS7eb8",
+          "url": "https://ahuja-residences-website-fo5512utz-akshaypatelys-projects.vercel.app",
+          "allEightSchemasVerified": true,
+          "syntheticOnly": true
+        },
+        "productionStaged": {
+          "id": "dpl_9sFPehRsTCNMyYgbSPZhNcaWTA1g",
+          "url": "https://ahuja-residences-website-4gb2k58dq-akshaypatelys-projects.vercel.app",
+          "allEightSchemasVerified": true,
+          "skipDomain": true,
+          "deploymentOnlyFlags": "sheets-only"
+        },
+        "publicProductionUnchanged": "dpl_33NmTWjNNvmdtFoqur9SACGcxgGh"
+      },
+      "scopedVercelConfigurationInstalled": true,
+      "productionProjectOperationFlagsInstalled": false,
+      "recovery": {
+        "provider": "Supabase pg_cron + synchronous http + encrypted Vault",
+        "testJobId": 1,
+        "productionJobId": 2,
+        "schedule": "every minute",
+        "historyJobId": 3,
+        "historyRetentionDays": 7,
+        "dedicatedVercelProtectionCredentialExplicitlyApproved": true,
+        "originalProtectionCredentialPreserved": true,
+        "automaticRunsSucceeded": true,
+        "sharedHeaderQueueUsed": false,
+        "externalIncidentNotificationsConfigured": "Cloud staging alerts via Microsoft to Reservations verified; local monitor paused; independent production/Supabase-outage coverage remains open",
+        "finalAutomaticSuccessUtc": "2026-10-18T20:44:00Z",
+        "bothAutomaticRunsAfterFinalTargetUpdate": true
+      },
+      "receipts": [
+        {
+          "environment": "preview",
+          "reference": "enq-52e2e6d1-18ff-4d39-9490-b90b783dde08",
+          "range": "'Contact Us Enquiries'!A7:AF7",
+          "trigger": "Browser submission -> immediate delivery",
+          "sameKeyReplayKeptReference": true,
+          "exactlyOneRow": true
+        },
+        {
+          "environment": "production-staged",
+          "reference": "enq-d50e86b0-639f-4691-96e9-1c4d121cde38",
+          "range": "'Contact Us Enquiries'!A3:AF3",
+          "trigger": "Browser synthetic submission -> immediate delivery",
+          "sameKeyReplayKeptReference": true,
+          "exactlyOneRow": true
+        },
+        {
+          "environment": "preview",
+          "reference": "enq-b00fc1b7-d4d7-4ad7-9a82-4d82032a3ad8",
+          "range": "'Contact Us Enquiries'!A8:AF8",
+          "trigger": "Committed synthetic plan without immediate callback -> automatic Supabase recovery only",
+          "exactlyOneRow": true
+        }
+      ],
+      "allReceiptsAcceptedAndMaintenanceComplete": true,
+      "workerWithoutBearerDenied401": true,
+      "salesforceOrMailSent": false,
+      "overviewReadbackAndAllFiveNativeReviewsPassed": true,
+      "normalSuite": {
+        "passed": 235,
+        "explicitDatabaseTestsSkipped": 3
+      },
+      "typecheckPassed": true,
+      "targetedLintPassed": true,
+      "remoteBuildsPassed": true,
+      "evidence": "research/website-sheets-connection-2026-10-18.md#hosted-supabase-hookup-and-recovery",
+      "finalPrivateHealth": {
+        "httpStatus": 200,
+        "bothReady": true,
+        "pending": 0,
+        "unknown": 0,
+        "interrupted": 0,
+        "rejected": 0,
+        "maintenance": 0,
+        "overdue": 0
+      },
+      "credentialSourceScanMatches": 0,
+      "diffCheckPassed": true
+    },
+    "staffSharing": {
+      "verifiedOn": "2026-10-18",
+      "filesReadBack": 5,
+      "staffEditorGrantsVerified": 12,
+      "publicOrDomainGrants": 0,
+      "existingOwnerJaideepDiyaAndServiceAccountsPreserved": true,
+      "recipientAccessTestPerformed": false,
+      "sourceProtectionsChanged": false,
+      "notificationOptionEnabled": true,
+      "nonGoogleInvitationMethodExplicitlyApproved": true,
+      "permissionIdsExposedByConnector": false,
+      "evidence": "research/lead-tracker-planning-2026-10-17.md#company-address-invitation-follow-up"
+    }
+  },
+  "nextRuntimeRequirements": [
+    "Public release remains on hold at user instruction; resolve independent production incident coverage, scheduled backup/inactivity handling, privacy/retention approval and hosting suitability before live guest collection.",
+    "Staff invitations are complete; verify recipient access, reservations mailbox readership and the separate source-custodian follow-up.",
+    "Resolve retained dedicated dining/campaign UI scope; prepared tables do not establish an implemented public form.",
+    "Salesforce and Microsoft 365 remain separate future integrations; Salesforce is strictly read-only and runtime CRM/mail destinations are null."
+  ],
+  "machineDateFormat": "Canonical ISO strings in TEXT columns, matching the app RAW append interface; staff contact dates remain native DATE_TIME.",
+  "editorResharingDisabled": true,
+  "appConnectionStatus": "Hosted Preview and protected staged Production connected to separate Supabase journals and environment-specific Sheets identities; immediate delivery, idempotency and automatic minute recovery verified; public release remains off",
+  "testAppConnectionVerified": true,
+  "publicAcceptanceActive": false,
+  "staffSharingTodo": {
+    "status": "approved-invitations-complete-permissions-verified",
+    "userDirection": "Use the known company email addresses and provide a copyable access summary asking whether anyone was missed.",
+    "owner": "ROADMAP.md#ownership-and-sharing-plan",
+    "targetedContactsSearches": "No saved results for Sohan Sharma, Namrata Bhujel, Sandeep Kumar, Jai Nautiyal or Medha Tiwari.",
+    "recentCorrespondenceSearch": "Confirmed company contact addresses; invitations were subsequently explicitly approved without requiring a new Gmail address.",
+    "remaining": [],
+    "companyContactEmailsAlreadyKnown": true,
+    "existingSheetsInspected": true,
+    "existingGoogleAccountCandidatesFound": 2,
+    "candidatesMappedToPendingStaff": false,
+    "doNotInferNoGoogleAccountFromOutlook": true,
+    "doNotCopyLegacyLinkSharing": true,
+    "discoveryEvidence": "research/lead-tracker-planning-2026-10-17.md#existing-sharing-and-google-identity-follow-up",
+    "latestUserDirection": "Add the known staff company emails, then provide a copyable message listing who has access and asking whether anyone is missing.",
+    "nonGoogleInvitationWarning": "Google warns that anyone holding a non-Google invitation can access without signing in, including if forwarded. Akshay explicitly approved this method; Restricted general access is preserved.",
+    "corporateEditorGrantsVerified": [
+      "sandeep@ahujaresidency.com",
+      "sohan.sharma@ahujaresidency.com",
+      "namrata.bhujel@ahujaresidency.com"
+    ],
+    "sourceCustodianGrantActivated": false,
+    "nonGoogleInvitationApproval": {
+      "date": "2026-10-18",
+      "answer": "Approve these invitations despite the forwarding risk",
+      "scope": "Nine remaining Editor invitations; Sohan and Namrata across Reservations, Dining and Events and Partnerships; reservations mailbox on Reservations; Jai on Dining and Events; Medha on Partnerships."
+    },
+    "approvedStaffEditorGrantsVerified": 12,
+    "followUp": [
+      "Recipients confirm their invitations open the correct trackers.",
+      "Confirm readership of the reservations mailbox.",
+      "Separately verify an authenticated source-custodian identity before adding Sohan to protected-source editor allowlists."
+    ],
+    "evidence": "research/lead-tracker-planning-2026-10-17.md#company-address-invitation-follow-up"
+  },
+  "websiteTestFlowVerified": true,
+  "storageCostClarification": {
+    "date": "2026-10-18",
+    "qualification": "Not established as necessary; existing-provider Free capacity is the first provisioning candidate, not yet provisioned or cloud-isolation-tested.",
+    "currentInstallationResources": {
+      "available": 1,
+      "suspended": 1
+    },
+    "sharedCmsAdministratorMustNotAccessLiveGuestJournal": true,
+    "salesforceRemainsReadOnly": true,
+    "extraPaidStorageRequirementEstablished": false,
+    "completedOutcome": "Existing Supabase installation Free allowance used for one enquiry resource with separate TEST/production logical databases and limited roles; no billing change. No extra storage budget or paid scheduler was required for protected verification."
+  },
+  "productionContainsSyntheticTestData": true,
+  "failureAlertRecipient": "reservations@ahujaresidency.com",
+  "retentionRecommendation": {
+    "status": "proposal-only; not activated",
+    "mainEnquiryRecordMonths": 12,
+    "existingStagingSettingsUnchanged": true,
+    "salesforcePolicyVerified": false,
+    "source": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf"
+  },
+  "stagingFailureAlerts": {
+    "recipient": "reservations@ahujaresidency.com",
+    "status": "ACTIVE",
+    "provider": "Supabase pg_cron + private Vault + protected Vercel Preview + Microsoft Graph",
+    "checkJobId": 4,
+    "checkIntervalMinutes": 5,
+    "emailJobId": 6,
+    "emailIntervalMinutes": 1,
+    "requiresComputerAndAppOn": false,
+    "allAppRolesDeniedOwnerSenderExecution": true,
+    "onlyTestWorkerAllowedNarrowMicrosoftMailFunctions": true,
+    "priorResendResourcesRetainedInactive": true,
+    "currentMicrosoftVerification": "emailHandover.delegatedMailboxConnection.cloudAlertTest",
+    "syntheticTestFieldsBelowDescribeInitialResendVerification": true,
+    "keyId": "fbf29ec6-18d7-4f5c-bde6-4bd04691f6bb",
+    "keyPermission": "sending_access",
+    "priorUnusedKeyRevokedWithApproval": true,
+    "automationId": "ahuja-staging-failure-alerts",
+    "localAutomationStatus": "PAUSED",
+    "syntheticTestEvent": "873e1c83-ee12-4fbd-ac2b-ae97bb45ce35",
+    "syntheticTestProviderReceipt": "01a1513b-8f30-7265-81df-a806efb57590",
+    "syntheticTestGmailMessageId": "1a1513b925c7d274",
+    "syntheticTestGmailLabels": [
+      "UNREAD",
+      "CATEGORY_UPDATES",
+      "INBOX"
+    ],
+    "syntheticTestAutomaticSendUtc": "2026-10-18T22:57:00Z",
+    "guestDataIncluded": false,
+    "newFailureAndRecoveryOnly": true,
+    "priorResendRetrySafetyWindowHours": 23,
+    "priorResendProviderIdempotencyHours": 24,
+    "microsoftUncertainOutcomesHeldWithoutAutomaticReplay": true,
+    "acceptedDailyCap": 60,
+    "publicAliasUnchanged": true,
+    "independentSupabaseOutageCoverage": false,
+    "regression": "src/enquiries/staging-monitor.integration.test.mjs",
+    "regressionPassed": true,
+    "normalSuite": {
+      "passed": 235,
+      "explicitDatabaseTestsSkipped": 4
+    },
+    "manualDiagnostic": "node scripts/check-staging-enquiries.mjs",
+    "intendedReplacement": "Ahuja-controlled Microsoft 365 sender; reservations@ahujaresidency.com pending authorization",
+    "companyAlertRecipientAndBackupConfirmed": false,
+    "evidence": "research/website-sheets-connection-2026-10-18.md#cloud-staging-monitor-and-temporary-email-sender",
+    "finalVerifiedAt": "2026-10-18T22:59:27.288Z",
+    "automaticQuietRunVerified": true,
+    "allAppRolesDeniedVaultRead": true,
+    "credentialSourceScanMatches": 0,
+    "sourceFilesScanned": 56,
+    "temporaryCredentialCopiesRemoved": true,
+    "approvedFutureRecipient": "reservations@ahujaresidency.com",
+    "recipientReplacementStatus": "todo-after-company-mailbox-and-Microsoft-365-verification",
+    "companyBackupRecipientConfirmed": false
+  },
+  "stagingRestoreVerification": {
+    "verifiedAt": "2026-10-18T22:25:06.600Z",
+    "results": [
+      {
+        "environment": "test",
+        "matchedTables": [
+          "requests",
+          "tasks",
+          "configuration",
+          "worker_status"
+        ],
+        "requestCount": 2,
+        "taskCount": 2,
+        "grantsVerified": true
+      },
+      {
+        "environment": "prod",
+        "matchedTables": [
+          "requests",
+          "tasks",
+          "configuration",
+          "worker_status"
+        ],
+        "requestCount": 1,
+        "taskCount": 1,
+        "grantsVerified": true
+      }
+    ],
+    "hostedWrites": false,
+    "cmsIncluded": false,
+    "temporaryDumpsRemoved": true
+  },
+  "emailHandover": {
+    "status": "microsoft-delegated-staging-connected; website-and-cloud-alert-inbox-delivery-verified",
+    "temporarySender": "Resend account-owner test sender retained inactive for rollback",
+    "intendedCompanySender": "reservations@ahujaresidency.com",
+    "companySenderSource": "Approved Reservations delegated Microsoft connection; Resend domain alternative remains deferred.",
+    "companySenderAuthorized": true,
+    "personalGmailAlertRecipientTemporary": false,
+    "leadRecipientsNeedApproval": false,
+    "legacyAgencyCopiesNeedApproval": false,
+    "owner": "ROADMAP.md#email-sender-and-lead-notification-handover",
+    "companyAlertRecipientApproved": "reservations@ahujaresidency.com",
+    "companyAlertRecipientPendingActivation": false,
+    "replacementRequiresMicrosoft365Access": false,
+    "mailboxVerifiedOn": "2026-10-19",
+    "microsoftAccessCheck": {
+      "initialInspectionOn": "2026-10-19",
+      "laterSuccessfulConnection": "delegatedMailboxConnection",
+      "signedInMailbox": "reservations@ahujaresidency.com",
+      "tenantReferenceFromAccountManager": "debc1cc4-2229-41dd-aa80-5d34e864c58d",
+      "microsoft365AdminCenterAccess": false,
+      "adminCenterMessage": "The Reservations account does not have permission to view or manage this page.",
+      "entraSetupMfaRequired": true,
+      "userHasRequiredAuthenticator": false,
+      "entraAppRegistrationPermissionsInspected": false,
+      "applicationOrConsentCreated": false,
+      "credentialsReadOrStored": false,
+      "mailMessagesOpened": false,
+      "microsoftSendOrInboxDeliveryVerified": false,
+      "vercelTeamConnectorsFound": 0,
+      "temporaryResendChanged": false,
+      "websiteMailActivationChanged": false,
+      "publicReleaseOrSalesforceChanged": false,
+      "handover": "DEPLOYMENT.md#microsoft-365-sender-authorization-handover",
+      "delegatedMailSendTested": true,
+      "followUpOn": "2026-10-20",
+      "entraSignInVerified": true,
+      "authenticatorStepCompletedWithHelper": true,
+      "assignedRolesObservedOnEntraHome": [],
+      "pimActiveRoleAssignmentsObserved": 0,
+      "pimEligibleRoleAssignmentsObserved": 0,
+      "pimLicensingRequirementDisplayed": "Microsoft Entra ID P2 or Microsoft Entra ID Governance",
+      "adminConsentRequestWorkflowEnabled": false,
+      "adminConsentSettingsEditingEnabled": false,
+      "userConsentPolicyInspection": "401 / No access to policy; later actual Reservations user consent succeeded",
+      "delegatedMailSendCatalogueInspected": true,
+      "delegatedMailSendDefaultAdminConsentRequired": false,
+      "delegatedMailSendRequestedOrGranted": true,
+      "websiteSenderAuthorizationStillPending": false
+    },
+    "lastProtectedStagingHealthCheck": {
+      "checkedAtUtc": "2026-10-20T09:40:41.533422Z",
+      "localDate": "2026-10-20",
+      "previewHealthy": true,
+      "productionStagedHealthy": true,
+      "publicAliasCheckedOrChanged": false
+    },
+    "authorizationScopeClarification": "Administrator dependency applies to the separate app-only Exchange RBAC setup. Explicitly approved delegated Reservations consent succeeded; cloud renewal, website mail and Supabase-triggered alert delivery are verified. Job 6 now uses Microsoft and sends ordinary staging incidents to Reservations. Delegated credentials are not bound to the app-only Preview federation; source/configuration and TEST-only Vault functions enforce staging use.",
+    "resendDomainSetup": {
+      "selectedOn": "2026-10-19",
+      "domain": "notify.ahujaresidency.com",
+      "domainId": "1c2b4bbd-18e9-41ef-8d52-976dcfdd09d8",
+      "region": "ap-northeast-1",
+      "status": "not_started",
+      "dnsProvider": "GoDaddy",
+      "zone": "ahujaresidency.com",
+      "records": [
+        {
+          "type": "TXT",
+          "name": "resend._domainkey.notify",
+          "value": "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCXHIXMGYjw2lrEx1/R9uvtefPV0jyrqVUACzEuseNfDo4GlF0FACh/UJZTIXCthkTU7rN5yxmOec4GSuGvj4tYmoeuCmq0dnxMZRrSTm2UK6T9kXh0ohcpG1Mn+UsdLfcHuh89VDf5WGSw1AwWYIZjlqPcsjUPHD5nXz3GgkmH7QIDAQAB"
+        },
+        {
+          "type": "CNAME",
+          "name": "rsend.notify",
+          "value": "rsend-apne1.forge.rmta.net"
+        },
+        {
+          "type": "CNAME",
+          "name": "send.notify",
+          "value": "send.forge.rmta.net"
+        }
+      ],
+      "authoritativePrecheck": "All three record names returned authoritative NXDOMAIN from ns63.domaincontrol.com before setup.",
+      "dnsRecordsWritten": false,
+      "awaiting": "Deferred todo before company sending: DNS-owner access, exact DNS/key approval, verification and inbox tests. No immediate GoDaddy sign-in needed for current staging.",
+      "receivingEnabled": false,
+      "trackingSubdomainConfigured": false,
+      "trackingMustBeVerifiedOffBeforeSending": true,
+      "enforcedTlsPending": true,
+      "rootMxChanged": false,
+      "rootSpfChanged": false,
+      "nameserversChanged": false,
+      "newApiKeyCreated": false,
+      "hostedEnvironmentChanged": false,
+      "deployed": false,
+      "stagingSourcePrepared": true,
+      "stagingSender": "notifications@notify.ahujaresidency.com",
+      "stagingSoleRecipient": "akshaypatel.y@gmail.com",
+      "staffRecipientsUsedOnlyInTestBody": true,
+      "inboxDeliveryVerified": false,
+      "existingCloudAlertsChanged": false,
+      "canonicalRunbook": "DEPLOYMENT.md#resend-sending-domain-staging-setup",
+      "sourceVerification": {
+        "node": "24.18.0",
+        "testsPassed": 241,
+        "databaseIntegrationTestsSkipped": 4,
+        "typecheckPassed": true,
+        "targetedEslintPassed": true,
+        "localeAndRouteAuditsPassed": true,
+        "fullNextBuildPassed": true,
+        "staticPagesRendered": 329,
+        "freshPreviewConfigurationUsed": true,
+        "hostedSettingsChanged": false,
+        "sharedContentOrSchemaWritten": false,
+        "temporaryPulledConfigurationRemoved": true,
+        "providerSendTested": false,
+        "changesCommitted": false
+      },
+      "deferredOn": "2026-10-20",
+      "deferredBy": "Akshay",
+      "deferralReason": "Continue with existing Vercel staging for now; keep GoDaddy/domain verification as a follow-up."
+    },
+    "preferredMicrosoftMailbox": "reservations@ahujaresidency.com",
+    "temporaryStagingDecision": {
+      "initialDecisionSupersededBy": "delegatedMailboxConnection",
+      "decidedOn": "2026-10-20",
+      "websiteHost": "Existing protected Vercel staging",
+      "leadStorage": "Existing Supabase journal and Google Sheets",
+      "failureAlertScheduler": "Existing Supabase cloud jobs",
+      "failureAlertProvider": "Microsoft Graph through protected Vercel Preview",
+      "failureAlertRecipient": "reservations@ahujaresidency.com",
+      "companyDomainSetupDeferred": true,
+      "staffAndGuestMailEnabled": false,
+      "salesforceReadOnly": true,
+      "publicPromotion": false,
+      "newProviderOrCredentialCreated": false,
+      "codeOrHostedConfigurationChanged": true,
+      "syntheticPreviewStaffMailEnabled": true,
+      "realStaffAndGuestMailEnabled": false
+    },
+    "microsoftStagingApplication": {
+      "displayName": "Ahuja Website Mail - Staging",
+      "createdOn": "2026-10-20",
+      "tenantId": "debc1cc4-2229-41dd-aa80-5d34e864c58d",
+      "applicationClientId": "ed773343-ca50-4379-ab4c-ab20e8baef2d",
+      "applicationObjectId": "b817e520-e91b-4d13-96bd-f33aa6966347",
+      "enterpriseServicePrincipalObjectId": "6046c9db-724e-4445-b24a-eafcddfa40e9",
+      "signInAudience": "AzureADMyOrg",
+      "approvedBy": "Akshay",
+      "microsoftPlatformPoliciesAcceptedWithExplicitApproval": true,
+      "approvedFederation": {
+        "issuer": "https://oidc.vercel.com/akshaypatelys-projects",
+        "subject": "owner:akshaypatelys-projects:project:ahuja-residences-website:environment:preview",
+        "audience": "api://AzureADTokenExchange",
+        "vercelProjectId": "prj_dipBp6ca5io9uyoUsXosZ8mKfvkN",
+        "configured": true,
+        "name": "vercel-ahuja-website-preview"
+      },
+      "approvedExchangeRole": "Application Mail.Send",
+      "approvedMailbox": "reservations@ahujaresidency.com",
+      "exchangeRoleConfigured": false,
+      "permanentClientSecretCreated": false,
+      "productionTrustCreated": false,
+      "mailDeliveryVerified": true,
+      "wordpressApplicationChanged": false,
+      "salesforceChanged": false,
+      "currentExchangeAccountAccess": "Reservations sees only My account, Groups, Settings and Block or allow; administrator role assignment is not available.",
+      "defaultUserReadPermissionRemoved": true,
+      "requestedEntraApiPermissions": [],
+      "exchangeAdministratorAccessVerified": false,
+      "exchangeRecheckAfterReportedAdminSignin": "Still Reservations; only personal-account settings.",
+      "keylessAuthenticationClientPrepared": "src/enquiries/microsoft-identity.ts",
+      "hostedAuthenticationClientActivated": false,
+      "actualTokenExchangeVerified": false,
+      "sourceVerification": {
+        "node": "24.18.0",
+        "authenticationRegressionTestsPassed": 3,
+        "targetedEslintPassed": true,
+        "typecheckPassed": true,
+        "actualTokenExchangeVerified": false,
+        "hostedConfigurationChanged": false,
+        "deploymentCreated": false
+      }
+    },
+    "delegatedMailboxConnection": {
+      "approvedOn": "2026-10-20",
+      "approvedBy": "Akshay",
+      "mailbox": "reservations@ahujaresidency.com",
+      "publicClientFlowsEnabled": true,
+      "userConsentAccepted": true,
+      "administratorConsentRequiredForThisFlow": false,
+      "grantedScopes": ["profile", "openid", "email", "https://graph.microsoft.com/Mail.Send"],
+      "accessAndRefreshTokensIssued": true,
+      "directTokenRenewalVerified": true,
+      "vaultName": "ahuja_staging_microsoft",
+      "vaultId": "8b1fbd5f-40c4-4f5c-a710-4db39ad4d99a",
+      "syntheticTestReference": "ahuja-ms-e7059ddc-c05c-47e9-83db-e7e7716be365",
+      "graphAccepted": true,
+      "gmailInboxVerified": true,
+      "gmailMessageId": "1a158487441fd978",
+      "reservationsInboxVerified": true,
+      "cloudTokenRenewalVerified": true,
+      "cloudTokenRenewalSavedAtUtc": "2026-10-20T08:25:31.005335Z",
+      "renewalTransport": "Vercel verified HTTPS; TEST-only Vault functions over verified PostgreSQL TLS; refresh-token digest compare-and-swap",
+      "databaseHttpRenewalPrototypeRemoved": true,
+      "brokerTestWorkerAllowed": true,
+      "brokerProductionWorkerAllowed": false,
+      "brokerDirectVaultReadAllowed": false,
+      "previewDeployment": {
+        "id": "dpl_Dy7KsAqYkrMj1mHjUbQTWvvS7eb8",
+        "url": "https://ahuja-residences-website-fo5512utz-akshaypatelys-projects.vercel.app",
+        "mailMode": "microsoft-staging",
+        "ready": true,
+        "testsPassed": 253,
+        "databaseTestsExplicitlySkipped": 4,
+        "staticPagesBuilt": 329,
+        "websiteMailDeliveryVerified": true,
+        "recoveryTargetUpdated": true,
+        "previewMailModeSavedForFutureDeployments": true
+      },
+      "websiteTest": {
+        "reference": "enq-9b7d30fc-c42e-4f64-a700-761075a26e7b",
+        "acceptedAtUtc": "2026-10-20T08:25:29.591Z",
+        "testSheetTab": "Contact Us Enquiries",
+        "testSheetRow": 9,
+        "gmailMessageId": "1a1586a7c7b2f685",
+        "repeatedSubmissionSameReference": true,
+        "matchingRowsAfterReplay": 1,
+        "matchingGmailMessagesAfterReplay": 1,
+        "intendedStaffRecipientsInBodyOnly": true
+      },
+      "cloudAlertTest": {
+        "eventId": "f9b4895e-2518-4596-b523-16ad05f62cd2",
+        "acceptedAtUtc": "2026-10-20T08:53:29.32762Z",
+        "gmailMessageId": "1a158841d23698d0",
+        "reservationsInboxVerified": true,
+        "providerReceipt": "graph-accepted",
+        "attemptsAfterReplay": 1,
+        "ordinaryAlertRecipient": "reservations@ahujaresidency.com",
+        "supabaseJobId": 6,
+        "supabaseJobCommand": "SELECT enquiry_recovery.dispatch_microsoft_staging_alerts()",
+        "automaticRunVerifiedAtUtc": "2026-10-20T09:41:00.546196Z",
+        "automaticRunStatus": "succeeded",
+        "missingWorkerBearerStatus": 401,
+        "claimAndFinishOnlyTestWorker": true,
+        "directVaultReadDeniedAllFourAppRoles": true,
+        "localMonitorRemainsPaused": true,
+        "oldResendCredentialRetainedInactiveForRollback": true
+      },
+      "existingCloudAlertSenderChanged": true,
+      "publicAliasChanged": false,
+      "salesforceChanged": false
+    }
+  },
+  "leadNotificationRouting": {
+    "status": "approved-policy; synthetic-preview-Microsoft-review-active; real-staff-routing-inactive",
+    "approvedBy": "Akshay",
+    "approvedOn": "2026-10-18",
+    "source": "src/enquiries/notification-routing.ts",
+    "routes": {
+      "hotel": {
+        "to": [
+          "reservations@ahujaresidency.com"
+        ],
+        "cc": [
+          "namrata.bhujel@ahujaresidency.com",
+          "seo@digitactix.com"
+        ]
+      },
+      "apartment": {
+        "to": [
+          "sandeep@ahujaresidency.com",
+          "namrata.bhujel@ahujaresidency.com"
+        ],
+        "cc": [
+          "reservations@ahujaresidency.com",
+          "seo@digitactix.com"
+        ]
+      },
+      "contact": {
+        "to": [
+          "reservations@ahujaresidency.com"
+        ],
+        "cc": [
+          "namrata.bhujel@ahujaresidency.com",
+          "seo@digitactix.com"
+        ]
+      },
+      "managed-housing": {
+        "to": [
+          "sandeep@ahujaresidency.com",
+          "namrata.bhujel@ahujaresidency.com"
+        ],
+        "cc": [
+          "seo@digitactix.com"
+        ]
+      },
+      "partner": {
+        "to": [
+          "medha.tiwari@ahujaresidency.com"
+        ],
+        "cc": [
+          "namrata.bhujel@ahujaresidency.com",
+          "seo@digitactix.com"
+        ]
+      },
+      "restaurant": {
+        "to": [
+          "jai.nautiyal@ahujaresidency.com"
+        ],
+        "cc": [
+          "namrata.bhujel@ahujaresidency.com",
+          "seo@digitactix.com"
+        ]
+      },
+      "banquet": {
+        "to": [
+          "jai.nautiyal@ahujaresidency.com"
+        ],
+        "cc": [
+          "rudra.singh@ahujaresidency.com",
+          "namrata.bhujel@ahujaresidency.com",
+          "seo@digitactix.com"
+        ]
+      },
+      "banquets-landing": {
+        "to": [
+          "jai.nautiyal@ahujaresidency.com"
+        ],
+        "cc": [
+          "rudra.singh@ahujaresidency.com",
+          "namrata.bhujel@ahujaresidency.com",
+          "seo@digitactix.com"
+        ]
+      }
+    },
+    "excludedRecipients": [
+      "sem@digitactix.com"
+    ],
+    "retainedAgencyRecipient": "seo@digitactix.com",
+    "staffReplyTo": "guest email",
+    "staffTransportActivated": false,
+    "staffEmailsSentForThisChange": false,
+    "salesforceReadOnly": true,
+    "wordpressReadOnly": true,
+    "verification": {
+      "node": "24.18.0",
+      "ordinaryTestsPassed": 235,
+      "isolatedDatabaseTestsSkipped": 4,
+      "typecheckPassed": true,
+      "targetedLintPassed": true,
+      "diffCheckPassed": true,
+      "hostedDeploymentChanged": false,
+      "currentAlertRecipientChanged": false
+    }
+  },
+  "legacySheetAccessDiscovery": {
+    "date": "2026-10-18",
+    "mode": "read-only sharing and author metadata; no guest rows",
+    "automatedTracker": {
+      "id": "1ZHefee_9ggyOffpnSe_kYLhdNIrBmbGcmf1XyDzarC8",
+      "linkAccess": "anyone-with-link-viewer",
+      "ownerObserved": "vaishnavi@digitactix.com",
+      "individualPermissionRosterVisible": false
+    },
+    "websiteFeedback": {
+      "id": "1xkNLxPJpgDc476qDUIRtj90cWPHbTr-F3qXCybirASI",
+      "linkAccess": "anyone-with-link-editor",
+      "diyaGmailIdentityConfirmedBySharingInvitation": true,
+      "otherObservedGoogleAccountsPendingAttribution": 2
+    },
+    "newTrackersRestrictedReadbackPassed": 5,
+    "permissionsChanged": false,
+    "allPendingStaffNamedGoogleIdentitiesConfirmed": false
+  },
+  "staffRecipientAccessVerificationPending": [
+    "sohan.sharma@ahujaresidency.com",
+    "namrata.bhujel@ahujaresidency.com",
+    "sandeep@ahujaresidency.com",
+    "jai.nautiyal@ahujaresidency.com",
+    "medha.tiwari@ahujaresidency.com",
+    "reservations@ahujaresidency.com"
+  ],
+  "reservationsMailboxReadershipVerified": false
+}

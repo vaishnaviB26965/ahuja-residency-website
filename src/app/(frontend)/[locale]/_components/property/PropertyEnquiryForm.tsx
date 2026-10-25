@@ -1,8 +1,11 @@
+"use client";
+
+import { useEnquiryForm, EnquiryNotice } from "@/enquiries/use-enquiry-form";
 import { useTranslations } from "next-intl";
 import type { PropertyType } from "../../_data/propertyContent";
 
 const inputClassName =
-  "mt-2 h-12 w-full cursor-not-allowed border border-[#d9d9d9] bg-[#f4f4ef] px-4 text-base text-[#555] disabled:opacity-100";
+  "mt-2 h-12 w-full disabled:cursor-not-allowed border border-[#d9d9d9] bg-[#f4f4ef] px-4 text-base text-[#555] disabled:opacity-100";
 
 const labelClassName = "block text-sm font-semibold text-[#242424]";
 
@@ -14,6 +17,7 @@ export function PropertyEnquiryForm({
   propertyType: PropertyType;
 }) {
   const t = useTranslations("propertyAction");
+  const enquiry = useEnquiryForm(propertyType === "hotel" ? "hotel" : "apartment");
   const idPrefix = `property-enquiry-${propertyType}`;
 
   return (
@@ -21,12 +25,14 @@ export function PropertyEnquiryForm({
       aria-describedby={`${idPrefix}-status ${idPrefix}-notice`}
       aria-label={t("enquiryLabel", { propertyName })}
       className="mt-6"
+      onSubmit={enquiry.onSubmit}
+      aria-busy={enquiry.busy}
     >
       <p
         className="border-brand border-l-2 pl-4 text-sm leading-6 text-[#333]"
-        id={`${idPrefix}-status`}
+        id={`${idPrefix}-status`} role="status" aria-live="polite"
       >
-        {t.rich("previewNotice", {
+        {enquiry.enabled ? enquiry.feedback || enquiry.formNotice : t.rich("previewNotice", {
           phone: (chunks) => (
             <a
               className="text-brand font-semibold underline"
@@ -38,7 +44,7 @@ export function PropertyEnquiryForm({
         })}
       </p>
 
-      <fieldset className="mt-6 space-y-5 border-0 p-0" disabled>
+      <fieldset className="mt-6 space-y-5 border-0 p-0" disabled={enquiry.disabled}>
         <TextField
           autoComplete="name"
           id={`${idPrefix}-name`}
@@ -63,7 +69,7 @@ export function PropertyEnquiryForm({
           label={t("phoneNumber")}
           maxLength={20}
           name="phone"
-          pattern="[0-9+() .-]{7,20}"
+          pattern="[0-9+\(\) .\-]{7,20}"
           required
           type="tel"
         />
@@ -85,9 +91,10 @@ export function PropertyEnquiryForm({
           />
         </label>
 
+        {enquiry.enabled ? <EnquiryNotice label={enquiry.noticeLabel} /> : null}
         <button
-          className="bg-brand inline-flex h-12 cursor-not-allowed items-center justify-center rounded-full px-7 font-semibold text-white opacity-60"
-          disabled
+          className="bg-brand inline-flex h-12 disabled:cursor-not-allowed items-center justify-center rounded-full px-7 font-semibold text-white disabled:opacity-60"
+          disabled={enquiry.disabled}
           type="submit"
         >
           {t("submitEnquiry")}
@@ -128,6 +135,7 @@ function HotelStayFields({ idPrefix }: { idPrefix: string }) {
           id={`${idPrefix}-adults`}
           label={t("adults")}
           min={1}
+          max={100}
           name="adults"
           required
           step={1}
@@ -138,6 +146,7 @@ function HotelStayFields({ idPrefix }: { idPrefix: string }) {
           id={`${idPrefix}-children`}
           label={t("children")}
           min={0}
+          max={100}
           name="children"
           required
           step={1}

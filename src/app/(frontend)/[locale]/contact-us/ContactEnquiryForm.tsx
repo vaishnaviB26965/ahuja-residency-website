@@ -1,8 +1,11 @@
+"use client";
+
+import { useEnquiryForm, EnquiryNotice } from "@/enquiries/use-enquiry-form";
 import type { ContactContent } from "@/content/contact";
 import type { SiteDesign } from "@/design-review";
 
 const fieldClassName =
-  "h-[50px] w-full cursor-not-allowed border border-[#dedede] bg-[#e8e8de] px-[15px] text-sm text-[#555] outline-none placeholder:text-[#555]";
+  "h-[50px] w-full disabled:cursor-not-allowed border border-[#dedede] bg-[#e8e8de] px-[15px] text-sm text-[#555] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand placeholder:text-[#555]";
 
 export function ContactEnquiryForm({
   content,
@@ -11,29 +14,32 @@ export function ContactEnquiryForm({
   content: ContactContent["form"];
   design?: SiteDesign;
 }) {
+  const enquiry = useEnquiryForm("contact");
   const usesNewDesign = design === "new";
   const inputClassName = usesNewDesign
-    ? "h-[50px] w-full cursor-not-allowed border border-rule bg-transparent px-[15px] text-sm text-copy outline-none placeholder:text-muted"
+    ? "h-[50px] w-full disabled:cursor-not-allowed border border-rule bg-transparent px-[15px] text-sm text-copy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand placeholder:text-muted"
     : fieldClassName;
 
   return (
     <div className="w-full">
       <p
         className="mb-7 max-w-xl border-l-2 border-brand pl-4 text-sm leading-6 text-[#333]"
-        id="contact-form-status"
+        id="contact-form-status" role="status" aria-live="polite"
       >
-        {content.statusBeforePhone}{" "}
+        {enquiry.enabled ? <>{enquiry.feedback || enquiry.formNotice}</> : <>{content.statusBeforePhone}{" "}
         <a className="text-brand underline" href={`tel:${content.phone}`}>
           {content.phoneDisplay}
         </a>{" "}
-        {content.statusAfterPhone}
+        {content.statusAfterPhone}</>}
       </p>
 
       <form
         aria-describedby="contact-form-status"
         aria-label={content.ariaLabel}
+        aria-busy={enquiry.busy}
+        onSubmit={enquiry.onSubmit}
       >
-        <fieldset className="m-0 border-0 p-0" disabled>
+        <fieldset className="m-0 border-0 p-0" disabled={enquiry.disabled}>
           <label className="sr-only" htmlFor="contact-full-name">
             {content.fullNameLabel}
           </label>
@@ -41,7 +47,7 @@ export function ContactEnquiryForm({
             autoComplete="name"
             className={inputClassName}
             id="contact-full-name"
-            name="fullName"
+            name="fullName" required maxLength={100}
             placeholder={content.fullNamePlaceholder}
           />
 
@@ -52,7 +58,7 @@ export function ContactEnquiryForm({
             autoComplete="email"
             className={`${inputClassName} mt-[30px]`}
             id="contact-email"
-            name="email"
+            name="email" required maxLength={254}
             placeholder={content.emailPlaceholder}
             type="email"
           />
@@ -65,7 +71,7 @@ export function ContactEnquiryForm({
             className={`${inputClassName} mt-[30px]`}
             id="contact-phone"
             inputMode="tel"
-            name="phone"
+            name="phone" required maxLength={20} pattern="[0-9+\(\) .\-]{7,20}"
             placeholder={content.phonePlaceholder}
             type="tel"
           />
@@ -77,7 +83,7 @@ export function ContactEnquiryForm({
             className={`${inputClassName} mt-[15px] appearance-none bg-[linear-gradient(45deg,transparent_50%,#555_50%),linear-gradient(135deg,#555_50%,transparent_50%)] bg-[position:calc(100%-20px)_22px,calc(100%-15px)_22px] bg-[size:5px_5px,5px_5px] bg-no-repeat text-[14.4px]`}
             defaultValue=""
             id="contact-query-type"
-            name="queryType"
+            name="queryType" required
           >
             <option value="">{content.queryTypePlaceholder}</option>
             {content.queryTypeOptions.map((option) => (
@@ -93,14 +99,15 @@ export function ContactEnquiryForm({
           <textarea
             className={`${inputClassName} mt-[30px] h-[100px] resize-none py-[15px] text-[14.4px]`}
             id="contact-query"
-            name="query"
+            name="query" maxLength={2000}
             placeholder={content.queryPlaceholder}
           />
 
+          {enquiry.enabled ? <EnquiryNotice label={enquiry.noticeLabel} /> : null}
           <button
-            className={`font-display mt-[75px] inline-flex h-[50px] min-w-[112px] cursor-not-allowed items-center justify-center border-0 bg-brand/60 px-[30px] text-sm text-white uppercase ${usesNewDesign ? "rounded-none" : "rounded-full"}`}
-            disabled
-            type="button"
+            className={`font-display mt-[75px] inline-flex h-[50px] min-w-[112px] disabled:cursor-not-allowed items-center justify-center border-0 bg-brand disabled:opacity-60 px-[30px] text-sm text-white uppercase ${usesNewDesign ? "rounded-none" : "rounded-full"}`}
+            disabled={enquiry.disabled}
+            type="submit"
           >
             {content.submitLabel}
           </button>

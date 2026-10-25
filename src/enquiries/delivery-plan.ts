@@ -1,7 +1,12 @@
 import { validateEnquiry, type Enquiry } from "./enquiry.ts";
-import { buildObservedSheetRows } from "./observed-sheet-rows.ts";
+import { buildTrackerRow, sheetColumn } from "./tracker-rows.ts";
+import { getTrackerDestination } from "./tracker-destinations.ts";
+import type { SheetsEnvironment } from "./google-identity.ts";
 import { campaignParameterNames, readCampaignParameters, type CampaignParameters } from "../campaign-parameters.ts";
 import { salesforceLeadUrl } from "./provider-clients.ts";
+import { staffNotificationRecipients } from "./notification-routing.ts";
+import { STAGING_MAIL } from "./staging-mail.ts";
+import { MICROSOFT_STAGING_SENDER } from "./microsoft-mail.ts";
 
 export type DeliveryContext = {
   reference: string;
@@ -10,6 +15,11 @@ export type DeliveryContext = {
   pageUrl: string;
   locale: "en" | "ja";
   propertyName?: string;
+  propertyId?: string;
+  venueId?: string;
+  venueName?: string;
+  privacyNoticeVersion?: string;
+  noticeAcknowledgedAt?: Date;
   campaign: CampaignParameters;
 };
 
@@ -17,11 +27,11 @@ type FieldValue = string | number;
 type LeadSource = keyof Enquiry | "message" | "query" | "checkIn" | "checkOut" |
   "adults" | "children" | "duration" | "service" | "bookingDate" | "location" |
   "attendees" | "eventDate" | "eventType" | "details" | "pageUrl" | "reference" |
-  "locale" | "propertyName" | "submittedAt" | keyof CampaignParameters;
+  "locale" | "propertyName" | "submittedAt" | "company" | "city" | "area" | "start" | "residents" | "units" | keyof CampaignParameters;
 
-/** Supply an explicitly reviewed route for this form; there are no live defaults. */
+/** Destinations remain opt-in; staff recipients come from the approved form policy. */
 export type EnquiryRouting = {
-  sheets: { spreadsheetId: string; sheetIds: number[] } | null;
+  sheets: { environment: SheetsEnvironment } | null;
   salesforce: {
     instanceUrl: string;
     apiVersion: string;
@@ -29,7 +39,7 @@ export type EnquiryRouting = {
     fields: Record<string, LeadSource>;
     constants: Record<string, FieldValue>;
   } | null;
-  staffMail: { sender: string; to: string[]; cc: string[]; subject: string } | null;
+  staffMail: { sender: string; subject: string } | { transport: "resend-staging" | "microsoft-staging" } | null;
   guestMail: { sender: string; replyTo: string[]; subject: string; text: string } | null;
 };
 
@@ -38,9 +48,10 @@ type MailPayload = {
 };
 
 export type DeliveryTask =
-  | { id: string; provider: "sheets"; payload: { spreadsheetId: string; range: string; values: FieldValue[] } }
+  | { id: string; provider: "sheets"; payload: ReturnType<typeof getTrackerDestination> & { range: string; values: FieldValue[] } }
   | { id: string; provider: "salesforce"; payload: { instanceUrl: string; apiVersion: string; fields: Record<string, FieldValue> } }
-  | { id: "staff-email" | "guest-email"; provider: "mail"; payload: MailPayload };
+  | { id: "staff-email" | "guest-email"; provider: "mail"; payload: MailPayload }
+  | { id: "staff-email"; provider: "resend"; payload: MailPayload };
 
 /** Pure preparation: no credentials, network, storage or delivery acceptance. */
 export function buildEnquiryDeliveryPlan(
@@ -60,24 +71,12 @@ export function buildEnquiryDeliveryPlan(
   const tasks: DeliveryTask[] = [];
 
   if (routing.sheets) {
-    if (!routing.sheets.spreadsheetId || !routing.sheets.sheetIds.length ||
-      new Set(routing.sheets.sheetIds).size !== routing.sheets.sheetIds.length) {
-      throw new Error("Invalid worksheet routing");
-    }
-    const rows = buildObservedSheetRows(enquiry, {
-      submittedAt: context.submittedAt, pageUrl: context.pageUrl,
-      utmSource: context.campaign.utm_source, utmCampaign: context.campaign.utm_campaign,
-    });
-    for (const sheetId of routing.sheets.sheetIds) {
-      const selected = rows.find((row) => row.sheetId === sheetId);
-      if (!selected) throw new Error("Worksheet does not belong to this enquiry form");
-      const column = String.fromCharCode(64 + selected.values.length);
-      tasks.push({ id: `sheet-${sheetId}`, provider: "sheets", payload: {
-        spreadsheetId: routing.sheets.spreadsheetId,
-        range: `'${selected.sheetTitle.replaceAll("'", "''")}'!A:${column}`,
-        values: selected.values,
-      } });
-    }
+    const selected = getTrackerDestination(routing.sheets.environment, enquiry.kind);
+    tasks.push({ id: `sheet-${selected.sheetId}`, provider: "sheets", payload: {
+      ...selected,
+      range: `'${selected.title.replaceAll("'", "''")}'!A:${sheetColumn(selected.headers.length)}`,
+      values: buildTrackerRow(enquiry, context),
+    } });
   }
 
   if (routing.salesforce) {
@@ -107,11 +106,23 @@ export function buildEnquiryDeliveryPlan(
 
   if (routing.staffMail) {
     const route = routing.staffMail;
-    tasks.push({ id: "staff-email", provider: "mail", payload: {
-      ...route, replyTo: [enquiry.email],
-      subject: `${route.subject} — ${context.reference}`,
-      text: buildStaffMessage(enquiry, context),
-    } });
+    const recipients = staffNotificationRecipients(enquiry.kind);
+    if ("transport" in route) {
+      if (!["resend-staging","microsoft-staging"].includes(route.transport) || !enquiry.email.endsWith("@example.invalid") ||
+        !enquiry.fullName.startsWith("TEST ")) throw new Error("Staging mail requires synthetic input");
+      tasks.push({ id: "staff-email", provider: route.transport === "microsoft-staging" ? "mail" : "resend", payload: {
+        sender: route.transport === "microsoft-staging" ? MICROSOFT_STAGING_SENDER : STAGING_MAIL.sender,
+        to: [STAGING_MAIL.recipient], cc: [], replyTo: [enquiry.email],
+        subject: `${STAGING_MAIL.subjectPrefix} — ${context.reference}`,
+        text: `${STAGING_MAIL.bodyPrefix}\nIntended To: ${recipients.to.join(", ")}\nIntended CC: ${recipients.cc.join(", ")}\n\n${buildStaffMessage(enquiry, context)}`,
+      } });
+    } else {
+      tasks.push({ id: "staff-email", provider: "mail", payload: {
+        ...route, ...recipients, replyTo: [enquiry.email],
+        subject: `${route.subject} — ${context.reference}`,
+        text: buildStaffMessage(enquiry, context),
+      } });
+    }
   }
   if (routing.guestMail) {
     tasks.push({ id: "guest-email", provider: "mail", payload: {
@@ -119,7 +130,7 @@ export function buildEnquiryDeliveryPlan(
     } });
   }
   for (const task of tasks) {
-    if (task.provider !== "mail") continue;
+    if (task.provider !== "mail" && task.provider !== "resend") continue;
     const mail = task.payload;
     const addresses = [mail.sender, ...mail.to, ...mail.cc, ...mail.replyTo];
     if (!mail.to.length || addresses.some((address) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) ||
@@ -144,8 +155,15 @@ function buildStaffMessage(enquiry: Enquiry, context: DeliveryContext) {
     case "apartment": lines.push(`Check-in: ${enquiry.checkIn}`, `Duration: ${enquiry.duration}`,
       `Message: ${enquiry.message}`); break;
     case "contact": lines.push(`Service: ${enquiry.service}`, `Query: ${enquiry.query}`); break;
-    case "managed-housing": case "partner":
+    case "managed-housing":
+      if (enquiry.version === "company-housing-v1") {
+        lines.push(`Company: ${enquiry.company}`, `City: ${enquiry.city}`, `Area: ${enquiry.area}`,
+          `Start: ${enquiry.start}`, `Duration: ${enquiry.duration}`, `Residents: ${enquiry.residents}`,
+          `Rooms or apartments: ${enquiry.units}`, `Message: ${enquiry.message}`);
+        break;
+      }
       lines.push(`Service: ${enquiry.service}`, `Message: ${enquiry.message}`); break;
+    case "partner": lines.push(`Service: ${enquiry.service}`, `Message: ${enquiry.message}`); break;
     case "restaurant": lines.push(`Booking date: ${enquiry.bookingDate}`, `Query: ${enquiry.query}`); break;
     case "banquet": case "banquets-landing":
       lines.push(`Location: ${enquiry.location}`, `Event date: ${enquiry.eventDate}`,

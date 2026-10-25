@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+node_modules
+.next
+media
+coverage
+__pycache__
+.DS_Store
+*.pem
+*.tsbuildinfo
+third_party
+research/*
+!research/lead-tracker-provisioning-2026-10-17.json

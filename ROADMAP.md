@@ -320,8 +320,8 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   eventual enquiry integration. The September 30 update adopts the newly supplied
   split hero, services/process layout, company form panel and mobile contact bar;
   [implementation evidence](research/managed-housing-handoff-2026-09-30.md) records
-  supported copy and intentional differences. The form remains disabled with
-  phone/email alternatives. Confirm property-specific service scope, meal/cook
+  supported copy and intentional differences. Public submission remains disabled with phone/email alternatives; the retained
+  form is connected in synthetic TEST and protected staged Production. Confirm property-specific service scope, meal/cook
   availability, lead times, billing/account arrangements and Japanese copy before
   publication; do not restore prototype response promises or fake receipts. The
   [enquiry activation checklist](#enquiry-activation-checklist) owns field mapping,
@@ -504,15 +504,15 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   paragraph when one is present; local article routes remain available.
 - [ ] Complete the October 13 owner feedback, one review PR per original tab, in
   the [feedback tracker](https://docs.google.com/spreadsheets/d/1xkNLxPJpgDc476qDUIRtj90cWPHbTr-F3qXCybirASI/edit).
-  Its Codex implementation status column owns each row's review and dependency
+  Its Implementation status column owns each row's review and dependency
   state. Akshay approved restoring the requested Property FAQs on October 13;
   both compositions again use the existing CMS-selected FAQ relationships.
   Property corrections are checked-in editorial plans under
-  `scripts/data/property-feedback/`, rehearsed only against the disposable Docker
-  fixture by `scripts/apply-property-feedback.ts`. After review and merge, apply
-  their changes through authenticated Production CMS and verify the affected guest
-  pages; a PR deployment alone does not publish these CMS edits. Keep source
-  screenshots, private fixture snapshots and inaccessible replacement media out of
+  `scripts/data/property-feedback/`. The reviewed Property, Venue and Overall
+  changes were published and audited on October 17; [DEPLOYMENT.md](DEPLOYMENT.md)
+  records the owner-requested backend maintenance release and retained versions.
+  The checked-in runners remain restricted to the disposable Docker fixture.
+  Keep source screenshots, private fixture snapshots and inaccessible replacement media out of
   Git. Do not replace missing approved photos with generic imagery. The dated
   [AIR review](research/feedback-2026-10-13/air.md) records the initial verification
   and source-access boundary; other tab reviews are added in their own PRs.
@@ -759,10 +759,9 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
   Microsoft 365 transport, enabled Google Sheets/Salesforce rules and evidence of
   stored WordPress entries. Recipient/integration discovery is no longer wholly
   unknown; configuration does not prove delivery or approve reuse. Confirm current
-  owners and agency CCs, confirm whether both Contact Us worksheet destinations
-  remain needed, resolve the observed banquet mail-tag mismatch and decide
-  whether the legacy Book a table form is used, and approve which downstream
-  consumers/storage must be retained or replaced. Finish remaining
+  owners and agency CCs, use the replacement-tracker plan below for Contact Us,
+  correct banquet field mapping in the new email template and approve the new
+  site's retained form journeys and downstream destinations. Finish remaining
   mappings, consent/retention and failure handling, then verify with authorized
   test recipients before enabling the rebuilt forms.
   Use the [enquiry activation checklist](#enquiry-activation-checklist) below for
@@ -788,88 +787,631 @@ Completed entries summarize dated evidence; they are not a fresh deployment audi
 
 ### Enquiry activation checklist
 
-Working proposal, pending operations confirmation: the new site receives enquiries
-directly and replaces the WordPress form integrations. Preserve the required business
-destinations; do not proxy submissions through WordPress. Existing configuration is
-documented in the [September 26 inspection](research/wordpress-enquiry-routing-2026-09-26.md).
-No live form activation or test submission has been approved by this checklist.
+#### Scope and current evidence
 
-The [September 30 Managed Housing recheck](research/wordpress-enquiry-routing-2026-09-26.md#managed-housing-live-recheck--september-30-2026)
-confirms WordPress entry storage and enabled Sheets/Salesforce/email configuration.
-It records storage/tracking settings and current entry counts, not end-to-end
-delivery. The eleven-field redesign still needs mappings beyond the original
-five-field form; its controls remain disabled until the steps below pass.
+Akshay's October 17 direction is to create and manage new lead trackers, their
+sharing and application integration. Legacy tracker access is not a prerequisite
+for collecting new website enquiries. WordPress is a read-only reference for the
+replacement website; this work does not change or repair the legacy site. This
+checklist now includes authorized spreadsheet provisioning. Five native Google
+workbooks have been created under Akshay's explicitly selected account,
+akshaypatel.y@gmail.com. Hosted TEST and protected staged Production delivery are
+verified; public acceptance remains off. Google uses short-lived federation and
+no permanent service-account keys. A dedicated Vercel recovery credential was
+explicitly approved and stored in private Supabase Vault. No email/CRM message or
+public form activation was performed.
 
-Local preparation on 2026-09-27 added validation for the eight observed enquiry
-shapes, [header-verified worksheet row plans](research/enquiry-integration-2026-09-27.md)
-and low-level Google Sheets, Salesforce and Microsoft Graph request clients.
-These are not connected to a public submission route; no provider credentials,
-guest data or live write was used. Partner/current Managed Housing now disclose
-unavailable delivery before accepting input, matching the other disabled forms.
+The [provisioning manifest](research/lead-tracker-provisioning-2026-10-17.json)
+records actual file, tab, table and protection IDs. All 21 tabs are provisioned.
+Reservations contains one clearly marked synthetic production connection row;
+the other three production files contain no lead rows. TEST contains 21 synthetic
+fixtures and verification rows recorded in the manifest; do not repeat successful writes merely to reproduce evidence. Jaideep's planned
+grants are saved. Diya's TEST Editor grant is saved and verified after Akshay's
+explicit confirmation of diyais@stanford.edu. Remaining staff invitations are now
+saved to the approved business addresses using Google's non-Google invite method;
+recipient acceptance and the source-custodian follow-up remain to be verified.
+Do not create replacement files on a later run.
 
-September 30 preparation adds explicit delivery plans for all eight forms and a
-processor tested with mock providers/journals. It requires a previously persisted
-immutable plan and atomic per-destination claims: accepted writes are skipped,
-known quota rejections can be retried after backoff, and uncertain/time-out writes
-remain blocked for reconciliation. Provider calls have timeouts, refuse redirects
-and verify receipts; Microsoft acceptance is not inbox delivery. Current-URL
-campaign values are allowlisted and bounded for booking/enquiry use. No public
-submission route, persistent guest store, scheduler, token acquisition or analytics
-storage was activated; existing form/booking states were preserved in this pass.
-Verification: 198 tests, locale/route audits, lint/type checks and the production
-build passed using the existing local PostgreSQL container. Footer checks covered
-both designs and English/Japanese at mobile/desktop sizes, keyboard focus and the
-Contact alias with query preservation; no live enquiry was sent.
+The [October 17 evidence](research/lead-tracker-planning-2026-10-17.md) records
+the meeting/email direction, fresh workbook metadata/header reads, an authenticated
+read-only WordPress configuration inspection and code gaps.
+The [WordPress routing inspection](research/wordpress-enquiry-routing-2026-09-26.md)
+and [field inventory](research/wordpress-functionality-audit-2026-09-26.md) remain
+the earlier baseline for the old forms. Configuration is not proof of delivery.
 
-**Quick confirmation with Ahuja operations and the current agency**
+The old workbook has 26 tabs; nine documented website writes correspond to eight
+form contracts, with Contact Us written to two tabs. Other Meta, manual and
+campaign workflows must remain outside this cutover. The current connection
+can read metadata/headers but cannot establish the old file's permission roster.
+The authenticated inspection confirms the nine Sheets and eight Salesforce rules
+are enabled. Partnership mail now routes to Medha, superseding September's Jaideep
+recipient. Salesforce Email/Phone values were masked by the browser tooling and
+still need verification through the new app's authorized Salesforce setup.
 
-| Confirm | Specific answer needed | Suggested person |
-| --- | --- | --- |
-| Which workflows stay? | For hotels, apartments, Contact Us, managed housing, partnerships, restaurants and the two banquet forms: keep email, guest acknowledgement, Salesforce and Sheets, or explicitly replace/retire any? Identify the system staff actually use to follow up. | Reservations/operations owner |
-| Who receives and handles enquiries? | Approve or correct the recorded To/CC/Reply-To list, including agency copies. Confirm any property-specific routing, lead assignment and who monitors failures. | Operations owner + agency |
-| Where do Salesforce leads go? | Confirm the Ahuja Salesforce organisation, current administrator, required fields/record types and assignment rules. Verify current Lead Email and Phone mappings against the September 26 findings; Managed Housing values were masked in the September 30 recheck. Identify who can authorize the new site's integration and provide a sandbox or approved test route. | Salesforce administrator |
-| Which spreadsheets stay? | Confirm the inspected [tracker and nine worksheet destinations](research/wordpress-enquiry-routing-2026-09-26.md#follow-up-inspection-of-all-eight-main-forms), their owner and whether both Contact Us worksheet writes are intentional. Identify who can grant the new integration write access. | Tracker owner + agency |
-| Which mailbox sends? | Confirm whether the new site should continue sending through the Microsoft 365 reservations mailbox and who can authorize it. Approve guest acknowledgement text and reply destination. | Microsoft 365 administrator + operations |
-| What is retained and how is success handled? | Decide whether separate website entry storage is required beyond Salesforce/Sheets, what happens to old WordPress entries, retention/deletion periods across retained destinations, guest privacy wording, and what guests/staff see if one destination fails. Explicitly decide whether tracking cookies, IP addresses and browser details are needed instead of copying WordPress defaults. No guest enquiry storage in Payload by default. | Operations/privacy owner |
+Local preparation validates eight legacy shapes and supplies new-tracker delivery
+plans, provider clients, federation token acquisition code and a processor.
+The old runtime worksheet mapping has been removed. All eight kinds now map to
+the provisioned files/tabs and the new reference/context/attribution/notice fields.
+Schema preflight, reference reconciliation and independent native-table maintenance
+are implemented. The two keyless service accounts, project/environment federation
+and file/protected-source grants are configured after Akshay's explicit approval.
+Live Google token exchange, all eight TEST layouts and one exact synthetic
+append/readback/table expansion passed. TEST was denied all four production files;
+Development was denied impersonation of the production identity. Actual hosted
+Preview and protected staged Production token exchange and immediate append/readback
+also passed on October 18.
+The submission endpoint, PostgreSQL journal, authenticated worker and retained
+form hooks are implemented. Hosted Preview and protected staged Production now
+use separate logical databases and limited identities in one new **$0 Free**
+resource of the existing Supabase installation. Strict TLS, all four database
+cross-access denials, scoped Vercel secrets and browser → journal → immediate
+Sheets delivery passed. Supabase runs minute-level recovery using the explicitly
+approved dedicated protection credential in private Vault; the four website SQL
+identities cannot read Vault or invoke its owner-only function. Public Production
+flags remain off and its domain was not promoted. Salesforce/mail are disconnected.
+The normal suite and real PostgreSQL regressions cover duplicate races,
+interrupted claims, changed payloads, maintenance, authentication, real role grants,
+logical-database isolation and environment drift. Five-minute Supabase staging
+health checks and failure/recovery alerts now run in the cloud through temporary
+Resend to Akshay's Gmail; scheduled delivery reached his inbox and the local
+monitor is paused. Company-domain Resend sending is deferred as of October 20;
+staging keeps its existing Vercel hosting and temporary Gmail alerts. DNS and
+sender verification remain tracked in the
+[email handover](#email-sender-and-lead-notification-handover). Both journals passed a
+consistent backup/restore rehearsal. Independent production incident coverage,
+scheduled backup/inactivity handling and public data-handling/release decisions
+remain open.
+See the [October 18 connection evidence](research/website-sheets-connection-2026-10-18.md). Authenticated Salesforce browser inspection became available
+on October 18; Akshay then explicitly restricted Salesforce to **read-only**.
+Website OAuth authorization and CRM writes remain pending and must not be set up
+or tested under that instruction. Akshay subsequently authorized finishing the
+website/Sheets connection while keeping Salesforce read-only. The current
+hosted runtime remains **Sheets only**. Source additionally prepares an opt-in
+synthetic Preview Resend mode pinned to Akshay's Gmail; it is not deployed or
+enabled. Salesforce, guest mail and real staff delivery remain disconnected.
+Their future integration retains separate authorization and acceptance gates.
 
-Ask for named owners, corrections and access arrangements; passwords, API keys and
-guest records must not be pasted into this document or the confirmation message.
+The [October 18 Salesforce inspection](research/salesforce-readonly-inspection-2026-10-18.md)
+confirms standard Lead ingress with the two legacy record types, followed by an
+active redirect into the operational custom Lead tracker. The redirect runs on
+both creation and updates with no entry conditions and matching-record checks
+disabled; each category also invokes an email action. This creates a duplicate
+and notification risk for blind upsert/replay. Apartment check-in maps to custom
+Event Date, and downstream field lengths are narrower than the new website's
+input bounds. These are planning findings, not changes to Salesforce or verified
+historical delivery failures.
 
-**Remaining work after those answers**
+- [ ] Before any CRM activation, reconcile the existing standard-to-custom path,
+  record-type assignment, effective owner flow and notification recipients with
+  the new site's retained form contracts. Do not create both object types.
+- [ ] Resolve the apartment Event Date mapping, 40-character apartment Full Name,
+  80-character Lead Name and 50-character custom Company limits without silently
+  losing full guest input. Verify record-type-specific picklists and the expanded
+  Company Housing contract; use the evidence file for exact observed fields.
+- [ ] Approve a stable reference/reconciliation contract. External Lead ID is a
+  package-owned unique external ID; External Record ID is ordinary text. Neither
+  may be repurposed without checking ownership/access. Prevent updates/replays
+  from creating additional custom leads or sending duplicate notifications.
+- [x] Create and authorize the separate Salesforce connector for website Preview
+  only, using the explicitly approved Sohan identity/API/offline grant. Dashboard
+  token issuance and the new app's 365-day refresh policy are verified.
+- [x] Verify actual hosted Preview OIDC/token/API access through a private
+  read-only check: the approved identity, both standard record types and selected
+  standard/custom field metadata passed. Development token access was denied.
+  See the [hosted evidence](research/salesforce-connection-preflight-2026-10-22.md#october-24-hosted-read-only-verification).
+- [ ] Keep Salesforce lead delivery disabled until the retained form mappings,
+  reconciliation and isolated CRM/mail effects are verified, and lead submission
+  is separately approved. Review any Production identity/environment grant
+  separately; the current credential is write-capable in the live org. No browser
+  session, WordPress token or unrelated existing OAuth app is transferable access.
 
-1. [ ] Confirm the inspected per-form mappings and finish any missing field,
-   subject/template, property identifier, UTM and success-action details. Resolve
-   the unverified Salesforce Email/Phone mappings, banquet mail-tag mismatch, intent
-   behind the second Contact Us worksheet write, and usage of legacy Book a
-   table and Contact Us copy forms. Verify the anomalous first-column headers,
-   row placement and date formats in the tracker. Fix Book a table's two configuration errors
-   if it remains in use. Preserve intended behavior, not accidental mistakes.
-   For Managed Housing, map all eleven design fields into validation, each retained
-   delivery destination and any approved entry store: company, name, work email,
-   phone, city, area, start date, duration, residents, rooms/apartments and note.
-   Define required/optional fields,
-   Salesforce Company/custom-field mapping, Sheet columns and email templates;
-   the existing five-field validator and row plan do not cover the expanded form.
-2. [ ] Set up authorized server-side Salesforce, Sheets and email connections under
-   approved ownership. Verify permissions and test destinations; keep credentials
-   in the deployment's secret store. WordPress browser access alone is insufficient.
-3. [ ] Connect the prepared validation, delivery-plan builder and processor
-   to an approved submission route with spam protection and privacy copy. Connect
-   staff email, guest acknowledgement and approved downstream destinations.
-   Implement the durable journal/immutable-plan contract in `src/enquiries/delivery.ts`,
-   plus acceptance, request rate limits/spam checks, scheduled backoff, reconciliation
-   and alerts. The mock journal is test-only, not a production storage adapter.
-   Any temporary guest-data storage needs an explicit retention/deletion outcome.
-4. [ ] Run approved synthetic tests for each retained form: correct recipients,
-   acknowledgement, Salesforce fields/assignment, Sheets tab/columns, property and
-   campaign context. Test invalid submissions, repeat clicks and partial outages;
-   a failed destination must not silently lose an enquiry or duplicate successful
-   writes. Verify English/Japanese and mobile success/error states.
-5. [ ] Review results with operations, authorize release, enable the forms and
-   replace the disconnected Thank-you notice with verified receipt behavior.
-   Assign monitoring and rollback ownership; retire old integrations only after
-   confirming no live WordPress pages still depend on them. Treat historical entry
-   migration/deletion as a separate approved action.
+#### Tracker inventory and access boundaries
+
+**Provisioned inventory: five Google spreadsheet files, 21 tabs total.**
+There are four production workbooks, with eight enquiry tabs and four Overview
+tabs (12 tabs), and one synthetic-only test workbook with the same eight enquiry
+tabs plus Overview (nine tabs). No per-property spreadsheets, duplicate Contact
+copy, all-leads master workbook or additional raw-data reporting copy is planned.
+
+| Production workbook | Exact enquiry tab titles | Kind / legacy form ID | Intended operational editor (grant pending Google identity) |
+| --- | --- | --- | --- |
+| [Ahuja Website Leads - Reservations](https://docs.google.com/spreadsheets/d/1W4868ehG7sdSMAvfqe7n51xz7AR_630l9An7_JreCi4/edit) | Hotels Enquiries; Contact Us Enquiries | hotel / 25070; contact / 26668 | Verified reservations staff or restricted reservations group |
+| [Ahuja Website Leads - Corporate Housing](https://docs.google.com/spreadsheets/d/1JCVUxm1eT7VdEmMV2GLd8CMv_LiqMehF04XWMbOAbyg/edit) | Service Apartments Enquiries; Managed Housing Enquiries | apartment / 25185; managed-housing / 26687 | Sandeep |
+| [Ahuja Website Leads - Dining and Events](https://docs.google.com/spreadsheets/d/1a6Caj20tHccnlPA9mTK4zgoeMz3ysXR9tXhfooSG0L0/edit) | Restaurant Enquiries; Banquet Enquiries; Banquets and Lawns Page | restaurant / 26585; banquet / 23418; banquets-landing / 27342 | Jai |
+| [Ahuja Website Leads - Partnerships](https://docs.google.com/spreadsheets/d/1JPjZ-goGNiTi7TsAYpxkEFR4lgcuvByjKyhMKvN8v80/edit) | Partner With Us Enquiries | partner / 26660 | Medha |
+
+The fifth file is [Ahuja Website Leads - TEST](https://docs.google.com/spreadsheets/d/1Lz8cdAhMg1Cn-7rCoW1Sw_Eo7iTiQwCgkdBqhDedBDE/edit).
+Actual IDs and URLs are recorded in the provisioning manifest. Each Overview
+contains usage instructions, its owner/escalation,
+the schema version and counts from that workbook's own tabs; it exposes no other
+team's raw records. All production tabs are shared across properties, with
+server-resolved property/venue columns. Separate files provide the team viewing
+boundaries: [protected ranges and hidden tabs are not confidentiality controls](https://support.google.com/docs/answer/1218656?hl=en).
+
+The eight-tab baseline covers the eight documented contracts; it does not approve
+eight new UI placements. Resolve the retained new-site journeys before freezing
+their schemas and activation scope:
+
+- Contact Us's hidden second destination is replaced by attribution columns in
+  the single Contact Us row. Confirm any reporting needed for the new site; the
+  old second write remains unchanged while WordPress runs.
+- Book a table 24390 and Contact Us Form_copy 27639 have no enabled AFI rules.
+  The published restaurant popup uses the main Restaurant Form, not Book a table.
+  Neither extra definition establishes a ninth new-site contract. Book a table
+  has guest-count/date and optional-email differences: if that journey is retained
+  in the new site, explicitly approve its contract and revise production/test tab
+  counts before creation. Limited WordPress page searches do not prove either
+  legacy definition unused; their legacy retirement is outside this work.
+- Keep the banquet campaign tab separate initially because its form fields and
+  source differ. Verify the journey behind the implemented
+  /banquets-and-lawns/ to /banquets/ redirect; a URL redirect alone does not migrate
+  the campaign form.
+- Restaurant/event tabs can be provisioned empty, but remain disabled destinations
+  until their retained local UI/handoff scope is settled. Do not invent a restaurant
+  booking modal or turn a lead into a confirmed reservation.
+- Leave the old workbook, existing WordPress rules and unrelated Meta/manual
+  pipelines running while legacy public pages still use them. Historical data
+  import, deletion and old-tracker access cleanup are separate work.
+
+#### Ownership and sharing plan
+
+Akshay explicitly selected the connected akshaypatel.y@gmail.com account for all
+five files after the initial company-storage proposal. This user decision
+supersedes the earlier company-owner creation gate. The files are in its private
+ChatGPT folder, with no Shared Drive or other parent grants observed. Akshay owns
+sharing and recovery; Sohan remains the intended technical custodian. No transfer
+or company-domain ownership is implied, and no later ownership transfer is assumed.
+The configured runtime service accounts write these existing files rather than own them.
+
+Earlier non-notifying grants to Sohan, Namrata, Sandeep, Jai and Medha's known
+company addresses were rejected; the unsigned invitation alternative was cancelled.
+This does not establish that those people lack Google accounts or lacked access
+to the old trackers. The October 18 read-only follow-up confirmed that the legacy
+automated tracker permits **anyone with its link to view**, and the separate
+website-feedback Sheet permits **anyone with its link to edit**. Link access is
+not a verified named-person grant. The old automated tracker's viewer-facing UI
+does not expose its individual permission roster. Existing Sheets reveal two
+other Google accounts whose staff owners remain unverified; do not guess their
+identity or grant them new tracker access solely from that association. See the
+[sharing follow-up](research/lead-tracker-planning-2026-10-17.md#existing-sharing-and-google-identity-follow-up).
+
+Outlook/Microsoft 365 addresses can also have a Google sign-in; a new Gmail
+mailbox is not required ([Google guidance](https://support.google.com/accounts/answer/27441)).
+Akshay instead explicitly approved sending the known company addresses Google's
+non-Google invitations on October 18, after reviewing the warning that anyone
+holding an invitation can access without signing in, including if forwarded.
+All twelve staff Editor grants below are now saved and verified by Drive
+readback. All five files retain Restricted general access, and no public or
+whole-domain grant was added. This invitation method is not verified/PIN visitor
+sharing and does not establish authenticated recipient identity. Do not ask for
+the known company contact emails again or guess alternate personal accounts.
+
+- [x] Send the approved staff invitations and verify the exact saved grants on
+  all five files. Jaideep's, Diya's and both service accounts' grants are unchanged.
+- [ ] Have recipients confirm their invitations open the correct trackers;
+  saved grants do not prove acceptance or successful recipient access. Confirm
+  who can read the shared reservations mailbox. Sohan's authenticated source
+  custodian access remains a separate follow-up: his file Editor grants currently
+  allow the same follow-up cells as other operational editors, without adding
+  him to the protected-source editor allowlists.
+
+| Business identity / role | Saved access |
+| --- | --- |
+| Sohan Sharma, sohan.sharma@ahujaresidency.com | Editor across all four, currently follow-up cells only; protected-source custodian access pending separately; Akshay controls file sharing |
+| Namrata Bhujel, namrata.bhujel@ahujaresidency.com | Operational Editor across all four, restricted to follow-up cells |
+| Jaideep Ahuja, jaideep@ahujaresidency.com | Editor for Partnerships; Viewer for the other three |
+| Medha Tiwari, medha.tiwari@ahujaresidency.com | Partnerships operational Editor; current recipient of partnership enquiries |
+| Sandeep, sandeep@ahujaresidency.com | Corporate Housing Editor only |
+| Jai Nautiyal, jai.nautiyal@ahujaresidency.com | Dining and Events Editor only |
+| Reservations mailbox, reservations@ahujaresidency.com | Reservations Editor only; mailbox invitation explicitly approved; mailbox readership and recipient access unverified |
+| Akshay, akshaypatel.y@gmail.com | Verified Owner of all five files, explicitly chosen by Akshay; controls sharing and recovery |
+| Diya, diyais@stanford.edu | Verified TEST Editor after Akshay's explicit approval; source protections remain in place; no production access planned |
+| Production Google service account | Verified Writer on the four production files only, and allowed editor of machine-owned ranges; exact Production subject only |
+| Non-production Google service account | Verified Writer on TEST only; live checks denied all four production files; exact Preview/Development subjects only |
+| Rudra, property managers and other reviewers | No blanket raw-sheet grant; retain approved event email escalation and provide only the access their verified work requires |
+| Digitactix and other external parties | No new raw-sheet grant by default; only seo@digitactix.com retains the approved staff-email copy; SEM is excluded |
+
+These saved grants use the business addresses approved by Akshay, not a claim
+that their Google accounts or employment status were freshly verified. Additional
+sharing still requires a recipient and role within authorized scope; an email CC
+or Priya's sharing of meeting notes does not itself require access to guest leads.
+
+All five currently use Restricted general access. Use no anyone-with-link, whole-domain grant, publishing
+to the web or broad parent-folder inheritance. Disable editor resharing where
+supported. Protect entire source tabs except the eight staff follow-up columns;
+allow the app and verified source custodians to edit source cells. Protection prevents accidental
+edits, not copying by authorized viewers. Verify effective inherited/direct ACLs,
+named-user access and unauthorized-user denial after sharing; record non-secret
+permission IDs/roles so offboarding and grant changes are reviewable.
+
+#### Email sender and lead notification handover
+
+Akshay approved temporary Resend staging alerts to **akshaypatel.y@gmail.com** on
+October 18 while requesting Ahuja Microsoft 365 access. Replace that personal
+staging arrangement with a company-controlled sender once access is available;
+the intended mailbox is **reservations@ahujaresidency.com**, matching the observed
+WordPress WP Mail SMTP connection. This is a future new-site authorization, not
+permission to copy WordPress tokens or modify its working connection. The
+failure-alert recipient moved from Akshay's Gmail to
+**reservations@ahujaresidency.com** on October 20 after Microsoft sending and both
+inboxes were verified; the named technical owner and backup remain to be agreed.
+No Google file ownership change is implied by this email handover. Supabase cloud
+alerts remain enabled; Akshay explicitly confirmed keeping the local monitor off.
+
+On October 20 Akshay deferred DNS/domain setup and retained protected Vercel
+staging. The subsequent approved Reservations delegated connection now handles
+synthetic website mail and cloud staging alerts through Microsoft Graph. Supabase
+still schedules recovery and checks; Vercel renews access and sends. Real guest
+and staff routing remains inactive, and Salesforce remains read-only.
+
+- [ ] **Optional Resend fallback:** only if this provider is selected later, complete sending-domain setup in
+  [DEPLOYMENT.md](DEPLOYMENT.md#resend-sending-domain-staging-setup). On October 19
+  Akshay chose this alternative while Microsoft administrator/MFA access is
+  unavailable. `notify.ahujaresidency.com` is pending in Resend; GoDaddy sign-in,
+  three additive DNS records, verification and a domain-restricted sending key
+  remain outstanding. Synthetic Preview mail is prepared in source but inactive;
+  all test mail is pinned to Akshay's Gmail. Receiving stays with Microsoft 365.
+  This deferred alternative is not required for the working Microsoft connection.
+- [ ] **Production app-only alternative:** complete the approved Microsoft sender with administrator support,
+  restricted to the approved mailbox. Prefer Graph send-only application access
+  scoped with [Exchange Application RBAC](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac);
+  verify effective permissions, including any additive Entra grants. No general
+  mailbox reading, tenant-wide sending or WordPress credential reuse is required.
+  On October 19, the browser account manager confirmed Outlook access as
+  `reservations@ahujaresidency.com`. Microsoft 365 admin center explicitly denies
+  this account administrator access; Entra setup additionally requires an
+  Authenticator code Akshay cannot access. Mailbox sign-in therefore does not
+  complete application authorization. The exact administrator handover and
+  verification sequence are in
+  [DEPLOYMENT.md](DEPLOYMENT.md#microsoft-365-sender-authorization-handover).
+  On October 20 a helper completed Authenticator verification; Entra home opens
+  for Reservations and shows **No roles assigned**. Akshay then approved and
+  created **Ahuja Website Mail - Staging**, with keyless trust for only this
+  Vercel project's Preview. Its default profile permission was removed. The
+  keyless authentication client is prepared but inactive. Refreshed Exchange
+  still shows Reservations personal-account access, so an Exchange administrator
+  session is needed for the single-mailbox sending grant. Reuse the recorded
+  app IDs in the deployment handover. App-only token exchange and its effective
+  outside-scope checks remain outstanding if that route is selected.
+  **Delegated alternative approved and connected on October 20:** Microsoft
+  accepted Reservations' user consent, issued renewable send-only authorization,
+  and delivered a synthetic test to Gmail and the Reservations Inbox. Authorization
+  is saved in private Supabase Vault. Hosted website → TEST Sheet + Gmail,
+  automatic cloud token renewal and Supabase → Microsoft → both inboxes passed.
+  The Ready Preview is now the TEST recovery target, and job 6 uses Microsoft.
+  Administrator access is
+  required only for the separate app-only route. Current activation details are in
+  [the delegated connection runbook](DEPLOYMENT.md#reservations-delegated-staging-connection).
+- [x] Replace **akshaypatel.y@gmail.com with reservations@ahujaresidency.com**
+  for cloud failure/recovery alerts after verified company sending and inbox delivery.
+  Supabase job 6 now calls the Microsoft sender; the local monitor stays paused.
+- [ ] Confirm the technical owner and backup, agree a rollback window, then retire
+  the inactive temporary Resend credential. Preserve notification receipts and
+  never replay accepted or uncertain messages.
+- [x] **Approve and configure new-site lead recipients.** On October 18 Akshay
+  approved the observed WordPress staff To/CC routing with one explicit change:
+  **remove sem@digitactix.com everywhere; retain seo@digitactix.com and all other
+  staff copies**. Hotel/Contact go to Reservations; Apartments/Managed Housing to
+  Sandeep and Namrata; Partnerships to Medha; Restaurant/Banquets to Jai. Namrata's
+  copies, Reservations' Apartment copy and Rudra's Banquet copies are retained.
+  The delivery-plan builder now selects the eight form routes from
+  `src/enquiries/notification-routing.ts`; callers cannot supply alternate staff
+  To/CC lists. Existing WordPress research remains historical evidence, not the
+  current routing policy. Both Managed Housing variants share the approved route.
+- [x] Verify isolated synthetic Microsoft staff-mail review in protected Preview,
+  retaining Sheets/idempotency safeguards. The matching TEST row and Gmail inbox
+  message were observed; a repeated submission produced no duplicate.
+- [ ] Enable real staff recipients only in a reviewed release. Current Preview
+  sends synthetic leads only to Gmail, with intended To/CC in the body.
+  Guest acknowledgement wording is recovered from WordPress: "Thank you for your
+  enquiry! Our team will get back to you shortly." The old site's auto-reply is
+  enabled; October 20 read-only checks confirmed Hotel, Contact and Managed Housing
+  and recorded the exact subject/body in
+  [the routing evidence](research/wordpress-enquiry-routing-2026-09-26.md#guest-acknowledgement-recheck--october-20-2026).
+  Carrying forward that copy, the proposed guest-only recipients and team Reply-To,
+  and testing guest inbox delivery remain the new-site mail contract. Salesforce notification overlap
+  remains subject to read-only inspection and a future CRM integration approval.
+
+#### Row schemas and staff workflow
+
+Use one row per accepted website submission in exactly one enquiry tab.
+A retry of that submission must retain its reference. All form/version mappings,
+ordered headers and staff-column boundaries belong to one typed schema definition
+in src/enquiries/tracker-schema.ts, now used for provisioning. The future validation,
+row serialization and header preflight reuse that contract. The runtime delivery
+plan now uses the provisioned tracker mappings and new row builder.
+
+Every enquiry tab starts with these **22 machine-owned columns**, in this order:
+
+1. Lead reference; Received at UTC; Form kind; Form version.
+2. Property ID; Property name; Venue ID; Venue name.
+3. Source page URL; Language; Full name; Email; Phone.
+4. UTM source; UTM medium; UTM campaign; UTM term; UTM content; GCLID; FBCLID.
+5. Privacy notice version; Notice acknowledged at UTC.
+
+These are 4 + 4 + 5 + 7 + 2 columns. Optional context is genuinely blank rather
+than guessed. Source URLs exclude query strings/fragments; campaign values use
+the existing allowlist and bounds, with consent requirements applied before
+persistence. Do not introduce attribution cookies/local storage by default.
+Do not collect IP addresses, browser fingerprints, payment data or attachments
+in the tracker. Phone and reference values remain text; dates use ISO values,
+with display labels explicitly distinguishing UTC from India time. Machine date
+and timestamp columns use canonical ISO text, matching the app's RAW append
+interface; editable staff contact dates use native DATE_TIME columns.
+
+Append the form-specific columns below, then the same eight staff-owned columns.
+
+| Kind | Additional ordered columns | Machine / total column count |
+| --- | --- | ---: |
+| hotel | Check-in; Check-out; Adults; Children; Message | 27 / 35 |
+| apartment | Move-in; Duration; Message | 25 / 33 |
+| contact | Service; Query | 24 / 32 |
+| managed-housing | Service (legacy variant only); Company; City; Preferred area; Start date; Duration; Residents; Rooms or apartments; Note | 31 / 39 |
+| partner | Service; Message | 24 / 32 |
+| restaurant | Booking date; Query | 24 / 32 |
+| banquet | Location; Attendees; Event date; Event type; Details | 27 / 35 |
+| banquets-landing | Location; Event date; Event type; Details | 26 / 34 |
+
+The eight staff columns are **Assigned to; Follow-up status; Last contact at;
+Next follow-up at; Attempt count; Notes; Booking value INR; Booking reference**.
+Proposed status options: New, Contacted, Qualified, Booked, Closed, Spam/Duplicate.
+A staff-entered Booked value is an operational follow-up label, not proof of a
+provider-confirmed reservation. Blank booking value is distinct from zero.
+Launch does not include two-way synchronization of staff Sheet edits with Salesforce.
+Salesforce remains the intended long-term lead system; document the transitional
+follow-up process and an explicit later tracker-retirement review.
+
+Build readable native tables, frozen headers, filters/filter views, useful column
+widths, plain-language instructions, dropdown validation and protected source
+columns. No prefilled blank lead rows or whole-column formulas inside ingestion
+tables; summaries live on Overview. Staff use filter views and do not move/delete
+source columns. Test appends beyond the initial table size and after staff edits.
+Keep structural provisioning/migration separate from routine append permission.
+Native verification found that appendCells beyond a table's last row does not
+extend its range. The app must explicitly maintain table coverage. Record an
+accepted append before any table-maintenance retry; a failed resize must never
+cause the lead row to be appended again. The actual values.append transport and
+explicit native table coverage passed the app-identity TEST check.
+
+Frontend/validation integration status:
+
+- Implemented and browser-verified: apartment moveIn maps to canonical checkIn;
+  Contact queryType maps to service, with published property context resolved on
+  the server rather than accepting guest-supplied names or destinations.
+- Both Managed Housing variants are implemented and browser-verified. The current form has required
+  name/email/phone/service and a message; the redesigned eleven-field form uses
+  company, name, work email, optional phone, city, optional area, start date,
+  duration, residents, rooms/apartments and optional note. Its full-name, email-id,
+  start and units identifiers are explicitly mapped, preserving its own city and
+  duration options rather than apartment month codes or a legacy service choice.
+- The redesigned optional phone is preserved. Current service-message UI now
+  matches optional-message server validation; required labels, text bounds and
+  numeric limits are applied to the wired fields. Confirm operational limits
+  and notice/retention before live activation.
+- Validate property/venue choices against current published CMS records and use
+  stable IDs. Derive trusted names, canonical pages, locale and notification routes
+  on the server; never accept a guest-supplied destination, mailbox, spreadsheet
+  ID or arbitrary source URL.
+
+#### Application connection and delivery behavior
+
+The guest submits to the rebuilt application, not to Google or WordPress.
+The current authorized path is:
+
+Guest form → POST /api/enquiries → validation and durable acceptance →
+immediate delivery attempt → exactly one selected Sheet.
+
+After committing the enquiry, the route uses framework-managed Next.js `after`
+to send that saved reference without making the guest wait for Google or cron.
+The scheduled worker handles recovery/maintenance and expiry. Both paths reuse
+the same immutable plan, SQL lock and task claims; completed/unknown writes never
+become fresh appends. Immediate delivery cannot refresh the scheduler heartbeat.
+
+Salesforce and real staff/guest mail remain disconnected. Protected Preview also
+sends synthetic Microsoft staff-mail review to Gmail. The earlier live combined
+flow remains future work.
+
+Use a Next.js route handler at
+src/app/(frontend)/api/enquiries/route.ts, outside the locale segment. Keep the
+Payload catch-all API separate. Add the authenticated scheduled worker at
+src/app/(frontend)/api/internal/enquiries/process/route.ts. These paths are
+implemented and verified for local, hosted TEST and protected staged Production
+Sheets-only operation. Public activation remains gated by the data-handling,
+incident coverage and release steps in DEPLOYMENT.md. The existing CMS Preview credential has role/database creation
+and RLS bypass powers, so its database is rejected as the live enquiry store.
+
+| Existing module / UI | Planned change |
+| --- | --- |
+| src/enquiries/tracker-schema.ts | Implemented version 1 header/status contract shared by row serialization and schema preflight |
+| src/enquiries/enquiry.ts | Versioned form validation, expanded housing shape, context and notice validation |
+| src/enquiries/tracker-destinations.ts and tracker-rows.ts | Implemented file/tab/table allowlist and row mapping, including the expanded Housing variant |
+| src/enquiries/delivery-plan.ts and runtime.ts | Immutable plans and environment routing; Sheets active, Preview-only synthetic Microsoft mail, CRM and guest mail null |
+| src/enquiries/microsoft-mail.ts/.sql and microsoft-alerts.ts/.sql | TEST-only Vault connection/renewal and durable alert claims; verified cloud renewal and Microsoft inbox delivery; ordinary incidents go to Reservations |
+| src/enquiries/google-identity.ts and google-tracker.ts | Federation, preflight, reference lookup and table maintenance implemented; Cloud grants, hosted Preview and staged Production checks passed; recovery preflights all eight layouts before refreshing health |
+| src/enquiries/provider-clients.ts | Existing bounded RAW/CRM/mail transports; preserve accepted-write and unknown-outcome safeguards |
+| src/enquiries/journal.ts and journal.sql | Durable acceptance, immutable plans, claims, receipts, maintenance, heartbeat and completed-payload expiry implemented; real local database regressions passed |
+| src/enquiries/database-access.ts, database-provisioning.ts and scripts/prepare-hosted-enquiries.ts | Verified TLS, separate limited identities and immutable environment binding implemented; real local role-grant tests passed; hosted TEST/production logical databases and all four limited identities provisioned and verified |
+| src/enquiries/worker.ts and internal status route | Immediate reference-only dispatch and bounded recovery share claims, Sheet allowlists and strict synthetic Preview mail envelopes; environment identity and authenticated count-only health implemented; Supabase minute recovery and cloud staging alerts verified; production incident coverage/owner remains open |
+| src/enquiries/delivery.ts | Isolates unavailable identities so other accepted destinations progress without resending completed work |
+| PropertyEnquiryForm in PropertyActionCard/PropertyPageNew | Hotel/apartment hooks and published property context implemented; browser-to-TEST verified |
+| contact-us/ContactEnquiryForm | General enquiry hook and normalized service selection implemented; browser-to-TEST verified |
+| (other-services)/_components/ServiceEnquiryForm | Partner and current Managed Housing hooks implemented with explicit kinds; browser-to-TEST verified |
+| managed-housing/_components/ManagedHousingEnquiryForm | Eleven-field variant implemented with optional phone/area/note; Japanese browser-to-TEST verified |
+| DiningContact / restaurant and event pages | Preserve current telephone/Contact behavior until the retained dedicated form scope is settled; do not call a missing form implemented |
+| Thank-you page and localized messages | Use only a server-confirmed receipt; never infer success/guest details from arbitrary query values |
+
+Generate a random submission/idempotency key and reuse it for repeat clicks/retries
+of the same attempt. A transaction must validate the key/payload fingerprint and
+persist the accepted request, its reference and entire immutable destination plan
+before returning a receipt. A reused key with changed data is rejected; a genuinely
+new enquiry is allowed. Do not deduplicate unrelated guests by email alone.
+
+Use isolated PostgreSQL enquiry storage with the access boundaries specified in
+[DEPLOYMENT.md](DEPLOYMENT.md#enquiry-delivery-boundary).
+No public Payload Enquiries collection, guest-data REST listing or in-memory
+production fallback. The record retains per-destination status/receipt, atomic
+claims, retry time and safe error class. No raw request bodies or tokens in logs.
+
+Return received status only after durable acceptance; explain it is an enquiry,
+not a confirmed booking or a promise that every provider has completed. If durable
+acceptance fails, show an accessible error with the existing contact alternatives
+and do not display a success receipt. Keep guest identity and provider details out
+of response URLs. Protect receipt lookup with an unguessable, expiring capability
+or session, rather than a public sequential identifier.
+
+Normal delivery starts on Submit. Run a bounded, overlap-safe recovery worker on
+a verified one-minute schedule, with
+per-destination claims and backoff. Do not depend on an unawaited function after
+the response. [Vercel's scheduling frequency depends on plan](https://vercel.com/docs/cron-jobs/usage-and-pricing);
+verify the actual plan before choosing the schedule or promising recovery timing.
+If the current hosting cannot support it, resolve an approved durable scheduler
+before activation rather than silently falling back to daily processing.
+
+Accepted destinations are never automatically resent. Retry only confirmed safe
+rejections (for example quota rejection) after backoff. Timeouts, interrupted
+in-flight claims and malformed success responses are unknown: block automatic
+repeat, alert, reconcile by lead reference/provider receipt, and then record an
+audited resolution. A lease expiry alone must not cause a second append or lead.
+Reconcile Sheet rows by reference, not a row number that staff sorting can change.
+For the future CRM slice, Salesforce POST creation also needs reconciliation. The inspected redirect
+runs on updates as well as creates, so a unique external ID alone does not make
+upsert/replay safe: it can create another custom lead and trigger email. Use an
+administrator-approved reference and read-only reconciliation contract, retaining
+the non-idempotent-write safeguards until downstream idempotency is established.
+Never replay the complete plan for one failed task.
+
+The approved `salesforce/ahuja-website-staging` connector is authorized as
+`sohan.sharma@ahujaresidency.com` in the live Salesforce org and linked only to
+the website's Preview environment. Dashboard app-token issuance passed, with
+refresh access available; the generated app enforces a 365-day refresh-token
+limit and IP restrictions. Production/Development links and triggers are off.
+Runtime CRM routing remains null, and no leads have been sent. The actual hosted
+Preview SDK exchange, asserted Salesforce identity and both objects' selected
+metadata passed; Development project OIDC access was denied. The earlier local
+CLI-session denial does not apply to the verified Preview runtime. Field mappings,
+reconciliation and downstream CRM/mail effects remain open. A staging website or
+connector name does not isolate live Salesforce data and automation. Do not submit
+live test leads without separate approval. Identifiers and approval/verification evidence are recorded in
+[the connection evidence](research/salesforce-connection-preflight-2026-10-22.md#october-24-hosted-read-only-verification).
+
+For the future mail slice, treat staff and guest mail as distinct destinations. Verify actual inbox receipt,
+not merely Microsoft Graph acceptance. Use the approved recipient policy in
+`src/enquiries/notification-routing.ts`: SEM is excluded, SEO and the other
+WordPress staff recipients/copies are retained. Akshay's October 18 correction
+supersedes the historical WordPress and meeting agency-copy direction.
+Verify former staff, aliases, reply destinations and property-specific routing.
+The proposed guest acknowledgement goes to the guest only, with the appropriate
+team Reply-To; approve that deliberate simplification of legacy guest CCs.
+Use the same reference in Sheet rows, Salesforce data and email subjects.
+
+#### Delivery slices, verification and launch gates
+
+1. **Freeze the new-site business contract.** Use the authenticated read-only
+   WordPress inspection as evidence for the eight form definitions, staff/guest
+   mail and 17 enabled AFI rules. Decide which dining/campaign journeys the new
+   site retains; the two extra legacy definitions do not automatically add scope.
+   Keep a single Contact row with attribution for the new site. Any legacy
+   consumer or historical-storage audit belongs to a separately authorized
+   retirement effort and does not block the replacement tracker plan.
+   Staff To/CC routing is approved with SEM excluded. Confirm guest wording, Salesforce Email/Phone/Company/Duration,
+   record types/owners, Managed Housing fields and intended lead follow-up process.
+   Do not ask for legacy sheet permissions merely to begin a clean tracker.
+2. **Finish identity access and retention.** Akshay's Google ownership is settled.
+   Google Cloud identities, trust and file/source grants are configured and TEST
+   access/isolation is verified. Confirm acceptance of the saved staff invitations,
+   the external agency contract and offboarding owners. Approve notice/consent
+   wording and retention/deletion periods for Sheets, temporary outbox payloads,
+   Salesforce and mail, including backup expiry. Salesforce is currently read-only;
+   its OAuth/app/permission setup requires a later explicit scope change.
+   Historical WordPress records
+   remain outside the new-site implementation scope.
+   Successful payloads must be purged on the agreed schedule; unresolved records
+   must be escalated before their deadline, never silently discarded.
+3. **TEST connection and QA sharing complete.** Its nine tabs, native tables,
+   dropdowns, source protections and retained synthetic rows are recorded in the
+   manifest. Diya's QA sharing and the app's connection/append are verified. Resume by the
+   verified IDs rather than creating another file on every run. After a timeout,
+   inspect the owner,
+   parent and marker to recover the creation result before retrying. Never use
+   a matching title alone as authority to overwrite an existing workbook.
+   The separate identities and TEST denial of live files are verified. Rehearse
+   journal schema changes against isolated PostgreSQL before shared writes.
+4. **Complete public release preparation.** Hosted TEST and staged Production
+   Sheets delivery are verified in the existing Supabase installation. The new
+   Free resource contains isolated logical journals with scoped identities, TLS
+   and environment bindings. Minute recovery runs from its private Vault; no paid
+   scheduler or storage upgrade was needed. Keep Production project flags off and
+   preserve the existing public alias until the reviewed release is authorized.
+   Cloud staging checks, Microsoft alert delivery to Reservations and a
+   consistent restore rehearsal are complete; the local monitor is paused.
+   Confirm independent production incident coverage, scheduled backup/inactivity
+   handling, live notice/privacy route and journal/Sheet/backup retention before
+   collecting guest details. The prepared seven-day Production journal setting is
+   for synthetic staging, not business retention approval. No new account login
+   is needed for the current Sheets hookup. Salesforce and real staff/guest mail
+   remain disconnected; synthetic Preview mail is verified.
+5. **Confirm staff acceptance of saved sharing.** All planned staff invitations
+   are saved to the approved business addresses using Google's non-Google invite
+   method, following Akshay's explicit forwarding-risk approval. Do not wait for
+   different Google addresses or recreate invitations. Verify recipient acceptance
+   and Reservations mailbox readership; Sohan's protected-source custodian grant
+   remains separate. File IDs, roles and source protections are recorded under
+   the deployment contract and [sharing plan](#ownership-and-sharing-plan).
+   No additional email/chat outreach is assumed.
+6. **Run the complete acceptance matrix.** For every retained form/version,
+   verify exact field values, one correct tab/row, property/venue/source/locale,
+   approved attribution and acknowledgement/receipt wording. The current matrix
+   must prove that no Salesforce, guest-mail or real staff-recipient request is
+   made. Synthetic Preview Microsoft review is allowed only to the fixed Gmail
+   recipient; live CRM/recipient tests belong to their later authorized release. Check both
+   supported designs, EN/JA, mobile and keyboard
+   operation; disabled/unimplemented form placements remain explicitly out of scope.
+   Cover invalid/missing fields, new Housing optional phone, non-ASCII/Japanese
+   text, formula-looking input, repeat clicks, concurrent requests, changed keys,
+   unauthorized IDs, spam/rate/body-size limits and forged origins.
+7. **Prove failure and recovery.** Simulate expired tokens, removed Sheet access,
+   renamed/reordered/missing tabs or headers, quotas, provider timeouts, ambiguous
+   writes, database failures before/after dispatch, overlapping workers and
+   deployment interruption. Show that successful destinations stay singular,
+   unknown writes remain blocked, retryable failures recover and staff edits
+   survive. Preflight headers/configuration before enabling any form; schema
+   drift blocks the affected Sheet task and alerts without dropping the enquiry.
+8. **Review and enable a controlled production pilot.** Run the required lint,
+   type and build checks plus synthetic browser/provider verification. Obtain
+   operations acceptance of routing, data handling and monitoring and the release
+   authorization in DEPLOYMENT.md. Enable one form family first and reconcile it
+   before expanding. Keep other paths visibly unavailable until they pass.
+9. **Cut over and hand over.** Separate new-site acceptance from the old WordPress
+   flow. At custom-domain launch, verify traffic reaches exactly one application,
+   both languages/aliases/campaign redirects resolve locally and no double-post
+   handler remains. Do not disable old rules while public legacy pages or
+   unrelated consumers need them. Deliver actual links/ACLs, field/routing
+   manifest, test evidence, monitoring/reconciliation guide and ownership list.
+   Train staff on filter views, follow-up fields, escalation and offboarding.
+10. **Monitor and retire deliberately.** Sohan owns technical alerts, Namrata
+    operational escalation and the named functional owner each lead queue.
+    Proposed thresholds for the pilot: alert on every unknown outcome or
+    permission/schema failure, and on accepted enquiries still pending after five
+    minutes; escalate unresolved incidents after fifteen minutes. Final coverage
+    and response commitments must be agreed before activation. Report only
+    references/counts/error classes in alerts, with authenticated access to detail.
+    Reconcile accepted references against destination receipts during the pilot,
+    then set the ongoing schedule. Once Salesforce use is verified, review ending
+    the parallel tracker; do not introduce silent bidirectional synchronization.
+
+**Explicit unresolved prerequisites:** recipient acceptance of the saved staff
+invitations, Reservations mailbox readership and Sohan's source-custodian grant;
+retained new-site dining/campaign form scope;
+approved live notice/privacy-policy route and journal/Sheet/backup retention;
+independent production incident coverage, scheduled backup/inactivity handling
+and operations/public release acceptance above. Cloud health checks and a
+consistent restore rehearsal are complete; cloud email delivery is verified and
+the local monitor is paused. Hosted storage, limited
+credentials, minute recovery and protected TEST/staged Production verification
+are complete. Microsoft delegated staging authorization and cloud alerts are also
+verified. Salesforce and live staff/guest mail contracts remain separate
+integration/release work. The plan resolves how to build and run the replacement; these
+are concrete access/business gates, not reasons to require all legacy sheets.
 
 ## 7. Verify and launch
 
@@ -906,8 +1448,18 @@ The [Overall review](research/feedback-2026-10-13/overall.md) records the additi
 Coming Soon schema and brand/contact changes. Its migration was backed up,
 rehearsed on a fresh isolated shared restore and applied before the October 14
 application merge; [DEPLOYMENT.md](DEPLOYMENT.md) owns the release evidence. Property
-and Venue corrections are rehearsed local editorial plans; the source Sheet's
-Codex status column distinguishes prepared CMS changes from published content.
+and Venue corrections were published on October 17; the source Sheet's
+Implementation status column marks verified completion with **Done**.
 The remaining approved-media, genuine-review, outlet-phone, capacity, profile,
 offer and booking-engine inputs stay open in that tracker. Retire the review
 flag and superseded variants only after the redesigned site is approved.
+
+The [post-merge audit](research/feedback-2026-10-13/verification.md#post-merge-audit--october-14)
+confirmed all 15 original PRs are present. The
+[October 17 publication audit](research/feedback-2026-10-13/verification.md#publication-audit--october-17)
+verified 104 public pages, 184 content assertions, 18 mobile pages, keyboard controls
+and the sitemap after publication. The Café directory now has all seven locations,
+hotel ordering and reviewed Property facts are live, and Coming Soon has three
+localized announcements. Keep the remaining input blockers in the Sheet. The
+Coming Soon navigation still needs an empty-array guard before editors remove all
+announcements, so it cannot point to a missing section.

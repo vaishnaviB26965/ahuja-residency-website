@@ -66,8 +66,25 @@ The providers own inventory, rates, payments and booking policies. The observed
 handoff parameters and remaining integration work are recorded in the
 [booking evidence](research/public-site/booking-redirects-2026-08-21.md).
 
-Enquiry forms remain visibly disabled while delivery, consent, retention and failure
-contracts are unresolved. Existing local contact and telephone actions stay usable.
+The [enquiry delivery contract](DEPLOYMENT.md#enquiry-delivery-boundary) connects
+existing forms to Google Sheets through a private Supabase journal. Submission
+starts delivery immediately; Supabase runs recovery every minute. Hosted TEST and
+protected staged Production delivery are verified using synthetic details. The
+existing Supabase installation's Free allowance is used, with separate logical
+databases and limited identities; no billing change was made. Public acceptance
+remains off pending the reviewed release and data-handling decisions in the
+[roadmap](ROADMAP.md#enquiry-activation-checklist). Existing telephone actions stay
+usable. Salesforce is authorized for Preview only, with hosted read-only identity
+and field-metadata access verified; its lead delivery and real guest/staff mail
+remain inactive.
+Supabase checks both protected stages every five minutes and sends failure/recovery
+alerts through Microsoft 365 to Reservations, without a computer running.
+Cloud renewal and inbox delivery are verified; the old local monitor is paused.
+Protected Preview also sends synthetic lead emails only to Akshay's Gmail for
+review. Lead recipients are approved with SEM excluded and SEO retained. Current
+mail setup and live-release requirements are tracked in the
+[email handover](ROADMAP.md#email-sender-and-lead-notification-handover).
+Independent production alerting remains a launch item.
 Careers currently redirects to Zoho Recruit; ownership and the final launch outcome
 remain an explicit [roadmap item](ROADMAP.md). No stable versioned public property
 API has been implemented; Payload's access-controlled generated API serves the CMS.

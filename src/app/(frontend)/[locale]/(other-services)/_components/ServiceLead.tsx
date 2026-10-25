@@ -63,6 +63,7 @@ export async function ServiceLead({
         </div>
         <ServiceEnquiryForm
           compact={managed}
+          kind={managed ? "managed-housing" : "partner"}
           content={{
             apartment: t("apartment"),
             ariaLabel: t("ariaLabel"),
