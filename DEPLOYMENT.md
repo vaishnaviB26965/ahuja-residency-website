@@ -138,6 +138,28 @@ deployment, not a replacement for the existing cloud recovery/monitoring targets
 Its browser rehearsals intercepted submissions on localhost and ran no provider
 delivery. The public alias and existing project/recovery settings were unchanged.
 
+Akshay subsequently authorized staging submissions. Protected Preview
+`dpl_DWbYWv2VjGdwvcmgwyecAPXjRgyJ` enables `test-only` acceptance and dispatch,
+with a deployment-only empty `ENQUIRY_STAFF_MAIL_MODE` override. It accepts
+synthetic TEST details into the existing TEST journal/Sheet only; runtime
+Salesforce and guest mail remain null. One hosted Contact submission and a
+non-TEST rejection passed; see the [activation evidence](research/enquiry-staging-submissions-2026-10-25.md).
+For Sheets-only review deployments, keep the empty mail override:
+the project-level Preview mail setting remains unchanged, and literal `off` is
+invalid when enquiry operations are active. This Preview does not replace the
+existing cloud recovery/monitoring URLs or change the public alias. Live guest
+collection and Salesforce writes remain separately gated; staging email requires
+the explicit mode described below.
+
+Akshay then explicitly authorized staging email. Preview
+`dpl_EvxPTTzCBh6R5m6AS4WrgECaMncU` uses the same TEST-only acceptance/dispatch
+with `ENQUIRY_STAFF_MAIL_MODE=microsoft-staging`. One new browser enquiry reached
+the TEST Sheet and Akshay's Gmail Inbox from Reservations, with the same saved
+reference. Actual To is fixed to Gmail with no CC; intended staff routing appears
+only in the message body. Runtime Salesforce and guest mail remain null. This
+Preview is the email-enabled review link; the Sheets-only Preview and existing
+cloud recovery targets remain intact. See the [October 25 mail evidence](research/enquiry-staging-mail-2026-10-25.md).
+
 ### Salesforce read-only Preview check
 
 `GET /api/internal/enquiries/salesforce/` is an operator-only metadata check.

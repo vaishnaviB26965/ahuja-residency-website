@@ -99,3 +99,50 @@ record effects, effective recipients including delayed actions, and disposition
 of test records. A TEST label does not suppress native Salesforce automation.
 Do not assume that editing/closing/deleting records is harmless cleanup: the
 standard Lead redirect runs on updates too. Unknown outcomes remain held.
+
+## Subsequent approval for one safe test
+
+Akshay subsequently authorized **one safe Salesforce test**, retaining website
+staging and the no-email boundary. This replaces the earlier no-test gate for
+that single isolated test only; it does not approve the earlier two-record
+proposal, live-org notifications, ongoing CRM delivery or a Production release.
+
+The existing protected Preview's authenticated read-only mapping preflight was
+repeated: `ready`, `identityVerified` and `mappingVerified` were true, both record
+types were available, API v68.0 matched, and `leadDeliveryEnabled` remained false.
+No Lead records were read or written by that check.
+
+After Akshay restored the live browser session, the sandbox inventory still
+listed Ahuja and Dev as completed Developer sandboxes. Dev's own Log In link
+opened `app-connect-2215--dev.sandbox.my.salesforce.com`, for sandbox org
+`00DC4000004sSZh` and username `sohan.sharma@ahujaresidency.com.dev`. Its separate
+sign-in is required before inspecting deliverability, automation isolation and
+metadata suitability. No sandbox was refreshed, created or reconfigured, and
+no test Lead has been submitted at this checkpoint. The live connector and
+website delivery gates are unchanged. Authorization for the one safe test remains
+pending execution, not consumed by the read-only preflight.
+
+Akshay then asked whether the sandbox was necessary. A fresh read-only inspection
+of active Redirect Lead To Custom V29 confirmed creation-or-update triggering,
+Condition Requirements `None`, and one record-type condition per branch
+(`Hotel_Sales` / `Apartment_Sales`), with no TEST-name or reference exclusion in
+those decisions. Each matching path goes directly from custom Lead creation to
+its Send Email action. The Hotel action still targets the triggering owner's
+Email, with subject `New Website Lead Received` and Sender Type `CurrentUser`.
+No flow was run, debugged, saved or changed. No supported per-test no-email
+bypass was established; website Preview alone does not isolate this live flow.
+The approved single write test therefore remains held until a no-email test
+boundary is verified or the notification constraint is explicitly revised and
+the concrete live effects are reviewed.
+
+Akshay then allowed one email, but immediately chose to wait for the sandbox
+before any write test. No Lead create or email action was performed between
+those messages. The authorized scope remains one safe test, with at most one
+email; execution is held for verified sandbox access/isolation. Do not interpret
+the email allowance as permission for uncontrolled live-org escalations or
+ongoing Salesforce-origin notifications. A read-only escalation-flow tab opened for inspection
+was closed without running, debugging, saving or changing the flow.
+
+Akshay later separately approved [synthetic website staging email to his Gmail](enquiry-staging-mail-2026-10-25.md).
+That website-only verification did not create a Salesforce Lead or execute this
+held sandbox test.

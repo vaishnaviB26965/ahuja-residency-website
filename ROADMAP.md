@@ -1110,6 +1110,10 @@ and staff routing remains inactive, and Salesforce remains read-only.
 - [x] Verify isolated synthetic Microsoft staff-mail review in protected Preview,
   retaining Sheets/idempotency safeguards. The matching TEST row and Gmail inbox
   message were observed; a repeated submission produced no duplicate.
+  After Akshay's October 25 email approval, a new protected Preview re-enabled
+  this fixed-Gmail mode. One new browser reference matched a TEST row and actual
+  Gmail Inbox message, with recovery still healthy; see the
+  [current staging email evidence](research/enquiry-staging-mail-2026-10-25.md).
 - [ ] Enable real staff recipients only in a reviewed release. Current Preview
   sends synthetic leads only to Gmail, with intended To/CC in the body.
 - [x] Prepare guest acknowledgement wording and offline envelope checks. English
@@ -1395,6 +1399,15 @@ Use the same reference in Sheet rows, Salesforce data and email subjects.
    the six existing placements. These checks do not claim live provider writes,
    hosted journal acceptance or guest inbox receipt. The new QA Preview has all
    submission/dispatch/mail modes off; existing recovery targets remain intact.
+   Akshay subsequently authorized [protected TEST-only submissions](research/enquiry-staging-submissions-2026-10-25.md):
+   a separate Preview now accepts synthetic details into the TEST journal/Sheet,
+   with enquiry mail and Salesforce off. One hosted Contact receipt matched
+   exactly one TEST row; a non-TEST name was rejected before storage. The previous
+   no-send QA deployment, existing recovery URLs and public alias are unchanged.
+   This Sheets-only activation does not approve real guest collection, inbox
+   delivery or CRM writes. The later, separately approved
+   [staging email verification](research/enquiry-staging-mail-2026-10-25.md)
+   delivered one synthetic enquiry notification to Akshay's Gmail only.
 7. **Prove failure and recovery.** Simulate expired tokens, removed Sheet access,
    renamed/reordered/missing tabs or headers, quotas, provider timeouts, ambiguous
    writes, database failures before/after dispatch, overlapping workers and
