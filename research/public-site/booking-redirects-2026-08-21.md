@@ -88,26 +88,9 @@ clears the fixed header.
 - Asagao and Cafe Breeze table-booking CTAs are telephone links to
   `+91 9311751847`, not online booking-engine redirects.
 
-## Enquiry submit behavior and migration boundary
+## Enquiry boundary
 
-The production hotel and serviced-apartment forms use separate Contact Form 7 forms
-and mail routes. A successful `mail_sent` response redirects in the same tab to
-`/thank-you/`; validation or delivery errors remain on the form. The operational
-recipients, downstream integrations, retention/deletion policy, consent basis, spam
-controls, non-production routing, monitoring, and failure ownership are not approved
-for the rebuild. The local enquiry fields therefore remain visible and disabled, and
-the rebuild does not proxy personal data to WordPress.
-
-## Rebuild changes in this slice
-
-- Added the exact 12 BookMyStay and four SynXis property mappings.
-- Replaced the inactive hotel booking panel with production-matching dates and
-  occupancy fields and same-tab provider navigation.
-- Preserved the audited tracking allowlist, ordering, defaults, SynXis room cap, and
-  Japanese provider notice.
-- Added strict calendar-date and numeric validation.
-- Matched the audited mobile/tablet card widths, desktop column, and sticky offset.
-- Added focused unit tests for both provider URL contracts and the property mapping;
-  verified the interactive and responsive behavior in browsers without adding a new
-  browser-test dependency to the project.
-- Left enquiry submission disabled and made no guest-data delivery change.
+Legacy Contact Form 7 redirected successful `mail_sent` responses to `/thank-you/`;
+errors remained on the form. Current local enquiries use the separate implemented
+[delivery contract](../../DEPLOYMENT.md#enquiry-delivery-boundary), never a WordPress
+submission endpoint. A receipt does not confirm a provider booking.

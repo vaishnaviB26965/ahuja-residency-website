@@ -169,7 +169,10 @@ isolated. Follow `DEPLOYMENT.md` for shared-data writes and release boundaries.
 - `DEPLOYMENT.md` owns environment topology, release, verification, and rollback.
 - `decisions/` owns expensive-to-reverse choices and their rationale, not routine
   implementation decisions.
-- `research/` contains dated evidence, not current product instructions.
+- `research/` contains dated evidence still needed for unresolved decisions or
+  external contracts, not current product instructions. Remove superseded plans
+  and completed implementation/verification diaries after moving durable outcomes
+  to their canonical owner; use Git history for completed work.
 - `third_party/` contains pinned upstream material only.
 
 Update the canonical owner and remove resolved follow-ups; link instead of copying.

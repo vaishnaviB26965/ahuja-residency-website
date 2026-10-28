@@ -1,80 +1,22 @@
-# Public property-detail content audit
+# Historical property-content defect ledger
 
-Historical source evidence with subsequent migration notes. All Property snapshots
-and their import bridge were removed by 2026-08-29. Source defects below require a
-current CMS/owner disposition; old observations are not proof they still appear.
-[ROADMAP.md](../../ROADMAP.md) owns remaining content and launch approvals.
+Captured August 3 with later reconstruction notes. This is source evidence, **not
+current runtime or release guidance**: all frontend Property snapshots and their
+bridge were removed August 29. References below to Preview, disabled integrations
+or pre-import approval describe that historical work. Reconcile each factual/media
+issue against current Payload and owner feedback; do not assume it persists or
+reapply already published corrections.
 
-Captured: 2026-08-03
+[ROADMAP.md](../../ROADMAP.md#content-and-editorial-ownership) owns remaining
+approvals. [Template matrix](property-template-matrix-2026-08-03.csv) and
+[review destinations](property-google-reviews-2026-08-03.csv) preserve row-level
+baseline evidence. All 41 Properties share an optional-section template; 16 hotels
+have a booking handoff, 25 apartments are enquiry-only.
 
-This note records the public, read-only evidence used for the first local property-detail
-UI. It does not establish that production copy, dimensions, amenities, media, or SEO
-claims are approved or factually correct.
+## Source defects requiring current disposition
 
-## Boundary and coverage
 
-- All 41 published property URLs were read through public GET requests: 16 hotels and
-  25 serviced apartments.
-- No WordPress admin action, booking, enquiry, form submission, or server write was
-  performed.
-- A read-only public-page recheck on 2026-08-04 found structured editorial content
-  on 40 pages: 347 ordered heading, paragraph, and list blocks. DLF Phase 2 exposes
-  no `More details about property` container, so its visible summary remains the
-  local fallback. The earlier paragraph-only capture dropped lists and nested
-  headings and has been replaced.
-- The temporary reconstruction snapshot is
-  `src/app/(frontend)/_data/property-content.generated.json`.
-- The snapshot retains source URLs as provenance, but the local UI does not link back
-  to unfinished production WordPress routes.
-- The local detail UI reproduces the hotel and serviced-apartment enquiry field sets,
-  but keeps every field and submission disabled. No guest data is sent or saved while
-  the operational owner, routing, privacy, retention, spam, analytics, and failure-state
-  contracts remain undefined. Hotel booking is also deliberately unconnected until a
-  certified provider integration is approved.
-
-## Reusable shape
-
-All 41 live pages were also checked for their outer visual and action structure. They
-use one `ap_product` detail template with two action variants:
-
-- 16 hotels: image-only hero, H1 below the hero, desktop content column plus sticky
-  `Book Now`/`Enquiry` sidebar, and a single mobile column with the action card after
-  the content. Every hotel has both a provider booking form and a separate enquiry
-  form.
-- 25 serviced apartments: the same hero/title/content/sidebar template, but the
-  action card contains only `Enquiry` and no booking form.
-
-The complete row-level variant and section inventory is in
-`property-template-matrix-2026-08-03.csv`. One optional-section content model covers
-the portfolio:
-
-```text
-property
-├── identity and SEO
-├── production-visible hero media
-├── amenity groups
-├── room types and room galleries (hotels)
-├── editorial sections
-├── floor plans (selected serviced apartments)
-├── surroundings and optional map
-├── optional FAQs
-└── optional testimonials
-```
-
-If local section navigation is retained as an intentional improvement, it must be
-generated only from populated content. The current WordPress template advertises
-anchors whose destination is absent on many pages.
-
-Production uses the `ap-slideshow` image set when that component exists and otherwise
-shows only the property's featured image. The earlier snapshot mislabeled other
-attachment relationships as hero media. The local runtime snapshot now retains only
-the media visibly rendered in that production hero position: 125 image relationships
-across the 41 properties.
-
-## Important review-state defects
-
-The snapshot preserves production wording so discrepancies remain visible for an
-editorial review. Known defects include:
+Historical source conflicts and reconstruction corrections follow:
 
 - 78@Gokuldham contains a DLF Park Place heading.
 - Anand Niketan Production opens with copy about Golf Links. The Preview
@@ -397,38 +339,14 @@ editorial review. Known defects include:
   rooms, dining staff, DLF Square, and Ahuja Residency rather than clearly identifying
   the serviced apartment. These remain owner-verification items in both languages.
 
-The production title row exposes a real Google Reviews link on 12 hotel pages. The
-exact public destinations are recorded in `property-google-reviews-2026-08-03.csv`.
-The other four hotels and all 25 serviced apartments expose no such link, so the local
-template must omit the treatment for those records rather than inventing a rating.
-The production treatment is the shared 1030×514 `google-ratings-icon.webp` asset,
-displayed at 120×60 and linked to the property-specific Google destination. The local
-reconstruction preserves that exact badge and display size only for those 12 verified
-properties. The graphic itself depicts five stars even though the live Google ratings
-observed during the audit ranged from 4.2 to 4.8, so it must not be treated as live
-rating data or supplemented with a hardcoded numeric rating or review count.
+The capture found property-specific Google Reviews links on twelve hotel pages;
+the [dated destination dataset](property-google-reviews-2026-08-03.csv) records them.
+That is a historical baseline, not a permanent limit: October feedback added an
+approved Sohna destination. Current display requires a verified destination and
+approved source/usage; never invent a rating or attribution from generic badge art.
 
-Fifteen pages also expose property-specific Google Maps embed URLs. Those exact URLs
-remain attached to their corresponding records in the temporary reconstruction
-snapshot; pages without an observed production map do not receive a generated one.
-
-These issues must be resolved by an approved content owner before CMS import. Do not
-silently normalize them into authoritative facts.
-
-## Temporary media boundary
-
-The reconstruction uses public production media to preserve the visual baseline.
-Most files are on `ahujaresidences.com`; 117 captured property-image relationships
-use the legacy `digitactix.co.in/clients/ahuja/wp-content/uploads/` host. Ownership,
-approved masters, alt text, and final Ahuja-controlled storage remain migration work.
-
-## Exit criteria for replacing the snapshot
-
-- Approved, editor-readable Payload fields cover the optional model above.
-- Every property record is reviewed for conflicting copy and factual claims.
-- Approved media masters and meaningful alt text live in Ahuja-owned storage.
-- Published Payload records drive archive, detail, homepage, and machine-readable
-  content from one source.
-- Booking-enabled hotels use an approved certified provider handoff with current
-  availability and price validation; enquiry-only properties have an approved lead
-  destination and privacy contract.
+The capture also found an approved short Google Maps destination where no valid
+embed was available. Map data now belongs in Payload; validate supported link/embed
+forms rather than restoring a deleted snapshot or using WordPress as a fallback.
+Reconcile all listed defects against current records and owner approvals; CMS import
+completion does not by itself resolve factual or media-rights issues.

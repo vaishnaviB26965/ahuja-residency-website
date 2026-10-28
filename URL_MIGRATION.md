@@ -1,40 +1,20 @@
 # Public URL migration inventory
 
-This is the canonical operational map between Ahuja Residences' public production
-URLs and this application's guest-facing routes. It covers public pages, properties,
-articles, archive and taxonomy URLs, observed Japanese translations, and local
-compatibility routes. Payload admin and API endpoints are intentionally out of scope.
+Canonical production-to-local route outcomes. Keep every indexed identity or give
+it an explicit redirect/replacement/retirement; unfinished routes must not fall
+back to WordPress or the homepage. Payload Admin/API endpoints are out of scope.
 
-**Last live sitemap refresh:** 2026-08-09
+Source: [production sitemap](https://ahujaresidences.com/sitemap_index.xml).
+Rebuild: [Vercel site](https://ahuja-residences-website.vercel.app/).
+Implementation: `src/i18n/public-routes.txt`, `src/app/(frontend)/` and
+`next.config.ts`. **Built** means a local route exists; **Redirect** names its
+outcome; **Pending** requires an approved outcome.
 
-**Last inventory reconciliation:** 2026-09-08 — compared with the checked-in route
-manifest and the [2026-08-30 Post migration evidence](research/staging-cms-verification-2026-08-22.md#blog-and-news-cms-migration--2026-08-30).
-The four later Blog identities and their Japanese outcomes are included below;
-this was not a new live sitemap crawl.
-
-**Last deployed-replica parity audit:** 2026-08-09 — that dated audit found gaps;
-it does not describe the current deployment. See the [summary](research/public-site/live-parity-2026-08-09.md) and
-[315-row evidence](research/public-site/live-parity-2026-08-09.csv).
-
-**Last Web Story and legacy testimonial outcome verification:** 2026-09-01 — all
-English and Japanese Story routes plus all 12 taxonomy queries were checked against
-current Production before assigning the outcomes below.
-
-**Production source:** [https://ahujaresidences.com/sitemap_index.xml](https://ahujaresidences.com/sitemap_index.xml)
-
-**Replica source:** [https://ahuja-residences-website.vercel.app/](https://ahuja-residences-website.vercel.app/)
-
-**Local source:** `src/app/(frontend)/` plus `next.config.ts` redirects
-
-Status meanings:
-
-- **Built** — the production path has a local guest-facing route.
-- **Redirect** — the path resolves to a canonical route or the explicit external handoff in its outcome.
-- **Pending** — no local outcome is approved yet; it must not silently fall back to the homepage.
-
-Dated crawl evidence, titles, metadata, response details, media, and internal links
-remain in [`research/public-site/`](research/public-site/). Update this file whenever
-a public route is added, removed, redirected, or assigned a migration outcome.
+Last live sitemap/parity crawl: August 9, 2026; the
+[315-row evidence](research/public-site/live-parity-2026-08-09.csv) is historical,
+not current deployment status. Route inventory was reconciled September 8; later
+aliases and retirement outcomes are recorded below. Story/taxonomy source outcomes
+were verified September 1. Refresh live evidence before domain launch.
 
 ## Retained production sitemap inventory
 
@@ -43,7 +23,7 @@ a public route is added, removed, redirected, or assigned a migration outcome.
 | Production URL | Local equivalent | Status | Outcome |
 | --- | --- | --- | --- |
 | [/](https://ahujaresidences.com/) | `/` | Built | Production URL is preserved locally. |
-| [/careers/](https://ahujaresidences.com/careers/) | `/careers/` | Redirect | Temporary 307 handoff to [Zoho Recruit](https://ahujaresidences.zohorecruit.in/jobs/Careers); board ownership and final launch approval remain open in ROADMAP.md. |
+| [/careers/](https://ahujaresidences.com/careers/) | `/careers/` | Redirect | Temporary 307 handoff to the approved [PeopleStrong portal](https://ahujaresidencycareers.peoplestrong.com/home); six legacy job outcomes remain pending below. |
 | [/blogs/](https://ahujaresidences.com/blogs/) | `/blogs/` | Built | Production URL is preserved locally. |
 | [/thank-you/](https://ahujaresidences.com/thank-you/) | `/thank-you/` | Built | Acknowledgement route exists; connect only after a successful validated enquiry submission. |
 | [/our-gallery/](https://ahujaresidences.com/our-gallery/) | `/our-gallery/` | Built | Production URL is preserved locally. |
@@ -321,7 +301,7 @@ duplicate the English content and redirect to their matching English canonicals.
 | [/ja/blogs/workation-meets-relaxation-the-best-staycation-near-delhi-for-2025/](https://ahujaresidences.com/ja/blogs/workation-meets-relaxation-the-best-staycation-near-delhi-for-2025/) | `/ja/blogs/workation-meets-relaxation-the-best-staycation-near-delhi-for-2025/` | Built | Same-path Japanese canonical is published locally. |
 | [/ja/blogs/検索リスト/](https://ahujaresidences.com/ja/blogs/%e6%a4%9c%e7%b4%a2%e3%83%aa%e3%82%b9%e3%83%88/) | `/ja/blogs/search-listing/` | Redirect | Permanent compatibility redirect resolves to the published Japanese canonical. |
 | [/ja/cafe-breeze/](https://ahujaresidences.com/ja/cafe-breeze/) | `/ja/cafe-breeze/` | Built | Same-path Japanese canonical is published locally. |
-| [/ja/careers/](https://ahujaresidences.com/ja/careers/) | `/ja/careers/` | Redirect | Temporary 307 handoff to [Zoho Recruit](https://ahujaresidences.zohorecruit.in/jobs/Careers); board ownership and final launch approval remain open in ROADMAP.md. |
+| [/ja/careers/](https://ahujaresidences.com/ja/careers/) | `/ja/careers/` | Redirect | Temporary 307 handoff to the approved [PeopleStrong portal](https://ahujaresidencycareers.peoplestrong.com/home); six legacy job outcomes remain pending below. |
 | [/ja/contact-us/](https://ahujaresidences.com/ja/contact-us/) | `/ja/contact-us/` | Built | Same-path Japanese canonical is published locally. |
 | [/ja/faqs/](https://ahujaresidences.com/ja/faqs/) | `/ja/faqs/` | Built | Same-path Japanese canonical is published locally. |
 | [/ja/food-beverages/](https://ahujaresidences.com/ja/food-beverages/) | `/ja/food-beverages/` | Built | Same-path Japanese canonical is published locally. |
@@ -546,7 +526,7 @@ from the sitemap and no longer reads CMS content.
 Header/footer entries, the Home monthly-rate promotion and the Help card are
 removed. The Home Serviced Apartments tile opens the actual Serviced Apartments
 listing; the shared mobile contact action opens `/contact-us/`. Managed Housing
-retains its separate company-housing page and enquiry activation work.
+retains its separate company-housing page and active enquiry journey.
 
 Saved CMS content and schema remain for data compatibility, with retired labels
 and no public preview. The local editorial importer no longer creates or publishes

@@ -5,6 +5,12 @@ No settings were saved, forms submitted, test messages sent, or guest entries
 opened/exported. This establishes configuration, not successful end-to-end delivery.
 No credentials, connection secrets or guest submissions are recorded here.
 
+Current application routing/activation is owned by
+[DEPLOYMENT.md](../DEPLOYMENT.md#enquiry-delivery-boundary). Historical recipients
+below include SEM and an older Partner recipient; the current approved policy
+excludes SEM, retains SEO and routes Partner to Medha. Do not copy this baseline
+as live configuration.
+
 ## Email routing
 
 Observed in Contact Form 7 → each form → Mail. Business addresses below are
