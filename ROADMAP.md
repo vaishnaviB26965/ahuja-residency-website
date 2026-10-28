@@ -21,7 +21,7 @@ retain the current experience. Source files and deliberate adaptations are in th
 | Events | Reconcile venue inventory, every area/capacity and catering/support claim; approve the phone/Contact handoff or a distinct event form. Missing Aura, Sky Pavilion and KLJ lawn figures remain in the feedback tracker. |
 | Managed Housing | Approve service scope, meal/cook availability, lead times, billing/account arrangements and Japanese copy. The expanded eleven-field form is implemented and uses the active enquiry pipeline. |
 | Story / Team | Approve people/roles, founding claims, archival photo rights/caption, separate page structure and sister-company destinations; Ahuja Rentals needs a verified destination or explicit omission. Sister Companies remains on Team. |
-| Help | Approve FAQ policies, operating hours, response/language claims and supported booking-change/quote actions; resolve directory-number conflicts below. |
+| Help | Approve FAQ policies, operating hours, response/language claims and supported booking-change/quote actions. |
 | Gurugram | Approve the combined accommodation/events page, event placement and cross-city strategy; area descriptions, distances and extra actions need verified data. |
 
 Before approval, complete responsive, keyboard, 200% text-enlargement and interactive
@@ -45,9 +45,10 @@ remain compatibility requirements.
   room/venue details, outlet phones, offers, opening dates, hero material or team
   profiles. Use the existing plans in `scripts/data/property-feedback/`; their
   runners remain Docker-only. Do not replace inaccessible approved imagery.
-- [ ] Verify any remaining amenity deduplication and localized News source-link
-  edits against the current published CMS, then publish only outstanding reviewed
-  changes through Production. Do not replay completed feedback publication.
+- [ ] Confirm the four property closures mentioned at 22:45 in the
+  [October 8 call](https://app.read.ai/analytics/meetings/01M4CXGY122TGYW6RY1CZ4ADBA/transcript).
+  The transcript does not name them. Obtain current identities and approved
+  public-URL outcomes before changing published inventory.
 - [ ] Complete owner factual/media-rights review and the deferred broader Japanese
   editorial review. Reconcile the [historical property defect ledger](research/public-site/property-detail-content-2026-08-03.md)
   against today's records: identities, room sizes, amenities, distances, venue
@@ -61,20 +62,18 @@ remain compatibility requirements.
   Partner. The redesign's previously approved 500+ Properties / 2,500 Rooms /
   8 Cities is not derived from the site's 41 retained Property identities; later
   city-count removal and cross-page inconsistencies require current owner review.
-- [ ] Reconcile any remaining historical Mumbai/Bangalore displayed/dial-number
-  conflicts with the contact owner. October feedback resolved Ahmedabad to
-  `+91 9910809659` and the office to `+91 124 7177445`; do not reopen those old
-  conflicts. Verify current directory consumers against approved numbers.
 - [ ] Guard Coming Soon navigation when editors remove all announcements; the
   link must not target an absent section. Obtain the approved favicon.
 - [ ] Finish Site Settings consumers for shared contact/legal/social/logo/footer/SEO
   values and fixed integration destinations. Keep route topology in code and unique
   page composition in paired frontend content.
-- [ ] Confirm migration-credential rotation and replacement of the migration
-  administrator; earlier exposure/closure remains unproven. Confirm target
-  editor/publisher ownership after the legacy agency-draft/Ahuja-approval workflow. Complete the first
+- [ ] Configure CMS password-recovery email delivery; administrator ownership is
+  recorded in [DEPLOYMENT.md](DEPLOYMENT.md#operator-access).
+- [ ] Confirm editor/publisher ownership after the legacy agency-draft/Ahuja-approval
+  workflow. Complete the first
   authenticated shared-CMS draft → Preview → Production publish/unpublish/republish
-  smoke test and verify detail, aggregate and sitemap consumers. October 17's
+  smoke test, including Namrata/Sohan's property-management handover, and verify
+  detail, aggregate and sitemap consumers. October 17's
   approved backend maintenance exception does not replace that editorial proof.
 - [ ] Establish ongoing independent CMS database/Media backup ownership, schedule,
   retention and restore proof. Past checkpoint restores do not establish a
@@ -126,6 +125,10 @@ monitoring, exact release/rollback targets and retention constraints.
   protected-source custodian access and an alert backup person. Staff tracker
   access and Sohan's Reservations/alert ownership were confirmed October 26;
   do not resend invitations or request alternate addresses.
+  Separately verify that the legacy lead workbook's anyone-with-link access,
+  flagged at 17:41 in the October 8 call, was restricted. Current tracker access
+  does not prove the old workbook was secured; follow the legacy-data boundary
+  in [DEPLOYMENT.md](DEPLOYMENT.md#rollback-and-recovery).
 - [ ] Review when Salesforce adoption permits retiring the parallel tracker.
   No bidirectional Sheet/CRM sync or historical lead import is approved.
 

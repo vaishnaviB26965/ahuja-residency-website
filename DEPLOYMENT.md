@@ -26,6 +26,14 @@ week. These are separate accounts; do not recreate or redirect invitations witho
 checking current state. Supabase organization access includes the production,
 staging and enquiry projects and does not create a Payload login.
 
+Akshay's personal CMS administrator is the recovery owner; its migration credential
+was rotated and its login identity replaced October 28. Native CMS password-reset
+email delivery is not configured.
+
+The shared onboarding administrator `newwebsiteadmin@ahujaresidences.com` is a CMS
+login identifier with no mailbox. Retain the personal owner administrator for its
+recovery.
+
 Akshay approved Vercel Pro and Diya's additional deploying seat: recorded base
 $40/month before usage/taxes. This records that approval, not a fresh price check
 or permission for further billing changes. Collaborators use their own accounts.
@@ -383,7 +391,7 @@ Never turn a read-only verification into a test enquiry or email implicitly.
 
 The shared database owns one user set. Approved owners assign administrators and
 draft-only editors through Production; credentials are not seeded or copied.
-Outstanding migration-account/credential closure is tracked in the roadmap.
+Editor/publisher ownership and recovery-email setup remain in the roadmap.
 
 ## Rollback and recovery
 
