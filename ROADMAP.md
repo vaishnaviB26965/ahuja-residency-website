@@ -907,6 +907,16 @@ historical delivery failures.
   read-only check: the approved identity, both standard record types and selected
   standard/custom field metadata passed. Development token access was denied.
   See the [hosted evidence](research/salesforce-connection-preflight-2026-10-22.md#october-24-hosted-read-only-verification).
+- [x] Run the separately approved direct Salesforce Contact/Others test without
+  changing existing configuration. One standard Lead and its native custom
+  tracker record retained the TEST description/reference, owner Sandeep and New
+  status. This UI rehearsal does not verify the website write/replay path or
+  notification inbox receipt. See the [direct-test evidence](research/salesforce-test-notification-review-2026-10-25.md#october-27-approved-direct-live-test--completed).
+- [x] Verify one Contact/Others enquiry through the actual protected website form,
+  acceptance API, private journal, worker and approved Salesforce connection.
+  The standard Lead, native tracker copy and TEST Sheet retained the same
+  reference and TEST details; delivery health was clean. The bounded one-enquiry
+  Preview is separate from ordinary CRM activation. See the [website-test evidence](research/salesforce-website-test-2026-10-27.md).
 - [ ] Keep Salesforce lead delivery disabled until the prepared mappings and
   reconciliation pass a separately approved controlled test of CRM/mail effects,
   and lead submission
@@ -997,10 +1007,12 @@ the known company contact emails again or guess alternate personal accounts.
 
 - [x] Send the approved staff invitations and verify the exact saved grants on
   all five files. Jaideep's, Diya's and both service accounts' grants are unchanged.
-- [ ] Have recipients confirm their invitations open the correct trackers;
-  saved grants do not prove acceptance or successful recipient access. Confirm
-  who can read the shared reservations mailbox. Sohan's authenticated source
-  custodian access remains a separate follow-up: his file Editor grants currently
+- [x] Confirm staff can access their trackers. Akshay confirmed staff tracker
+  access on October 26, 2026; do not request alternate emails or resend invitations.
+- [x] Confirm the Reservations/alert owner. Akshay confirmed Sohan monitors
+  `reservations@ahujaresidency.com` and delivery-failure alerts on October 26.
+- [ ] Sohan's authenticated source-custodian access remains a separate follow-up:
+  his file Editor grants currently
   allow the same follow-up cells as other operational editors, without adding
   him to the protected-source editor allowlists.
 
@@ -1012,7 +1024,7 @@ the known company contact emails again or guess alternate personal accounts.
 | Medha Tiwari, medha.tiwari@ahujaresidency.com | Partnerships operational Editor; current recipient of partnership enquiries |
 | Sandeep, sandeep@ahujaresidency.com | Corporate Housing Editor only |
 | Jai Nautiyal, jai.nautiyal@ahujaresidency.com | Dining and Events Editor only |
-| Reservations mailbox, reservations@ahujaresidency.com | Reservations Editor only; mailbox invitation explicitly approved; mailbox readership and recipient access unverified |
+| Reservations mailbox, reservations@ahujaresidency.com | Reservations Editor only; staff tracker access confirmed by Akshay October 26; Sohan monitors the mailbox and failure alerts |
 | Akshay, akshaypatel.y@gmail.com | Verified Owner of all five files, explicitly chosen by Akshay; controls sharing and recovery |
 | Diya, diyais@stanford.edu | Verified TEST Editor after Akshay's explicit approval; source protections remain in place; no production access planned |
 | Production Google service account | Verified Writer on the four production files only, and allowed editor of machine-owned ranges; exact Production subject only |
@@ -1043,7 +1055,8 @@ WordPress WP Mail SMTP connection. This is a future new-site authorization, not
 permission to copy WordPress tokens or modify its working connection. The
 failure-alert recipient moved from Akshay's Gmail to
 **reservations@ahujaresidency.com** on October 20 after Microsoft sending and both
-inboxes were verified; the named technical owner and backup remain to be agreed.
+inboxes were verified. Akshay confirmed Sohan monitors Reservations and failure
+alerts on October 26; a backup person remains a nonblocking handover todo.
 No Google file ownership change is implied by this email handover. Supabase cloud
 alerts remain enabled; Akshay explicitly confirmed keeping the local monitor off.
 
@@ -1094,7 +1107,7 @@ and staff routing remains inactive, and Salesforce remains read-only.
 - [x] Replace **akshaypatel.y@gmail.com with reservations@ahujaresidency.com**
   for cloud failure/recovery alerts after verified company sending and inbox delivery.
   Supabase job 6 now calls the Microsoft sender; the local monitor stays paused.
-- [ ] Confirm the technical owner and backup, agree a rollback window, then retire
+- [ ] Record Sohan's backup, agree a rollback window, then retire
   the inactive temporary Resend credential. Preserve notification receipts and
   never replay accepted or uncertain messages.
 - [x] **Approve and configure new-site lead recipients.** On October 18 Akshay
@@ -1114,8 +1127,18 @@ and staff routing remains inactive, and Salesforce remains read-only.
   this fixed-Gmail mode. One new browser reference matched a TEST row and actual
   Gmail Inbox message, with recovery still healthy; see the
   [current staging email evidence](research/enquiry-staging-mail-2026-10-25.md).
-- [ ] Enable real staff recipients only in a reviewed release. Current Preview
-  sends synthetic leads only to Gmail, with intended To/CC in the body.
+- [ ] Enable real staff recipients only in a reviewed release. Production's
+  `microsoft-production` transport and restricted Reservations broker are prepared;
+  acceptance/dispatch remain off. The approved synthetic Production test reached
+  Gmail, addressed only to Gmail and Reservations. Preview still sends synthetic
+  leads only to Gmail, with intended To/CC in the body. See the
+  [Production preparation contract](DEPLOYMENT.md#production-enquiry-mail-and-record-expiry).
+  On October 27 the approved controlled Contact test verified a matching
+  Production row and Reservations Inbox message with the actual approved CCs.
+  Latest code is deployed on the main Vercel alias with submissions off; the
+  protected candidate is the existing Production recovery target. No Salesforce
+  or guest acknowledgement task was created. See
+  [controlled-test evidence](research/enquiry-controlled-production-2026-10-27.md).
 - [x] Prepare guest acknowledgement wording and offline envelope checks. English
   and Japanese copy now includes the saved reference, receipt-only disclaimer
   and invitation to reply, without promising a response time. The inactive plan
@@ -1232,8 +1255,9 @@ src/app/(frontend)/api/enquiries/route.ts, outside the locale segment. Keep the
 Payload catch-all API separate. Add the authenticated scheduled worker at
 src/app/(frontend)/api/internal/enquiries/process/route.ts. These paths are
 implemented and verified for local, hosted TEST and protected staged Production
-Sheets-only operation. Public activation remains gated by the data-handling,
-incident coverage and release steps in DEPLOYMENT.md. The existing CMS Preview credential has role/database creation
+Sheets-only operation. Public activation remains gated by the data-handling and
+release decisions in DEPLOYMENT.md; extra backup/outage services are deferred.
+The existing CMS Preview credential has role/database creation
 and RLS bypass powers, so its database is rejected as the live enquiry store.
 
 | Existing module / UI | Planned change |
@@ -1301,13 +1325,16 @@ The approved `salesforce/ahuja-website-staging` connector is authorized as
 the website's Preview environment. Dashboard app-token issuance passed, with
 refresh access available; the generated app enforces a 365-day refresh-token
 limit and IP restrictions. Production/Development links and triggers are off.
-Runtime CRM routing remains null, and no leads have been sent. The actual hosted
+Ordinary runtime CRM routing remains null. The actual hosted
 Preview SDK exchange, asserted Salesforce identity and both objects' selected
 metadata passed; Development project OIDC access was denied. The earlier local
 CLI-session denial does not apply to the verified Preview runtime. Fixed mappings
 and duplicate/reconciliation safeguards are implemented and tested; the controlled
-test of complete custom-record propagation and native CRM/mail effects remains
-open. A staging website or
+test of every form's business propagation and native mail receipt remains open.
+The October 27 approved website Contact test verified the form/API/journal/worker
+path and its native custom copy using a bounded one-enquiry Preview, after the
+earlier direct UI test. Neither changed existing Salesforce configuration or
+enabled ordinary/Production dispatch. A staging website or
 connector name does not isolate live Salesforce data and automation. Do not submit
 live test leads without separate approval. Identifiers and approval/verification evidence are recorded in
 [the connection evidence](research/salesforce-connection-preflight-2026-10-22.md#october-24-hosted-read-only-verification).
@@ -1338,14 +1365,24 @@ Use the same reference in Sheet rows, Salesforce data and email subjects.
    The [October 25 notification review](research/salesforce-test-notification-review-2026-10-25.md)
    identifies potential delayed staff escalations and unresolved dynamic users;
    a fully staging-only write test needs verified Salesforce sandbox/email
-   isolation. Akshay has explicitly held all test submissions pending approval.
+   isolation. Akshay separately approved and completed one direct live Contact
+   test on October 27; further tests and ongoing delivery remain gated. Before a
+   website CRM write, align its prepared context validation with the approved live
+   form behavior that omits a privacy checkbox; do not fabricate acknowledgement.
    Do not ask for legacy sheet permissions merely to begin a clean tracker.
 2. **Finish identity access and retention.** Akshay's Google ownership is settled.
    Google Cloud identities, trust and file/source grants are configured and TEST
-   access/isolation is verified. Confirm acceptance of the saved staff invitations,
-   the external agency contract and offboarding owners. Approve notice/consent
-   wording and retention/deletion periods for Sheets, temporary outbox payloads,
-   Salesforce and mail, including backup expiry. Salesforce's approved Preview
+   access/isolation is verified. Akshay confirmed staff tracker access on October
+   26. He also approved 12-month retention for the main enquiry record, with no
+   retention-period copy added to the frontend. On October 27 he asked to preserve
+   the existing flow without added behaviour. The new automatic expiry job is
+   inactive, its route/implementation and private deployment are removed, and the
+   delivery monitor no longer depends on it. Retention remains an internal policy;
+   do not reactivate automation from the earlier approval. See the
+   [scope correction](DEPLOYMENT.md#production-enquiry-mail-and-record-expiry);
+   temporary outbox payloads, processing evidence, mail, backups and Salesforce
+   retain separate schedule decisions. Confirm the external agency contract and
+   offboarding owners, and retain the October 27 legacy form-parity decision below. Salesforce's approved Preview
    OAuth connection and read-only metadata verification are complete; record
    submissions remain disabled and require separate test/release approval.
    Historical WordPress records remain outside the new-site implementation scope.
@@ -1368,17 +1405,21 @@ Use the same reference in Sheet rows, Salesforce data and email subjects.
    preserve the existing public alias until the reviewed release is authorized.
    Cloud staging checks, Microsoft alert delivery to Reservations and a
    consistent restore rehearsal are complete; the local monitor is paused.
-   Confirm independent production incident coverage, scheduled backup/inactivity
-   handling, live notice/privacy route and journal/Sheet/backup retention before
-   collecting guest details. The prepared seven-day Production journal setting is
-   for synthetic staging, not business retention approval. No new account login
+   Akshay explicitly deferred additional backup/outage services on October 26;
+   retain the existing Supabase recovery and alerts without adding services or
+   changing billing. Retain the legacy form-parity decision below and review separate journal
+   retention before collecting guest details. The approved main-record retention is 12 months;
+   automatic tracker expiry is outside the current implementation scope.
+   The prepared seven-day Production journal
+   setting is for synthetic staging, not approval of live temporary-storage retention. No new account login
    is needed for the current Sheets hookup. Salesforce sending and real staff/guest
    mail remain inactive; synthetic Preview mail is verified.
-5. **Confirm staff acceptance of saved sharing.** All planned staff invitations
+5. **Staff tracker access confirmed.** Akshay confirmed staff access on October
+   26, 2026. All planned staff invitations
    are saved to the approved business addresses using Google's non-Google invite
    method, following Akshay's explicit forwarding-risk approval. Do not wait for
-   different Google addresses or recreate invitations. Verify recipient acceptance
-   and Reservations mailbox readership; Sohan's protected-source custodian grant
+   different Google addresses or recreate invitations. Sohan monitors Reservations
+   and failure alerts; his protected-source custodian grant
    remains separate. File IDs, roles and source protections are recorded under
    the deployment contract and [sharing plan](#ownership-and-sharing-plan).
    No additional email/chat outreach is assumed.
@@ -1438,12 +1479,14 @@ Use the same reference in Sheet rows, Salesforce data and email subjects.
     then set the ongoing schedule. Once Salesforce use is verified, review ending
     the parallel tracker; do not introduce silent bidirectional synchronization.
 
-**Explicit unresolved prerequisites:** recipient acceptance of the saved staff
-invitations, Reservations mailbox readership and Sohan's source-custodian grant;
+**Remaining release decisions:**
 retained new-site dining/campaign form scope;
-approved live notice/privacy-policy route and journal/Sheet/backup retention;
-independent production incident coverage, scheduled backup/inactivity handling
-and operations/public release acceptance above. Cloud health checks and a
+separate journal retention and
+separate provider-history/export handling;
+operations/public release acceptance above. Sohan's source-custodian grant,
+backup contact, independent outage coverage and scheduled backup/inactivity
+handling remain follow-ups; Akshay deferred additional backup/outage engineering
+on October 26, so they do not block this preparation slice. Cloud health checks and a
 consistent restore rehearsal are complete; cloud email delivery is verified and
 the local monitor is paused. Hosted storage, limited
 credentials, minute recovery and protected TEST/staged Production verification
@@ -1451,6 +1494,29 @@ are complete. Microsoft delegated staging authorization and cloud alerts are als
 verified. Salesforce and live staff/guest mail contracts remain separate
 integration/release work. The plan resolves how to build and run the replacement; these
 are concrete access/business gates, not reasons to require all legacy sheets.
+
+October 28 activation: Akshay explicitly approved real main-site enquiries,
+including Salesforce and the existing staff notifications. The implemented five
+form kinds use the Production trackers, create-only CRM routing and Microsoft
+staff envelopes. Preview-only CRM trust was extended only to this project's
+Production environment; Development/triggers remain off, and existing Salesforce
+automation was unchanged. The temporary TEST UI and idle banner are removed;
+no notice acknowledgement is fabricated. Guest mail and dedicated dining/campaign
+forms remain outside this activation. Current deployment/verification and rollback
+are owned by [DEPLOYMENT](DEPLOYMENT.md#current-activation--october-28-2026).
+
+October 27 form-parity correction: Akshay asked not to add a privacy notice absent
+from the old flow. The legacy CF7 definitions and current public Contact form
+have no acknowledgement checkbox. The added live checkbox is removed, and live
+Sheet notice fields stay blank. On October 28, Akshay requested retiring the
+temporary TEST banner and checkbox after the controlled website-to-Salesforce
+test. Those are removed from the shared website form UI; it stays disabled for
+synthetic-only responses and requires explicit non-synthetic acceptance before
+enabling. Normal receipts and phone/email availability guidance remain.
+This resolves the added form-notice gate for this slice. The unrelated historical
+`/privacy-policy/` URL/content migration remains separately tracked, without
+inventing a new front-end requirement here. The separate public-submission
+enabling instruction was subsequently given on October 28, as recorded above.
 
 ## 7. Verify and launch
 

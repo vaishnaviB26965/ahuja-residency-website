@@ -28,9 +28,8 @@ type FieldValue = string | number;
 /** Destinations remain opt-in; staff recipients come from the approved form policy. */
 export type EnquiryRouting = {
   sheets: { environment: SheetsEnvironment } | null;
-  /** Offline Preview preparation only. Runtime dispatch has a separate, closed gate. */
-  salesforce: { environment: "preview" } | null;
-  staffMail: { sender: string; subject: string } | { transport: "resend-staging" | "microsoft-staging" } | null;
+  salesforce: { environment: "preview" | "production" } | null;
+  staffMail: { sender: string; subject: string } | { transport: "resend-staging" | "microsoft-staging" | "microsoft-production" } | null;
   guestMail: { sender: string } | null;
 };
 
@@ -71,19 +70,30 @@ export function buildEnquiryDeliveryPlan(
   }
 
   if (routing.salesforce) {
-    if (routing.salesforce.environment !== "preview" || routing.sheets?.environment === "production") {
+    if (routing.salesforce.environment === "preview" && routing.sheets?.environment === "production") {
       throw new Error("Salesforce preparation is Preview only");
     }
-    // Existing standard/custom Lead flows already send email. Require a reviewed
-    // notification contract before combining CRM with either application mail path.
-    if (routing.staffMail || routing.guestMail) throw new Error("Salesforce and application mail require a reviewed notification policy");
+    // Production preserves the approved WordPress staff envelope and native CRM
+    // owner/escalation emails. The application still sends no guest email.
+    if (routing.salesforce.environment === "production") {
+      if (routing.sheets?.environment !== "production" || !routing.staffMail ||
+        !("transport" in routing.staffMail) || routing.staffMail.transport !== "microsoft-production" || routing.guestMail) {
+        throw new Error("Production Salesforce requires its tracker and approved staff notification policy");
+      }
+    } else if (routing.staffMail || routing.guestMail) throw new Error("Salesforce and application mail require a reviewed notification policy");
     tasks.push({ id: "salesforce-lead", provider: "salesforce", payload: prepareSalesforceLead(enquiry, context) });
   }
 
   if (routing.staffMail) {
     const route = routing.staffMail;
     const recipients = staffNotificationRecipients(enquiry.kind);
-    if ("transport" in route) {
+    if ("transport" in route && route.transport === "microsoft-production") {
+      if (routing.sheets?.environment !== "production") throw new Error("Production mail requires the production tracker");
+      tasks.push({ id: "staff-email", provider: "mail", payload: {
+        sender: MICROSOFT_STAGING_SENDER, ...recipients, replyTo: [enquiry.email],
+        subject: `New website enquiry — ${context.reference}`, text: buildStaffMessage(enquiry, context),
+      } });
+    } else if ("transport" in route) {
       if (!["resend-staging","microsoft-staging"].includes(route.transport) || !enquiry.email.endsWith("@example.invalid") ||
         !enquiry.fullName.startsWith("TEST ")) throw new Error("Staging mail requires synthetic input");
       tasks.push({ id: "staff-email", provider: route.transport === "microsoft-staging" ? "mail" : "resend", payload: {

@@ -9,8 +9,25 @@ const fieldsToInspect = ["LastName", "Company", "Email", "Phone",
 type Phase = "environment" | "identity" | "authentication" | "token-binding" |
   "salesforce-identity" | "api-versions" | "lead-metadata" | "downstream-metadata" | "mapping-metadata";
 
-export function salesforceStagingEnabled(env: Readonly<Record<string, string | undefined>>) {
-  return env.VERCEL_ENV === "preview" && env.VERCEL_PROJECT_ID === GOOGLE_SHEETS_PROJECT.vercelProjectId;
+export function salesforceConnectionEnabled(env: Readonly<Record<string, string | undefined>>, environment: "preview" | "production" = "preview") {
+  return env.VERCEL_ENV === environment && env.VERCEL_PROJECT_ID === GOOGLE_SHEETS_PROJECT.vercelProjectId &&
+    (environment === "preview" || env.ENQUIRY_SALESFORCE_ENABLED === "production");
+}
+
+/** Server-side sender credential; the same complete identity/mapping preflight must pass. */
+export async function getVerifiedSalesforceToken(
+  options: Omit<NonNullable<Parameters<typeof checkSalesforceConnection>[0]>, "includeMappingMetadata"> = {},
+) {
+  let credential: ConnectTokenResponse | undefined;
+  const acquireToken = options.acquireToken ?? getTokenResponse;
+  const result = await checkSalesforceConnection({ ...options, includeMappingMetadata: true,
+    acquireToken: async (...args) => {
+      credential = await acquireToken(...args);
+      return credential;
+    },
+  });
+  if (!result.ready || !credential) throw new Error("Salesforce identity or mapping is unavailable");
+  return credential.token;
 }
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -36,9 +53,9 @@ function inspectFields(fields: unknown[], names: readonly string[]) {
 }
 
 /** Manual read-only probe. Never returns credentials or queries/creates Lead records. */
-export async function checkSalesforceStagingConnection({
+export async function checkSalesforceConnection({
   env = process.env, oidcToken = getVercelOidcToken, acquireToken = getTokenResponse,
-  http = fetch, now = Date.now, includeMappingMetadata = false,
+  http = fetch, now = Date.now, includeMappingMetadata = false, environment = "preview",
 }: {
   env?: Readonly<Record<string, string | undefined>>;
   oidcToken?: typeof getVercelOidcToken;
@@ -46,11 +63,12 @@ export async function checkSalesforceStagingConnection({
   http?: typeof fetch;
   now?: () => number;
   includeMappingMetadata?: boolean;
+  environment?: "preview" | "production";
 } = {}) {
   let phase: Phase = "environment";
   let httpStatus: number | undefined;
   try {
-    if (!salesforceStagingEnabled(env)) throw new Error("Inactive");
+    if (!salesforceConnectionEnabled(env, environment)) throw new Error("Inactive");
     const project = GOOGLE_SHEETS_PROJECT;
     const binding = SALESFORCE_STAGING;
     phase = "identity";
@@ -62,8 +80,8 @@ export async function checkSalesforceStagingConnection({
     if (!object(claims) || claims.iss !== `https://oidc.vercel.com/${project.vercelTeam}` ||
       claims.aud !== `https://vercel.com/${project.vercelTeam}` ||
       claims.owner_id !== project.vercelTeamId || claims.project_id !== project.vercelProjectId ||
-      claims.environment !== "preview" ||
-      claims.sub !== `owner:${project.vercelTeam}:project:${project.vercelProject}:environment:preview` ||
+      claims.environment !== environment ||
+      claims.sub !== `owner:${project.vercelTeam}:project:${project.vercelProject}:environment:${environment}` ||
       typeof claims.exp !== "number" || !Number.isFinite(claims.exp) || claims.exp <= now() / 1000 + 30) {
       throw new Error("Different identity");
     }

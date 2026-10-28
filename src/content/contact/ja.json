@@ -134,7 +134,7 @@
     "phoneDisplay": "+91 124 7177445"
   },
   "form": {
-    "statusBeforePhone": "このプレビューではオンライン送信を利用できません。サポートが必要な場合は",
+    "statusBeforePhone": "現在、オンラインでのお問い合わせ送信はご利用いただけません。サポートが必要な場合は",
     "phone": "+918899770770",
     "phoneDisplay": "+91 8899770770",
     "statusAfterPhone": "までお電話ください。",

@@ -61,6 +61,18 @@ test("immediate delivery starts only after durable acceptance, using the saved r
   assert.equal((await response.json()).reference, reference);
 });
 
+test("live enquiries match the legacy form without fabricating a notice acknowledgement", async () => {
+  const captured: Parameters<SubmissionDependencies["journal"]["accept"]>[0][] = [];
+  const deps = { ...dependencies(async input => { captured.push(input); return { reference: input.reference, plan: input.plan }; }), syntheticOnly: false };
+  for (const noticeAcknowledged of [undefined, false, true]) {
+    const response = await acceptEnquiryRequest(request({ ...body, noticeAcknowledged }), deps);
+    assert.equal(response.status, 202);
+    const task = captured.at(-1)!.plan[0];
+    assert.equal(task.provider, "sheets");
+    if (task.provider === "sheets") assert.deepEqual(task.payload.values.slice(20, 22), ["", ""]);
+  }
+});
+
 test("failed immediate scheduling preserves the committed receipt for recovery", async () => {
   const reference = `enq-${randomUUID()}`;
   const deps = dependencies(async (input) => ({ reference, plan: input.plan }));

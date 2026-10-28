@@ -146,3 +146,134 @@ was closed without running, debugging, saving or changing the flow.
 Akshay later separately approved [synthetic website staging email to his Gmail](enquiry-staging-mail-2026-10-25.md).
 That website-only verification did not create a Salesforce Lead or execute this
 held sandbox test.
+
+## October 27 renewed test request and preflight
+
+After the separate controlled Production Sheets/staff-mail test, Akshay asked
+to test Salesforce too. The existing protected Preview's authenticated mapping
+preflight passed again: `ready`, `identityVerified` and `mappingVerified` were
+true, API v68.0 and both record types matched, and `leadDeliveryEnabled` stayed
+false. The 35 targeted connection, mapping, reconciliation, delivery and worker
+tests also passed locally. This verifies the live connection and prepared code;
+it does not exercise a Lead create or its downstream flows.
+
+Dev still requires its separate sandbox password. Its login was opened with
+the existing `sohan.sharma@ahujaresidency.com.dev` username for user handoff.
+No Salesforce Lead was created, no Salesforce-origin email was sent, and no
+connector, automation, website submission gate or dispatch setting was changed.
+Sandbox email isolation remains unverified. The prior sandbox choice is retained
+pending sign-in or an explicit revision after reviewing live notification effects.
+
+## October 27 live notification review after restored sign-in
+
+Akshay chose the live org instead of Dev, subject to reviewing notification
+effects first, and then explicitly required that existing configuration remain
+unchanged. The resumed inspection is read-only. No Lead was created, no email
+action was invoked, and no flow, connector, permission or website setting changed.
+
+The active standard-Lead owner assignment still assigns Apartment Sales to
+`005OW00000CbwHRYAZ`. Setup's matching User detail resolved that ID to **Sandeep
+Kumar**, active, with Email and Username `sandeep@ahujaresidency.com`. His Manager
+is Jaideep Ahuja. The active redirect still copies the standard Owner ID to the
+custom Lead, assigns custom Apartment record type `012OW000002TzuzYAC` and Lead
+Status **New**, then invokes **Send Apartment Lead Email** to the standard
+owner's Email. Its CC/BCC are empty, Sender Type is `CurrentUser`, and subject is
+`New Website Lead Received`.
+
+A newer active custom-Lead flow, **Lead__c - Notify New Owner by Email V1**,
+[`301OW000014Jv4f`](https://app-connect-2215.lightning.force.com/builder_platform_interaction/flowBuilder.app?flowId=301OW000014Jv4f),
+was saved October 26. Its create-or-update entry formula is:
+
+```text
+AND(OR(ISNEW(), ISCHANGED({!$Record.OwnerId})), LEFT({!$Record.OwnerId}, 3) = "005", {!$Record.OwnerId} <> {!$User.Id})
+```
+
+Its immediate **Email New Lead Owner** action targets the custom owner's Email,
+with empty CC/BCC and subject input `New Lead Assigned to You: {!$Record.Name}`.
+The sender-type control displayed `Select sender type...`; the subject control
+displayed resource input mode. These inputs have not been executed or validated
+by an actual send. With the approved Sohan connection creating a Sandeep-owned
+custom Lead, the visible entry formula is satisfied. There are therefore **two
+configured email actions to Sandeep** for a Contact-path test, not evidence that
+two emails have been delivered or a guarantee that both actions will succeed.
+
+Flow Trigger Explorer was checked in its Created view for both objects. The
+standard Lead has active owner assignment and redirect; its newer owner-email
+flow is inactive. The custom Lead has active campaign record-type routing,
+escalation and the newer owner-email flow. The older **Lead Assignment
+Notification** is absent from Created and remains update-only in the inspected
+Updated inventory.
+
+The active UTM routing V6 is on **custom Lead__c**, not standard Lead. Its OR
+entry conditions require one of three campaign values:
+`Ahuja_Hotel_Ads_Leads_Sept_2026_Forms`, `AR_Banquets_Sept_2026_Lead_Gen`, or
+`Karwa_Chauth_2026_Campaign_Lead_Gen`. A test with no UTM campaign does not match
+those inspected conditions. The separate scheduled backfill has not been fully
+audited; this review is not a claim about every org automation.
+
+The escalation editor lists Run Immediately (End) plus **three** scheduled
+paths, at 4, 12 and 24 hours after `Lead__c: Created Date`. This resolves the
+earlier Start-summary count of four without establishing an unseen fourth
+scheduled action. All three Apartment decision outcomes were inspected and
+require `Apartment_Sales` AND Lead Status `Not Contacted`. A newly redirected
+Contact test with status `New` does not match them. A later staff status change
+could make escalation notifications applicable; a TEST label is not a bypass.
+
+The concrete proposed live rehearsal is one synthetic Contact/Others enquiry,
+name beginning `TEST`, a new immutable reference, owner-controlled Gmail and
+dummy phone, with no campaign. It would create one standard Lead and the one
+custom Lead produced by existing automation, then perform read-only verification.
+No extra website email, Sheet write, guest acknowledgement, normal CRM dispatch
+or public submission activation is included. No update/delete cleanup is assumed;
+the marked records would remain for review. The previous one-email allowance
+does not cover the newly discovered second email action, so the write remains
+held for explicit approval of those live test effects.
+
+## October 27 approved direct live test — completed
+
+Akshay approved the one live Contact/Others test and up to two native emails to
+Sandeep, then explicitly requested a **direct** test with a test description.
+No existing configuration was changed. One Save action was performed in the
+standard Salesforce Lead form as Sohan, using Apartment Sales, status New, source
+Website inquiries, category Others, the owner's Gmail and an all-zero dummy
+phone. Name: `TEST Website Enquiry 2026-10-27`.
+
+The save attempt was recorded at `2026-10-28T06:19:05.338Z` (11:19 p.m. PDT,
+October 27). Salesforce displayed a successful creation notification and opened
+standard Lead [`00QOW00000zcJHp2AM`](https://app-connect-2215.lightning.force.com/lightning/r/Lead/00QOW00000zcJHp2AM/view).
+Read-only inspection confirmed Apartment Sales, owner Sandeep Kumar, status New,
+source data, category Others and description beginning
+`TEST ENQUIRY — NO ACTION REQUIRED.` The description explicitly says this is
+synthetic, with no real guest, booking or sales follow-up, and carries reference
+`sf-test-f53e2381-f436-45f1-a29a-f48a2ad6582e`. The record page reported no potential
+duplicates; no duplicate override, second Save, update, upsert or delete was used.
+
+Global search for the exact synthetic name returned **one standard Lead and one
+custom Lead**. The generated operational tracker record is
+[`a08OW000016pGA1YAM`](https://app-connect-2215.lightning.force.com/lightning/r/Lead__c/a08OW000016pGA1YAM/view).
+Its Details view confirmed Apartment Sales, Sandeep as owner, New status, Company,
+dummy Mobile, controlled Email and the full test Description copied into Comments,
+including the same reference. Both marked records remain for review. Existing
+saved lists were only viewed/searched: All is filtered to Contact in Future,
+Apartment Leads to Avinash, and All Leads to a specific account; none was edited
+or used as evidence that the generated record was missing.
+
+This passed the **direct Salesforce UI → standard Lead → native custom tracker**
+rehearsal for one Contact enquiry. It did not exercise the website's Salesforce
+POST transport, its durable delivery journal/replay handling, other form mappings,
+or Salesforce notification inbox delivery. Native owner emails were authorized
+but Sandeep's inbox was not accessed, so actual receipt/count is unverified.
+A read-only CLI credential attempt for bounded custom-record verification was
+denied without granting or changing access; verification used the authenticated
+Salesforce browser instead.
+
+Website runtime CRM remains null, public main-site submissions remain off, and
+no app staff/guest mail or Sheet row was created for this direct test. No flow,
+schema, permission, connector, credential policy, owner rule, environment variable
+or deployment was changed. No further test is implied by this approval.
+
+Akshay then clarified that he needed the test **through the website**, and
+authorized enabling that connection for the test. That subsequent, separately
+bounded [website rehearsal passed](salesforce-website-test-2026-10-27.md), with a
+new `enq-` reference and one new standard/custom pair. Keep these two test
+enquiries distinct when reconciling the live org.

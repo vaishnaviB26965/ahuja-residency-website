@@ -4,16 +4,18 @@ import { hostedEnquiryConnectionOptions } from "./database-access.ts";
 
 export const MICROSOFT_STAGING_SENDER = "reservations@ahujaresidency.com";
 
-/** Reuse the TEST worker identity; never put a Vault owner or refresh token in Vercel. */
-export function microsoftMailBrokerConnection(value: string, ca?: string) {
+/** Use only the selected environment's worker; never expose Vault ownership. */
+export function microsoftMailBrokerConnection(value: string, ca?: string, environment: "preview" | "production" = "preview") {
+  if (environment !== "preview" && environment !== "production") throw new Error("Invalid mail environment");
   const url = new URL(value);
+  const suffix = environment === "production" ? "prod" : "test";
   const pooler = url.hostname.endsWith(".pooler.supabase.com") &&
-    decodeURIComponent(url.username) === "ahuja_enquiry_worker_test.oeomkitthcqjrhywpiay";
+    decodeURIComponent(url.username) === `ahuja_enquiry_worker_${suffix}.oeomkitthcqjrhywpiay`;
   const direct = url.hostname === "db.oeomkitthcqjrhywpiay.supabase.co" &&
-    decodeURIComponent(url.username) === "ahuja_enquiry_worker_test";
+    decodeURIComponent(url.username) === `ahuja_enquiry_worker_${suffix}`;
   if ((!pooler && !direct) || !["postgres:","postgresql:"].includes(url.protocol) ||
-    url.pathname !== "/ahuja_enquiries_test" || !url.password || url.hash) {
-    throw new Error("Microsoft mail requires the approved TEST worker identity");
+    url.pathname !== `/ahuja_enquiries_${suffix}` || !url.password || url.hash) {
+    throw new Error("Microsoft mail requires the approved environment worker identity");
   }
   url.pathname = "/postgres";
   return hostedEnquiryConnectionOptions(url.href, ca);

@@ -25,6 +25,8 @@ CREATE TABLE IF NOT EXISTS enquiry_recovery.staging_events (
   provider_receipt text,
   UNIQUE (environment, revision)
 );
+ALTER TABLE enquiry_recovery.staging_checks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE enquiry_recovery.staging_events ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON ALL TABLES IN SCHEMA enquiry_recovery FROM PUBLIC;
 
 CREATE OR REPLACE FUNCTION enquiry_recovery.staging_health_reason(

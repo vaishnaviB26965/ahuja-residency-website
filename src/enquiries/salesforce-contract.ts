@@ -1,4 +1,4 @@
-/** Approved live-org connection. Website dispatch remains disabled. */
+/** Approved live-org binding. The runtime selects its authorized environment explicitly. */
 export const SALESFORCE_STAGING = {
   connector: "salesforce/ahuja-website-staging",
   connectorId: "scl_zCUWsxh3bx1C3teaPD0QA",

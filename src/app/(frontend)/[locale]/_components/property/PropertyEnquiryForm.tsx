@@ -1,6 +1,6 @@
 "use client";
 
-import { useEnquiryForm, EnquiryNotice } from "@/enquiries/use-enquiry-form";
+import { useEnquiryForm, EnquiryHoneypot } from "@/enquiries/use-enquiry-form";
 import { useTranslations } from "next-intl";
 import type { PropertyType } from "../../_data/propertyContent";
 
@@ -29,10 +29,10 @@ export function PropertyEnquiryForm({
       aria-busy={enquiry.busy}
     >
       <p
-        className="border-brand border-l-2 pl-4 text-sm leading-6 text-[#333]"
+        className={enquiry.loading || (enquiry.enabled && !enquiry.feedback) ? "sr-only" : "border-brand border-l-2 pl-4 text-sm leading-6 text-[#333]"}
         id={`${idPrefix}-status`} role="status" aria-live="polite"
       >
-        {enquiry.enabled ? enquiry.feedback || enquiry.formNotice : t.rich("previewNotice", {
+        {enquiry.loading ? null : enquiry.enabled ? enquiry.feedback : t.rich("submissionUnavailable", {
           phone: (chunks) => (
             <a
               className="text-brand font-semibold underline"
@@ -91,7 +91,7 @@ export function PropertyEnquiryForm({
           />
         </label>
 
-        {enquiry.enabled ? <EnquiryNotice label={enquiry.noticeLabel} /> : null}
+        {enquiry.enabled ? <EnquiryHoneypot /> : null}
         <button
           className="bg-brand inline-flex h-12 disabled:cursor-not-allowed items-center justify-center rounded-full px-7 font-semibold text-white disabled:opacity-60"
           disabled={enquiry.disabled}

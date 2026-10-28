@@ -100,7 +100,7 @@
       "description": "Online enquiries are currently unavailable. Please call or email us to discuss your company’s housing requirements."
     },
     "form": {
-      "ariaLabel": "Managed housing enquiry preview",
+      "ariaLabel": "Managed housing enquiry",
       "companyLabel": "Company",
       "nameLabel": "Your name",
       "emailLabel": "Work email",

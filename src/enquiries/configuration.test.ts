@@ -53,7 +53,7 @@ test("optional Resend staff mail requires the approved Preview and never changes
   for (const override of [{ VERCEL: "" }, { VERCEL_ENV: "production" }, { VERCEL_ENV: "development" },
     { VERCEL_PROJECT_ID: "different" }, { ENQUIRY_STAFF_MAIL_MODE: "resend" },
     { ENQUIRY_RESEND_API_KEY: "" }, { ENQUIRY_RESEND_API_KEY: "not-a-key" }]) {
-    assert.throws(() => enquiryConfiguration("accept", { ...enabled, ...override }), /Staging mail/);
+    assert.throws(() => enquiryConfiguration("accept", { ...enabled, ...override }), /Mail requires/);
   }
 });
 
@@ -62,6 +62,6 @@ test("Microsoft mail is enabled only in the approved synthetic Preview without a
   assert.equal(enquiryConfiguration("accept",enabled)?.staffMail,"microsoft-staging");
   assert.equal(enquiryConfiguration("dispatch",enabled)?.syntheticOnly,true);
   for(const override of [{VERCEL:""},{VERCEL_ENV:"production"},{VERCEL_ENV:"development"},{VERCEL_PROJECT_ID:"other"}]){
-    assert.throws(()=>enquiryConfiguration("dispatch",{...enabled,...override}),/Staging mail/);
+    assert.throws(()=>enquiryConfiguration("dispatch",{...enabled,...override}),/Mail requires/);
   }
 });

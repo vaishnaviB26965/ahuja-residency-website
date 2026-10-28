@@ -14,18 +14,23 @@ import { enquiryHealthReady } from "./health.ts";
 import { processEnquiryQueue } from "./worker.ts";
 import { getMicrosoftMailBrokerToken, microsoftMailBrokerConnection } from "./microsoft-mail.ts";
 import { dispatchMicrosoftStagingAlerts } from "./microsoft-alerts.ts";
+import { getVerifiedSalesforceToken } from "./salesforce-connection.ts";
 
 const pools = new Map<EnquiryOperation, { url: string; pool: Pool }>();
-let mailBrokerPool: Pool | undefined;
+const mailBrokerPools = new Map<string, Pool>();
 
-function stagingMailPool(config:EnquiryConfiguration){
-  if(config.environment!=="preview"||config.staffMail!=="microsoft-staging")throw new Error("Microsoft staging mail is inactive");
-  if(!mailBrokerPool){
-    mailBrokerPool=new Pool({...microsoftMailBrokerConnection(config.databaseUrl,process.env.ENQUIRY_DATABASE_CA),
+function microsoftMailPool(config:EnquiryConfiguration){
+  const environment = config.environment;
+  if ((environment !== "preview" && environment !== "production") ||
+    config.staffMail !== (environment === "production" ? "microsoft-production" : "microsoft-staging")) throw new Error("Microsoft mail is inactive");
+  let pool = mailBrokerPools.get(environment);
+  if(!pool){
+    pool=new Pool({...microsoftMailBrokerConnection(config.databaseUrl,process.env.ENQUIRY_DATABASE_CA,environment),
       max:1,connectionTimeoutMillis:5000,idleTimeoutMillis:10_000,query_timeout:25_000});
-    mailBrokerPool.on("error",()=>console.error("enquiry_mail_connection_unavailable"));
+    pool.on("error",()=>console.error("enquiry_mail_connection_unavailable"));
+    mailBrokerPools.set(environment,pool);
   }
-  return mailBrokerPool;
+  return pool;
 }
 
 export function workerAuthorized(request: Request, secret = process.env.CRON_SECRET) {
@@ -35,8 +40,7 @@ export function workerAuthorized(request: Request, secret = process.env.CRON_SEC
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
 
-async function storageRuntime(operation: EnquiryOperation) {
-  const config = enquiryConfiguration(operation);
+async function storageRuntime(operation: EnquiryOperation, config = enquiryConfiguration(operation)) {
   if (!config) throw new Error("Enquiry operation inactive");
   const old = pools.get(operation);
   if (old && old.url !== config.databaseUrl) throw new Error("Enquiry connection changed; restart required");
@@ -52,16 +56,18 @@ async function storageRuntime(operation: EnquiryOperation) {
   return { config, journal: new PostgresEnquiryJournal(pool) };
 }
 
-/** Salesforce stays off; synthetic staff mail requires its own Preview-only mode. */
+/** Production providers are explicit; the historical Preview rehearsal is separate. */
 export async function getEnquiryRuntime(): Promise<SubmissionDependencies & { recoveryReady: boolean }> {
   const { config, journal } = await storageRuntime("accept");
   const health = config.hosted ? await journal.health() : undefined;
   if (health && !enquiryHealthReady(health, config.environment === "production")) throw new Error("Enquiry worker requires attention");
   return {
     journal,
-    routing: { sheets: { environment: getSheetsEnvironment(config.environment) }, salesforce: null,
+    routing: { sheets: { environment: getSheetsEnvironment(config.environment) },
+      salesforce: config.salesforceProduction ? { environment: "production" } : config.salesforceTest ? { environment: "preview" } : null,
       staffMail: config.staffMail ? { transport: config.staffMail } : null, guestMail: null },
     syntheticOnly: config.syntheticOnly, retentionDays: config.retentionDays, noticeVersion: config.noticeVersion,
+    salesforceTest: config.salesforceTest,
     // Monitoring must detect a stopped TEST schedule even during supervised manual review.
     recoveryReady: health ? enquiryHealthReady(health) : false,
     resolveContext: resolveEnquiryContext,
@@ -94,16 +100,24 @@ async function resolveEnquiryContext(enquiry: Enquiry, rawPath: string, locale: 
 
 export async function runEnquiryWorker(reference?: string) {
   const { config, journal: store } = await storageRuntime("dispatch");
-  return processEnquiryQueue(store,config.environment,{ reference,
+  if (config.salesforceTest && reference !== undefined && reference !== config.salesforceTest.reference) {
+    throw new Error("Different Salesforce test reference");
+  }
+  return processEnquiryQueue(store,config.environment,{ reference: config.salesforceTest?.reference ?? reference,
+    salesforceTestReference: config.salesforceTest?.reference,
+    productionSalesforce: config.salesforceProduction,
+    acquireSalesforceToken: config.salesforceProduction ? () => getVerifiedSalesforceToken({ environment: "production" })
+      : config.salesforceTest ? getVerifiedSalesforceToken : undefined,
     resendKey: config.staffMail === "resend-staging" ? process.env.ENQUIRY_RESEND_API_KEY : undefined,
-    acquireMicrosoftToken: config.staffMail === "microsoft-staging"
-      ? ()=>getMicrosoftMailBrokerToken(stagingMailPool(config)) : undefined });
+    productionMail: config.staffMail === "microsoft-production",
+    acquireMicrosoftToken: config.staffMail === "microsoft-staging" || config.staffMail === "microsoft-production"
+      ? ()=>getMicrosoftMailBrokerToken(microsoftMailPool(config)) : undefined });
 }
 
 export async function runStagingAlertWorker(){
   const config=enquiryConfiguration("dispatch");
-  if(!config)throw new Error("Staging mail is inactive");
-  return dispatchMicrosoftStagingAlerts(stagingMailPool(config));
+  if(!config || config.environment !== "preview")throw new Error("Staging mail is inactive");
+  return dispatchMicrosoftStagingAlerts(microsoftMailPool(config));
 }
 
 export async function getEnquiryHealth() {

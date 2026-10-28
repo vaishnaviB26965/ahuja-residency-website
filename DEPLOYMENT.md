@@ -18,6 +18,37 @@ Never add credentials, connection strings, database exports, or guest data.
 - Preview and Production share CMS records, users, versions and Media objects. Their
   application secrets remain environment-scoped.
 
+## Operator access
+
+On October 26, 2026, Akshay approved renewing Diya's GitHub write/push
+invitation (`diyaahuja21`) and inviting her as a Supabase **Administrator**.
+On October 27, GitHub confirmed write access for `diyaahuja21`. Akshay corrected
+the Supabase recipient to `diyais@stanford.edu`; its Administrator invitation shows
+**Invited**, awaiting acceptance, and the superseded Gmail invitation was canceled.
+Supabase access covers the Ahuja Marketplace organization's
+three projects: `ahuja-residences-production`, `ahuja-residences-staging`, and
+`ahuja-website-enquiries`. Administrator includes member, billing and project
+management, including project deletion, but excludes organization settings and
+owners. The existing release and shared-data boundaries still apply.
+
+Supabase membership does not create a Payload CMS login or populate a developer's
+local database. See [CMS bootstrap](#cms-bootstrap) for CMS accounts and
+[Local development](README.md#local-development) for local content and media setup.
+
+On October 27, Akshay completed the Vercel team's Pro upgrade; the API confirms
+`pro`. The base plan is $20/month including the owner's seat, before usage and
+taxes. Akshay corrected Diya's Vercel
+recipient to `diyaahuja21@gmail.com`; this does not change her separate Supabase
+invitation above. Akshay explicitly approved the additional $20/month deploying
+seat, for a $40/month base total before usage and taxes. The invitation uses the
+Developer role, which permits preview deployments and Git-based Production
+deployments without owner/billing control; on Pro it applies across the team's
+projects. Owner email reauthentication completed and the invitation was sent on
+October 27. Vercel's pending-invitations UI and API both confirm
+`diyaahuja21@gmail.com` with the Developer role, awaiting her acceptance. Team
+invitations expire after one week. Access uses her own account rather than a
+shared password.
+
 ## Shared-CMS publication boundary
 
 [Decision 0004](decisions/0004-shared-cms-publication-boundary.md) replaced the
@@ -81,6 +112,81 @@ evidence, not as approval to use that URL for the application runtime.
 
 ## Enquiry delivery boundary
 
+### Current activation — October 28, 2026
+
+Akshay explicitly approved enabling real enquiries on the main Vercel site,
+including Salesforce and the existing staff notifications. This supersedes the
+earlier staging-only/disabled state described in the dated setup history below.
+The existing Hotel, Apartment, Contact, Managed Housing and Partnership form
+placements now use the production journal/trackers, the existing live Salesforce
+org and the approved Microsoft staff envelope. Guest acknowledgement email stays
+off; dedicated dining/campaign forms remain deferred.
+
+Production has `ENQUIRY_ACCEPT_ENABLED=sheets-only`,
+`ENQUIRY_DISPATCH_ENABLED=sheets-only`,
+`ENQUIRY_SALESFORCE_ENABLED=production`, and
+`ENQUIRY_STAFF_MAIL_MODE=microsoft-production`. The legacy `sheets-only` operation
+flag does not independently enable CRM: its separate Production-only flag and
+validated connection are required. Preview/Development cannot select that mode.
+The existing `salesforce/ahuja-website-staging` UID remains unchanged; its name is
+historical. Its project link now allows this website in Preview and Production,
+with Development and triggers still off. No Salesforce flow, ownership rule,
+schema or provider OAuth scope was changed.
+
+Each new normal enquiry saves one immutable plan for its production Sheet row,
+one create-only standard Salesforce Lead and one Microsoft staff notification.
+The CRM draft must exactly match its saved source row before it can be claimed.
+Native Salesforce owner/custom-record/escalation automation remains authoritative;
+it can also notify staff. The application retains the previously approved
+WordPress To/CC routing with SEM excluded. It does not suppress or replace CRM
+emails. No acknowledgement is fabricated for the removed form checkbox.
+
+The temporary TEST banner/checkbox and idle instruction banner are retired. An
+initial capability request does not show a false unavailable message. The live
+region remains mounted for receipt/error feedback; a genuine disabled/unhealthy
+state retains telephone help. Internal synthetic guards and the earlier marked
+test records are unchanged.
+
+Production OIDC → Connect → Salesforce identity, all selected metadata and both
+record-type choices passed an authenticated read-only check. The capability API
+reported `enabled:true`, `syntheticOnly:false`, `recoveryReady:true`; private
+health had zero pending/unknown/interrupted/rejected/overdue tasks. The existing
+Supabase production recovery target moved to the activated deployment and
+returned 200. No schedule was added; the separate expiry job remains inactive.
+This activation added no test submission or email. The October 27 website CRM
+write test and separate Production Sheet/Microsoft inbox test remain the actual
+provider-write evidence, not a claim of another combined live submission.
+
+The manual clean-form activation build is `dpl_BMxWpVX2adALmNoZoLfyJhLr7oE6`
+(`ahuja-residences-website-ni7qwfb0z-akshaypatelys-projects.vercel.app`), replacing
+the initially activated `dpl_24WEnoeA19uZxcfVrQRVSoEudij8`. The existing recovery
+Vault pointer targets its `/api/internal/enquiries/process/` route and returned
+200. Promotion completed and the public alias API confirms the final deployment.
+The main Contact form was inspected with an enabled Submit control and no test,
+acknowledgement or unavailable banner. The public capability response remains
+enabled/non-synthetic/recovery-ready, and the final deployment's error scan was
+clean. Both builds use the same approved provider routing; the second build removes the
+idle message and false unavailable flash while capabilities load. The full build
+passed 321 tests with five database-dependent skips (326 reported), locale/route
+audits, TypeScript and the optimized application build. Focused Production
+mapping/identity/worker regressions passed 35 checks, including source-row
+matching, missing acknowledgement, environment rejection and uncertain-create
+non-replay. Local changed-file lint and whitespace checks passed. No database
+regression is claimed for the five skipped checks.
+
+This activation was initially deployed from reviewed working-tree changes over
+`7531841`. Akshay subsequently authorized committing and pushing the completed
+enquiry release to `main` on October 28. This source commit includes the provider
+routing, form cleanup, regressions and operating evidence. The normal Git
+integration can now deploy the same runtime using the configured Production
+flags; inspect the public alias for the latest Git deployment. The fixed recovery
+target above remains compatible and does not need to move for documentation-only
+or equivalent Git builds. To pause new acceptance quickly,
+the former main build `dpl_HDqKy4bhJVrAnhDFrAvyfJSTV3GU` has submissions off.
+Keep the current recovery target available to finish already accepted immutable
+plans; the older worker does not handle Production CRM plans. Persist a matching
+off flag for future builds when intentionally pausing acceptance.
+
 The [enquiry activation plan](ROADMAP.md#enquiry-activation-checklist) owns the
 tracker inventory, staff roles, retained forms and public release criteria. The
 [provisioning manifest](research/lead-tracker-provisioning-2026-10-17.json) records
@@ -117,8 +223,9 @@ hosted OIDC → Connect → Salesforce identity and complete prepared-mapping
 metadata check for both standard record types and downstream field bounds.
 Production and Development links and triggers are off; a real Development OIDC
 exchange was denied. The credential is write-capable within Sohan's permissions;
-the staging name does not isolate the live org. No Lead records were queried or
-submitted, and the Production deployment list and recovery URLs were unchanged.
+the staging name does not isolate the live org. At that checkpoint no Lead
+records were queried or submitted, and the Production deployment list and
+recovery URLs were unchanged.
 See the [mapping and verification evidence](research/salesforce-connection-preflight-2026-10-22.md#october-24-mapping-and-duplicate-safeguards)
 for the protected URL, identifiers and verification limits, and ROADMAP.md for
 the remaining controlled CRM/automation checks before activation. This setup
@@ -130,6 +237,16 @@ of the prepared Salesforce slice. The [review and isolated verification evidence
 records the result. Remote main must remain unpushed while the staging-only
 instruction applies: its Git integration triggers Production deployment. This
 code integration does not enable CRM dispatch or approve a controlled Lead test.
+
+On October 27, separately approved **direct Salesforce UI** creation of one
+synthetic Contact/Others enquiry passed: one standard Lead and its one native
+custom tracker record, both New and assigned to Sandeep, retained the explicit
+TEST/no-action description and reference. Existing configuration was unchanged.
+This is not a hosted website-to-Salesforce write or journal/replay verification;
+Salesforce owner-email inbox receipt also remains unverified. The [direct-test
+evidence](research/salesforce-test-notification-review-2026-10-25.md#october-27-approved-direct-live-test--completed)
+records the two review links and boundaries. Normal website CRM delivery and
+public main-site submissions stay off.
 
 The October 25 [form/copy review](research/enquiry-form-qa-2026-10-25/README.md)
 uses protected Preview `dpl_A6qJTboZR9HfJAyNqEkJVaFumhDm` with deployment-only
@@ -159,6 +276,72 @@ reference. Actual To is fixed to Gmail with no CC; intended staff routing appear
 only in the message body. Runtime Salesforce and guest mail remain null. This
 Preview is the email-enabled review link; the Sheets-only Preview and existing
 cloud recovery targets remain intact. See the [October 25 mail evidence](research/enquiry-staging-mail-2026-10-25.md).
+
+### Production enquiry mail and record expiry
+
+On October 27 Akshay authorized deploying the latest Production mail changes and
+one controlled Contact submission. Both normal aliases now serve Ready
+`dpl_HDqKy4bhJVrAnhDFrAvyfJSTV3GU`, with acceptance/dispatch off. The protected
+test/recovery target is Ready `dpl_8RxDq8GBzvmXB8egN27tav2E9aqk` (`b7ufgyeby`),
+using deployment-only `sheets-only` flags and `microsoft-production` mail. The
+existing Production recovery Vault URL now targets it; no schedule was added.
+One browser submission matched Production Contact row 4 and actual Reservations
+Inbox receipt, with Namrata/SEO CC and SEM excluded. Salesforce and guest mail
+remain disabled. See [the controlled-test evidence](research/enquiry-controlled-production-2026-10-27.md).
+
+Akshay asked to retain legacy form behaviour where no privacy notice existed.
+Read-only WordPress evidence and a current public Contact check confirm no form
+acknowledgement checkbox. Live forms now omit the added checkbox; the API does not
+fabricate acknowledgement, and both reserved Sheet notice fields are blank.
+On October 28, after the controlled website-to-Salesforce test passed, Akshay
+requested removal of the temporary TEST banner and checkbox. The shared form
+client now enables only an explicitly enabled, non-synthetic capability response;
+synthetic Preview remains unavailable in this cleaned-up UI. It does not silently
+acknowledge a test condition or enable real submissions. The normal receipt and
+phone/email fallback remain, without TEST or development-status copy. The internal
+version binding, server-side synthetic validation, anti-spam and idempotency
+controls remain. No new privacy page is
+part of this enquiry slice; `/privacy-policy/` remains separate URL/content work.
+Do not reintroduce the form checkbox from the historical schema requirements.
+
+On October 26 Akshay authorized implementing 12-month main-record expiry and
+Production mail preparation while keeping Salesforce and live submissions off.
+He separately approved granting only `ahuja_enquiry_worker_prod` access to the
+existing Reservations delegated broker and one synthetic test to his Gmail and
+Reservations. `microsoft-production.sql` grants only connection/schema usage and
+the existing token-read/renewal functions; direct Vault reads and the staging
+alert queue remain denied. No OAuth scopes, Entra federation or mailbox-reading
+permissions changed. The working delegated grant is not environment-bound like
+the separate, inactive Preview-only app-only federation.
+
+`ENQUIRY_STAFF_MAIL_MODE=microsoft-production` is prepared in Production.
+Acceptance and dispatch stay absent/off. The runtime and worker require this
+explicit mode, the matching Production worker identity, one Production Sheet
+source and the approved exact staff To/CC envelope. Guest mail and Salesforce
+remain disabled. Accepted or uncertain Graph sends never replay automatically.
+
+On October 27 Akshay narrowed this work to the existing enquiry flow and asked
+not to add new behaviour. The added automatic tracker expiry is retired:
+`ahuja-enquiry-record-expiry` (job 7) is inactive, its dependency was removed from
+the delivery monitor, its website route/configuration/implementation were deleted,
+and private maintenance deployment `dpl_Fxk15vEfGJ6xrnVt1RT9EtCNEm69` was removed.
+The five existing cloud jobs, their alert recipients and table protections remain
+unchanged. The inactive job, private count-only status and owner-only SQL
+functions remain as setup history; no deployed endpoint serves that target.
+Do not reactivate them from the earlier retention approval.
+
+The approved 12-month main-record duration remains an internal policy decision;
+there is no automatic Sheet-cell deletion enforcing it. Google history/comments,
+exports, mail, backups and Salesforce remain separate policy concerns. The
+existing seven-day staged delivery-journal setting is unchanged. No retention
+duration is added to frontend copy.
+
+The one-off fixed-recipient email test completed successfully and its temporary
+website route, flag, helpers and deployment have also been removed. At the end of
+the October 27 verification, normal submissions, Salesforce and guest mail were
+off. The October 28 activation above supersedes that release state; guest mail
+remains off. See
+[verified setup and retirement evidence](research/enquiry-production-readiness-2026-10-26.md).
 
 ### Salesforce read-only Preview check
 
@@ -198,17 +381,19 @@ bounds and the approved record-type choices against `salesforce-schema.json`.
 New required fields, removed choices, reduced limits or new picklist dependencies
 fail `mappingVerified`; this is still a read-only preflight, not permission to send.
 The default check remains four fixed GETs; detailed mapping inspection adds two.
-A future sender must require this preflight before enabling dispatch; draft
-validation itself is deliberately offline and does not re-read provider metadata.
+`getVerifiedSalesforceStagingToken` requires this complete preflight before the
+controlled sender receives a credential; draft validation itself is offline and
+does not re-read provider metadata.
 
 ### Prepared Salesforce mapping and duplicate contract
 
 `salesforce-mapping.ts` owns `ahuja-website-lead-v1`, an offline draft builder for
 the eight legacy form kinds and the expanded Company Housing variant. The only
-planned write is standard Lead creation in the approved Preview-connected org.
+CRM write is standard Lead creation in the approved Preview-connected org.
 The generic arbitrary field/destination mapping has been removed. Runtime CRM
-routing remains null and the normal queue rejects every Salesforce task; there
-is no environment flag, public request field or automatic job that activates it.
+routing remains null in ordinary deployments and the normal queue rejects every
+Salesforce task. The bounded Preview rehearsal below is the only exception;
+there is no public request field or automatic job that activates CRM.
 
 The draft retains legacy record types: Apartment Sales for Apartment, Contact
 and Partner; Hotel Sales for Hotel, Managed Housing, Restaurant and both Banquet
@@ -266,15 +451,42 @@ actions. Current synthetic Sheets/Microsoft delivery is unchanged because its CR
 route is null. Keep the legacy Apartment check-in → custom Event Date and
 Restaurant booking date → Follow-up Date behavior visible for business review;
 expanded Housing retains the legacy Hotel Sales route. These choices, owner/mail
-effects and complete custom-record propagation must be confirmed before a
-separately approved controlled Lead test. No test Lead is approved by preparing
-this code, and no Salesforce configuration or Production grant was changed.
+effects and complete custom-record propagation must be confirmed for each wider
+CRM release. Preparing this code does not authorize another test. No Salesforce
+configuration or Production grant was changed.
+
+### One-enquiry Salesforce website rehearsal
+
+The separately approved October 27 website test passed through the actual
+Contact form → acceptance API → private journal → immediate worker → Salesforce
+standard Lead → existing custom tracker, alongside one TEST Sheet row. Both CRM
+records retained the reference, source fingerprint and explicit TEST query, with
+owner Sandeep and status New. Health returned ready with no pending/unknown tasks;
+Salesforce inbox receipt remains unverified. See the [website-test evidence](research/salesforce-website-test-2026-10-27.md)
+for deployment, record links, scope expiry and verification limits.
+
+`salesforce-website-test.ts` accepts deployment-only `ENQUIRY_SALESFORCE_TEST_ID`
+(UUIDv4) and `ENQUIRY_SALESFORCE_TEST_UNTIL` (ISO expiry within one hour), only on
+the approved hosted Preview with application mail off. The exact synthetic
+Contact/Others profile and TEST query marker are required. Acceptance uses one
+fixed durable key/reference across browsers; changed input conflicts. Dispatch
+selects only that reference and exactly one TEST Sheet plus one validated CRM
+task, after complete identity/mapping verification. Existing claims still hold
+accepted/unknown/interrupted creates against replay. This adds no general CRM
+flag, new schedule, Production access or automatic recovery-target change.
+
+The browser's temporary synthetic form UI was retired on October 28 at Akshay's
+request after this test. The current shared form client rejects synthetic-only
+capabilities; the historical Preview and its expired scope are evidence, not a
+current reusable test entry point. No new lead was submitted during this cleanup.
 
 ### Runtime and activation contract
 
 `src/enquiries/configuration.ts` keeps acceptance and dispatch independent and off
 by default. `runtime.ts` selects the server's verified Vercel environment, fixes
-the Google file/tab/table allowlist and sets all CRM/mail destinations to null.
+the Google file/tab/table allowlist and requires explicit environment-bound modes
+for Production Salesforce and staff mail. Guest mail remains null. The historical
+one-enquiry Preview rehearsal above is separate from normal routing.
 Hosted access requires the exact existing Vercel project ID, an owner-controlled
 environment/schema/notice/retention binding, limited SQL identities and verified
 TLS. A flag alone cannot bypass these checks.
@@ -572,8 +784,9 @@ retention settings must be present rather than defaulting to indefinite storage.
   Check `cron.job_run_details` for success and the authenticated app status for
   safe counts. A scheduled HTTP call is recovery, not an independently delivered
   incident alert. The staging monitor below now sends company failure alerts to
-  Reservations through Microsoft 365. Independent production incident
-  coverage remains a release requirement.
+  Reservations through Microsoft 365. Additional independent incident/backup
+  services were deferred by Akshay on October 26; Sohan monitors the existing
+  Reservations alerts.
 - At each reviewed release, wait for the replacement protected deployment to be
   Ready, then update only its Vault URL using parameterized `vault.update_secret`.
   Manually call `SELECT enquiry_recovery.run('preview')` or `('production')`,
@@ -601,9 +814,11 @@ retention settings must be present rather than defaulting to indefinite storage.
   before an audited manual retry. Protect operational status/reconciliation
   endpoints separately from the public submission endpoint.
 - Hosted TEST and staged Production verification are recorded in the October 18
-  evidence. Before public activation, confirm the guest notice/privacy route,
-  Sheet/journal/backup retention and restore coverage, remaining staff identities,
-  independent incident coverage and the reviewed application release. Keep the
+  evidence and the October 27 controlled-test evidence. The legacy form-parity
+  decision above supersedes the added notice checkbox. Before public activation,
+  confirm the temporary-journal policy and reviewed application
+  release. Staff access is confirmed; automatic tracker expiry was retired. Extra
+  backup/outage services remain deferred follow-ups under the October 26 decision. Keep the
   global Production flags off until those decisions and public promotion are
   authorized. Do not promote the synthetic staging URL as a public release.
 - `.vercelignore` excludes local environment files, media, Git metadata, keys and
@@ -675,8 +890,10 @@ dispatch and never reset accepted event receipts. The manual CLI diagnostic does
 not send email or replace the scheduled cloud jobs.
 
 A monitor inside the same Supabase project cannot report that project's full
-outage, suspension or scheduler failure. Independent production incident coverage
-remains a release requirement. Real guest/staff enquiry mail is inactive; synthetic
+outage, suspension or scheduler failure. On October 26 Akshay deferred additional
+backup/outage services and confirmed Sohan monitors Reservations and failure
+alerts. Retain existing cloud recovery/alerts; keep independent coverage and a
+backup contact as follow-ups without changing billing. Real guest/staff enquiry mail is inactive; synthetic
 Preview lead mail is pinned to Gmail. See the
 [Microsoft 365 and recipient handover](ROADMAP.md#email-sender-and-lead-notification-handover).
 
@@ -700,20 +917,31 @@ shared CMS and local CMS data were untouched. Temporary dumps and owner setup
 credentials were removed after verification. A dump does not contain role
 passwords, Google identity grants or Vault recovery secrets; reconstruct those
 from the provider secret stores and this runbook. Free-resource automatic/offsite
-backup coverage, recovery point/retention and inactivity handling still require a
-production operations decision; a successful rehearsal is not a scheduled backup.
+backup coverage, recovery point/retention and inactivity handling remain deferred
+follow-ups under Akshay's October 26 instruction; a successful rehearsal is not a
+scheduled backup.
 
-The proposed business retention default is **12 months for the main enquiry
-record and required processing evidence**, with periodic review of closed leads
-and separate booking/accounting handling. This is a proposal, not an activated
-deletion rule or a verified Salesforce policy. India's [notified DPDP Rules](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)
-include one-year provisions and phased commencement; confirm applicability and
-Ahuja's approved notice/schedule before live collection. Existing synthetic TEST
-one-day and staged Production seven-day journal settings are unchanged. Do not
-apply either period to Salesforce or silently treat the short delivery journal as
-the business master record. Staff invitations to the known company addresses are
-saved after Akshay explicitly approved Google's non-Google invitation method;
-recipient access and the source-custodian follow-up are tracked in the
+Akshay approved **12 months for the main enquiry record** on October 26, 2026.
+This resolves the business-record retention decision. On October 27 Akshay
+removed the added expiry automation from scope; the duration remains an internal
+policy, without automatic Sheet-cell deletion. See the
+[scope correction](#production-enquiry-mail-and-record-expiry).
+Temporary delivery-journal payloads, processing evidence, mail and
+backups need their own schedules, and this approval does not establish Salesforce
+retention or booking/accounting policy. Existing synthetic TEST one-day and staged
+Production seven-day journal settings are unchanged; the short delivery journal
+is not the business master record.
+
+Akshay requested that the retention period not be added to frontend copy. Keep
+the duration in internal operations documentation; the current enquiry-purpose
+acknowledgement and receipt wording remain unchanged. Review the live privacy
+notice separately before collecting guest details. This business approval does
+not establish legal applicability or replace that release review.
+
+Staff invitations to the known company addresses are saved after Akshay explicitly
+approved Google's non-Google invitation method.
+Akshay confirmed staff tracker access on October 26, 2026, and Sohan's ownership of
+Reservations/failure alerts. The separate source-custodian follow-up is tracked in the
 [sharing plan](ROADMAP.md#ownership-and-sharing-plan).
 
 ### Microsoft 365 sender authorization handover

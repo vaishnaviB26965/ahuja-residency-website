@@ -1,6 +1,6 @@
 "use client";
 
-import { useEnquiryForm, EnquiryNotice } from "@/enquiries/use-enquiry-form";
+import { useEnquiryForm, EnquiryHoneypot } from "@/enquiries/use-enquiry-form";
 import type { ManagedHousingContent } from "@/content/managed-housing";
 import type { ContactContent } from "@/content/contact";
 
@@ -18,8 +18,9 @@ export function ManagedHousingEnquiryForm({
     <>
       <div className="managed-housing-new-contact-copy">
         <h2 id="managed-housing-new-contact-title">{contactContent.title}</h2>
-        <p id="managed-housing-form-status" role="status" aria-live="polite">
-          {enquiry.enabled ? enquiry.feedback || enquiry.formNotice : contactContent.description}
+        <p className={enquiry.loading || (enquiry.enabled && !enquiry.feedback) ? "sr-only" : undefined}
+          id="managed-housing-form-status" role="status" aria-live="polite">
+          {enquiry.loading ? null : enquiry.enabled ? enquiry.feedback : contactContent.description}
         </p>
         <div className="managed-housing-new-contact-actions">
           <a href={`tel:${contact.phone}`}>{contact.phoneDisplay}</a>
@@ -86,7 +87,7 @@ export function ManagedHousingEnquiryForm({
             <span>{content.messageLabel}</span>
             <textarea name="message" maxLength={2000} placeholder={content.messagePlaceholder} rows={3} />
           </label>
-          {enquiry.enabled ? <EnquiryNotice label={enquiry.noticeLabel} /> : null}
+          {enquiry.enabled ? <EnquiryHoneypot /> : null}
           <div className="managed-housing-new-submit">
             <button disabled={enquiry.disabled} type="submit">{content.submitLabel}</button>
           </div>

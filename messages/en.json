@@ -203,7 +203,7 @@
     "bookingEnglishNotice": "The booking process continues in English.",
     "enquiryTitle": "Enquire About This Property",
     "enquiryLabel": "Enquiry for {propertyName}",
-    "previewNotice": "Preview only—details are not sent or saved. Call <phone>+91 8899770770</phone> for help.",
+    "submissionUnavailable": "Online enquiries are currently unavailable. Call <phone>+91 8899770770</phone> for help.",
     "fullName": "Full name",
     "emailAddress": "Email address",
     "phoneNumber": "Phone number",
@@ -233,7 +233,7 @@
     "apartment": "Apartment",
     "message": "Message",
     "submit": "Submit",
-    "routingNotice": "Online submission is not connected yet. Please call <phone>+91 8899770770</phone> for help."
+    "routingNotice": "Online enquiries are currently unavailable. Please call <phone>+91 8899770770</phone> for help."
   },
   "mobileStayActions": {
     "label": "Stay actions",

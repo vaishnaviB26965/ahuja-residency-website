@@ -3,6 +3,7 @@ import { validateEnquiry, type Enquiry } from "./enquiry.ts";
 import { buildEnquiryDeliveryPlan, type DeliveryContext, type EnquiryRouting } from "./delivery-plan.ts";
 import { EnquiryConflict, EnquiryRateLimit, type PostgresEnquiryJournal } from "./journal.ts";
 import { readCampaignParameters } from "../campaign-parameters.ts";
+import { isSalesforceWebsiteTestEnquiry, type SalesforceWebsiteTest } from "./salesforce-website-test.ts";
 
 export type SubmissionDependencies = {
   journal: Pick<PostgresEnquiryJournal, "accept">;
@@ -10,6 +11,7 @@ export type SubmissionDependencies = {
   syntheticOnly: boolean;
   retentionDays: number;
   noticeVersion: string;
+  salesforceTest?: SalesforceWebsiteTest;
   scheduleDelivery(reference: string): void;
   resolveContext(enquiry: Enquiry, path: string, locale: "en" | "ja"): Promise<Pick<DeliveryContext, "pageUrl" | "propertyId" | "propertyName"> | undefined>;
 };
@@ -50,11 +52,16 @@ export async function acceptEnquiryRequest(request: Request, deps: SubmissionDep
   const parsed = validateEnquiry(raw.enquiry);
   if (!parsed.ok) return enquiryResponse({ error: "invalid-fields", fields: parsed.fields }, 422);
   if (raw.noticeVersion !== deps.noticeVersion) return enquiryResponse({ error: "notice-changed" }, 409);
-  if (raw.noticeAcknowledged !== true || (raw.locale !== "en" && raw.locale !== "ja") ||
+  if ((deps.syntheticOnly && raw.noticeAcknowledged !== true) || (raw.locale !== "en" && raw.locale !== "ja") ||
     typeof raw.path !== "string" || raw.path.length > 300 || !/^\/[a-zA-Z0-9/-]*$/.test(raw.path)) {
     return enquiryResponse({ error: "invalid-fields", fields: ["notice"] }, 422);
   }
   if (deps.syntheticOnly && (!parsed.value.email.endsWith("@example.invalid") || !parsed.value.fullName.startsWith("TEST "))) {
+    return enquiryResponse({ error: "synthetic-only" }, 422);
+  }
+  if (deps.salesforceTest && (!deps.syntheticOnly || Date.now() >= deps.salesforceTest.expiresAt ||
+    raw.locale !== "en" || raw.path !== "/contact-us/" || raw.attributionConsent === true ||
+    !isSalesforceWebsiteTestEnquiry(parsed.value))) {
     return enquiryResponse({ error: "synthetic-only" }, 422);
   }
   const context = await deps.resolveContext(parsed.value, raw.path, raw.locale);
@@ -64,11 +71,13 @@ export async function acceptEnquiryRequest(request: Request, deps: SubmissionDep
   const payloadHash = createHash("sha256").update(JSON.stringify({ enquiry: parsed.value, context, locale: raw.locale, campaign,
     notice: deps.noticeVersion })).digest("hex");
   const now = new Date();
-  const reference = `enq-${randomUUID()}`;
+  const reference = deps.salesforceTest?.reference ?? `enq-${randomUUID()}`;
   const plan = buildEnquiryDeliveryPlan(parsed.value, { ...context, reference, submittedAt: now,
-    noticeAcknowledgedAt: now, privacyNoticeVersion: deps.noticeVersion, locale: raw.locale, campaign }, deps.routing);
+    ...(deps.syntheticOnly ? { noticeAcknowledgedAt: now, privacyNoticeVersion: deps.noticeVersion } : {}),
+    locale: raw.locale, campaign }, deps.routing);
   try {
-    const accepted = await deps.journal.accept({ key, reference, payloadHash, plan, retentionDays: deps.retentionDays });
+    // One fixed durable key across browsers/refreshes; changed details cannot create a second test.
+    const accepted = await deps.journal.accept({ key: deps.salesforceTest?.key ?? key, reference, payloadHash, plan, retentionDays: deps.retentionDays });
     try { deps.scheduleDelivery(accepted.reference); }
     catch {
       // A scheduling failure cannot undo committed acceptance. Recovery keeps the same reference.

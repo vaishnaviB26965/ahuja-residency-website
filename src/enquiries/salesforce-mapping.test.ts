@@ -71,6 +71,21 @@ test("dates, counts, service choices and apartment durations use verified API va
   assert.equal(prepareSalesforceLead({ ...forms[1], duration: "12-plus-months" }, context).fields.Duration__c, "12+ month");
 });
 
+test("live CRM mappings do not fabricate the removed acknowledgement checkbox", () => {
+  for (const input of forms) {
+    const draft = prepareSalesforceLead(input, { ...context, privacyNoticeVersion: undefined, noticeAcknowledgedAt: undefined });
+    assertSalesforceLeadDraft(draft);
+    const source = sourceOf(draft.fields.Description);
+    assert.equal(source.context.privacyNoticeVersion, "");
+    assert.equal(source.context.noticeAcknowledgedAt, "");
+    assert.ok(!String(draft.fields.Description).includes("TEST ENQUIRY — NO ACTION REQUIRED"));
+  }
+  for (const change of [{ privacyNoticeVersion: undefined }, { noticeAcknowledgedAt: undefined },
+    { noticeAcknowledgedAt: new Date("invalid") }, { noticeAcknowledgedAt: new Date("2026-10-25T00:00:00Z") }]) {
+    assert.throws(() => prepareSalesforceLead(forms[2], { ...context, ...change }), /acknowledgement/);
+  }
+});
+
 test("long names/companies have marked display labels and keep full values; oversized optional fields stay in the summary", () => {
   const input = { ...forms[8], fullName: "あ".repeat(100), company: "Company ".repeat(18),
     email: `${"x".repeat(70)}@example.invalid` };

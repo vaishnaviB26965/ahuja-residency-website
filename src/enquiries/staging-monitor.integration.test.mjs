@@ -46,6 +46,9 @@ test("cloud staging checks detect failed delivery without running recovery or le
         recoveryReady: true, syntheticOnly: environment === "preview", noticeVersion: environment === "preview" ? "synthetic-test-only-v1" : "sheets-enquiry-v1" })]);
     }
     await pool.query(await readFile(new URL("./staging-monitor.sql", import.meta.url), "utf8"));
+    assert.deepEqual((await pool.query(`SELECT relrowsecurity FROM pg_class
+      WHERE oid IN ('enquiry_recovery.staging_checks'::regclass,'enquiry_recovery.staging_events'::regclass)`)).rows,
+    [{ relrowsecurity: true }, { relrowsecurity: true }], "Private monitor tables must explicitly enable RLS");
     const check = async () => (await pool.query("SELECT enquiry_recovery.check_staging() AS result")).rows[0].result;
     assert.deepEqual(await check(), { checked: 2, failed: 0, transitions: 0 });
     await pool.query("UPDATE public.fixture SET body=replace(body,'\"recoveryReady\":true','\"recoveryReady\":false') WHERE environment='preview'");
@@ -110,6 +113,10 @@ test("cloud staging checks detect failed delivery without running recovery or le
     await pool.query("UPDATE enquiry_recovery.staging_events SET observed_at=now()-interval '23 hours' WHERE id=$1", [fourth]);
     assert.deepEqual(await dispatch(), { configured: true, accepted: 0, deferred: 0 });
     assert.equal((await pool.query("SELECT last_error FROM enquiry_recovery.staging_events WHERE id=$1", [fourth])).rows[0].last_error, "retry-window-expired");
+    await pool.query("UPDATE vault.decrypted_secrets SET decrypted_secret='https://ahuja-residences-website-preview-akshaypatelys-projects.vercel.app/api/internal/enquiries/process/' WHERE name='ahuja_enquiry_preview_url'");
+    assert.equal((await check()).failed, 0);
+    await pool.query("CREATE FUNCTION enquiry_recovery.tracker_retention_ready() RETURNS boolean LANGUAGE sql AS 'SELECT false'");
+    assert.deepEqual(await check(), { checked: 2, failed: 0, transitions: 0 }, "Retired expiry automation must not affect the existing delivery monitor");
     await pool.query(`CREATE ROLE ${role}`); roleCreated = true;
     const limited = await pool.connect();
     try {

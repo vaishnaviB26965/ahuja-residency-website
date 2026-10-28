@@ -32,9 +32,13 @@ export function prepareSalesforceLead(input: unknown, context: DeliveryContext):
   const parsed = validateEnquiry(input);
   if (!parsed.ok) throw new Error("Invalid Salesforce enquiry");
   if (!referencePattern.test(context.reference) || !["en", "ja"].includes(context.locale) ||
-    !Number.isFinite(context.submittedAt.getTime()) || !context.privacyNoticeVersion ||
-    !context.noticeAcknowledgedAt || !Number.isFinite(context.noticeAcknowledgedAt.getTime())) {
-    throw new Error("Salesforce enquiry requires a reference, timestamp and notice acknowledgement");
+    !Number.isFinite(context.submittedAt.getTime())) {
+    throw new Error("Salesforce enquiry requires a reference and timestamp");
+  }
+  if ((context.privacyNoticeVersion !== undefined || context.noticeAcknowledgedAt !== undefined) &&
+    (!context.privacyNoticeVersion?.trim() || !context.noticeAcknowledgedAt ||
+      !Number.isFinite(context.noticeAcknowledgedAt.getTime()) || context.noticeAcknowledgedAt > context.submittedAt)) {
+    throw new Error("Salesforce enquiry requires a valid notice acknowledgement when supplied");
   }
   const page = new URL(context.pageUrl);
   if (page.protocol !== "https:" || page.username || page.password || page.search || page.hash) {
@@ -50,8 +54,8 @@ export function prepareSalesforceLead(input: unknown, context: DeliveryContext):
     context: { reference: context.reference, submittedAt: context.submittedAt.toISOString(), pageUrl: context.pageUrl,
       locale: context.locale, propertyId: context.propertyId ?? "", propertyName: context.propertyName ?? "",
       venueId: context.venueId ?? "", venueName: context.venueName ?? "",
-      privacyNoticeVersion: context.privacyNoticeVersion,
-      noticeAcknowledgedAt: context.noticeAcknowledgedAt.toISOString(), campaign },
+      privacyNoticeVersion: context.privacyNoticeVersion ?? "",
+      noticeAcknowledgedAt: context.noticeAcknowledgedAt?.toISOString() ?? "", campaign },
   };
   const fingerprint = createHash("sha256").update(JSON.stringify(source)).digest("hex");
   const fields: Record<string, string | number> = {
@@ -146,7 +150,8 @@ export function assertSalesforceLeadDraft(draft: SalesforceLeadDraft) {
       reference: saved.reference as string, submittedAt: new Date(saved.submittedAt as string), pageUrl: saved.pageUrl as string,
       locale: saved.locale as "en" | "ja", propertyId: saved.propertyId as string, propertyName: saved.propertyName as string,
       venueId: saved.venueId as string, venueName: saved.venueName as string,
-      privacyNoticeVersion: saved.privacyNoticeVersion as string, noticeAcknowledgedAt: new Date(saved.noticeAcknowledgedAt as string),
+      privacyNoticeVersion: (saved.privacyNoticeVersion as string) || undefined,
+      noticeAcknowledgedAt: saved.noticeAcknowledgedAt ? new Date(saved.noticeAcknowledgedAt as string) : undefined,
       campaign: saved.campaign,
     });
     if (draft.reference !== expected.reference || draft.submittedAt !== expected.submittedAt || draft.fingerprint !== expected.fingerprint ||

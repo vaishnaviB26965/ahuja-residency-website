@@ -203,7 +203,7 @@
     "bookingEnglishNotice": "ご予約の手続きは英語のページにリダイレクトされますので、ご了承ください。",
     "enquiryTitle": "この宿泊施設について問い合わせる",
     "enquiryLabel": "{propertyName}へのお問い合わせ",
-    "previewNotice": "このフォームはプレビュー用です。入力内容は送信・保存されません。サポートが必要な場合は<phone>+91 8899770770</phone>までお電話ください。",
+    "submissionUnavailable": "現在、オンラインでのお問い合わせ送信はご利用いただけません。サポートが必要な場合は<phone>+91 8899770770</phone>までお電話ください。",
     "fullName": "お名前",
     "emailAddress": "メールアドレス",
     "phoneNumber": "電話番号",

@@ -4,9 +4,10 @@ import { TRACKER_SCHEMA_VERSION } from "./tracker-schema.ts";
 
 /** Only validated enquiries and server-resolved context may enter the tracker. */
 export function buildTrackerRow(enquiry: Enquiry, context: DeliveryContext): (string | number)[] {
-  if (!context.privacyNoticeVersion?.trim() || !context.noticeAcknowledgedAt ||
+  if ((context.privacyNoticeVersion !== undefined || context.noticeAcknowledgedAt !== undefined) &&
+    (!context.privacyNoticeVersion?.trim() || !context.noticeAcknowledgedAt ||
     !Number.isFinite(context.noticeAcknowledgedAt.getTime()) ||
-    context.noticeAcknowledgedAt > context.submittedAt) {
+    context.noticeAcknowledgedAt > context.submittedAt)) {
     throw new Error("Tracker requires a valid privacy notice acknowledgement");
   }
   const campaign = context.campaign;
@@ -17,7 +18,7 @@ export function buildTrackerRow(enquiry: Enquiry, context: DeliveryContext): (st
     context.pageUrl, context.locale, enquiry.fullName, enquiry.email, enquiry.phone,
     campaign.utm_source ?? "", campaign.utm_medium ?? "", campaign.utm_campaign ?? "",
     campaign.utm_term ?? "", campaign.utm_content ?? "", campaign.gclid ?? "", campaign.fbclid ?? "",
-    context.privacyNoticeVersion, context.noticeAcknowledgedAt.toISOString(),
+    context.privacyNoticeVersion ?? "", context.noticeAcknowledgedAt?.toISOString() ?? "",
   ];
   let fields: (string | number)[];
   switch (enquiry.kind) {

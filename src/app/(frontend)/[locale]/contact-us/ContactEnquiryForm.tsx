@@ -1,6 +1,6 @@
 "use client";
 
-import { useEnquiryForm, EnquiryNotice } from "@/enquiries/use-enquiry-form";
+import { useEnquiryForm, EnquiryHoneypot } from "@/enquiries/use-enquiry-form";
 import type { ContactContent } from "@/content/contact";
 import type { SiteDesign } from "@/design-review";
 
@@ -23,10 +23,10 @@ export function ContactEnquiryForm({
   return (
     <div className="w-full">
       <p
-        className="mb-7 max-w-xl border-l-2 border-brand pl-4 text-sm leading-6 text-[#333]"
+        className={enquiry.loading || (enquiry.enabled && !enquiry.feedback) ? "sr-only" : "mb-7 max-w-xl border-l-2 border-brand pl-4 text-sm leading-6 text-[#333]"}
         id="contact-form-status" role="status" aria-live="polite"
       >
-        {enquiry.enabled ? <>{enquiry.feedback || enquiry.formNotice}</> : <>{content.statusBeforePhone}{" "}
+        {enquiry.loading ? null : enquiry.enabled ? enquiry.feedback : <>{content.statusBeforePhone}{" "}
         <a className="text-brand underline" href={`tel:${content.phone}`}>
           {content.phoneDisplay}
         </a>{" "}
@@ -103,7 +103,7 @@ export function ContactEnquiryForm({
             placeholder={content.queryPlaceholder}
           />
 
-          {enquiry.enabled ? <EnquiryNotice label={enquiry.noticeLabel} /> : null}
+          {enquiry.enabled ? <EnquiryHoneypot /> : null}
           <button
             className={`font-display mt-[75px] inline-flex h-[50px] min-w-[112px] disabled:cursor-not-allowed items-center justify-center border-0 bg-brand disabled:opacity-60 px-[30px] text-sm text-white uppercase ${usesNewDesign ? "rounded-none" : "rounded-full"}`}
             disabled={enquiry.disabled}
