@@ -94,7 +94,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
           "@context": "https://schema.org",
           "@id": `${siteOrigin}/#organization`,
           "@type": "Organization",
-          logo: `${siteOrigin}/brand/ahuja-residences-logo.svg`,
+          logo: "/brand/ahuja-residences-logo.svg",
           name: siteName,
           url: `${siteOrigin}/`,
         }}
