@@ -134,7 +134,7 @@
   text-underline-offset: 0.3em;
   color: var(--gurugram-blue);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.06em;
 }
 
@@ -219,7 +219,7 @@
   border-top: 1px solid var(--gurugram-rule);
   color: var(--gurugram-blue);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .gurugram-new-property-card:hover .gurugram-new-property-action {
@@ -423,7 +423,7 @@
   background: var(--gurugram-page);
   color: var(--gurugram-blue);
   font-size: 0.84375rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

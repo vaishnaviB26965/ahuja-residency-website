@@ -71,7 +71,7 @@
 
 .post-detail-new-article > .post-content a {
   color: var(--design-primary);
-  text-decoration-color: rgb(18 58 102 / 35%);
+  text-decoration-color: rgb(6 58 114 / 35%);
   text-underline-offset: 0.2em;
 }
 
@@ -113,7 +113,7 @@
   justify-content: center;
   border: 1px solid #c9c7c0;
   color: var(--design-primary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .post-detail-new-share a:hover {
