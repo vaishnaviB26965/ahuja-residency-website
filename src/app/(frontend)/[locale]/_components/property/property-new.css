@@ -201,7 +201,7 @@
 }
 
 .property-new-content > section > p {
-  max-width: 42rem;
+  max-width: min(42rem, 52ch);
   margin-top: 1rem;
   color: var(--property-new-copy);
   font-size: 1rem;
