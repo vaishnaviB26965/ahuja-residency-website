@@ -3,9 +3,10 @@ import type { PublicPost } from "@/cms/post-data";
 import { addDesignReviewToHref } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
-export function PostListingCardNew({
+export async function PostListingCardNew({
   accessibleLabel,
   categoryLabel,
   eager,
@@ -24,6 +25,13 @@ export function PostListingCardNew({
 }) {
   const Heading = headingLevel;
   const source = post.postType === "news" ? getNewsSourceLink(post.blocks) : undefined;
+  const sourceLabel = !source
+    ? undefined
+    : "label" in source
+      ? source.label
+      : (await getTranslations({ locale, namespace: "news" }))("readIn", {
+          publication: source.publication,
+        });
   const href = addDesignReviewToHref(`/blogs/${post.slug}/`, "new");
   const dateLabel = new Intl.DateTimeFormat(locale, {
     day: "numeric",
@@ -75,7 +83,7 @@ export function PostListingCardNew({
           className="mt-4 inline-flex min-h-11 items-center self-start text-sm font-medium text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           href={source.href}
         >
-          {source.label} <span aria-hidden="true" className="ml-2">↗</span>
+          {sourceLabel} <span aria-hidden="true" className="ml-2">↗</span>
         </a>
       ) : null}
     </article>
