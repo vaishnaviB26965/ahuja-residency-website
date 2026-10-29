@@ -65,9 +65,9 @@
   margin-top: 0.875rem;
   color: var(--help-blue);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: rgb(18 58 102 / 35%);
+  text-decoration-color: rgb(6 58 114 / 35%);
   text-underline-offset: 0.25em;
 }
 
@@ -353,7 +353,7 @@
   min-height: 2.75rem;
   color: var(--design-primary);
   font-size: .875rem;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: .25em;
 }

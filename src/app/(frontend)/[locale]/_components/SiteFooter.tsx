@@ -117,7 +117,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           <Image
             alt={navigation("homeLabel")}
             height={85}
-            src="https://ahujaresidences.com/wp-content/uploads/2025/01/ahija-new-white-logo.png"
+            src="/brand/ahuja-residences-logo-white.svg"
             width={170}
           />
           <address>

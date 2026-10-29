@@ -48,7 +48,7 @@
   background: white;
   color: var(--design-primary);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   transform: translateY(-200%);
 }
 
@@ -306,7 +306,7 @@
   color: white;
   font-size: 0.8125rem;
   line-height: 1;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: background-color 160ms ease;
@@ -351,7 +351,8 @@ html:has([data-site-design="new"]) .site-footer-new {
 
 .site-footer-new-identity address {
   max-width: 18rem;
-  margin-top: 1.125rem;
+  /* Brand logo safe zone: X is about 13% of the 170px logo width. */
+  margin-top: 1.375rem;
   font-size: 0.8125rem;
   line-height: 1.7;
   font-style: normal;
@@ -410,7 +411,7 @@ html:has([data-site-design="new"]) .site-footer-new {
   justify-content: space-between;
   gap: 1.5rem;
   padding-top: 1.5rem;
-  color: rgb(245 244 241 / 50%);
+  color: rgb(245 244 241 / 62%);
   font-size: 0.75rem;
 }
 

@@ -65,7 +65,7 @@ export function PostListingCardNew({
         {post.redesignExcerpt ?? post.excerpt}
       </p>
       <Link
-        className="self-start border-b border-brand pb-0.5 text-[0.84375rem] font-semibold text-brand transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+        className="self-start border-b border-brand pb-0.5 text-[0.84375rem] font-medium text-brand transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
         href={href}
       >
         {readLabel}

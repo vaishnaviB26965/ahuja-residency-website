@@ -1,7 +1,16 @@
 /* September 2026 handoff. Keep the review system out of clean-URL pages. */
 html:has([data-site-design="new"]) {
-  --design-ink: #12253c;
+  /*
+   * 2025 brand palette (research/brand): Regal Blue leads; navy and the
+   * Regal tint are shades of it for depth and hover; Light Blue is the soft
+   * secondary; bronze is a sparing warm accent (icons, stars, toggles). Sky
+   * Blue is deliberately unused. Contrast on cream: ink 13.7:1, primary
+   * 11.3:1 (white text), tint 6.8:1, bronze 4.8:1 (icons, not body text).
+   */
+  --design-ink: #0b2747;
   --design-primary: #063a72;
+  --design-primary-tint: #2b5788;
+  --design-bronze-light: #d4a77f;
   --design-cream: #f5f4f1;
   --design-stone: #e9e8e4;
   /* Shown while photographs load: stone warming into the brand's light blue. */
@@ -14,9 +23,9 @@ html:has([data-site-design="new"]) {
   --design-secondary: #5e6670;
   /* The supplied #737b85 is only 3.90:1 on cream. This is 5.29:1. */
   --design-muted: #5e6670;
-  --design-bronze: #063a72;
+  --design-bronze: #9c5b3f;
   --design-sand: #bdd5ea;
-  --design-link-hover: #063a72;
+  --design-link-hover: var(--design-primary-tint);
 
   --design-hero: clamp(2.125rem, 4.6vw, 3.75rem);
   --design-page-title: clamp(1.875rem, 3.6vw, 2.875rem);
@@ -48,6 +57,14 @@ html:has([data-site-design="new"]) {
   --color-brand: var(--design-primary);
   --color-brand-deep: var(--design-ink);
   --color-rule: var(--design-hairline);
+}
+
+/* Home and blog previously set an off-brand #123a66 and a bronze hover. */
+html:has([data-site-design="new"]) :is(.home-design-system, .blog-design-system) {
+  --color-ink: var(--design-ink);
+  --color-brand: var(--design-primary);
+  --color-brand-deep: var(--design-ink);
+  --color-accent: var(--design-primary-tint);
 }
 
 /* A chosen date in the site's day-month-year format, beside its field label. */
@@ -110,7 +127,7 @@ html:has([data-site-design="new"]) :focus-visible {
   background: var(--design-primary);
   color: var(--design-white);
   font-size: var(--design-button);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.3;
   letter-spacing: .08em;
   text-align: center;
@@ -208,7 +225,7 @@ html:has([data-site-design="new"]) main select:not([multiple]):disabled {
   html:has([data-site-design="new"]) main select:not([multiple]) option:checked {
     background: var(--design-stone);
     color: var(--design-primary);
-    font-weight: 600;
+    font-weight: 500;
   }
 
   html:has([data-site-design="new"]) main select:not([multiple]) option:hover,
