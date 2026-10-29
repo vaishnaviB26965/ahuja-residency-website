@@ -218,7 +218,13 @@
     "twelvePlusMonths": "12+ months",
     "message": "Message",
     "submitEnquiry": "Submit enquiry",
-    "enquiryDisclaimer": "An enquiry does not reserve a stay or guarantee price or availability."
+    "enquiryDisclaimer": "An enquiry does not reserve a stay or guarantee price or availability.",
+    "checkInLabel": "Check-in",
+    "checkOutLabel": "Check-out",
+    "roomsAndGuestsLabel": "Rooms and guests",
+    "adultsLabel": "Adults",
+    "childrenLabel": "Children",
+    "roomsLabel": "Rooms"
   },
   "serviceEnquiry": {
     "ariaLabel": "Service enquiry",

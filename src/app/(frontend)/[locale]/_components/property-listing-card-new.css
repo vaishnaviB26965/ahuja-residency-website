@@ -20,7 +20,7 @@
   position: relative;
   height: 13.125rem;
   overflow: hidden;
-  background: var(--design-stone);
+  background: var(--design-image-placeholder);
 }
 
 .property-listing-card-new-copy {
@@ -61,7 +61,7 @@
 
 .property-listing-card-new-summary {
   display: -webkit-box;
-  max-width: 38rem;
+  max-width: min(38rem, 52ch);
   margin-top: 0.75rem;
   overflow: hidden;
   color: var(--design-body);

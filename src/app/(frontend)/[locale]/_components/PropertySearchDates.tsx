@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { DateReadout } from "./DateReadout";
+
 export function PropertySearchDates({
   checkInLabel, checkOutLabel, checkIn = "", checkOut = "",
 }: {
@@ -18,13 +20,13 @@ export function PropertySearchDates({
 
   return <>
     <label className="property-search-field property-search-date">
-      <span className="property-search-label">{checkInLabel}</span>
+      <span className="property-search-label">{checkInLabel}<DateReadout value={arrival} /></span>
       <input className="property-search-select" type="date" name="check-in"
         value={arrival} required={Boolean(departure)}
         onInput={(event) => setArrival(event.currentTarget.value)} />
     </label>
     <label className="property-search-field property-search-date">
-      <span className="property-search-label">{checkOutLabel}</span>
+      <span className="property-search-label">{checkOutLabel}<DateReadout value={departure} /></span>
       <input className="property-search-select" type="date" name="check-out"
         value={departure} min={nextDay} required={Boolean(arrival)}
         onInput={(event) => setDeparture(event.currentTarget.value)} />

@@ -148,6 +148,7 @@ export function PropertyPageNew({
         <div className="property-new-action" id="property-booking" tabIndex={-1}>
           <PropertyActionCard
             booking={booking}
+            design="new"
             propertyName={property.name}
             propertyType={property.propertyType}
           />

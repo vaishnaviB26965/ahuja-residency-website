@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteDesign } from "@/design-review";
+import { DateReadout } from "../DateReadout";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import {
@@ -20,11 +22,14 @@ type BookingDates = {
 
 export function PropertyBookingForm({
   booking,
+  design,
   propertyName,
 }: {
   booking: BookingConfig;
+  design?: SiteDesign;
   propertyName: string;
 }) {
+  const usesNewDesign = design === "new";
   const locale = useLocale();
   const t = useTranslations("propertyAction");
   const [dates, setDates] = useState<BookingDates | null>(null);
@@ -102,7 +107,8 @@ export function PropertyBookingForm({
           className={`${labelClassName} w-full sm:w-[46%]`}
           htmlFor="property-booking-check-in"
         >
-          {t("bookingCheckInDate")}
+          {t(usesNewDesign ? "checkInLabel" : "bookingCheckInDate")}
+          {usesNewDesign ? <DateReadout value={activeDates?.checkIn} /> : null}
           <input
             className={inputClassName}
             id="property-booking-check-in"
@@ -120,7 +126,8 @@ export function PropertyBookingForm({
           className={`${labelClassName} w-full sm:w-[46%]`}
           htmlFor="property-booking-check-out"
         >
-          {t("bookingCheckOutDate")}
+          {t(usesNewDesign ? "checkOutLabel" : "bookingCheckOutDate")}
+          {usesNewDesign ? <DateReadout value={activeDates?.checkOut} /> : null}
           <input
             className={inputClassName}
             id="property-booking-check-out"
@@ -149,27 +156,27 @@ export function PropertyBookingForm({
 
       <fieldset className="border-0 p-0">
         <legend className="mb-3 text-[15px] leading-[27px] font-normal text-brand">
-          {t("roomDetails")}
+          {t(usesNewDesign ? "roomsAndGuestsLabel" : "roomDetails")}
         </legend>
         <div className="grid gap-5">
           <NumberField
             defaultValue={1}
             id="property-booking-adults"
-            label={t("numberOfAdults")}
+            label={t(usesNewDesign ? "adultsLabel" : "numberOfAdults")}
             min={1}
             name="adult_no"
           />
           <NumberField
             defaultValue={0}
             id="property-booking-children"
-            label={t("numberOfChildren")}
+            label={t(usesNewDesign ? "childrenLabel" : "numberOfChildren")}
             min={0}
             name="children_no"
           />
           <NumberField
             defaultValue={1}
             id="property-booking-rooms"
-            label={t("numberOfRooms")}
+            label={t(usesNewDesign ? "roomsLabel" : "numberOfRooms")}
             min={1}
             name="room_count"
           />
