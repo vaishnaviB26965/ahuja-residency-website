@@ -45,8 +45,8 @@
       "checkOutLabel": "Check-out"
     },
     "aboutImageAlt": "Ahuja Residences hotel exterior",
-    "title": "Welcome To Ahuja Residences",
-    "description": "Ahuja Residences acclaimed collection of luxury hotels and service apartments awaits you. Perfectly located in India's most premium destinations, Ahuja Residences welcomes you with ever-attentive service and 21st-century luxury steeped in the core tenets of hospitality.",
+    "title": "Welcome to Ahuja Residences",
+    "description": "Ahuja Residences’ acclaimed collection of luxury hotels and serviced apartments awaits you. Perfectly located in India's most premium destinations, Ahuja Residences welcomes you with ever-attentive service and 21st-century luxury steeped in the core tenets of hospitality.",
     "moreAboutUs": "More about us",
     "statisticsAriaLabel": "Ahuja Residences at a glance",
     "statistics": [
@@ -115,11 +115,11 @@
     },
     "apartments": {
       "imageAlt": "Entrance to an Ahuja Residences serviced apartment",
-      "title": "The Service Apartment Advantage",
+      "title": "The Serviced Apartment Advantage",
       "paragraphs": [
         "Business takes you places, and sometimes for long. But extended trips don’t have to mean you lose the comfort of a home.",
-        "Ahuja Residences’ service apartments provide the perfect stay for working, relaxing, and living. Our apartments have everything you need to feel at home during your stay.",
-        "Enjoy amenities like a clubhouse, swimming pool, concierge services, and more — along with smart meeting facilities, on-call concierge support, reliable connectivity, and understated elegance. Our service apartments offer more than just a business-friendly stay; they provide a seamless extension of your lifestyle.",
+        "Ahuja Residences’ serviced apartments provide the perfect stay for working, relaxing, and living. Our apartments have everything you need to feel at home during your stay.",
+        "Enjoy amenities like a clubhouse, swimming pool, concierge services, and more — along with smart meeting facilities, on-call concierge support, reliable connectivity, and understated elegance. Our serviced apartments offer more than just a business-friendly stay; they provide a seamless extension of your lifestyle.",
         "The result? Fewer delays, fewer distractions, and more time for what matters most. At Ahuja, we don’t just support business — we understand its cadence."
       ],
       "linkLabel": "View More"
@@ -203,7 +203,7 @@
     "viewMore": "View More"
   },
   "faqs": {
-    "overline": "FAQ’s",
+    "overline": "FAQs",
     "title": "Ahuja Residences Frequently Asked Questions",
     "groups": [
       {
@@ -228,7 +228,7 @@
         ]
       },
       {
-        "title": "Service Apartments",
+        "title": "Serviced Apartments",
         "items": [
           {
             "answer": "Ahuja Residences offers fully furnished studios, 1–5 BHK apartments, and select penthouses for both short and extended stays.",

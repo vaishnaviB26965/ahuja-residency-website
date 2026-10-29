@@ -4,7 +4,7 @@
     "categoriesLabel": "Gallery categories",
     "categories": {
       "hotels": "Hotel & Suites",
-      "apartments": "Service Apartments"
+      "apartments": "Serviced Apartments"
     },
     "panelLabel": "{category} gallery",
     "imageLabel": "{category} gallery image {number}",

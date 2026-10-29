@@ -11,7 +11,7 @@
   },
   "directories": {
     "serviceApartments": {
-      "title": "Looking for Service Apartments?",
+      "title": "Looking for Serviced Apartments?",
       "subtitle": "Contact the reception directly – we’re always here to help.",
       "items": [
         {
@@ -154,7 +154,7 @@
       },
       {
         "id": "service-apartments",
-        "label": "Service Apartments"
+        "label": "Serviced Apartments"
       },
       {
         "id": "banquets",

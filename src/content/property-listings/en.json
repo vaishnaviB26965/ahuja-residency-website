@@ -41,9 +41,9 @@
       "title": "Best Serviced Apartments in India | Ahuja Residences",
       "description": "India's best serviced residences & service accommodation across Delhi, Gurugram, Mumbai, Chennai & Ahmedabad. Premium furnished apartments. Book now!"
     },
-    "title": "Service Apartments",
-    "cityPrompt": "Select A City For Service Apartments",
-    "filterPlaceholder": "Service Apartments",
+    "title": "Serviced Apartments",
+    "cityPrompt": "Select A City For Serviced Apartments",
+    "filterPlaceholder": "Serviced Apartments",
     "cityMetadata": {
       "Ahmedabad": {
         "title": "Ahmedabad Archives - Ahuja Residences"
@@ -52,12 +52,12 @@
         "title": "Chennai Archives - Ahuja Residences"
       },
       "Delhi": {
-        "title": "Luxury Service Apartments in Delhi | Ahuja Residences",
-        "description": "Stay in fully furnished luxury service apartments in Delhi by Ahuja Residences, located near South Delhi’s embassy belt and Lutyens Zone for a comfortable city experience."
+        "title": "Luxury Serviced Apartments in Delhi | Ahuja Residences",
+        "description": "Stay in fully furnished luxury serviced apartments in Delhi by Ahuja Residences, located near South Delhi’s embassy belt and Lutyens Zone for a comfortable city experience."
       },
       "Gurugram": {
         "title": "Serviced Apartments Gurgaon & Gurugram | Ahuja Residences",
-        "description": "Looking for service apartments in Gurgaon or Gurugram? Ahuja Residences offers furnished 2, 3 & 4 BHK serviced apartments near Golf Course Road. Book now!"
+        "description": "Looking for serviced apartments in Gurgaon or Gurugram? Ahuja Residences offers furnished 2, 3 & 4 BHK serviced apartments near Golf Course Road. Book now!"
       },
       "Mumbai": {
         "title": "Mumbai Archives - Ahuja Residences"
