@@ -13,6 +13,8 @@ html:has([data-site-design="new"]) {
   --design-bronze-light: #d4a77f;
   --design-cream: #f5f4f1;
   --design-stone: #e9e8e4;
+  /* Shown while photographs load: stone warming into the brand's light blue. */
+  --design-image-placeholder: linear-gradient(135deg, #e9e8e4 0%, #dde5ee 100%);
   --design-white: #fff;
   --design-hairline: #dcdbd5;
   --design-hairline-soft: #e2e0da;
@@ -63,6 +65,22 @@ html:has([data-site-design="new"]) :is(.home-design-system, .blog-design-system)
   --color-brand: var(--design-primary);
   --color-brand-deep: var(--design-ink);
   --color-accent: var(--design-primary-tint);
+}
+
+/* A chosen date in the site's day-month-year format, beside its field label. */
+html:has([data-site-design="new"]) .date-readout {
+  display: inline-block;
+  margin-left: 0.5rem;
+  color: var(--design-ink);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* Avoid single words stranded on the last line of prose. */
+html:has([data-site-design="new"]) main :is(p, blockquote, li, figcaption) {
+  text-wrap: pretty;
 }
 
 html:has([data-site-design="new"]) :focus-visible {

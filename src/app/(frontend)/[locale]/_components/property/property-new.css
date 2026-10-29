@@ -53,6 +53,10 @@
   gap: 0.625rem;
 }
 
+.property-gallery-new-image {
+  background: var(--design-image-placeholder);
+}
+
 .property-gallery-new-image-1 {
   grid-row: 1 / -1;
 }
@@ -168,6 +172,12 @@
   container-type: inline-size;
 }
 
+/* Keep description prose near 70 characters a line. Jost's average glyph
+   is about 0.7 of the "0" that defines a ch, so 52ch holds ~74 characters. */
+.property-new-content p {
+  max-width: 52ch;
+}
+
 .property-new-content > section,
 .property-new-content .content-scroll-reveal,
 .property-new-related .content-scroll-reveal {
@@ -191,7 +201,7 @@
 }
 
 .property-new-content > section > p {
-  max-width: 42rem;
+  max-width: min(42rem, 52ch);
   margin-top: 1rem;
   color: var(--property-new-copy);
   font-size: 1rem;
@@ -414,7 +424,7 @@
   width: auto;
   padding: 0.875rem 0;
   color: var(--property-new-muted);
-  font-size: 0.65625rem;
+  font-size: 0.75rem;
   line-height: 1.2;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -443,7 +453,7 @@
 .property-new-action aside form.space-y-8 fieldset > legend {
   margin-bottom: 0;
   color: var(--property-new-muted);
-  font-size: 0.65625rem;
+  font-size: 0.75rem;
   line-height: 1.2;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -655,7 +665,7 @@
 }
 
 .property-new-action aside form.mt-6 label {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   font-weight: 600;
   letter-spacing: 0.14em;

@@ -119,7 +119,7 @@ export function SiteHeaderNew({
         <a href="tel:+918899770770">{t("centralReservations")}</a>
         <div>
           <Link href={reviewHref("/faqs/")}>{t("help")}</Link>
-          {showLanguageSwitcher ? <LanguageSwitcher overlay /> : null}
+          {showLanguageSwitcher ? <LanguageSwitcher flags={false} overlay /> : null}
         </div>
       </div>
       <div className="site-header-new-bar">
@@ -245,7 +245,7 @@ export function SiteHeaderNew({
           <div className="site-header-new-mobile-utility">
             <a href="tel:+918899770770">{t("centralReservations")}</a>
             <Link href={reviewHref("/faqs/")}>{t("help")}</Link>
-            {showLanguageSwitcher ? <LanguageSwitcher overlay={false} /> : null}
+            {showLanguageSwitcher ? <LanguageSwitcher flags={false} overlay={false} /> : null}
           </div>
         </nav>
       </dialog>

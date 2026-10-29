@@ -26,7 +26,14 @@ const localeIndicators: Record<
   },
 };
 
-export function LanguageSwitcher({ overlay }: { overlay: boolean }) {
+/** The new design labels languages in text; flags stand for countries, not languages. */
+export function LanguageSwitcher({
+  flags = true,
+  overlay,
+}: {
+  flags?: boolean;
+  overlay: boolean;
+}) {
   const currentLocale = useLocale();
   const currentPath = usePathname();
   const searchParams = useSearchParams();
@@ -57,14 +64,16 @@ export function LanguageSwitcher({ overlay }: { overlay: boolean }) {
         }`}
         title={localeLabels[currentLocale]}
       >
-        <Image
-          alt=""
-          aria-hidden="true"
-          className="h-[14px] w-[18px] object-fill"
-          height={14}
-          src={currentIndicator.flagSrc}
-          width={18}
-        />
+        {flags ? (
+          <Image
+            alt=""
+            aria-hidden="true"
+            className="h-[14px] w-[18px] object-fill"
+            height={14}
+            src={currentIndicator.flagSrc}
+            width={18}
+          />
+        ) : null}
         <span lang={currentLocale}>{currentIndicator.shortLabel}</span>
         <span
           aria-hidden="true"
@@ -80,15 +89,17 @@ export function LanguageSwitcher({ overlay }: { overlay: boolean }) {
           hrefLang={targetLocale}
           lang={targetLocale}
         >
-          <Image
-            alt=""
-            aria-hidden="true"
-            className="h-[14px] w-[18px] object-fill"
-            height={14}
-            src={targetIndicator.flagSrc}
-            width={18}
-          />
-          <span>{targetIndicator.shortLabel}</span>
+          {flags ? (
+            <Image
+              alt=""
+              aria-hidden="true"
+              className="h-[14px] w-[18px] object-fill"
+              height={14}
+              src={targetIndicator.flagSrc}
+              width={18}
+            />
+          ) : null}
+          <span>{flags ? targetIndicator.shortLabel : label}</span>
         </Link>
       </div>
     </details>

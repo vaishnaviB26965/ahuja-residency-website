@@ -145,9 +145,11 @@ function PropertyImageCollection({
                   alt=""
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
                   fill
+                  // The mosaic's three tiles are all above the fold; the lead image is the LCP.
+                  fetchPriority={layout === "mosaic" && visibleIndex === 0 ? "high" : undefined}
                   loading={
-                    (layout === "carousel" || layout === "mosaic") &&
-                    visibleIndex === 0
+                    layout === "mosaic" ||
+                    (layout === "carousel" && visibleIndex === 0)
                       ? "eager"
                       : "lazy"
                   }

@@ -219,7 +219,13 @@
     "twelvePlusMonths": "12か月以上",
     "message": "メッセージ",
     "submitEnquiry": "問い合わせを送信",
-    "enquiryDisclaimer": "お問い合わせを送信しても、宿泊予約は確定せず、料金や空室状況も保証されません。"
+    "enquiryDisclaimer": "お問い合わせを送信しても、宿泊予約は確定せず、料金や空室状況も保証されません。",
+    "checkInLabel": "チェックイン",
+    "checkOutLabel": "チェックアウト",
+    "roomsAndGuestsLabel": "客室とご宿泊人数",
+    "adultsLabel": "大人",
+    "childrenLabel": "お子様",
+    "roomsLabel": "客室数"
   },
   "serviceEnquiry": {
     "ariaLabel": "サービスに関するお問い合わせ",

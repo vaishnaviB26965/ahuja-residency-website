@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import type { SiteDesign } from "@/design-review";
 import type { BookingConfig } from "../../_data/booking";
 import type { PropertyType } from "../../_data/propertyContent";
 import { PropertyBookingForm } from "./PropertyBookingForm";
@@ -11,10 +12,12 @@ type Action = "booking" | "enquiry";
 
 export function PropertyActionCard({
   booking,
+  design,
   propertyName,
   propertyType,
 }: {
   booking: BookingConfig | null;
+  design?: SiteDesign;
   propertyName: string;
   propertyType: PropertyType;
 }) {
@@ -59,6 +62,7 @@ export function PropertyActionCard({
             </h2>
             <PropertyBookingForm
               booking={booking}
+              design={design}
               propertyName={propertyName}
             />
           </div>

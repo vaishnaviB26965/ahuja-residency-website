@@ -172,7 +172,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
       <div className="site-footer-new-bottom">
         <span>{footer("redesign.copyright")}</span>
         <Suspense fallback={null}>
-          <LanguageSwitcher overlay />
+          <LanguageSwitcher flags={false} overlay />
         </Suspense>
       </div>
     </footer>
