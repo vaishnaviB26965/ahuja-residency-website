@@ -94,7 +94,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
           "@context": "https://schema.org",
           "@id": `${siteOrigin}/#organization`,
           "@type": "Organization",
-          logo: `${siteOrigin}/wp-content/uploads/2025/01/ahija-new-white-logo.png`,
+          logo: "/brand/ahuja-residences-logo.svg",
           name: siteName,
           url: `${siteOrigin}/`,
         }}
