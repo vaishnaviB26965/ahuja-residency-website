@@ -93,7 +93,7 @@ function CafeBreezeDirectory({
                   {address ? <p>{address}</p> : null}
                 </div>
                 <a
-                  aria-label={content.linkLabel.replace("{title}", venue.property.name)}
+                  aria-label={`${directionsLabel}: ${content.linkLabel.replace("{title}", venue.property.name)}`}
                   href={href}
                   rel="noreferrer"
                   target="_blank"

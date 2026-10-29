@@ -29,6 +29,10 @@ state checks across both languages, including real font/fallback rendering and
 shared-media delivery on the deployment network. Obtain a larger Events banquet
 master if the existing 704px image is insufficient for its placement.
 
+Refresh the broad design browser checks for the current Dining composition,
+PeopleStrong Careers destination and active enquiry forms before consolidation.
+`scripts/check-help-and-dining.mjs` covers the revised Help/Dining journeys.
+
 After approval, promote the chosen compositions, remove the rejected variants,
 query resolver, comparison toolbar/clearance, review indexing/rendering guards and
 flag-only tests. Verify clean URLs, caching and that obsolete query values no
