@@ -132,7 +132,7 @@ export function SiteHeaderNew({
             alt={t("homeLabel")}
             height={70}
             priority
-            src="https://ahujaresidences.com/wp-content/uploads/2024/08/Ahuja-Logo_cropped.webp"
+            src="/brand/ahuja-residences-logo.svg"
             width={140}
           />
         </Link>

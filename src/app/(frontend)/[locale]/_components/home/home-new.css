@@ -294,7 +294,7 @@
   color: var(--color-brand);
   font-size: 0.8125rem;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: none;
 }
@@ -488,7 +488,10 @@
 
 .home-design-new .home-new-expectations {
   padding: var(--design-section-y) var(--design-page);
-  background: var(--color-brand-deep);
+  /* A soft Regal Blue glow gives the deep navy band some depth. */
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgb(6 58 114 / 55%), transparent 60%),
+    var(--color-brand-deep);
   color: var(--color-page);
 }
 
@@ -517,7 +520,7 @@
   width: 1.875rem;
   height: 1.875rem;
   margin-bottom: 1.25rem;
-  color: var(--design-sand);
+  color: var(--design-bronze-light);
 }
 
 .home-design-new .home-new-expectations h3 {
@@ -570,7 +573,7 @@
   width: 1.875rem;
   height: 1.4375rem;
   margin-bottom: 1.125rem;
-  fill: var(--color-brand);
+  fill: var(--design-sand);
 }
 
 .home-design-new .home-new-testimonial-rating {
@@ -662,7 +665,7 @@
   padding-bottom: 0.1875rem;
   border-bottom: 1px solid rgb(255 255 255 / 70%);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: none;
 }
@@ -764,7 +767,7 @@
   border: 1px solid var(--color-brand);
   color: var(--color-brand);
   font-size: 0.78125rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -772,7 +775,7 @@
 .home-design-new .home-new-faq-contact a:last-child {
   color: var(--color-brand);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 0.25rem;
 }
