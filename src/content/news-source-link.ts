@@ -5,6 +5,18 @@ const publicationNames: Record<string, string> = {
   "asiancommunitynews.com": "Asian Community News",
 };
 
+/** News with an external source article first, each group newest first. */
+export function orderNewsBySource<T extends { blocks: readonly PostBlock[]; date: string }>(
+  posts: readonly T[],
+): T[] {
+  return posts
+    .map((post) => ({ hasSource: Boolean(getNewsSourceLink(post.blocks)), post }))
+    .sort((a, b) =>
+      Number(b.hasSource) - Number(a.hasSource) ||
+      Date.parse(b.post.date) - Date.parse(a.post.date))
+    .map(({ post }) => post);
+}
+
 /**
  * News editors add a final source paragraph; the archive reuses its link.
  * Link text that is just the address becomes a publication name to label

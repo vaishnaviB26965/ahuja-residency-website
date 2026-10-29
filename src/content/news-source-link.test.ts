@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getNewsSourceLink } from "./news-source-link.ts";
+import { getNewsSourceLink, orderNewsBySource } from "./news-source-link.ts";
 import type { PostBlock } from "./post-content.ts";
 
 const source = (text: string, href: string): PostBlock[] => [
@@ -36,4 +36,19 @@ test("unsafe, ambiguous and profile links are not shown as sources", () => {
     ]),
     undefined,
   );
+});
+
+test("news with a source article come first, each group newest first", () => {
+  const post = (slug: string, date: string, linked: boolean) => ({
+    blocks: linked ? source("Read in Forbes India", "https://www.forbesindia.com/a") : [],
+    date,
+    slug,
+  });
+  const ordered = orderNewsBySource([
+    post("old-plain", "2024-01-01", false),
+    post("old-linked", "2025-03-24", true),
+    post("new-plain", "2025-11-14", false),
+    post("new-linked", "2025-11-01", true),
+  ]);
+  assert.deepEqual(ordered.map(({ slug }) => slug), ["new-linked", "old-linked", "new-plain", "old-plain"]);
 });
