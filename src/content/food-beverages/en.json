@@ -87,6 +87,10 @@
     "cafeLocationsLabel": "Seven locations",
     "bookTable": "Dining enquiries",
     "contactDescription": "Send the date, the headcount and the restaurant and we will come back with a time.",
-    "callLabel": "Restaurant and event enquiries"
+    "callLabel": "Restaurant and event enquiries",
+    "cafeLocationsLink": "See the seven locations",
+    "asagaoLink": "About Asagao",
+    "locationsLabel": "Locations",
+    "directionsLabel": "Directions"
   }
 }

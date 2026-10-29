@@ -4,7 +4,6 @@
   --restaurants-copy: var(--design-body);
   --restaurants-muted: var(--design-secondary);
   --restaurants-rule: var(--design-hairline);
-  --restaurants-accent: var(--design-bronze);
   background: var(--restaurants-page);
   color: var(--restaurants-ink);
   overflow-wrap: anywhere;
@@ -25,7 +24,7 @@
 }
 
 .restaurants-new-hero-image,
-.restaurants-new-feature-image img {
+.restaurants-new-pair-image img {
   object-fit: cover;
 }
 
@@ -43,14 +42,6 @@
   color: white;
 }
 
-.restaurants-new-labels {
-  font-size: var(--design-label);
-  line-height: 1.4;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-}
-
 .restaurants-new-hero h1 {
   font-family: var(--font-site-display);
   font-size: var(--design-hero);
@@ -66,58 +57,49 @@
   text-wrap: pretty;
 }
 
-.restaurants-new-feature {
+/* The two restaurants share one row so neither reads as an afterthought. */
+.restaurants-new-pair {
   display: grid;
+  max-width: 82.5rem;
+  margin-inline: auto;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(1.25rem, 2.4vw, 2.125rem);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  /* Equal-height columns let both action rows sit on one baseline. */
+  align-items: stretch;
 }
 
-.restaurants-new-feature-image {
+.restaurants-new-pair > section {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.restaurants-new-pair-image {
   position: relative;
-  min-height: clamp(17.5rem, 30vw, 25rem);
+  aspect-ratio: 4 / 3;
+  margin-bottom: clamp(1.5rem, 2.4vw, 2rem);
   overflow: hidden;
   background: var(--design-stone);
 }
 
-.restaurants-new-labels {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  color: var(--design-primary);
-}
-
-.restaurants-new-labels span:nth-child(2) {
-  width: 0.25rem;
-  height: 0.25rem;
-  background: #c9c7c0;
-}
-
-.restaurants-new-labels span:last-child {
-  color: var(--restaurants-muted);
-}
-
-.restaurants-new-feature h2,
-.restaurants-new-locations h2,
+.restaurants-new-pair h2,
+.restaurants-new-directory h2,
 .restaurants-new-contact h2 {
   font-family: var(--font-site-display);
   font-size: var(--design-section);
   line-height: 1.12;
   font-weight: 400;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-.restaurants-new-labels + h2 {
-  margin-top: 0.75rem;
-}
-
-.restaurants-new-feature-copy > p {
+.restaurants-new-pair > section > p {
   max-width: 56ch;
-  margin-top: 0.5rem;
+  margin-top: 0.625rem;
   color: var(--restaurants-copy);
   font-size: 0.96875rem;
   line-height: 1.8;
+  text-wrap: pretty;
 }
 
 .restaurants-new-details {
@@ -144,6 +126,36 @@
   text-align: right;
 }
 
+.restaurants-new-pair-actions {
+  display: flex;
+  margin-top: auto;
+  padding-top: 1.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+}
+
+.restaurants-new-pair-actions > a:not(.restaurants-new-action),
+.restaurants-new-directory li a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--design-primary);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(6 58 114 / 35%);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 180ms ease, color 180ms ease;
+}
+
+.restaurants-new-pair-actions > a:not(.restaurants-new-action):hover,
+.restaurants-new-directory li a:hover {
+  color: var(--design-link-hover);
+  text-decoration-color: currentColor;
+}
+
 .restaurants-design-new .restaurants-new-action {
   display: inline-flex;
   min-height: 3.125rem;
@@ -167,12 +179,17 @@
     color 180ms ease;
 }
 
+.restaurants-new-pair-actions .restaurants-new-action {
+  margin-top: 0;
+}
+
 .restaurants-design-new .restaurants-new-action:hover {
   background: var(--design-link-hover);
 }
 
 .restaurants-design-new .restaurants-new-action:focus-visible,
-.restaurants-new-location-grid article > a:focus-visible,
+.restaurants-new-pair-actions > a:focus-visible,
+.restaurants-new-directory li a:focus-visible,
 .restaurants-new-contact-actions > a[href^="tel:"]:focus-visible {
   outline: 2px solid var(--design-primary);
   outline-offset: 3px;
@@ -190,77 +207,78 @@
   color: white;
 }
 
-.restaurants-new-feature:not(.restaurants-new-feature-muted) {
-  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
-}
-
-.restaurants-new-locations {
+/* Café Breeze locations: a directory grouped by city, not a card grid. */
+.restaurants-new-directory {
+  max-width: 82.5rem;
+  margin-inline: auto;
   padding-top: 0;
+  scroll-margin-top: 7rem;
 }
 
-.restaurants-new-locations header {
+.restaurants-new-directory > header {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.5rem 0.875rem;
-  margin-bottom: 1.125rem;
+  gap: 0.5rem 1rem;
+  padding-top: clamp(2rem, 3.6vw, 3rem);
+  border-top: 1px solid var(--restaurants-rule);
 }
 
-.restaurants-new-locations header p {
+.restaurants-new-directory > header h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  line-height: 1.2;
+}
+
+.restaurants-new-directory > header p {
   color: var(--restaurants-muted);
-  font-size: 0.84375rem;
+  font-size: 0.875rem;
 }
 
-.restaurants-new-location-grid {
+.restaurants-new-directory-cities {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 1.8vw, 1.625rem);
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
 }
 
-.restaurants-new-location-grid article {
-  padding-top: 1.125rem;
-  border-top: 2px solid var(--restaurants-ink);
-}
-
-.restaurants-new-location-number {
-  color: var(--restaurants-accent);
+.restaurants-new-directory h3 {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--restaurants-ink);
+  color: var(--restaurants-ink);
   font-family: var(--font-site-display);
-  font-size: 1.75rem;
-  line-height: 1;
+  font-size: 1.3125rem;
+  line-height: 1.2;
   font-weight: 400;
 }
 
-.restaurants-new-location-grid h3 {
-  margin-top: 0.75rem;
-  color: var(--restaurants-ink);
-  font-size: 1.03125rem;
-  line-height: 1.35;
-  font-weight: 500;
-}
-
-.restaurants-new-location-grid article > p:not(.restaurants-new-location-number) {
-  margin-top: 0.5rem;
-  color: var(--restaurants-muted);
-  font-size: 0.90625rem;
-  line-height: 1.7;
-}
-
-.restaurants-new-location-grid article > a {
-  display: inline-flex;
-  min-height: 2.75rem;
+.restaurants-new-directory li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
   align-items: center;
-  margin-top: 0.75rem;
-  color: var(--design-primary);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-decoration: underline;
-  text-underline-offset: .25em;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--restaurants-rule);
 }
 
-.restaurants-new-location-grid article > a:hover {
-  color: var(--design-link-hover);
+.restaurants-new-directory li > div a {
+  /* Above the 24px WCAG 2.2 target without loosening the row rhythm. */
+  min-height: 1.75rem;
+  color: var(--restaurants-ink);
+  font-size: 1rem;
+  text-decoration-color: transparent;
+}
+
+.restaurants-new-directory li > div a:hover {
+  color: var(--design-primary);
+  text-decoration-color: currentColor;
+}
+
+.restaurants-new-directory li p {
+  margin-top: 0.125rem;
+  color: var(--restaurants-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .restaurants-new-contact {
@@ -299,16 +317,35 @@
   font-size: 0.9375rem;
 }
 
+.restaurants-new-contact .restaurants-new-action {
+  font-size: 0.84375rem;
+}
+
+.restaurants-new-contact-email {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--design-primary);
+  font-size: var(--design-label);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 @media (max-width: 53.75rem) {
-  .restaurants-new-feature,
+  .restaurants-new-pair,
+  .restaurants-new-directory-cities,
   .restaurants-new-contact {
     grid-template-columns: 1fr;
-    gap: 1.375rem;
   }
 
-  .restaurants-new-location-grid {
-    grid-template-columns: 1fr;
-    gap: 1.375rem;
+  .restaurants-new-pair {
+    gap: 3.5rem;
+  }
+
+  .restaurants-new-directory-cities,
+  .restaurants-new-contact {
+    gap: 2rem;
   }
 }
 
@@ -324,35 +361,18 @@
 }
 
 html:lang(ja) .restaurants-new-hero h1,
-html:lang(ja) .restaurants-new-feature h2,
-html:lang(ja) .restaurants-new-locations h2,
+html:lang(ja) .restaurants-new-pair h2,
+html:lang(ja) .restaurants-new-directory h2,
+html:lang(ja) .restaurants-new-directory h3,
 html:lang(ja) .restaurants-new-contact h2 {
   font-weight: 400;
   letter-spacing: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .restaurants-design-new .restaurants-new-action {
+  .restaurants-design-new .restaurants-new-action,
+  .restaurants-new-pair-actions > a,
+  .restaurants-new-directory li a {
     transition: none;
   }
-}
-
-.restaurants-new-locations h2 {
-  font-size: clamp(1.3125rem, 2.2vw, 1.6875rem);
-  line-height: 1.2;
-}
-
-.restaurants-new-contact .restaurants-new-action {
-  font-size: 0.84375rem;
-}
-
-.restaurants-new-contact-email {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  color: var(--design-primary);
-  font-size: var(--design-label);
-  overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }

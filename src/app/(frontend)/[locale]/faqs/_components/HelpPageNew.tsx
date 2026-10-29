@@ -25,6 +25,29 @@ export function HelpPageNew({
       </section>
 
       <section
+        aria-labelledby="help-new-faqs-title"
+        className="help-new-faqs"
+      >
+        <h2 id="help-new-faqs-title">{content.faqsTitle}</h2>
+        <div className="help-new-faq-columns">
+          {page.faqGroups.map((group) => (
+            <section aria-labelledby={`help-${group.key}-title`} key={group.key}>
+              <h3 id={`help-${group.key}-title`}>{group.title}</h3>
+              {group.items.map((faq) => (
+                <details key={faq.question}>
+                  <summary>
+                    <span>{faq.question}</span>
+                    <span aria-hidden="true" />
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </section>
+          ))}
+        </div>
+      </section>
+
+      <section
         aria-label={content.routesAriaLabel}
         className="help-new-routes"
       >
@@ -94,29 +117,6 @@ export function HelpPageNew({
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="help-new-faqs-title"
-        className="help-new-faqs"
-      >
-        <h2 id="help-new-faqs-title">{content.faqsTitle}</h2>
-        <div className="help-new-faq-columns">
-          {page.faqGroups.map((group) => (
-            <section aria-labelledby={`help-${group.key}-title`} key={group.key}>
-              <h3 id={`help-${group.key}-title`}>{group.title}</h3>
-              {group.items.map((faq) => (
-                <details key={faq.question}>
-                  <summary>
-                    <span>{faq.question}</span>
-                    <span aria-hidden="true" />
-                  </summary>
-                  <p>{faq.answer}</p>
-                </details>
-              ))}
-            </section>
-          ))}
         </div>
       </section>
 

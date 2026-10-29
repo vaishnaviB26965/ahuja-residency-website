@@ -8,8 +8,8 @@ import type { AsagaoContent } from "@/content/asagao";
 import type { CafeBreezeContent } from "@/content/cafe-breeze";
 import type { FoodBeveragesContent } from "@/content/food-beverages";
 import { addDesignReviewToHref } from "@/design-review";
+import { Link } from "@/i18n/navigation";
 
-import { CafeLocations } from "../../_components/CafeLocations";
 import { ActionLink } from "../../../_components/Action";
 
 import "./restaurants-new.css";
@@ -42,6 +42,70 @@ function TelephoneAction({ href, label }: { href: string; label: string }) {
     >
       {label}
     </a>
+  );
+}
+
+/** Addresses end with the city ("…, Gurugram" / "…、グルグラム"). */
+const addressParts = (address: string) => address.split(/\s*[,、]\s*/);
+
+/** Café Breeze locations as a directory grouped by city, in content order. */
+function CafeBreezeDirectory({
+  content,
+  directionsLabel,
+  venues,
+}: {
+  content: CafeBreezeContent["locationPanel"];
+  directionsLabel: string;
+  venues: readonly PublicVenue[];
+}) {
+  const index = indexVenues(venues);
+  const cities = new Map<string, { address: string; href: string; name: string; venue: PublicVenue }[]>();
+
+  for (const location of content.locations) {
+    const venue = index.get(location.venueKey);
+    if (!venue) continue;
+    const parts = addressParts(location.address);
+    const city = parts.at(-1) ?? "";
+    const separator = location.address.includes("、") ? "、" : ", ";
+    // The city heading and the name already say what these repeat.
+    const name = venue.property.name.replace(new RegExp(`\\s*[–-]\\s*${city}$`, "i"), "");
+    const address = parts
+      .slice(0, -1)
+      .filter((part) => part.toLowerCase() !== name.toLowerCase())
+      .join(separator);
+    const rows = cities.get(city) ?? [];
+    rows.push({ address, href: location.href, name, venue });
+    cities.set(city, rows);
+  }
+
+  return (
+    <div aria-label={content.ariaLabel} className="restaurants-new-directory-cities" role="group">
+      {[...cities].map(([city, rows]) => (
+        <section aria-labelledby={`cafe-breeze-${city}`} key={city}>
+          <h3 id={`cafe-breeze-${city}`}>{city}</h3>
+          <ul>
+            {rows.map(({ address, href, name, venue }) => (
+              <li key={venue.key}>
+                <div>
+                  <Link href={addDesignReviewToHref(`/hotels/${venue.property.slug}/`, "new")}>
+                    {name}
+                  </Link>
+                  {address ? <p>{address}</p> : null}
+                </div>
+                <a
+                  aria-label={`${directionsLabel}: ${content.linkLabel.replace("{title}", venue.property.name)}`}
+                  href={href}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  {directionsLabel}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }
 
@@ -93,25 +157,17 @@ export function RestaurantsPageNew({
         </div>
       </section>
 
-      {cafeLead ? (
-        <>
-          <section
-            aria-labelledby="restaurants-new-cafe-title"
-            className="restaurants-new-section restaurants-new-feature"
-          >
-            <div className="restaurants-new-feature-image">
-              <Image
-                alt={content.redesign.cafeAlt}
-                fill
-                sizes="(min-width: 861px) 46vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
-                src="/images/redesign-editorial/cafe-breeze.webp"
-              />
-            </div>
-            <div className="restaurants-new-feature-copy">
-              <div className="restaurants-new-labels">
-                <span>{content.redesign.cafeEyebrow}</span>
-                <span aria-hidden="true" />
-                <span>{content.redesign.cafeLocationsLabel}</span>
+      {cafeLead || asagaoVenue ? (
+        <div className="restaurants-new-section restaurants-new-pair">
+          {cafeLead ? (
+            <section aria-labelledby="restaurants-new-cafe-title">
+              <div className="restaurants-new-pair-image">
+                <Image
+                  alt={content.redesign.cafeAlt}
+                  fill
+                  sizes="(min-width: 861px) 46vw, calc(100vw - 40px)"
+                  src="/images/redesign-editorial/cafe-breeze.webp"
+                />
               </div>
               <h2 id="restaurants-new-cafe-title">
                 {cafeContent.introduction.title}
@@ -130,60 +186,74 @@ export function RestaurantsPageNew({
                     <dd>{detail.value}</dd>
                   </div>
                 ))}
+                <div>
+                  <dt>{content.redesign.locationsLabel}</dt>
+                  <dd>{content.redesign.cafeLocationsLabel}</dd>
+                </div>
               </dl>
-              <TelephoneAction
-                href={cafeContent.reservation.href}
-                label={content.redesign.bookTable}
-              />
-            </div>
-          </section>
+              <div className="restaurants-new-pair-actions">
+                <TelephoneAction
+                  href={cafeContent.reservation.href}
+                  label={content.redesign.bookTable}
+                />
+                <a href="#cafe-breeze-locations">{content.redesign.cafeLocationsLink}</a>
+              </div>
+            </section>
+          ) : null}
 
-          <section
-            aria-labelledby="restaurants-new-cafe-locations-title"
-            className="restaurants-new-section restaurants-new-locations"
-          >
-            <header>
-              <h2 id="restaurants-new-cafe-locations-title">
-                {content.redesign.locationsTitle}
+          {asagaoVenue ? (
+            <section aria-labelledby="restaurants-new-asagao-title">
+              <div className="restaurants-new-pair-image">
+                <Image
+                  alt={content.redesign.barAlt}
+                  fill
+                  sizes="(min-width: 861px) 46vw, calc(100vw - 40px)"
+                  src="/images/redesign-editorial/asagao-bar.webp"
+                />
+              </div>
+              <h2 id="restaurants-new-asagao-title">
+                {content.redesign.asagaoTitle}
               </h2>
-              <p>{content.redesign.locationsDescription}</p>
-            </header>
-            <CafeLocations content={cafeContent.locationPanel} venues={cafeVenues} design="new" />
-          </section>
-        </>
+              <p>{content.redesign.asagaoDescription}</p>
+              <dl className="restaurants-new-details">
+                {asagaoContent.location.details.map((detail) => (
+                  <div key={detail.label}>
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="restaurants-new-pair-actions">
+                <TelephoneAction
+                  href={asagaoContent.features.experience.link.href}
+                  label={content.redesign.bookTable}
+                />
+                <Link href={addDesignReviewToHref(asagaoVenue.href, "new")}>
+                  {content.redesign.asagaoLink}
+                </Link>
+              </div>
+            </section>
+          ) : null}
+        </div>
       ) : null}
 
-      {asagaoVenue ? (
+      {cafeLead ? (
         <section
-          aria-labelledby="restaurants-new-asagao-title"
-          className="restaurants-new-feature restaurants-new-feature-muted restaurants-new-section"
+          aria-labelledby="restaurants-new-cafe-locations-title"
+          className="restaurants-new-section restaurants-new-directory"
+          id="cafe-breeze-locations"
         >
-          <div className="restaurants-new-feature-copy">
-            <h2 id="restaurants-new-asagao-title">
-              {content.redesign.asagaoTitle}
+          <header>
+            <h2 id="restaurants-new-cafe-locations-title">
+              {content.redesign.locationsTitle}
             </h2>
-            <p>{content.redesign.asagaoDescription}</p>
-            <dl className="restaurants-new-details">
-              {asagaoContent.location.details.map((detail) => (
-                <div key={detail.label}>
-                  <dt>{detail.label}</dt>
-                  <dd>{detail.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <TelephoneAction
-              href={asagaoContent.features.experience.link.href}
-              label={content.redesign.bookTable}
-            />
-          </div>
-          <div className="restaurants-new-feature-image">
-            <Image
-              alt={content.redesign.barAlt}
-              fill
-              sizes="(min-width: 861px) 46vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
-              src="/images/redesign-editorial/asagao-bar.webp"
-            />
-          </div>
+            <p>{content.redesign.locationsDescription}</p>
+          </header>
+          <CafeBreezeDirectory
+            content={cafeContent.locationPanel}
+            directionsLabel={content.redesign.directionsLabel}
+            venues={cafeVenues}
+          />
         </section>
       ) : null}
 

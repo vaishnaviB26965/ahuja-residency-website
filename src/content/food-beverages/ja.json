@@ -87,6 +87,10 @@
     "cafeLocationsLabel": "七店舗",
     "bookTable": "お食事のお問い合わせ",
     "contactDescription": "ご希望の日付、人数、レストランをお知らせください。お時間をご案内します。",
-    "callLabel": "レストラン・宴会のお問い合わせ"
+    "callLabel": "レストラン・宴会のお問い合わせ",
+    "cafeLocationsLink": "七店舗を見る",
+    "asagaoLink": "Asagaoについて",
+    "locationsLabel": "店舗",
+    "directionsLabel": "地図"
   }
 }
