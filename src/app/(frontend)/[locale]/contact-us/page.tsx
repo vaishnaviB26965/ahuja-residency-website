@@ -11,7 +11,6 @@ import { Link } from "@/i18n/navigation";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../_components/ContactCta";
 import { PageIntroNew } from "../_components/PageIntroNew";
-import { ContactEnquiryForm } from "./ContactEnquiryForm";
 
 type ContactUsPageProps = {
   params: Promise<{ locale: Locale }>;
@@ -157,14 +156,14 @@ export default async function ContactUsPage({
 
         <section
           aria-label={content.office.ariaLabel}
-          className={`mx-auto grid max-w-[1340px] gap-10 md:grid-cols-[1fr_.94fr] ${usesNewDesign ? "border border-rule md:gap-0" : "md:gap-5"}`}
+          className={`mx-auto max-w-[1340px] ${usesNewDesign ? "border border-rule" : ""}`}
         >
           <div className="relative flex min-h-[500px] items-center justify-center overflow-hidden px-6 py-12 text-center text-white">
             <Image
               alt={content.office.imageAlt}
               className="object-cover"
               fill
-              sizes="(min-width: 768px) 50vw, calc(100vw - 40px)"
+              sizes="(min-width: 1440px) 1340px, 100vw"
               src={content.office.image}
             />
             <div aria-hidden="true" className="absolute inset-0 bg-black/55" />
@@ -192,9 +191,6 @@ export default async function ContactUsPage({
                 {content.office.phoneDisplay}
               </a>
             </address>
-          </div>
-          <div className={usesNewDesign ? "bg-page p-[clamp(1.5rem,4vw,3rem)]" : "py-2 md:px-0 md:py-[35px]"}>
-            <ContactEnquiryForm content={content.form} design={design} />
           </div>
         </section>
       </div>

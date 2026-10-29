@@ -104,10 +104,11 @@ remain compatibility requirements.
 
 ## Enquiry activation checklist
 
-As last verified October 28, Hotel, Apartment, Contact, Managed Housing and Partner
-are active on the main Vercel site with Production Sheets, Salesforce and approved
-Microsoft staff notifications. Guest mail and dedicated restaurant/banquet/campaign
-forms remain outside activation. Do not restore obsolete staging-only release gates.
+Hotel, Apartment, Managed Housing and Partner forms are active on the main Vercel
+site with Production Sheets, Salesforce and approved Microsoft staff notifications.
+Contact Us provides direct phone and email contacts. Guest mail and dedicated
+restaurant/banquet/campaign forms remain outside activation. Do not restore
+obsolete staging-only release gates.
 [DEPLOYMENT.md](DEPLOYMENT.md#enquiry-delivery-boundary) owns flags, identities,
 monitoring, exact release/rollback targets and retention constraints.
 

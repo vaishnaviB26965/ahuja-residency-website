@@ -121,7 +121,7 @@
     }
   },
   "office": {
-    "ariaLabel": "本社所在地とお問い合わせフォーム",
+    "ariaLabel": "本社所在地",
     "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/about_1.png",
     "imageAlt": "Ahuja Residencyの本社オフィス",
     "brandName": "AHUJA RESIDENCY Pvt. Ltd.",
@@ -132,46 +132,6 @@
     ],
     "phone": "+911247177445",
     "phoneDisplay": "+91 124 7177445"
-  },
-  "form": {
-    "statusBeforePhone": "現在、オンラインでのお問い合わせ送信はご利用いただけません。サポートが必要な場合は",
-    "phone": "+918899770770",
-    "phoneDisplay": "+91 8899770770",
-    "statusAfterPhone": "までお電話ください。",
-    "ariaLabel": "お問い合わせフォーム",
-    "fullNameLabel": "お名前",
-    "fullNamePlaceholder": "お名前",
-    "emailLabel": "メールアドレス",
-    "emailPlaceholder": "メールアドレス",
-    "phoneLabel": "電話番号",
-    "phonePlaceholder": "電話番号",
-    "queryTypeLabel": "お問い合わせ内容を選択してください",
-    "queryTypePlaceholder": "お問い合わせ内容を選択してください",
-    "queryTypeOptions": [
-      {
-        "id": "hotels",
-        "label": "ホテル"
-      },
-      {
-        "id": "service-apartments",
-        "label": "サービスアパートメント"
-      },
-      {
-        "id": "banquets",
-        "label": "宴会"
-      },
-      {
-        "id": "meeting-rooms",
-        "label": "会議室"
-      },
-      {
-        "id": "others",
-        "label": "その他"
-      }
-    ],
-    "queryLabel": "お問い合わせ内容",
-    "queryPlaceholder": "お問い合わせ内容",
-    "submitLabel": "送信"
   },
   "contact": {
     "overline": "お問い合わせ",

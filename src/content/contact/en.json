@@ -121,7 +121,7 @@
     }
   },
   "office": {
-    "ariaLabel": "Corporate office and enquiry form",
+    "ariaLabel": "Corporate office",
     "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/about_1.png",
     "imageAlt": "Ahuja Residency corporate office",
     "brandName": "AHUJA RESIDENCY Pvt. Ltd.",
@@ -132,46 +132,6 @@
     ],
     "phone": "+911247177445",
     "phoneDisplay": "+91 124 7177445"
-  },
-  "form": {
-    "statusBeforePhone": "Online enquiries are currently unavailable. Please call",
-    "phone": "+918899770770",
-    "phoneDisplay": "+91 8899770770",
-    "statusAfterPhone": "for assistance.",
-    "ariaLabel": "Contact enquiry",
-    "fullNameLabel": "Full Name",
-    "fullNamePlaceholder": "Full Name",
-    "emailLabel": "Email ID",
-    "emailPlaceholder": "Email ID",
-    "phoneLabel": "Contact Number",
-    "phonePlaceholder": "Contact Number",
-    "queryTypeLabel": "What is your query about?",
-    "queryTypePlaceholder": "What is Your Query About ?",
-    "queryTypeOptions": [
-      {
-        "id": "hotels",
-        "label": "Hotels"
-      },
-      {
-        "id": "service-apartments",
-        "label": "Serviced Apartments"
-      },
-      {
-        "id": "banquets",
-        "label": "Banquets"
-      },
-      {
-        "id": "meeting-rooms",
-        "label": "Meeting Rooms"
-      },
-      {
-        "id": "others",
-        "label": "Others"
-      }
-    ],
-    "queryLabel": "Queries",
-    "queryPlaceholder": "Queries",
-    "submitLabel": "Submit"
   },
   "contact": {
     "overline": "Contact Us",

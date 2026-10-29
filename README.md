@@ -22,8 +22,9 @@ The legacy `ahujaresidences.com` domain has not been cut over.
   authenticated; shared publication uses the Production boundary.
 - Hotel booking hands off to BookMyStay or Sabre SynXis. Providers own rates,
   availability, payments and confirmations. Apartments use enquiries.
-- As last verified October 28, Hotel, Apartment, Contact, Managed Housing and
-  Partnership enquiries are active on the main Vercel site: private Supabase
+- Hotel, Apartment, Managed Housing and Partnership enquiry forms are active on
+  the main Vercel site. Contact Us provides direct phone and email contacts.
+  Enquiries use a private Supabase
   journal → Production Sheets, create-only Salesforce Lead and Microsoft staff
   notification. Guest email and dedicated dining/campaign forms remain off.
   [DEPLOYMENT.md](DEPLOYMENT.md#enquiry-delivery-boundary) owns the exact contract

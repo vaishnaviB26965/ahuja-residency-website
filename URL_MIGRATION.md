@@ -44,7 +44,7 @@ were verified September 1. Refresh live evidence before domain launch.
 | [/gurugram/](https://ahujaresidences.com/gurugram/) | `/gurugram/` | Built | Clean/current preserves Production's Gurugram dining-and-events page. The opt-in `?design=new` accommodation-destination preview is not a permanent information-architecture decision; approval and exit criteria live in `ROADMAP.md`. |
 | [/hospitality-services/](https://ahujaresidences.com/hospitality-services/) | `/hospitality-services/` | Built | Production URL is preserved locally. |
 | [/about-us/](https://ahujaresidences.com/about-us/) | `/about-us/` | Built | Production URL is preserved locally. |
-| [/contact-us/](https://ahujaresidences.com/contact-us/) | `/contact-us/` | Built | Production URL is preserved locally. |
+| [/contact-us/](https://ahujaresidences.com/contact-us/) | `/contact-us/` | Built | URL retained with direct phone/email and office details; the public enquiry form is removed in both languages and designs. |
 | [/partner-with-us/](https://ahujaresidences.com/partner-with-us/) | `/partner-with-us/` | Built | Production URL is preserved locally. |
 
 ### Properties and property search (42)

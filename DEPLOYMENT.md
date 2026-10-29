@@ -101,6 +101,10 @@ Production Sheet row, one create-only standard Salesforce Lead and one approved
 Microsoft staff notification. Native Salesforce automation may also notify staff.
 Guest acknowledgement email and dedicated dining/campaign forms remain off.
 
+Contact Us now provides direct phone and email contacts; its public enquiry form
+was removed at Akshay's request. This does not change the approved Contact backend
+or delivery of already accepted requests.
+
 | Production setting | Active value |
 | --- | --- |
 | `ENQUIRY_ACCEPT_ENABLED` | `sheets-only` |
