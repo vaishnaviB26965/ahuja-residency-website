@@ -26,6 +26,7 @@ for (const locale of ["", "/ja"]) {
     assert.equal(standalone.status, 200);
     const html = await standalone.text();
     assert.match(html, /class="about-new-team"/);
+    assert.match(html, /<main\b[^>]*data-site-design="new"/);
     assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
   }
   const current = await fetch(`${origin}${locale}/about-us/`);

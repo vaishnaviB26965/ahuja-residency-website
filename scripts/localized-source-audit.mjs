@@ -49,6 +49,7 @@ const technicalAttributes = new Set([
   "background",
   "className",
   "d",
+  "data-site-design",
   "direction",
   "design",
   "fill",

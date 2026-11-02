@@ -19,7 +19,7 @@ export function TeamPageNew({
   hospitalityServices: HomeContent["hospitalityServices"];
 }) {
   return (
-    <main className="about-design-new" id="main-content">
+    <main className="about-design-new" data-site-design="new" id="main-content">
       <AboutTeamNew content={content} members={members} />
       <section id="sister-companies" className="about-new-services" aria-labelledby="about-new-services-title">
         <header className="about-new-services-intro">

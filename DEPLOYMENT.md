@@ -349,41 +349,29 @@ accepted test rows just to reproduce passing evidence.
 
 ## Team CMS rollout
 
-The additive `20261030_051449_team_members` migration was applied to the shared
-CMS on November 1 after a private backup and an isolated restore/up/down/up
-rehearsal. Existing Property, Media and User counts were preserved. Team content
-has not yet been imported or published; the live alias still serves the previous
-application. The Team application commit is on `codex/team-cms-release`; its
-Production build is staged without aliases. Finish the authenticated content
-import and checks below before promoting or pushing this change to `main`.
+Team profiles were released on November 1, 2026. The shared CMS owns 23 bilingual
+published records and their original Media portraits. Team, the legacy About
+comparison and Partner use the same records; no frontend roster fallback remains.
+Routine changes use **Content → Team Members** through the existing
+[publication boundary](#shared-cms-publication-boundary).
 
-Before promoting the new application to the public alias, use a trusted new
-Production deployment with alias assignment held. After the reviewed shared
-schema migration, import the reviewed 23-person source from
-`scripts/data/team-members.json` through authenticated Payload Admin/API on that
-deployment. Reuse Media by `importSource.url`; for a source `portraitKey`, upload
-the approved original with `importSource.system = team-profile-portrait` and
-`importSource.recordId` matching that key. Medha's local portrait came from her
-LinkedIn profile; Namrata's original was supplied by the owner. These Media files
-must also be transferred through the reviewed shared import. A profile without
-an approved portrait renders text only. Preserve the
-source's EN/JA biographies and list blocks, section/order,
-LinkedIn and Partner selections. Stage both languages as drafts before publishing
-as a Production administrator. The local fixture import runner intentionally
-rejects hosted/shared writes.
+The additive `20261030_051449_team_members` migration was applied after a private
+backup and an isolated restore/up/down/up rehearsal. Existing Property, Media and
+User counts were preserved. The authenticated Production import staged both
+languages before publication, retained full biography/list structure, and verified
+both languages across all three consumers, public portrait delivery and the
+publish → draft edit → unpublish → republish cache boundary. The one-time import
+runner and source have been removed.
 
-Verify both languages on Team, About's `design=current` comparison and Partner,
-including a publish → draft edit → unpublish → republish cycle and portrait
-refresh. Only then promote the alias. There is no frontend roster fallback;
-deploying the consumers before the content is published would omit the profiles.
-Jai's additional profile still requires approved copy and a portrait. The local
-source places Medha immediately after Sidharth Talwar. Team leadership cards show
-identity, portrait and LinkedIn; their biographies remain in the CMS. Team's
-existing noindex/sitemap policy stays in force.
+Medha’s portrait came from her LinkedIn profile at the owner’s request; Namrata’s
+original was supplied by the owner. Medha follows Sidharth Talwar. Leadership cards
+show identity, portrait and LinkedIn while biographies remain in the CMS. Jai’s
+additional profile still needs approved copy and a portrait. Team remains noindex
+and excluded from the sitemap pending its separate indexing approval.
 
-Application rollback can retain these additive tables. Do not run the generated
-down migration after editors begin using Team Members: it removes their records
-and versions. Use a backup/reviewed recovery plan for any later data rollback.
+Application rollback can retain the additive tables. Do not run the generated
+down migration after editors begin using Team Members: it removes records and
+versions. Use a backup/reviewed recovery plan for later schema or data recovery.
 
 ## Release
 

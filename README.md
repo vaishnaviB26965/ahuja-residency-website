@@ -84,21 +84,9 @@ biographies remain editable in the CMS. Board cards retain their expandable copy
 
 The standalone `/our-team/` page and its Japanese equivalent use the same CMS
 records as About and Partner With Us.
-For the opted-in local Docker fixture, the one-time import supports a read-only
-plan and an atomic, create-only application. It reuses existing Media or imports
-the original public portraits; it never overwrites existing Team profiles.
-
-For records with a `portraitKey`, first upload the approved original to Media
-with `importSource.system = team-profile-portrait` and the matching
-`importSource.recordId`; the import requires that Media reference:
-
-```bash
-CMS_ALLOW_LOCAL_RELEASES=1 pnpm payload run scripts/import-team-members.ts
-CMS_ALLOW_LOCAL_RELEASES=1 pnpm payload run scripts/import-team-members.ts apply
-```
-
-With the local application running against the same fixture and with
-`CMS_ALLOW_LOCAL_RELEASES=1` also set on that server, the integration
+With the local application running against a populated Docker fixture (including
+at least one profile with a portrait) and `CMS_ALLOW_LOCAL_RELEASES=1` also set
+on that server, the integration
 check creates and removes temporary profiles/accounts and verifies editing,
 publication, ordering, translation, draft preview and every public consumer:
 
