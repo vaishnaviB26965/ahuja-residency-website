@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { queryTeamMembers } from "@/cms/queries/team";
 import { getAboutContent } from "@/content/about";
 import { getContactContent } from "@/content/contact";
 import { getHomeContent } from "@/content/home";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: TeamPageProps): Promise<Metad
 export default async function TeamPage({ params, searchParams }: TeamPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
   const review = resolveDesignReview(query.design);
-  if (review.design !== "new") {
+  if (review.enabled && review.design === "current") {
     redirect({
       href: review.enabled
         ? addDesignReviewToHref("/about-us/#our_team", "current")
@@ -41,6 +42,7 @@ export default async function TeamPage({ params, searchParams }: TeamPageProps) 
   return (
     <TeamPageNew
       content={getAboutContent(locale)}
+      members={await queryTeamMembers(locale)}
       contactDetails={getContactContent(locale).hero}
       hospitalityServices={getHomeContent(locale).hospitalityServices}
     />

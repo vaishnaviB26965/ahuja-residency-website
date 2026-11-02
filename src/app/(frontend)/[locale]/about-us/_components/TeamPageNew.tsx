@@ -1,4 +1,5 @@
 import type { AboutContent } from "@/content/about";
+import type { PublicTeamMember } from "@/cms/team-data";
 import type { ContactContent } from "@/content/contact";
 import type { HomeContent } from "@/content/home";
 import { addDesignReviewToHref } from "@/design-review";
@@ -8,16 +9,18 @@ import "./about-new.css";
 
 export function TeamPageNew({
   content,
+  members,
   contactDetails,
   hospitalityServices,
 }: {
   content: AboutContent;
+  members: PublicTeamMember[];
   contactDetails: ContactContent["hero"];
   hospitalityServices: HomeContent["hospitalityServices"];
 }) {
   return (
     <main className="about-design-new" id="main-content">
-      <AboutTeamNew content={content} />
+      <AboutTeamNew content={content} members={members} />
       <section id="sister-companies" className="about-new-services" aria-labelledby="about-new-services-title">
         <header className="about-new-services-intro">
           <h2 id="about-new-services-title">{content.redesign.sisterTitle}</h2>

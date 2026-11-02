@@ -43,6 +43,12 @@ remain compatibility requirements.
 
 ## Content and editorial ownership
 
+- [ ] Obtain approved copy and a portrait for Jai’s additional Team profile. Team
+  records and portraits are managed in the CMS; biographies remain stored for
+  editorial use and the About comparison. Medha’s truncated career-history
+  sentence is omitted. [Team indexing](URL_MIGRATION.md#story-and-team) remains
+  a separate approval from the standalone page release.
+
 - [ ] Finish remaining rows in the [owner feedback tracker](https://docs.google.com/spreadsheets/d/1xkNLxPJpgDc476qDUIRtj90cWPHbTr-F3qXCybirASI/edit).
   Its Implementation status column owns row-level outcomes. October 17 publication
   is complete; outstanding rows need approved photos/access, genuine reviews,

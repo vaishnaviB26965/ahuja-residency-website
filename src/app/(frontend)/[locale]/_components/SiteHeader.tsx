@@ -46,7 +46,7 @@ const navigation: readonly NavigationItem[] = [
     href: "/about-us/",
     children: [
       { labelKey: "overview", href: "/about-us/#overview" },
-      { labelKey: "team", href: "/about-us/#our_team" },
+      { labelKey: "team", href: "/our-team/" },
     ],
   },
   {

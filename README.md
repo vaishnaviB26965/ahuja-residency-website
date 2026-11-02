@@ -67,6 +67,49 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) before shared-data work.
 Repository CI, browser/accessibility automation and the full security-header
 baseline remain launch work.
 
+## Team profiles
+
+The Team CMS feature uses **Content → Team Members** in Payload. Each
+person has a name, job title, optional Media portrait and biography/LinkedIn, Board or
+Leadership section, display order and a **Show on Partner With Us** selection.
+Editors save drafts; administrators publish or unpublish. English and Japanese
+copy are edited separately; incomplete translated identities are omitted rather
+than replaced with English. Extended biographies preserve the About comparison's
+full paragraphs and lists. Public Team headings and sister-company composition
+remain in paired frontend content.
+Profiles without an approved portrait render their real text without a substitute
+image. Portraits can be added later through the same Media field.
+The Team page's leadership cards show portrait, name, title and LinkedIn only;
+biographies remain editable in the CMS. Board cards retain their expandable copy.
+
+The standalone `/our-team/` page and its Japanese equivalent use the same CMS
+records as About and Partner With Us.
+For the opted-in local Docker fixture, the one-time import supports a read-only
+plan and an atomic, create-only application. It reuses existing Media or imports
+the original public portraits; it never overwrites existing Team profiles.
+
+For records with a `portraitKey`, first upload the approved original to Media
+with `importSource.system = team-profile-portrait` and the matching
+`importSource.recordId`; the import requires that Media reference:
+
+```bash
+CMS_ALLOW_LOCAL_RELEASES=1 pnpm payload run scripts/import-team-members.ts
+CMS_ALLOW_LOCAL_RELEASES=1 pnpm payload run scripts/import-team-members.ts apply
+```
+
+With the local application running against the same fixture and with
+`CMS_ALLOW_LOCAL_RELEASES=1` also set on that server, the integration
+check creates and removes temporary profiles/accounts and verifies editing,
+publication, ordering, translation, draft preview and every public consumer:
+
+```bash
+CMS_ALLOW_LOCAL_RELEASES=1 pnpm payload run scripts/check-team-cms.ts http://localhost:3000
+```
+
+Use the same check with a final `production` argument only when the loopback
+server intentionally simulates `VERCEL=1 VERCEL_ENV=production`; this verifies
+Production caching and its deliberate published-only preview behavior.
+
 ## Project documentation
 
 - [ROADMAP.md](ROADMAP.md) — outstanding work and approval gates

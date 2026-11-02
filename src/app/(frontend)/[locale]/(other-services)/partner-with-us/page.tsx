@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { queryTeamMembers } from "@/cms/queries/team";
 import {
   getPartnerContent,
   type PartnerContent,
@@ -48,6 +49,7 @@ export default async function PartnerWithUsPage({
   const content = getPartnerContent(locale);
   const review = resolveDesignReview(query.design);
   const design = review.enabled ? review.design : undefined;
+  const leaders = (await queryTeamMembers(locale)).filter((member) => member.showOnPartner);
 
   return (
     <main
@@ -138,7 +140,7 @@ export default async function PartnerWithUsPage({
         </div>
       </section>
 
-      <section
+      {leaders.length > 0 ? <section
         aria-labelledby="partner-leadership-title"
         className="partner-leadership px-5 sm:px-10"
       >
@@ -154,10 +156,10 @@ export default async function PartnerWithUsPage({
           </p>
         </div>
         <div className="mx-auto mt-[30px] grid min-h-[1687px] max-w-[1180px] gap-5 py-[10px] nav:mt-5 nav:min-h-[598px] nav:grid-cols-3 nav:gap-0 min-[1366px]:min-h-[652px] min-[1366px]:max-w-[1340px]">
-          {content.leadership.items.map((leader) => (
+          {leaders.map((leader) => (
             <div
               className="min-h-[542px] nav:min-h-[578px] nav:px-[10px] min-[1366px]:min-h-[632px]"
-              key={leader.name}
+              key={leader.id}
             >
               <ProfileCard
                 actions={
@@ -177,7 +179,7 @@ export default async function PartnerWithUsPage({
             </div>
           ))}
         </div>
-      </section>
+      </section> : null}
 
       <div className="mt-5 nav:mt-20">
         <ContactCta

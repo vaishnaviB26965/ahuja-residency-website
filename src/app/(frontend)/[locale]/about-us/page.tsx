@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { queryTeamMembers } from "@/cms/queries/team";
 import { getAboutContent } from "@/content/about";
 import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
@@ -47,6 +48,7 @@ export default async function AboutUsPage({
     );
   }
 
+  const members = await queryTeamMembers(locale);
   return (
     <main id="main-content">
       <PageHero
@@ -61,8 +63,8 @@ export default async function AboutUsPage({
       <AboutOfferings content={content.offerings} />
       <AboutPromise content={content.promise} />
       <AboutValues content={content.values} />
-      <AboutDirectors content={content.directors} />
-      <AboutTeam content={content.team} />
+      <AboutDirectors content={content.directors} members={members.filter((member) => member.section === "board")} />
+      <AboutTeam content={content.team} members={members.filter((member) => member.section === "leadership")} />
       <ContactCta
         contactLabel={content.contact.contactLabel}
         description={content.contact.description}

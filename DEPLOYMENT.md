@@ -347,6 +347,41 @@ unsupported child-process option. Never copy the local administrator identity to
 hosting. Synthetic test writes still need their authorized scope; do not repeat
 accepted test rows just to reproduce passing evidence.
 
+## Team CMS rollout
+
+Team Members and its consumers are prepared locally; no shared import or release
+is implied. The additive `20261030_051449_team_members` migration creates schema
+only. The previous application can continue using its frontend content while
+this schema is introduced.
+
+Before promoting the new application to the public alias, use a trusted new
+Production deployment with alias assignment held. After the reviewed shared
+schema migration, import the reviewed 23-person source from
+`scripts/data/team-members.json` through authenticated Payload Admin/API on that
+deployment. Reuse Media by `importSource.url`; for a source `portraitKey`, upload
+the approved original with `importSource.system = team-profile-portrait` and
+`importSource.recordId` matching that key. Medha's local portrait came from her
+LinkedIn profile; Namrata's original was supplied by the owner. These Media files
+must also be transferred through the reviewed shared import. A profile without
+an approved portrait renders text only. Preserve the
+source's EN/JA biographies and list blocks, section/order,
+LinkedIn and Partner selections. Stage both languages as drafts before publishing
+as a Production administrator. The local fixture import runner intentionally
+rejects hosted/shared writes.
+
+Verify both languages on Team, About's `design=current` comparison and Partner,
+including a publish → draft edit → unpublish → republish cycle and portrait
+refresh. Only then promote the alias. There is no frontend roster fallback;
+deploying the consumers before the content is published would omit the profiles.
+Jai's additional profile still requires approved copy and a portrait. The local
+source places Medha immediately after Sidharth Talwar. Team leadership cards show
+identity, portrait and LinkedIn; their biographies remain in the CMS. Team's
+existing noindex/sitemap policy stays in force.
+
+Application rollback can retain these additive tables. Do not run the generated
+down migration after editors begin using Team Members: it removes their records
+and versions. Use a backup/reviewed recovery plan for any later data rollback.
+
 ## Release
 
 1. Review the intended source and `git status`; keep secrets/local tooling and
@@ -392,6 +427,15 @@ Use `vercel ls` and `vercel inspect <deployment-url> --wait` for deployment stat
 Never turn a read-only verification into a test enquiry or email implicitly.
 
 ## CMS bootstrap
+
+Local Docker has a separate user set. Shared CMS logins do not authenticate
+against it, and historical test administrators are not operator accounts. Before
+handing over a local Admin preview, provision an owner-approved local account and
+verify its sign-in. Keep its credentials local; do not copy shared password hashes
+or point an editable fixture at the shared database to make an existing login work.
+Use `http://localhost:3000/admin/` for the normal local handover; extra test ports
+are temporary. The local account may use the same email, with the owner entering
+their chosen password in Payload's native setup/reset screen.
 
 The shared database owns one user set. Approved owners assign administrators and
 draft-only editors through Production; credentials are not seeded or copied.

@@ -15,6 +15,7 @@ import { Pages } from "@/collections/Pages";
 import { Posts } from "@/collections/Posts";
 import { Properties } from "@/collections/Properties";
 import { Testimonials } from "@/collections/Testimonials";
+import { TeamMembers } from "@/collections/TeamMembers";
 import { Users } from "@/collections/Users";
 import { Venues } from "@/collections/Venues";
 import { WebStories } from "@/collections/WebStories";
@@ -67,6 +68,7 @@ export default buildConfig({
     Amenities,
     Faqs,
     Testimonials,
+    TeamMembers,
     Properties,
     Posts,
     Pages,

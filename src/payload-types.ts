@@ -73,6 +73,7 @@ export interface Config {
     amenities: Amenity;
     faqs: Faq;
     testimonials: Testimonial;
+    'team-members': TeamMember;
     properties: Property;
     posts: Post;
     pages: Page;
@@ -91,6 +92,7 @@ export interface Config {
     amenities: AmenitiesSelect<false> | AmenitiesSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     properties: PropertiesSelect<false> | PropertiesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
@@ -308,6 +310,62 @@ export interface Testimonial {
    * Stable lowercase identifier used to reconcile imports and relationships.
    */
   key: string;
+  importSource?: {
+    system?: string | null;
+    recordId?: string | null;
+    url?: string | null;
+    hash?: string | null;
+    importedAt?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members".
+ */
+export interface TeamMember {
+  id: number;
+  name: string;
+  role: string;
+  /**
+   * Optional approved headshot. Without one, the profile shows text only.
+   */
+  portrait?: (number | null) | Media;
+  /**
+   * Board profiles show an expandable biography. Leadership cards show the portrait, name, job title and LinkedIn; their biography is retained here for editorial use.
+   */
+  biography?: string | null;
+  linkedin?: string | null;
+  section: 'board' | 'leadership';
+  /**
+   * Lower numbers appear first within each section and on Partner With Us.
+   */
+  sortOrder: number;
+  showOnPartner?: boolean | null;
+  /**
+   * Optional full profile, preserving paragraphs and lists for the About comparison view. An empty profile uses the biography above.
+   */
+  fullBiography?:
+    | (
+        | {
+            text: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'paragraph';
+          }
+        | {
+            items: {
+              text: string;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'list';
+          }
+      )[]
+    | null;
   importSource?: {
     system?: string | null;
     recordId?: string | null;
@@ -912,6 +970,10 @@ export interface PayloadLockedDocument {
         value: number | Testimonial;
       } | null)
     | ({
+        relationTo: 'team-members';
+        value: number | TeamMember;
+      } | null)
+    | ({
         relationTo: 'properties';
         value: number | Property;
       } | null)
@@ -1113,6 +1175,55 @@ export interface TestimonialsSelect<T extends boolean = true> {
   rating?: T;
   evidenceNotes?: T;
   key?: T;
+  importSource?:
+    | T
+    | {
+        system?: T;
+        recordId?: T;
+        url?: T;
+        hash?: T;
+        importedAt?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members_select".
+ */
+export interface TeamMembersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  portrait?: T;
+  biography?: T;
+  linkedin?: T;
+  section?: T;
+  sortOrder?: T;
+  showOnPartner?: T;
+  fullBiography?:
+    | T
+    | {
+        paragraph?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+              blockName?: T;
+            };
+        list?:
+          | T
+          | {
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
   importSource?:
     | T
     | {

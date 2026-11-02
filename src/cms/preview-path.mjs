@@ -3,7 +3,7 @@ const propertyPreviewPath =
 const postPreviewPath =
   /^\/(?:ja\/)?blogs\/(?!news\/|page\/|search-listing\/)[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
 const resourceOrVenuePreviewPath =
-  /^\/(?:ja\/)?(?:our-gallery|faqs|testimonials|food-beverages|meetings|banquets)\/$/;
+  /^\/(?:ja\/)?(?:our-gallery|faqs|testimonials|food-beverages|meetings|banquets|our-team)\/$/;
 const webStoryPreviewPath =
   /^\/web-stories\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
 

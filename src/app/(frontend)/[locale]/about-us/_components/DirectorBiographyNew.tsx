@@ -19,6 +19,10 @@ export function DirectorBiographyNew({
   const id = useId();
   const label = expanded ? lessLabel : moreLabel;
 
+  if (!biography) {
+    return children ? <div className="about-new-board-actions">{children}</div> : null;
+  }
+
   return (
     <>
       <p className="about-new-board-biography" data-expanded={expanded} id={id}>

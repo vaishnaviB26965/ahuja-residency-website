@@ -15,6 +15,8 @@ test("allows only the implemented preview route families", () => {
     "/food-beverages/",
     "/ja/meetings/",
     "/banquets/",
+    "/our-team/",
+    "/ja/our-team/",
     "/web-stories/hotel-manesar-gurgaon/",
   ]) {
     assert.equal(isAllowedPreviewPath(path), true, path);

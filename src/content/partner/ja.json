@@ -79,24 +79,7 @@
   "leadership": {
     "title": "リーダーシップチーム",
     "description": "ホスピタリティ、不動産、ゲストサービスで豊富な経験を持つ経営陣が、インドの宿泊市場への深い理解を生かし、運営するすべての施設でお客様とパートナーの期待に応える品質を守っています。",
-    "knowMore": "詳しく見る",
-    "items": [
-      {
-        "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/Rashmi-Ahuja.jpg",
-        "name": "Mrs. Rashmi Ahuja",
-        "role": "会長（Ahuja Residences）"
-      },
-      {
-        "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/45657.jpg",
-        "name": "Mr. Jaideep Ahuja",
-        "role": "代表取締役兼最高経営責任者"
-      },
-      {
-        "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/98551.jpg",
-        "name": "Mrs. Kanika Ahuja",
-        "role": "取締役"
-      }
-    ]
+    "knowMore": "詳しく見る"
   },
   "contact": {
     "overline": "お問い合わせ",

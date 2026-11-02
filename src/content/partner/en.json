@@ -79,24 +79,7 @@
   "leadership": {
     "title": "Meet Our Leadership Team",
     "description": "Our leadership team brings decades of experience in hospitality, real estate, and guest services. Their understanding of the Indian hospitality landscape helps every property under our management uphold the standards guests and partners expect.",
-    "knowMore": "Know More",
-    "items": [
-      {
-        "image": "https://ahujaresidences.com/wp-content/uploads/2025/05/Rashmi-Ahuja.jpg",
-        "name": "Mrs. Rashmi Ahuja",
-        "role": "Chairperson, Ahuja Residences"
-      },
-      {
-        "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/45657.jpg",
-        "name": "Mr. Jaideep Ahuja",
-        "role": "Managing Director & CEO"
-      },
-      {
-        "image": "https://ahujaresidences.com/wp-content/uploads/2025/03/98551.jpg",
-        "name": "Mrs. Kanika Ahuja",
-        "role": "Director"
-      }
-    ]
+    "knowMore": "Know More"
   },
   "contact": {
     "overline": "Contact Us",

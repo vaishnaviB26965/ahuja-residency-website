@@ -1,15 +1,18 @@
 import Image from "next/image";
 import type { AboutContent } from "@/content/about";
+import type { PublicTeamMember } from "@/cms/team-data";
 import { AboutSectionHeading } from "./AboutSectionHeading";
 import { DirectorDialogTrigger } from "./DirectorDialogTrigger";
 import { LinkedInLink, ProfileCard } from "./ProfileCard";
 
-type Director = AboutContent["directors"]["items"][number];
+type Director = PublicTeamMember;
 
 export function AboutDirectors({
   content,
+  members,
 }: {
   content: AboutContent["directors"];
+  members: PublicTeamMember[];
 }) {
   return (
     <section
@@ -20,15 +23,15 @@ export function AboutDirectors({
       <AboutSectionHeading id="about-directors-title" title={content.title} />
 
       <div className="mx-auto mt-[70px] grid max-w-[1160px] gap-x-5 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-        {content.items.map((director) => (
+        {members.map((director) => (
           <ProfileCard
             actions={
               <>
-                <DirectorDialogTrigger
+                {director.fullBiography.length || director.biography ? <DirectorDialogTrigger
                   dialogId={`director-${director.id}`}
                   label={content.knowMore}
                   name={director.name}
-                />
+                /> : null}
                 {director.linkedin ? (
                   <LinkedInLink
                     href={director.linkedin}
@@ -45,7 +48,7 @@ export function AboutDirectors({
         ))}
       </div>
 
-      {content.items.map((director) => (
+      {members.filter((director) => director.fullBiography.length || director.biography).map((director) => (
         <DirectorDialog
           closeLabel={content.closeProfile}
           director={director}
@@ -89,16 +92,17 @@ export function DirectorDialog({
           </svg>
         </button>
       </form>
-      <div className="grid gap-8 p-6 sm:p-8 md:grid-cols-[280px_1fr] md:gap-10">
-        <div className="relative aspect-square overflow-hidden md:mt-1">
+      <div className={`grid gap-8 p-6 sm:p-8 md:gap-10${director.portrait ? " md:grid-cols-[280px_1fr]" : ""}`}>
+        {director.portrait ? <div className="relative aspect-square overflow-hidden md:mt-1">
           <Image
             alt={director.name}
             className="object-cover"
             fill
             sizes="(min-width: 768px) 280px, calc(100vw - 80px)"
-            src={director.image}
+            src={director.portrait.url}
+            style={director.portrait.focalX !== undefined && director.portrait.focalY !== undefined ? { objectPosition: `${director.portrait.focalX}% ${director.portrait.focalY}%` } : undefined}
           />
-        </div>
+        </div> : null}
         <div className="pr-0 md:pr-6">
           <h2
             className="font-display text-brand pr-12 text-[1.8rem] leading-tight font-normal sm:text-[2rem]"
@@ -108,19 +112,13 @@ export function DirectorDialog({
           </h2>
           <p className="text-brand mt-2 text-lg font-semibold">{director.role}</p>
           <div className="mt-6 space-y-4 text-[0.95rem] leading-[1.65] text-[#444]">
-            {director.biographyBeforeList.map((paragraph, index) => (
-              <p key={`before-${index}`}>{paragraph}</p>
-            ))}
-            {director.biographyList.length > 0 ? (
-              <ul className="list-disc space-y-1 pl-5">
-                {director.biographyList.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
+            {director.fullBiography.length ? director.fullBiography.map((block, index) => block.blockType === "paragraph" ? (
+              <p key={block.id ?? index}>{block.text}</p>
+            ) : (
+              <ul className="list-disc space-y-1 pl-5" key={block.id ?? index}>
+                {block.items.map((item, itemIndex) => <li key={item.id ?? itemIndex}>{item.text}</li>)}
               </ul>
-            ) : null}
-            {director.biographyAfterList.map((paragraph, index) => (
-              <p key={`after-${index}`}>{paragraph}</p>
-            ))}
+            )) : <p>{director.biography}</p>}
           </div>
         </div>
       </div>

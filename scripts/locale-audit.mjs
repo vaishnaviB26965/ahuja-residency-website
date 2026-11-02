@@ -408,10 +408,6 @@ const invariantContentFields = new Set([
 
 const invariantContentPathPatterns = new Map([
   [
-    "about",
-    [/^<root>\.(?:directors|team)\.items\[\d+\]\.name$/],
-  ],
-  [
     "contact",
     [
       /^<root>\.directories\.serviceApartments\.items\[\d+\]\.contactName$/,
@@ -420,10 +416,6 @@ const invariantContentPathPatterns = new Map([
   [
     "hospitality-services",
     [/^<root>\.contacts\.[^.]+\.name$/],
-  ],
-  [
-    "partner",
-    [/^<root>\.leadership\.items\[\d+\]\.name$/],
   ],
   [
     "restaurants-banquet",

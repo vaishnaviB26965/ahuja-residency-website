@@ -18,6 +18,7 @@ content; no generic page builder, raw HTML/CSS field or speculative service mode
 | Properties | Identity, localized summary/body, city/address/map, ordered media, amenities, embedded rooms/floor plans/nearby groups, FAQ/review relationships and approved booking identifiers |
 | Posts | Localized Blog/News title, excerpt, body, dates, media, SEO and tags |
 | FAQs / Testimonials | Reusable approved questions/answers and attributed quotes; ratings require evidence |
+| Team Members | Localized public identity/biographies, Media portrait, Board/Leadership grouping, ordering and Partner selection; CMS login accounts remain Users |
 | Venues | Dining/event identity, summary, parent Property and media; capacity facts/storytelling remain in paired frontend content |
 | Pages | Fixed Gallery, FAQ and Testimonials templates selecting reusable records; retained retired Long Stays data remains for persisted compatibility |
 | Site Settings | Shared identity/contact/social/logo/footer/default SEO and localized Coming Soon announcements; route topology stays in code |

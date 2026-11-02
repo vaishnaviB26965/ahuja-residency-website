@@ -503,16 +503,15 @@ campaign form and downstream processing still need a preserve/replace/retire
 decision under the enquiry activation checklist; route compatibility is not proof
 of equivalent lead handling.
 
-## Story and Team design review (2026-09-15)
+## Story and Team
 
-The legacy `/about-us/` and `/ja/about-us/` routes retain their clean-URL content
-and `#overview`/`#our_team` anchors. In the new design, Story remains at About and
-Team has separate `/our-team/?design=new` and `/ja/our-team/?design=new` pages.
-The new Team routes are noindex and excluded from the sitemap during review;
-without an explicit single `design=new`, they temporarily redirect to the matching
-legacy About Team anchor. Previously shared new-design About `#our_team` links
-forward in the browser because fragments are not sent to the server. At final
-consolidation, remove these review-only mappings and approve Team indexing.
+Team has standalone `/our-team/` and `/ja/our-team/` pages backed by the CMS.
+The header’s Team link points to the separate page; About retains its existing
+`#overview` and `#our_team` anchors and CMS-backed profiles for compatibility.
+Explicit `design=current` on Team redirects to the matching legacy About Team
+anchor. The new-design About fragment forwarding remains compatible with shared
+review links. Team remains noindex and excluded from the sitemap until indexing
+approval. Other public pages retain their existing design selection.
 
 ## Long Stays retirement (2026-10-07)
 

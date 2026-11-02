@@ -16,10 +16,17 @@ for (const locale of ["", "/ja"]) {
   assert.match(teamHtml, /id="sister-companies"/);
   assert.doesNotMatch(teamHtml, /class="about-new-story-section"/);
   assert.match(teamHtml, /<h1>/);
-  for (const query of ["", "?design=current", "?design=unknown", "?design=new&design=current"]) {
+  for (const query of ["?design=current"]) {
     const response = await fetch(`${origin}${locale}/our-team/${query}`, { redirect: "manual" });
     assert.equal(response.status, 307, `${locale}/our-team/${query}`);
     assert.equal(response.headers.get("location"), `${locale}/about-us/${query === "?design=current" ? "?design=current" : ""}#our_team`);
+  }
+  for (const query of ["", "?design=unknown", "?design=new&design=current"]) {
+    const standalone = await fetch(`${origin}${locale}/our-team/${query}`, { redirect: "manual" });
+    assert.equal(standalone.status, 200);
+    const html = await standalone.text();
+    assert.match(html, /class="about-new-team"/);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
   }
   const current = await fetch(`${origin}${locale}/about-us/`);
   assert.equal(current.status, 200);

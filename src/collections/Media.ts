@@ -42,6 +42,7 @@ import {
   revalidateDeletedVenueMedia,
   revalidateVenueMedia,
 } from "@/collections/hooks/revalidateVenue";
+import { revalidateDeletedTeamMedia, revalidateTeamMedia } from "@/collections/hooks/revalidateTeam";
 import {
   revalidateDeletedWebStoryMedia,
   revalidateWebStoryMedia,
@@ -246,6 +247,7 @@ export const Media: CollectionConfig = {
       revalidatePostMedia,
       revalidateResourceMedia,
       revalidateVenueMedia,
+      revalidateTeamMedia,
       revalidateWebStoryMedia,
     ],
     afterDelete: [
@@ -253,6 +255,7 @@ export const Media: CollectionConfig = {
       revalidateDeletedPostMedia,
       revalidateDeletedResourceMedia,
       revalidateDeletedVenueMedia,
+      revalidateDeletedTeamMedia,
       revalidateDeletedWebStoryMedia,
     ],
     beforeChange: [prepareMediaFile],
