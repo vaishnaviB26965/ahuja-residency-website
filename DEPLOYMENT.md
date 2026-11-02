@@ -349,10 +349,13 @@ accepted test rows just to reproduce passing evidence.
 
 ## Team CMS rollout
 
-Team Members and its consumers are prepared locally; no shared import or release
-is implied. The additive `20261030_051449_team_members` migration creates schema
-only. The previous application can continue using its frontend content while
-this schema is introduced.
+The additive `20261030_051449_team_members` migration was applied to the shared
+CMS on November 1 after a private backup and an isolated restore/up/down/up
+rehearsal. Existing Property, Media and User counts were preserved. Team content
+has not yet been imported or published; the live alias still serves the previous
+application. The Team application commit is on `codex/team-cms-release`; its
+Production build is staged without aliases. Finish the authenticated content
+import and checks below before promoting or pushing this change to `main`.
 
 Before promoting the new application to the public alias, use a trusted new
 Production deployment with alias assignment held. After the reviewed shared
