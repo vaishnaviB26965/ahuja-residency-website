@@ -12,10 +12,11 @@ The legacy `ahujaresidences.com` domain has not been cut over.
 - English uses unprefixed URLs; Japanese uses the same paths beneath `/ja/`.
   `/en/` URLs normalize to English. English-only Web Stories redirect Japanese
   requests to their English canonical.
-- Published Payload records drive the new-design Homepage, Team, Properties,
-  Blog/News, Venues, Gallery, FAQ, Testimonials and Web Stories. Shared identity/contact data belongs in Site
-  Settings; other unique page copy uses paired `src/content/<family>/en.json`
-  and `ja.json`. Missing published records do not restore frontend snapshots, and
+- Published Payload records drive both homepage designs, informational pages,
+  policy, listing introductions, Team, Properties, Blog/News, Venues, Gallery,
+  FAQ, Testimonials and Web Stories. Shared identity/contact data belongs in Site
+  Settings. Fixed page editors own unique copy and photographs; templates stay in
+  code. Missing published records do not restore frontend snapshots, and
   missing Japanese CMS values do not silently fall back to English.
 - Protected Preview and Production share CMS records, users, versions and public
   Blob media. Local development uses Docker PostgreSQL. Draft review is
@@ -72,8 +73,11 @@ baseline remain launch work.
 The [production dashboard](https://ahuja-residences-website.vercel.app/admin/)
 contains a guide to each content section and the Save Draft → Preview → Publish
 flow. **Pages → Homepage (new design)** owns the content shown at `/?design=new`.
-Other unique informational-page copy and the current-design Home comparison remain
-in code. Publication and recovery rules are in [DEPLOYMENT.md](DEPLOYMENT.md).
+**Page text and images** contains the named editors for the remaining pages,
+including the current-design Home comparison, shared contact photographs, Team
+introductions, city pages and venue capacities. Records and their photographs
+remain in their existing collections. Publication and recovery rules are in
+[DEPLOYMENT.md](DEPLOYMENT.md#page-text-and-image-editors).
 
 ## Team profiles
 
@@ -83,8 +87,9 @@ Leadership section, display order and a **Show on Partner With Us** selection.
 Editors save drafts; administrators publish or unpublish. English and Japanese
 copy are edited separately; incomplete translated identities are omitted rather
 than replaced with English. Extended biographies preserve the About comparison's
-full paragraphs and lists. Public Team headings and sister-company composition
-remain in paired frontend content.
+full paragraphs and lists. Public Team headings and sister-company copy are in
+**Page text and images → About us and Team introductions** and **Homepage (current
+design)**; the fixed component composition remains in code.
 Profiles without an approved portrait render their real text without a substitute
 image. Portraits can be added later through the same Media field.
 The Team page's leadership cards show portrait, name, title and LinkedIn only;

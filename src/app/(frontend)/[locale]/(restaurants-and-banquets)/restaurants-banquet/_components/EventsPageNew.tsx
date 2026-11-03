@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { CapacityTable } from "../../_components/CapacityTable";
 import "./events-new.css";
 
-export function EventsPageNew({
+export async function EventsPageNew({
   capacityContent,
   content,
   locale,
@@ -17,7 +17,7 @@ export function EventsPageNew({
   content: RestaurantsBanquetContent;
   locale: Locale;
 }) {
-  const email = getContactContent(locale).hero.email;
+  const email = (await getContactContent(locale)).hero.email;
 
   return (
     <main className="events-design-new" id="main-content">

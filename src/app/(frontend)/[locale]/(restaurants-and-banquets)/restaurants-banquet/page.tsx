@@ -150,7 +150,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getRestaurantsBanquetContent(locale).metadata,
+    metadata: (await getRestaurantsBanquetContent(locale)).metadata,
     path: "/restaurants-banquet/",
   });
 }
@@ -160,11 +160,11 @@ export default async function RestaurantsBanquetsPage({
   searchParams,
 }: RestaurantsBanquetPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getRestaurantsBanquetContent(locale);
+  const content = (await getRestaurantsBanquetContent(locale));
   const review = resolveDesignReview(query.design);
 
   if (review.design === "new") {
-    const capacityContent = getVenueCapacityContent(locale);
+    const capacityContent = (await getVenueCapacityContent(locale));
     const venueIndex = indexVenues(
       await queryVenues(
         locale,

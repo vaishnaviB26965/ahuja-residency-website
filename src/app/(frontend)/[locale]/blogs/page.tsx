@@ -16,7 +16,7 @@ export async function generateMetadata({
   const { locale } = await params;
   return getLocalizedPageMetadata({
     locale,
-    metadata: getBlogPageContent(locale).metadata,
+    metadata: (await getBlogPageContent(locale)).metadata,
     path: "/blogs/",
   });
 }
@@ -26,7 +26,7 @@ export default async function BlogsPage({
   searchParams,
 }: BlogsPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getBlogPageContent(locale);
+  const content = (await getBlogPageContent(locale));
   const review = resolveDesignReview(query.design);
 
   return (

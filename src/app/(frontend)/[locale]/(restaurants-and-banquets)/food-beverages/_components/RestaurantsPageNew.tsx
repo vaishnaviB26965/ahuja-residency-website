@@ -145,7 +145,7 @@ export function RestaurantsPageNew({
             fill
             priority
             sizes="100vw"
-            src="/images/redesign-editorial/dining-hero.webp"
+            src={content.redesign.heroImage}
           />
         ) : null}
         <div aria-hidden="true" className="restaurants-new-hero-overlay" />
@@ -166,7 +166,7 @@ export function RestaurantsPageNew({
                   alt={content.redesign.cafeAlt}
                   fill
                   sizes="(min-width: 861px) 46vw, calc(100vw - 40px)"
-                  src="/images/redesign-editorial/cafe-breeze.webp"
+                  src={content.redesign.cafeImage}
                 />
               </div>
               <h2 id="restaurants-new-cafe-title">
@@ -208,7 +208,7 @@ export function RestaurantsPageNew({
                   alt={content.redesign.barAlt}
                   fill
                   sizes="(min-width: 861px) 46vw, calc(100vw - 40px)"
-                  src="/images/redesign-editorial/asagao-bar.webp"
+                  src={content.redesign.asagaoImage}
                 />
               </div>
               <h2 id="restaurants-new-asagao-title">

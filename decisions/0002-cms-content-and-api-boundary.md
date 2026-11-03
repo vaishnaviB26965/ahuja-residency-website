@@ -9,7 +9,8 @@ Model guest-facing business content rather than WordPress post types, plugin
 fields or Elementor markup. Add a collection for a repeatable public family or
 real reuse/editorial workflow. Unique page layout stays in components. The new
 homepage has a fixed, versioned CMS editor following the November 2 editorial
-handover; other unique page copy remains paired frontend content. There is no
+handover. The November 3 handover extends fixed versioned editors to the remaining
+page copy and photographs. There is no
 generic page builder, raw HTML/CSS field or speculative service model.
 
 | Owner | Boundary |
@@ -21,12 +22,30 @@ generic page builder, raw HTML/CSS field or speculative service model.
 | Posts | Localized Blog/News title, excerpt, body, dates, media, SEO and tags |
 | FAQs / Testimonials | Reusable approved questions/answers and attributed quotes; ratings require evidence |
 | Team Members | Localized public identity/biographies, Media portrait, Board/Leadership grouping, ordering and Partner selection; CMS login accounts remain Users |
-| Venues | Dining/event identity, summary, parent Property and media; capacity facts/storytelling remain in paired frontend content |
+| Venues | Dining/event identity, summary, parent Property and media; page storytelling and capacity facts have fixed page editors |
 | Pages | Fixed Gallery, FAQ and Testimonials templates selecting reusable records; retained retired Long Stays data remains for persisted compatibility |
 | Site Settings | Shared identity/contact/social/logo/footer/default SEO and localized Coming Soon announcements; route topology stays in code |
 | Homepage | New-design banner slides, introduction/press, stay cards, managed housing, property-section labels, benefits, approved review excerpts, dining/event cards and FAQ contact labels; Property cards and FAQ answers retain their existing CMS owners |
 | Web Stories | English-only ordered slides/artwork/actions on a constrained AMP template; Japanese routes redirect to English |
-| Paired frontend content | Current-design Home comparison and unique informational/policy copy; reusable entities read from their canonical CMS sources |
+| Page text and images | Fixed editors for the current Home, About/Team introductions, Contact/shared contact photos, company services, dining/events/city pages, capacity facts, listing/help/gallery labels, policy and confirmation copy; reusable entities retain their canonical CMS owners |
+
+Page editor field definitions are in `src/cms/page-editor-definitions.json`;
+`dbName` is a persisted identifier and must remain stable. Ordinary fields are
+native Payload groups, text, numbers, ordered arrays and Media selections, not a
+JSON textarea or arbitrary blocks. Leaf text is localized; rows and image
+relationships are shared. Fixed template/venue references remain hidden and
+constrained. Arrays retain the supported layout's item limits. Nullable capacity
+cells remain unknown rather than becoming zero. Media is mapped through the same
+public URL contract as the existing collections. These globals remain private
+through REST; trusted guest reads require published status and never restore
+frontend snapshots. Component contracts in `page-editor-types.ts` carry types,
+not fallback editorial records.
+
+New shared rows must have complete public translations before publication.
+Page editors and Homepage validate this inside the write transaction, preserving
+the previous publication on rejection. Independent edits to existing translated
+text remain supported. Site Settings' optional per-language overrides retain
+their explicit blank-to-default contract.
 
 Rooms and floor plans remain embedded while they belong to one Property. A
 separate collection requires real independent use. Map fields allow only approved

@@ -20,7 +20,7 @@ export async function generateMetadata({
   return getLocalizedPageMetadata({
     locale,
     metadata: {
-      ...getStatusPagesContent(locale).bookingConfirmation.metadata,
+      ...(await getStatusPagesContent(locale)).bookingConfirmation.metadata,
       robots: { follow: false, index: false },
     },
     path: "/booking-confirmation/",
@@ -32,7 +32,7 @@ export default async function BookingConfirmationPage({
   searchParams,
 }: BookingConfirmationPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getStatusPagesContent(locale).bookingConfirmation;
+  const content = (await getStatusPagesContent(locale)).bookingConfirmation;
   const review = resolveDesignReview(query.design);
   const usesNewDesign = review.design === "new";
 

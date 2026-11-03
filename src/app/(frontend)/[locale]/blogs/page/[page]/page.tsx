@@ -44,7 +44,7 @@ export default async function PaginatedBlogsPage({
   ]);
   const page = Number(pageParam);
   if (!Number.isInteger(page) || page < 2 || page > BLOG_PAGE_COUNT) notFound();
-  const content = getBlogPageContent(locale);
+  const content = (await getBlogPageContent(locale));
   const review = resolveDesignReview(query.design);
 
   return (

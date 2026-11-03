@@ -29,7 +29,7 @@ export async function generateMetadata({
   params,
 }: AsagaoPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const { metadata } = getAsagaoContent(locale);
+  const { metadata } = (await getAsagaoContent(locale));
 
   return getLocalizedPageMetadata({ locale, metadata, path: "/asagao/" });
 }
@@ -39,7 +39,7 @@ export default async function AsagaoPage({
   searchParams,
 }: AsagaoPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getAsagaoContent(locale);
+  const content = (await getAsagaoContent(locale));
   const review = resolveDesignReview(query.design);
   const design = review.enabled ? review.design : undefined;
   const venue =

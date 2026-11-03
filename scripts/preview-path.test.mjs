@@ -20,6 +20,13 @@ test("allows only the implemented preview route families", () => {
     "/?design=new",
     "/ja/?design=new",
     "/web-stories/hotel-manesar-gurgaon/",
+    "/web-stories/",
+    "/",
+    "/ja/",
+    "/blogs/news/",
+    "/blogs/search-listing/",
+    "/about-us/?design=new",
+    "/ja/partner-with-us/",
   ]) {
     assert.equal(isAllowedPreviewPath(path), true, path);
   }
@@ -34,11 +41,7 @@ test("rejects external, malformed, and unimplemented preview paths", () => {
     "/api/users/",
     "/hotels/UPPERCASE/",
     "/hotels/missing-trailing-slash",
-    "/",
-    "/ja/",
-    "/blogs/news/",
     "/blogs/page/2/",
-    "/blogs/search-listing/",
     "/ja/web-stories/hotel-manesar-gurgaon/",
     "/ja/../admin/",
     "/?design=new&redirect=https://example.com",

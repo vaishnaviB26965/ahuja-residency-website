@@ -1,9 +1,12 @@
 import Image from "next/image";
+import { getLocale } from "next-intl/server";
+import { getContactContent } from "@/content/contact";
+import type { Locale } from "@/i18n/locales";
 import type { CSSProperties } from "react";
 import { addDesignReviewToHref, type SiteDesign } from "@/design-review";
 import { Link } from "@/i18n/navigation";
 
-export function DiningContact({
+export async function DiningContact({
   contactLabel,
   copy,
   design,
@@ -28,6 +31,7 @@ export function DiningContact({
   tabletHeight?: number;
   title: string;
 }) {
+  const shared = await getContactContent(await getLocale() as Locale);
   const dimensions = {
     "--contact-mobile-height": `${mobileHeight}px`,
     "--contact-tablet-height": `${tabletHeight ?? mobileHeight}px`,
@@ -45,7 +49,7 @@ export function DiningContact({
         className="-z-10 object-cover opacity-50"
         fill
         sizes="100vw"
-        src="https://ahujaresidences.com/wp-content/uploads/2025/03/74871-1.png"
+        src={shared.sharedImages.background}
       />
       <div className="content-scroll-reveal mx-auto grid h-[calc(100%-20px)] max-w-[1340px] overflow-hidden bg-surface nav:h-[500px] nav:grid-cols-[35%_65%]">
         <div className="relative min-h-[100px] nav:min-h-[500px]">
@@ -54,7 +58,7 @@ export function DiningContact({
             className="object-cover"
             fill
             sizes="(min-width: 1024px) 35vw, 90vw"
-            src="https://ahujaresidences.com/wp-content/uploads/2025/03/75513.jpg.jpeg"
+            src={shared.sharedImages.courtyard}
           />
         </div>
         <div className="flex flex-col justify-center px-5 py-10 sm:px-10 lg:p-[50px]">

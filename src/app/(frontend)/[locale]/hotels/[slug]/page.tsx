@@ -33,7 +33,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getPropertyListingsContent(locale).hotels.cityMetadata[city],
+    metadata: (await getPropertyListingsContent(locale)).hotels.cityMetadata[city],
     path: `/hotels/${slug}/`,
   });
 }

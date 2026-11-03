@@ -75,9 +75,9 @@ export default async function Home({ params, searchParams }: HomeProps) {
     notFound();
   }
 
-  const content = getHomeContent(locale);
-  const settings = await querySiteSettings(locale);
-  const listingsContent = getPropertyListingsContent(locale);
+  const [content, settings, listingsContent, searchContent] = await Promise.all([
+    getHomeContent(locale), querySiteSettings(locale), getPropertyListingsContent(locale), getPropertySearchContent(locale),
+  ]);
   const review = resolveDesignReview(query.design);
   const usesNewDesign = review.design === newDesign;
   const [homepage, faqPage] = usesNewDesign
@@ -116,7 +116,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
             <HomeSearch
               content={{
                 ...content.introduction.search,
-                ...getPropertySearchContent(locale).redesign.search,
+                ...searchContent.redesign.search,
               }}
               design={newDesign}
               locale={locale}

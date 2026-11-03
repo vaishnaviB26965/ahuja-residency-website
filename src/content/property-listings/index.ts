@@ -1,14 +1,13 @@
 import type { Locale } from "@/i18n/locales";
-import {
-  getLocalizedContent,
-  type LocalizedContent,
-  type LocalizedShape,
-} from "@/i18n/localized-content";
+import type { PageEditorContent } from "@/cms/page-editor-types";
+import { queryPageEditor } from "@/cms/queries/page-editor";
 
-import englishContent from "./en.json";
-import japaneseContentJson from "./ja.json";
+export type PropertyListingsContent = PageEditorContent["property-listings"];
 
-export type PropertyListingsContent = LocalizedShape<typeof englishContent>;
+export function getPropertyListingsContent(locale: Locale) {
+  return queryPageEditor("property-listings", locale);
+}
+
 export type PropertyCityLabels = PropertyListingsContent["cities"];
 export type PropertyListing<City extends string = string> = {
   accessibleName?: string;
@@ -22,16 +21,6 @@ export type PropertyListing<City extends string = string> = {
   redesignListingImage?: string;
   title: string;
 };
-
-const japaneseContent: PropertyListingsContent = japaneseContentJson;
-const contentByLocale: LocalizedContent<PropertyListingsContent> = {
-  en: englishContent,
-  ja: japaneseContent,
-};
-
-export function getPropertyListingsContent(locale: Locale) {
-  return getLocalizedContent(contentByLocale, locale);
-}
 
 export function getPropertyCityLabel(
   cities: PropertyCityLabels,

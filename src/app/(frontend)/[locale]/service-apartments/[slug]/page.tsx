@@ -36,7 +36,7 @@ export async function generateMetadata({
   return getLocalizedPageMetadata({
     locale,
     metadata:
-      getPropertyListingsContent(locale).serviceApartments.cityMetadata[city],
+      (await getPropertyListingsContent(locale)).serviceApartments.cityMetadata[city],
     path: `/service-apartments/${slug}/`,
   });
 }

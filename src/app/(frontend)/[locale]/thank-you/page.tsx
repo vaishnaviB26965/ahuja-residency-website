@@ -22,7 +22,7 @@ export async function generateMetadata({
   return getLocalizedPageMetadata({
     locale,
     metadata: {
-      ...getStatusPagesContent(locale).thankYou.metadata,
+      ...(await getStatusPagesContent(locale)).thankYou.metadata,
       robots: { follow: false, index: false },
     },
     path: "/thank-you/",
@@ -34,12 +34,12 @@ export default async function ThankYouPage({
   searchParams,
 }: ThankYouPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getStatusPagesContent(locale).thankYou;
+  const content = (await getStatusPagesContent(locale)).thankYou;
   const review = resolveDesignReview(query.design);
   const usesNewDesign = review.design === "new";
 
   if (usesNewDesign) {
-    return <ThankYouPageNew content={content.redesign} contact={getContactContent(locale).hero} />;
+    return <ThankYouPageNew content={content.redesign} contact={(await getContactContent(locale)).hero} />;
   }
 
   return (

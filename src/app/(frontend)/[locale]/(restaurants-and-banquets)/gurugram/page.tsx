@@ -28,8 +28,8 @@ export async function generateMetadata({
   const [{ locale }, query] = await Promise.all([params, searchParams]);
   const metadata =
     resolveDesignReview(query.design).design === "new"
-      ? getGurugramDestinationContent(locale).metadata
-      : getEventLocationsContent(locale).locations.gurugram.metadata;
+      ? (await getGurugramDestinationContent(locale)).metadata
+      : (await getEventLocationsContent(locale)).locations.gurugram.metadata;
 
   return getLocalizedPageMetadata({
     locale,
@@ -43,7 +43,7 @@ export default async function GurugramPage({
   searchParams,
 }: GurugramPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getEventLocationsContent(locale);
+  const content = (await getEventLocationsContent(locale));
   const location = content.locations.gurugram;
 
   if (resolveDesignReview(query.design).design === "new") {
@@ -55,14 +55,14 @@ export default async function GurugramPage({
 
     return (
       <GurugramDestinationPageNew
-        content={getGurugramDestinationContent(locale)}
+        content={(await getGurugramDestinationContent(locale))}
         eventGroups={eventGroups}
         heroImage={mayfieldPage?.property.heroImages[0]?.url}
         events={content}
         listings={listings}
-        listingsContent={getPropertyListingsContent(locale)}
+        listingsContent={(await getPropertyListingsContent(locale))}
         locale={locale}
-        searchContent={getPropertySearchContent(locale)}
+        searchContent={(await getPropertySearchContent(locale))}
       />
     );
   }

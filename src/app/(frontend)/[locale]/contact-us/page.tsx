@@ -33,7 +33,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getContactContent(locale).metadata,
+    metadata: (await getContactContent(locale)).metadata,
     path: "/contact-us/",
   });
 }
@@ -43,7 +43,7 @@ export default async function ContactUsPage({
   searchParams,
 }: ContactUsPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getContactContent(locale);
+  const content = (await getContactContent(locale));
   const design = resolveDesignReview(query.design).design;
   const usesNewDesign = design === "new";
 

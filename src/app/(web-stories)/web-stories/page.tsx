@@ -9,15 +9,13 @@ import { SiteHeader } from "@/app/(frontend)/[locale]/_components/SiteHeader";
 import { querySiteSettings } from "@/cms/queries/site-settings";
 import { mapCmsSiteShell } from "@/cms/site-settings-data";
 import { WebStoryArchive } from "./_components/WebStoryArchive";
+import { queryPageEditor } from "@/cms/queries/page-editor";
 
-const webStoriesDescription =
-  "Explore visual travel, stay, dining and event stories from Ahuja Residences.";
-
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await queryPageEditor("web-story-archive", "en");
   return getEnglishOnlyPageMetadata({
     metadata: {
-      description: webStoriesDescription,
-      title: "Web Stories - Ahuja Residences",
+      ...content.metadata,
     },
     path: "/web-stories/",
   });
@@ -34,6 +32,7 @@ export default async function WebStoriesPage({
     querySiteSettings("en"),
   ]);
   const review = resolveDesignReview(query.design);
+  const content = await queryPageEditor("web-story-archive", "en");
   const usesNewDesign = review.design === "new";
 
   return (
@@ -49,9 +48,9 @@ export default async function WebStoriesPage({
       >
         {usesNewDesign ? (
           <PageIntroNew
-            description={webStoriesDescription}
-            eyebrow="Ahuja Residences"
-            title="Web Stories"
+            description={content.description}
+            eyebrow={content.eyebrow}
+            title={content.title}
           />
         ) : null}
         <div
@@ -64,10 +63,10 @@ export default async function WebStoriesPage({
           {!usesNewDesign ? (
             <>
               <p className="text-sm font-semibold tracking-[0.2em] text-muted uppercase">
-                Ahuja Residences
+                {content.eyebrow}
               </p>
               <h1 className="mt-3 font-display text-5xl leading-tight text-brand sm:text-6xl">
-                Web Stories
+                {content.title}
               </h1>
             </>
           ) : null}

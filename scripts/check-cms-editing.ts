@@ -5,7 +5,7 @@ import { getPayload } from "payload";
 import config from "../src/payload.config";
 
 const database = new URL(process.env.DATABASE_URL ?? "");
-const origin = new URL(process.argv[2] ?? "http://localhost:3000");
+const origin = new URL(process.env.CMS_CHECK_ORIGIN ?? process.argv[2] ?? "http://localhost:3000");
 if (process.env.VERCEL || process.env.BLOB_READ_WRITE_TOKEN || process.env.CMS_ALLOW_LOCAL_RELEASES !== "1" || !["localhost", "127.0.0.1", "[::1]"].includes(database.hostname) || database.port !== "5433" || database.pathname !== "/ahuja_residences" || !["localhost", "127.0.0.1"].includes(origin.hostname) || origin.protocol !== "http:") {
   throw new Error("Use only the opted-in isolated loopback CMS fixture.");
 }

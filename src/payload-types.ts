@@ -110,10 +110,58 @@ export interface Config {
   globals: {
     homepage: Homepage;
     'site-settings': SiteSetting;
+    'copy-about': CopyAbout;
+    'copy-property-search': CopyPropertySearch;
+    'copy-asagao': CopyAsagao;
+    'copy-banquets': CopyBanquet;
+    'copy-blog-page': CopyBlogPage;
+    'copy-cafe-breeze': CopyCafeBreeze;
+    'copy-contact': CopyContact;
+    'copy-food-beverages': CopyFoodBeverage;
+    'copy-event-locations': CopyEventLocation;
+    'copy-gallery': CopyGallery;
+    'copy-destination-gurugram': CopyDestinationGurugram;
+    'copy-help': CopyHelp;
+    'copy-home': CopyHome;
+    'copy-hospitality-services': CopyHospitalityService;
+    'copy-property-listings': CopyPropertyListing;
+    'copy-managed-housing': CopyManagedHousing;
+    'copy-meetings': CopyMeeting;
+    'copy-news-page': CopyNewsPage;
+    'copy-partner': CopyPartner;
+    'copy-restaurants-banquet': CopyRestaurantsBanquet;
+    'copy-status-pages': CopyStatusPage;
+    'copy-venue-capacity': CopyVenueCapacity;
+    'copy-web-story-archive': CopyWebStoryArchive;
+    'copy-whistleblower-policy': CopyWhistleblowerPolicy;
   };
   globalsSelect: {
     homepage: HomepageSelect<false> | HomepageSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'copy-about': CopyAboutSelect<false> | CopyAboutSelect<true>;
+    'copy-property-search': CopyPropertySearchSelect<false> | CopyPropertySearchSelect<true>;
+    'copy-asagao': CopyAsagaoSelect<false> | CopyAsagaoSelect<true>;
+    'copy-banquets': CopyBanquetsSelect<false> | CopyBanquetsSelect<true>;
+    'copy-blog-page': CopyBlogPageSelect<false> | CopyBlogPageSelect<true>;
+    'copy-cafe-breeze': CopyCafeBreezeSelect<false> | CopyCafeBreezeSelect<true>;
+    'copy-contact': CopyContactSelect<false> | CopyContactSelect<true>;
+    'copy-food-beverages': CopyFoodBeveragesSelect<false> | CopyFoodBeveragesSelect<true>;
+    'copy-event-locations': CopyEventLocationsSelect<false> | CopyEventLocationsSelect<true>;
+    'copy-gallery': CopyGallerySelect<false> | CopyGallerySelect<true>;
+    'copy-destination-gurugram': CopyDestinationGurugramSelect<false> | CopyDestinationGurugramSelect<true>;
+    'copy-help': CopyHelpSelect<false> | CopyHelpSelect<true>;
+    'copy-home': CopyHomeSelect<false> | CopyHomeSelect<true>;
+    'copy-hospitality-services': CopyHospitalityServicesSelect<false> | CopyHospitalityServicesSelect<true>;
+    'copy-property-listings': CopyPropertyListingsSelect<false> | CopyPropertyListingsSelect<true>;
+    'copy-managed-housing': CopyManagedHousingSelect<false> | CopyManagedHousingSelect<true>;
+    'copy-meetings': CopyMeetingsSelect<false> | CopyMeetingsSelect<true>;
+    'copy-news-page': CopyNewsPageSelect<false> | CopyNewsPageSelect<true>;
+    'copy-partner': CopyPartnerSelect<false> | CopyPartnerSelect<true>;
+    'copy-restaurants-banquet': CopyRestaurantsBanquetSelect<false> | CopyRestaurantsBanquetSelect<true>;
+    'copy-status-pages': CopyStatusPagesSelect<false> | CopyStatusPagesSelect<true>;
+    'copy-venue-capacity': CopyVenueCapacitySelect<false> | CopyVenueCapacitySelect<true>;
+    'copy-web-story-archive': CopyWebStoryArchiveSelect<false> | CopyWebStoryArchiveSelect<true>;
+    'copy-whistleblower-policy': CopyWhistleblowerPolicySelect<false> | CopyWhistleblowerPolicySelect<true>;
   };
   locale: 'en' | 'ja';
   widgets: {
@@ -1940,6 +1988,1977 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-about".
+ */
+export interface CopyAbout {
+  id: number;
+  hero: {
+    title: string;
+    image: number | Media;
+  };
+  introduction: {
+    overline: string;
+    title: string;
+    imageAlt: string;
+    label: string;
+    brandName: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    paragraphs: {
+      value: string;
+      id?: string | null;
+    }[];
+    statisticsAriaLabel: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    statistics: {
+      label: string;
+      value: number;
+      id?: string | null;
+    }[];
+    valueSuffix: string;
+    image: number | Media;
+  };
+  offerings: {
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      description: string;
+      icon: 'hotel' | 'apartments' | 'housing' | 'hospitality';
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      points: {
+        value: string;
+        id?: string | null;
+      }[];
+      title: string;
+      id?: string | null;
+    }[];
+  };
+  promise: {
+    title: string;
+    hotels: {
+      title: string;
+      imageAlt: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      paragraphs: {
+        value: string;
+        id?: string | null;
+      }[];
+      image: number | Media;
+    };
+    apartments: {
+      title: string;
+      lead: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      paragraphs: {
+        value: string;
+        id?: string | null;
+      }[];
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      points: {
+        value: string;
+        id?: string | null;
+      }[];
+      closing: string;
+      bookNow: string;
+      imageAlt: string;
+      image: number | Media;
+    };
+  };
+  values: {
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      description: string;
+      icon: number | Media;
+      title: string;
+      id?: string | null;
+    }[];
+  };
+  directors: {
+    title: string;
+    knowMore: string;
+    closeProfile: string;
+    linkedinLabel: string;
+  };
+  team: {
+    title: string;
+    linkedinLabel: string;
+  };
+  redesign: {
+    storyTitle: string;
+    beginningLabel: string;
+    todayLabel: string;
+    exploreAllStays: string;
+    historyImageAlt: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    beginning: {
+      value: string;
+      id?: string | null;
+    }[];
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    today: {
+      value: string;
+      id?: string | null;
+    }[];
+    sisterTitle: string;
+    sisterDescription: string;
+    teamIntroduction: string;
+    teamTitle: string;
+    boardTitle: string;
+    leadershipTitle: string;
+    leadershipDescription: string;
+    learnAbout: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    sisterDescriptions: {
+      value: string;
+      id?: string | null;
+    }[];
+    lessLabel: string;
+    linkedinLabel: string;
+    historyImage: number | Media;
+  };
+  contact: {
+    overline: string;
+    title: string;
+    description: string;
+    imageAlt: string;
+    contactLabel: string;
+    expertLabel: string;
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-property-search".
+ */
+export interface CopyPropertySearch {
+  id: number;
+  title: string;
+  redesign: {
+    search: {
+      ariaLabel: string;
+      locationLabel: string;
+      allLocations: string;
+      stayLengthLabel: string;
+      allStayLengths: string;
+      submit: string;
+    };
+    filterAriaLabel: string;
+    allStays: string;
+    hotels: string;
+    serviceApartments: string;
+    resultCountSuffix: string;
+    hotelLabel: string;
+    serviceApartmentLabel: string;
+    viewProperty: string;
+    emptyTitle: string;
+    clearFilters: string;
+  };
+  noResults: {
+    title: string;
+    description: string;
+    viewAll: string;
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-asagao".
+ */
+export interface CopyAsagao {
+  id: number;
+  hero: {
+    venueKey: 'klj-asagao';
+    imageKey: 'hero';
+    title?: string | null;
+  };
+  introduction: {
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  features: {
+    experience: {
+      imageKey: 'hero';
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      description: {
+        value: string;
+        id?: string | null;
+      }[];
+      eyebrow: string;
+      link: {
+        href: string;
+        label: string;
+      };
+      title: string;
+    };
+    menu: {
+      imageKey: 'menu';
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      description: {
+        value: string;
+        id?: string | null;
+      }[];
+      title: string;
+    };
+    atmosphere: {
+      imageKey: 'atmosphere';
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      description: {
+        value: string;
+        id?: string | null;
+      }[];
+      title: string;
+    };
+  };
+  facts: {
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      title: string;
+      description: string;
+      id?: string | null;
+    }[];
+  };
+  location: {
+    imageKey: 'atmosphere';
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    details: {
+      label: string;
+      value: string;
+      id?: string | null;
+    }[];
+    map: {
+      href: string;
+      label: string;
+      title: string;
+    };
+  };
+  contact: {
+    overline: string;
+    title: string;
+    copy: string;
+    imageAlt: string;
+    contactLabel: string;
+    expertLabel: string;
+    phone: string;
+    href: string;
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-banquets".
+ */
+export interface CopyBanquet {
+  id: number;
+  hero: {
+    image: number | Media;
+    title: string;
+  };
+  introduction: {
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    description: {
+      value: string;
+      id?: string | null;
+    }[];
+    sectionTitle: string;
+  };
+  /**
+   * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+   */
+  venues: {
+    venueKey: 'air-oasis-banquet' | 'klj-oasis-banquet' | 'klj-lawns' | 'mayfield-oasis-banquet';
+    imageKey: 'banquet-card';
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    details: {
+      label: string;
+      value: string;
+      id?: string | null;
+    }[];
+    eyebrow: string;
+    link: {
+      href: string;
+      label: string;
+    };
+    id?: string | null;
+  }[];
+  contact: {
+    overline: string;
+    title: string;
+    copy: string;
+    contactLabel: string;
+    expertLabel: string;
+    imageAlt: string;
+    phone: string;
+    href: string;
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-blog-page".
+ */
+export interface CopyBlogPage {
+  id: number;
+  title: string;
+  redesign: {
+    title: string;
+    description: string;
+    categoryLabel: string;
+    morePostsLabel: string;
+    previousPostsLabel: string;
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-cafe-breeze".
+ */
+export interface CopyCafeBreeze {
+  id: number;
+  hero: {
+    image: number | Media;
+    title: string;
+  };
+  introduction: {
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  /**
+   * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+   */
+  features: {
+    alt?: string | null;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    description: {
+      value: string;
+      id?: string | null;
+    }[];
+    image?: (number | null) | Media;
+    link: {
+      href: string;
+      label: string;
+    };
+    title?: string | null;
+    venueKey?: ('air-cafe-breeze' | 'mayfield-cafe-breeze' | 'klj-cafe-breeze') | null;
+    imageKey?: 'detail-card' | null;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    details?:
+      | {
+          label: string;
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+    eyebrow?: string | null;
+    id?: string | null;
+  }[];
+  locationsIntroduction: {
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  menu: {
+    alt: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    description: {
+      value: string;
+      id?: string | null;
+    }[];
+    image: number | Media;
+    title: string;
+  };
+  reservation: {
+    overline: string;
+    title: string;
+    copy: string;
+    href: string;
+    label: string;
+  };
+  locationPanel: {
+    ariaLabel: string;
+    linkLabel: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    locations: {
+      venueKey:
+        | 'air-cafe-breeze'
+        | 'hays-cafe-breeze'
+        | 'klj-cafe-breeze'
+        | 'sohna-cafe-breeze'
+        | 'mayfield-cafe-breeze'
+        | 'fontana-cafe-breeze'
+        | 'jewels-atrium-restaurant';
+      address: string;
+      href: string;
+      id?: string | null;
+    }[];
+    propertyLinkLabel: string;
+  };
+  contact: {
+    overline: string;
+    title: string;
+    copy: string;
+    contactLabel: string;
+    expertLabel: string;
+    imageAlt: string;
+    phone: string;
+    href: string;
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-contact".
+ */
+export interface CopyContact {
+  id: number;
+  hero: {
+    title: string;
+    description: string;
+    phone: string;
+    phoneDisplay: string;
+    email: string;
+  };
+  directories: {
+    serviceApartments: {
+      title: string;
+      subtitle: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      items: {
+        image: number | Media;
+        label: string;
+        contactName: string;
+        phone: string;
+        id?: string | null;
+      }[];
+    };
+    hotels: {
+      title: string;
+      subtitle: string;
+      noteLabel: string;
+      phone: string;
+      phoneDisplay: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      items: {
+        image: number | Media;
+        label: string;
+        href: string;
+        id?: string | null;
+      }[];
+    };
+    events: {
+      title: string;
+      subtitle: string;
+      noteLabel: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      phones: {
+        phone: string;
+        phoneDisplay: string;
+        id?: string | null;
+      }[];
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      items: {
+        image: number | Media;
+        label: string;
+        href: string;
+        id?: string | null;
+      }[];
+    };
+  };
+  office: {
+    ariaLabel: string;
+    image: number | Media;
+    imageAlt: string;
+    brandName: string;
+    email: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    addressLines: {
+      value: string;
+      id?: string | null;
+    }[];
+    phone: string;
+    phoneDisplay: string;
+  };
+  contact: {
+    overline: string;
+    title: string;
+    description: string;
+    contactLabel: string;
+    expertLabel: string;
+    imageAlt: string;
+  };
+  sharedImages: {
+    background: number | Media;
+    courtyard: number | Media;
+  };
+  metadata: {
+    title: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-food-beverages".
+ */
+export interface CopyFoodBeverage {
+  id: number;
+  hero: {
+    image: number | Media;
+    title: string;
+  };
+  introduction: {
+    eyebrow: string;
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    description: {
+      value: string;
+      id?: string | null;
+    }[];
+  };
+  /**
+   * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+   */
+  restaurants: {
+    venueKey:
+      'air-cafe-breeze' | 'klj-asagao' | 'klj-cafe-breeze' | 'mayfield-cafe-breeze' | 'jewels-atrium-restaurant';
+    imageKey: 'food-card';
+    link: {
+      href: string;
+      label: string;
+    };
+    id?: string | null;
+  }[];
+  contact: {
+    overline: string;
+    title: string;
+    copy: string;
+    contactLabel: string;
+    expertLabel: string;
+    imageAlt: string;
+    phone: string;
+    href: string;
+  };
+  redesign: {
+    description: string;
+    locationsTitle: string;
+    locationsDescription: string;
+    cafeDescription: string;
+    asagaoTitle: string;
+    asagaoDescription: string;
+    contactTitle: string;
+    heroAlt: string;
+    cafeAlt: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    cafeDetails: {
+      label: string;
+      value: string;
+      id?: string | null;
+    }[];
+    barAlt: string;
+    cafeEyebrow: string;
+    cafeLocationsLabel: string;
+    bookTable: string;
+    contactDescription: string;
+    callLabel: string;
+    cafeLocationsLink: string;
+    asagaoLink: string;
+    locationsLabel: string;
+    directionsLabel: string;
+    heroImage: number | Media;
+    cafeImage: number | Media;
+    asagaoImage: number | Media;
+  };
+  metadata: {
+    title: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-event-locations".
+ */
+export interface CopyEventLocation {
+  id: number;
+  exploreLabel: string;
+  contact: {
+    overline: string;
+    title: string;
+    copy: string;
+    contactLabel: string;
+    expertLabel: string;
+    imageAlt: string;
+    phone: string;
+    href: string;
+  };
+  locations: {
+    gurugram: {
+      metadata: {
+        title: string;
+        description: string;
+      };
+      description: string;
+      eyebrow: string;
+      image: number | Media;
+      heroTitle: string;
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      groups: {
+        href: string;
+        featuredCard?: {
+          venueKey?: ('air-oasis-banquet' | 'klj-oasis-banquet' | 'parklane-meeting-hall') | null;
+          imageKey?: 'location-card' | null;
+          image?: (number | null) | Media;
+          title?: string | null;
+        };
+        /**
+         * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+         */
+        supportingCards: {
+          venueKey?:
+            | (
+                | 'air-aura-meeting-room'
+                | 'air-cafe-breeze'
+                | 'air-sky-pavilion'
+                | 'klj-lawns'
+                | 'klj-asagao'
+                | 'mayfield-cafe-breeze'
+                | 'mayfield-oasis-banquet'
+                | 'cyber-city-2-conference-hall'
+              )
+            | null;
+          imageKey?: 'location-card' | null;
+          image?: (number | null) | Media;
+          title?: string | null;
+          id?: string | null;
+        }[];
+        title: string;
+        id?: string | null;
+      }[];
+    };
+    newDelhi: {
+      metadata: {
+        title: string;
+      };
+      description: string;
+      eyebrow: string;
+      image: number | Media;
+      heroTitle: string;
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      groups: {
+        href: string;
+        featuredCard: {
+          image: number | Media;
+          title: string;
+        };
+        /**
+         * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+         */
+        supportingCards: {
+          venueKey?: 'sunder-nagar-meeting-room' | null;
+          imageKey?: 'location-card' | null;
+          image?: (number | null) | Media;
+          title?: string | null;
+          id?: string | null;
+        }[];
+        title: string;
+        id?: string | null;
+      }[];
+    };
+    pune: {
+      metadata: {
+        title: string;
+      };
+      description: string;
+      eyebrow: string;
+      image: number | Media;
+      heroTitle: string;
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      groups: {
+        href: string;
+        featuredCard: {
+          venueKey: 'jewels-meeting-room';
+          imageKey: 'location-card';
+        };
+        /**
+         * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+         */
+        supportingCards: {
+          image: number | Media;
+          title: string;
+          id?: string | null;
+        }[];
+        id?: string | null;
+      }[];
+    };
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-gallery".
+ */
+export interface CopyGallery {
+  id: number;
+  gallery: {
+    title: string;
+    categoriesLabel: string;
+    categories: {
+      hotels: string;
+      apartments: string;
+    };
+    panelLabel: string;
+    imageLabel: string;
+    openImageLabel: string;
+    genericImageLabel: string;
+    closeImageLabel: string;
+    previousImageLabel: string;
+    nextImageLabel: string;
+    imageCountLabel: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-destination-gurugram".
+ */
+export interface CopyDestinationGurugram {
+  id: number;
+  breadcrumbAriaLabel: string;
+  breadcrumbHome: string;
+  breadcrumbSection: string;
+  title: string;
+  introduction: string;
+  propertiesTitle: string;
+  viewAllStays: string;
+  eventsLabel: string;
+  ctaTitle: string;
+  ctaPrimary: string;
+  ctaSecondary: string;
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-help".
+ */
+export interface CopyHelp {
+  id: number;
+  title: string;
+  routesAriaLabel: string;
+  /**
+   * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+   */
+  routes: {
+    title: string;
+    description: string;
+    label: string;
+    href: string;
+    id?: string | null;
+  }[];
+  reservationsLabel: string;
+  officeLabel: string;
+  faqsTitle: string;
+  direct: {
+    title: string;
+    description: string;
+    apartments: string;
+    hotels: string;
+    hotelsDescription: string;
+    events: string;
+    eventsDescription: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-home".
+ */
+export interface CopyHome {
+  id: number;
+  hero: {
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    slides: {
+      description: string;
+      image: number | Media;
+      title: string;
+      id?: string | null;
+    }[];
+    pauseSlideshow: string;
+    playSlideshow: string;
+  };
+  introduction: {
+    search: {
+      ariaLabel: string;
+      locationLabel: string;
+      allLocations: string;
+      stayLengthLabel: string;
+      allStayLengths: string;
+      stayLengthLabels: {
+        '1-day': string;
+        'one-month': string;
+        'one-month-2': string;
+        '10-days': string;
+        '2-3-days': string;
+        '4-5-days': string;
+      };
+      submit: string;
+      checkInLabel: string;
+      checkOutLabel: string;
+    };
+    aboutImageAlt: string;
+    title: string;
+    description: string;
+    moreAboutUs: string;
+    statisticsAriaLabel: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    statistics: {
+      label: string;
+      value: number;
+      id?: string | null;
+    }[];
+    valueSuffix: string;
+    image: number | Media;
+  };
+  stayOverview: {
+    business: {
+      imageAlt: string;
+      overline: string;
+      title: string;
+      introduction: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      facilitySegments: {
+        text: string;
+        emphasis: boolean;
+        id?: string | null;
+      }[];
+      experience: string;
+      closing: string;
+      linkLabel: string;
+      image: number | Media;
+    };
+    apartments: {
+      imageAlt: string;
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      paragraphs: {
+        value: string;
+        id?: string | null;
+      }[];
+      linkLabel: string;
+      image: number | Media;
+    };
+  };
+  stayFeatures: {
+    overline: string;
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      description: string;
+      icon: number | Media;
+      title: string;
+      id?: string | null;
+    }[];
+  };
+  properties: {
+    carouselLabel: string;
+    viewMore: string;
+    pauseCarousel: string;
+    playCarousel: string;
+    hotels: {
+      description: string;
+      overline: string;
+      title: string;
+      previous: string;
+      next: string;
+    };
+    apartments: {
+      description: string;
+      overline: string;
+      title: string;
+      previous: string;
+      next: string;
+    };
+  };
+  hospitalityServices: {
+    overline: string;
+    title: string;
+    description: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      description: string;
+      href: string;
+      icon: number | Media;
+      title: string;
+      id?: string | null;
+    }[];
+    viewMore: string;
+  };
+  faqs: {
+    overline: string;
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    groups: {
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      items: {
+        answer: string;
+        question: string;
+        id?: string | null;
+      }[];
+      id?: string | null;
+    }[];
+    viewMore: string;
+  };
+  blog: {
+    overline: string;
+    title: string;
+    ariaLabel: string;
+    readMore: string;
+    viewMore: string;
+  };
+  contact: {
+    overline: string;
+    title: string;
+    description: string;
+    imageAlt: string;
+    contactLabel: string;
+    expertLabel: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-hospitality-services".
+ */
+export interface CopyHospitalityService {
+  id: number;
+  hero: {
+    title: string;
+    image: number | Media;
+  };
+  services: {
+    overline: string;
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      description: string;
+      icon: number | Media;
+      title: string;
+      id?: string | null;
+    }[];
+  };
+  assets: {
+    title: string;
+    maintenance: {
+      image: number | Media;
+      imageAlt: string;
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      points: {
+        value: string;
+        id?: string | null;
+      }[];
+    };
+    tenancy: {
+      image: number | Media;
+      imageAlt: string;
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      points: {
+        value: string;
+        id?: string | null;
+      }[];
+    };
+    tailored: {
+      image: number | Media;
+      imageAlt: string;
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      points: {
+        value: string;
+        id?: string | null;
+      }[];
+    };
+  };
+  contacts: {
+    overline: string;
+    title: string;
+    projects: {
+      description: string;
+      href: string;
+      name: string;
+      phone: string;
+      title: string;
+    };
+    facilities: {
+      description: string;
+      href: string;
+      name: string;
+      phone: string;
+      title: string;
+    };
+    digital: {
+      description: string;
+      email: string;
+      href: string;
+      title: string;
+    };
+  };
+  contact: {
+    overline: string;
+    title: string;
+    description: string;
+    imageAlt: string;
+    contactLabel: string;
+    expertLabel: string;
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-property-listings".
+ */
+export interface CopyPropertyListing {
+  id: number;
+  cities: {
+    Ahmedabad: string;
+    Chennai: string;
+    Delhi: string;
+    Gurugram: string;
+    Mumbai: string;
+    Noida: string;
+    Pune: string;
+  };
+  hotels: {
+    metadata: {
+      title: string;
+      description: string;
+    };
+    title: string;
+    cityPrompt: string;
+    filterPlaceholder: string;
+    cityMetadata: {
+      Delhi: {
+        title: string;
+        description: string;
+      };
+      Gurugram: {
+        title: string;
+        description: string;
+      };
+      Noida: {
+        title: string;
+        description: string;
+      };
+      Pune: {
+        title: string;
+        description: string;
+      };
+    };
+    upcomingTitle: string;
+  };
+  serviceApartments: {
+    metadata: {
+      title: string;
+      description: string;
+    };
+    title: string;
+    cityPrompt: string;
+    filterPlaceholder: string;
+    cityMetadata: {
+      Ahmedabad: {
+        title: string;
+      };
+      Chennai: {
+        title: string;
+      };
+      Delhi: {
+        title: string;
+        description: string;
+      };
+      Gurugram: {
+        title: string;
+        description: string;
+      };
+      Mumbai: {
+        title: string;
+      };
+    };
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-managed-housing".
+ */
+export interface CopyManagedHousing {
+  id: number;
+  hero: {
+    title: string;
+    image: number | Media;
+  };
+  lead: {
+    label: string;
+    title: string;
+    heading: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    paragraphs: {
+      value: string;
+      id?: string | null;
+    }[];
+  };
+  features: {
+    customized: {
+      image: number | Media;
+      imageAlt: string;
+      overline: string;
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      paragraphs: {
+        value: string;
+        id?: string | null;
+      }[];
+    };
+    duration: {
+      image: number | Media;
+      imageAlt: string;
+      overline: string;
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      paragraphs: {
+        value: string;
+        id?: string | null;
+      }[];
+    };
+  };
+  contact: {
+    overline: string;
+    title: string;
+    description: string;
+    imageAlt: string;
+    contactLabel: string;
+    expertLabel: string;
+  };
+  redesign: {
+    hero: {
+      title: string;
+      description: string;
+      image: number | Media;
+      imageAlt: string;
+      enquiryLabel: string;
+    };
+    services: {
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      items: {
+        value: string;
+        id?: string | null;
+      }[];
+      note: string;
+      managementPrefix: string;
+      managementLabel: string;
+      managementSuffix: string;
+      japanesePrefix: string;
+      japaneseLabel: string;
+      japaneseSuffix: string;
+    };
+    process: {
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      steps: {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[];
+    };
+    contact: {
+      title: string;
+      description: string;
+    };
+    form: {
+      ariaLabel: string;
+      companyLabel: string;
+      nameLabel: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      phoneLabel: string;
+      phonePlaceholder: string;
+      cityLabel: string;
+      cityPlaceholder: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      cities: {
+        reference: 'gurugram' | 'delhi' | 'noida' | 'manesar' | 'pune' | 'mumbai' | 'ahmedabad' | 'chennai' | 'other';
+        label: string;
+        id?: string | null;
+      }[];
+      areaLabel: string;
+      areaPlaceholder: string;
+      startLabel: string;
+      durationLabel: string;
+      durationPlaceholder: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      durations: {
+        reference: 'six-to-twelve-months' | 'one-to-two-years' | 'two-plus-years' | 'undecided';
+        label: string;
+        id?: string | null;
+      }[];
+      residentsLabel: string;
+      unitsLabel: string;
+      messageLabel: string;
+      messagePlaceholder: string;
+      submitLabel: string;
+      status: string;
+    };
+    mobile: {
+      ariaLabel: string;
+      enquiryLabel: string;
+      callLabel: string;
+    };
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-meetings".
+ */
+export interface CopyMeeting {
+  id: number;
+  hero: {
+    image: number | Media;
+    title: string;
+  };
+  introduction: {
+    title: string;
+    description: string;
+  };
+  /**
+   * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+   */
+  locations: {
+    reference: 'gurugram' | 'pune' | 'delhi';
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    rooms: {
+      venueKey:
+        | 'air-aura-meeting-room'
+        | 'air-sky-pavilion'
+        | 'parklane-meeting-hall'
+        | 'cyber-city-2-conference-hall'
+        | 'jewels-meeting-room'
+        | 'sunder-nagar-meeting-room';
+      imageKey: 'meeting-card';
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      details: {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[];
+      eyebrow: string;
+      link: {
+        href: string;
+        label: string;
+      };
+      id?: string | null;
+    }[];
+    id?: string | null;
+  }[];
+  contact: {
+    overline: string;
+    title: string;
+    copy: string;
+    contactLabel: string;
+    expertLabel: string;
+    imageAlt: string;
+    phone: string;
+    href: string;
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-news-page".
+ */
+export interface CopyNewsPage {
+  id: number;
+  title: string;
+  hero: {
+    image: number | Media;
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-partner".
+ */
+export interface CopyPartner {
+  id: number;
+  hero: {
+    title: string;
+    image: number | Media;
+  };
+  lead: {
+    label: string;
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    paragraphs: {
+      value: string;
+      id?: string | null;
+    }[];
+  };
+  differences: {
+    overline: string;
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      description: string;
+      icon: 'portfolio' | 'location' | 'experience' | 'operations' | 'reputation';
+      title: string;
+      id?: string | null;
+    }[];
+  };
+  reasons: {
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      description: string;
+      icon: number | Media;
+      title: string;
+      id?: string | null;
+    }[];
+  };
+  leadership: {
+    title: string;
+    description: string;
+    knowMore: string;
+  };
+  contact: {
+    overline: string;
+    title: string;
+    description: string;
+    imageAlt: string;
+    contactLabel: string;
+    expertLabel: string;
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-restaurants-banquet".
+ */
+export interface CopyRestaurantsBanquet {
+  id: number;
+  hero: {
+    image: number | Media;
+    title: string;
+  };
+  redesign: {
+    title: string;
+    requestProposal: string;
+    seeCapacities: string;
+    eventTypesTitle: string;
+    description: string;
+    contactTitle: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    eventDescriptions: {
+      value: string;
+      id?: string | null;
+    }[];
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    gallery: {
+      alt: string;
+      image: number | Media;
+      id?: string | null;
+    }[];
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    eventTitles: {
+      value: string;
+      id?: string | null;
+    }[];
+    contactDescription: string;
+  };
+  story: {
+    overline: string;
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    description: {
+      value: string;
+      id?: string | null;
+    }[];
+    url: string;
+  };
+  primeLocations: {
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    cards: {
+      alt: string;
+      href: string;
+      image: number | Media;
+      title: string;
+      id?: string | null;
+    }[];
+  };
+  /**
+   * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+   */
+  eventTypes: {
+    alt: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    description: {
+      value: string;
+      id?: string | null;
+    }[];
+    eyebrow: string;
+    image: number | Media;
+    link: {
+      href: string;
+      label: string;
+    };
+    title: string;
+    id?: string | null;
+  }[];
+  testimonials: {
+    overline: string;
+    title: string;
+    previousLabel: string;
+    nextLabel: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      name: string;
+      quote: string;
+      id?: string | null;
+    }[];
+  };
+  /**
+   * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+   */
+  venueLocations: {
+    alt: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    description: {
+      value: string;
+      id?: string | null;
+    }[];
+    eyebrow: string;
+    image: number | Media;
+    link: {
+      href: string;
+      label: string;
+    };
+    title: string;
+    id?: string | null;
+  }[];
+  contact: {
+    overline: string;
+    title: string;
+    copy: string;
+    contactLabel: string;
+    expertLabel: string;
+    imageAlt: string;
+    phone: string;
+    href: string;
+  };
+  metadata: {
+    title: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-status-pages".
+ */
+export interface CopyStatusPage {
+  id: number;
+  thankYou: {
+    metadata: {
+      title: string;
+    };
+    heroTitle: string;
+    image: number | Media;
+    imageAlt: string;
+    message: string;
+    home: {
+      href: string;
+      label: string;
+    };
+    redesign: {
+      title: string;
+      notice: string;
+      nextTitle: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      steps: {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[];
+      contactTitle: string;
+      contactDescription: string;
+      directLabel: string;
+      homeLabel: string;
+      staysLabel: string;
+    };
+  };
+  bookingConfirmation: {
+    metadata: {
+      title: string;
+    };
+    heroTitle: string;
+    title: string;
+    providerStatus: string;
+    supportGuidance: string;
+    phone: string;
+    callLabel: string;
+    contact: {
+      href: string;
+      label: string;
+    };
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-venue-capacity".
+ */
+export interface CopyVenueCapacity {
+  id: number;
+  title: string;
+  caption: string;
+  hotelVenueLabel: string;
+  columns: {
+    area: string;
+    cluster: string;
+    theatre: string;
+    classroom: string;
+    boardroom: string;
+    uShape: string;
+    floating: string;
+  };
+  redesign: {
+    title: string;
+    hotelVenueLabel: string;
+    area: string;
+  };
+  /**
+   * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+   */
+  rows: {
+    area?: number | null;
+    boardroom?: number | null;
+    classroom?: number | null;
+    cluster?: number | null;
+    floating?: number | null;
+    location: string;
+    spacerAfter: boolean;
+    theatre?: number | null;
+    uShape?: number | null;
+    venue: string;
+    venueKey:
+      | 'air-oasis-banquet'
+      | 'air-aura-meeting-room'
+      | 'air-sky-pavilion'
+      | 'mayfield-oasis-banquet'
+      | 'klj-oasis-banquet'
+      | 'klj-lawns'
+      | 'sunder-nagar-meeting-room'
+      | 'parklane-meeting-hall'
+      | 'cyber-city-2-conference-hall'
+      | 'jewels-meeting-room'
+      | 'hays-oasis-banquet'
+      | 'sage-oasis-banquet';
+    id?: string | null;
+  }[];
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Web Stories is English-only: choose English to edit the public introduction. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-web-story-archive".
+ */
+export interface CopyWebStoryArchive {
+  id: number;
+  title: string;
+  eyebrow: string;
+  description: string;
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-whistleblower-policy".
+ */
+export interface CopyWhistleblowerPolicy {
+  id: number;
+  hero: {
+    title: string;
+  };
+  introduction: {
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    paragraphs: {
+      value: string;
+      id?: string | null;
+    }[];
+  };
+  reportable: {
+    title: string;
+    introduction: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      value: string;
+      id?: string | null;
+    }[];
+  };
+  reporting: {
+    title: string;
+    introduction: string;
+    emailLabel: string;
+    email: string;
+    writtenLabel: string;
+    recipientTitle: string;
+    contactLabel: string;
+    contactName: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    addressLines: {
+      value: string;
+      id?: string | null;
+    }[];
+    anonymity: string;
+  };
+  applicability: {
+    title: string;
+    introduction: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      value: string;
+      id?: string | null;
+    }[];
+  };
+  commitments: {
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      value: string;
+      id?: string | null;
+    }[];
+  };
+  exclusions: {
+    title: string;
+    introduction: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      value: string;
+      id?: string | null;
+    }[];
+  };
+  responsibility: {
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    paragraphs: {
+      value: string;
+      id?: string | null;
+    }[];
+  };
+  metadata: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage_select".
  */
@@ -2133,6 +4152,2153 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   defaultTitle?: T;
   defaultDescription?: T;
   shareImage?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-about_select".
+ */
+export interface CopyAboutSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+      };
+  introduction?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        imageAlt?: T;
+        label?: T;
+        brandName?: T;
+        paragraphs?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        statisticsAriaLabel?: T;
+        statistics?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        valueSuffix?: T;
+        image?: T;
+      };
+  offerings?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              description?: T;
+              icon?: T;
+              points?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              title?: T;
+              id?: T;
+            };
+      };
+  promise?:
+    | T
+    | {
+        title?: T;
+        hotels?:
+          | T
+          | {
+              title?: T;
+              imageAlt?: T;
+              paragraphs?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              image?: T;
+            };
+        apartments?:
+          | T
+          | {
+              title?: T;
+              lead?: T;
+              paragraphs?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              points?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              closing?: T;
+              bookNow?: T;
+              imageAlt?: T;
+              image?: T;
+            };
+      };
+  values?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              description?: T;
+              icon?: T;
+              title?: T;
+              id?: T;
+            };
+      };
+  directors?:
+    | T
+    | {
+        title?: T;
+        knowMore?: T;
+        closeProfile?: T;
+        linkedinLabel?: T;
+      };
+  team?:
+    | T
+    | {
+        title?: T;
+        linkedinLabel?: T;
+      };
+  redesign?:
+    | T
+    | {
+        storyTitle?: T;
+        beginningLabel?: T;
+        todayLabel?: T;
+        exploreAllStays?: T;
+        historyImageAlt?: T;
+        beginning?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        today?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        sisterTitle?: T;
+        sisterDescription?: T;
+        teamIntroduction?: T;
+        teamTitle?: T;
+        boardTitle?: T;
+        leadershipTitle?: T;
+        leadershipDescription?: T;
+        learnAbout?: T;
+        sisterDescriptions?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        lessLabel?: T;
+        linkedinLabel?: T;
+        historyImage?: T;
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        description?: T;
+        imageAlt?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-property-search_select".
+ */
+export interface CopyPropertySearchSelect<T extends boolean = true> {
+  title?: T;
+  redesign?:
+    | T
+    | {
+        search?:
+          | T
+          | {
+              ariaLabel?: T;
+              locationLabel?: T;
+              allLocations?: T;
+              stayLengthLabel?: T;
+              allStayLengths?: T;
+              submit?: T;
+            };
+        filterAriaLabel?: T;
+        allStays?: T;
+        hotels?: T;
+        serviceApartments?: T;
+        resultCountSuffix?: T;
+        hotelLabel?: T;
+        serviceApartmentLabel?: T;
+        viewProperty?: T;
+        emptyTitle?: T;
+        clearFilters?: T;
+      };
+  noResults?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        viewAll?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-asagao_select".
+ */
+export interface CopyAsagaoSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        venueKey?: T;
+        imageKey?: T;
+        title?: T;
+      };
+  introduction?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  features?:
+    | T
+    | {
+        experience?:
+          | T
+          | {
+              imageKey?: T;
+              description?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              eyebrow?: T;
+              link?:
+                | T
+                | {
+                    href?: T;
+                    label?: T;
+                  };
+              title?: T;
+            };
+        menu?:
+          | T
+          | {
+              imageKey?: T;
+              description?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              title?: T;
+            };
+        atmosphere?:
+          | T
+          | {
+              imageKey?: T;
+              description?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              title?: T;
+            };
+      };
+  facts?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  location?:
+    | T
+    | {
+        imageKey?: T;
+        title?: T;
+        details?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        map?:
+          | T
+          | {
+              href?: T;
+              label?: T;
+              title?: T;
+            };
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        copy?: T;
+        imageAlt?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+        phone?: T;
+        href?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-banquets_select".
+ */
+export interface CopyBanquetsSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+      };
+  introduction?:
+    | T
+    | {
+        title?: T;
+        description?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        sectionTitle?: T;
+      };
+  venues?:
+    | T
+    | {
+        venueKey?: T;
+        imageKey?: T;
+        details?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        eyebrow?: T;
+        link?:
+          | T
+          | {
+              href?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        copy?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+        imageAlt?: T;
+        phone?: T;
+        href?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-blog-page_select".
+ */
+export interface CopyBlogPageSelect<T extends boolean = true> {
+  title?: T;
+  redesign?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        categoryLabel?: T;
+        morePostsLabel?: T;
+        previousPostsLabel?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-cafe-breeze_select".
+ */
+export interface CopyCafeBreezeSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+      };
+  introduction?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  features?:
+    | T
+    | {
+        alt?: T;
+        description?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        image?: T;
+        link?:
+          | T
+          | {
+              href?: T;
+              label?: T;
+            };
+        title?: T;
+        venueKey?: T;
+        imageKey?: T;
+        details?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        eyebrow?: T;
+        id?: T;
+      };
+  locationsIntroduction?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?: T;
+      };
+  menu?:
+    | T
+    | {
+        alt?: T;
+        description?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        image?: T;
+        title?: T;
+      };
+  reservation?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        copy?: T;
+        href?: T;
+        label?: T;
+      };
+  locationPanel?:
+    | T
+    | {
+        ariaLabel?: T;
+        linkLabel?: T;
+        locations?:
+          | T
+          | {
+              venueKey?: T;
+              address?: T;
+              href?: T;
+              id?: T;
+            };
+        propertyLinkLabel?: T;
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        copy?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+        imageAlt?: T;
+        phone?: T;
+        href?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-contact_select".
+ */
+export interface CopyContactSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        phone?: T;
+        phoneDisplay?: T;
+        email?: T;
+      };
+  directories?:
+    | T
+    | {
+        serviceApartments?:
+          | T
+          | {
+              title?: T;
+              subtitle?: T;
+              items?:
+                | T
+                | {
+                    image?: T;
+                    label?: T;
+                    contactName?: T;
+                    phone?: T;
+                    id?: T;
+                  };
+            };
+        hotels?:
+          | T
+          | {
+              title?: T;
+              subtitle?: T;
+              noteLabel?: T;
+              phone?: T;
+              phoneDisplay?: T;
+              items?:
+                | T
+                | {
+                    image?: T;
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+            };
+        events?:
+          | T
+          | {
+              title?: T;
+              subtitle?: T;
+              noteLabel?: T;
+              phones?:
+                | T
+                | {
+                    phone?: T;
+                    phoneDisplay?: T;
+                    id?: T;
+                  };
+              items?:
+                | T
+                | {
+                    image?: T;
+                    label?: T;
+                    href?: T;
+                    id?: T;
+                  };
+            };
+      };
+  office?:
+    | T
+    | {
+        ariaLabel?: T;
+        image?: T;
+        imageAlt?: T;
+        brandName?: T;
+        email?: T;
+        addressLines?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        phone?: T;
+        phoneDisplay?: T;
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        description?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+        imageAlt?: T;
+      };
+  sharedImages?:
+    | T
+    | {
+        background?: T;
+        courtyard?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-food-beverages_select".
+ */
+export interface CopyFoodBeveragesSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+      };
+  introduction?:
+    | T
+    | {
+        eyebrow?: T;
+        title?: T;
+        description?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+      };
+  restaurants?:
+    | T
+    | {
+        venueKey?: T;
+        imageKey?: T;
+        link?:
+          | T
+          | {
+              href?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        copy?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+        imageAlt?: T;
+        phone?: T;
+        href?: T;
+      };
+  redesign?:
+    | T
+    | {
+        description?: T;
+        locationsTitle?: T;
+        locationsDescription?: T;
+        cafeDescription?: T;
+        asagaoTitle?: T;
+        asagaoDescription?: T;
+        contactTitle?: T;
+        heroAlt?: T;
+        cafeAlt?: T;
+        cafeDetails?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        barAlt?: T;
+        cafeEyebrow?: T;
+        cafeLocationsLabel?: T;
+        bookTable?: T;
+        contactDescription?: T;
+        callLabel?: T;
+        cafeLocationsLink?: T;
+        asagaoLink?: T;
+        locationsLabel?: T;
+        directionsLabel?: T;
+        heroImage?: T;
+        cafeImage?: T;
+        asagaoImage?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-event-locations_select".
+ */
+export interface CopyEventLocationsSelect<T extends boolean = true> {
+  exploreLabel?: T;
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        copy?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+        imageAlt?: T;
+        phone?: T;
+        href?: T;
+      };
+  locations?:
+    | T
+    | {
+        gurugram?:
+          | T
+          | {
+              metadata?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                  };
+              description?: T;
+              eyebrow?: T;
+              image?: T;
+              heroTitle?: T;
+              title?: T;
+              groups?:
+                | T
+                | {
+                    href?: T;
+                    featuredCard?:
+                      | T
+                      | {
+                          venueKey?: T;
+                          imageKey?: T;
+                          image?: T;
+                          title?: T;
+                        };
+                    supportingCards?:
+                      | T
+                      | {
+                          venueKey?: T;
+                          imageKey?: T;
+                          image?: T;
+                          title?: T;
+                          id?: T;
+                        };
+                    title?: T;
+                    id?: T;
+                  };
+            };
+        newDelhi?:
+          | T
+          | {
+              metadata?:
+                | T
+                | {
+                    title?: T;
+                  };
+              description?: T;
+              eyebrow?: T;
+              image?: T;
+              heroTitle?: T;
+              title?: T;
+              groups?:
+                | T
+                | {
+                    href?: T;
+                    featuredCard?:
+                      | T
+                      | {
+                          image?: T;
+                          title?: T;
+                        };
+                    supportingCards?:
+                      | T
+                      | {
+                          venueKey?: T;
+                          imageKey?: T;
+                          image?: T;
+                          title?: T;
+                          id?: T;
+                        };
+                    title?: T;
+                    id?: T;
+                  };
+            };
+        pune?:
+          | T
+          | {
+              metadata?:
+                | T
+                | {
+                    title?: T;
+                  };
+              description?: T;
+              eyebrow?: T;
+              image?: T;
+              heroTitle?: T;
+              title?: T;
+              groups?:
+                | T
+                | {
+                    href?: T;
+                    featuredCard?:
+                      | T
+                      | {
+                          venueKey?: T;
+                          imageKey?: T;
+                        };
+                    supportingCards?:
+                      | T
+                      | {
+                          image?: T;
+                          title?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+            };
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-gallery_select".
+ */
+export interface CopyGallerySelect<T extends boolean = true> {
+  gallery?:
+    | T
+    | {
+        title?: T;
+        categoriesLabel?: T;
+        categories?:
+          | T
+          | {
+              hotels?: T;
+              apartments?: T;
+            };
+        panelLabel?: T;
+        imageLabel?: T;
+        openImageLabel?: T;
+        genericImageLabel?: T;
+        closeImageLabel?: T;
+        previousImageLabel?: T;
+        nextImageLabel?: T;
+        imageCountLabel?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-destination-gurugram_select".
+ */
+export interface CopyDestinationGurugramSelect<T extends boolean = true> {
+  breadcrumbAriaLabel?: T;
+  breadcrumbHome?: T;
+  breadcrumbSection?: T;
+  title?: T;
+  introduction?: T;
+  propertiesTitle?: T;
+  viewAllStays?: T;
+  eventsLabel?: T;
+  ctaTitle?: T;
+  ctaPrimary?: T;
+  ctaSecondary?: T;
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-help_select".
+ */
+export interface CopyHelpSelect<T extends boolean = true> {
+  title?: T;
+  routesAriaLabel?: T;
+  routes?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  reservationsLabel?: T;
+  officeLabel?: T;
+  faqsTitle?: T;
+  direct?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        apartments?: T;
+        hotels?: T;
+        hotelsDescription?: T;
+        events?: T;
+        eventsDescription?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-home_select".
+ */
+export interface CopyHomeSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        slides?:
+          | T
+          | {
+              description?: T;
+              image?: T;
+              title?: T;
+              id?: T;
+            };
+        pauseSlideshow?: T;
+        playSlideshow?: T;
+      };
+  introduction?:
+    | T
+    | {
+        search?:
+          | T
+          | {
+              ariaLabel?: T;
+              locationLabel?: T;
+              allLocations?: T;
+              stayLengthLabel?: T;
+              allStayLengths?: T;
+              stayLengthLabels?:
+                | T
+                | {
+                    '1-day'?: T;
+                    'one-month'?: T;
+                    'one-month-2'?: T;
+                    '10-days'?: T;
+                    '2-3-days'?: T;
+                    '4-5-days'?: T;
+                  };
+              submit?: T;
+              checkInLabel?: T;
+              checkOutLabel?: T;
+            };
+        aboutImageAlt?: T;
+        title?: T;
+        description?: T;
+        moreAboutUs?: T;
+        statisticsAriaLabel?: T;
+        statistics?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        valueSuffix?: T;
+        image?: T;
+      };
+  stayOverview?:
+    | T
+    | {
+        business?:
+          | T
+          | {
+              imageAlt?: T;
+              overline?: T;
+              title?: T;
+              introduction?: T;
+              facilitySegments?:
+                | T
+                | {
+                    text?: T;
+                    emphasis?: T;
+                    id?: T;
+                  };
+              experience?: T;
+              closing?: T;
+              linkLabel?: T;
+              image?: T;
+            };
+        apartments?:
+          | T
+          | {
+              imageAlt?: T;
+              title?: T;
+              paragraphs?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              linkLabel?: T;
+              image?: T;
+            };
+      };
+  stayFeatures?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        items?:
+          | T
+          | {
+              description?: T;
+              icon?: T;
+              title?: T;
+              id?: T;
+            };
+      };
+  properties?:
+    | T
+    | {
+        carouselLabel?: T;
+        viewMore?: T;
+        pauseCarousel?: T;
+        playCarousel?: T;
+        hotels?:
+          | T
+          | {
+              description?: T;
+              overline?: T;
+              title?: T;
+              previous?: T;
+              next?: T;
+            };
+        apartments?:
+          | T
+          | {
+              description?: T;
+              overline?: T;
+              title?: T;
+              previous?: T;
+              next?: T;
+            };
+      };
+  hospitalityServices?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        description?: T;
+        items?:
+          | T
+          | {
+              description?: T;
+              href?: T;
+              icon?: T;
+              title?: T;
+              id?: T;
+            };
+        viewMore?: T;
+      };
+  faqs?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        groups?:
+          | T
+          | {
+              title?: T;
+              items?:
+                | T
+                | {
+                    answer?: T;
+                    question?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        viewMore?: T;
+      };
+  blog?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        ariaLabel?: T;
+        readMore?: T;
+        viewMore?: T;
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        description?: T;
+        imageAlt?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-hospitality-services_select".
+ */
+export interface CopyHospitalityServicesSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+      };
+  services?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        items?:
+          | T
+          | {
+              description?: T;
+              icon?: T;
+              title?: T;
+              id?: T;
+            };
+      };
+  assets?:
+    | T
+    | {
+        title?: T;
+        maintenance?:
+          | T
+          | {
+              image?: T;
+              imageAlt?: T;
+              title?: T;
+              points?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+            };
+        tenancy?:
+          | T
+          | {
+              image?: T;
+              imageAlt?: T;
+              title?: T;
+              points?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+            };
+        tailored?:
+          | T
+          | {
+              image?: T;
+              imageAlt?: T;
+              title?: T;
+              points?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+            };
+      };
+  contacts?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        projects?:
+          | T
+          | {
+              description?: T;
+              href?: T;
+              name?: T;
+              phone?: T;
+              title?: T;
+            };
+        facilities?:
+          | T
+          | {
+              description?: T;
+              href?: T;
+              name?: T;
+              phone?: T;
+              title?: T;
+            };
+        digital?:
+          | T
+          | {
+              description?: T;
+              email?: T;
+              href?: T;
+              title?: T;
+            };
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        description?: T;
+        imageAlt?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-property-listings_select".
+ */
+export interface CopyPropertyListingsSelect<T extends boolean = true> {
+  cities?:
+    | T
+    | {
+        Ahmedabad?: T;
+        Chennai?: T;
+        Delhi?: T;
+        Gurugram?: T;
+        Mumbai?: T;
+        Noida?: T;
+        Pune?: T;
+      };
+  hotels?:
+    | T
+    | {
+        metadata?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+            };
+        title?: T;
+        cityPrompt?: T;
+        filterPlaceholder?: T;
+        cityMetadata?:
+          | T
+          | {
+              Delhi?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                  };
+              Gurugram?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                  };
+              Noida?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                  };
+              Pune?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                  };
+            };
+        upcomingTitle?: T;
+      };
+  serviceApartments?:
+    | T
+    | {
+        metadata?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+            };
+        title?: T;
+        cityPrompt?: T;
+        filterPlaceholder?: T;
+        cityMetadata?:
+          | T
+          | {
+              Ahmedabad?:
+                | T
+                | {
+                    title?: T;
+                  };
+              Chennai?:
+                | T
+                | {
+                    title?: T;
+                  };
+              Delhi?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                  };
+              Gurugram?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                  };
+              Mumbai?:
+                | T
+                | {
+                    title?: T;
+                  };
+            };
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-managed-housing_select".
+ */
+export interface CopyManagedHousingSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+      };
+  lead?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        heading?: T;
+        paragraphs?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+      };
+  features?:
+    | T
+    | {
+        customized?:
+          | T
+          | {
+              image?: T;
+              imageAlt?: T;
+              overline?: T;
+              title?: T;
+              paragraphs?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+            };
+        duration?:
+          | T
+          | {
+              image?: T;
+              imageAlt?: T;
+              overline?: T;
+              title?: T;
+              paragraphs?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+            };
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        description?: T;
+        imageAlt?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+      };
+  redesign?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              image?: T;
+              imageAlt?: T;
+              enquiryLabel?: T;
+            };
+        services?:
+          | T
+          | {
+              title?: T;
+              items?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              note?: T;
+              managementPrefix?: T;
+              managementLabel?: T;
+              managementSuffix?: T;
+              japanesePrefix?: T;
+              japaneseLabel?: T;
+              japaneseSuffix?: T;
+            };
+        process?:
+          | T
+          | {
+              title?: T;
+              steps?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+            };
+        contact?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+            };
+        form?:
+          | T
+          | {
+              ariaLabel?: T;
+              companyLabel?: T;
+              nameLabel?: T;
+              emailLabel?: T;
+              emailPlaceholder?: T;
+              phoneLabel?: T;
+              phonePlaceholder?: T;
+              cityLabel?: T;
+              cityPlaceholder?: T;
+              cities?:
+                | T
+                | {
+                    reference?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              areaLabel?: T;
+              areaPlaceholder?: T;
+              startLabel?: T;
+              durationLabel?: T;
+              durationPlaceholder?: T;
+              durations?:
+                | T
+                | {
+                    reference?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              residentsLabel?: T;
+              unitsLabel?: T;
+              messageLabel?: T;
+              messagePlaceholder?: T;
+              submitLabel?: T;
+              status?: T;
+            };
+        mobile?:
+          | T
+          | {
+              ariaLabel?: T;
+              enquiryLabel?: T;
+              callLabel?: T;
+            };
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-meetings_select".
+ */
+export interface CopyMeetingsSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+      };
+  introduction?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  locations?:
+    | T
+    | {
+        reference?: T;
+        title?: T;
+        rooms?:
+          | T
+          | {
+              venueKey?: T;
+              imageKey?: T;
+              details?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              eyebrow?: T;
+              link?:
+                | T
+                | {
+                    href?: T;
+                    label?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        copy?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+        imageAlt?: T;
+        phone?: T;
+        href?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-news-page_select".
+ */
+export interface CopyNewsPageSelect<T extends boolean = true> {
+  title?: T;
+  hero?:
+    | T
+    | {
+        image?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-partner_select".
+ */
+export interface CopyPartnerSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+      };
+  lead?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+      };
+  differences?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        items?:
+          | T
+          | {
+              description?: T;
+              icon?: T;
+              title?: T;
+              id?: T;
+            };
+      };
+  reasons?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              description?: T;
+              icon?: T;
+              title?: T;
+              id?: T;
+            };
+      };
+  leadership?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        knowMore?: T;
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        description?: T;
+        imageAlt?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-restaurants-banquet_select".
+ */
+export interface CopyRestaurantsBanquetSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+      };
+  redesign?:
+    | T
+    | {
+        title?: T;
+        requestProposal?: T;
+        seeCapacities?: T;
+        eventTypesTitle?: T;
+        description?: T;
+        contactTitle?: T;
+        eventDescriptions?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        gallery?:
+          | T
+          | {
+              alt?: T;
+              image?: T;
+              id?: T;
+            };
+        eventTitles?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        contactDescription?: T;
+      };
+  story?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        description?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        url?: T;
+      };
+  primeLocations?:
+    | T
+    | {
+        title?: T;
+        cards?:
+          | T
+          | {
+              alt?: T;
+              href?: T;
+              image?: T;
+              title?: T;
+              id?: T;
+            };
+      };
+  eventTypes?:
+    | T
+    | {
+        alt?: T;
+        description?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        eyebrow?: T;
+        image?: T;
+        link?:
+          | T
+          | {
+              href?: T;
+              label?: T;
+            };
+        title?: T;
+        id?: T;
+      };
+  testimonials?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        previousLabel?: T;
+        nextLabel?: T;
+        items?:
+          | T
+          | {
+              name?: T;
+              quote?: T;
+              id?: T;
+            };
+      };
+  venueLocations?:
+    | T
+    | {
+        alt?: T;
+        description?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        eyebrow?: T;
+        image?: T;
+        link?:
+          | T
+          | {
+              href?: T;
+              label?: T;
+            };
+        title?: T;
+        id?: T;
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        copy?: T;
+        contactLabel?: T;
+        expertLabel?: T;
+        imageAlt?: T;
+        phone?: T;
+        href?: T;
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-status-pages_select".
+ */
+export interface CopyStatusPagesSelect<T extends boolean = true> {
+  thankYou?:
+    | T
+    | {
+        metadata?:
+          | T
+          | {
+              title?: T;
+            };
+        heroTitle?: T;
+        image?: T;
+        imageAlt?: T;
+        message?: T;
+        home?:
+          | T
+          | {
+              href?: T;
+              label?: T;
+            };
+        redesign?:
+          | T
+          | {
+              title?: T;
+              notice?: T;
+              nextTitle?: T;
+              steps?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              contactTitle?: T;
+              contactDescription?: T;
+              directLabel?: T;
+              homeLabel?: T;
+              staysLabel?: T;
+            };
+      };
+  bookingConfirmation?:
+    | T
+    | {
+        metadata?:
+          | T
+          | {
+              title?: T;
+            };
+        heroTitle?: T;
+        title?: T;
+        providerStatus?: T;
+        supportGuidance?: T;
+        phone?: T;
+        callLabel?: T;
+        contact?:
+          | T
+          | {
+              href?: T;
+              label?: T;
+            };
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-venue-capacity_select".
+ */
+export interface CopyVenueCapacitySelect<T extends boolean = true> {
+  title?: T;
+  caption?: T;
+  hotelVenueLabel?: T;
+  columns?:
+    | T
+    | {
+        area?: T;
+        cluster?: T;
+        theatre?: T;
+        classroom?: T;
+        boardroom?: T;
+        uShape?: T;
+        floating?: T;
+      };
+  redesign?:
+    | T
+    | {
+        title?: T;
+        hotelVenueLabel?: T;
+        area?: T;
+      };
+  rows?:
+    | T
+    | {
+        area?: T;
+        boardroom?: T;
+        classroom?: T;
+        cluster?: T;
+        floating?: T;
+        location?: T;
+        spacerAfter?: T;
+        theatre?: T;
+        uShape?: T;
+        venue?: T;
+        venueKey?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-web-story-archive_select".
+ */
+export interface CopyWebStoryArchiveSelect<T extends boolean = true> {
+  title?: T;
+  eyebrow?: T;
+  description?: T;
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-whistleblower-policy_select".
+ */
+export interface CopyWhistleblowerPolicySelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        title?: T;
+      };
+  introduction?:
+    | T
+    | {
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+      };
+  reportable?:
+    | T
+    | {
+        title?: T;
+        introduction?: T;
+        items?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+      };
+  reporting?:
+    | T
+    | {
+        title?: T;
+        introduction?: T;
+        emailLabel?: T;
+        email?: T;
+        writtenLabel?: T;
+        recipientTitle?: T;
+        contactLabel?: T;
+        contactName?: T;
+        addressLines?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        anonymity?: T;
+      };
+  applicability?:
+    | T
+    | {
+        title?: T;
+        introduction?: T;
+        items?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+      };
+  commitments?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+      };
+  exclusions?:
+    | T
+    | {
+        title?: T;
+        introduction?: T;
+        items?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+      };
+  responsibility?:
+    | T
+    | {
+        title?: T;
+        paragraphs?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+      };
+  metadata?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -24,7 +24,7 @@ export async function generateMetadata({
   searchParams,
 }: AboutUsPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const content = getAboutContent(locale);
+  const content = (await getAboutContent(locale));
   const query = await searchParams;
   const metadata = resolveDesignReview(query.design).design === "new"
     ? { ...content.metadata, title: content.redesign.storyTitle }
@@ -38,7 +38,7 @@ export default async function AboutUsPage({
   searchParams,
 }: AboutUsPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getAboutContent(locale);
+  const content = (await getAboutContent(locale));
 
   if (resolveDesignReview(query.design).design === "new") {
     return (
@@ -53,7 +53,7 @@ export default async function AboutUsPage({
     <main id="main-content">
       <PageHero
         heightClassName="h-[320px]"
-        image="https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-3.6-scaled.webp"
+        image={content.hero.image}
         overlayClassName="bg-black/20"
         title={content.hero.title}
         titleClassName="text-[2rem] sm:text-[2.25rem]"

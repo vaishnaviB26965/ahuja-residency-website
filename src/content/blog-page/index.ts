@@ -1,21 +1,9 @@
 import type { Locale } from "@/i18n/locales";
-import {
-  getLocalizedContent,
-  type LocalizedContent,
-  type LocalizedShape,
-} from "@/i18n/localized-content";
+import type { PageEditorContent } from "@/cms/page-editor-types";
+import { queryPageEditor } from "@/cms/queries/page-editor";
 
-import englishContent from "./en.json";
-import japaneseContentJson from "./ja.json";
-
-export type BlogPageContent = LocalizedShape<typeof englishContent>;
-
-const japaneseContent: BlogPageContent = japaneseContentJson;
-const contentByLocale: LocalizedContent<BlogPageContent> = {
-  en: englishContent,
-  ja: japaneseContent,
-};
+export type BlogPageContent = PageEditorContent["blog-page"];
 
 export function getBlogPageContent(locale: Locale) {
-  return getLocalizedContent(contentByLocale, locale);
+  return queryPageEditor("blog-page", locale);
 }

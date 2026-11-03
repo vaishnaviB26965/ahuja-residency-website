@@ -107,7 +107,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getCafeBreezeContent(locale).metadata,
+    metadata: (await getCafeBreezeContent(locale)).metadata,
     path: "/cafe-breeze/",
   });
 }
@@ -117,7 +117,7 @@ export default async function CafeBreezePage({
   searchParams,
 }: CafeBreezePageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getCafeBreezeContent(locale);
+  const content = (await getCafeBreezeContent(locale));
   const review = resolveDesignReview(query.design);
   const design = review.enabled ? review.design : undefined;
   const venueIndex = indexVenues(

@@ -19,6 +19,7 @@ import * as migration_20260924_205237_design_editorial_content from './20260924_
 import * as migration_20261014_050934_upcoming_hotels from './20261014_050934_upcoming_hotels';
 import * as migration_20261030_051449_team_members from './20261030_051449_team_members';
 import * as migration_20261103_062448_homepage from './20261103_062448_homepage';
+import * as migration_20261103_090732_page_editors from './20261103_090732_page_editors';
 
 export const migrations = [
   {
@@ -124,6 +125,11 @@ export const migrations = [
   {
     up: migration_20261103_062448_homepage.up,
     down: migration_20261103_062448_homepage.down,
-    name: '20261103_062448_homepage'
+    name: '20261103_062448_homepage',
+  },
+  {
+    up: migration_20261103_090732_page_editors.up,
+    down: migration_20261103_090732_page_editors.down,
+    name: '20261103_090732_page_editors'
   },
 ];

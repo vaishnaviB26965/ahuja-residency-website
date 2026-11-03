@@ -17,7 +17,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getEventLocationsContent(locale).locations.pune.metadata,
+    metadata: (await getEventLocationsContent(locale)).locations.pune.metadata,
     path: "/pune/",
   });
 }
@@ -27,7 +27,7 @@ export default async function PunePage({
   searchParams,
 }: PunePageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getEventLocationsContent(locale);
+  const content = (await getEventLocationsContent(locale));
   const review = resolveDesignReview(query.design);
 
   return (

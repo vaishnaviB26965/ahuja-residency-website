@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getPropertyListingsContent(locale).serviceApartments.metadata,
+    metadata: (await getPropertyListingsContent(locale)).serviceApartments.metadata,
     path: "/service-apartments/",
   });
 }

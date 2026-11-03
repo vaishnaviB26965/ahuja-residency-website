@@ -8,6 +8,7 @@ import {
 } from "@/cms/access";
 import { getPreviewUrl } from "@/cms/preview-url";
 import { revalidateHomepage } from "@/collections/hooks/revalidateHomepage";
+import { requireEditorTranslations } from "@/collections/hooks/requireEditorTranslations";
 import type { Locale } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/public-urls.mjs";
 
@@ -95,7 +96,7 @@ export const Homepage: GlobalConfig = {
     ],
   }],
   hooks: {
-    afterChange: [revalidateHomepage],
+    afterChange: [requireEditorTranslations, revalidateHomepage],
     beforeChange: [requireAdministratorToPublishGlobal],
     beforeOperation: [requireAdministratorToRestoreGlobalVersion],
   },

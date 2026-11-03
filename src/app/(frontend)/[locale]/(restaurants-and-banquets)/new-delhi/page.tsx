@@ -17,7 +17,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getEventLocationsContent(locale).locations.newDelhi.metadata,
+    metadata: (await getEventLocationsContent(locale)).locations.newDelhi.metadata,
     path: "/new-delhi/",
   });
 }
@@ -27,7 +27,7 @@ export default async function NewDelhiPage({
   searchParams,
 }: NewDelhiPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getEventLocationsContent(locale);
+  const content = (await getEventLocationsContent(locale));
   const review = resolveDesignReview(query.design);
 
   return (

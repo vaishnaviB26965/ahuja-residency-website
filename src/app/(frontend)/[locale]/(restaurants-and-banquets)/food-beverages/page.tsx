@@ -119,7 +119,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getFoodBeveragesContent(locale).metadata,
+    metadata: (await getFoodBeveragesContent(locale)).metadata,
     path: "/food-beverages/",
   });
 }
@@ -129,8 +129,9 @@ export default async function FoodBeveragesPage({
   searchParams,
 }: FoodBeveragesPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getFoodBeveragesContent(locale);
-  const cafeContent = getCafeBreezeContent(locale);
+  const [content, cafeContent, asagaoContent, contact] = await Promise.all([
+    getFoodBeveragesContent(locale), getCafeBreezeContent(locale), getAsagaoContent(locale), getContactContent(locale),
+  ]);
   const venues = await queryVenues(
     locale,
     [...content.restaurants.map(({ venueKey }) => venueKey), ...cafeContent.locationPanel.locations.map(({ venueKey }) => venueKey)],
@@ -140,10 +141,10 @@ export default async function FoodBeveragesPage({
   if (review.design === "new") {
     return (
       <RestaurantsPageNew
-        asagaoContent={getAsagaoContent(locale)}
+        asagaoContent={asagaoContent}
         cafeContent={cafeContent}
         content={content}
-        contactEmail={getContactContent(locale).hero.email}
+        contactEmail={contact.hero.email}
         venues={venues}
       />
     );

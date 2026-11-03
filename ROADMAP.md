@@ -43,6 +43,12 @@ remain compatibility requirements.
 
 ## Content and editorial ownership
 
+- [ ] Resolve the Payload/Next development request-context mismatch after a public
+  page initializes Payload before Admin: authenticated Preview can report that
+  `draftMode` is outside a request scope, and revalidation can lose its cache
+  context. This also reproduces on the released baseline. Use the compiled
+  application (`pnpm build` then `pnpm start`) for CMS release verification.
+
 - [ ] Obtain approved copy and a portrait for Jai’s additional Team profile. Team
   records and portraits are managed in the CMS; biographies remain stored for
   editorial use and the About comparison. Medha’s truncated career-history
@@ -74,11 +80,12 @@ remain compatibility requirements.
   city-count removal and cross-page inconsistencies require current owner review.
 - [ ] Guard Coming Soon navigation when editors remove all announcements; the
   link must not target an absent section. Obtain the approved favicon.
-- [ ] Reconcile the remaining code-owned informational/policy copy and navigation
-  if broader CMS editing is requested. The new-design Homepage has its own editor;
-  Site Settings now supplies existing shell logo/contact/social/footer/SEO overrides.
-  Enquiry routing, WhatsApp destinations, public routes and booking contracts remain
-  code-owned configuration.
+- [ ] Review navigation wording if CMS ownership of shared interface labels is
+  requested. Fixed page editors now own informational/policy copy, both Home
+  designs, photographs, listing introductions and venue capacities; Site Settings
+  supplies shell logo/contact/social/footer/SEO overrides. Enquiry routing,
+  WhatsApp destinations, public routes and booking contracts remain code-owned
+  configuration.
 - [ ] Replace undersized imported Web Story posters with approved full-resolution
   originals. Existing published images can be retained during text edits; newly
   selected posters must satisfy current geometry requirements.

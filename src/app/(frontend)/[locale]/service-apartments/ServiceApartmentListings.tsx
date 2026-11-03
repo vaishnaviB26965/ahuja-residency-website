@@ -21,7 +21,7 @@ export async function ServiceApartmentListings({
   design?: SiteDesign;
   locale: Locale;
 }) {
-  const listingsContent = getPropertyListingsContent(locale);
+  const listingsContent = (await getPropertyListingsContent(locale));
   const content = listingsContent.serviceApartments;
   const localizedApartments = await getPropertyListings(
     locale,
@@ -32,7 +32,7 @@ export async function ServiceApartmentListings({
     : localizedApartments;
 
   if (design === "new") {
-    const redesign = getPropertySearchContent(locale);
+    const redesign = (await getPropertySearchContent(locale));
 
     return (
       <PropertyListingsNew

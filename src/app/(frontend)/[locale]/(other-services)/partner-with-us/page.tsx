@@ -32,7 +32,7 @@ export async function generateMetadata({
   params,
 }: PartnerWithUsPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const { metadata } = getPartnerContent(locale);
+  const { metadata } = (await getPartnerContent(locale));
 
   return getLocalizedPageMetadata({
     locale,
@@ -46,7 +46,7 @@ export default async function PartnerWithUsPage({
   searchParams,
 }: PartnerWithUsPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getPartnerContent(locale);
+  const content = (await getPartnerContent(locale));
   const review = resolveDesignReview(query.design);
   const design = review.enabled ? review.design : undefined;
   const leaders = (await queryTeamMembers(locale)).filter((member) => member.showOnPartner);
@@ -59,7 +59,7 @@ export default async function PartnerWithUsPage({
       {design === "new" ? (
         <PageIntroNew title={content.hero.title} />
       ) : (
-        <ServiceHero title={content.hero.title} />
+        <ServiceHero image={content.hero.image} title={content.hero.title} />
       )}
 
       <ServiceLead

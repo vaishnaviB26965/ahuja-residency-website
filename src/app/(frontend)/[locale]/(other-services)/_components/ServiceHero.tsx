@@ -3,14 +3,16 @@ import { PageHero } from "../../_components/PageHero";
 export function ServiceHero({
   largeTitle = false,
   title,
+  image,
 }: {
   largeTitle?: boolean;
   title: string;
+  image: string;
 }) {
   return (
     <PageHero
       heightClassName="h-[300px] sm:h-[400px]"
-      image="https://ahujaresidences.com/wp-content/uploads/2025/01/3-2.png"
+      image={image}
       overlayClassName={null}
       title={title}
       titleClassName={

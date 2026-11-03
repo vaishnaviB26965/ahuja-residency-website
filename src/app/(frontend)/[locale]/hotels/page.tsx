@@ -23,7 +23,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getPropertyListingsContent(locale).hotels.metadata,
+    metadata: (await getPropertyListingsContent(locale)).hotels.metadata,
     path: "/hotels/",
   });
 }
@@ -47,7 +47,7 @@ export default async function HotelsPage({
     />
     {settings.upcomingHotels?.length ? (
       <section id="coming-soon" aria-labelledby="coming-soon-title" className="mx-auto max-w-[1340px] px-5 py-14 sm:px-10">
-        <h2 id="coming-soon-title" className="font-display text-brand text-3xl">{getPropertyListingsContent(locale).hotels.upcomingTitle}</h2>
+        <h2 id="coming-soon-title" className="font-display text-brand text-3xl">{(await getPropertyListingsContent(locale)).hotels.upcomingTitle}</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
           {settings.upcomingHotels.map((hotel) => (
             <article className="border-rule border-t pt-5" key={hotel.id}>

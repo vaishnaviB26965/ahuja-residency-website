@@ -41,7 +41,7 @@ export function HomeIntroduction({
             className="aspect-square w-full object-cover transition-transform duration-500 hover:scale-105"
             height={500}
             sizes="(max-width: 59.999rem) calc(100vw - 70px), 500px"
-            src="https://ahujaresidences.com/wp-content/uploads/2025/09/home_about_us.webp"
+            src={content.image}
             width={500}
           />
         </Link>

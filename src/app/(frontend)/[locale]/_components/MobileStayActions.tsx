@@ -13,7 +13,7 @@ export async function MobileStayActions({
   filters?: boolean;
 }) {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("mobileStayActions")]);
-  const { phone } = getContactContent(locale as Locale).hero;
+  const { phone } = (await getContactContent(locale as Locale)).hero;
 
   return (
     <nav aria-label={t("label")} className="mobile-stay-actions">

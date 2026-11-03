@@ -21,7 +21,7 @@ export async function HotelListings({
   design?: SiteDesign;
   locale: Locale;
 }) {
-  const listingsContent = getPropertyListingsContent(locale);
+  const listingsContent = (await getPropertyListingsContent(locale));
   const content = listingsContent.hotels;
   const localizedHotels = await getPropertyListings(locale, "hotel");
   const visibleHotels = activeCity
@@ -29,7 +29,7 @@ export async function HotelListings({
     : localizedHotels;
 
   if (design === "new") {
-    const redesign = getPropertySearchContent(locale);
+    const redesign = (await getPropertySearchContent(locale));
 
     return (
       <PropertyListingsNew

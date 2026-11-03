@@ -42,7 +42,7 @@ export default async function GalleryPage({
   ]);
   if (!page || page.pageKey !== "our-gallery") notFound();
   const contact = mapCmsContactCta(settings);
-  const interfaceCopy = getGalleryContent(locale).gallery;
+  const interfaceCopy = (await getGalleryContent(locale)).gallery;
   const hotelGroup = page.galleryGroups.find(({ key }) => key === "hotels");
   const apartmentGroup = page.galleryGroups.find(
     ({ key }) => key === "apartments",

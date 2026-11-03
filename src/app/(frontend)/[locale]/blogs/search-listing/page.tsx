@@ -30,7 +30,7 @@ export async function generateMetadata({
   return getLocalizedPageMetadata({
     locale,
     metadata: {
-      ...getPropertySearchContent(locale).metadata,
+      ...(await getPropertySearchContent(locale)).metadata,
       robots: { follow: false, index: false },
     },
     path: "/blogs/search-listing/",
@@ -43,8 +43,8 @@ export default async function SearchPage({
 }: SearchPageProps) {
   const { locale } = await params;
   const query = await searchParams;
-  const content = getPropertySearchContent(locale);
-  const listingsContent = getPropertyListingsContent(locale);
+  const content = (await getPropertySearchContent(locale));
+  const listingsContent = (await getPropertyListingsContent(locale));
   const filters = resolvePropertySearchFilters(query);
   const review = resolveDesignReview(query.design);
   const [results, t] = await Promise.all([
@@ -68,7 +68,7 @@ export default async function SearchPage({
         listingsContent={listingsContent}
         locale={locale}
         results={results}
-        searchContent={getHomeContent(locale).introduction.search}
+        searchContent={(await getHomeContent(locale)).introduction.search}
       />
     );
   }

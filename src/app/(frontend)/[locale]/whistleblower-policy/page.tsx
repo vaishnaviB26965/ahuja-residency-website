@@ -21,7 +21,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getWhistleblowerPolicyContent(locale).metadata,
+    metadata: (await getWhistleblowerPolicyContent(locale)).metadata,
     path: "/whistleblower-policy/",
   });
 }
@@ -58,7 +58,7 @@ export default async function WhistleblowerPolicyPage({
   searchParams,
 }: WhistleblowerPolicyPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getWhistleblowerPolicyContent(locale);
+  const content = (await getWhistleblowerPolicyContent(locale));
   const usesNewDesign = resolveDesignReview(query.design).design === "new";
 
   return (

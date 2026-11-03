@@ -25,7 +25,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getNewsPageContent(locale).metadata,
+    metadata: (await getNewsPageContent(locale)).metadata,
     path: "/blogs/news/",
   });
 }
@@ -35,7 +35,7 @@ export default async function NewsPage({
   searchParams,
 }: NewsPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getNewsPageContent(locale);
+  const content = (await getNewsPageContent(locale));
   const posts = await getNewsPosts(locale);
   const t = await getTranslations({ locale, namespace: "news" });
   const review = resolveDesignReview(query.design);
@@ -74,7 +74,7 @@ export default async function NewsPage({
     <main id="main-content">
       <PageHero
         heightClassName="h-[306px] nav:h-[323px]"
-        image="https://ahujaresidences.com/wp-content/uploads/2025/04/Copy-of-3.6-scaled.webp"
+        image={content.hero.image}
         title={content.title}
       />
       <section

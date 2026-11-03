@@ -101,8 +101,8 @@ export default async function FaqsPage({
       {resolveDesignReview(query.design).design === "new" ? (
         <HelpPageNew
           contact={contact}
-          contactContent={getContactContent(locale)}
-          content={getHelpContent(locale)}
+          contactContent={(await getContactContent(locale))}
+          content={(await getHelpContent(locale))}
           page={page}
         />
       ) : (

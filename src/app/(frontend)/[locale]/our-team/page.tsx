@@ -16,7 +16,7 @@ type TeamPageProps = {
 
 export async function generateMetadata({ params }: TeamPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const content = getAboutContent(locale);
+  const content = (await getAboutContent(locale));
   return getLocalizedPageMetadata({
     locale,
     path: "/our-team/",
@@ -39,12 +39,15 @@ export default async function TeamPage({ params, searchParams }: TeamPageProps) 
       locale,
     });
   }
+  const [content, members, contact, home] = await Promise.all([
+    getAboutContent(locale), queryTeamMembers(locale), getContactContent(locale), getHomeContent(locale),
+  ]);
   return (
     <TeamPageNew
-      content={getAboutContent(locale)}
-      members={await queryTeamMembers(locale)}
-      contactDetails={getContactContent(locale).hero}
-      hospitalityServices={getHomeContent(locale).hospitalityServices}
+      content={content}
+      members={members}
+      contactDetails={contact.hero}
+      hospitalityServices={home.hospitalityServices}
     />
   );
 }

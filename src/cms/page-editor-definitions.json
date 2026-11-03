@@ -1,0 +1,5145 @@
+{
+  "banquets": {
+    "label": "Banquets",
+    "path": "/banquets/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "image": {
+            "kind": "image"
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "introduction": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "array",
+            "item": {
+              "kind": "textarea",
+              "localized": true
+            },
+            "min": 2,
+            "max": 2,
+            "dbName": "pc0_a0"
+          },
+          "sectionTitle": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "venues": {
+        "kind": "array",
+        "item": {
+          "kind": "group",
+          "fields": {
+            "venueKey": {
+              "kind": "select",
+              "options": [
+                "air-oasis-banquet",
+                "klj-oasis-banquet",
+                "klj-lawns",
+                "mayfield-oasis-banquet"
+              ]
+            },
+            "imageKey": {
+              "kind": "select",
+              "options": [
+                "banquet-card"
+              ]
+            },
+            "details": {
+              "kind": "array",
+              "item": {
+                "kind": "group",
+                "fields": {
+                  "label": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "value": {
+                    "kind": "text",
+                    "localized": true
+                  }
+                }
+              },
+              "min": 3,
+              "max": 3,
+              "dbName": "pc0_a2"
+            },
+            "eyebrow": {
+              "kind": "text",
+              "localized": true
+            },
+            "link": {
+              "kind": "group",
+              "fields": {
+                "href": {
+                  "kind": "text",
+                  "format": "href",
+                  "localized": false
+                },
+                "label": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            }
+          }
+        },
+        "min": 4,
+        "max": 4,
+        "dbName": "pc0_a1"
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "copy": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "phone": {
+            "kind": "text",
+            "localized": false
+          },
+          "href": {
+            "kind": "text",
+            "format": "href",
+            "localized": false
+          }
+        }
+      }
+    },
+    "dbName": "pc0"
+  },
+  "home": {
+    "label": "Homepage (current design)",
+    "path": "/",
+    "fields": {
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "slides": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "description": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "image": {
+                  "kind": "image"
+                },
+                "title": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 4,
+            "max": 4,
+            "dbName": "pc1_a0"
+          },
+          "pauseSlideshow": {
+            "kind": "text",
+            "localized": true
+          },
+          "playSlideshow": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "introduction": {
+        "kind": "group",
+        "fields": {
+          "search": {
+            "kind": "group",
+            "fields": {
+              "ariaLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "locationLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "allLocations": {
+                "kind": "text",
+                "localized": true
+              },
+              "stayLengthLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "allStayLengths": {
+                "kind": "text",
+                "localized": true
+              },
+              "stayLengthLabels": {
+                "kind": "group",
+                "fields": {
+                  "1-day": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "one-month": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "one-month-2": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "10-days": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "2-3-days": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "4-5-days": {
+                    "kind": "text",
+                    "localized": true
+                  }
+                }
+              },
+              "submit": {
+                "kind": "text",
+                "localized": true
+              },
+              "checkInLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "checkOutLabel": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "aboutImageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "moreAboutUs": {
+            "kind": "text",
+            "localized": true
+          },
+          "statisticsAriaLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "statistics": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "label": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "value": {
+                  "kind": "number",
+                  "nullable": false
+                }
+              }
+            },
+            "min": 3,
+            "max": 3,
+            "dbName": "pc1_a1"
+          },
+          "valueSuffix": {
+            "kind": "text",
+            "localized": true
+          },
+          "image": {
+            "kind": "image"
+          }
+        }
+      },
+      "stayOverview": {
+        "kind": "group",
+        "fields": {
+          "business": {
+            "kind": "group",
+            "fields": {
+              "imageAlt": {
+                "kind": "text",
+                "localized": true
+              },
+              "overline": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "introduction": {
+                "kind": "text",
+                "localized": true
+              },
+              "facilitySegments": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "text": {
+                      "kind": "textarea",
+                      "localized": true
+                    },
+                    "emphasis": {
+                      "kind": "checkbox"
+                    }
+                  }
+                },
+                "min": 9,
+                "max": 9,
+                "dbName": "pc1_a2"
+              },
+              "experience": {
+                "kind": "textarea",
+                "localized": true
+              },
+              "closing": {
+                "kind": "text",
+                "localized": true
+              },
+              "linkLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "image": {
+                "kind": "image"
+              }
+            }
+          },
+          "apartments": {
+            "kind": "group",
+            "fields": {
+              "imageAlt": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "paragraphs": {
+                "kind": "array",
+                "item": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "min": 4,
+                "max": 4,
+                "dbName": "pc1_a3"
+              },
+              "linkLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "image": {
+                "kind": "image"
+              }
+            }
+          }
+        }
+      },
+      "stayFeatures": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "description": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "icon": {
+                  "kind": "image"
+                },
+                "title": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 5,
+            "max": 5,
+            "dbName": "pc1_a4"
+          }
+        }
+      },
+      "properties": {
+        "kind": "group",
+        "fields": {
+          "carouselLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "viewMore": {
+            "kind": "text",
+            "localized": true
+          },
+          "pauseCarousel": {
+            "kind": "text",
+            "localized": true
+          },
+          "playCarousel": {
+            "kind": "text",
+            "localized": true
+          },
+          "hotels": {
+            "kind": "group",
+            "fields": {
+              "description": {
+                "kind": "text",
+                "localized": true
+              },
+              "overline": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "previous": {
+                "kind": "text",
+                "localized": true
+              },
+              "next": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "apartments": {
+            "kind": "group",
+            "fields": {
+              "description": {
+                "kind": "text",
+                "localized": true
+              },
+              "overline": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "previous": {
+                "kind": "text",
+                "localized": true
+              },
+              "next": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          }
+        }
+      },
+      "hospitalityServices": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "description": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "href": {
+                  "kind": "text",
+                  "format": "href",
+                  "localized": false
+                },
+                "icon": {
+                  "kind": "image"
+                },
+                "title": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 3,
+            "max": 3,
+            "dbName": "pc1_a5"
+          },
+          "viewMore": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "faqs": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "groups": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "title": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "items": {
+                  "kind": "array",
+                  "item": {
+                    "kind": "group",
+                    "fields": {
+                      "answer": {
+                        "kind": "textarea",
+                        "localized": true
+                      },
+                      "question": {
+                        "kind": "text",
+                        "localized": true
+                      }
+                    }
+                  },
+                  "min": 4,
+                  "max": 4,
+                  "dbName": "pc1_a7"
+                }
+              }
+            },
+            "min": 2,
+            "max": 2,
+            "dbName": "pc1_a6"
+          },
+          "viewMore": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "blog": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "ariaLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "readMore": {
+            "kind": "text",
+            "localized": true
+          },
+          "viewMore": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      }
+    },
+    "dbName": "pc1"
+  },
+  "property-search": {
+    "label": "All stays introduction",
+    "path": "/blogs/search-listing/?design=new",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "title": {
+        "kind": "text",
+        "localized": true
+      },
+      "redesign": {
+        "kind": "group",
+        "fields": {
+          "search": {
+            "kind": "group",
+            "fields": {
+              "ariaLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "locationLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "allLocations": {
+                "kind": "text",
+                "localized": true
+              },
+              "stayLengthLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "allStayLengths": {
+                "kind": "text",
+                "localized": true
+              },
+              "submit": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "filterAriaLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "allStays": {
+            "kind": "text",
+            "localized": true
+          },
+          "hotels": {
+            "kind": "text",
+            "localized": true
+          },
+          "serviceApartments": {
+            "kind": "text",
+            "localized": true
+          },
+          "resultCountSuffix": {
+            "kind": "text",
+            "localized": true
+          },
+          "hotelLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "serviceApartmentLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "viewProperty": {
+            "kind": "text",
+            "localized": true
+          },
+          "emptyTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "clearFilters": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "noResults": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "text",
+            "localized": true
+          },
+          "viewAll": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      }
+    },
+    "dbName": "pc2"
+  },
+  "news-page": {
+    "label": "News listing introductions",
+    "path": "/blogs/news/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "title": {
+        "kind": "text",
+        "localized": true
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "image": {
+            "kind": "image"
+          }
+        }
+      }
+    },
+    "dbName": "pc3"
+  },
+  "venue-capacity": {
+    "label": "Venue capacities and dimensions",
+    "path": "/meetings/",
+    "fields": {
+      "title": {
+        "kind": "text",
+        "localized": true
+      },
+      "caption": {
+        "kind": "text",
+        "localized": true
+      },
+      "hotelVenueLabel": {
+        "kind": "text",
+        "localized": true
+      },
+      "columns": {
+        "kind": "group",
+        "fields": {
+          "area": {
+            "kind": "text",
+            "localized": true
+          },
+          "cluster": {
+            "kind": "text",
+            "localized": true
+          },
+          "theatre": {
+            "kind": "text",
+            "localized": true
+          },
+          "classroom": {
+            "kind": "text",
+            "localized": true
+          },
+          "boardroom": {
+            "kind": "text",
+            "localized": true
+          },
+          "uShape": {
+            "kind": "text",
+            "localized": true
+          },
+          "floating": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "redesign": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "hotelVenueLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "area": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "rows": {
+        "kind": "array",
+        "item": {
+          "kind": "group",
+          "fields": {
+            "area": {
+              "kind": "number",
+              "nullable": true,
+              "optional": true
+            },
+            "boardroom": {
+              "kind": "number",
+              "nullable": true,
+              "optional": true
+            },
+            "classroom": {
+              "kind": "number",
+              "nullable": true,
+              "optional": true
+            },
+            "cluster": {
+              "kind": "number",
+              "nullable": true,
+              "optional": true
+            },
+            "floating": {
+              "kind": "number",
+              "nullable": true,
+              "optional": true
+            },
+            "location": {
+              "kind": "text",
+              "localized": true
+            },
+            "spacerAfter": {
+              "kind": "checkbox"
+            },
+            "theatre": {
+              "kind": "number",
+              "nullable": true,
+              "optional": true
+            },
+            "uShape": {
+              "kind": "number",
+              "nullable": true,
+              "optional": true
+            },
+            "venue": {
+              "kind": "text",
+              "localized": true
+            },
+            "venueKey": {
+              "kind": "select",
+              "options": [
+                "air-oasis-banquet",
+                "air-aura-meeting-room",
+                "air-sky-pavilion",
+                "mayfield-oasis-banquet",
+                "klj-oasis-banquet",
+                "klj-lawns",
+                "sunder-nagar-meeting-room",
+                "parklane-meeting-hall",
+                "cyber-city-2-conference-hall",
+                "jewels-meeting-room",
+                "hays-oasis-banquet",
+                "sage-oasis-banquet"
+              ]
+            }
+          }
+        },
+        "min": 12,
+        "max": 12,
+        "dbName": "pc4_a0"
+      }
+    },
+    "dbName": "pc4"
+  },
+  "contact": {
+    "label": "Contact us and shared contact images",
+    "path": "/contact-us/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "text",
+            "localized": true
+          },
+          "phone": {
+            "kind": "text",
+            "format": "phone",
+            "localized": false
+          },
+          "phoneDisplay": {
+            "kind": "text",
+            "localized": true
+          },
+          "email": {
+            "kind": "text",
+            "format": "email",
+            "localized": false
+          }
+        }
+      },
+      "directories": {
+        "kind": "group",
+        "fields": {
+          "serviceApartments": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "subtitle": {
+                "kind": "text",
+                "localized": true
+              },
+              "items": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "image": {
+                      "kind": "image"
+                    },
+                    "label": {
+                      "kind": "text",
+                      "localized": true
+                    },
+                    "contactName": {
+                      "kind": "text",
+                      "localized": false
+                    },
+                    "phone": {
+                      "kind": "text",
+                      "format": "phone",
+                      "localized": false
+                    }
+                  }
+                },
+                "min": 7,
+                "max": 7,
+                "dbName": "pc5_a0"
+              }
+            }
+          },
+          "hotels": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "subtitle": {
+                "kind": "text",
+                "localized": true
+              },
+              "noteLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "phone": {
+                "kind": "text",
+                "format": "phone",
+                "localized": false
+              },
+              "phoneDisplay": {
+                "kind": "text",
+                "localized": true
+              },
+              "items": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "image": {
+                      "kind": "image"
+                    },
+                    "label": {
+                      "kind": "text",
+                      "localized": true
+                    },
+                    "href": {
+                      "kind": "text",
+                      "format": "href",
+                      "localized": false
+                    }
+                  }
+                },
+                "min": 4,
+                "max": 4,
+                "dbName": "pc5_a1"
+              }
+            }
+          },
+          "events": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "subtitle": {
+                "kind": "text",
+                "localized": true
+              },
+              "noteLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "phones": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "phone": {
+                      "kind": "text",
+                      "format": "phone",
+                      "localized": false
+                    },
+                    "phoneDisplay": {
+                      "kind": "text",
+                      "localized": true
+                    }
+                  }
+                },
+                "min": 2,
+                "max": 2,
+                "dbName": "pc5_a2"
+              },
+              "items": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "image": {
+                      "kind": "image"
+                    },
+                    "label": {
+                      "kind": "text",
+                      "localized": true
+                    },
+                    "href": {
+                      "kind": "text",
+                      "format": "href",
+                      "localized": false
+                    }
+                  }
+                },
+                "min": 3,
+                "max": 3,
+                "dbName": "pc5_a3"
+              }
+            }
+          }
+        }
+      },
+      "office": {
+        "kind": "group",
+        "fields": {
+          "ariaLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "image": {
+            "kind": "image"
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "brandName": {
+            "kind": "text",
+            "localized": false
+          },
+          "email": {
+            "kind": "text",
+            "format": "email",
+            "localized": false
+          },
+          "addressLines": {
+            "kind": "array",
+            "item": {
+              "kind": "text",
+              "localized": true
+            },
+            "min": 2,
+            "max": 2,
+            "dbName": "pc5_a4"
+          },
+          "phone": {
+            "kind": "text",
+            "format": "phone",
+            "localized": false
+          },
+          "phoneDisplay": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "sharedImages": {
+        "kind": "group",
+        "fields": {
+          "background": {
+            "kind": "image"
+          },
+          "courtyard": {
+            "kind": "image"
+          }
+        }
+      }
+    },
+    "dbName": "pc5"
+  },
+  "managed-housing": {
+    "label": "Managed housing",
+    "path": "/managed-housing/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "image": {
+            "kind": "image"
+          }
+        }
+      },
+      "lead": {
+        "kind": "group",
+        "fields": {
+          "label": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "heading": {
+            "kind": "text",
+            "localized": true
+          },
+          "paragraphs": {
+            "kind": "array",
+            "item": {
+              "kind": "textarea",
+              "localized": true
+            },
+            "min": 2,
+            "max": 2,
+            "dbName": "pc6_a0"
+          }
+        }
+      },
+      "features": {
+        "kind": "group",
+        "fields": {
+          "customized": {
+            "kind": "group",
+            "fields": {
+              "image": {
+                "kind": "image"
+              },
+              "imageAlt": {
+                "kind": "text",
+                "localized": true
+              },
+              "overline": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "paragraphs": {
+                "kind": "array",
+                "item": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "min": 2,
+                "max": 2,
+                "dbName": "pc6_a1"
+              }
+            }
+          },
+          "duration": {
+            "kind": "group",
+            "fields": {
+              "image": {
+                "kind": "image"
+              },
+              "imageAlt": {
+                "kind": "text",
+                "localized": true
+              },
+              "overline": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "paragraphs": {
+                "kind": "array",
+                "item": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "min": 2,
+                "max": 2,
+                "dbName": "pc6_a2"
+              }
+            }
+          }
+        }
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "redesign": {
+        "kind": "group",
+        "fields": {
+          "hero": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "description": {
+                "kind": "textarea",
+                "localized": true
+              },
+              "image": {
+                "kind": "image"
+              },
+              "imageAlt": {
+                "kind": "text",
+                "localized": true
+              },
+              "enquiryLabel": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "services": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "items": {
+                "kind": "array",
+                "item": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "min": 9,
+                "max": 9,
+                "dbName": "pc6_a3"
+              },
+              "note": {
+                "kind": "textarea",
+                "localized": true
+              },
+              "managementPrefix": {
+                "kind": "text",
+                "localized": true
+              },
+              "managementLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "managementSuffix": {
+                "kind": "text",
+                "localized": true
+              },
+              "japanesePrefix": {
+                "kind": "text",
+                "localized": true
+              },
+              "japaneseLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "japaneseSuffix": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "process": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "steps": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "title": {
+                      "kind": "text",
+                      "localized": true
+                    },
+                    "description": {
+                      "kind": "text",
+                      "localized": true
+                    }
+                  }
+                },
+                "min": 4,
+                "max": 4,
+                "dbName": "pc6_a4"
+              }
+            }
+          },
+          "contact": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "description": {
+                "kind": "textarea",
+                "localized": true
+              }
+            }
+          },
+          "form": {
+            "kind": "group",
+            "fields": {
+              "ariaLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "companyLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "nameLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "emailLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "emailPlaceholder": {
+                "kind": "text",
+                "localized": true
+              },
+              "phoneLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "phonePlaceholder": {
+                "kind": "text",
+                "localized": true
+              },
+              "cityLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "cityPlaceholder": {
+                "kind": "text",
+                "localized": true
+              },
+              "cities": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "id": {
+                      "kind": "select",
+                      "options": [
+                        "gurugram",
+                        "delhi",
+                        "noida",
+                        "manesar",
+                        "pune",
+                        "mumbai",
+                        "ahmedabad",
+                        "chennai",
+                        "other"
+                      ],
+                      "storageName": "reference"
+                    },
+                    "label": {
+                      "kind": "text",
+                      "localized": true
+                    }
+                  }
+                },
+                "min": 9,
+                "max": 9,
+                "dbName": "pc6_a5"
+              },
+              "areaLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "areaPlaceholder": {
+                "kind": "text",
+                "localized": true
+              },
+              "startLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "durationLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "durationPlaceholder": {
+                "kind": "text",
+                "localized": true
+              },
+              "durations": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "id": {
+                      "kind": "select",
+                      "options": [
+                        "six-to-twelve-months",
+                        "one-to-two-years",
+                        "two-plus-years",
+                        "undecided"
+                      ],
+                      "storageName": "reference"
+                    },
+                    "label": {
+                      "kind": "text",
+                      "localized": true
+                    }
+                  }
+                },
+                "min": 4,
+                "max": 4,
+                "dbName": "pc6_a6"
+              },
+              "residentsLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "unitsLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "messageLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "messagePlaceholder": {
+                "kind": "text",
+                "localized": true
+              },
+              "submitLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "status": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "mobile": {
+            "kind": "group",
+            "fields": {
+              "ariaLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "enquiryLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "callLabel": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "dbName": "pc6"
+  },
+  "hospitality-services": {
+    "label": "Hospitality services",
+    "path": "/hospitality-services/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "image": {
+            "kind": "image"
+          }
+        }
+      },
+      "services": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "description": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "icon": {
+                  "kind": "image"
+                },
+                "title": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 9,
+            "max": 9,
+            "dbName": "pc7_a0"
+          }
+        }
+      },
+      "assets": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "maintenance": {
+            "kind": "group",
+            "fields": {
+              "image": {
+                "kind": "image"
+              },
+              "imageAlt": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "points": {
+                "kind": "array",
+                "item": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "min": 3,
+                "max": 3,
+                "dbName": "pc7_a1"
+              }
+            }
+          },
+          "tenancy": {
+            "kind": "group",
+            "fields": {
+              "image": {
+                "kind": "image"
+              },
+              "imageAlt": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "points": {
+                "kind": "array",
+                "item": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "min": 3,
+                "max": 3,
+                "dbName": "pc7_a2"
+              }
+            }
+          },
+          "tailored": {
+            "kind": "group",
+            "fields": {
+              "image": {
+                "kind": "image"
+              },
+              "imageAlt": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "points": {
+                "kind": "array",
+                "item": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "min": 3,
+                "max": 3,
+                "dbName": "pc7_a3"
+              }
+            }
+          }
+        }
+      },
+      "contacts": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "projects": {
+            "kind": "group",
+            "fields": {
+              "description": {
+                "kind": "text",
+                "localized": true
+              },
+              "href": {
+                "kind": "text",
+                "format": "href",
+                "localized": false
+              },
+              "name": {
+                "kind": "text",
+                "localized": true
+              },
+              "phone": {
+                "kind": "text",
+                "format": "phone",
+                "localized": false
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "facilities": {
+            "kind": "group",
+            "fields": {
+              "description": {
+                "kind": "text",
+                "localized": true
+              },
+              "href": {
+                "kind": "text",
+                "format": "href",
+                "localized": false
+              },
+              "name": {
+                "kind": "text",
+                "localized": true
+              },
+              "phone": {
+                "kind": "text",
+                "format": "phone",
+                "localized": false
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "digital": {
+            "kind": "group",
+            "fields": {
+              "description": {
+                "kind": "text",
+                "localized": true
+              },
+              "email": {
+                "kind": "text",
+                "format": "email",
+                "localized": false
+              },
+              "href": {
+                "kind": "text",
+                "format": "href",
+                "localized": false
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          }
+        }
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      }
+    },
+    "dbName": "pc7"
+  },
+  "gallery": {
+    "label": "Gallery labels",
+    "path": "/our-gallery/",
+    "fields": {
+      "gallery": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "categoriesLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "categories": {
+            "kind": "group",
+            "fields": {
+              "hotels": {
+                "kind": "text",
+                "localized": true
+              },
+              "apartments": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "panelLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "imageLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "openImageLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "genericImageLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "closeImageLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "previousImageLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "nextImageLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "imageCountLabel": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      }
+    },
+    "dbName": "pc8"
+  },
+  "restaurants-banquet": {
+    "label": "Restaurants and banquets",
+    "path": "/restaurants-banquet/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "image": {
+            "kind": "image"
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "redesign": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "requestProposal": {
+            "kind": "text",
+            "localized": true
+          },
+          "seeCapacities": {
+            "kind": "text",
+            "localized": true
+          },
+          "eventTypesTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "contactTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "eventDescriptions": {
+            "kind": "array",
+            "item": {
+              "kind": "text",
+              "localized": true
+            },
+            "min": 4,
+            "max": 4,
+            "dbName": "pc9_a0"
+          },
+          "gallery": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "alt": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "image": {
+                  "kind": "image"
+                }
+              }
+            },
+            "min": 3,
+            "max": 3,
+            "dbName": "pc9_a1"
+          },
+          "eventTitles": {
+            "kind": "array",
+            "item": {
+              "kind": "text",
+              "localized": true
+            },
+            "min": 4,
+            "max": 4,
+            "dbName": "pc9_a2"
+          },
+          "contactDescription": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "story": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "array",
+            "item": {
+              "kind": "textarea",
+              "localized": true
+            },
+            "min": 2,
+            "max": 2,
+            "dbName": "pc9_a3"
+          },
+          "url": {
+            "kind": "text",
+            "format": "url",
+            "localized": false
+          }
+        }
+      },
+      "primeLocations": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "cards": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "alt": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "href": {
+                  "kind": "text",
+                  "format": "href",
+                  "localized": false
+                },
+                "image": {
+                  "kind": "image"
+                },
+                "title": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 3,
+            "max": 3,
+            "dbName": "pc9_a4"
+          }
+        }
+      },
+      "eventTypes": {
+        "kind": "array",
+        "item": {
+          "kind": "group",
+          "fields": {
+            "alt": {
+              "kind": "text",
+              "localized": true
+            },
+            "description": {
+              "kind": "array",
+              "item": {
+                "kind": "textarea",
+                "localized": true
+              },
+              "min": 2,
+              "max": 2,
+              "dbName": "pc9_a6"
+            },
+            "eyebrow": {
+              "kind": "text",
+              "localized": true
+            },
+            "image": {
+              "kind": "image"
+            },
+            "link": {
+              "kind": "group",
+              "fields": {
+                "href": {
+                  "kind": "text",
+                  "format": "href",
+                  "localized": false
+                },
+                "label": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "title": {
+              "kind": "text",
+              "localized": true
+            }
+          }
+        },
+        "min": 4,
+        "max": 4,
+        "dbName": "pc9_a5"
+      },
+      "testimonials": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "previousLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "nextLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "name": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "quote": {
+                  "kind": "textarea",
+                  "localized": true
+                }
+              }
+            },
+            "min": 3,
+            "max": 3,
+            "dbName": "pc9_a7"
+          }
+        }
+      },
+      "venueLocations": {
+        "kind": "array",
+        "item": {
+          "kind": "group",
+          "fields": {
+            "alt": {
+              "kind": "text",
+              "localized": true
+            },
+            "description": {
+              "kind": "array",
+              "item": {
+                "kind": "textarea",
+                "localized": true
+              },
+              "min": 1,
+              "max": 1,
+              "dbName": "pc9_a9"
+            },
+            "eyebrow": {
+              "kind": "text",
+              "localized": true
+            },
+            "image": {
+              "kind": "image"
+            },
+            "link": {
+              "kind": "group",
+              "fields": {
+                "href": {
+                  "kind": "text",
+                  "format": "href",
+                  "localized": false
+                },
+                "label": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "title": {
+              "kind": "text",
+              "localized": true
+            }
+          }
+        },
+        "min": 3,
+        "max": 3,
+        "dbName": "pc9_a8"
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "copy": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "phone": {
+            "kind": "text",
+            "localized": false
+          },
+          "href": {
+            "kind": "text",
+            "format": "href",
+            "localized": false
+          }
+        }
+      }
+    },
+    "dbName": "pc9"
+  },
+  "property-listings": {
+    "label": "Hotel and apartment listing copy",
+    "path": "/hotels/",
+    "fields": {
+      "cities": {
+        "kind": "group",
+        "fields": {
+          "Ahmedabad": {
+            "kind": "text",
+            "localized": true
+          },
+          "Chennai": {
+            "kind": "text",
+            "localized": true
+          },
+          "Delhi": {
+            "kind": "text",
+            "localized": true
+          },
+          "Gurugram": {
+            "kind": "text",
+            "localized": true
+          },
+          "Mumbai": {
+            "kind": "text",
+            "localized": true
+          },
+          "Noida": {
+            "kind": "text",
+            "localized": true
+          },
+          "Pune": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "hotels": {
+        "kind": "group",
+        "fields": {
+          "metadata": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "description": {
+                "kind": "textarea",
+                "localized": true
+              }
+            }
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "cityPrompt": {
+            "kind": "text",
+            "localized": true
+          },
+          "filterPlaceholder": {
+            "kind": "text",
+            "localized": true
+          },
+          "cityMetadata": {
+            "kind": "group",
+            "fields": {
+              "Delhi": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "description": {
+                    "kind": "textarea",
+                    "localized": true
+                  }
+                }
+              },
+              "Gurugram": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "description": {
+                    "kind": "textarea",
+                    "localized": true
+                  }
+                }
+              },
+              "Noida": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "description": {
+                    "kind": "textarea",
+                    "localized": true
+                  }
+                }
+              },
+              "Pune": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "description": {
+                    "kind": "textarea",
+                    "localized": true
+                  }
+                }
+              }
+            }
+          },
+          "upcomingTitle": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "serviceApartments": {
+        "kind": "group",
+        "fields": {
+          "metadata": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "description": {
+                "kind": "textarea",
+                "localized": true
+              }
+            }
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "cityPrompt": {
+            "kind": "text",
+            "localized": true
+          },
+          "filterPlaceholder": {
+            "kind": "text",
+            "localized": true
+          },
+          "cityMetadata": {
+            "kind": "group",
+            "fields": {
+              "Ahmedabad": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  }
+                }
+              },
+              "Chennai": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  }
+                }
+              },
+              "Delhi": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "description": {
+                    "kind": "textarea",
+                    "localized": true
+                  }
+                }
+              },
+              "Gurugram": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "description": {
+                    "kind": "textarea",
+                    "localized": true
+                  }
+                }
+              },
+              "Mumbai": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dbName": "pc10"
+  },
+  "event-locations": {
+    "label": "Event destinations: Gurugram, Delhi and Pune",
+    "path": "/new-delhi/",
+    "fields": {
+      "exploreLabel": {
+        "kind": "text",
+        "localized": true
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "copy": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "phone": {
+            "kind": "text",
+            "localized": false
+          },
+          "href": {
+            "kind": "text",
+            "format": "href",
+            "localized": false
+          }
+        }
+      },
+      "locations": {
+        "kind": "group",
+        "fields": {
+          "gurugram": {
+            "kind": "group",
+            "fields": {
+              "metadata": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "description": {
+                    "kind": "textarea",
+                    "localized": true
+                  }
+                }
+              },
+              "description": {
+                "kind": "textarea",
+                "localized": true
+              },
+              "eyebrow": {
+                "kind": "text",
+                "localized": true
+              },
+              "image": {
+                "kind": "image"
+              },
+              "heroTitle": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "groups": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "href": {
+                      "kind": "text",
+                      "format": "href",
+                      "localized": false
+                    },
+                    "featuredCard": {
+                      "kind": "group",
+                      "fields": {
+                        "venueKey": {
+                          "kind": "select",
+                          "options": [
+                            "air-oasis-banquet",
+                            "klj-oasis-banquet",
+                            "parklane-meeting-hall"
+                          ],
+                          "optional": true
+                        },
+                        "imageKey": {
+                          "kind": "select",
+                          "options": [
+                            "location-card"
+                          ],
+                          "optional": true
+                        },
+                        "image": {
+                          "kind": "image",
+                          "optional": true
+                        },
+                        "title": {
+                          "kind": "text",
+                          "localized": true,
+                          "optional": true
+                        }
+                      },
+                      "variants": [
+                        [
+                          "imageKey",
+                          "venueKey"
+                        ],
+                        [
+                          "image",
+                          "title"
+                        ]
+                      ]
+                    },
+                    "supportingCards": {
+                      "kind": "array",
+                      "item": {
+                        "kind": "group",
+                        "fields": {
+                          "venueKey": {
+                            "kind": "select",
+                            "options": [
+                              "air-aura-meeting-room",
+                              "air-cafe-breeze",
+                              "air-sky-pavilion",
+                              "klj-lawns",
+                              "klj-asagao",
+                              "mayfield-cafe-breeze",
+                              "mayfield-oasis-banquet",
+                              "cyber-city-2-conference-hall"
+                            ],
+                            "optional": true
+                          },
+                          "imageKey": {
+                            "kind": "select",
+                            "options": [
+                              "location-card"
+                            ],
+                            "optional": true
+                          },
+                          "image": {
+                            "kind": "image",
+                            "optional": true
+                          },
+                          "title": {
+                            "kind": "text",
+                            "localized": true,
+                            "optional": true
+                          }
+                        },
+                        "variants": [
+                          [
+                            "imageKey",
+                            "venueKey"
+                          ],
+                          [
+                            "image",
+                            "title"
+                          ]
+                        ]
+                      },
+                      "min": 2,
+                      "max": 3,
+                      "dbName": "pc11_a1"
+                    },
+                    "title": {
+                      "kind": "text",
+                      "localized": true
+                    }
+                  }
+                },
+                "min": 5,
+                "max": 5,
+                "dbName": "pc11_a0"
+              }
+            }
+          },
+          "newDelhi": {
+            "kind": "group",
+            "fields": {
+              "metadata": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  }
+                }
+              },
+              "description": {
+                "kind": "textarea",
+                "localized": true
+              },
+              "eyebrow": {
+                "kind": "text",
+                "localized": true
+              },
+              "image": {
+                "kind": "image"
+              },
+              "heroTitle": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "groups": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "href": {
+                      "kind": "text",
+                      "format": "href",
+                      "localized": false
+                    },
+                    "featuredCard": {
+                      "kind": "group",
+                      "fields": {
+                        "image": {
+                          "kind": "image"
+                        },
+                        "title": {
+                          "kind": "text",
+                          "localized": true
+                        }
+                      }
+                    },
+                    "supportingCards": {
+                      "kind": "array",
+                      "item": {
+                        "kind": "group",
+                        "fields": {
+                          "venueKey": {
+                            "kind": "select",
+                            "options": [
+                              "sunder-nagar-meeting-room"
+                            ],
+                            "optional": true
+                          },
+                          "imageKey": {
+                            "kind": "select",
+                            "options": [
+                              "location-card"
+                            ],
+                            "optional": true
+                          },
+                          "image": {
+                            "kind": "image",
+                            "optional": true
+                          },
+                          "title": {
+                            "kind": "text",
+                            "localized": true,
+                            "optional": true
+                          }
+                        },
+                        "variants": [
+                          [
+                            "imageKey",
+                            "venueKey"
+                          ],
+                          [
+                            "image",
+                            "title"
+                          ]
+                        ]
+                      },
+                      "min": 2,
+                      "max": 2,
+                      "dbName": "pc11_a3"
+                    },
+                    "title": {
+                      "kind": "text",
+                      "localized": true
+                    }
+                  }
+                },
+                "min": 1,
+                "max": 1,
+                "dbName": "pc11_a2"
+              }
+            }
+          },
+          "pune": {
+            "kind": "group",
+            "fields": {
+              "metadata": {
+                "kind": "group",
+                "fields": {
+                  "title": {
+                    "kind": "text",
+                    "localized": true
+                  }
+                }
+              },
+              "description": {
+                "kind": "textarea",
+                "localized": true
+              },
+              "eyebrow": {
+                "kind": "text",
+                "localized": true
+              },
+              "image": {
+                "kind": "image"
+              },
+              "heroTitle": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "groups": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "href": {
+                      "kind": "text",
+                      "format": "href",
+                      "localized": false
+                    },
+                    "featuredCard": {
+                      "kind": "group",
+                      "fields": {
+                        "venueKey": {
+                          "kind": "select",
+                          "options": [
+                            "jewels-meeting-room"
+                          ]
+                        },
+                        "imageKey": {
+                          "kind": "select",
+                          "options": [
+                            "location-card"
+                          ]
+                        }
+                      }
+                    },
+                    "supportingCards": {
+                      "kind": "array",
+                      "item": {
+                        "kind": "group",
+                        "fields": {
+                          "image": {
+                            "kind": "image"
+                          },
+                          "title": {
+                            "kind": "text",
+                            "localized": true
+                          }
+                        }
+                      },
+                      "min": 2,
+                      "max": 2,
+                      "dbName": "pc11_a5"
+                    }
+                  }
+                },
+                "min": 1,
+                "max": 1,
+                "dbName": "pc11_a4"
+              }
+            }
+          }
+        }
+      }
+    },
+    "dbName": "pc11"
+  },
+  "blog-page": {
+    "label": "Blog listing introductions",
+    "path": "/blogs/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "title": {
+        "kind": "text",
+        "localized": true
+      },
+      "redesign": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "text",
+            "localized": true
+          },
+          "categoryLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "morePostsLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "previousPostsLabel": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      }
+    },
+    "dbName": "pc12"
+  },
+  "about": {
+    "label": "About us and Team introductions",
+    "path": "/about-us/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "image": {
+            "kind": "image"
+          }
+        }
+      },
+      "introduction": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "label": {
+            "kind": "text",
+            "localized": true
+          },
+          "brandName": {
+            "kind": "text",
+            "localized": false
+          },
+          "paragraphs": {
+            "kind": "array",
+            "item": {
+              "kind": "textarea",
+              "localized": true
+            },
+            "min": 4,
+            "max": 4,
+            "dbName": "pc13_a0"
+          },
+          "statisticsAriaLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "statistics": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "label": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "value": {
+                  "kind": "number",
+                  "nullable": false
+                }
+              }
+            },
+            "min": 3,
+            "max": 3,
+            "dbName": "pc13_a1"
+          },
+          "valueSuffix": {
+            "kind": "text",
+            "localized": true
+          },
+          "image": {
+            "kind": "image"
+          }
+        }
+      },
+      "offerings": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "description": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "icon": {
+                  "kind": "select",
+                  "options": [
+                    "hotel",
+                    "apartments",
+                    "housing",
+                    "hospitality"
+                  ]
+                },
+                "points": {
+                  "kind": "array",
+                  "item": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "min": 3,
+                  "max": 3,
+                  "dbName": "pc13_a3"
+                },
+                "title": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 4,
+            "max": 4,
+            "dbName": "pc13_a2"
+          }
+        }
+      },
+      "promise": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "hotels": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "imageAlt": {
+                "kind": "text",
+                "localized": true
+              },
+              "paragraphs": {
+                "kind": "array",
+                "item": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "min": 2,
+                "max": 2,
+                "dbName": "pc13_a4"
+              },
+              "image": {
+                "kind": "image"
+              }
+            }
+          },
+          "apartments": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "lead": {
+                "kind": "text",
+                "localized": true
+              },
+              "paragraphs": {
+                "kind": "array",
+                "item": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "min": 2,
+                "max": 2,
+                "dbName": "pc13_a5"
+              },
+              "points": {
+                "kind": "array",
+                "item": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "min": 3,
+                "max": 3,
+                "dbName": "pc13_a6"
+              },
+              "closing": {
+                "kind": "text",
+                "localized": true
+              },
+              "bookNow": {
+                "kind": "text",
+                "localized": true
+              },
+              "imageAlt": {
+                "kind": "text",
+                "localized": true
+              },
+              "image": {
+                "kind": "image"
+              }
+            }
+          }
+        }
+      },
+      "values": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "description": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "icon": {
+                  "kind": "image"
+                },
+                "title": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 5,
+            "max": 5,
+            "dbName": "pc13_a7"
+          }
+        }
+      },
+      "directors": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "knowMore": {
+            "kind": "text",
+            "localized": true
+          },
+          "closeProfile": {
+            "kind": "text",
+            "localized": true
+          },
+          "linkedinLabel": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "team": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "linkedinLabel": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "redesign": {
+        "kind": "group",
+        "fields": {
+          "storyTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "beginningLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "todayLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "exploreAllStays": {
+            "kind": "text",
+            "localized": true
+          },
+          "historyImageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "beginning": {
+            "kind": "array",
+            "item": {
+              "kind": "textarea",
+              "localized": true
+            },
+            "min": 2,
+            "max": 2,
+            "dbName": "pc13_a8"
+          },
+          "today": {
+            "kind": "array",
+            "item": {
+              "kind": "textarea",
+              "localized": true
+            },
+            "min": 3,
+            "max": 3,
+            "dbName": "pc13_a9"
+          },
+          "sisterTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "sisterDescription": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "teamIntroduction": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "teamTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "boardTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "leadershipTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "leadershipDescription": {
+            "kind": "text",
+            "localized": true
+          },
+          "learnAbout": {
+            "kind": "text",
+            "localized": true
+          },
+          "sisterDescriptions": {
+            "kind": "array",
+            "item": {
+              "kind": "text",
+              "localized": true
+            },
+            "min": 3,
+            "max": 3,
+            "dbName": "pc13_a10"
+          },
+          "lessLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "linkedinLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "historyImage": {
+            "kind": "image"
+          }
+        }
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      }
+    },
+    "dbName": "pc13"
+  },
+  "asagao": {
+    "label": "Asagao",
+    "path": "/asagao/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "venueKey": {
+            "kind": "select",
+            "options": [
+              "klj-asagao"
+            ]
+          },
+          "imageKey": {
+            "kind": "select",
+            "options": [
+              "hero"
+            ]
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "introduction": {
+        "kind": "group",
+        "fields": {
+          "eyebrow": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "features": {
+        "kind": "group",
+        "fields": {
+          "experience": {
+            "kind": "group",
+            "fields": {
+              "imageKey": {
+                "kind": "select",
+                "options": [
+                  "hero"
+                ]
+              },
+              "description": {
+                "kind": "array",
+                "item": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "min": 1,
+                "max": 1,
+                "dbName": "pc14_a0"
+              },
+              "eyebrow": {
+                "kind": "text",
+                "localized": true
+              },
+              "link": {
+                "kind": "group",
+                "fields": {
+                  "href": {
+                    "kind": "text",
+                    "format": "href",
+                    "localized": false
+                  },
+                  "label": {
+                    "kind": "text",
+                    "localized": true
+                  }
+                }
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "menu": {
+            "kind": "group",
+            "fields": {
+              "imageKey": {
+                "kind": "select",
+                "options": [
+                  "menu"
+                ]
+              },
+              "description": {
+                "kind": "array",
+                "item": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "min": 1,
+                "max": 1,
+                "dbName": "pc14_a1"
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "atmosphere": {
+            "kind": "group",
+            "fields": {
+              "imageKey": {
+                "kind": "select",
+                "options": [
+                  "atmosphere"
+                ]
+              },
+              "description": {
+                "kind": "array",
+                "item": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "min": 2,
+                "max": 2,
+                "dbName": "pc14_a2"
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          }
+        }
+      },
+      "facts": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "title": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "description": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 3,
+            "max": 3,
+            "dbName": "pc14_a3"
+          }
+        }
+      },
+      "location": {
+        "kind": "group",
+        "fields": {
+          "imageKey": {
+            "kind": "select",
+            "options": [
+              "atmosphere"
+            ]
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "details": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "label": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "value": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 2,
+            "max": 2,
+            "dbName": "pc14_a4"
+          },
+          "map": {
+            "kind": "group",
+            "fields": {
+              "href": {
+                "kind": "text",
+                "format": "href",
+                "localized": false
+              },
+              "label": {
+                "kind": "text",
+                "localized": true
+              },
+              "title": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          }
+        }
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "copy": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "phone": {
+            "kind": "text",
+            "localized": false
+          },
+          "href": {
+            "kind": "text",
+            "format": "href",
+            "localized": false
+          }
+        }
+      }
+    },
+    "dbName": "pc14"
+  },
+  "status-pages": {
+    "label": "Thank you and booking confirmation",
+    "path": "/thank-you/",
+    "fields": {
+      "thankYou": {
+        "kind": "group",
+        "fields": {
+          "metadata": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "heroTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "image": {
+            "kind": "image"
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "message": {
+            "kind": "text",
+            "localized": true
+          },
+          "home": {
+            "kind": "group",
+            "fields": {
+              "href": {
+                "kind": "text",
+                "format": "href",
+                "localized": false
+              },
+              "label": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "redesign": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              },
+              "notice": {
+                "kind": "text",
+                "localized": true
+              },
+              "nextTitle": {
+                "kind": "text",
+                "localized": true
+              },
+              "steps": {
+                "kind": "array",
+                "item": {
+                  "kind": "group",
+                  "fields": {
+                    "title": {
+                      "kind": "text",
+                      "localized": true
+                    },
+                    "description": {
+                      "kind": "text",
+                      "localized": true
+                    }
+                  }
+                },
+                "min": 3,
+                "max": 3,
+                "dbName": "pc15_a0"
+              },
+              "contactTitle": {
+                "kind": "text",
+                "localized": true
+              },
+              "contactDescription": {
+                "kind": "text",
+                "localized": true
+              },
+              "directLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "homeLabel": {
+                "kind": "text",
+                "localized": true
+              },
+              "staysLabel": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          }
+        }
+      },
+      "bookingConfirmation": {
+        "kind": "group",
+        "fields": {
+          "metadata": {
+            "kind": "group",
+            "fields": {
+              "title": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          },
+          "heroTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "providerStatus": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "supportGuidance": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "phone": {
+            "kind": "text",
+            "format": "phone",
+            "localized": false
+          },
+          "callLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "contact": {
+            "kind": "group",
+            "fields": {
+              "href": {
+                "kind": "text",
+                "format": "href",
+                "localized": false
+              },
+              "label": {
+                "kind": "text",
+                "localized": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "dbName": "pc15"
+  },
+  "partner": {
+    "label": "Partner with us",
+    "path": "/partner-with-us/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "image": {
+            "kind": "image"
+          }
+        }
+      },
+      "lead": {
+        "kind": "group",
+        "fields": {
+          "label": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "paragraphs": {
+            "kind": "array",
+            "item": {
+              "kind": "textarea",
+              "localized": true
+            },
+            "min": 3,
+            "max": 3,
+            "dbName": "pc16_a0"
+          }
+        }
+      },
+      "differences": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "description": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "icon": {
+                  "kind": "select",
+                  "options": [
+                    "portfolio",
+                    "location",
+                    "experience",
+                    "operations",
+                    "reputation"
+                  ]
+                },
+                "title": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 5,
+            "max": 5,
+            "dbName": "pc16_a1"
+          }
+        }
+      },
+      "reasons": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "description": {
+                  "kind": "textarea",
+                  "localized": true
+                },
+                "icon": {
+                  "kind": "image"
+                },
+                "title": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 5,
+            "max": 5,
+            "dbName": "pc16_a2"
+          }
+        }
+      },
+      "leadership": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "knowMore": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      }
+    },
+    "dbName": "pc16"
+  },
+  "whistleblower-policy": {
+    "label": "Whistleblower policy",
+    "path": "/whistleblower-policy/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "introduction": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "paragraphs": {
+            "kind": "array",
+            "item": {
+              "kind": "textarea",
+              "localized": true
+            },
+            "min": 2,
+            "max": 2,
+            "dbName": "pc17_a0"
+          }
+        }
+      },
+      "reportable": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "introduction": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "text",
+              "localized": true
+            },
+            "min": 6,
+            "max": 6,
+            "dbName": "pc17_a1"
+          }
+        }
+      },
+      "reporting": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "introduction": {
+            "kind": "text",
+            "localized": true
+          },
+          "emailLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "email": {
+            "kind": "text",
+            "format": "email",
+            "localized": false
+          },
+          "writtenLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "recipientTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "contactName": {
+            "kind": "text",
+            "localized": false
+          },
+          "addressLines": {
+            "kind": "array",
+            "item": {
+              "kind": "text",
+              "localized": true
+            },
+            "min": 2,
+            "max": 2,
+            "dbName": "pc17_a2"
+          },
+          "anonymity": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "applicability": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "introduction": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "text",
+              "localized": true
+            },
+            "min": 4,
+            "max": 4,
+            "dbName": "pc17_a3"
+          }
+        }
+      },
+      "commitments": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "text",
+              "localized": true
+            },
+            "min": 4,
+            "max": 4,
+            "dbName": "pc17_a4"
+          }
+        }
+      },
+      "exclusions": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "introduction": {
+            "kind": "text",
+            "localized": true
+          },
+          "items": {
+            "kind": "array",
+            "item": {
+              "kind": "text",
+              "localized": true
+            },
+            "min": 5,
+            "max": 5,
+            "dbName": "pc17_a5"
+          }
+        }
+      },
+      "responsibility": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "paragraphs": {
+            "kind": "array",
+            "item": {
+              "kind": "text",
+              "localized": true
+            },
+            "min": 3,
+            "max": 3,
+            "dbName": "pc17_a6"
+          }
+        }
+      }
+    },
+    "dbName": "pc17"
+  },
+  "food-beverages": {
+    "label": "Dining",
+    "path": "/food-beverages/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "image": {
+            "kind": "image"
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "introduction": {
+        "kind": "group",
+        "fields": {
+          "eyebrow": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "array",
+            "item": {
+              "kind": "textarea",
+              "localized": true
+            },
+            "min": 2,
+            "max": 2,
+            "dbName": "pc18_a0"
+          }
+        }
+      },
+      "restaurants": {
+        "kind": "array",
+        "item": {
+          "kind": "group",
+          "fields": {
+            "venueKey": {
+              "kind": "select",
+              "options": [
+                "air-cafe-breeze",
+                "klj-asagao",
+                "klj-cafe-breeze",
+                "mayfield-cafe-breeze",
+                "jewels-atrium-restaurant"
+              ]
+            },
+            "imageKey": {
+              "kind": "select",
+              "options": [
+                "food-card"
+              ]
+            },
+            "link": {
+              "kind": "group",
+              "fields": {
+                "href": {
+                  "kind": "text",
+                  "format": "href",
+                  "localized": false
+                },
+                "label": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            }
+          }
+        },
+        "min": 5,
+        "max": 5,
+        "dbName": "pc18_a1"
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "copy": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "phone": {
+            "kind": "text",
+            "localized": false
+          },
+          "href": {
+            "kind": "text",
+            "format": "href",
+            "localized": false
+          }
+        }
+      },
+      "redesign": {
+        "kind": "group",
+        "fields": {
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "locationsTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "locationsDescription": {
+            "kind": "text",
+            "localized": true
+          },
+          "cafeDescription": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "asagaoTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "asagaoDescription": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "contactTitle": {
+            "kind": "text",
+            "localized": true
+          },
+          "heroAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "cafeAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "cafeDetails": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "label": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "value": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "dbName": "pc18_a2"
+          },
+          "barAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "cafeEyebrow": {
+            "kind": "text",
+            "localized": true
+          },
+          "cafeLocationsLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "bookTable": {
+            "kind": "text",
+            "localized": true
+          },
+          "contactDescription": {
+            "kind": "text",
+            "localized": true
+          },
+          "callLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "cafeLocationsLink": {
+            "kind": "text",
+            "localized": true
+          },
+          "asagaoLink": {
+            "kind": "text",
+            "localized": true
+          },
+          "locationsLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "directionsLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "heroImage": {
+            "kind": "image"
+          },
+          "cafeImage": {
+            "kind": "image"
+          },
+          "asagaoImage": {
+            "kind": "image"
+          }
+        }
+      }
+    },
+    "dbName": "pc18"
+  },
+  "meetings": {
+    "label": "Meetings",
+    "path": "/meetings/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "image": {
+            "kind": "image"
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "introduction": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          }
+        }
+      },
+      "locations": {
+        "kind": "array",
+        "item": {
+          "kind": "group",
+          "fields": {
+            "id": {
+              "kind": "select",
+              "options": [
+                "gurugram",
+                "pune",
+                "delhi"
+              ],
+              "storageName": "reference"
+            },
+            "title": {
+              "kind": "text",
+              "localized": true
+            },
+            "rooms": {
+              "kind": "array",
+              "item": {
+                "kind": "group",
+                "fields": {
+                  "venueKey": {
+                    "kind": "select",
+                    "options": [
+                      "air-aura-meeting-room",
+                      "air-sky-pavilion",
+                      "parklane-meeting-hall",
+                      "cyber-city-2-conference-hall",
+                      "jewels-meeting-room",
+                      "sunder-nagar-meeting-room"
+                    ]
+                  },
+                  "imageKey": {
+                    "kind": "select",
+                    "options": [
+                      "meeting-card"
+                    ]
+                  },
+                  "details": {
+                    "kind": "array",
+                    "item": {
+                      "kind": "group",
+                      "fields": {
+                        "label": {
+                          "kind": "text",
+                          "localized": true
+                        },
+                        "value": {
+                          "kind": "text",
+                          "localized": true
+                        }
+                      }
+                    },
+                    "min": 1,
+                    "max": 3,
+                    "dbName": "pc19_a2"
+                  },
+                  "eyebrow": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "link": {
+                    "kind": "group",
+                    "fields": {
+                      "href": {
+                        "kind": "text",
+                        "format": "href",
+                        "localized": false
+                      },
+                      "label": {
+                        "kind": "text",
+                        "localized": true
+                      }
+                    }
+                  }
+                }
+              },
+              "min": 1,
+              "max": 4,
+              "dbName": "pc19_a1"
+            }
+          }
+        },
+        "min": 3,
+        "max": 3,
+        "dbName": "pc19_a0"
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "copy": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "phone": {
+            "kind": "text",
+            "localized": false
+          },
+          "href": {
+            "kind": "text",
+            "format": "href",
+            "localized": false
+          }
+        }
+      }
+    },
+    "dbName": "pc19"
+  },
+  "destination-gurugram": {
+    "label": "Gurugram destination (new design)",
+    "path": "/gurugram/?design=new",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "breadcrumbAriaLabel": {
+        "kind": "text",
+        "localized": true
+      },
+      "breadcrumbHome": {
+        "kind": "text",
+        "localized": true
+      },
+      "breadcrumbSection": {
+        "kind": "text",
+        "localized": true
+      },
+      "title": {
+        "kind": "text",
+        "localized": true
+      },
+      "introduction": {
+        "kind": "textarea",
+        "localized": true
+      },
+      "propertiesTitle": {
+        "kind": "text",
+        "localized": true
+      },
+      "viewAllStays": {
+        "kind": "text",
+        "localized": true
+      },
+      "eventsLabel": {
+        "kind": "text",
+        "localized": true
+      },
+      "ctaTitle": {
+        "kind": "text",
+        "localized": true
+      },
+      "ctaPrimary": {
+        "kind": "text",
+        "localized": true
+      },
+      "ctaSecondary": {
+        "kind": "text",
+        "localized": true
+      }
+    },
+    "dbName": "pc20"
+  },
+  "cafe-breeze": {
+    "label": "Café Breeze",
+    "path": "/cafe-breeze/",
+    "fields": {
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          }
+        }
+      },
+      "hero": {
+        "kind": "group",
+        "fields": {
+          "image": {
+            "kind": "image"
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "introduction": {
+        "kind": "group",
+        "fields": {
+          "eyebrow": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          }
+        }
+      },
+      "features": {
+        "kind": "array",
+        "item": {
+          "kind": "group",
+          "fields": {
+            "alt": {
+              "kind": "text",
+              "localized": true,
+              "optional": true
+            },
+            "description": {
+              "kind": "array",
+              "item": {
+                "kind": "textarea",
+                "localized": true
+              },
+              "min": 2,
+              "max": 2,
+              "dbName": "pc21_a1"
+            },
+            "image": {
+              "kind": "image",
+              "optional": true
+            },
+            "link": {
+              "kind": "group",
+              "fields": {
+                "href": {
+                  "kind": "text",
+                  "format": "href",
+                  "localized": false
+                },
+                "label": {
+                  "kind": "text",
+                  "localized": true
+                }
+              }
+            },
+            "title": {
+              "kind": "text",
+              "localized": true,
+              "optional": true
+            },
+            "venueKey": {
+              "kind": "select",
+              "options": [
+                "air-cafe-breeze",
+                "mayfield-cafe-breeze",
+                "klj-cafe-breeze"
+              ],
+              "optional": true
+            },
+            "imageKey": {
+              "kind": "select",
+              "options": [
+                "detail-card"
+              ],
+              "optional": true
+            },
+            "details": {
+              "kind": "array",
+              "item": {
+                "kind": "group",
+                "fields": {
+                  "label": {
+                    "kind": "text",
+                    "localized": true
+                  },
+                  "value": {
+                    "kind": "text",
+                    "localized": true
+                  }
+                }
+              },
+              "min": 1,
+              "max": 1,
+              "optional": true,
+              "dbName": "pc21_a2"
+            },
+            "eyebrow": {
+              "kind": "text",
+              "localized": true,
+              "optional": true
+            }
+          },
+          "variants": [
+            [
+              "alt",
+              "description",
+              "image",
+              "link",
+              "title"
+            ],
+            [
+              "description",
+              "details",
+              "eyebrow",
+              "imageKey",
+              "link",
+              "venueKey"
+            ]
+          ]
+        },
+        "min": 4,
+        "max": 4,
+        "dbName": "pc21_a0"
+      },
+      "locationsIntroduction": {
+        "kind": "group",
+        "fields": {
+          "eyebrow": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "textarea",
+            "localized": true
+          }
+        }
+      },
+      "menu": {
+        "kind": "group",
+        "fields": {
+          "alt": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "array",
+            "item": {
+              "kind": "text",
+              "localized": true
+            },
+            "min": 4,
+            "max": 4,
+            "dbName": "pc21_a3"
+          },
+          "image": {
+            "kind": "image"
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "reservation": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "copy": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "href": {
+            "kind": "text",
+            "format": "href",
+            "localized": false
+          },
+          "label": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "locationPanel": {
+        "kind": "group",
+        "fields": {
+          "ariaLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "linkLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "locations": {
+            "kind": "array",
+            "item": {
+              "kind": "group",
+              "fields": {
+                "venueKey": {
+                  "kind": "select",
+                  "options": [
+                    "air-cafe-breeze",
+                    "hays-cafe-breeze",
+                    "klj-cafe-breeze",
+                    "sohna-cafe-breeze",
+                    "mayfield-cafe-breeze",
+                    "fontana-cafe-breeze",
+                    "jewels-atrium-restaurant"
+                  ]
+                },
+                "address": {
+                  "kind": "text",
+                  "localized": true
+                },
+                "href": {
+                  "kind": "textarea",
+                  "format": "href",
+                  "localized": false
+                }
+              }
+            },
+            "min": 7,
+            "max": 7,
+            "dbName": "pc21_a4"
+          },
+          "propertyLinkLabel": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      },
+      "contact": {
+        "kind": "group",
+        "fields": {
+          "overline": {
+            "kind": "text",
+            "localized": true
+          },
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "copy": {
+            "kind": "textarea",
+            "localized": true
+          },
+          "contactLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "expertLabel": {
+            "kind": "text",
+            "localized": true
+          },
+          "imageAlt": {
+            "kind": "text",
+            "localized": true
+          },
+          "phone": {
+            "kind": "text",
+            "localized": false
+          },
+          "href": {
+            "kind": "text",
+            "format": "href",
+            "localized": false
+          }
+        }
+      }
+    },
+    "dbName": "pc21"
+  },
+  "help": {
+    "label": "Help page introductions",
+    "path": "/faqs/?design=new",
+    "fields": {
+      "title": {
+        "kind": "text",
+        "localized": true
+      },
+      "routesAriaLabel": {
+        "kind": "text",
+        "localized": true
+      },
+      "routes": {
+        "kind": "array",
+        "item": {
+          "kind": "group",
+          "fields": {
+            "title": {
+              "kind": "text",
+              "localized": true
+            },
+            "description": {
+              "kind": "text",
+              "localized": true
+            },
+            "label": {
+              "kind": "text",
+              "localized": true
+            },
+            "href": {
+              "kind": "text",
+              "format": "href",
+              "localized": false
+            }
+          }
+        },
+        "min": 6,
+        "max": 6,
+        "dbName": "pc22_a0"
+      },
+      "reservationsLabel": {
+        "kind": "text",
+        "localized": true
+      },
+      "officeLabel": {
+        "kind": "text",
+        "localized": true
+      },
+      "faqsTitle": {
+        "kind": "text",
+        "localized": true
+      },
+      "direct": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "text",
+            "localized": true
+          },
+          "apartments": {
+            "kind": "text",
+            "localized": true
+          },
+          "hotels": {
+            "kind": "text",
+            "localized": true
+          },
+          "hotelsDescription": {
+            "kind": "text",
+            "localized": true
+          },
+          "events": {
+            "kind": "text",
+            "localized": true
+          },
+          "eventsDescription": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      }
+    },
+    "dbName": "pc22"
+  },
+  "web-story-archive": {
+    "label": "Web Stories introduction",
+    "path": "/web-stories/",
+    "fields": {
+      "title": {
+        "kind": "text",
+        "localized": true
+      },
+      "eyebrow": {
+        "kind": "text",
+        "localized": true
+      },
+      "description": {
+        "kind": "text",
+        "localized": true
+      },
+      "metadata": {
+        "kind": "group",
+        "fields": {
+          "title": {
+            "kind": "text",
+            "localized": true
+          },
+          "description": {
+            "kind": "text",
+            "localized": true
+          }
+        }
+      }
+    },
+    "dbName": "pc23"
+  }
+}

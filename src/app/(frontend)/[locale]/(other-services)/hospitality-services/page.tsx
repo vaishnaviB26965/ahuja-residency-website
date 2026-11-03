@@ -30,7 +30,7 @@ export async function generateMetadata({
   params,
 }: HospitalityServicesPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const { metadata } = getHospitalityServicesContent(locale);
+  const { metadata } = (await getHospitalityServicesContent(locale));
 
   return getLocalizedPageMetadata({
     locale,
@@ -44,7 +44,7 @@ export default async function HospitalityServicesPage({
   searchParams,
 }: HospitalityServicesPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getHospitalityServicesContent(locale);
+  const content = (await getHospitalityServicesContent(locale));
   const review = resolveDesignReview(query.design);
   const design = review.enabled ? review.design : undefined;
 
@@ -56,7 +56,7 @@ export default async function HospitalityServicesPage({
       {design === "new" ? (
         <PageIntroNew title={content.hero.title} />
       ) : (
-        <ServiceHero largeTitle title={content.hero.title} />
+        <ServiceHero image={content.hero.image} largeTitle title={content.hero.title} />
       )}
 
       <section

@@ -21,6 +21,7 @@ import { Venues } from "@/collections/Venues";
 import { WebStories } from "@/collections/WebStories";
 import { SiteSettings } from "@/globals/SiteSettings";
 import { Homepage } from "@/globals/Homepage";
+import { PageEditors } from "@/globals/PageEditors";
 import { defaultLocale, localeLabels, locales } from "@/i18n/locales";
 
 const filename = fileURLToPath(import.meta.url);
@@ -41,13 +42,14 @@ function getDatabasePool() {
   const databaseUrl = new URL(connectionString);
 
   if (!databaseUrl.hostname.endsWith(".supabase.com")) {
-    return { connectionString };
+    return { connectionString, max: 5 };
   }
 
   databaseUrl.searchParams.delete("sslmode");
 
   return {
     connectionString: databaseUrl.toString(),
+    max: 5,
     ssl: {
       ca: readFileSync(path.resolve(dirname, "supabase-root-2021.crt"), "utf8"),
       rejectUnauthorized: true,
@@ -89,7 +91,7 @@ export default buildConfig({
     fallback: false,
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),
   },
-  globals: [Homepage, SiteSettings],
+  globals: [Homepage, SiteSettings, ...PageEditors],
   plugins: [getMediaStoragePlugin()],
   secret: requireEnvironmentVariable("PAYLOAD_SECRET"),
   sharp,

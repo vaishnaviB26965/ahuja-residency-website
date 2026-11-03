@@ -221,7 +221,7 @@ export default async function PostPage({ params, searchParams }: Props) {
   const postDateFormatter = new Intl.DateTimeFormat(locale, {
     dateStyle: "long",
   });
-  const blogContent = getBlogPageContent(locale);
+  const blogContent = (await getBlogPageContent(locale));
 
   return (
     <>

@@ -49,7 +49,7 @@ copied between Preview and Production.
   A preview cookie without a valid user never exposes a draft.
 - Editors create/update drafts. Only an administrator in the Production runtime
   may publish, unpublish, restore public versions, manage users/roles, delete shared
-  content or edit existing unversioned Media metadata. Site Settings restores are
+  content or edit existing unversioned Media metadata. Global version restores are
   Production-only even when restored as draft because they rewrite the live row.
 - Trusted Preview may edit drafts and upload new non-sensitive Media. Blob URLs
   are public even when selected by a draft. Never upload confidential material.
@@ -375,6 +375,57 @@ publication and restoration across all existing versioned collections plus the
 new Homepage and Site Settings. It includes retained imported Story posters and
 rejection of newly selected invalid posters. New poster requirements remain;
 approved replacements for undersized originals remain editorial work.
+
+## Page text and image editors
+
+`20261103_090732_page_editors` adds 24 versioned fixed globals under **Page text
+and images**. They own the remaining informational/policy pages, current Home,
+page-specific photographs and icons, city event pages, venue capacity facts,
+listing/help/gallery introductions and labels, and confirmation copy. Existing
+Properties, Team Members, Posts, Venues and resource Pages retain their records.
+The Web Stories introduction is English-only, following its existing route policy.
+
+Each editor uses native text, ordered rows and Media fields. Field definitions
+and stable database names live in `src/cms/page-editor-definitions.json`; layout,
+route identities, integration destinations and interface formatting stay in code.
+English and Japanese text is separate; photographs and row order are shared.
+New shared rows require complete translations before publication. The validation
+runs inside the publication transaction; a missing translation preserves the
+previous public version. Existing text can still be edited independently.
+Shared contact photographs are in the Contact editor; resource-page contact
+overrides remain in Site Settings. Keep the globals published during ordinary
+editing: Save Draft keeps working copy private, while unpublishing can make the
+page and other consumers of shared sections unavailable.
+
+All globals use the existing administrator/Production publication guards and
+authenticated Draft Mode. Anonymous REST cannot read them. Publishing or
+unpublishing expires the relevant content cache and dependent layouts. Missing
+published copy fails closed without a frontend snapshot.
+
+Before applying this additive migration, take a fresh private backup and rehearse
+restore plus up/down/up on an isolated database. Import both existing languages
+with stable row IDs before publishing through authenticated Production. Reuse
+verified shared Media IDs or upload retained originals; local fixture IDs are not
+shared IDs. Verify all text/image relationships against the import source, then
+remove the one-time source and session copies. Application rollback can retain
+the additive tables; never run the down migration on editorial data without a
+reviewed backup/recovery plan.
+
+`scripts/check-page-cms-editing.ts` supplements the existing editing check with
+HTTP Save Draft → private Preview → administrator Publish, guest text/image
+rendering, English/Japanese independence, unpublish and restore for every fixed
+page editor. It refuses hosted/shared targets. Run it only on a populated,
+disposable loopback fixture with `CMS_ALLOW_LOCAL_RELEASES=1`:
+
+```bash
+pnpm payload run scripts/check-page-cms-editing.ts
+```
+
+Each application's database pool is capped at five connections so parallel build
+workers stay within the database connection budget. Use `pnpm build` then
+`pnpm start` for release verification. A local development request-context error
+in Preview also reproduces on the released baseline when public pages initialize
+Payload first; its separate development-runtime fix remains in the roadmap.
 
 ## Team CMS rollout
 

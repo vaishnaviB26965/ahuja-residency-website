@@ -32,7 +32,7 @@ export function AboutIntroduction({
               fill
               loading="eager"
               sizes="(min-width: 1024px) 45vw, calc(100vw - 40px)"
-              src="https://ahujaresidences.com/wp-content/uploads/2025/03/Front-Faccade.jpg"
+              src={content.image}
             />
           </div>
 

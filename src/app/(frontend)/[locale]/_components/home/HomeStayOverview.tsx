@@ -21,7 +21,7 @@ export function HomeStayOverview({
               className="object-cover"
               fill
               sizes="(min-width: 1024px) 46vw, calc(100vw - 40px)"
-              src="https://ahujaresidences.com/wp-content/uploads/2025/03/57288-2-600x500.jpg"
+              src={content.business.image}
             />
           </div>
           <div>
@@ -86,7 +86,7 @@ export function HomeStayOverview({
               className="object-cover"
               fill
               sizes="(min-width: 1024px) 46vw, calc(100vw - 40px)"
-              src="https://ahujaresidences.com/wp-content/uploads/2025/03/Faccade-scaled.jpg"
+              src={content.apartments.image}
             />
           </div>
         </div>

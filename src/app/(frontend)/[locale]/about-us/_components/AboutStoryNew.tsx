@@ -31,7 +31,7 @@ export function AboutStoryNew({
             fill
             priority
             sizes="(max-width: 53.75rem) 100vw, 66vw"
-            src="/images/about-new/ahuja-history.webp"
+            src={content.redesign.historyImage}
           />
         </div>
         <figcaption>{content.redesign.historyImageAlt}</figcaption>

@@ -130,7 +130,7 @@ export async function generateMetadata({
 
   return getLocalizedPageMetadata({
     locale,
-    metadata: getMeetingsContent(locale).metadata,
+    metadata: (await getMeetingsContent(locale)).metadata,
     path: "/meetings/",
   });
 }
@@ -140,10 +140,10 @@ export default async function MeetingsPage({
   searchParams,
 }: MeetingsPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getMeetingsContent(locale);
+  const content = (await getMeetingsContent(locale));
   const review = resolveDesignReview(query.design);
   const design = review.enabled ? review.design : undefined;
-  const capacityContent = getVenueCapacityContent(locale);
+  const capacityContent = (await getVenueCapacityContent(locale));
   const venueIndex = indexVenues(
     await queryVenues(locale, [
       ...content.locations.flatMap(({ rooms }) =>

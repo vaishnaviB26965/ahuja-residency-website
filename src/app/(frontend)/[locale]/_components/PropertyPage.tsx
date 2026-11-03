@@ -197,7 +197,7 @@ export async function PropertyPage({
       {usesNewDesign ? (
         <PropertyPageNew
           booking={booking}
-          reservations={getContactContent(locale).hero}
+          reservations={(await getContactContent(locale)).hero}
           categoryLabel={categoryLabel}
           homeLabel={navigationT("home")}
           labels={{

@@ -1,4 +1,7 @@
 import Image from "next/image";
+import { getLocale } from "next-intl/server";
+import { getContactContent } from "@/content/contact";
+import type { Locale } from "@/i18n/locales";
 import type { PublicImage } from "@/cms/media-data";
 import {
   addDesignReviewToHref,
@@ -9,21 +12,18 @@ import { SectionHeading } from "./SectionHeading";
 
 import "./contact-cta-new.css";
 
-const defaultDescription =
-  "Whether you’re planning a business trip, looking for long-stay solutions, or exploring our serviced residences, our team is here to help. From booking the right room to guiding you through extended stays or customized housing, we ensure clarity at every step.";
-
-export function ContactCta({
+export async function ContactCta({
   backgroundImage,
-  contactLabel = "Contact Us",
+  contactLabel,
   design,
-  description = defaultDescription,
-  expertLabel = "Need Help? Talk To An Expert",
-  imageAlt = "Ahuja Residences courtyard seating",
+  description,
+  expertLabel,
+  imageAlt,
   image,
-  overline = "Contact Us",
-  title = "Let’s Make Your Next Stay Effortless",
-  phoneDisplay = "+91 8899770770",
-  phoneNumber = "+918899770770",
+  overline,
+  title,
+  phoneDisplay,
+  phoneNumber,
   variant = "default",
 }: {
   backgroundImage?: PublicImage;
@@ -39,6 +39,7 @@ export function ContactCta({
   phoneNumber?: string;
   variant?: "default" | "partner" | "service";
 }) {
+  const shared = await getContactContent(await getLocale() as Locale);
   const serviceLayout = variant !== "default";
 
   return (
@@ -56,7 +57,7 @@ export function ContactCta({
         sizes="100vw"
         src={
           backgroundImage?.url ??
-          "https://ahujaresidences.com/wp-content/uploads/2025/03/74871-1.png"
+          shared.sharedImages.background
         }
       />
       <div className="content-scroll-reveal relative mx-auto grid max-w-[1320px] overflow-hidden lg:grid-cols-[35%_65%]">
@@ -68,13 +69,13 @@ export function ContactCta({
           }`}
         >
           <Image
-            alt={image?.alt ?? imageAlt}
+            alt={image?.alt ?? imageAlt ?? shared.contact.imageAlt}
             className="object-cover"
             fill
             sizes="(min-width: 1024px) 35vw, calc(100vw - 40px)"
             src={
               image?.url ??
-              "https://ahujaresidences.com/wp-content/uploads/2025/03/75513.jpg.jpeg"
+              shared.sharedImages.courtyard
             }
           />
         </div>
@@ -90,11 +91,11 @@ export function ContactCta({
           <SectionHeading
             align="left"
             id="contact-cta-title"
-            overline={overline}
-            title={title}
+            overline={overline ?? shared.contact.overline}
+            title={title ?? shared.contact.title}
           />
           <p className="mt-6 max-w-3xl text-[clamp(0.96875rem,1.35vw,1.0625rem)] leading-[1.8] text-ink">
-            {description}
+            {description ?? shared.contact.description}
           </p>
           <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-10">
             <ActionLink
@@ -104,16 +105,16 @@ export function ContactCta({
                   : "/contact-us/"
               }
             >
-              {contactLabel}
+              {contactLabel ?? shared.contact.contactLabel}
             </ActionLink>
             <a
               className="text-brand flex items-center gap-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-              href={`tel:${phoneNumber}`}
+              href={`tel:${phoneNumber ?? shared.hero.phone}`}
             >
               <PhoneIcon />
               <span>
-                <span className="block text-lg">{expertLabel}</span>
-                <strong className="block text-2xl">{phoneDisplay}</strong>
+                <span className="block text-lg">{expertLabel ?? shared.contact.expertLabel}</span>
+                <strong className="block text-2xl">{phoneDisplay ?? shared.hero.phoneDisplay}</strong>
               </span>
             </a>
           </div>

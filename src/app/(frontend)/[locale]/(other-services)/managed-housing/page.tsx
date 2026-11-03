@@ -19,7 +19,7 @@ export async function generateMetadata({
   params,
 }: ManagedHousingPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const { metadata } = getManagedHousingContent(locale);
+  const { metadata } = (await getManagedHousingContent(locale));
 
   return getLocalizedPageMetadata({
     locale,
@@ -33,12 +33,12 @@ export default async function ManagedHousingPage({
   searchParams,
 }: ManagedHousingPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = getManagedHousingContent(locale);
+  const content = (await getManagedHousingContent(locale));
 
   if (resolveDesignReview(query.design).design === "new") {
     return (
       <ManagedHousingPageNew
-        contact={getContactContent(locale).hero}
+        contact={(await getContactContent(locale)).hero}
         content={content.redesign}
       />
     );
@@ -46,7 +46,7 @@ export default async function ManagedHousingPage({
 
   return (
     <main id="main-content">
-      <ServiceHero title={content.hero.title} />
+      <ServiceHero image={content.hero.image} title={content.hero.title} />
 
       <ServiceLead
         label={content.lead.label}
