@@ -6,6 +6,7 @@ export type PublicVenue = {
   key: string;
   name: string;
   property: {
+    mapEmbedUrl?: string | null;
     name: string;
     propertyType: Property["propertyType"];
     slug: string;
@@ -37,6 +38,7 @@ export function mapCmsVenue(document: Venue): PublicVenue {
     key: document.key,
     name: document.name,
     property: {
+      mapEmbedUrl: property.mapEmbedUrl,
       name: property.name,
       propertyType: property.propertyType,
       slug: property.slug,

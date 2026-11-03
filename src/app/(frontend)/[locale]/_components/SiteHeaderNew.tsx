@@ -45,8 +45,10 @@ const redesignNavigation: readonly RedesignNavigationItem[] = [
   {
     children: [
       { href: "/food-beverages/", labelKey: "restaurantsNew", descriptionKey: "restaurantsDescription" },
+      { href: "/cafe-breeze/", labelKey: "cafe" },
+      { href: "/asagao/", labelKey: "asagao" },
       { href: "/restaurants-banquet/", labelKey: "eventsNew", descriptionKey: "eventsDescription" },
-      { href: "/banquets/", labelKey: "weddings" },
+      { href: "/banquets/", labelKey: "oasis" },
     ],
     href: "/food-beverages/",
     labelKey: "diningEvents",
@@ -75,6 +77,7 @@ export function SiteHeaderNew({
   const t = useTranslations("navigation");
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dismissedMenu, setDismissedMenu] = useState<NavigationMessageKey>();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openButtonRef = useRef<HTMLButtonElement>(null);
@@ -142,7 +145,19 @@ export function SiteHeaderNew({
         <nav aria-label={t("primary")} className="site-header-new-desktop-nav">
           <ul>
             {redesignNavigation.map((item) => (
-              <li key={item.labelKey}>
+              <li
+                data-dismissed={dismissedMenu === item.labelKey ? true : undefined}
+                key={item.labelKey}
+                onFocusCapture={() => setDismissedMenu(undefined)}
+                onMouseEnter={() => setDismissedMenu(undefined)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    event.preventDefault();
+                    event.currentTarget.querySelector("a")?.focus();
+                    setDismissedMenu(item.labelKey);
+                  }
+                }}
+              >
                 <Link href={reviewHref(item.href)}>{t(item.labelKey)}</Link>
                 {item.children ? (
                   <div className="site-header-new-panel">

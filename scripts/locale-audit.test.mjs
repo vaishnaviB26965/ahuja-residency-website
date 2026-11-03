@@ -295,7 +295,7 @@ test("rejects guest-facing literals in declared localized source", () => {
 test("accepts localized source values supplied through expressions", () => {
   const errors = auditLocalizedSource(`
     export function Example({content}) {
-      return <><main data-site-design="new"><p>{content.copy}</p></main><Widget propertyType="hotel" title={content.title} /><button aria-controls="details-panel" /><input aria-describedby="email-help" name="email" /><span aria-hidden="true">‹</span></>;
+      return <><main data-site-design="new"><p>{content.copy}</p></main><Widget propertyType="hotel" title={content.title} /><button aria-controls="details-panel" /><input aria-describedby="email-help" name="email" /><span aria-hidden="true">‹</span><iframe referrerPolicy="no-referrer-when-downgrade" title={content.mapTitle} /></>;
     }
   `, "Example.tsx");
 

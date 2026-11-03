@@ -38,6 +38,8 @@ query resolver, comparison toolbar/clearance, review indexing/rendering guards a
 flag-only tests. Verify clean URLs, caching and that obsolete query values no
 longer change output. Move approved `redesignHomepageImage` selections into
 `homepageImage` and remove the temporary field through a reviewed migration.
+Remove the saved Help contact-only fields in that migration; FAQ contact blocks
+are retired, while their stored copy remains for content/version compatibility.
 Long Stays is retired; its [redirect and persisted-data outcome](URL_MIGRATION.md#long-stays-retirement-2026-10-07)
 remain compatibility requirements.
 

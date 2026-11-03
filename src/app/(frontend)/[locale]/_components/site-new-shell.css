@@ -185,8 +185,8 @@
   box-shadow: var(--design-shadow-dropdown);
 }
 
-.site-header-new-desktop-nav > ul > li:hover .site-header-new-panel,
-.site-header-new-desktop-nav > ul > li:focus-within .site-header-new-panel {
+.site-header-new-desktop-nav > ul > li:not([data-dismissed]):hover .site-header-new-panel,
+.site-header-new-desktop-nav > ul > li:not([data-dismissed]):has(:focus-visible) .site-header-new-panel {
   display: block;
 }
 

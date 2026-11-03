@@ -19,9 +19,7 @@
 .help-new-routes h2,
 .help-new-faqs h2,
 .help-new-faqs h3,
-.help-new-faqs summary,
-.help-new-contact h2,
-.help-new-contact-summary > div > a:first-of-type {
+.help-new-faqs summary {
   font-family: var(--font-site-display);
   font-weight: 400;
   letter-spacing: -0.015em;
@@ -69,61 +67,6 @@
   text-decoration: underline;
   text-decoration-color: rgb(6 58 114 / 35%);
   text-underline-offset: 0.25em;
-}
-
-.help-new-contact-summary {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 8vw, 8rem);
-  padding: clamp(2.75rem, 5vw, 4rem) var(--design-page);
-  background: var(--help-panel);
-}
-
-.help-new-contact-summary > div,
-.help-new-contact-summary address {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  font-style: normal;
-}
-
-.help-new-contact-summary p,
-.help-new-contact > div:first-child > p {
-  color: var(--design-muted);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.help-new-contact-summary > div > a:first-of-type {
-  margin-top: 0.625rem;
-  color: var(--help-ink);
-  font-size: clamp(1.625rem, 3vw, 2.25rem);
-  line-height: 1.15;
-  font-weight: 400;
-  letter-spacing: normal;
-}
-
-.help-new-contact-summary > div > a:last-child,
-.help-new-contact-summary address a {
-  margin-top: 0.625rem;
-  color: var(--help-blue);
-  font-size: 0.9375rem;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.help-new-contact-summary address strong {
-  margin-top: 0.75rem;
-  font-size: 1rem;
-}
-
-.help-new-contact-summary address span {
-  color: var(--help-copy);
-  font-size: 0.9375rem;
-  line-height: 1.65;
 }
 
 .help-new-faqs {
@@ -195,68 +138,6 @@
   line-height: 1.75;
 }
 
-.help-new-contact {
-  display: grid;
-  grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
-  gap: clamp(1.75rem, 5vw, 5rem);
-  padding: clamp(3rem, 5vw, 4.5rem) var(--design-page);
-  background: var(--help-ink);
-  color: var(--help-page);
-}
-
-.help-new-contact > div:first-child > p {
-  color: rgb(245 244 241 / 52%);
-}
-
-.help-new-contact h2 {
-  margin-top: 0.625rem;
-  font-size: var(--design-section);
-  line-height: 1.12;
-}
-
-.help-new-contact > div:last-child > p {
-  max-width: 62ch;
-  color: rgb(245 244 241 / 72%);
-  font-size: 0.96875rem;
-  line-height: 1.8;
-}
-
-.help-new-contact > div:last-child > div {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem 1.5rem;
-  margin-top: 1.5rem;
-}
-
-.help-new-contact > div:last-child > div > a:first-child {
-  display: inline-flex;
-  min-height: 3.25rem;
-  align-items: center;
-  justify-content: center;
-  max-width: 100%;
-  padding: 0.9375rem min(2rem, 8vw);
-  text-align: center;
-  background: var(--help-page);
-  color: var(--help-blue);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.help-new-contact > div:last-child > div > a:last-child {
-  display: flex;
-  flex-direction: column;
-  color: rgb(245 244 241 / 65%);
-  font-size: 0.75rem;
-}
-
-.help-new-contact strong {
-  color: var(--help-page);
-  font-size: 1.125rem;
-}
-
 .help-design-new a:focus-visible,
 .help-design-new summary:focus-visible {
   outline: 2px solid currentcolor;
@@ -271,112 +152,11 @@
 
 @media (max-width: 53.75rem) {
   .help-new-routes,
-  .help-new-contact-summary,
-  .help-new-faq-columns,
-  .help-new-contact {
+  .help-new-faq-columns {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .help-new-faq-columns {
-    gap: 0.5rem;
-  }
-}
-
-.help-new-contact-summary > div > a:last-child {
-  font-size: 0.875rem;
-}
-
-.help-new-contact-summary p {
-  font-size: 0.65625rem;
-  font-weight: 400;
-}
-
-.help-new-direct {
-  padding: var(--design-section-y-lg) var(--design-page);
-}
-
-.help-new-direct h2 {
-  font-family: var(--font-site-display);
-  font-size: var(--design-section);
-  font-weight: 400;
-}
-
-.help-new-direct > p {
-  max-width: 35rem;
-  margin: .625rem 0 clamp(1.75rem, 3vw, 2.75rem);
-}
-
-.help-new-direct h3 {
-  border-bottom: 1px solid var(--design-hairline);
-  padding-bottom: .875rem;
-  color: var(--design-primary);
-  font-family: var(--font-site-display);
-  font-size: var(--design-group);
-  font-weight: 400;
-}
-
-.help-new-direct-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 0 2.5rem;
-  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
-}
-
-.help-new-direct article {
-  padding-block: 1.25rem;
-  border-bottom: 1px solid var(--design-hairline);
-}
-
-.help-new-direct h4 {
-  margin-bottom: .5rem;
-  color: var(--design-muted);
-  font-size: var(--design-eyebrow);
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-
-.help-new-direct p {
-  color: var(--design-secondary);
-  font-size: var(--design-body-size);
-  line-height: 1.65;
-}
-
-.help-new-direct-grid p {
-  margin-bottom: 0.25rem;
-  color: var(--help-ink);
-}
-
-.help-new-direct a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--design-primary);
-  font-size: .875rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
-
-.help-new-direct-teams {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.75rem, 4vw, 4rem);
-}
-
-.help-new-direct-teams p {
-  padding: 1.25rem 0 0.375rem;
-}
-
-.help-new-direct-phones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1.75rem;
-}
-
-@media (max-width: 53.75rem) {
-  .help-new-direct-teams {
-    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
   }
 }

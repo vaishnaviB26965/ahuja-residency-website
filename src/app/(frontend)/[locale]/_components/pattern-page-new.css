@@ -228,7 +228,7 @@
   font-weight: 400;
 }
 
-.pattern-page-new .location-map-panel a {
+.pattern-page-new .location-map-panel > div > a {
   height: clamp(12rem, 28vw, 18rem);
   border: 1px solid var(--pattern-rule);
   background: var(--pattern-page);

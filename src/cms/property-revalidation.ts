@@ -1,4 +1,5 @@
 import type { Property } from "../payload-types.ts";
+import { getAllVenueRevalidationPaths } from "./venue-revalidation.ts";
 import {
   hotelCities,
   serviceApartmentCities,
@@ -72,6 +73,8 @@ export function getPropertyRevalidationPaths(
 
   // `revalidatePropertyPaths` also expires both dynamic detail route patterns,
   // so every related-card consumer refreshes against the published listing set.
+  // Venue pages also display their parent property's name and map.
+  if (paths.size) for (const path of getAllVenueRevalidationPaths()) paths.add(path);
   return [...paths];
 }
 

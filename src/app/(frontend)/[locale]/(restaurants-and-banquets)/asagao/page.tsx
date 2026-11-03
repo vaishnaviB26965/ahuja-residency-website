@@ -149,6 +149,7 @@ export default async function AsagaoPage({
       />
       <LocationMapPanel
         linkLabel={content.location.map.label}
+        mapEmbedUrl={venue.property.mapEmbedUrl}
         mapHref={content.location.map.href}
         title={content.location.map.title}
       />

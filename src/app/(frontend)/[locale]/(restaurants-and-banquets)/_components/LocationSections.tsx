@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isGoogleMapsEmbedUrl, validateGoogleMapsUrl } from "@/cms/google-maps-url";
 
 export function LocationBand({
   id,
@@ -30,10 +31,12 @@ export function LocationBand({
 
 export function LocationMapPanel({
   linkLabel,
+  mapEmbedUrl,
   mapHref,
   title,
 }: {
   linkLabel: string;
+  mapEmbedUrl?: string | null;
   mapHref: string;
   title: string;
 }) {
@@ -51,14 +54,19 @@ export function LocationMapPanel({
             {title}
           </h2>
         </div>
-        <a
+        {mapEmbedUrl && validateGoogleMapsUrl(mapEmbedUrl) === true && isGoogleMapsEmbedUrl(mapEmbedUrl) ? (
+          <div className="location-map-embed">
+            <iframe allowFullScreen className="h-[260px] w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={mapEmbedUrl} title={linkLabel} />
+            <a className="flex min-h-10 items-center justify-center text-center text-brand underline" href={mapHref} rel="noreferrer" target="_blank">{linkLabel}</a>
+          </div>
+        ) : <a
           className="font-display text-brand flex h-[300px] w-full items-center justify-center bg-white/55 px-8 text-center text-xl transition-colors hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           href={mapHref}
           rel="noreferrer"
           target="_blank"
         >
           {linkLabel}
-        </a>
+        </a>}
       </div>
     </section>
   );

@@ -2,14 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { PublicFaqPage } from "@/cms/resource-page-data";
 import { queryResourcePage } from "@/cms/queries/resource-pages";
-import { querySiteSettings } from "@/cms/queries/site-settings";
-import { mapCmsContactCta } from "@/cms/site-settings-data";
-import { getContactContent } from "@/content/contact";
 import { getHelpContent } from "@/content/help";
 import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
-import { ContactCta } from "../_components/ContactCta";
 import { PageHero } from "../_components/PageHero";
 import { StructuredData } from "../_components/StructuredData";
 import { HelpPageNew } from "./_components/HelpPageNew";
@@ -71,15 +67,11 @@ export default async function FaqsPage({
   searchParams,
 }: FaqsPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const [sourcePage, settings] = await Promise.all([
-    queryResourcePage(locale, "faqs"),
-    querySiteSettings(locale),
-  ]);
+  const sourcePage = await queryResourcePage(locale, "faqs");
   if (!sourcePage || sourcePage.pageKey !== "faqs") notFound();
   const page = resolveDesignReview(query.design).design === "new" && sourcePage.redesignFaqGroups
     ? { ...sourcePage, faqGroups: sourcePage.redesignFaqGroups }
     : sourcePage;
-  const contact = mapCmsContactCta(settings);
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -100,8 +92,6 @@ export default async function FaqsPage({
       <StructuredData data={structuredData} />
       {resolveDesignReview(query.design).design === "new" ? (
         <HelpPageNew
-          contact={contact}
-          contactContent={(await getContactContent(locale))}
           content={(await getHelpContent(locale))}
           page={page}
         />
@@ -118,7 +108,6 @@ export default async function FaqsPage({
               <FaqGroup content={group} key={group.key} />
             ))}
           </div>
-          <ContactCta {...contact} />
         </main>
       )}
     </>

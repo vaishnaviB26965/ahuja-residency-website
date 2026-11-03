@@ -1,20 +1,14 @@
 import { MobileStayActions } from "../../_components/MobileStayActions";
 import type { PublicFaqPage } from "@/cms/resource-page-data";
-import type { PublicContactCta } from "@/cms/site-settings-data";
-import type { ContactContent } from "@/content/contact";
 import type { HelpContent } from "@/content/help";
 import { addDesignReviewToHref } from "@/design-review";
 import { Link } from "@/i18n/navigation";
 import "./help-new.css";
 
 export function HelpPageNew({
-  contact,
-  contactContent,
   content,
   page,
 }: {
-  contact: PublicContactCta;
-  contactContent: ContactContent;
   content: HelpContent;
   page: PublicFaqPage;
 }) {
@@ -62,85 +56,6 @@ export function HelpPageNew({
         ))}
       </section>
 
-      <section
-        aria-label={contactContent.office.ariaLabel}
-        className="help-new-contact-summary"
-      >
-        <div>
-          <p>{content.reservationsLabel}</p>
-          <a href={`tel:${contactContent.hero.phone}`}>
-            {contactContent.hero.phoneDisplay}
-          </a>
-          <a href={`mailto:${contactContent.hero.email}`}>
-            {contactContent.hero.email}
-          </a>
-        </div>
-        <address>
-          <p>{content.officeLabel}</p>
-          <strong>{contactContent.office.brandName}</strong>
-          {contactContent.office.addressLines.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-          <a href={`tel:${contactContent.office.phone}`}>
-            {contactContent.office.phoneDisplay}
-          </a>
-        </address>
-      </section>
-
-      <section aria-labelledby="direct" className="help-new-direct">
-        <h2 id="direct">{content.direct.title}</h2>
-        <p>{content.direct.description}</p>
-        <h3>{content.direct.apartments}</h3>
-        <div className="help-new-direct-grid">
-          {contactContent.directories.serviceApartments.items.map((person) => (
-            <article key={person.label}>
-              <h4>{person.label}</h4>
-              <p>{person.contactName}</p>
-              <a href={`tel:${person.phone}`}>{person.phone}</a>
-            </article>
-          ))}
-        </div>
-        <div className="help-new-direct-teams">
-          <div>
-            <h3>{content.direct.hotels}</h3>
-            <p>{content.direct.hotelsDescription}</p>
-            <a href={`tel:${contactContent.directories.hotels.phone}`}>
-              {contactContent.directories.hotels.phoneDisplay}
-            </a>
-          </div>
-          <div>
-            <h3>{content.direct.events}</h3>
-            <p>{content.direct.eventsDescription}</p>
-            <div className="help-new-direct-phones">
-              {contactContent.directories.events.phones.map((phone) => (
-                <a href={`tel:${phone.phone}`} key={phone.phone}>{phone.phoneDisplay}</a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="help-new-contact-title"
-        className="help-new-contact"
-      >
-        <div>
-          <p>{contact.overline}</p>
-          <h2 id="help-new-contact-title">{contact.title}</h2>
-        </div>
-        <div>
-          <p>{contact.description}</p>
-          <div>
-            <Link href={addDesignReviewToHref("/contact-us/", "new")}>
-              {contact.contactLabel}
-            </Link>
-            <a href={`tel:${contact.phoneNumber}`}>
-              <span>{contact.expertLabel}</span>
-              <strong>{contact.phoneDisplay}</strong>
-            </a>
-          </div>
-        </div>
-      </section>
       <MobileStayActions />
     </main>
   );

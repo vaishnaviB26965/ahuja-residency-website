@@ -3934,6 +3934,8 @@ test("revalidates both locales and shared pages for a published Property", () =>
   assert.ok(paths.includes("/ja/hotels/gurugram"));
   assert.ok(paths.includes("/en/blogs/search-listing"));
   assert.ok(paths.includes("/ja"));
+  assert.ok(paths.includes("/asagao/"));
+  assert.ok(paths.includes("/ja/asagao/"));
   assert.equal(new Set(paths).size, paths.length);
 });
 

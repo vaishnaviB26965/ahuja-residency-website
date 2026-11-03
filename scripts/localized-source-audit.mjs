@@ -68,6 +68,7 @@ const technicalAttributes = new Set([
   "overlayClassName",
   "preload",
   "propertyType",
+  "referrerPolicy",
   "rel",
   "role",
   "scope",

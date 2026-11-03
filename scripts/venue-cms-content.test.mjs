@@ -37,6 +37,7 @@ function property() {
     id: 7,
     listingImage: media(99, "Property"),
     name: "Parent Property",
+    mapEmbedUrl: "https://www.google.com/maps/embed?pb=verified-parent-map",
     propertyType: "hotel",
     seo: {
       description: "Description",
@@ -73,6 +74,7 @@ test("maps a reusable Venue and its keyed Media roles", () => {
   const result = mapCmsVenue(venue());
 
   assert.deepEqual(result.property, {
+    mapEmbedUrl: "https://www.google.com/maps/embed?pb=verified-parent-map",
     name: "Parent Property",
     propertyType: "hotel",
     slug: "parent-property",

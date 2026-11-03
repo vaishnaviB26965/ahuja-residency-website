@@ -11,6 +11,7 @@ import {
   PROPERTY_LISTINGS_CACHE_TAG,
 } from "@/cms/property-revalidation";
 import { RESOURCE_PAGES_CACHE_TAG } from "@/cms/resource-page-revalidation";
+import { VENUES_CACHE_TAG } from "@/cms/venue-revalidation";
 import type { Property } from "@/payload-types";
 
 export function revalidatePropertyPaths(
@@ -24,6 +25,7 @@ export function revalidatePropertyPaths(
   payload.logger.info(`Revalidating Property output: ${paths.join(", ")}`);
   revalidateTag(PROPERTY_LISTINGS_CACHE_TAG, { expire: 0 });
   revalidateTag(RESOURCE_PAGES_CACHE_TAG, { expire: 0 });
+  revalidateTag(VENUES_CACHE_TAG, { expire: 0 });
 
   for (const path of paths) {
     revalidatePath(path);
