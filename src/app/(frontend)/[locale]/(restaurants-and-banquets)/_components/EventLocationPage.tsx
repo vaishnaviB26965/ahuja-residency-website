@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { getRelatedPropertyListings } from "../../_data/propertyListings";
+import { getPropertyIdentityFromPath, getPropertyPath } from "@/cms/property-routes";
 import { queryVenues } from "@/cms/queries/venues";
 import {
   indexVenues,
@@ -144,16 +146,24 @@ export async function resolveEventLocationGroups(
     group.featuredCard,
     ...group.supportingCards,
   ]);
-  const venueIndex = indexVenues(
-    await queryVenues(
+  const propertyReferences = new Map(location.groups.flatMap(({ href }) => {
+    const property = getPropertyIdentityFromPath(href);
+    return property ? [[href, property] as const] : [];
+  }));
+  const [properties, venues] = await Promise.all([
+    getRelatedPropertyListings(locale, [...propertyReferences.values()]),
+    queryVenues(
       locale,
       sourceCards.flatMap((card) =>
         "venueKey" in card ? [card.venueKey] : [],
       ),
     ),
-  );
+  ]);
+  const activePropertyPaths = new Set(properties.map(getPropertyPath));
+  const venueIndex = indexVenues(venues);
 
   return location.groups.flatMap((group) => {
+    if (propertyReferences.has(group.href) && !activePropertyPaths.has(group.href)) return [];
     const featuredCard = resolveCard(group.featuredCard, venueIndex);
     if (!featuredCard) return [];
 

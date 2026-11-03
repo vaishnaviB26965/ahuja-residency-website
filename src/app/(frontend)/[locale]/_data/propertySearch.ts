@@ -108,16 +108,16 @@ export async function getPropertySearchResults(
     getPropertyListings(locale, "service-apartment"),
   ]);
 
-  // Preserve the public search order until Payload provides an explicit sort value.
+  // Keep the existing hotel/apartment bands when hotels are unpublished.
   const listings: readonly PropertySearchListing[] = [
-    ...createSearchListings(localizedHotels.slice(0, 11), "hotel"),
+    ...createSearchListings(localizedHotels.filter(({ sortOrder }) => sortOrder <= 11), "hotel"),
     ...createSearchListings(
       localizedApartments.slice(0, 3),
       "service-apartment",
     ),
-    ...createSearchListings(localizedHotels.slice(11, 13), "hotel"),
+    ...createSearchListings(localizedHotels.filter(({ sortOrder }) => sortOrder > 11 && sortOrder <= 13), "hotel"),
     ...createSearchListings(localizedApartments.slice(3), "service-apartment"),
-    ...createSearchListings(localizedHotels.slice(13), "hotel"),
+    ...createSearchListings(localizedHotels.filter(({ sortOrder }) => sortOrder > 13), "hotel"),
   ];
 
   return listings.filter((property) => {
@@ -127,15 +127,12 @@ export async function getPropertySearchResults(
     const matchesStayLength =
       !stayLength ||
       (hotelStayLengths.has(stayLength)
-        ? property.propertyType === "hotel" &&
-          (stayLength !== "10-days" ||
-            property.slug !== "ahuja-residency-parklane")
+        ? property.propertyType === "hotel"
         : property.propertyType === "service-apartment");
 
     const matchesDates = !dates || (dates.nights >= 30
       ? property.propertyType === "service-apartment"
-      : property.propertyType === "hotel" &&
-        (dates.nights < 10 || property.slug !== "ahuja-residency-parklane"));
+      : property.propertyType === "hotel");
     return matchesLocation && matchesPropertyType && matchesStayLength && matchesDates;
   });
 }

@@ -35,4 +35,8 @@ test("Next redirects preserve query context and do not swallow unknown URLs", as
   }
   const unknown = await unstable_getResponseFromNextConfig({ url: "https://example.com/contact/somewhere/", nextConfig });
   assert.equal(getRedirectUrl(unknown), null);
+  for (const path of ["/hotels/ahuja-residency-sage/", "/ja/service-apartments/emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram/"]) {
+    const active = await unstable_getResponseFromNextConfig({ url: `https://example.com${path}`, nextConfig });
+    assert.equal(getRedirectUrl(active), null, path);
+  }
 });

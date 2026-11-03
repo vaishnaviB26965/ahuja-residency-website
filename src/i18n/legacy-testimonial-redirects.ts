@@ -1,9 +1,9 @@
 const legacyTestimonialDestinations = {
-  "ahuja-residences-cyber-city-1": "/hotels/ahuja-residency-cyber-city-1/",
-  "ahuja-residences-cybercity-2": "/hotels/ahuja-residency-cybercity-2/",
-  "ahuja-residences-dlf-phase-2": "/hotels/ahuja-residency-dlf-phase-2/",
+  "ahuja-residences-cyber-city-1": "/hotels/gurugram/",
+  "ahuja-residences-cybercity-2": "/hotels/gurugram/",
+  "ahuja-residences-dlf-phase-2": "/hotels/gurugram/",
   "ahuja-residences-noida": "/hotels/ahuja-residency-noida/",
-  "ahuja-residences-parklane": "/hotels/ahuja-residency-parklane/",
+  "ahuja-residences-parklane": "/hotels/gurugram/",
   "ahuja-residences-sunder-nagar": "/hotels/ahuja-residency-sunder-nagar/",
   "ahuja-residency-city-centre": "/hotels/ahuja-residency-city-centre/",
   "ahuja-residency-mayfield-garden": "/hotels/ahuja-residency-mayfield-garden/",

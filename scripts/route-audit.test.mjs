@@ -49,14 +49,14 @@ test("builds host-preserving locations for explicit English URLs", () => {
   assert.equal(unprefixedEnglishLocation("/ja/about-us/"), null);
 });
 
-test("redirects all 12 empty legacy testimonial archives to their Properties", () => {
+test("redirects all 12 legacy testimonial archives to active destinations", () => {
   assert.equal(legacyTestimonialRedirectCount, 12);
   assert.equal(
     getLegacyTestimonialDestination(
       "/",
       new URLSearchParams("ktspcategory=ahuja-residences-cyber-city-1"),
     ),
-    "/hotels/ahuja-residency-cyber-city-1/",
+    "/hotels/gurugram/",
   );
   assert.equal(
     getLegacyTestimonialDestination(
@@ -242,7 +242,7 @@ test("parses only canonical public route manifest entries", () => {
   assert.throws(() => parsePublicRouteManifest("index\t/ja/example/\n"));
 });
 
-test("retains all 41 reviewed Property route identities", () => {
+test("retains 37 Property routes after the four Gurugram hotel retirements", () => {
   const routes = parsePublicRouteManifest(
     readFileSync(
       new URL("../src/i18n/public-routes.txt", import.meta.url),
@@ -255,10 +255,10 @@ test("retains all 41 reviewed Property route identities", () => {
     return property ? [property] : [];
   });
 
-  assert.equal(properties.length, 41);
+  assert.equal(properties.length, 37);
   assert.equal(
     properties.filter(({ propertyType }) => propertyType === "hotel").length,
-    16,
+    12,
   );
   assert.equal(
     properties.filter(
@@ -266,6 +266,15 @@ test("retains all 41 reviewed Property route identities", () => {
     ).length,
     25,
   );
+  for (const slug of [
+    "ahuja-residency-cybercity-2",
+    "ahuja-residency-dlf-phase-2",
+    "ahuja-residency-cyber-city-1",
+    "ahuja-residency-parklane",
+  ]) {
+    assert.equal(properties.some((property) => property.slug === slug), false, slug);
+  }
+  assert.ok(properties.some(({ slug }) => slug === "emaar-mgf-the-villas-dlf-phase-2-sector-25-gurugram"));
 });
 
 test("recognizes retained Post detail routes without treating indexes as Posts", () => {

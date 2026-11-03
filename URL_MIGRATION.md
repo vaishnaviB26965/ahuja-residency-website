@@ -63,7 +63,7 @@ were verified September 1. Refresh live evidence before domain launch.
 | [/service-apartments/ireo-grand-arch/](https://ahujaresidences.com/service-apartments/ireo-grand-arch/) | `/service-apartments/ireo-grand-arch/` | Built | Production URL is preserved locally. |
 | [/hotels/ahuja-residency-city-centre/](https://ahujaresidences.com/hotels/ahuja-residency-city-centre/) | `/hotels/ahuja-residency-city-centre/` | Built | Production URL is preserved locally. |
 | [/hotels/hays-air-by-ahuja-residences/](https://ahujaresidences.com/hotels/hays-air-by-ahuja-residences/) | `/hotels/hays-air-by-ahuja-residences/` | Built | Production URL is preserved locally. |
-| [/hotels/ahuja-residency-parklane/](https://ahujaresidences.com/hotels/ahuja-residency-parklane/) | `/hotels/ahuja-residency-parklane/` | Built | Production URL is preserved locally. |
+| [/hotels/ahuja-residency-parklane/](https://ahujaresidences.com/hotels/ahuja-residency-parklane/) | `/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
 | [/service-apartments/mahindra-luminare/](https://ahujaresidences.com/service-apartments/mahindra-luminare/) | `/service-apartments/mahindra-luminare/` | Built | Production URL is preserved locally. |
 | [/service-apartments/central-park/](https://ahujaresidences.com/service-apartments/central-park/) | `/service-apartments/central-park/` | Built | Production URL is preserved locally. |
 | [/service-apartments/suncity-platinum-towers/](https://ahujaresidences.com/service-apartments/suncity-platinum-towers/) | `/service-apartments/suncity-platinum-towers/` | Built | Production URL is preserved locally. |
@@ -74,7 +74,7 @@ were verified September 1. Refresh live evidence before domain launch.
 | [/hotels/ahuja-residency-mayfield-garden/](https://ahujaresidences.com/hotels/ahuja-residency-mayfield-garden/) | `/hotels/ahuja-residency-mayfield-garden/` | Built | Production URL is preserved locally. |
 | [/hotels/ahuja-residency-sage/](https://ahujaresidences.com/hotels/ahuja-residency-sage/) | `/hotels/ahuja-residency-sage/` | Built | Production URL is preserved locally. |
 | [/hotels/ahuja-residences-gcr/](https://ahujaresidences.com/hotels/ahuja-residences-gcr/) | `/hotels/ahuja-residences-gcr/` | Built | Production URL is preserved locally. |
-| [/hotels/ahuja-residency-cybercity-2/](https://ahujaresidences.com/hotels/ahuja-residency-cybercity-2/) | `/hotels/ahuja-residency-cybercity-2/` | Built | Production URL is preserved locally. |
+| [/hotels/ahuja-residency-cybercity-2/](https://ahujaresidences.com/hotels/ahuja-residency-cybercity-2/) | `/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
 | [/hotels/ahuja-residency-noida/](https://ahujaresidences.com/hotels/ahuja-residency-noida/) | `/hotels/ahuja-residency-noida/` | Built | Production URL is preserved locally. |
 | [/hotels/ar-suites-sohna-road/](https://ahujaresidences.com/hotels/ar-suites-sohna-road/) | `/hotels/ar-suites-sohna-road/` | Built | Production URL is preserved locally. |
 | [/hotels/ar-suites-jewels-royale/](https://ahujaresidences.com/hotels/ar-suites-jewels-royale/) | `/hotels/ar-suites-jewels-royale/` | Built | Production URL is preserved locally. |
@@ -82,8 +82,8 @@ were verified September 1. Refresh live evidence before domain launch.
 | [/hotels/air-by-ahuja-residences/](https://ahujaresidences.com/hotels/air-by-ahuja-residences/) | `/hotels/air-by-ahuja-residences/` | Built | Production URL is preserved locally. |
 | [/hotels/ar-suites-klj-square/](https://ahujaresidences.com/hotels/ar-suites-klj-square/) | `/hotels/ar-suites-klj-square/` | Built | Production URL is preserved locally. |
 | [/hotels/ar-suites-fontana-bay/](https://ahujaresidences.com/hotels/ar-suites-fontana-bay/) | `/hotels/ar-suites-fontana-bay/` | Built | Production URL is preserved locally. |
-| [/hotels/ahuja-residency-cyber-city-1/](https://ahujaresidences.com/hotels/ahuja-residency-cyber-city-1/) | `/hotels/ahuja-residency-cyber-city-1/` | Built | Production URL is preserved locally. |
-| [/hotels/ahuja-residency-dlf-phase-2/](https://ahujaresidences.com/hotels/ahuja-residency-dlf-phase-2/) | `/hotels/ahuja-residency-dlf-phase-2/` | Built | Production URL is preserved locally. |
+| [/hotels/ahuja-residency-cyber-city-1/](https://ahujaresidences.com/hotels/ahuja-residency-cyber-city-1/) | `/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
+| [/hotels/ahuja-residency-dlf-phase-2/](https://ahujaresidences.com/hotels/ahuja-residency-dlf-phase-2/) | `/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
 | [/service-apartments/the-crest-velachery-chennai/](https://ahujaresidences.com/service-apartments/the-crest-velachery-chennai/) | `/service-apartments/the-crest-velachery-chennai/` | Built | Production URL is preserved locally. |
 | [/service-apartments/78gokuldham-ahmedabad/](https://ahujaresidences.com/service-apartments/78gokuldham-ahmedabad/) | `/service-apartments/78gokuldham-ahmedabad/` | Built | Production URL is preserved locally. |
 | [/service-apartments/castle-rock-hiranandani-mumbai/](https://ahujaresidences.com/service-apartments/castle-rock-hiranandani-mumbai/) | `/service-apartments/castle-rock-hiranandani-mumbai/` | Built | Production URL is preserved locally. |
@@ -209,12 +209,12 @@ were verified September 1. Refresh live evidence before domain launch.
 
 | Production URL | Local equivalent | Status | Outcome |
 | --- | --- | --- | --- |
-| [/?ktspcategory=ahuja-residences-cyber-city-1](https://ahujaresidences.com/?ktspcategory=ahuja-residences-cyber-city-1) | `/hotels/ahuja-residency-cyber-city-1/` | Redirect | Empty legacy taxonomy result permanently redirects to its published Property. |
-| [/?ktspcategory=ahuja-residences-cybercity-2](https://ahujaresidences.com/?ktspcategory=ahuja-residences-cybercity-2) | `/hotels/ahuja-residency-cybercity-2/` | Redirect | Empty legacy taxonomy result permanently redirects to its published Property. |
-| [/?ktspcategory=ahuja-residences-dlf-phase-2](https://ahujaresidences.com/?ktspcategory=ahuja-residences-dlf-phase-2) | `/hotels/ahuja-residency-dlf-phase-2/` | Redirect | Empty legacy taxonomy result permanently redirects to its published Property. |
+| [/?ktspcategory=ahuja-residences-cyber-city-1](https://ahujaresidences.com/?ktspcategory=ahuja-residences-cyber-city-1) | `/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
+| [/?ktspcategory=ahuja-residences-cybercity-2](https://ahujaresidences.com/?ktspcategory=ahuja-residences-cybercity-2) | `/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
+| [/?ktspcategory=ahuja-residences-dlf-phase-2](https://ahujaresidences.com/?ktspcategory=ahuja-residences-dlf-phase-2) | `/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
 | [/?ktspcategory=ahuja-residences-sunder-nagar](https://ahujaresidences.com/?ktspcategory=ahuja-residences-sunder-nagar) | `/hotels/ahuja-residency-sunder-nagar/` | Redirect | Empty legacy taxonomy result permanently redirects to its published Property. |
 | [/?ktspcategory=ahuja-residences-noida](https://ahujaresidences.com/?ktspcategory=ahuja-residences-noida) | `/hotels/ahuja-residency-noida/` | Redirect | Empty legacy taxonomy result permanently redirects to its published Property. |
-| [/?ktspcategory=ahuja-residences-parklane](https://ahujaresidences.com/?ktspcategory=ahuja-residences-parklane) | `/hotels/ahuja-residency-parklane/` | Redirect | Empty legacy taxonomy result permanently redirects to its published Property. |
+| [/?ktspcategory=ahuja-residences-parklane](https://ahujaresidences.com/?ktspcategory=ahuja-residences-parklane) | `/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
 | [/?ktspcategory=ahuja-residency-city-centre](https://ahujaresidences.com/?ktspcategory=ahuja-residency-city-centre) | `/hotels/ahuja-residency-city-centre/` | Redirect | Empty legacy taxonomy result permanently redirects to its published Property. |
 | [/?ktspcategory=ahuja-residency-mayfield-garden](https://ahujaresidences.com/?ktspcategory=ahuja-residency-mayfield-garden) | `/hotels/ahuja-residency-mayfield-garden/` | Redirect | Empty legacy taxonomy result permanently redirects to its published Property. |
 | [/?ktspcategory=air-by-ahuja-residences](https://ahujaresidences.com/?ktspcategory=air-by-ahuja-residences) | `/hotels/air-by-ahuja-residences/` | Redirect | Empty legacy taxonomy result permanently redirects to its published Property. |
@@ -376,12 +376,12 @@ duplicate the English content and redirect to their matching English canonicals.
 | [/ja/whistleblower-policy/](https://ahujaresidences.com/ja/whistleblower-policy/) | `/ja/whistleblower-policy/` | Built | Same-path Japanese canonical is published locally. |
 | [/ja/ホテル/ahuja-residences-gcr/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residences-gcr/) | `/ja/hotels/ahuja-residences-gcr/` | Redirect | Permanent same-slug compatibility redirect resolves to the published Japanese canonical. |
 | [/ja/ホテル/ahuja-residency-city-centre/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-city-centre/) | `/ja/hotels/ahuja-residency-city-centre/` | Redirect | Permanent same-slug compatibility redirect resolves to the published Japanese canonical. |
-| [/ja/ホテル/ahuja-residency-cyber-city-1/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-cyber-city-1/) | `/ja/hotels/ahuja-residency-cyber-city-1/` | Redirect | Permanent same-slug compatibility redirect resolves to the published Japanese canonical. |
-| [/ja/ホテル/ahuja-residency-cybercity-2/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-cybercity-2/) | `/ja/hotels/ahuja-residency-cybercity-2/` | Redirect | Permanent same-slug compatibility redirect resolves to the published Japanese canonical. |
-| [/ja/ホテル/ahuja-residency-dlf-phase-2/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-dlf-phase-2/) | `/ja/hotels/ahuja-residency-dlf-phase-2/` | Redirect | Permanent same-slug compatibility redirect resolves to the published Japanese canonical. |
+| [/ja/ホテル/ahuja-residency-cyber-city-1/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-cyber-city-1/) | `/ja/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
+| [/ja/ホテル/ahuja-residency-cybercity-2/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-cybercity-2/) | `/ja/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
+| [/ja/ホテル/ahuja-residency-dlf-phase-2/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-dlf-phase-2/) | `/ja/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
 | [/ja/ホテル/ahuja-residency-mayfield-garden/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-mayfield-garden/) | `/ja/hotels/ahuja-residency-mayfield-garden/` | Redirect | Permanent same-slug compatibility redirect resolves to the published Japanese canonical. |
 | [/ja/ホテル/ahuja-residency-noida/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-noida/) | `/ja/hotels/ahuja-residency-noida/` | Redirect | Permanent same-slug compatibility redirect resolves to the published Japanese canonical. |
-| [/ja/ホテル/ahuja-residency-parklane/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-parklane/) | `/ja/hotels/ahuja-residency-parklane/` | Redirect | Permanent same-slug compatibility redirect resolves to the published Japanese canonical. |
+| [/ja/ホテル/ahuja-residency-parklane/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-parklane/) | `/ja/hotels/gurugram/` | Redirect | Owner-approved retirement; permanent redirect to remaining Gurugram hotels. |
 | [/ja/ホテル/ahuja-residency-sage/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-sage/) | `/ja/hotels/ahuja-residency-sage/` | Redirect | Permanent same-slug compatibility redirect resolves to the published Japanese canonical. |
 | [/ja/ホテル/ahuja-residency-sunder-nagar/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/ahuja-residency-sunder-nagar/) | `/ja/hotels/ahuja-residency-sunder-nagar/` | Redirect | Permanent same-slug compatibility redirect resolves to the published Japanese canonical. |
 | [/ja/ホテル/air-by-ahuja-residences/](https://ahujaresidences.com/ja/%e3%83%9b%e3%83%86%e3%83%ab/air-by-ahuja-residences/) | `/ja/hotels/air-by-ahuja-residences/` | Redirect | Permanent same-slug compatibility redirect resolves to the published Japanese canonical. |
@@ -481,13 +481,13 @@ wildcards before declaring the legacy-link inventory complete.
 | `/hotels/hays-air-gurugram/` | HAYs property | Pending | Resolve to the verified local HAYs identity. |
 | `/hotels/jmd-suburbio-2-gurugram/` | Sohna Road property | Pending | Confirm the retained property identity. |
 | `/hotels/ar-suites-klj-square-gurugram` | KLJ Square property | Pending | Resolve to the verified local KLJ identity. |
-| `/hotels/ahuja-residences-dlf-phase-2` | Ahuja Residency property | Pending | Confirm property identity. |
-| `/hotels/ahuja-residences-cybercity-2` | Ahuja Residency property | Pending | Confirm property identity. |
-| `/hotels/ahuja-residences-cyber-city-1/` | Cyber City 1 property | Pending | Confirm target and tracking-query variants. |
+| `/hotels/ahuja-residences-dlf-phase-2` | `/hotels/gurugram/` | Redirect | Retired-property alias; locale and slash variants redirect to remaining Gurugram hotels. |
+| `/hotels/ahuja-residences-cybercity-2` | `/hotels/gurugram/` | Redirect | Retired-property alias; locale and slash variants redirect to remaining Gurugram hotels. |
+| `/hotels/ahuja-residences-cyber-city-1/` | `/hotels/gurugram/` | Redirect | Retired-property alias; locale and slash variants redirect to remaining Gurugram hotels. |
 | `/hotels/ahuja-residences-sunder-nagar/` | Ahuja Residency property | Pending | Confirm property identity. |
-| `/hotels/ahuja-residences-parklane` | Ahuja Residency property | Pending | Confirm property identity. |
+| `/hotels/ahuja-residences-parklane` | `/hotels/gurugram/` | Redirect | Retired-property alias; locale and slash variants redirect to remaining Gurugram hotels. |
 | `/service/ahuja-residences-noida/` | Noida hotel | Pending | Confirm target. |
-| `/service/ahuja-residences-cyber-city-1/` | Cyber City 1 hotel | Pending | Reconcile duplicated/tracking-query rules. |
+| `/service/ahuja-residences-cyber-city-1/` | `/hotels/gurugram/` | Redirect | Retired-property alias; locale and slash variants redirect to remaining Gurugram hotels. |
 | `/service-apartments/central-park-1` | Central Park apartment | Pending | Confirm target. |
 | `/service-apartments/dlf-belaire-sector-54-gurgaon` | Gurugram apartment route | Pending | Confirm target property identity. |
 | `/privacy-policy/` | Whistleblower page | Pending | Resolve privacy-notice content explicitly; do not copy the unrelated target. |
@@ -530,3 +530,19 @@ retains its separate company-housing page and active enquiry journey.
 Saved CMS content and schema remain for data compatibility, with retired labels
 and no public preview. The local editorial importer no longer creates or publishes
 Long Stays. No shared CMS records or media were deleted for this retirement.
+
+## Gurugram property retirement (2026-11-03)
+
+Akshay approved removal of Cybercity-2, DLF Phase-2, Cybercity-1 and Parklane
+(feedback points 19–22). Their canonical URLs and known property aliases
+permanently redirect to `/hotels/gurugram/`, localized to Japanese where applicable.
+Query parameters survive the redirect. Legacy testimonial categories point
+directly to the same active listing.
+
+The four property identities are excluded from the public route manifest,
+listings, search, related cards and sitemap. Retain their CMS records and media;
+the four Property records and the linked `parklane-meeting-hall` and
+`cyber-city-2-conference-hall` Venue records must remain unpublished. Unpublish
+the venues before their parent properties so populated Venue relationships
+cannot break the event pages. Reintroducing a property requires an explicit
+public-route outcome as well as CMS publication.

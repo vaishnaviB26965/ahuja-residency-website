@@ -61,10 +61,6 @@ remain compatibility requirements.
   room/venue details, outlet phones, offers, opening dates, hero material or team
   profiles. Use the existing plans in `scripts/data/property-feedback/`; their
   runners remain Docker-only. Do not replace inaccessible approved imagery.
-- [ ] Confirm the four property closures mentioned at 22:45 in the
-  [October 8 call](https://app.read.ai/analytics/meetings/01M4CXGY122TGYW6RY1CZ4ADBA/transcript).
-  The transcript does not name them. Obtain current identities and approved
-  public-URL outcomes before changing published inventory.
 - [ ] Complete owner factual/media-rights review and the deferred broader Japanese
   editorial review. Reconcile the [historical property defect ledger](research/public-site/property-detail-content-2026-08-03.md)
   against today's records: identities, room sizes, amenities, distances, venue
@@ -76,7 +72,7 @@ remain compatibility requirements.
   identity and the Whistleblower Policy with the responsible owner.
 - [ ] Resolve business-metric definitions, source and date across Home, About and
   Partner. The redesign's previously approved 500+ Properties / 2,500 Rooms /
-  8 Cities is not derived from the site's 41 retained Property identities; later
+  8 Cities is not derived from the site's 37 public Property identities; later
   city-count removal and cross-page inconsistencies require current owner review.
 - [ ] Guard Coming Soon navigation when editors remove all announcements; the
   link must not target an absent section. Obtain the approved favicon.
