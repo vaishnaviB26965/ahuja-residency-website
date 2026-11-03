@@ -1,14 +1,19 @@
 import { assertSalesforceLeadDraft, type SalesforceLeadDraft } from "./salesforce-mapping.ts";
 
 type Http = typeof fetch;
+const salesforceRejectionCodes = ["CANNOT_EXECUTE_FLOW_TRIGGER", "FIELD_CUSTOM_VALIDATION_EXCEPTION",
+  "REQUIRED_FIELD_MISSING", "INVALID_FIELD_FOR_INSERT_UPDATE", "INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST",
+  "INVALID_SESSION_ID", "INACTIVE_OWNER_OR_USER", "INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY",
+  "REQUEST_LIMIT_EXCEEDED"] as const;
+export type ProviderRejectionReason = "salesforce-duplicate" | typeof salesforceRejectionCodes[number];
 
 export class ProviderRequestError extends Error {
   readonly outcome: "rejected" | "unknown";
   readonly retryable: boolean;
   readonly retryAfterMs?: number;
-  readonly reason?: "salesforce-duplicate";
+  readonly reason?: ProviderRejectionReason;
 
-  constructor(message: string, outcome: "rejected" | "unknown", retryAfterMs?: number, reason?: "salesforce-duplicate") {
+  constructor(message: string, outcome: "rejected" | "unknown", retryAfterMs?: number, reason?: ProviderRejectionReason) {
     super(message);
     this.outcome = outcome;
     this.retryable = retryAfterMs !== undefined;
@@ -106,7 +111,9 @@ export async function createSalesforceLead(
     headers: {
       Authorization: `Bearer ${input.accessToken}`,
       "Content-Type": "application/json",
-      "Sforce-Duplicate-Rule-Header": "allowSave=false; includeRecordDetails=false; runAsCurrentUser=true",
+      // A new enquiry from an existing contact is valid when CRM says Allow + Alert.
+      // Salesforce Block rules still reject; the journal prevents replay of this enquiry.
+      "Sforce-Duplicate-Rule-Header": "allowSave=true; includeRecordDetails=false; runAsCurrentUser=true",
     },
     body: JSON.stringify(input.draft.fields),
     cache: "no-store",
@@ -114,17 +121,21 @@ export async function createSalesforceLead(
   if (!response.ok) {
     // Inspect only stable error codes; never return duplicate record details/messages.
     let duplicate = false;
-    if (response.status === 400) {
+    let reason: ProviderRejectionReason | undefined;
+    if (response.status >= 400 && response.status < 500) {
       try {
         const errors: unknown = await response.json();
         duplicate = Array.isArray(errors) && errors.some(error => isObject(error) &&
           (error.errorCode === "DUPLICATES_DETECTED" || error.errorCode === "DUPLICATE_VALUE"));
+        const code = salesforceRejectionCodes.find(code => Array.isArray(errors) &&
+          errors.some(error => isObject(error) && error.errorCode === code));
+        if (code) reason = code;
       } catch { /* A malformed rejection still cannot authorize a retry. */ }
     }
     if (duplicate) throw new ProviderRequestError("Salesforce duplicate blocked", "rejected", undefined, "salesforce-duplicate");
     const rejected = response.status >= 400 && response.status < 500 && response.status !== 408;
     throw new ProviderRequestError(`Salesforce Lead create failed (${response.status})`, rejected ? "rejected" : "unknown",
-      response.status === 429 ? retryDelay(response.headers.get("retry-after")) : undefined);
+      response.status === 429 ? retryDelay(response.headers.get("retry-after")) : undefined, reason);
   }
   if (response.status !== 201) throw new ProviderRequestError(`Salesforce Lead create failed (${response.status})`, "unknown");
   const result = await readReceipt(response, "Salesforce receipt unknown");

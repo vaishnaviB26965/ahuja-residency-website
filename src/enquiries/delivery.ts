@@ -3,11 +3,12 @@ import type { DeliveryTask } from "./delivery-plan.ts";
 import { verifyGoogleTracker, synchronizeGoogleTrackerTable } from "./google-tracker.ts";
 import {
   appendGoogleSheetRow, createSalesforceLead, sendMicrosoftMail, sendResendMail, ProviderRequestError,
+  type ProviderRejectionReason,
 } from "./provider-clients.ts";
 
 export type DeliveryOutcome =
   | { state: "accepted"; receipt: string; maintenancePending?: boolean }
-  | { state: "rejected"; retryable: boolean; retryAfterMs?: number }
+  | { state: "rejected"; retryable: boolean; retryAfterMs?: number; reason?: ProviderRejectionReason }
   | { state: "unknown" };
 
 export type DeliveryClaim = "claimed" | "accepted" | "blocked";
@@ -44,7 +45,7 @@ export async function deliverEnquiry(
     throw new Error("Invalid enquiry delivery plan");
   }
   await journal.verifyPlan(reference, enquiryPlanFingerprint(tasks));
-  const results: { taskId: string; state: DeliveryOutcome["state"] | "blocked"; maintenancePending?: boolean }[] = [];
+  const results: { taskId: string; state: DeliveryOutcome["state"] | "blocked"; maintenancePending?: boolean; reason?: ProviderRejectionReason }[] = [];
   for (const task of tasks) {
     // Authentication can fail independently; leave this task pending without
     // preventing other explicitly accepted destinations from progressing.
@@ -98,13 +99,14 @@ export async function deliverEnquiry(
       }
     } catch (error) {
       outcome = error instanceof ProviderRequestError && error.outcome === "rejected"
-        ? { state: "rejected", retryable: error.retryable, retryAfterMs: error.retryAfterMs }
+        ? { state: "rejected", retryable: error.retryable, retryAfterMs: error.retryAfterMs, ...(error.reason ? { reason: error.reason } : {}) }
         : { state: "unknown" };
     }
     // If this fails, stop. The durable in-flight claim must continue to block a
     // retry even if the provider completed its write before the storage outage.
     await journal.record(reference, task.id, outcome);
     results.push({ taskId: task.id, state: outcome.state,
+      ...(outcome.state === "rejected" && outcome.reason ? { reason: outcome.reason } : {}),
       ...(outcome.state === "accepted" && outcome.maintenancePending ? { maintenancePending: true } : {}) });
   }
   return {

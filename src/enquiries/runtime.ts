@@ -15,6 +15,8 @@ import { processEnquiryQueue } from "./worker.ts";
 import { getMicrosoftMailBrokerToken, microsoftMailBrokerConnection } from "./microsoft-mail.ts";
 import { dispatchMicrosoftStagingAlerts } from "./microsoft-alerts.ts";
 import { getVerifiedSalesforceToken } from "./salesforce-connection.ts";
+import { reconcileSalesforceLead } from "./salesforce-reconciliation.ts";
+import { isProductionSalesforceTask } from "./production-salesforce.ts";
 
 const pools = new Map<EnquiryOperation, { url: string; pool: Pool }>();
 const mailBrokerPools = new Map<string, Pool>();
@@ -124,4 +126,18 @@ export async function getEnquiryHealth() {
   const { config, journal } = await storageRuntime("dispatch");
   const health = await journal.health();
   return { ready: enquiryHealthReady(health, config.environment === "production"), health };
+}
+
+/** Private operator evidence only. Never changes claims or authorizes another create. */
+export async function getEnquirySalesforceReconciliation(reference: string) {
+  const { config, journal } = await storageRuntime("dispatch");
+  if (!config.salesforceProduction || config.environment !== "production") throw new Error("Production Salesforce is inactive");
+  const saved = await journal.savedPlan(reference);
+  if (!saved) return { status: "not-found", automaticRetryAllowed: false } as const;
+  const task = saved.plan.find(task => task.provider === "salesforce");
+  if (!task || task.provider !== "salesforce" || !isProductionSalesforceTask(task, reference, saved.plan)) {
+    throw new Error("Different Salesforce source");
+  }
+  const token = await getVerifiedSalesforceToken({ environment: "production" });
+  return reconcileSalesforceLead(task.payload, token);
 }

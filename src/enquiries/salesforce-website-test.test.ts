@@ -96,7 +96,7 @@ test("the website worker reaches real transports once, preserves native duplicat
       const href = String(url);
       if (href.includes("salesforce.com")) {
         crmPosts++; assert.equal(init?.method, "POST");
-        assert.equal(new Headers(init?.headers).get("Sforce-Duplicate-Rule-Header"), "allowSave=false; includeRecordDetails=false; runAsCurrentUser=true");
+        assert.equal(new Headers(init?.headers).get("Sforce-Duplicate-Rule-Header"), "allowSave=true; includeRecordDetails=false; runAsCurrentUser=true");
         const draft = JSON.parse(String(init?.body));
         assert.match(draft.Description, /TEST ENQUIRY — NO ACTION REQUIRED/);
         assert.ok(draft.Description.includes(scope.reference));

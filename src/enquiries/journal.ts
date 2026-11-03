@@ -14,6 +14,16 @@ export class PostgresEnquiryJournal {
   private pool: Pool;
   constructor(pool: Pool) { this.pool = pool; }
 
+  /** Operator lookup only; verify the complete immutable plan before returning it. */
+  async savedPlan(reference: string): Promise<AcceptedEnquiry | undefined> {
+    if (!/^[a-zA-Z0-9_-]{8,100}$/.test(reference)) throw new Error("Invalid saved enquiry reference");
+    const result = await this.pool.query("SELECT plan,plan_hash FROM enquiry.requests WHERE reference=$1", [reference]);
+    const row = result.rows[0];
+    if (!row) return undefined;
+    if (enquiryPlanFingerprint(row.plan) !== row.plan_hash) throw new Error("Altered accepted plan");
+    return { reference, plan: row.plan };
+  }
+
   async accept(input: {
     key: string; reference: string; payloadHash: string; plan: DeliveryTask[]; retentionDays: number;
   }): Promise<AcceptedEnquiry> {

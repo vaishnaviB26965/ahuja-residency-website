@@ -119,15 +119,21 @@ required. The existing `salesforce/ahuja-website-staging` UID now permits this
 project's Preview and Production; Development and triggers remain off. Its name
 does not imply an isolated Salesforce org. Existing CRM configuration was unchanged.
 
-Latest verified release/recovery target:
-`dpl_BMxWpVX2adALmNoZoLfyJhLr7oE6`,
-`ahuja-residences-website-ni7qwfb0z-akshaypatelys-projects.vercel.app`.
-The public alias and Production Vault worker pointer were verified against it.
-Capabilities reported enabled, non-synthetic and recovery-ready; private health
-was clear. [Verification and limits](research/enquiry-verification-2026-10-28.md)
-distinguish provider-write tests from read-only activation checks.
+Verified recovery target (November 3):
+`dpl_4xqZ13kTsbdgrxq4ijw87ppBzmAe`,
+`ahuja-residences-website-mw2z0jt7n-akshaypatelys-projects.vercel.app`.
+Production Vault and the minute recovery schedule use this corrected worker.
+The backend now acknowledges permitted Salesforce duplicate warnings. One previously
+rejected Housing CRM task was recovered through an audited operator retry; exact
+reference, summary and fingerprint reconciliation matched its Lead. The original
+tracker/mail receipts and claim times were preserved. Public capabilities are
+enabled, non-synthetic and recovery-ready. English/Japanese Housing, Partner, Hotel
+and Apartment forms were checked in both design variants without new submissions.
+Salesforce configuration and visual styles were unchanged. The historical
+[provider-write checks and limits](research/enquiry-verification-2026-10-28.md)
+remain separate from this recovery.
 
-The activation was first deployed from reviewed working-tree changes over `7531841`.
+The initial October 28 activation used reviewed working-tree changes over `7531841`.
 The completed enquiry source was subsequently committed and pushed as `6f2b791` on
 October 28. Normal Git deployments can now carry the same runtime with the approved
 Production flags; inspect the public alias for the latest deployment. The compatible
@@ -240,10 +246,25 @@ text-to-lookup contract is resolved; property context remains in the summary.
 - Create standard Lead only, honoring duplicate rules; never PATCH/upsert or also
   write custom Lead. Existing native redirect/owner/escalation automation remains
   authoritative and can create another custom record on updates.
+- Separate enquiries from an existing contact may create separate Leads. The
+  transport acknowledges Salesforce's permitted **Allow + Alert** duplicates with
+  `allowSave=true`, while retaining current-user sharing and omitting duplicate
+  record details. Salesforce **Block** rules still reject. The immutable website
+  journal, rather than matching a guest's email, prevents repeating one submission.
+  Provider rejections log only allowlisted error codes and task states, never raw
+  messages, matching-record details or guest fields.
 - Commit immutable task claims before external I/O. Accepted, unknown and interrupted
   attempts never replay automatically; only confirmed retryable rejection backs off.
   Reconcile ambiguity against the exact reference/fingerprint/source before an
   audited manual outcome. Never merge on email alone or reset claims to force resend.
+- After a reviewed backend correction, a confirmed rejected task may receive one
+  operator-approved retry. First reconcile the exact immutable source, preserve
+  the prior task/plan hash in owner-only `enquiry_operations.task_recovery_audit`,
+  and verify other provider receipts. Only that rejected task becomes retryable;
+  the normal worker still claims it before I/O. Accepted, unknown and interrupted
+  claims remain protected. Runtime roles have no access to this audit table, whose
+  records expire with their parent enquiry. This is an owner operation, not a public
+  retry endpoint or automatic replay policy.
 - [`production-salesforce.ts`](src/enquiries/production-salesforce.ts) requires the
   CRM draft to match its saved Production Sheet source row exactly.
 - The read-only reconciliation helper holds ambiguous, changed, deleted, paginated
@@ -256,6 +277,14 @@ separate check secret for Preview verification. Wrong/missing bearer returns 401
 unapproved environment returns 404. It verifies OIDC/Connect identity, API version,
 record types and selected field/picklist bounds without reading guest Leads or
 sending anything. Keep credentials/provider responses out of logs.
+
+`GET /api/internal/enquiries/salesforce/reconcile/?reference=...` is a separate
+Production-only operator lookup authenticated with the worker bearer. It verifies
+the saved plan hash and Production Sheet source, then uses the existing bounded
+read-only reconciliation helper. Its response contains only reconciliation status
+and, for a complete match, the Lead ID/conversion flag. It never returns guest
+fields, changes journal outcomes or authorizes another create. Missing, ambiguous,
+changed, removed and unavailable results remain held for operator review.
 
 The expired one-enquiry Preview scope used `ENQUIRY_SALESFORCE_TEST_ID` and
 `ENQUIRY_SALESFORCE_TEST_UNTIL`; it is historical evidence, not permission for

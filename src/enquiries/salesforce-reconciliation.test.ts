@@ -69,18 +69,45 @@ test("invalid drafts cannot query, long-email fallback stays bounded, and unavai
   }
 });
 
-test("Salesforce creates honor duplicate rules without exposing matching record details", async () => {
+test("Salesforce Block duplicate rejections remain held even when Allow alerts are acknowledged", async () => {
   await assert.rejects(createSalesforceLead({ accessToken: "synthetic", draft }, (async (url, init) => {
     assert.equal(new URL(url as URL).pathname, "/services/data/v68.0/sobjects/Lead/");
     assert.equal(init?.method, "POST");
     assert.equal(new Headers(init?.headers).get("sforce-duplicate-rule-header"),
-      "allowSave=false; includeRecordDetails=false; runAsCurrentUser=true");
+      "allowSave=true; includeRecordDetails=false; runAsCurrentUser=true");
     return Response.json([{ errorCode: "DUPLICATES_DETECTED", message: "private guest details", duplicateResult: { private: true } }], { status: 400 });
   }) as typeof fetch), (error: unknown) => {
     assert.ok(error instanceof ProviderRequestError);
     assert.equal(error.reason, "salesforce-duplicate"); assert.equal(error.outcome, "rejected"); assert.equal(error.retryable, false);
     assert.doesNotMatch(error.message, /private|guest/); return true;
   });
+});
+
+test("an enquiry can create a Lead when Salesforce permits a duplicate warning", async () => {
+  const result = await createSalesforceLead({ accessToken: "synthetic", draft }, (async (_url, init) => {
+    assert.equal(init?.method, "POST");
+    assert.equal(new Headers(init?.headers).get("sforce-duplicate-rule-header"),
+      "allowSave=true; includeRecordDetails=false; runAsCurrentUser=true");
+    assert.deepEqual(JSON.parse(String(init?.body)), draft.fields);
+    return Response.json({ success: true, id: record.Id, errors: [] }, { status: 201 });
+  }) as typeof fetch);
+  assert.deepEqual(result, { leadId: record.Id });
+});
+
+test("Salesforce rejection diagnostics retain only allowlisted codes, never private messages", async () => {
+  for (const [code, reason] of [["CANNOT_EXECUTE_FLOW_TRIGGER", "CANNOT_EXECUTE_FLOW_TRIGGER"],
+    ["PRIVATE_GUEST_INFORMATION", undefined]] as const) {
+    await assert.rejects(createSalesforceLead({ accessToken: "synthetic", draft }, (async () =>
+      Response.json([{ errorCode: code, message: "private guest details", fields: ["private field"] }], { status: 400 })) as typeof fetch),
+    (error: unknown) => {
+      assert.ok(error instanceof ProviderRequestError);
+      assert.equal(error.reason, reason);
+      assert.doesNotMatch(JSON.stringify(error), /private|PRIVATE_GUEST_INFORMATION/);
+      assert.equal(error.outcome, "rejected");
+      assert.equal(error.retryable, false);
+      return true;
+    });
+  }
 });
 
 test("a malformed create receipt or timeout stays unknown, and only a confirmed quota rejection can back off", async () => {

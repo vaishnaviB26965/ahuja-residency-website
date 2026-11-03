@@ -84,7 +84,8 @@ export async function processEnquiryQueue(
       const result = await deliverEnquiry(reference,plan,journal,{sheets:token,salesforce:salesforceToken,resend:resendKey,mail:microsoftToken},http);
       if(!result.complete) {
         incomplete=true;
-        console.error("enquiry_delivery_pending",{reference});
+        // Only task states and allowlisted provider codes; never provider messages/bodies.
+        console.error("enquiry_delivery_pending",{reference,results:result.results});
       }
     }, reference);
     processed+=batch.processed;

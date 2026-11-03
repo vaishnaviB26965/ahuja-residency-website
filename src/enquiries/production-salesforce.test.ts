@@ -76,7 +76,7 @@ for (const uncertain of [false, true]) test(`normal submission → production pl
       const href = String(url);
       if (href.includes("salesforce.com")) {
         posts.crm++; assert.equal(init?.method, "POST");
-        assert.equal(new Headers(init?.headers).get("Sforce-Duplicate-Rule-Header"), "allowSave=false; includeRecordDetails=false; runAsCurrentUser=true");
+        assert.equal(new Headers(init?.headers).get("Sforce-Duplicate-Rule-Header"), "allowSave=true; includeRecordDetails=false; runAsCurrentUser=true");
         assert.ok(String(init?.body).includes(saved!.reference));
         assert.ok(!String(init?.body).includes("TEST ENQUIRY — NO ACTION REQUIRED"));
         if (uncertain) throw new Error("Unknown provider result");
