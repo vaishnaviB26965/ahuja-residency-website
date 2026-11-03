@@ -17,7 +17,7 @@ export function CenteredIntroSection({
   };
   id: string;
   spacing?: "compact" | "standard";
-  title: string;
+  title?: string;
 }) {
   const dimensions = {
     "--centered-intro-desktop-height": `${heights.desktop}px`,
@@ -32,19 +32,19 @@ export function CenteredIntroSection({
       style={dimensions}
     >
       <div className="mx-auto max-w-[1340px]">
-        <p className="font-display text-brand text-xl leading-tight nav:text-[1.375rem]">
+        <p className="font-display text-brand text-xl leading-tight nav:text-[1.375rem]" id={title ? undefined : id}>
           {eyebrow}
         </p>
-        <h2
+        {title ? <h2
           className={`font-display text-brand text-[1.5625rem] leading-none font-normal nav:text-[2.5rem] ${
             spacing === "compact" ? "mt-3" : "mt-4"
           }`}
           id={id}
         >
           {title}
-        </h2>
+        </h2> : null}
         <div
-          className={`mx-auto max-w-[1340px] space-y-4 text-base leading-[1.7] text-black ${
+          className={`centered-intro-copy mx-auto max-w-[1340px] space-y-4 text-base leading-[1.7] text-black ${
             spacing === "compact" ? "mt-3" : "mt-5"
           }`}
         >

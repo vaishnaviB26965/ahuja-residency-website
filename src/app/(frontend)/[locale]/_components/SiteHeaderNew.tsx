@@ -37,7 +37,6 @@ const redesignNavigation: readonly RedesignNavigationItem[] = [
       { href: "/hotels/#coming-soon", labelKey: "upcoming" },
       { href: "/service-apartments/", labelKey: "apartments", descriptionKey: "apartmentsDescription" },
       { href: "/managed-housing/", labelKey: "managedHousing", descriptionKey: "managedHousingDescription" },
-      { href: "/our-team/#sister-companies", labelKey: "japaneseGuestServices", descriptionKey: "japaneseGuestServicesDescription", separatorBefore: true },
       { href: "/asagao/", labelKey: "asagao" },
     ],
     href: "/blogs/search-listing/",

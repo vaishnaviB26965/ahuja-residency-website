@@ -36,7 +36,7 @@
   letter-spacing: -0.015em;
 }
 
-.pattern-page-new .centered-intro h2 + div {
+.pattern-page-new .centered-intro .centered-intro-copy {
   color: var(--pattern-copy);
   font-family: var(--font-site-sans);
   font-size: clamp(0.96875rem, 1.2vw, 1.0625rem);

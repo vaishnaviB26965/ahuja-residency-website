@@ -122,7 +122,7 @@ export default async function AsagaoPage({
         eyebrow={content.introduction.eyebrow}
         heights={{ desktop: 192, mobile: 240, tablet: 204 }}
         id="asagao-introduction-title"
-        title={content.introduction.title}
+        title={design === "new" ? undefined : content.introduction.title}
       >
         <p>{content.introduction.description}</p>
       </CenteredIntroSection>

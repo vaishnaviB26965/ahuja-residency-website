@@ -121,11 +121,8 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           <a className="site-footer-new-email" href={`mailto:${settings.email ?? footer("email")}`}>
             {settings.email ?? footer("email")}
           </a>
-          <a className="site-footer-new-email py-2" href={whatsappHref} rel="noreferrer">
-            {footer("whatsapp")}
-          </a>
           {settings.footerSummary ? <p>{settings.footerSummary}</p> : null}
-          {settings.socialProfiles.length ? <div className="flex gap-3">{settings.socialProfiles.map(profile => <SocialLink key={profile.platform} href={profile.url} label={socialLabels[profile.platform]}>{socialIcons[profile.platform]}</SocialLink>)}</div> : null}
+          <div className="flex gap-3">{socialProfiles.map(profile => <SocialLink key={profile.platform} href={profile.url} label={socialLabels[profile.platform]}>{socialIcons[profile.platform]}</SocialLink>)}</div>
         </div>
         <NewFooterLinks
           links={[
@@ -140,8 +137,8 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
             [footer("redesign.story"), redesignLink("/about-us/")],
             [navigation("leadership"), redesignLink("/our-team/")],
             [navigation("managedHousing"), redesignLink("/managed-housing/")],
-            [navigation("limePropCare"), redesignLink("/our-team/#sister-companies")],
-            [navigation("yuhiHospitality"), redesignLink("/our-team/#sister-companies")],
+            [navigation("limePropCare"), "https://www.limepropcare.com/"],
+            [navigation("yuhiHospitality"), "https://www.yuhihospitality.com/"],
             [navigation("partner"), redesignLink("/partner-with-us/")],
             [navigation("careers"), redesignLink("/careers/")],
             [navigation("blogs"), redesignLink("/blogs/")],
