@@ -6,6 +6,7 @@ const resourceOrVenuePreviewPath =
   /^\/(?:ja\/)?(?:our-gallery|faqs|testimonials|food-beverages|meetings|banquets|our-team)\/$/;
 const webStoryPreviewPath =
   /^\/web-stories\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
+const homepagePreviewPath = /^\/(?:ja\/)?\?design=new$/;
 
 /**
  * Keep preview redirects on local, guest-facing routes. Expand this allowlist only
@@ -22,6 +23,7 @@ export function isAllowedPreviewPath(path) {
     propertyPreviewPath.test(path) ||
     postPreviewPath.test(path) ||
     resourceOrVenuePreviewPath.test(path) ||
+    homepagePreviewPath.test(path) ||
     webStoryPreviewPath.test(path)
   );
 }

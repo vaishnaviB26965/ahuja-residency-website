@@ -5,7 +5,7 @@ import {
   Shippori_Mincho,
 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -15,8 +15,12 @@ import "../../design-system.css";
 import { DesignReviewToolbar } from "@/app/_components/DesignReviewToolbar";
 import { isPublicLocale, publicLocales } from "@/i18n/locales";
 import { metadataBase } from "@/i18n/page-metadata";
+import { querySiteSettings } from "@/cms/queries/site-settings";
+import { mapCmsSiteShell } from "@/cms/site-settings-data";
+import { mapCmsMedia } from "@/cms/media-data";
 import { SiteFooter } from "./_components/SiteFooter";
 import { SiteHeader } from "./_components/SiteHeader";
+import { DraftPreviewNotice } from "./_components/DraftPreviewNotice";
 import "./_components/pattern-page-new.css";
 import "./_components/site-new-shell.css";
 
@@ -60,12 +64,13 @@ export async function generateMetadata({
     return {};
   }
 
-  const t = await getTranslations({ locale, namespace: "site" });
+  const settings = await querySiteSettings(locale);
 
   return {
-    description: t("description"),
+    description: settings.defaultDescription,
     metadataBase,
-    title: t("name"),
+    title: settings.defaultTitle,
+    ...(settings.shareImage ? { openGraph: { images: [mapCmsMedia(settings.shareImage, "Default share image").url] } } : {}),
   };
 }
 
@@ -85,7 +90,7 @@ export default async function RootLayout({
   // The shared shell reads the request's design query before its first render.
   await connection();
   setRequestLocale(locale);
-  const messages = await getMessages({ locale });
+  const [messages, settings] = await Promise.all([getMessages({ locale }), querySiteSettings(locale)]);
 
   return (
     <html
@@ -96,7 +101,8 @@ export default async function RootLayout({
         <NextIntlClientProvider
           messages={{ navigation: messages.navigation }}
         >
-          <SiteHeader />
+          <DraftPreviewNotice locale={locale} />
+          <SiteHeader settings={mapCmsSiteShell(settings)} />
           <Suspense fallback={null}>
             <DesignReviewToolbar locale={locale} />
           </Suspense>

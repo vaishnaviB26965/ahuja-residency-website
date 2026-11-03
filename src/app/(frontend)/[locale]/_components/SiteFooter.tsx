@@ -4,6 +4,8 @@ import type { Locale } from "@/i18n/locales";
 import { getTranslations } from "next-intl/server";
 import { Suspense, type ReactNode } from "react";
 import { addDesignReviewToHref } from "@/design-review";
+import { querySiteSettings } from "@/cms/queries/site-settings";
+import { mapCmsSiteShell } from "@/cms/site-settings-data";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SiteFooterDesignSwitch } from "./SiteFooterDesignSwitch";
 import "./whatsapp-contact.css";
@@ -29,10 +31,24 @@ const quickLinks = [
 ] as const;
 
 export async function SiteFooter({ locale }: { locale: Locale }) {
-  const [footer, navigation] = await Promise.all([
+  const [footer, navigation, siteSettings] = await Promise.all([
     getTranslations({ locale, namespace: "footer" }),
     getTranslations({ locale, namespace: "navigation" }),
+    querySiteSettings(locale),
   ]);
+  const settings = mapCmsSiteShell(siteSettings);
+  const mapHref = settings.address
+    ? `https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: settings.address })}`
+    : "https://maps.app.goo.gl/LyqiFD5FSsQrunjw5";
+  const copyright = settings.legalNotice ? `© ${new Date().getFullYear()} ${settings.legalNotice}` : undefined;
+  const socialIcons = { facebook: "f", instagram: "◎", youtube: "▶", linkedin: "in" } as const;
+  const socialLabels = { facebook: footer("socialFacebook"), instagram: footer("socialInstagram"), youtube: footer("socialYouTube"), linkedin: footer("socialLinkedIn") };
+  const socialProfiles = settings.socialProfiles.length ? settings.socialProfiles : [
+    { platform: "facebook" as const, url: "https://www.facebook.com/AhujaResidences" },
+    { platform: "instagram" as const, url: "https://www.instagram.com/ahuja.residences/" },
+    { platform: "youtube" as const, url: "https://www.youtube.com/@ahujaresidences" },
+    { platform: "linkedin" as const, url: "https://www.linkedin.com/company/ahuja-residences" },
+  ];
 
   const current = (
     <footer className="site-footer-current flex min-h-[979px] flex-col bg-brand px-5 pt-[30px] text-white sm:min-h-[747px] sm:px-8 nav:min-h-[502px]">
@@ -42,37 +58,14 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
             alt={navigation("homeLabel")}
             className="mx-auto h-auto w-[200px] sm:mx-0"
             height={150}
-            src="https://ahujaresidences.com/wp-content/uploads/2025/01/ahija-new-white-logo.png"
+            src={settings.footerLogo ?? "https://ahujaresidences.com/wp-content/uploads/2025/01/ahija-new-white-logo.png"}
             width={299}
           />
           <p className="mx-auto mt-5 max-w-sm text-base leading-[1.7] sm:mx-0">
-            {footer("summary")}
+            {settings.footerSummary ?? footer("summary")}
           </p>
           <div className="mt-5 flex justify-center gap-3 sm:justify-start">
-            <SocialLink
-              href="https://www.facebook.com/AhujaResidences"
-              label={footer("socialFacebook")}
-            >
-              f
-            </SocialLink>
-            <SocialLink
-              href="https://www.instagram.com/ahuja.residences/"
-              label={footer("socialInstagram")}
-            >
-              ◎
-            </SocialLink>
-            <SocialLink
-              href="https://www.youtube.com/@ahujaresidences"
-              label={footer("socialYouTube")}
-            >
-              ▶
-            </SocialLink>
-            <SocialLink
-              href="https://www.linkedin.com/company/ahuja-residences"
-              label={footer("socialLinkedIn")}
-            >
-              in
-            </SocialLink>
+            {socialProfiles.map(profile => <SocialLink key={profile.platform} href={profile.url} label={socialLabels[profile.platform]}>{socialIcons[profile.platform]}</SocialLink>)}
           </div>
         </div>
         <FooterLinks
@@ -90,13 +83,12 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           <address className="mt-5 space-y-4 text-base leading-[1.7] not-italic text-[#bfbfbf]">
             <a
               className="block hover:underline"
-              href="https://maps.app.goo.gl/LyqiFD5FSsQrunjw5"
+              href={mapHref}
             >
-              {footer("address")}
+              {settings.address ?? footer("address")}
             </a>
-            <a className="block hover:underline" href="tel:+918899770770">
-              +91 8899770770
-            </a>
+            {settings.phones.length ? settings.phones.map(phone => <a key={phone.id ?? phone.number} className="block hover:underline" href={`tel:${phone.number.replace(/[ ()-]/g, "")}`}>{phone.label} {phone.number}</a>) : <a className="block hover:underline" href="tel:+918899770770">+91 8899770770</a>}
+            {settings.email ? <a className="block hover:underline" href={`mailto:${settings.email}`}>{settings.email}</a> : null}
             <a className="block py-2 hover:underline" href={whatsappHref} rel="noreferrer">
               {footer("whatsapp")}
             </a>
@@ -104,7 +96,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         </div>
       </div>
       <p className="mt-auto w-full max-w-[1340px] self-center border-t border-white/15 py-5 text-center text-sm text-[#bfbfbf] sm:text-base">
-        {footer("copyright")}
+        {copyright ?? footer("copyright")}
       </p>
     </footer>
   );
@@ -117,23 +109,23 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           <Image
             alt={navigation("homeLabel")}
             height={85}
-            src="/brand/ahuja-residences-logo-white.svg"
+            src={settings.footerLogo ?? "/brand/ahuja-residences-logo-white.svg"}
             width={170}
           />
           <address>
-            <a href="https://maps.app.goo.gl/LyqiFD5FSsQrunjw5">
-              {footer("redesign.address")}
+            <a href={mapHref}>
+              {settings.address ?? footer("redesign.address")}
             </a>
           </address>
-          <a className="site-footer-new-phone" href="tel:+918899770770">
-            +91 8899 770770
-          </a>
-          <a className="site-footer-new-email" href={`mailto:${footer("email")}`}>
-            {footer("email")}
+          {settings.phones.length ? settings.phones.map(phone => <a key={phone.id ?? phone.number} className="site-footer-new-phone" href={`tel:${phone.number.replace(/[ ()-]/g, "")}`}>{phone.label} {phone.number}</a>) : <a className="site-footer-new-phone" href="tel:+918899770770">+91 8899 770770</a>}
+          <a className="site-footer-new-email" href={`mailto:${settings.email ?? footer("email")}`}>
+            {settings.email ?? footer("email")}
           </a>
           <a className="site-footer-new-email py-2" href={whatsappHref} rel="noreferrer">
             {footer("whatsapp")}
           </a>
+          {settings.footerSummary ? <p>{settings.footerSummary}</p> : null}
+          {settings.socialProfiles.length ? <div className="flex gap-3">{settings.socialProfiles.map(profile => <SocialLink key={profile.platform} href={profile.url} label={socialLabels[profile.platform]}>{socialIcons[profile.platform]}</SocialLink>)}</div> : null}
         </div>
         <NewFooterLinks
           links={[
@@ -170,7 +162,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         />
       </div>
       <div className="site-footer-new-bottom">
-        <span>{footer("redesign.copyright")}</span>
+        <span>{copyright ?? footer("redesign.copyright")}</span>
         <Suspense fallback={null}>
           <LanguageSwitcher flags={false} overlay />
         </Suspense>

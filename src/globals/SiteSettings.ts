@@ -48,6 +48,7 @@ export const SiteSettings: GlobalConfig = {
   },
   admin: {
     group: "Settings",
+    description: "Site-wide settings. Blank optional logo, contact, social and footer overrides retain the template defaults. The first telephone number is used in the header; all are listed in the footer. These contacts do not change enquiry delivery recipients or the WhatsApp account.",
     preview: (_doc, { locale }) =>
       getPreviewUrl(localizedPath("/our-gallery/", locale as Locale)),
   },
@@ -122,6 +123,7 @@ export const SiteSettings: GlobalConfig = {
               name: "contactCta",
               type: "group",
               label: "Shared contact call to action",
+              admin: { description: "Used on Gallery, FAQs and Testimonials. Other informational-page contact sections retain their page-specific copy." },
               fields: [
                 {
                   name: "overline",

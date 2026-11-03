@@ -74,9 +74,14 @@ remain compatibility requirements.
   city-count removal and cross-page inconsistencies require current owner review.
 - [ ] Guard Coming Soon navigation when editors remove all announcements; the
   link must not target an absent section. Obtain the approved favicon.
-- [ ] Finish Site Settings consumers for shared contact/legal/social/logo/footer/SEO
-  values and fixed integration destinations. Keep route topology in code and unique
-  page composition in paired frontend content.
+- [ ] Reconcile the remaining code-owned informational/policy copy and navigation
+  if broader CMS editing is requested. The new-design Homepage has its own editor;
+  Site Settings now supplies existing shell logo/contact/social/footer/SEO overrides.
+  Enquiry routing, WhatsApp destinations, public routes and booking contracts remain
+  code-owned configuration.
+- [ ] Replace undersized imported Web Story posters with approved full-resolution
+  originals. Existing published images can be retained during text edits; newly
+  selected posters must satisfy current geometry requirements.
 - [ ] Configure CMS password-recovery email delivery; administrator ownership is
   recorded in [DEPLOYMENT.md](DEPLOYMENT.md#operator-access).
 - [ ] Confirm editor/publisher ownership after the legacy agency-draft/Ahuja-approval

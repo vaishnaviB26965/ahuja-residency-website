@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
+import type { SiteShellSettings } from "@/cms/site-settings-data";
 
 import { addDesignReviewToHref } from "@/design-review";
 import type { NavigationMessageKey } from "@/i18n/messages";
@@ -67,8 +68,10 @@ function reviewHref(href: string) {
 
 export function SiteHeaderNew({
   showLanguageSwitcher = true,
+  settings,
 }: {
   showLanguageSwitcher?: boolean;
+  settings: SiteShellSettings;
 }) {
   const t = useTranslations("navigation");
   const pathname = usePathname();
@@ -116,7 +119,7 @@ export function SiteHeaderNew({
         {t("skip")}
       </a>
       <div className="site-header-new-utility">
-        <a href="tel:+918899770770">{t("centralReservations")}</a>
+        <a href={settings.phone?.href ?? "tel:+918899770770"}>{settings.phone ? `${settings.phone.label} ${settings.phone.number}` : t("centralReservations")}</a>
         <div>
           <Link href={reviewHref("/faqs/")}>{t("help")}</Link>
           {showLanguageSwitcher ? <LanguageSwitcher flags={false} overlay /> : null}
@@ -132,7 +135,7 @@ export function SiteHeaderNew({
             alt={t("homeLabel")}
             height={70}
             priority
-            src="/brand/ahuja-residences-logo.svg"
+            src={settings.primaryLogo ?? "/brand/ahuja-residences-logo.svg"}
             width={140}
           />
         </Link>
@@ -243,7 +246,7 @@ export function SiteHeaderNew({
             ),
           )}
           <div className="site-header-new-mobile-utility">
-            <a href="tel:+918899770770">{t("centralReservations")}</a>
+            <a href={settings.phone?.href ?? "tel:+918899770770"}>{settings.phone ? `${settings.phone.label} ${settings.phone.number}` : t("centralReservations")}</a>
             <Link href={reviewHref("/faqs/")}>{t("help")}</Link>
             {showLanguageSwitcher ? <LanguageSwitcher flags={false} overlay={false} /> : null}
           </div>

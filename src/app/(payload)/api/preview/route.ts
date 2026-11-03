@@ -1,6 +1,5 @@
 import config from "@payload-config";
 import { draftMode } from "next/headers";
-import { NextResponse } from "next/server";
 import { getPayload } from "payload";
 
 import { isAllowedPreviewPath } from "@/cms/preview-path.mjs";
@@ -28,7 +27,7 @@ export async function GET(request: Request) {
   }
 
   draft.enable();
-  const response = NextResponse.redirect(new URL(path, request.url), 307);
-  response.headers.set("Cache-Control", "no-store");
-  return response;
+  // Preserve the browser origin and its host-scoped login cookie. Next's
+  // request URL may use a different internal/listen hostname behind a proxy.
+  return new Response(null, { status: 307, headers: { Location: path, "Cache-Control": "no-store" } });
 }

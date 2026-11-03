@@ -108,9 +108,11 @@ export interface Config {
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'ja') | ('en' | 'ja')[];
   globals: {
+    homepage: Homepage;
     'site-settings': SiteSetting;
   };
   globalsSelect: {
+    homepage: HomepageSelect<false> | HomepageSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
   locale: 'en' | 'ja';
@@ -453,7 +455,7 @@ export interface Property {
    */
   homepageImage?: (number | null) | Media;
   /**
-   * Homepage image for the opt-in design review. The current website keeps its existing image.
+   * Image for this property’s card on the new-design homepage. Edit the banner under Homepage (new design).
    */
   redesignHomepageImage?: (number | null) | Media;
   heroImages: (number | Media)[];
@@ -1749,6 +1751,133 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Text and images for the homepage at /?design=new. Choose a language, save a draft, preview it, then publish. Images and card order are shared by both languages. Property cards come from Properties; questions and answers come from Pages → FAQs. The current-design comparison remains separate.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: number;
+  hero: {
+    slides: {
+      title: string;
+      description: string;
+      image: number | Media;
+      id?: string | null;
+    }[];
+    pauseSlideshow: string;
+    playSlideshow: string;
+  };
+  story: {
+    title: string;
+    description: string;
+    moreAboutUs: string;
+    statistics?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    featuredTitle: string;
+    press?:
+      | {
+          name: string;
+          quote: string;
+          image: number | Media;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  stayTypes: {
+    title: string;
+    items: {
+      href: '/hotels/' | '/service-apartments/';
+      eyebrow: string;
+      title: string;
+      description: string;
+      linkLabel: string;
+      image: number | Media;
+      imageAlt: string;
+      id?: string | null;
+    }[];
+  };
+  managedHousing: {
+    title: string;
+    description: string;
+    image: number | Media;
+    imageAlt: string;
+    items?:
+      | {
+          title: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+    linkLabel: string;
+  };
+  properties: {
+    title: string;
+    viewAll: string;
+    viewProperty: string;
+    hotelLabel: string;
+    apartmentLabel: string;
+    previous: string;
+    next: string;
+    carouselLabel: string;
+  };
+  expectations: {
+    title: string;
+    items?:
+      | {
+          title: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  testimonials: {
+    title: string;
+    description: string;
+    ratingLabel: string;
+    /**
+     * Use approved, accurately attributed reviews only. Preserve the source and rating.
+     */
+    items?:
+      | {
+          quote: string;
+          property: string;
+          source: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  journeys: {
+    ariaLabel: string;
+    items: {
+      href: '/food-beverages/' | '/restaurants-banquet/';
+      title: string;
+      description: string;
+      linkLabel: string;
+      image: number | Media;
+      imageAlt: string;
+      id?: string | null;
+    }[];
+  };
+  faqs: {
+    title: string;
+    viewAll: string;
+    contactLabel: string;
+    phoneDisplay: string;
+    phoneNumber: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Site-wide settings. Blank optional logo, contact, social and footer overrides retain the template defaults. The first telephone number is used in the header; all are listed in the footer. These contacts do not change enquiry delivery recipients or the WhatsApp account.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
@@ -1767,6 +1896,9 @@ export interface SiteSetting {
       }[]
     | null;
   address?: string | null;
+  /**
+   * Used on Gallery, FAQs and Testimonials. Other informational-page contact sections retain their page-specific copy.
+   */
   contactCta?: {
     overline?: string | null;
     title?: string | null;
@@ -1806,6 +1938,150 @@ export interface SiteSetting {
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        slides?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              image?: T;
+              id?: T;
+            };
+        pauseSlideshow?: T;
+        playSlideshow?: T;
+      };
+  story?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        moreAboutUs?: T;
+        statistics?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+        featuredTitle?: T;
+        press?:
+          | T
+          | {
+              name?: T;
+              quote?: T;
+              image?: T;
+              id?: T;
+            };
+      };
+  stayTypes?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              href?: T;
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              linkLabel?: T;
+              image?: T;
+              imageAlt?: T;
+              id?: T;
+            };
+      };
+  managedHousing?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        imageAlt?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+        linkLabel?: T;
+      };
+  properties?:
+    | T
+    | {
+        title?: T;
+        viewAll?: T;
+        viewProperty?: T;
+        hotelLabel?: T;
+        apartmentLabel?: T;
+        previous?: T;
+        next?: T;
+        carouselLabel?: T;
+      };
+  expectations?:
+    | T
+    | {
+        title?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  testimonials?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        ratingLabel?: T;
+        items?:
+          | T
+          | {
+              quote?: T;
+              property?: T;
+              source?: T;
+              id?: T;
+            };
+      };
+  journeys?:
+    | T
+    | {
+        ariaLabel?: T;
+        items?:
+          | T
+          | {
+              href?: T;
+              title?: T;
+              description?: T;
+              linkLabel?: T;
+              image?: T;
+              imageAlt?: T;
+              id?: T;
+            };
+      };
+  faqs?:
+    | T
+    | {
+        title?: T;
+        viewAll?: T;
+        contactLabel?: T;
+        phoneDisplay?: T;
+        phoneNumber?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

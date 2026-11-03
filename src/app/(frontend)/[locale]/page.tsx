@@ -1,13 +1,14 @@
 import { MobileStayActions } from "./_components/MobileStayActions";
 import { queryResourcePage } from "@/cms/queries/resource-pages";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { querySiteSettings } from "@/cms/queries/site-settings";
 import { isLocale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
-import { siteName, siteOrigin } from "@/i18n/public-urls.mjs";
+import { siteOrigin } from "@/i18n/public-urls.mjs";
+import { mapCmsMedia } from "@/cms/media-data";
 import { notFound } from "next/navigation";
 import { getHomeContent } from "@/content/home";
-import { getHomeRedesignContent } from "@/content/home-redesign";
+import { queryHomepage } from "@/cms/queries/homepage";
 import { getPropertyListingsContent } from "@/content/property-listings";
 import { getPropertySearchContent } from "@/content/property-search";
 import { resolveDesignReview } from "@/design-review";
@@ -26,7 +27,6 @@ import { HomeNewTrust } from "./_components/home/HomeNewTrust";
 import { HomeProperties } from "./_components/home/HomeProperties";
 import { HomeStayFeatures } from "./_components/home/HomeStayFeatures";
 import { HomeStayOverview } from "./_components/home/HomeStayOverview";
-import { getHomeRedesignMedia } from "./_data/homeRedesignMedia";
 import "./_components/home/home-new.css";
 
 type HomeProps = {
@@ -46,14 +46,14 @@ export async function generateMetadata({
     return {};
   }
 
-  const t = await getTranslations({ locale, namespace: "site" });
+  const settings = await querySiteSettings(locale);
   const review = resolveDesignReview(query.design);
 
   const metadata = getLocalizedPageMetadata({
     locale,
     metadata: {
-      description: t("description"),
-      title: t("name"),
+      description: settings.defaultDescription,
+      title: settings.defaultTitle,
     },
     path: "/",
   });
@@ -76,13 +76,15 @@ export default async function Home({ params, searchParams }: HomeProps) {
   }
 
   const content = getHomeContent(locale);
-  const redesignContent = getHomeRedesignContent(locale);
+  const settings = await querySiteSettings(locale);
   const listingsContent = getPropertyListingsContent(locale);
   const review = resolveDesignReview(query.design);
   const usesNewDesign = review.design === newDesign;
-  const [redesignMedia, faqPage] = usesNewDesign
-    ? await Promise.all([getHomeRedesignMedia(locale), queryResourcePage(locale, "faqs")])
+  const [homepage, faqPage] = usesNewDesign
+    ? await Promise.all([queryHomepage(locale), queryResourcePage(locale, "faqs")])
     : [undefined, undefined];
+  const redesignContent = homepage?.content;
+  const redesignMedia = homepage?.media;
   const faqGroups = faqPage?.pageKey === "faqs"
     ? (faqPage.redesignFaqGroups ?? faqPage.faqGroups).map(group => ({ ...group, items: group.items.slice(0, 3) }))
     : [];
@@ -94,8 +96,9 @@ export default async function Home({ params, searchParams }: HomeProps) {
           "@context": "https://schema.org",
           "@id": `${siteOrigin}/#organization`,
           "@type": "Organization",
-          logo: "/brand/ahuja-residences-logo.svg",
-          name: siteName,
+          logo: settings.primaryLogo ? mapCmsMedia(settings.primaryLogo, "Primary logo").url : "/brand/ahuja-residences-logo.svg",
+          name: settings.displayName,
+          legalName: settings.legalName,
           url: `${siteOrigin}/`,
         }}
       />
@@ -103,12 +106,11 @@ export default async function Home({ params, searchParams }: HomeProps) {
         className={`home-design-system home-typography ${usesNewDesign ? "home-design-new" : ""}`}
         id="main-content"
       >
-        {redesignMedia ? (
+        {redesignContent && redesignMedia ? (
           <>
             <HomeHero
               content={redesignContent.hero}
               design={newDesign}
-              imageOverride={redesignMedia.hero}
               key={newDesign}
             />
             <HomeSearch
@@ -122,7 +124,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
             />
             <HomeNewEditorial
               content={redesignContent}
-              introduction={content.introduction.description}
+              introduction={redesignContent.story.description}
               media={redesignMedia}
             />
             <HomeProperties

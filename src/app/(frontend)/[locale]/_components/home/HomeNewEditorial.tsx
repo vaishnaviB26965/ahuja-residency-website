@@ -1,9 +1,8 @@
 import Image from "next/image";
 
-import type { HomeRedesignContent } from "@/content/home-redesign";
+import type { HomepageContent, HomepageMedia } from "@/cms/homepage-data";
 import { addDesignReviewToHref } from "@/design-review";
 import { Link } from "@/i18n/navigation";
-import type { HomeRedesignMedia } from "../../_data/homeRedesignMedia";
 
 import { ActionLink } from "../Action";
 
@@ -12,8 +11,8 @@ export function HomeNewEditorial({
   media,
   introduction,
 }: {
-  content: HomeRedesignContent;
-  media: HomeRedesignMedia;
+  content: HomepageContent;
+  media: HomepageMedia;
   introduction: string;
 }) {
   return (

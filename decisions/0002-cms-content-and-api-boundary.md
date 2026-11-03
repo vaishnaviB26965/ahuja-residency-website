@@ -7,8 +7,10 @@ Accepted August 21, 2026. Publication/environment rules are governed by
 
 Model guest-facing business content rather than WordPress post types, plugin
 fields or Elementor markup. Add a collection for a repeatable public family or
-real reuse/editorial workflow. Unique page composition belongs in paired frontend
-content; no generic page builder, raw HTML/CSS field or speculative service model.
+real reuse/editorial workflow. Unique page layout stays in components. The new
+homepage has a fixed, versioned CMS editor following the November 2 editorial
+handover; other unique page copy remains paired frontend content. There is no
+generic page builder, raw HTML/CSS field or speculative service model.
 
 | Owner | Boundary |
 | --- | --- |
@@ -22,8 +24,9 @@ content; no generic page builder, raw HTML/CSS field or speculative service mode
 | Venues | Dining/event identity, summary, parent Property and media; capacity facts/storytelling remain in paired frontend content |
 | Pages | Fixed Gallery, FAQ and Testimonials templates selecting reusable records; retained retired Long Stays data remains for persisted compatibility |
 | Site Settings | Shared identity/contact/social/logo/footer/default SEO and localized Coming Soon announcements; route topology stays in code |
+| Homepage | New-design banner slides, introduction/press, stay cards, managed housing, property-section labels, benefits, approved review excerpts, dining/event cards and FAQ contact labels; Property cards and FAQ answers retain their existing CMS owners |
 | Web Stories | English-only ordered slides/artwork/actions on a constrained AMP template; Japanese routes redirect to English |
-| Paired frontend content | Home and unique informational/policy compositions; reusable entities read from their canonical CMS sources |
+| Paired frontend content | Current-design Home comparison and unique informational/policy copy; reusable entities read from their canonical CMS sources |
 
 Rooms and floor plans remain embedded while they belong to one Property. A
 separate collection requires real independent use. Map fields allow only approved
@@ -53,8 +56,8 @@ without Japanese-to-English fallback.
 
 Server Components use typed server-only Payload Local API modules, not HTTP calls
 to their own REST API. Guest collection queries use `overrideAccess: false`, one
-locale, `fallbackLocale: false` and published-only selection. Site Settings is
-unavailable through anonymous REST; its trusted server query selects published
+locale, `fallbackLocale: false` and published-only selection. Site Settings and
+Homepage are unavailable through anonymous REST; their trusted server queries select published
 content unless an authenticated Draft Mode session is active.
 
 Payload's generated REST API is an access-controlled CMS implementation API, not

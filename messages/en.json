@@ -1,7 +1,9 @@
 {
   "site": {
     "name": "Ahuja Residences",
-    "description": "Hotels and serviced apartments by Ahuja Residences across India."
+    "description": "Hotels and serviced apartments by Ahuja Residences across India.",
+    "draftPreview": "Draft preview — visible only to you while signed in.",
+    "exitPreview": "Exit preview"
   },
   "navigation": {
     "skip": "Skip to main content",

@@ -317,9 +317,9 @@ export const Properties: CollectionConfig = {
             {
               name: "redesignHomepageImage",
               type: "upload",
-              label: "New design homepage image",
+              label: "New design property card image",
               admin: {
-                description: "Homepage image for the opt-in design review. The current website keeps its existing image.",
+                description: "Image for this property’s card on the new-design homepage. Edit the banner under Homepage (new design).",
               },
               relationTo: "media",
             },

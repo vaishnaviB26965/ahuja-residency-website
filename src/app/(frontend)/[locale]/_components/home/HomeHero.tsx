@@ -18,11 +18,9 @@ type HomeHeroContent = Omit<HomeContent["hero"], "slides"> & {
 export function HomeHero({
   content,
   design = "current",
-  imageOverride,
 }: {
   content: HomeHeroContent;
   design?: SiteDesign;
-  imageOverride?: string;
 }) {
   const { slides } = content;
   const [activeSlide, setActiveSlide] = useState(0);
@@ -85,7 +83,7 @@ export function HomeHero({
     >
       {visibleSlides.map((index) => {
         const item = slides[index];
-        const image = usesNewLayout ? imageOverride : item.image;
+        const image = item.image;
 
         if (!image) {
           throw new Error("Missing image for the active homepage hero");
@@ -97,7 +95,7 @@ export function HomeHero({
             aria-hidden="true"
             className={`home-hero-image object-cover ${index === activeSlide ? "opacity-100" : "opacity-0"}`}
             fill
-            key={image}
+            key={`${index}-${image}`}
             priority={index === 0}
             sizes="100vw"
             src={image}

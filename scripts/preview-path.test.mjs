@@ -17,6 +17,8 @@ test("allows only the implemented preview route families", () => {
     "/banquets/",
     "/our-team/",
     "/ja/our-team/",
+    "/?design=new",
+    "/ja/?design=new",
     "/web-stories/hotel-manesar-gurgaon/",
   ]) {
     assert.equal(isAllowedPreviewPath(path), true, path);
@@ -39,6 +41,9 @@ test("rejects external, malformed, and unimplemented preview paths", () => {
     "/blogs/search-listing/",
     "/ja/web-stories/hotel-manesar-gurgaon/",
     "/ja/../admin/",
+    "/?design=new&redirect=https://example.com",
+    "/?design=current",
+    "/?design=new#anything",
   ]) {
     assert.equal(isAllowedPreviewPath(path), false, String(path));
   }

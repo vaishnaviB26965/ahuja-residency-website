@@ -12,9 +12,9 @@ The legacy `ahujaresidences.com` domain has not been cut over.
 - English uses unprefixed URLs; Japanese uses the same paths beneath `/ja/`.
   `/en/` URLs normalize to English. English-only Web Stories redirect Japanese
   requests to their English canonical.
-- Published Payload records drive Properties, Blog/News, Venues, Gallery, FAQ,
-  Testimonials and Web Stories. Shared identity/contact data belongs in Site
-  Settings; unique page compositions use paired `src/content/<family>/en.json`
+- Published Payload records drive the new-design Homepage, Team, Properties,
+  Blog/News, Venues, Gallery, FAQ, Testimonials and Web Stories. Shared identity/contact data belongs in Site
+  Settings; other unique page copy uses paired `src/content/<family>/en.json`
   and `ja.json`. Missing published records do not restore frontend snapshots, and
   missing Japanese CMS values do not silently fall back to English.
 - Protected Preview and Production share CMS records, users, versions and public
@@ -66,6 +66,14 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) before shared-data work.
 [AGENTS.md](AGENTS.md#commands) owns verified commands and check selection.
 Repository CI, browser/accessibility automation and the full security-header
 baseline remain launch work.
+
+## Editing website content
+
+The [production dashboard](https://ahuja-residences-website.vercel.app/admin/)
+contains a guide to each content section and the Save Draft → Preview → Publish
+flow. **Pages → Homepage (new design)** owns the content shown at `/?design=new`.
+Other unique informational-page copy and the current-design Home comparison remain
+in code. Publication and recovery rules are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Team profiles
 

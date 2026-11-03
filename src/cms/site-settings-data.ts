@@ -1,6 +1,24 @@
 import type { SiteSetting } from "../payload-types.ts";
 import { mapCmsMedia, type PublicImage } from "./media-data.ts";
 
+export function mapCmsSiteShell(settings: SiteSetting) {
+  const phone = settings.phones?.[0];
+  return {
+    displayName: settings.displayName,
+    primaryLogo: settings.primaryLogo ? mapCmsMedia(settings.primaryLogo, "Primary logo").url : undefined,
+    footerLogo: settings.footerLogo ? mapCmsMedia(settings.footerLogo, "Footer logo").url : undefined,
+    footerSummary: settings.footerSummary?.trim() || undefined,
+    legalNotice: settings.legalNotice?.trim() || undefined,
+    address: settings.address?.trim() || undefined,
+    email: settings.email?.trim() || undefined,
+    phones: settings.phones ?? [],
+    phone: phone ? { label: phone.label, number: phone.number, href: `tel:${phone.number.replace(/[ ()-]/g, "")}` } : undefined,
+    socialProfiles: settings.socialProfiles ?? [],
+  };
+}
+
+export type SiteShellSettings = ReturnType<typeof mapCmsSiteShell>;
+
 export type PublicContactCta = {
   backgroundImage: PublicImage;
   contactLabel: string;

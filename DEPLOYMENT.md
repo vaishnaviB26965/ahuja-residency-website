@@ -45,7 +45,8 @@ content. Payload `_status` and versions are the release boundary; records are no
 copied between Preview and Production.
 
 - Anonymous reads return published content. Draft Mode requires an authenticated
-  Payload user and an allowlisted local preview path.
+  Payload user and an allowlisted local preview path, including in Production.
+  A preview cookie without a valid user never exposes a draft.
 - Editors create/update drafts. Only an administrator in the Production runtime
   may publish, unpublish, restore public versions, manage users/roles, delete shared
   content or edit existing unversioned Media metadata. Site Settings restores are
@@ -346,6 +347,34 @@ Load the private rehearsal environment into a temporary Next launcher with
 unsupported child-process option. Never copy the local administrator identity to
 hosting. Synthetic test writes still need their authorized scope; do not repeat
 accepted test rows just to reproduce passing evidence.
+
+## Homepage and CMS editing
+
+The additive `20261103_062448_homepage` migration creates the new-design Homepage
+global and its localized/version tables. It was rehearsed up/down/up against a
+fresh isolated restore before shared application; existing Property, Media, User
+and Team counts were preserved. Application rollback can retain these additive
+tables. Do not drop them after editorial use without a reviewed content backup.
+
+Homepage copy is localized at leaf fields; image relationships and ordered rows
+are shared across languages. The fixed template has no raw HTML or layout editor.
+Property cards remain Properties; FAQ answers remain Pages/FAQs. Site Settings
+supplies shell logo/contact/social/footer/default-SEO overrides. Empty optional
+overrides retain template defaults; integration destinations remain code-owned.
+
+Authenticated Preview reads saved drafts in Production as well as trusted Preview
+and local development. Entry/exit redirects stay relative to preserve browser
+cookies across aliases and local hostnames. The localized draft notice identifies
+this mode and exits it. Homepage and Site Settings stay private through REST;
+their server reads require published status for ordinary visitors. Keep both
+globals published for normal website operation.
+
+The dashboard contains an editing guide. `scripts/check-cms-editing.ts` is a
+loopback-only regression check for saves, draft isolation, preview, administrator
+publication and restoration across all existing versioned collections plus the
+new Homepage and Site Settings. It includes retained imported Story posters and
+rejection of newly selected invalid posters. New poster requirements remain;
+approved replacements for undersized originals remain editorial work.
 
 ## Team CMS rollout
 

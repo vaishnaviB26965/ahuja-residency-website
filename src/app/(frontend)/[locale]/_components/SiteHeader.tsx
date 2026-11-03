@@ -12,6 +12,7 @@ import type { NavigationMessageKey } from "@/i18n/messages";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
+import type { SiteShellSettings } from "@/cms/site-settings-data";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SiteHeaderNew } from "./SiteHeaderNew";
 
@@ -298,8 +299,10 @@ function DesignReviewNavigationItems({
 
 function SiteHeaderCurrent({
   showLanguageSwitcher = true,
+  settings,
 }: {
   showLanguageSwitcher?: boolean;
+  settings: SiteShellSettings;
 }) {
   const t = useTranslations("navigation");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -402,7 +405,7 @@ function SiteHeaderCurrent({
                 alt={t("homeLabel")}
                 className="h-auto w-[140px] md:hidden"
                 height={150}
-                src="https://ahujaresidences.com/wp-content/uploads/2024/08/Ahuja-Logo_cropped.webp"
+                src={settings.primaryLogo ?? "https://ahujaresidences.com/wp-content/uploads/2024/08/Ahuja-Logo_cropped.webp"}
                 width={299}
               />
               <Image
@@ -410,7 +413,7 @@ function SiteHeaderCurrent({
                 aria-hidden="true"
                 className="hidden h-auto w-[140px] md:block"
                 height={150}
-                src="https://ahujaresidences.com/wp-content/uploads/2025/01/ahija-new-white-logo.png"
+                src={settings.primaryLogo ?? "https://ahujaresidences.com/wp-content/uploads/2025/01/ahija-new-white-logo.png"}
                 width={299}
               />
             </>
@@ -419,7 +422,7 @@ function SiteHeaderCurrent({
               alt={t("homeLabel")}
               className="h-auto w-[140px]"
               height={150}
-              src="https://ahujaresidences.com/wp-content/uploads/2024/08/Ahuja-Logo_cropped.webp"
+              src={settings.primaryLogo ?? "https://ahujaresidences.com/wp-content/uploads/2024/08/Ahuja-Logo_cropped.webp"}
               width={299}
             />
           )}
@@ -543,15 +546,17 @@ function SiteHeaderCurrent({
 
 export function SiteHeader({
   showLanguageSwitcher = true,
+  settings,
 }: {
   showLanguageSwitcher?: boolean;
+  settings: SiteShellSettings;
 }) {
   const searchParams = useSearchParams();
   const review = resolveDesignReviewValues(searchParams.getAll("design"));
 
   return review.enabled && review.design === "new" ? (
-    <SiteHeaderNew showLanguageSwitcher={showLanguageSwitcher} />
+    <SiteHeaderNew showLanguageSwitcher={showLanguageSwitcher} settings={settings} />
   ) : (
-    <SiteHeaderCurrent showLanguageSwitcher={showLanguageSwitcher} />
+    <SiteHeaderCurrent showLanguageSwitcher={showLanguageSwitcher} settings={settings} />
   );
 }

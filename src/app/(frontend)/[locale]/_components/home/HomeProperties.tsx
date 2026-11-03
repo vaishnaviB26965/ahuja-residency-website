@@ -1,5 +1,5 @@
 import type { HomeContent } from "@/content/home";
-import type { HomeRedesignContent } from "@/content/home-redesign";
+import type { HomepageContent } from "@/cms/homepage-data";
 import {
   getPropertyCityLabel,
   type PropertyListing,
@@ -93,7 +93,7 @@ export async function HomeProperties({
   content: HomeContent["properties"];
   locale: Locale;
   locationLabels: CityLabels;
-  redesign?: HomeRedesignContent["properties"];
+  redesign?: HomepageContent["properties"];
 }) {
   if (redesign) {
     const allProperties = await getPropertySearchResults({}, locale);

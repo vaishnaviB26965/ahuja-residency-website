@@ -20,6 +20,7 @@ import { Users } from "@/collections/Users";
 import { Venues } from "@/collections/Venues";
 import { WebStories } from "@/collections/WebStories";
 import { SiteSettings } from "@/globals/SiteSettings";
+import { Homepage } from "@/globals/Homepage";
 import { defaultLocale, localeLabels, locales } from "@/i18n/locales";
 
 const filename = fileURLToPath(import.meta.url);
@@ -57,6 +58,7 @@ function getDatabasePool() {
 export default buildConfig({
   admin: {
     user: Users.slug,
+    components: { beforeDashboard: ["@/admin/EditingHelp#EditingHelp"] },
     importMap: {
       baseDir: path.resolve(dirname),
     },
@@ -87,7 +89,7 @@ export default buildConfig({
     fallback: false,
     locales: locales.map((code) => ({ code, label: localeLabels[code] })),
   },
-  globals: [SiteSettings],
+  globals: [Homepage, SiteSettings],
   plugins: [getMediaStoragePlugin()],
   secret: requireEnvironmentVariable("PAYLOAD_SECRET"),
   sharp,

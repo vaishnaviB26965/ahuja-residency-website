@@ -1,7 +1,9 @@
 {
   "site": {
     "name": "Ahuja Residences",
-    "description": "インド各地でホテルとサービスアパートメントを提供するAhuja Residences。"
+    "description": "インド各地でホテルとサービスアパートメントを提供するAhuja Residences。",
+    "draftPreview": "下書きプレビュー：ログイン中のあなたにのみ表示されます。",
+    "exitPreview": "プレビューを終了"
   },
   "navigation": {
     "skip": "メインコンテンツへ移動",

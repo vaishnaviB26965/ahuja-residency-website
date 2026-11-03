@@ -11,8 +11,12 @@ failure modes. There is no separate promotion status, publication CLI or sync jo
 This supersedes the earlier separate-data-plane assumptions in decisions
 [0001](0001-platform-stack.md) and [0002](0002-cms-content-and-api-boundary.md).
 
-- Anonymous guests read published records. Authenticated protected Preview/trusted
-  local Draft Mode may read latest drafts; Draft Mode alone is not authorization.
+- Anonymous guests read published records. Authenticated Draft Mode may read latest
+  drafts in Production, protected Preview and trusted local development; Draft Mode
+  alone is not authorization. Production preview was enabled November 2, 2026 to
+  make the native Save Draft → Preview flow usable without a second deployment
+  login. It uses the existing authenticated draft-read permissions and bypasses
+  published caches only for the signed-in request.
 - Only a Production administrator may release, unpublish, restore public content,
   delete shared content, manage users/roles or edit existing unversioned Media
   metadata. Site Settings restores are Production-only even when restored as draft.

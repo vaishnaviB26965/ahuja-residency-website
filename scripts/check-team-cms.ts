@@ -6,7 +6,6 @@ import config from "../src/payload.config";
 
 const database = new URL(process.env.DATABASE_URL ?? "");
 const origin = new URL(process.argv[2] ?? "http://localhost:3000");
-const production = process.argv[3] === "production";
 if (process.env.VERCEL || process.env.BLOB_READ_WRITE_TOKEN || process.env.CMS_ALLOW_LOCAL_RELEASES !== "1" || !["localhost", "127.0.0.1"].includes(database.hostname) || database.port !== "5433" || database.pathname !== "/ahuja_residences" || !["localhost", "127.0.0.1"].includes(origin.hostname) || origin.protocol !== "http:") {
   throw new Error("This check requires the opted-in local Docker fixture and a loopback app server.");
 }
@@ -99,7 +98,7 @@ try {
   assert.equal(preview.status, 307);
   const bypass = preview.headers.getSetCookie().find((cookie) => cookie.startsWith("__prerender_bypass="))?.split(";")[0];
   assert.ok(bypass, "Authenticated preview must set Draft Mode.");
-  assert.equal((await request("/our-team/", tokens.editor, "GET", undefined, bypass).then((r) => r.text())).includes(draftName), !production, "Draft preview must respect the deployment boundary.");
+  assert.equal((await request("/our-team/", tokens.editor, "GET", undefined, bypass).then((r) => r.text())).includes(draftName), true, "Authenticated Draft Mode must show the saved draft in every environment.");
   assert.equal((await request(memberPath, tokens.editor, "PATCH", { _status: "draft" })).status, 403, "Editors cannot unpublish a public profile.");
   const unpublished = await request(memberPath, adminToken, "PATCH", { _status: "draft" });
   assert.equal(unpublished.status, 200, await unpublished.clone().text());
@@ -118,7 +117,7 @@ try {
       assert.ok((await request(`${prefix}${path}`).then((r) => r.text())).includes(expected), "Republishing must restore the localized profile.");
     }
   }
-  console.log(`Team editor creation, validation, publication, ordering, EN/JA rendering, ${production ? "Production cache/preview boundary" : "authenticated draft preview"}, removal and republication pass across all consumers.`);
+  console.log(`Team editor creation, validation, publication, ordering, EN/JA rendering, authenticated draft preview, removal and republication pass across all consumers.`);
 } finally {
   try {
     if (memberId) {

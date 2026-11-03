@@ -1,11 +1,8 @@
 import { draftMode } from "next/headers";
-import { NextResponse } from "next/server";
 
-export async function GET(request: Request) {
+export async function GET() {
   const draft = await draftMode();
   draft.disable();
 
-  const response = NextResponse.redirect(new URL("/", request.url), 307);
-  response.headers.set("Cache-Control", "no-store");
-  return response;
+  return new Response(null, { status: 307, headers: { Location: "/", "Cache-Control": "no-store" } });
 }

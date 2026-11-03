@@ -1,10 +1,9 @@
 import Image from "next/image";
 
 import type { PublicFaqPage } from "@/cms/resource-page-data";
-import type { HomeRedesignContent } from "@/content/home-redesign";
+import type { HomepageContent, HomepageMedia } from "@/cms/homepage-data";
 import { addDesignReviewToHref } from "@/design-review";
 import { Link } from "@/i18n/navigation";
-import type { HomeRedesignMedia } from "../../_data/homeRedesignMedia";
 
 const fiveStars = [0, 1, 2, 3, 4] as const;
 
@@ -86,9 +85,9 @@ export function HomeNewTrust({
   faqGroups,
   media,
 }: {
-  content: HomeRedesignContent;
+  content: HomepageContent;
   faqGroups: PublicFaqPage["faqGroups"];
-  media: HomeRedesignMedia;
+  media: HomepageMedia;
 }) {
   return (
     <>

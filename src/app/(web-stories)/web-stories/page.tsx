@@ -6,6 +6,8 @@ import { readPublicWebStorySlugs } from "@/i18n/public-web-story-routes";
 import { getEnglishOnlyPageMetadata } from "@/i18n/page-metadata";
 import { SiteFooter } from "@/app/(frontend)/[locale]/_components/SiteFooter";
 import { SiteHeader } from "@/app/(frontend)/[locale]/_components/SiteHeader";
+import { querySiteSettings } from "@/cms/queries/site-settings";
+import { mapCmsSiteShell } from "@/cms/site-settings-data";
 import { WebStoryArchive } from "./_components/WebStoryArchive";
 
 const webStoriesDescription =
@@ -26,16 +28,17 @@ export default async function WebStoriesPage({
 }: {
   searchParams: Promise<{ design?: string | string[] }>;
 }) {
-  const [stories, query] = await Promise.all([
+  const [stories, query, settings] = await Promise.all([
     readPublicWebStorySlugs().then(queryWebStoryCards),
     searchParams,
+    querySiteSettings("en"),
   ]);
   const review = resolveDesignReview(query.design);
   const usesNewDesign = review.design === "new";
 
   return (
     <>
-      <SiteHeader showLanguageSwitcher={false} />
+      <SiteHeader showLanguageSwitcher={false} settings={mapCmsSiteShell(settings)} />
       <main
         className={
           usesNewDesign
