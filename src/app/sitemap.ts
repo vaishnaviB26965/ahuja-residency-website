@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { getUnpublishedPostPaths } from "@/cms/post-routes";
+import { getUnpublishedPostPaths, includePublishedPostRoutes } from "@/cms/post-routes";
 import { queryPublishedPostSlugs } from "@/cms/queries/post-publication";
 import { queryPublishedProperties } from "@/cms/queries/property-publication";
 import { getUnpublishedPropertyPaths } from "@/cms/property-routes";
@@ -9,7 +9,6 @@ import { getUnpublishedResourcePagePaths } from "@/cms/resource-page-routes";
 import { queryPublishedWebStorySlugs } from "@/cms/queries/web-story-publication";
 import { getUnpublishedWebStoryPaths } from "@/cms/web-story-routes";
 import { publicLocales } from "@/i18n/locales";
-import { readPublicPostSlugs } from "@/i18n/public-post-routes";
 import { readPublicPropertyIdentities } from "@/i18n/public-property-routes";
 import { readPublicRouteManifest } from "@/i18n/public-route-manifest.server.mjs";
 import { readPublicWebStorySlugs } from "@/i18n/public-web-story-routes";
@@ -23,18 +22,18 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [routes, publicProperties, publicPostSlugs, publicWebStorySlugs] = await Promise.all([
+  const [retainedRoutes, publicProperties, publicWebStorySlugs] = await Promise.all([
     readPublicRouteManifest(),
     readPublicPropertyIdentities(),
-    readPublicPostSlugs(),
     readPublicWebStorySlugs(),
   ]);
   const [publishedProperties, publishedPosts, publishedResourcePages, publishedWebStories] = await Promise.all([
     queryPublishedProperties(publicProperties),
-    queryPublishedPostSlugs(publicPostSlugs),
+    queryPublishedPostSlugs(),
     queryPublishedResourcePageKeys(),
     queryPublishedWebStorySlugs(publicWebStorySlugs),
   ]);
+  const routes = includePublishedPostRoutes(retainedRoutes, publishedPosts);
   const unpublishedPropertyPaths = new Set(
     getUnpublishedPropertyPaths(routes, publishedProperties),
   );

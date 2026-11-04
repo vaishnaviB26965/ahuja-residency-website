@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { VenueEnquiryForm } from "@/enquiries/VenueEnquiryForm";
+import { getVenueDisplayName } from "@/cms/venue-data";
 import { queryVenues } from "@/cms/queries/venues";
 import { indexVenues, resolveVenueReference } from "@/cms/venue-data";
 import { getBanquetsContent } from "@/content/banquets";
@@ -16,7 +18,7 @@ import { VenuePageHero } from "../_components/VenuePageHero";
 
 type BanquetsPageProps = {
   params: Promise<{ locale: Locale }>;
-  searchParams: Promise<{ design?: string | string[] }>;
+  searchParams: Promise<{ design?: string | string[]; venue?: string | string[] }>;
 };
 
 const venuePresentations = [
@@ -114,7 +116,7 @@ export default async function BanquetsPage({
         details: reference.details,
         eyebrow: reference.eyebrow,
         image: resolved.image.url,
-        link: reference.link,
+        link: { ...reference.link, href: `/banquets/?venue=${encodeURIComponent(resolved.venue.key)}#venue-enquiry` },
         title: resolved.venue.name,
         ...venuePresentations[index]!,
       },
@@ -154,7 +156,14 @@ export default async function BanquetsPage({
         locale={locale}
         redesign={design === "new"}
       />
+      <VenueEnquiryForm banquetOnly key={typeof query.venue === "string" ? query.venue : ""}
+        initialVenueKey={typeof query.venue === "string" ? query.venue : ""}
+        venues={content.venues.flatMap(({ venueKey }) => {
+          const venue = venueIndex.get(venueKey);
+          return venue ? [{ key: venue.key, label: getVenueDisplayName(venue) }] : [];
+        })} />
       <DiningContact
+        enquiryHref="#venue-enquiry"
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
         design={design}

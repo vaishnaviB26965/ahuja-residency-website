@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { VenueEnquiryForm } from "@/enquiries/VenueEnquiryForm";
 import { queryVenues } from "@/cms/queries/venues";
 import { getVenueImage } from "@/cms/venue-data";
 import { getAsagaoContent } from "@/content/asagao";
@@ -153,7 +154,9 @@ export default async function AsagaoPage({
         mapHref={content.location.map.href}
         title={content.location.map.title}
       />
+      <VenueEnquiryForm venues={[{ key: venue.key, label: `${venue.name} — ${venue.property.name}` }]} initialVenueKey={venue.key} />
       <DiningContact
+        enquiryHref="#venue-enquiry"
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
         design={design}

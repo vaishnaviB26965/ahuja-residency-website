@@ -1,6 +1,7 @@
 "use client";
 
 import { useEnquiryForm, EnquiryHoneypot } from "@/enquiries/use-enquiry-form";
+import { EnquiryConfirmation } from "@/enquiries/EnquiryConfirmation";
 import { useTranslations } from "next-intl";
 import type { PropertyType } from "../../_data/propertyContent";
 
@@ -101,6 +102,7 @@ export function PropertyEnquiryForm({
         </button>
       </fieldset>
 
+      <EnquiryConfirmation reference={enquiry.receipt} />
       <p className="text-muted mt-4 text-xs leading-5" id={`${idPrefix}-notice`}>
         {t("enquiryDisclaimer")}
       </p>

@@ -248,5 +248,37 @@
     "filters": "絞り込み",
     "call": "電話",
     "contact": "お問い合わせ"
+  },
+  "enquiryUi": {
+    "receivedTitle": "お問い合わせを受け付けました",
+    "receivedDescription": "お問い合わせを保存しました。担当者よりご連絡いたします。この受付によって予約が確定するものではありません。",
+    "reference": "受付番号：",
+    "close": "閉じる",
+    "proposalTitle": "お見積もりを依頼",
+    "diningTitle": "お食事・イベントのお問い合わせ",
+    "disclaimer": "ご希望を担当者へお送りください。空き状況とご予約は別途確認いたします。",
+    "unavailable": "現在フォームからのお問い合わせを受け付けていません。このページの電話番号へご連絡ください。",
+    "fullName": "氏名",
+    "email": "メールアドレス",
+    "phone": "電話番号",
+    "enquiryType": "お問い合わせの種類",
+    "dining": "お食事について",
+    "event": "イベントについて",
+    "venue": "会場",
+    "selectVenue": "会場を選択",
+    "diningDate": "ご希望のお食事日",
+    "eventDate": "イベント開催日",
+    "attendees": "参加人数",
+    "eventType": "イベントの種類",
+    "selectEventType": "イベントの種類を選択",
+    "message": "ご希望・ご質問（任意）",
+    "submit": "お問い合わせを送信",
+    "eventTypes": {
+      "Wedding": "結婚式",
+      "Corporate": "企業イベント",
+      "Christmas Party": "クリスマスパーティー",
+      "New Year Party": "新年会",
+      "Others": "その他"
+    }
   }
 }

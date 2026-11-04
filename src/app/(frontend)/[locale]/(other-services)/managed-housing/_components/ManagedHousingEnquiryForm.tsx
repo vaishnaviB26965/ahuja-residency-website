@@ -1,6 +1,7 @@
 "use client";
 
 import { useEnquiryForm, EnquiryHoneypot } from "@/enquiries/use-enquiry-form";
+import { EnquiryConfirmation } from "@/enquiries/EnquiryConfirmation";
 import type { ManagedHousingContent } from "@/content/managed-housing";
 import type { ContactContent } from "@/content/contact";
 
@@ -92,6 +93,7 @@ export function ManagedHousingEnquiryForm({
             <button disabled={enquiry.disabled} type="submit">{content.submitLabel}</button>
           </div>
         </fieldset>
+        <EnquiryConfirmation reference={enquiry.receipt} />
       </form>
     </>
   );

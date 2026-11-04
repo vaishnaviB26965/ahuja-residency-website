@@ -1,0 +1,29 @@
+.enquiry-confirmation {
+  margin: auto;
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border: 1px solid var(--design-hairline, #d9d9d9);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  background: var(--design-cream, #f5f4f1);
+  color: var(--design-primary, var(--design-primary, #003970));
+}
+.enquiry-confirmation::backdrop { background: rgb(0 0 0 / 50%); }
+.enquiry-confirmation h2 { font-family: var(--font-site-display); font-size: 2rem; line-height: 1.2; }
+.enquiry-confirmation p { margin-top: 1rem; line-height: 1.7; overflow-wrap: anywhere; }
+.enquiry-confirmation button { margin-top: 1.5rem; min-height: 2.75rem; padding: .75rem 1.75rem; background: var(--design-primary, #003970); color: white; cursor: pointer; }
+.enquiry-confirmation button:focus-visible { outline: 2px solid var(--design-primary, #003970); outline-offset: 4px; }
+.venue-enquiry { padding: clamp(3rem, 6vw, 5rem) var(--design-page, 1.25rem); scroll-margin-top: 1.5rem; }
+.venue-enquiry > div { max-width: 60rem; margin-inline: auto; }
+.venue-enquiry h2 { font-family: var(--font-site-display); color: var(--design-primary, #003970); font-size: clamp(1.875rem, 4vw, 2.5rem); }
+.venue-enquiry p { margin-block: 1rem; line-height: 1.7; }
+.venue-enquiry fieldset { min-width: 0; padding: 0; border: 0; }
+.venue-enquiry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.venue-enquiry label { display: flex; min-width: 0; flex-direction: column; gap: .5rem; font-size: .9375rem; }
+.venue-enquiry input, .venue-enquiry select, .venue-enquiry textarea { width: 100%; min-height: 3rem; border: 1px solid #c9c9c5; background: #fff; padding: .75rem; font: inherit; color: #242424; }
+.venue-enquiry textarea { resize: vertical; }
+.venue-enquiry-message { margin-top: 1.25rem; }
+.venue-enquiry button { min-height: 3rem; margin-top: 1.5rem; padding: .75rem 1.75rem; background: var(--design-primary, #003970); color: white; cursor: pointer; }
+.venue-enquiry button:disabled { opacity: .6; cursor: not-allowed; }
+.venue-enquiry :is(input,select,textarea,button):focus-visible { outline: 2px solid var(--design-primary, #003970); outline-offset: 3px; }
+@media (max-width: 40rem) { .venue-enquiry-grid { grid-template-columns: minmax(0, 1fr); } }

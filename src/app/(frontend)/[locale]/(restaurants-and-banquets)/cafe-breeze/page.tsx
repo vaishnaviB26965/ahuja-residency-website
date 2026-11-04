@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { VenueEnquiryForm } from "@/enquiries/VenueEnquiryForm";
 import { queryVenues } from "@/cms/queries/venues";
 import {
   getVenueDisplayName,
@@ -200,7 +201,12 @@ export default async function CafeBreezePage({
       <CafeReservationNotice content={content.reservation} />
       <div aria-hidden="true" className="hidden h-10 nav:block" />
       <CafeLocations content={content.locationPanel} venues={[...venueIndex.values()]} design={design} />
+      <VenueEnquiryForm venues={content.locationPanel.locations.flatMap(({ venueKey }) => {
+        const venue = venueIndex.get(venueKey);
+        return venue ? [{ key: venue.key, label: getVenueDisplayName(venue) }] : [];
+      })} />
       <DiningContact
+        enquiryHref="#venue-enquiry"
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
         design={design}
@@ -240,7 +246,7 @@ function CafeReservationNotice({
         <p className="mt-6 text-base leading-[1.7] text-black">{content.copy}</p>
         <a
           className="font-display bg-brand mt-8 inline-flex min-h-[56px] items-center justify-center rounded-[25px] px-10 text-sm uppercase text-white hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-          href={content.href}
+          href="#venue-enquiry"
         >
           {content.label}
         </a>

@@ -2,19 +2,16 @@ import "server-only";
 
 import { getCmsPayload } from "@/cms/get-payload";
 
-export async function queryPublishedPostSlugs(publicSlugs: readonly string[]) {
-  if (publicSlugs.length === 0) return [];
-
+export async function queryPublishedPostSlugs() {
   const payload = await getCmsPayload();
   const result = await payload.find({
     collection: "posts",
     depth: 0,
     draft: false,
-    limit: publicSlugs.length,
+    limit: 1000,
     overrideAccess: false,
     pagination: false,
     select: { slug: true },
-    where: { slug: { in: [...publicSlugs] } },
   });
 
   return result.docs.map(({ slug }) => ({ slug }));

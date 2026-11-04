@@ -184,6 +184,7 @@ export async function PropertyPage({
       messages={{
         propertyAction: messages.propertyAction,
         propertyTemplate: messages.propertyTemplate,
+        enquiryUi: messages.enquiryUi,
       }}
     >
       <StructuredData

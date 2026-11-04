@@ -1,6 +1,7 @@
 "use client";
 
 import { useEnquiryForm, EnquiryHoneypot } from "@/enquiries/use-enquiry-form";
+import { EnquiryConfirmation } from "@/enquiries/EnquiryConfirmation";
 import type { ReactNode } from "react";
 
 const fieldClassName =
@@ -129,6 +130,7 @@ export function ServiceEnquiryForm({
           {content.submit}
         </button>
       </fieldset>
+      <EnquiryConfirmation reference={enquiry.receipt} />
     </form>
   );
 }

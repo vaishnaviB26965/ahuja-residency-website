@@ -94,10 +94,11 @@ were verified September 1. Refresh live evidence before domain launch.
 | [/service-apartments/hines-elevate/](https://ahujaresidences.com/service-apartments/hines-elevate/) | `/service-apartments/hines-elevate/` | Built | Production URL is preserved locally. |
 | [/service-apartments/defence-colony-delhi/](https://ahujaresidences.com/service-apartments/defence-colony-delhi/) | `/service-apartments/defence-colony-delhi/` | Built | Production URL is preserved locally. |
 
-### Blog and News details (62)
+### Blog and News details (63)
 
 | Production URL | Local equivalent | Status | Outcome |
 | --- | --- | --- | --- |
+| [/blogs/ahuja-residences-wins-best-diversified-lifestyle-accommodation-group-at-todays-traveller-awards-2026/](https://ahujaresidences.com/blogs/ahuja-residences-wins-best-diversified-lifestyle-accommodation-group-at-todays-traveller-awards-2026/) | `/blogs/ahuja-residences-wins-best-diversified-lifestyle-accommodation-group-at-todays-traveller-awards-2026/` | Built | Retain the article URL; publish the bilingual News record with the original award photograph. |
 | [/blogs/built-for-long-stays-best-serviced-apartments-in-delhi/](https://ahujaresidences.com/blogs/built-for-long-stays-best-serviced-apartments-in-delhi/) | `/blogs/built-for-long-stays-best-serviced-apartments-in-delhi/` | Built | Retained article added by the 2026-08-30 migration. |
 | [/blogs/independence-day-staycations-book-the-best-hotels-in-gurgaon/](https://ahujaresidences.com/blogs/independence-day-staycations-book-the-best-hotels-in-gurgaon/) | `/blogs/independence-day-staycations-book-the-best-hotels-in-gurgaon/` | Built | Retained article added by the 2026-08-30 migration. |
 | [/blogs/intimate-exclusive-discover-boutique-banquet-halls-in-gurgaon/](https://ahujaresidences.com/blogs/intimate-exclusive-discover-boutique-banquet-halls-in-gurgaon/) | `/blogs/intimate-exclusive-discover-boutique-banquet-halls-in-gurgaon/` | Built | Retained article added by the 2026-08-30 migration. |

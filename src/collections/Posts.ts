@@ -14,7 +14,8 @@ import {
   requireAdministratorToRestoreCollectionVersion,
   updateDraftsOrManagePublishedContent,
 } from "@/cms/access";
-import { importSourceField, validateSlug } from "@/cms/fields";
+import { importSourceField } from "@/cms/fields";
+import { getPostSlugFromPath } from "@/cms/post-routes";
 import { getPreviewUrl } from "@/cms/preview-url";
 import {
   revalidateDeletedPost,
@@ -37,6 +38,10 @@ const validateLink: TextFieldSingleValidation = (value) => {
     return "Use a local path or complete HTTPS URL.";
   }
 };
+
+const validatePostSlug: TextFieldSingleValidation = (value) =>
+  typeof value !== "string" || Boolean(getPostSlugFromPath(`/blogs/${value}/`)) ||
+  "Use lowercase letters, numbers and single hyphens. News, search-listing and page are reserved.";
 
 function inlineContentField(name = "content"): Field {
   return {
@@ -191,7 +196,7 @@ export const Posts: CollectionConfig = {
               },
               required: true,
               unique: true,
-              validate: validateSlug,
+              validate: validatePostSlug,
             },
             {
               name: "postType",

@@ -17,7 +17,7 @@ retain the current experience. Source files and deliberate adaptations are in th
 | Home | Approve rendered composition, category-image rights and review excerpts; verify the six selected Property images in the shared CMS. Finalize cross-page business metrics rather than treating migration counts as portfolio totals. |
 | All Stays | Omit, relabel or implement guest, amenity, neighbourhood, sorting, map, price and availability controls only with complete data/contracts. Existing date inputs are browse filters. |
 | Property | Decide structured street addresses, policies, sourced reviews/ratings and room/mobile rate actions. Keep rooms conditional. Prices remain absent without an authoritative provider source. |
-| Dining | Confirm property-specific hours, cuisine, seating and outlet phones. Accept existing telephone handoffs or approve a distinct restaurant enquiry contract. |
+| Dining | Confirm property-specific hours, cuisine, seating and outlet phones. Café Breeze and Asagao now accept dining/event enquiries through the existing delivery contract; reservations remain separately confirmed. |
 | Events | Reconcile venue inventory, every area/capacity and catering/support claim; approve the phone/Contact handoff or a distinct event form. Missing Aura, Sky Pavilion and KLJ lawn figures remain in the feedback tracker. |
 | Managed Housing | Approve service scope, meal/cook availability, lead times, billing/account arrangements and Japanese copy. The expanded eleven-field form is implemented and uses the active enquiry pipeline. |
 | Story / Team | Approve people/roles, founding claims, archival photo rights/caption, separate page structure and sister-company destinations; Ahuja Rentals needs a verified destination or explicit omission. Sister Companies remains on Team. |
@@ -111,7 +111,7 @@ remain compatibility requirements.
   in [URL_MIGRATION.md](URL_MIGRATION.md). Careers uses PeopleStrong; verify board
   ownership, current jobs and applicant-data handling. Refresh live sitemap,
   translated-link and redirect evidence immediately before domain launch.
-- [ ] Resolve retained campaign attribution, distinct dining/banquet flows, any active
+- [ ] Resolve retained campaign attribution, the separate campaign form, any active
   social feed and six disabled virtual tours; preserve or explicitly retire each.
   See the [WordPress functionality baseline](research/wordpress-functionality-audit-2026-09-26.md).
 - [ ] Inventory cookies/tags and implement approved reversible consent, analytics
@@ -122,8 +122,8 @@ remain compatibility requirements.
 
 Hotel, Apartment, Managed Housing and Partner forms are active on the main Vercel
 site with Production Sheets, Salesforce and approved Microsoft staff notifications.
-Contact Us provides direct phone and email contacts. Guest mail and dedicated
-restaurant/banquet/campaign forms remain outside activation. Do not restore
+Contact Us provides direct phone and email contacts. Guest mail and the separate
+campaign form remain outside activation. Do not restore
 obsolete staging-only release gates.
 [DEPLOYMENT.md](DEPLOYMENT.md#enquiry-delivery-boundary) owns flags, identities,
 monitoring, exact release/rollback targets and retention constraints.

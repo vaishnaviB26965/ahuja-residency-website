@@ -11,6 +11,7 @@ export async function DiningContact({
   copy,
   design,
   expertLabel,
+  enquiryHref,
   imageAlt,
   mobileHeight = 766,
   overline,
@@ -23,6 +24,7 @@ export async function DiningContact({
   copy: string;
   design?: SiteDesign;
   expertLabel: string;
+  enquiryHref?: string;
   imageAlt: string;
   mobileHeight?: number;
   overline: string;
@@ -74,9 +76,9 @@ export async function DiningContact({
             <Link
               className="font-display bg-accent inline-flex min-h-[50px] items-center justify-center rounded-[25px] px-[30px] text-sm uppercase text-white transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               href={
-                design
+                enquiryHref ?? (design
                   ? addDesignReviewToHref("/contact-us/", design)
-                  : "/contact-us/"
+                  : "/contact-us/")
               }
             >
               {contactLabel}

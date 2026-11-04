@@ -100,7 +100,23 @@ Akshay approved real Hotel, Apartment, Contact, Managed Housing and Partnership
 enquiries on the main Vercel site. Each accepted immutable plan contains one
 Production Sheet row, one create-only standard Salesforce Lead and one approved
 Microsoft staff notification. Native Salesforce automation may also notify staff.
-Guest acknowledgement email and dedicated dining/campaign forms remain off.
+Guest acknowledgement email and the separate campaign form remain off.
+
+The November 3 review also authorizes restaurant/event enquiries on Café Breeze
+and Asagao, and banquet proposals on Banquets. The server checks the selected
+venue against the published page references and published parent property; names
+and CRM location values are resolved on the server. The immutable tracker/CRM/mail
+plan format and existing recovery worker remain compatible. Successful forms show
+the saved receipt in an accessible dialog and inline; a receipt confirms an
+enquiry, not a reservation. No provider settings or guest mail policy changed.
+
+`node scripts/check-enquiry-ui.mjs http://localhost:3100 3101` provides a loopback
+browser rehearsal against an already compiled app. It accepts only synthetic TEST
+names and `@example.invalid` addresses, saves plans in memory and never dispatches
+them. It forwards GETs only; POSTs cannot reach the upstream app. Its private local
+`/__fixture` summary verifies counts and existing CRM/mail plan guards; posting to
+`/__fixture/fail-next` rehearses a failed response and retry. This verifies UI,
+validation, receipt and plan compatibility without new live leads or emails.
 
 Contact Us now provides direct phone and email contacts; its public enquiry form
 was removed at Akshay's request. This does not change the approved Contact backend

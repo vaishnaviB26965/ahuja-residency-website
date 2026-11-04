@@ -13,11 +13,25 @@ export function getPostPath(post: Pick<PostIdentity, "slug">) {
 
 export function getPostSlugFromPath(path: string) {
   const match = path.match(postPathPattern);
-  if (!match || match[1] === "news" || match[1] === "search-listing") {
+  if (!match || ["news", "search-listing", "page"].includes(match[1])) {
     return;
   }
 
   return match[1];
+}
+
+/** Keep retained route policies while including newly published editorial records. */
+export function includePublishedPostRoutes<T extends { path: string; policy: string }>(
+  routes: readonly T[], publishedPosts: readonly Pick<PostIdentity, "slug">[],
+): (T | { path: string; policy: "index" })[] {
+  const known = new Set(routes.map(route => route.path));
+  const additional = publishedPosts.flatMap(post => {
+    const path = getPostPath(post);
+    if (!getPostSlugFromPath(path) || known.has(path)) return [];
+    known.add(path);
+    return [{ path, policy: "index" as const }];
+  });
+  return [...routes, ...additional];
 }
 
 export function changesPostIdentity(

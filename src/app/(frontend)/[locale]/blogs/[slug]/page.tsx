@@ -7,7 +7,7 @@ import { resolveDesignReview } from "@/design-review";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
-import { readPublicPostSlugs } from "@/i18n/public-post-routes";
+import { queryPublishedPostSlugs } from "@/cms/queries/post-publication";
 import {
   localizedAbsoluteUrl,
   siteName,
@@ -112,7 +112,7 @@ function getArticleStructuredData({
 }
 
 export async function generateStaticParams() {
-  return (await readPublicPostSlugs()).map((slug) => ({ slug }));
+  return queryPublishedPostSlugs();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

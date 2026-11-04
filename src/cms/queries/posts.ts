@@ -19,9 +19,8 @@ const queryCachedPublishedPosts = unstable_cache(
   async (
     locale: Locale,
     postType: Post["postType"],
-    slugs: string[],
   ): Promise<PublicPost[]> => {
-    return queryPostsFromPayload(locale, postType, slugs, false);
+    return queryPostsFromPayload(locale, postType, false);
   },
   [POSTS_CACHE_TAG, getPostsCacheScope()],
   { revalidate: false, tags: [POSTS_CACHE_TAG] },
@@ -30,25 +29,20 @@ const queryCachedPublishedPosts = unstable_cache(
 export async function queryPosts(
   locale: Locale,
   postType: Post["postType"],
-  slugs: readonly string[],
 ) {
-  if (slugs.length === 0) return [];
-
-  const requested = [...slugs];
   const user = await getCmsPreviewUser();
   if (user) {
-    return queryPostsFromPayload(locale, postType, requested, true, user);
+    return queryPostsFromPayload(locale, postType, true, user);
   }
 
   return isProductionDeployment()
-    ? queryCachedPublishedPosts(locale, postType, requested)
-    : queryPostsFromPayload(locale, postType, requested, false);
+    ? queryCachedPublishedPosts(locale, postType)
+    : queryPostsFromPayload(locale, postType, false);
 }
 
 async function queryPostsFromPayload(
   locale: Locale,
   postType: Post["postType"],
-  slugs: string[],
   draft: boolean,
   user?: User,
 ): Promise<PublicPost[]> {
@@ -67,7 +61,6 @@ async function queryPostsFromPayload(
     where: {
       and: [
         { postType: { equals: postType } },
-        { slug: { in: slugs } },
       ],
     },
   });

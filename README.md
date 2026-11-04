@@ -23,11 +23,11 @@ The legacy `ahujaresidences.com` domain has not been cut over.
   authenticated; shared publication uses the Production boundary.
 - Hotel booking hands off to BookMyStay or Sabre SynXis. Providers own rates,
   availability, payments and confirmations. Apartments use enquiries.
-- Hotel, Apartment, Managed Housing and Partnership enquiry forms are active on
+- Hotel, Apartment, Managed Housing, Partnership, restaurant and banquet enquiry forms are active on
   the main Vercel site. Contact Us provides direct phone and email contacts.
   Enquiries use a private Supabase
   journal → Production Sheets, create-only Salesforce Lead and Microsoft staff
-  notification. Guest email and dedicated dining/campaign forms remain off.
+  notification. Guest email and the separate campaign form remain off.
   [DEPLOYMENT.md](DEPLOYMENT.md#enquiry-delivery-boundary) owns the exact contract
   and verification limits.
 - Clean URLs retain the current design. `?design=current` and `?design=new` expose
@@ -69,6 +69,10 @@ Repository CI, browser/accessibility automation and the full security-header
 baseline remain launch work.
 
 ## Editing website content
+
+Published Blog and News records supply their public detail URLs, archives and
+sitemap entries directly. The retained URL manifest records migration outcomes;
+new editorial records do not require an allowlist or application release.
 
 The [production dashboard](https://ahuja-residences-website.vercel.app/admin/)
 contains a guide to each content section and the Save Draft → Preview → Publish

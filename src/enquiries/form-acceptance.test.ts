@@ -25,10 +25,10 @@ const cases: { kind: EnquiryKind; path: string; version?: "company-housing-v1"; 
     expected: ["", "TEST Company", "other", "", "2026-11-01", "undecided", 12, 6, ""], replyTo: ["sandeep@ahujaresidency.com", "namrata.bhujel@ahujaresidency.com"], ui: true },
   { kind: "partner", path: "/partner-with-us/", fields: { service: "apartment", message: note },
     expected: ["apartment", note], replyTo: ["medha.tiwari@ahujaresidency.com"], ui: true },
-  { kind: "restaurant", path: "/synthetic-dining/", fields: { bookingDate: "2026-11-01", query: note },
-    expected: ["2026-11-01", note], replyTo: ["jai.nautiyal@ahujaresidency.com"], ui: false },
-  { kind: "banquet", path: "/synthetic-event/", fields: { location: "TEST Hall", attendees: "20", eventDate: "2026-11-01", eventType: "Meeting", details: note },
-    expected: ["TEST Hall", 20, "2026-11-01", "Meeting", note], replyTo: ["jai.nautiyal@ahujaresidency.com"], ui: false },
+  { kind: "restaurant", path: "/asagao/", fields: { venueKey: "klj-asagao", bookingDate: "2026-11-01", query: note },
+    expected: ["2026-11-01", note], replyTo: ["jai.nautiyal@ahujaresidency.com"], ui: true },
+  { kind: "banquet", path: "/banquets/", fields: { venueKey: "klj-oasis-banquet", location: "TEST Hall", attendees: "20", eventDate: "2026-11-01", eventType: "Meeting", details: note },
+    expected: ["TEST Hall", 20, "2026-11-01", "Meeting", note], replyTo: ["jai.nautiyal@ahujaresidency.com"], ui: true },
   { kind: "banquets-landing", path: "/synthetic-campaign/", fields: { location: "TEST Hall", eventDate: "2026-11-01", eventType: "Meeting", details: note },
     expected: ["TEST Hall", "2026-11-01", "Meeting", note], replyTo: ["jai.nautiyal@ahujaresidency.com"], ui: false },
 ];
@@ -63,7 +63,7 @@ for (const fixture of cases) {
       const saved = new Map<string, Parameters<SubmissionDependencies["journal"]["accept"]>[0]>();
       const scheduled: string[] = [];
       const path = `${locale === "ja" ? "/ja" : ""}${fixture.path}`;
-      const body = { enquiry: input, path, locale, noticeAcknowledged: true, noticeVersion: "synthetic-only" };
+      const body = { enquiry: input, path, locale, venueKey: fixture.fields.venueKey, noticeAcknowledged: true, noticeVersion: "synthetic-only" };
       const key = randomUUID();
       const request = (value: unknown) => new Request("http://localhost:3078/api/enquiries/", { method: "POST",
         headers: { Origin: "http://localhost:3078", "Content-Type": "application/json", "Idempotency-Key": key }, body: JSON.stringify(value) });

@@ -248,5 +248,37 @@
     "filters": "Filters",
     "call": "Call",
     "contact": "Contact"
+  },
+  "enquiryUi": {
+    "receivedTitle": "Enquiry received",
+    "receivedDescription": "Your enquiry has been saved. Our team will follow up with you. This does not confirm a reservation.",
+    "reference": "Your reference:",
+    "close": "Close",
+    "proposalTitle": "Request a proposal",
+    "diningTitle": "Dining and event enquiries",
+    "disclaimer": "Send your request to our team. Availability and reservations are confirmed separately.",
+    "unavailable": "Enquiry submissions are temporarily unavailable. Please use the phone contacts on this page.",
+    "fullName": "Full name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "enquiryType": "Enquiry type",
+    "dining": "Dining enquiry",
+    "event": "Event enquiry",
+    "venue": "Venue",
+    "selectVenue": "Select a venue",
+    "diningDate": "Preferred dining date",
+    "eventDate": "Event date",
+    "attendees": "Number of attendees",
+    "eventType": "Event type",
+    "selectEventType": "Select an event type",
+    "message": "Your request (optional)",
+    "submit": "Send enquiry",
+    "eventTypes": {
+      "Wedding": "Wedding",
+      "Corporate": "Corporate",
+      "Christmas Party": "Christmas party",
+      "New Year Party": "New Year party",
+      "Others": "Other"
+    }
   }
 }

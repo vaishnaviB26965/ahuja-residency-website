@@ -17,6 +17,8 @@ import { dispatchMicrosoftStagingAlerts } from "./microsoft-alerts.ts";
 import { getVerifiedSalesforceToken } from "./salesforce-connection.ts";
 import { reconcileSalesforceLead } from "./salesforce-reconciliation.ts";
 import { isProductionSalesforceTask } from "./production-salesforce.ts";
+import { resolvePublishedVenueContext, venueEnquiryPages } from "./venue-context.ts";
+import { pageEditorSlug } from "../cms/page-editor-schema.ts";
 
 const pools = new Map<EnquiryOperation, { url: string; pool: Pool }>();
 const mailBrokerPools = new Map<string, Pool>();
@@ -83,10 +85,23 @@ export async function getEnquiryRuntime(): Promise<SubmissionDependencies & { re
   };
 }
 
-async function resolveEnquiryContext(enquiry: Enquiry, rawPath: string, locale: "en" | "ja") {
+async function resolveEnquiryContext(enquiry: Enquiry, rawPath: string, locale: "en" | "ja", venueKey?: unknown) {
   const path = rawPath.replace(/^\/(?:en|ja)(?=\/|$)/, "").replace(/\/$/, "") || "/";
   if ((rawPath.startsWith("/ja/") || rawPath === "/ja") !== (locale === "ja")) return undefined;
   const pageUrl = new URL(localizedPath(path, locale), siteOrigin).href;
+  if (Object.hasOwn(venueEnquiryPages, path)) {
+    if ((enquiry.kind !== "restaurant" && enquiry.kind !== "banquet") || typeof venueKey !== "string" ||
+      !/^[a-z0-9-]{1,100}$/.test(venueKey)) return undefined;
+    const venuePath = path as keyof typeof venueEnquiryPages;
+    const payload = await getCmsPayload();
+    const [page, venues] = await Promise.all([
+      payload.findGlobal({ slug: pageEditorSlug(venueEnquiryPages[venuePath]), locale: "en", depth: 0, draft: false, overrideAccess: true }),
+      payload.find({ collection: "venues", locale: "en", fallbackLocale: false, draft: false, overrideAccess: false,
+        depth: 1, limit: 1, where: { key: { equals: venueKey } } }),
+    ]);
+    const context = resolvePublishedVenueContext(venuePath, enquiry, venueKey, page as unknown as Record<string, unknown>, venues.docs[0]);
+    return context ? { pageUrl, ...context } : undefined;
+  }
   const staticKinds = { "/contact-us": "contact", "/managed-housing": "managed-housing", "/partner-with-us": "partner" };
   if (Object.hasOwn(staticKinds, path)) return staticKinds[path as keyof typeof staticKinds] === enquiry.kind ? { pageUrl } : undefined;
   const match = path.match(/^\/(hotels|service-apartments)\/([a-z0-9-]+)$/);

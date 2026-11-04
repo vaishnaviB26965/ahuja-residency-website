@@ -13,7 +13,7 @@ export type SubmissionDependencies = {
   noticeVersion: string;
   salesforceTest?: SalesforceWebsiteTest;
   scheduleDelivery(reference: string): void;
-  resolveContext(enquiry: Enquiry, path: string, locale: "en" | "ja"): Promise<Pick<DeliveryContext, "pageUrl" | "propertyId" | "propertyName"> | undefined>;
+  resolveContext(enquiry: Enquiry, path: string, locale: "en" | "ja", venueKey?: unknown): Promise<(Pick<DeliveryContext, "pageUrl" | "propertyId" | "propertyName" | "venueId" | "venueName"> & { canonicalLocation?: string }) | undefined>;
 };
 
 export function enquiryResponse(body: object, status = 200) {
@@ -64,15 +64,19 @@ export async function acceptEnquiryRequest(request: Request, deps: SubmissionDep
     !isSalesforceWebsiteTestEnquiry(parsed.value))) {
     return enquiryResponse({ error: "synthetic-only" }, 422);
   }
-  const context = await deps.resolveContext(parsed.value, raw.path, raw.locale);
-  if (!context) return enquiryResponse({ error: "invalid-fields", fields: ["context"] }, 422);
+  const resolved = await deps.resolveContext(parsed.value, raw.path, raw.locale, raw.venueKey);
+  if (!resolved) return enquiryResponse({ error: "invalid-fields", fields: ["context"] }, 422);
+  const { canonicalLocation, ...context } = resolved;
+  const enquiry = parsed.value.kind === "banquet" && canonicalLocation
+    ? { ...parsed.value, location: canonicalLocation } : parsed.value;
+  if (!validateEnquiry(enquiry).ok) return enquiryResponse({ error: "invalid-fields", fields: ["context"] }, 422);
   const campaign = raw.attributionConsent === true && raw.campaign && typeof raw.campaign === "object" && !Array.isArray(raw.campaign)
     ? readCampaignParameters(new URLSearchParams(Object.entries(raw.campaign).filter((entry): entry is [string, string] => typeof entry[1] === "string"))) : {};
-  const payloadHash = createHash("sha256").update(JSON.stringify({ enquiry: parsed.value, context, locale: raw.locale, campaign,
+  const payloadHash = createHash("sha256").update(JSON.stringify({ enquiry, context, locale: raw.locale, campaign,
     notice: deps.noticeVersion })).digest("hex");
   const now = new Date();
   const reference = deps.salesforceTest?.reference ?? `enq-${randomUUID()}`;
-  const plan = buildEnquiryDeliveryPlan(parsed.value, { ...context, reference, submittedAt: now,
+  const plan = buildEnquiryDeliveryPlan(enquiry, { ...context, reference, submittedAt: now,
     ...(deps.syntheticOnly ? { noticeAcknowledgedAt: now, privacyNoticeVersion: deps.noticeVersion } : {}),
     locale: raw.locale, campaign }, deps.routing);
   try {

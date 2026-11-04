@@ -4,6 +4,7 @@ import type { EnquiryKind } from "./enquiry.ts";
 export function enquiryFields(kind: EnquiryKind, fields: Record<string, string>, version?: "company-housing-v1") {
   const result: Record<string, string> = { ...fields, kind };
   delete result.noticeAcknowledged;
+  delete result.venueKey;
   if (kind === "apartment") { result.checkIn = fields.moveIn; delete result.moveIn; }
   if (kind === "contact") { result.service = fields.queryType; delete result.queryType; }
   if (version) {

@@ -5,6 +5,8 @@ import { mapCmsPost } from "../src/cms/post-data.ts";
 import {
   changesPostIdentity,
   getUnpublishedPostPaths,
+  getPostSlugFromPath,
+  includePublishedPostRoutes,
 } from "../src/cms/post-routes.ts";
 import {
   getAllPostRevalidationPaths,
@@ -14,6 +16,14 @@ import {
 import { protectPostIdentity } from "../src/collections/hooks/protectPostIdentity.ts";
 
 const now = "2026-08-30T00:00:00.000Z";
+
+test("new published editorial slugs join the sitemap without replacing retained policies", () => {
+  const routes = [{ path: "/blogs/", policy: "index" }, { path: "/blogs/retired-post/", policy: "redirect" }];
+  assert.deepEqual(includePublishedPostRoutes(routes, [{ slug: "new-award" }, { slug: "new-award" }, { slug: "retired-post" }, { slug: "news" }]),
+    [...routes, { path: "/blogs/new-award/", policy: "index" }]);
+  for (const reserved of ["news", "search-listing", "page", "invalid/name"]) assert.equal(getPostSlugFromPath(`/blogs/${reserved}/`), undefined);
+  assert.equal(getPostSlugFromPath("/blogs/new-award/"), "new-award");
+});
 
 function media(overrides = {}) {
   return {

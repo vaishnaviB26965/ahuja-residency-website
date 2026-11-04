@@ -32,6 +32,7 @@ export function useEnquiryForm(kind: EnquiryKind, version?: "company-housing-v1"
   const enabled = !!configuration;
   const [state, setState] = useState<"idle" | "sending" | "received" | "failed">("idle");
   const [message, setMessage] = useState("");
+  const [receipt, setReceipt] = useState<string>();
   const attempt = useRef<string | undefined>(undefined);
   const inFlight = useRef(false);
   useEffect(() => {
@@ -63,7 +64,7 @@ export function useEnquiryForm(kind: EnquiryKind, version?: "company-housing-v1"
       const response = await fetch("/api/enquiries/", {
         method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current },
         body: JSON.stringify({ enquiry: enquiryFields(kind, fields, version), path: window.location.pathname,
-          locale, noticeVersion: configuration.noticeVersion }),
+          locale, noticeVersion: configuration.noticeVersion, ...(fields.venueKey ? { venueKey: fields.venueKey } : {}) }),
         signal: AbortSignal.timeout(15_000),
       });
       const result = await response.json();
@@ -74,6 +75,7 @@ export function useEnquiryForm(kind: EnquiryKind, version?: "company-housing-v1"
       }
       setState("received");
       setMessage(`${text.received} ${result.reference}`);
+      setReceipt(result.reference);
     } catch {
       // Preserve the idempotency key: an interrupted response can follow a durable save.
       setState("failed"); setMessage(text.failed);
@@ -81,7 +83,7 @@ export function useEnquiryForm(kind: EnquiryKind, version?: "company-housing-v1"
   }
 
   return { enabled, loading, disabled: !enabled || state === "sending" || state === "received", onSubmit,
-    feedback: message, busy: loading || state === "sending" };
+    receipt, feedback: message, busy: loading || state === "sending" };
 }
 
 export function EnquiryHoneypot() {

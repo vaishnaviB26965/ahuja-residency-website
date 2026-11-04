@@ -99,7 +99,7 @@ export default async function RootLayout({
     >
       <body className="font-sans">
         <NextIntlClientProvider
-          messages={{ navigation: messages.navigation }}
+          messages={{ navigation: messages.navigation, enquiryUi: messages.enquiryUi }}
         >
           <DraftPreviewNotice locale={locale} />
           <SiteHeader settings={mapCmsSiteShell(settings)} />
