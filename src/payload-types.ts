@@ -521,6 +521,16 @@ export interface Property {
    * Optional approved property gallery beyond the hero slideshow.
    */
   galleryImages?: (number | Media)[] | null;
+  /**
+   * Optional visible titles for this property's banner, gallery and room photos. Choose a photo already used on this property. Titles are separate from Media accessibility descriptions; leave a language blank to show no title in that language.
+   */
+  photoTitles?:
+    | {
+        image: number | Media;
+        title?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   featureGroups?:
     | {
         title: string;
@@ -1349,6 +1359,13 @@ export interface PropertiesSelect<T extends boolean = true> {
         id?: T;
       };
   galleryImages?: T;
+  photoTitles?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        id?: T;
+      };
   featureGroups?:
     | T
     | {

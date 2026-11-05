@@ -212,6 +212,30 @@ test("preserves an amenity that intentionally has no icon", () => {
   });
 });
 
+test("property photo titles follow their image identity across banners, galleries and rooms", () => {
+  const first = media(21, "/api/media/file/first.webp", "First image description");
+  const second = media(22, "/api/media/file/second.webp", "Second image description");
+  const source = property({
+    heroImages: [second, first],
+    galleryImages: [first, second],
+    photoTitles: [{ image: first.id, title: "  Guest room  " }, { image: second, title: "Bathroom" }],
+  });
+  source.rooms[0].images = [first];
+  const result = mapCmsPropertyPageData(source).property;
+  assert.deepEqual(result.heroImages.map(image => image.title), ["Bathroom", "Guest room"]);
+  assert.deepEqual(result.galleryImages.map(image => image.title), ["Guest room", "Bathroom"]);
+  assert.equal(result.roomTypes[0].images[0].title, "Guest room");
+  assert.equal(result.galleryImages[0].alt, "First image description", "A visible title must not replace accessibility text.");
+  assert.equal(mapCmsPropertyPageData(property({ heroImages: [first] })).property.heroImages[0].title, undefined, "Titles belong to the property, not shared Media.");
+});
+
+test("empty translated photo titles stay absent without inventing or borrowing labels", () => {
+  const source = property({ photoTitles: [{ image: 1, title: " " }, { image: 999, title: "Unused photo" }] });
+  assert.equal(mapCmsPropertyPageData(source).property.heroImages[0].title, undefined);
+  source.photoTitles[0].title = "客室";
+  assert.equal(mapCmsPropertyPageData(source).property.heroImages[0].title, "客室");
+});
+
 test("maps enquiry mode without inventing a booking provider", () => {
   const result = mapCmsPropertyPageData(
     property({ booking: { mode: "enquiry" }, propertyType: "service-apartment" }),

@@ -472,6 +472,23 @@ workers stay within the database connection budget. Use `pnpm build` then
 in Preview also reproduces on the released baseline when public pages initialize
 Payload first; its separate development-runtime fix remains in the roadmap.
 
+## Property photo titles
+
+`20261105_013656_property_photo_titles` adds optional, localized photo-title rows
+to Properties and their versions. Each row references an existing Media image;
+the title belongs to the property and follows the image identity across banner,
+gallery and room photos. Existing image relationships, ordering and Media files
+remain intact. A blank locale does not borrow another language's title.
+
+Titles use the existing editor draft/Preview and administrator Production publish
+boundary. Duplicate photo rows and titles over 120 characters are rejected when
+publishing. The
+loopback-only `pnpm payload run scripts/check-property-photo-titles.ts` check
+verifies HTTP saves, preview isolation, publication, translations and both public
+designs against a populated disposable fixture. Application rollback can retain
+the additive tables; do not run the down migration after editorial use without a
+reviewed content backup/recovery plan.
+
 ## Team CMS rollout
 
 Team profiles were released on November 1, 2026. The shared CMS owns 23 bilingual
@@ -572,6 +589,9 @@ Editor/publisher ownership and recovery-email setup remain in the roadmap.
 - A database restore does not restore deleted Blob files. Same-project table copies
   are temporary rollback aids, not independent backups. A copied schema can retain
   dependencies on live sequences; rehearse the exact restore topology/command.
+- The shared CMS has a large schema. A custom-format dump can spend several minutes
+  assembling metadata before writing data. Keep a private progress log and check
+  server activity before treating an initially empty archive as stalled.
 - The October 17 CMS checkpoint has 19 applied migrations and retained versions:
   Properties 41, Media 1,079, Posts 62, Pages 3, FAQs 77, amenities 133, Venues 21,
   Site Settings 1. Private backup SHA-256:

@@ -19,6 +19,14 @@ export type PropertyPageData = {
 
 export function mapCmsPropertyPageData(document: Property): PropertyPageData {
   const city = requireCmsRelationship(document.city, "City");
+  const photoTitles = new Map((document.photoTitles ?? []).flatMap(({ image, title }) =>
+    title?.trim() && image ? [[typeof image === "number" ? image : image.id, title.trim()] as const] : [],
+  ));
+  const mapPhoto = (image: Property["heroImages"][number], label: string) => {
+    const mapped = mapCmsMedia(image, label);
+    const title = photoTitles.get(typeof image === "number" ? image : image.id);
+    return title ? { ...mapped, title } : mapped;
+  };
   const heroImageFocalPoints = document.heroImageFocalPoints ?? [];
   if (
     heroImageFocalPoints.length > 0 &&
@@ -65,10 +73,10 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
       })),
       googleReviewsUrl: document.googleReviewsUrl ?? "",
       galleryImages: (document.galleryImages ?? []).map((image, index) =>
-        mapCmsMedia(image, `Gallery image ${index + 1}`),
+        mapPhoto(image, `Gallery image ${index + 1}`),
       ),
       heroImages: document.heroImages.map((image, index) => {
-        const mapped = mapCmsMedia(image, `Hero image ${index + 1}`);
+        const mapped = mapPhoto(image, `Hero image ${index + 1}`);
         const focalPoint = heroImageFocalPoints[index];
         return focalPoint
           ? { ...mapped, focalX: focalPoint.x, focalY: focalPoint.y }
@@ -84,7 +92,7 @@ export function mapCmsPropertyPageData(document: Property): PropertyPageData {
         description: room.description,
         features: (room.features ?? []).map(({ label }) => label),
         images: room.images.map((image, imageIndex) =>
-          mapCmsMedia(image, `Room ${roomIndex + 1} image ${imageIndex + 1}`),
+          mapPhoto(image, `Room ${roomIndex + 1} image ${imageIndex + 1}`),
         ),
         name: room.name,
       })),

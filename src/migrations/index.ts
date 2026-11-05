@@ -20,6 +20,7 @@ import * as migration_20261014_050934_upcoming_hotels from './20261014_050934_up
 import * as migration_20261030_051449_team_members from './20261030_051449_team_members';
 import * as migration_20261103_062448_homepage from './20261103_062448_homepage';
 import * as migration_20261103_090732_page_editors from './20261103_090732_page_editors';
+import * as migration_20261105_013656_property_photo_titles from './20261105_013656_property_photo_titles';
 
 export const migrations = [
   {
@@ -130,6 +131,11 @@ export const migrations = [
   {
     up: migration_20261103_090732_page_editors.up,
     down: migration_20261103_090732_page_editors.down,
-    name: '20261103_090732_page_editors'
+    name: '20261103_090732_page_editors',
+  },
+  {
+    up: migration_20261105_013656_property_photo_titles.up,
+    down: migration_20261105_013656_property_photo_titles.down,
+    name: '20261105_013656_property_photo_titles'
   },
 ];

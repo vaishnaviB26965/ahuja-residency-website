@@ -366,6 +366,26 @@ export const Properties: CollectionConfig = {
               hasMany: true,
               relationTo: "media",
             },
+            {
+              name: "photoTitles",
+              type: "array",
+              label: "Photo titles",
+              admin: {
+                description: "Optional visible titles for this property's banner, gallery and room photos. Choose a photo already used on this property. Titles are separate from Media accessibility descriptions; leave a language blank to show no title in that language.",
+              },
+              fields: [
+                { name: "image", label: "Photo", type: "upload", relationTo: "media", required: true },
+                { name: "title", label: "Photo title", type: "text", localized: true, maxLength: 120 },
+              ],
+              validate: (rows) => {
+                const ids = (rows ?? []).flatMap((row) => {
+                  const image = (row as { image?: number | { id: number } } | null)?.image;
+                  const id = typeof image === "number" ? image : image?.id;
+                  return id === undefined ? [] : [id];
+                });
+                return new Set(ids).size === ids.length || "Choose each photo only once in Photo titles.";
+              },
+            },
           ],
           label: "Media",
         },

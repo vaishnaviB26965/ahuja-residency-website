@@ -7,6 +7,7 @@ export { getPropertyPath, type PropertyType };
 
 export type PropertyImage = {
   alt: string;
+  title?: string;
   focalX?: number;
   focalY?: number;
   url: string;

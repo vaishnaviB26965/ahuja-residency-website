@@ -135,7 +135,7 @@ function PropertyImageCollection({
 
             return (
               <button
-                aria-label={t("openImage", { description: image.alt })}
+                aria-label={t("openImage", { description: image.title ?? image.alt })}
                 className={`group relative cursor-zoom-in overflow-hidden bg-[#e7e9e5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${layout === "mosaic" ? `property-gallery-new-image property-gallery-new-image-${visibleIndex + 1} ${visibleIndices.length === 2 && visibleIndex === 1 ? "property-gallery-new-image-tall" : ""}` : "aspect-[4/3]"} ${layout === "carousel" && visibleIndex === 1 ? "hidden nav:block" : ""}`}
                 key={`${image.url}-${imageIndex}`}
                 onClick={() => openImage(imageIndex)}
@@ -167,6 +167,11 @@ function PropertyImageCollection({
                     ? { objectPosition: `${image.focalX}% ${image.focalY}%` }
                     : undefined}
                 />
+                {image.title ? (
+                  <span className="absolute inset-x-0 top-0 bg-black/65 px-3 py-2 text-left text-sm leading-5 break-words text-white">
+                    {image.title}
+                  </span>
+                ) : null}
                 {layout === "mosaic" &&
                 visibleIndex === visibleIndices.length - 1 ? (
                   <span className="property-gallery-new-count">
@@ -207,7 +212,7 @@ function PropertyImageCollection({
       </section>
 
       <dialog
-        aria-label={selectedImage?.alt || t("enlargedImage")}
+        aria-label={selectedImage?.title || selectedImage?.alt || t("enlargedImage")}
         className="m-auto h-[min(86vh,900px)] w-[min(92vw,1200px)] max-w-none overflow-visible border-0 bg-transparent p-0 backdrop:bg-black/80"
         onClose={() => setSelectedImageIndex(undefined)}
         onKeyDown={(event) => {
@@ -218,7 +223,7 @@ function PropertyImageCollection({
         ref={dialogRef}
       >
         {selectedImage ? (
-          <div className="relative h-full w-full">
+          <figure className="relative h-full w-full">
             <Image
               alt={selectedImage.alt}
               className="object-contain"
@@ -226,6 +231,11 @@ function PropertyImageCollection({
               sizes="92vw"
               src={selectedImage.url}
             />
+            {selectedImage.title ? (
+              <figcaption className="absolute inset-x-0 bottom-0 bg-black/75 px-5 py-3 text-center text-sm leading-6 break-words text-white">
+                {selectedImage.title}
+              </figcaption>
+            ) : null}
             {images.length > 1 ? (
               <>
                 <CarouselButton
@@ -252,7 +262,7 @@ function PropertyImageCollection({
             >
               ×
             </button>
-          </div>
+          </figure>
         ) : null}
       </dialog>
     </>

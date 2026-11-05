@@ -31,56 +31,63 @@ export function PropertyHero({
     : "";
 
   return (
-    <section
-      aria-label={t("gallery", { propertyName: title })}
-      aria-live="off"
-      className="bg-brand relative isolate aspect-[4/3] min-h-[325px] w-full max-h-[700px] overflow-hidden"
-    >
-      {image ? (
-        <Image
-          alt={imageAlt}
-          className="property-hero-image object-cover"
-          fill
-          key={image.url}
-          priority={priority}
-          sizes="100vw"
-          src={image.url}
-          style={
-            image.focalX === undefined || image.focalY === undefined
-              ? undefined
-              : { objectPosition: `${image.focalX}% ${image.focalY}%` }
-          }
-        />
-      ) : null}
-      {hasSlideshow ? (
-        <div className="absolute right-5 bottom-5 z-20 flex items-center gap-2 nav:right-10 nav:bottom-8">
-          <p
-            className="mr-1 rounded-full bg-black/45 px-3 py-2 text-xs tabular-nums text-white"
-          >
-            <span className="sr-only">{t("imageNumber")} </span>
-            {activeSlide + 1} / {images.length}
-          </p>
-          <SlideButton
-            label={t("previousImage")}
-            onClick={() =>
-              setActiveSlide(
-                (current) => (current - 1 + images.length) % images.length,
-              )
+    <>
+      <section
+        aria-label={t("gallery", { propertyName: title })}
+        aria-live="off"
+        className="bg-brand relative isolate aspect-[4/3] min-h-[325px] w-full max-h-[700px] overflow-hidden"
+      >
+        {image ? (
+          <Image
+            alt={imageAlt}
+            className="property-hero-image object-cover"
+            fill
+            key={image.url}
+            priority={priority}
+            sizes="100vw"
+            src={image.url}
+            style={
+              image.focalX === undefined || image.focalY === undefined
+                ? undefined
+                : { objectPosition: `${image.focalX}% ${image.focalY}%` }
             }
-          >
-            <ArrowIcon direction="left" />
-          </SlideButton>
-          <SlideButton
-            label={t("nextImage")}
-            onClick={() =>
-              setActiveSlide((current) => (current + 1) % images.length)
-            }
-          >
-            <ArrowIcon direction="right" />
-          </SlideButton>
-        </div>
+          />
+        ) : null}
+        {hasSlideshow ? (
+          <div className="absolute right-5 bottom-5 z-20 flex items-center gap-2 nav:right-10 nav:bottom-8">
+            <p
+              className="mr-1 rounded-full bg-black/45 px-3 py-2 text-xs tabular-nums text-white"
+            >
+              <span className="sr-only">{t("imageNumber")} </span>
+              {activeSlide + 1} / {images.length}
+            </p>
+            <SlideButton
+              label={t("previousImage")}
+              onClick={() =>
+                setActiveSlide(
+                  (current) => (current - 1 + images.length) % images.length,
+                )
+              }
+            >
+              <ArrowIcon direction="left" />
+            </SlideButton>
+            <SlideButton
+              label={t("nextImage")}
+              onClick={() =>
+                setActiveSlide((current) => (current + 1) % images.length)
+              }
+            >
+              <ArrowIcon direction="right" />
+            </SlideButton>
+          </div>
+        ) : null}
+      </section>
+      {image?.title ? (
+        <p className="bg-page px-5 py-3 text-center text-sm leading-6 break-words text-muted nav:px-10">
+          {image.title}
+        </p>
       ) : null}
-    </section>
+    </>
   );
 }
 

@@ -74,6 +74,13 @@ Published Blog and News records supply their public detail URLs, archives and
 sitemap entries directly. The retained URL manifest records migration outcomes;
 new editorial records do not require an allowlist or application release.
 
+For visible property photo titles, open **Properties → the property → Media →
+Photo titles**. Select an existing banner, gallery or room photo and add its title.
+English and Japanese titles are separate; a blank translation shows no title.
+Titles follow the photo when reordered and appear in both gallery designs and
+the enlarged viewer. They use the property's Save Draft → Preview → Publish flow
+and do not change the shared Media accessibility description.
+
 The [production dashboard](https://ahuja-residences-website.vercel.app/admin/)
 contains a guide to each content section and the Save Draft → Preview → Publish
 flow. **Pages → Homepage (new design)** owns the content shown at `/?design=new`.
