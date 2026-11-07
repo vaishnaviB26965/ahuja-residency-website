@@ -7,9 +7,20 @@ import { EnquiryConflict } from "./journal.ts";
 import { buildEnquiryDeliveryPlan } from "./delivery-plan.ts";
 import { guestAcknowledgement } from "./guest-acknowledgement.ts";
 import { validateEnquiry, type EnquiryKind } from "./enquiry.ts";
+import { isProductionStaffMail } from "./production-mail.ts";
 
 const base = { fullName: "TEST 山田 太郎", email: "test@example.invalid", phone: "00123456789", website: "" };
 const note = '=SUM(1,2)\n日本語のお問い合わせ';
+const staffSubjects: Record<EnquiryKind, string> = {
+  hotel: "Ahuja Residences — Hotel enquiry",
+  apartment: "Ahuja Residences — Serviced Apartment enquiry",
+  contact: "Ahuja Residences — General enquiry",
+  "managed-housing": "Ahuja Residences — Managed Housing enquiry",
+  partner: "Ahuja Residences — Partnership enquiry",
+  restaurant: "Ahuja Residences — Restaurant enquiry",
+  banquet: "Ahuja Residences — Banquet enquiry",
+  "banquets-landing": "Ahuja Residences — Banquet proposal enquiry",
+};
 const cases: { kind: EnquiryKind; path: string; version?: "company-housing-v1"; fields: Record<string, string>;
   expected: (string | number)[]; replyTo: string[]; ui: boolean }[] = [
   { kind: "hotel", path: "/hotels/synthetic-hotel/", fields: { checkIn: "2026-11-01", checkOut: "2026-11-03", adults: "2", children: "0", message: note },
@@ -39,6 +50,22 @@ for (const fixture of cases) {
   if (!parsed.ok) throw new Error(`Invalid synthetic fixture: ${fixture.kind}`);
   for (const locale of ["en", "ja"] as const) {
     const name = `${fixture.kind}/${fixture.version ?? "legacy"}/${locale}`;
+    test(`${name}: staff subject identifies the form and keeps the exact reference in the body`, (t) => {
+      t.mock.method(globalThis, "fetch", () => { throw new Error("No provider calls are permitted"); });
+      const reference = `enq-${randomUUID()}`;
+      const plan = buildEnquiryDeliveryPlan(input, { reference, locale, submittedAt: new Date(), campaign: {},
+        pageUrl: `https://example.invalid${fixture.path}` },
+      { sheets: { environment: "production" }, salesforce: { environment: "production" }, guestMail: null,
+        staffMail: { transport: "microsoft-production" } });
+      const task = plan.find(task => task.provider === "mail");
+      assert.ok(task && task.provider === "mail");
+      assert.equal(task.payload.subject, staffSubjects[fixture.kind]);
+      assert.ok(task.payload.text.startsWith(`Reference: ${reference}\n`));
+      assert.deepEqual(task.payload.to, fixture.replyTo);
+      assert.ok(isProductionStaffMail(task, reference, plan));
+      const otherSubject = fixture.kind === "hotel" ? staffSubjects.partner : staffSubjects.hotel;
+      assert.equal(isProductionStaffMail({ ...task, payload: { ...task.payload, subject: otherSubject } }, reference, plan), false);
+    });
     test(`${name}: offline guest copy has one guest recipient, reference and operational replies`, (t) => {
       t.mock.method(globalThis, "fetch", () => { throw new Error("Network is forbidden in copy preparation"); });
       const reference = `enq-${randomUUID()}`;

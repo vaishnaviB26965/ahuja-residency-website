@@ -135,10 +135,21 @@ required. The existing `salesforce/ahuja-website-staging` UID now permits this
 project's Preview and Production; Development and triggers remain off. Its name
 does not imply an isolated Salesforce org. Existing CRM configuration was unchanged.
 
-Verified recovery target (November 3):
-`dpl_4xqZ13kTsbdgrxq4ijw87ppBzmAe`,
-`ahuja-residences-website-mw2z0jt7n-akshaypatelys-projects.vercel.app`.
-Production Vault and the minute recovery schedule use this corrected worker.
+The owner-only Vault entry `ahuja_enquiry_production_url` is authoritative for the
+immutable Production recovery target; inspect its URL and the latest successful
+minute job before a worker release. Stage a compatible Production deployment with
+`--skip-domain`, verify its private worker health, then update only that Vault URL
+and verify a successful scheduled run before releasing new task formats publicly.
+Preserve the worker bearer, protection credential, job and accepted task claims.
+
+New staff subjects are `Ahuja Residences — <enquiry type>`, selected from fixed
+server copy. The full reference remains first in the message body. The worker
+accepts either the exact subject for the saved source-row kind or the legacy
+`New website enquiry — <reference>` subject. Existing immutable plans retain their
+original subject/fingerprint and are not rewritten or replayed. The November 3
+worker accepts only the legacy subject and cannot recover new-format plans;
+rollback must retain a worker that accepts both formats.
+
 The backend now acknowledges permitted Salesforce duplicate warnings. One previously
 rejected Housing CRM task was recovered through an audited operator retry; exact
 reference, summary and fingerprint reconciliation matched its Lead. The original

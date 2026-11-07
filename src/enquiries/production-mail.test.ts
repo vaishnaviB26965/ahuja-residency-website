@@ -8,6 +8,7 @@ import { GOOGLE_SHEETS_PROJECT } from "./google-identity.ts";
 import { processEnquiryQueue } from "./worker.ts";
 import type { DeliveryJournal } from "./delivery.ts";
 import type { PostgresEnquiryJournal } from "./journal.ts";
+import { enquiryPlanFingerprint } from "./delivery.ts";
 
 const reference = "enq-production-mail-fixture";
 const enquiry = { kind: "contact", fullName: "TEST Production", email: "test@example.invalid", phone: "0000000000", service: "hotels", query: "Synthetic" };
@@ -26,6 +27,9 @@ test("production envelope preserves the approved staff policy and rejects altere
     assert.equal(isProductionStaffMail({ ...mail, payload: { ...mail.payload, ...change } }, reference, plan), false);
   }
   assert.equal(isProductionStaffMail(mail, reference, [mail]), false);
+  const legacyMail = { ...mail, payload: { ...mail.payload, subject: `New website enquiry — ${reference}` } };
+  assert.ok(isProductionStaffMail(legacyMail, reference, [plan[0], legacyMail]));
+  assert.equal(isProductionStaffMail({ ...legacyMail, payload: { ...legacyMail.payload, subject: "New website enquiry — enq-other-reference" } }, reference, plan), false);
   assert.throws(() => buildEnquiryDeliveryPlan(enquiry, context, { sheets: { environment: "preview" }, salesforce: null, guestMail: null, staffMail: { transport: "microsoft-production" } }));
 });
 
@@ -57,14 +61,18 @@ test("worker rejects a Production mail task unless its explicit mode is selected
   assert.equal(touched, false);
 });
 
-test("Production worker sends only the approved staff envelope once and keeps CRM and guest tasks blocked", async () => {
-  const sheet = plan.find(t => t.provider === "sheets")!;
+for (const legacy of [false, true]) test(`Production worker delivers the ${legacy ? "legacy" : "readable"} saved subject once without rewriting the plan`, async () => {
+  const savedPlan = legacy ? plan.map(task => task.provider === "mail"
+    ? { ...task, payload: { ...task.payload, subject: `New website enquiry — ${reference}` } } : task) : plan;
+  const savedFingerprint = enquiryPlanFingerprint(savedPlan);
+  const sheet = savedPlan.find(t => t.provider === "sheets")!;
   if (sheet.provider !== "sheets") throw new Error("Missing sheet");
-  let activePlan = plan;
+  let activePlan = savedPlan;
   let sends = 0; let mailTokens = 0;
   const states = new Set<string>();
   const journal: DeliveryJournal = {
-    async verifyPlan() {}, async claim(_ref, id) { return states.has(id) ? "accepted" : "claimed"; },
+    async verifyPlan(_ref, fingerprint) { assert.equal(fingerprint, savedFingerprint); },
+    async claim(_ref, id) { return states.has(id) ? "accepted" : "claimed"; },
     async record(_ref, id, result) { assert.equal(result.state, "accepted"); states.add(id); }, async recordMaintenance() {},
   };
   const store = { async processBatch(run) { await run({ reference, plan: activePlan }, journal); return { processed: 1 }; },
@@ -75,6 +83,10 @@ test("Production worker sends only the approved staff envelope once and keeps CR
       if (href.includes("graph.microsoft.com")) {
         sends++;
         const body = JSON.parse(String(init?.body));
+        const savedMail = activePlan.find(task => task.provider === "mail")!;
+        if (savedMail.provider !== "mail") throw new Error("Missing mail");
+        assert.equal(body.message.subject, savedMail.payload.subject);
+        assert.ok(body.message.body.content.startsWith(`Reference: ${reference}\n`));
         assert.deepEqual(body.message.toRecipients, [{ emailAddress: { address: "reservations@ahujaresidency.com" } }]);
         assert.deepEqual(body.message.ccRecipients.map((r: { emailAddress: { address: string } }) => r.emailAddress.address), ["namrata.bhujel@ahujaresidency.com", "seo@digitactix.com"]);
         return new Response(null, { status: 202 });
@@ -89,6 +101,7 @@ test("Production worker sends only the approved staff envelope once and keeps CR
   assert.equal((await processEnquiryQueue(store, "production", options)).ready, true);
   await processEnquiryQueue(store, "production", options);
   assert.equal(sends, 1);
+  assert.equal(enquiryPlanFingerprint(activePlan), savedFingerprint);
   const before = mailTokens;
   for (const task of [{ ...mail, id: "guest-email" as const }, { ...mail, provider: "salesforce" as const }]) {
     activePlan = [sheet, task] as typeof plan;

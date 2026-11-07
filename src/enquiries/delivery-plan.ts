@@ -8,6 +8,7 @@ import { staffNotificationRecipients } from "./notification-routing.ts";
 import { STAGING_MAIL } from "./staging-mail.ts";
 import { MICROSOFT_STAGING_SENDER } from "./microsoft-mail.ts";
 import { guestAcknowledgement } from "./guest-acknowledgement.ts";
+import { staffMailSubject } from "./staff-mail-subject.ts";
 
 export type DeliveryContext = {
   reference: string;
@@ -91,7 +92,7 @@ export function buildEnquiryDeliveryPlan(
       if (routing.sheets?.environment !== "production") throw new Error("Production mail requires the production tracker");
       tasks.push({ id: "staff-email", provider: "mail", payload: {
         sender: MICROSOFT_STAGING_SENDER, ...recipients, replyTo: [enquiry.email],
-        subject: `New website enquiry — ${context.reference}`, text: buildStaffMessage(enquiry, context),
+        subject: staffMailSubject(enquiry.kind), text: buildStaffMessage(enquiry, context),
       } });
     } else if ("transport" in route) {
       if (!["resend-staging","microsoft-staging"].includes(route.transport) || !enquiry.email.endsWith("@example.invalid") ||
