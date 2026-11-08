@@ -13,7 +13,7 @@ They do not authorize invented prices, claims, booking controls or provider writ
 - October brand source: `Ahuja Brand Guidelines OP4.pdf`; Regal Blue `#063A72`
   (page 12), Marcellus Regular (page 14), Jost body/subheads (pages 15–16).
   This supersedes September Newsreader/Archivo typography. Japanese fallbacks
-  remain in `src/app/design-fonts.css`.
+  remain in `src/app/globals.css`.
 - Separate Managed Housing source:
   `/Users/akshay/Library/Containers/net.whatsapp.WhatsApp/Data/tmp/documents/662267E1-191A-4AF2-B864-CA00D58E0DC6/Ahuja Residences - Managed Housing.html`.
   SHA-256: `d43790664315e8de05313204788161e608e7c97e3fe2aa1532256295065d7bcc`.
@@ -32,16 +32,16 @@ corresponding handoff file when present. Production URLs are comparable source j
 | `restaurants.dc.html` | `/food-beverages/` |
 | `events.dc.html` | `/restaurants-banquet/` |
 | `destination-gurugram.dc.html` | `/gurugram/` (legacy dining/events; combined destination needs approval) |
-| `story.dc.html` / `team.dc.html` | `/about-us/` / review-only `/our-team/` |
+| `story.dc.html` / `team.dc.html` | `/about-us/` / `/our-team/` |
 | `help.dc.html` | `/faqs/` |
 | `news.dc.html` | `/blogs/`; News remains separate |
 | September handoff `pages/thank-you.dc.html` (no original-pack equivalent) | `/thank-you/`; query strings cannot prove delivery |
 | Separate standalone Managed Housing file above | `/managed-housing/` |
 
 Comparable production root: [ahujaresidences.com](https://ahujaresidences.com/).
-Append `?design=new` to the local route for review. Clean/current/unknown/repeated
-modes retain current behavior; review variants are noindex. Story/Team indexing
-and Long Stays retirement are owned by [URL_MIGRATION.md](../URL_MIGRATION.md).
+The approved design now renders on clean local routes. Old comparison parameters
+redirect to the same route without the parameter. Story/Team indexing and Long
+Stays retirement are owned by [URL_MIGRATION.md](../URL_MIGRATION.md).
 
 ## Retained adaptations
 
@@ -51,8 +51,8 @@ and Long Stays retirement are owned by [URL_MIGRATION.md](../URL_MIGRATION.md).
 - Home retains its long composition and six selected real Properties. Home/Help
   reuse CMS FAQs. Repeatable editorial records/media stay in Payload; unique copy
   remains paired frontend content. Review approval is separate from publication.
-- Sister Companies stays on Team. Inline biography expansion belongs to the new
-  design; current profiles retain their established interaction.
+- Sister Companies stays on Team. Board biographies retain inline expansion; leadership cards show identity and
+  LinkedIn while their stored biographies remain editable.
 - All Stays dates infer browse stay length rather than live availability. Blog
   topic/month filters and unverified price/guest/map controls remain deferred.
   Telephone/local search/Contact actions replace only approved prototype promises.

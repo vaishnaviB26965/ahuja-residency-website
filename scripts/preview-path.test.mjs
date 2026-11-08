@@ -17,15 +17,12 @@ test("allows only the implemented preview route families", () => {
     "/banquets/",
     "/our-team/",
     "/ja/our-team/",
-    "/?design=new",
-    "/ja/?design=new",
     "/web-stories/hotel-manesar-gurgaon/",
     "/web-stories/",
     "/",
     "/ja/",
     "/blogs/news/",
     "/blogs/search-listing/",
-    "/about-us/?design=new",
     "/ja/partner-with-us/",
   ]) {
     assert.equal(isAllowedPreviewPath(path), true, path);
@@ -45,6 +42,9 @@ test("rejects external, malformed, and unimplemented preview paths", () => {
     "/ja/web-stories/hotel-manesar-gurgaon/",
     "/ja/../admin/",
     "/?design=new&redirect=https://example.com",
+    "/?design=new",
+    "/ja/?design=new",
+    "/about-us/?design=new",
     "/?design=current",
     "/?design=new#anything",
   ]) {
@@ -55,7 +55,10 @@ test("rejects external, malformed, and unimplemented preview paths", () => {
 test("rejects retired Long Stays previews in either locale", () => {
   for (const prefix of ["", "/ja"]) {
     for (const query of ["", "?design=new", "?design=current"]) {
-      assert.equal(isAllowedPreviewPath(`${prefix}/long-stays/${query}`), false);
+      assert.equal(
+        isAllowedPreviewPath(`${prefix}/long-stays/${query}`),
+        false,
+      );
     }
   }
 });

@@ -29,7 +29,7 @@ export const pageEditorSlug = (key: PageEditorKey) => `copy-${key}` as const;
 
 export function editorLabel(name: string) {
   const labels: Record<string, string> = {
-    redesign: "New design", hero: "Banner", metadata: "Search and sharing",
+    redesign: "Page content", hero: "Banner", metadata: "Search and sharing",
     href: "Link destination", imageAlt: "Image description", alt: "Image description",
     venueKey: "Venue reference", imageKey: "Venue image selection", id: "Template reference",
     sharedImages: "Shared contact images", historyImage: "History photograph",

@@ -35,7 +35,7 @@ try {
     users.push(user.id);
     tokens[role] = (await successful(await request("/api/users/login", undefined, "POST", { email, password }))).token;
   }
-  for (const collection of ["cities", "amenities", "faqs", "testimonials", "team-members", "properties", "posts", "pages", "venues", "web-stories"]) {
+  for (const collection of process.env.CMS_CHECK_GLOBALS_ONLY === "1" ? [] : ["cities", "amenities", "faqs", "testimonials", "team-members", "properties", "posts", "pages", "venues", "web-stories"]) {
     const field = ["faqs"].includes(collection) ? "question" : ["testimonials"].includes(collection) ? "author" : ["posts", "pages", "web-stories"].includes(collection) ? "title" : "name";
     const list = await successful(await request(`/api/${collection}?locale=en&depth=0&limit=1&where[_status][equals]=published`, "administrator"));
     assert.ok(list.docs[0], `${collection} needs a published local fixture.`);
@@ -70,33 +70,33 @@ try {
   let bypass: string | undefined;
   try {
     assert.equal((await request(homePath, undefined, "POST", { hero: changedHero, _status: "published" })).status, 403);
-    assert.equal((await request("/api/preview?path=%2F%3Fdesign%3Dnew")).status, 403);
+    assert.equal((await request("/api/preview?path=%2F")).status, 403);
     await successful(await request(`${homePath}&draft=true`, "editor", "POST", { hero: changedHero, _status: "draft" }));
-    assert.equal((await request("/?design=new").then(r => r.text())).includes(marker), false);
-    const preview = await request("/api/preview?path=%2F%3Fdesign%3Dnew", "editor");
+    assert.equal((await request("/").then(r => r.text())).includes(marker), false);
+    const preview = await request("/api/preview?path=%2F", "editor");
     assert.equal(preview.status, 307);
-    assert.equal(preview.headers.get("location"), "/?design=new", "Preview must preserve the browser origin and its login cookie.");
+    assert.equal(preview.headers.get("location"), "/", "Preview must preserve the browser origin and its login cookie.");
     bypass = preview.headers.getSetCookie().find(cookie => cookie.startsWith("__prerender_bypass="))?.split(";")[0];
     assert.ok(bypass);
-    assert.ok((await request("/?design=new", "editor", "GET", undefined, bypass).then(r => r.text())).includes(marker), "Authenticated preview must show the saved homepage draft.");
-    assert.equal((await request("/?design=new", undefined, "GET", undefined, bypass).then(r => r.text())).includes(marker), false, "Draft Mode alone must never authorize a draft read.");
+    assert.ok((await request("/", "editor", "GET", undefined, bypass).then(r => r.text())).includes(marker), "Authenticated preview must show the saved homepage draft.");
+    assert.equal((await request("/", undefined, "GET", undefined, bypass).then(r => r.text())).includes(marker), false, "Draft Mode alone must never authorize a draft read.");
     const exit = await request("/api/preview/exit", "editor");
     assert.equal(exit.headers.get("location"), "/");
     assert.equal((await request(homePath, "editor", "POST", { hero: changedHero, _status: "published" })).status, 403);
     await successful(await request(homePath, "administrator", "POST", { hero: changedHero, _status: "published" }));
-    const html = await request("/?design=new").then(r => r.text());
+    const html = await request("/").then(r => r.text());
     assert.ok(html.includes(marker), "Published heading must reach the guest homepage.");
     const populatedHome = await successful(await request("/api/globals/homepage?locale=en&depth=1", "administrator"));
     const imageUrl = populatedHome.hero.slides[0].image.url;
     assert.ok(html.includes(encodeURIComponent(imageUrl)), "Published banner image must reach the guest homepage.");
-    assert.equal((await request("/ja/?design=new").then(r => r.text())).includes(marker), false);
+    assert.equal((await request("/ja/").then(r => r.text())).includes(marker), false);
     const publishedJapanese = await successful(await request("/api/globals/homepage?locale=ja&depth=0", "administrator"));
     assert.equal(publishedJapanese.hero.slides[0].title, japaneseHome.hero.slides[0].title, "Publishing English copy must preserve Japanese copy.");
     assert.equal(publishedJapanese.hero.slides[0].image, changedHero.slides[0].image, "Image relationships are shared across languages.");
     assert.equal((await request(homePath, "administrator", "POST", { faqs: { ...originalHome.faqs, phoneNumber: "javascript:alert(1)" }, _status: "published" })).status, 400);
     await successful(await request(`${homePath}&draft=true`, "editor", "POST", { hero: { ...changedHero, slides: [{ ...changedHero.slides[0], title: `${marker} private` }] }, _status: "draft" }));
     await successful(await request(homePath, "administrator", "POST", { _status: "draft" }));
-    const unpublished = await request("/?design=new");
+    const unpublished = await request("/");
     assert.equal(unpublished.status, 404, "An unpublished homepage must not expose its draft.");
     assert.equal((await unpublished.text()).includes(`${marker} private`), false);
   } finally {
@@ -109,16 +109,16 @@ try {
   try {
     const changes = { footerSummary: marker, address: marker, legalNotice: marker, defaultTitle: marker, defaultDescription: marker, email: "cms-check@example.invalid", phones: [{ label: marker, number: "+910000000000" }], primaryLogo: originalHome.stayTypes.items[0].image, footerLogo: originalHome.stayTypes.items[1].image, socialProfiles: [{ platform: "linkedin", url: "https://www.linkedin.com/company/example/" }], _status: "draft" };
     await successful(await request(`${settingsPath}&draft=true`, "editor", "POST", changes));
-    assert.equal((await request("/?design=new").then(r => r.text())).includes(marker), false);
-    assert.ok((await request("/?design=new", "editor", "GET", undefined, bypass).then(r => r.text())).includes(marker));
+    assert.equal((await request("/").then(r => r.text())).includes(marker), false);
+    assert.ok((await request("/", "editor", "GET", undefined, bypass).then(r => r.text())).includes(marker));
     await successful(await request(settingsPath, "administrator", "POST", { ...changes, _status: "published" }));
-    for (const path of ["/", "/?design=new", "/our-gallery/"]) {
+    for (const path of ["/", "/our-gallery/"]) {
       const html = await request(path).then(r => r.text());
       assert.ok(html.includes(marker), `${path}: published shared settings must render.`);
       assert.ok(html.includes("mailto:cms-check@example.invalid"));
       assert.ok(html.includes("https://www.linkedin.com/company/example/"));
     }
-    const home = await request("/?design=new").then(r => r.text());
+    const home = await request("/").then(r => r.text());
     assert.ok(home.includes(`<title>${marker}</title>`), "Homepage default SEO title must be editable.");
     assert.ok(home.includes("tel:+910000000000"));
   } finally {

@@ -1,45 +1,49 @@
 # Remaining delivery work
 
 The rebuilt application and shared CMS are active on Vercel. Custom-domain cutover,
-final design/content acceptance and the launch checks below remain open.
+final content acceptance and the launch checks below remain open.
 [DEPLOYMENT.md](DEPLOYMENT.md) owns current operating state; completed work is in
 Git history and the retained [feedback evidence](research/feedback-2026-10-13/verification.md).
 
 ## Design approval and consolidation
 
-Supported redesign compositions are implemented behind `?design=new`; clean URLs
-retain the current experience. Source files and deliberate adaptations are in the
-[design reference](research/design-reference.md). Outstanding decisions:
+The new design was approved November 7, 2026 and is the sole public composition.
+Clean URLs render it directly; every old `design` query value redirects to the same
+route without that parameter. The comparison toolbar, resolver, old page branches
+and unreachable components have been removed. Source intent and retained adaptations
+are in the [design reference](research/design-reference.md).
+
+Deployment must apply the reviewed homepage-image promotion before releasing this
+source; see [DEPLOYMENT.md](DEPLOYMENT.md#approved-design-consolidation). Persisted
+editorial fields, versions and historical migrations remain compatibility data,
+including archived homepage selections and retired Help contact copy. They are not
+public layout fallbacks. Destructive schema retirement requires its own backed-up
+migration after the rollout; preserve the shared search labels and Team sister-company
+content still owned by the former Home editor. The manual featured-property carousel
+uses only Homepage content; its retired autoplay controls are no longer consumed.
+
+Design approval does not supply missing provider contracts, editorial facts or media
+rights. The following content and capability work remains:
 
 | Area | Remaining decision or input |
 | --- | --- |
 | Shared shell | Final Contact/Stays modal designs; resolve Manage Booking and unsupported legal/governance actions through verified local journeys or explicit omission. |
-| Home | Approve rendered composition, category-image rights and review excerpts; verify the six selected Property images in the shared CMS. Finalize cross-page business metrics rather than treating migration counts as portfolio totals. |
+| Home | Confirm category-image rights and review excerpts; verify the six selected Property images in the shared CMS. Finalize cross-page business metrics rather than treating migration counts as portfolio totals. |
 | All Stays | Omit, relabel or implement guest, amenity, neighbourhood, sorting, map, price and availability controls only with complete data/contracts. Existing date inputs are browse filters. |
 | Property | Decide structured street addresses, policies, sourced reviews/ratings and room/mobile rate actions. Keep rooms conditional. Prices remain absent without an authoritative provider source. |
 | Dining | Confirm property-specific hours, cuisine, seating and outlet phones. Café Breeze and Asagao now accept dining/event enquiries through the existing delivery contract; reservations remain separately confirmed. |
 | Events | Reconcile venue inventory, every area/capacity and catering/support claim; approve the phone/Contact handoff or a distinct event form. Missing Aura, Sky Pavilion and KLJ lawn figures remain in the feedback tracker. |
 | Managed Housing | Approve service scope, meal/cook availability, lead times, billing/account arrangements and Japanese copy. The expanded eleven-field form is implemented and uses the active enquiry pipeline. |
-| Story / Team | Approve people/roles, founding claims, archival photo rights/caption, separate page structure and sister-company destinations; Ahuja Rentals needs a verified destination or explicit omission. Sister Companies remains on Team. |
+| Story / Team | Confirm people/roles, founding claims, archival photo rights/caption and sister-company destinations; Ahuja Rentals needs a verified destination or explicit omission. Sister Companies remains on Team. |
 | Help | Approve FAQ policies, operating hours, response/language claims and supported booking-change/quote actions. |
 | Gurugram | Approve the combined accommodation/events page, event placement and cross-city strategy; area descriptions, distances and extra actions need verified data. |
 
-Before approval, complete responsive, keyboard, 200% text-enlargement and interactive
-state checks across both languages, including real font/fallback rendering and
-shared-media delivery on the deployment network. Obtain a larger Events banquet
-master if the existing 704px image is insufficient for its placement.
+Complete release checks against the shared published data and deployment network,
+including responsive layouts, keyboards, 200% text enlargement, both languages,
+font fallbacks and media delivery. Local fixture checks do not establish factual
+accuracy or hosted image rights. Obtain a larger Events banquet master if the
+existing 704px image is insufficient for its placement.
 
-Refresh the broad design browser checks for the current Dining composition,
-PeopleStrong Careers destination and active enquiry forms before consolidation.
-`scripts/check-help-and-dining.mjs` covers the revised Help/Dining journeys.
-
-After approval, promote the chosen compositions, remove the rejected variants,
-query resolver, comparison toolbar/clearance, review indexing/rendering guards and
-flag-only tests. Verify clean URLs, caching and that obsolete query values no
-longer change output. Move approved `redesignHomepageImage` selections into
-`homepageImage` and remove the temporary field through a reviewed migration.
-Remove the saved Help contact-only fields in that migration; FAQ contact blocks
-are retired, while their stored copy remains for content/version compatibility.
 Long Stays is retired; its [redirect and persisted-data outcome](URL_MIGRATION.md#long-stays-retirement-2026-10-07)
 remain compatibility requirements.
 
@@ -53,7 +57,7 @@ remain compatibility requirements.
 
 - [ ] Obtain approved copy and a portrait for Jai’s additional Team profile. Team
   records and portraits are managed in the CMS; biographies remain stored for
-  editorial use and the About comparison. Medha’s truncated career-history
+  editorial use. Medha’s truncated career-history
   sentence is omitted. [Team indexing](URL_MIGRATION.md#story-and-team) remains
   a separate approval from the standalone page release.
 
@@ -79,8 +83,7 @@ remain compatibility requirements.
 - [ ] Guard Coming Soon navigation when editors remove all announcements; the
   link must not target an absent section. Obtain the approved favicon.
 - [ ] Review navigation wording if CMS ownership of shared interface labels is
-  requested. Fixed page editors now own informational/policy copy, both Home
-  designs, photographs, listing introductions and venue capacities; Site Settings
+  requested. Fixed page editors now own informational/policy copy, the Homepage and shared company/search content, photographs, listing introductions and venue capacities; Site Settings
   supplies shell logo/contact/social/footer/SEO overrides. Enquiry routing,
   WhatsApp destinations, public routes and booking contracts remain code-owned
   configuration.

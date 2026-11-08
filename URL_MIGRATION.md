@@ -41,10 +41,10 @@ were verified September 1. Refresh live evidence before domain launch.
 | [/cafe-breeze/](https://ahujaresidences.com/cafe-breeze/) | `/cafe-breeze/` | Built | Production URL is preserved locally. |
 | [/banquets/](https://ahujaresidences.com/banquets/) | `/banquets/` | Built | Production URL is preserved locally. |
 | [/meetings/](https://ahujaresidences.com/meetings/) | `/meetings/` | Built | Production URL is preserved locally. |
-| [/gurugram/](https://ahujaresidences.com/gurugram/) | `/gurugram/` | Built | Clean/current preserves Production's Gurugram dining-and-events page. The opt-in `?design=new` accommodation-destination preview is not a permanent information-architecture decision; approval and exit criteria live in `ROADMAP.md`. |
+| [/gurugram/](https://ahujaresidences.com/gurugram/) | `/gurugram/` | Built | URL retained with the approved combined accommodation/events composition. Outstanding factual and capability work is tracked in `ROADMAP.md`. |
 | [/hospitality-services/](https://ahujaresidences.com/hospitality-services/) | `/hospitality-services/` | Built | Production URL is preserved locally. |
 | [/about-us/](https://ahujaresidences.com/about-us/) | `/about-us/` | Built | Production URL is preserved locally. |
-| [/contact-us/](https://ahujaresidences.com/contact-us/) | `/contact-us/` | Built | URL retained with direct phone/email and office details; the public enquiry form is removed in both languages and designs. |
+| [/contact-us/](https://ahujaresidences.com/contact-us/) | `/contact-us/` | Built | URL retained with direct phone/email and office details; the public enquiry form is removed in both languages. |
 | [/partner-with-us/](https://ahujaresidences.com/partner-with-us/) | `/partner-with-us/` | Built | Production URL is preserved locally. |
 
 ### Properties and property search (42)
@@ -509,18 +509,18 @@ of equivalent lead handling.
 Team has standalone `/our-team/` and `/ja/our-team/` pages backed by the CMS.
 The header’s Team link points to the separate page; About retains its existing
 `#overview` and `#our_team` anchors and CMS-backed profiles for compatibility.
-Explicit `design=current` on Team redirects to the matching legacy About Team
-anchor. The new-design About fragment forwarding remains compatible with shared
-review links. Team remains noindex and excluded from the sitemap until indexing
-approval. Other public pages retain their existing design selection.
+Every obsolete `design` value redirects permanently to the same clean route,
+preserving other query parameters. The About `#our_team` fragment forwards to the
+localized standalone Team page; `#overview` stays on Story. Team remains noindex
+and excluded from the sitemap until its independent indexing approval.
 
 ## Long Stays retirement (2026-10-07)
 
 At Akshay's request, the new-design Long Stays page and its guest-facing entry
 points have been removed in English and Japanese. `/long-stays/` and
 `/ja/long-stays/` permanently redirect to the corresponding `/service-apartments/`
-route. Exact `design=new` and `design=current` selections survive the redirect;
-unknown or repeated design parameters are dropped. The retired route is excluded
+route. Obsolete comparison parameters are stripped before following the redirect.
+The retired route is excluded
 from the sitemap and no longer reads CMS content.
 
 Header/footer entries, the Home monthly-rate promotion and the Help card are

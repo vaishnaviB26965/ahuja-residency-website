@@ -1,7 +1,7 @@
-import Image from "next/image";
 import type { ContactContent } from "@/content/contact";
 import type { ManagedHousingContent } from "@/content/managed-housing";
-import { addDesignReviewToHref } from "@/design-review";
+import Image from "next/image";
+
 import { Link } from "@/i18n/navigation";
 import { ManagedHousingEnquiryForm } from "./ManagedHousingEnquiryForm";
 import "./managed-housing-new.css";
@@ -13,11 +13,14 @@ export function ManagedHousingPageNew({
   contact: ContactContent["hero"];
   content: ManagedHousingContent["redesign"];
 }) {
-  const sisterCompaniesHref = addDesignReviewToHref("/our-team/#sister-companies", "new");
+  const sisterCompaniesHref = "/our-team/#sister-companies";
 
   return (
     <main className="managed-housing-design-new" id="main-content">
-      <section aria-labelledby="managed-housing-new-title" className="managed-housing-new-hero">
+      <section
+        aria-labelledby="managed-housing-new-title"
+        className="managed-housing-new-hero"
+      >
         <div className="managed-housing-new-hero-copy">
           <h1 id="managed-housing-new-title">{content.hero.title}</h1>
           <p className="managed-housing-new-lede">{content.hero.description}</p>
@@ -41,22 +44,32 @@ export function ManagedHousingPageNew({
 
       <div className="managed-housing-new-details">
         <section aria-labelledby="managed-housing-new-services-title">
-          <h2 id="managed-housing-new-services-title">{content.services.title}</h2>
+          <h2 id="managed-housing-new-services-title">
+            {content.services.title}
+          </h2>
           <ul className="managed-housing-new-services">
-            {content.services.items.map((item) => <li key={item}>{item}</li>)}
+            {content.services.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
           <p className="managed-housing-new-note">{content.services.note}</p>
           <p className="managed-housing-new-note">
             {content.services.managementPrefix}{" "}
-            <Link href={sisterCompaniesHref}>{content.services.managementLabel}</Link>
+            <Link href={sisterCompaniesHref}>
+              {content.services.managementLabel}
+            </Link>
             {content.services.managementSuffix}{" "}
             {content.services.japanesePrefix}{" "}
-            <Link href={sisterCompaniesHref}>{content.services.japaneseLabel}</Link>
+            <Link href={sisterCompaniesHref}>
+              {content.services.japaneseLabel}
+            </Link>
             {content.services.japaneseSuffix}
           </p>
         </section>
         <section aria-labelledby="managed-housing-new-process-title">
-          <h2 id="managed-housing-new-process-title">{content.process.title}</h2>
+          <h2 id="managed-housing-new-process-title">
+            {content.process.title}
+          </h2>
           <ol className="managed-housing-new-steps">
             {content.process.steps.map((step) => (
               <li key={step.title}>
@@ -74,9 +87,16 @@ export function ManagedHousingPageNew({
         id="enquiry"
         tabIndex={-1}
       >
-        <ManagedHousingEnquiryForm content={content.form} contactContent={content.contact} contact={contact} />
+        <ManagedHousingEnquiryForm
+          content={content.form}
+          contactContent={content.contact}
+          contact={contact}
+        />
       </section>
-      <nav aria-label={content.mobile.ariaLabel} className="managed-housing-mobile-actions">
+      <nav
+        aria-label={content.mobile.ariaLabel}
+        className="managed-housing-mobile-actions"
+      >
         <a href="#enquiry">{content.mobile.enquiryLabel}</a>
         <a href={`tel:${contact.phone}`}>{content.mobile.callLabel}</a>
       </nav>

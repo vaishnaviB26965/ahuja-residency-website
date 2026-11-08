@@ -13,7 +13,6 @@ export type PropertyListing<City extends string = string> = {
   accessibleName?: string;
   city: City;
   homepageImage?: string;
-  redesignHomepageImage?: string;
   image: string;
   slug: string;
   summary?: string;
@@ -22,10 +21,7 @@ export type PropertyListing<City extends string = string> = {
   title: string;
 };
 
-export function getPropertyCityLabel(
-  cities: PropertyCityLabels,
-  city: string,
-) {
+export function getPropertyCityLabel(cities: PropertyCityLabels, city: string) {
   if (!Object.hasOwn(cities, city)) {
     throw new Error(`Localized property city not found: ${city}`);
   }

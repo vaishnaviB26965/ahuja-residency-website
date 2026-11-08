@@ -55,7 +55,7 @@ export const PageEditors: GlobalConfig[] = pageEditorKeys.toSorted((a, b) => pag
     admin: {
       group: "Page text and images",
       description: (key === "web-story-archive" ? "Web Stories is English-only: choose English to edit the public introduction. " : "Edit English or Japanese. ") + "Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.",
-      preview: (_doc, { locale }) => getPreviewUrl(key === "web-story-archive" ? definition.path : localizedPath(definition.path.split("?")[0], locale as Locale) + (definition.path.includes("?") ? `?${definition.path.split("?")[1]}` : "")),
+      preview: (_doc, { locale }) => getPreviewUrl(key === "web-story-archive" ? definition.path : localizedPath(definition.path, locale as Locale)),
     },
     fields: [{ type: "tabs", tabs: Object.entries(definition.fields).toSorted(([a], [b]) => Number(a === "metadata") - Number(b === "metadata")).map(([name, node]) => ({ label: editorLabel(name), fields: fieldsFor({ [name]: node }) })) }],
     hooks: {

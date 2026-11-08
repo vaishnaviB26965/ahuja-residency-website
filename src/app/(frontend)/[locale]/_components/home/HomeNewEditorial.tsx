@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import type { HomepageContent, HomepageMedia } from "@/cms/homepage-data";
-import { addDesignReviewToHref } from "@/design-review";
+
 import { Link } from "@/i18n/navigation";
 
 import { ActionLink } from "../Action";
@@ -33,7 +33,7 @@ export function HomeNewEditorial({
                 </div>
               ))}
             </dl>
-            <ActionLink href={addDesignReviewToHref("/about-us/", "new")}>
+            <ActionLink href="/about-us/">
               {content.story.moreAboutUs}
             </ActionLink>
           </div>
@@ -84,10 +84,7 @@ export function HomeNewEditorial({
 
             return (
               <article key={item.href}>
-                <Link
-                  className="home-new-stay-image"
-                  href={addDesignReviewToHref(item.href, "new")}
-                >
+                <Link className="home-new-stay-image" href={item.href}>
                   <Image
                     alt={item.imageAlt}
                     className="object-cover transition-transform duration-500 hover:scale-[1.03]"
@@ -100,10 +97,7 @@ export function HomeNewEditorial({
                   <p className="home-new-eyebrow">{item.eyebrow}</p>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
-                  <Link
-                    className="home-new-text-link"
-                    href={addDesignReviewToHref(item.href, "new")}
-                  >
+                  <Link className="home-new-text-link" href={item.href}>
                     {item.linkLabel}
                   </Link>
                 </div>
@@ -139,9 +133,7 @@ export function HomeNewEditorial({
               </article>
             ))}
           </div>
-          <ActionLink
-            href={addDesignReviewToHref(content.managedHousing.href, "new")}
-          >
+          <ActionLink href={content.managedHousing.href}>
             {content.managedHousing.linkLabel}
           </ActionLink>
         </div>

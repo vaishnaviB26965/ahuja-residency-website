@@ -29,7 +29,7 @@ try {
     for (const query of ["", "?design=new", "?design=current", "?design=unknown", "?design=new&design=current"]) {
       open(`${prefix}/long-stays/${query}`);
       assert.equal(evaluate("location.pathname"), `${prefix}/service-apartments/`);
-      assert.equal(evaluate("location.search"), ["?design=new", "?design=current"].includes(query) ? query : "");
+      assert.equal(evaluate("location.search"), "");
       assert.equal(evaluate("!!document.querySelector('.long-stays-new')"), false);
     }
 
@@ -40,7 +40,7 @@ try {
     assert.equal(evaluate("document.querySelector('main details').open"), true);
     overflow();
     open(`${prefix}/faqs/`);
-    assert.equal(evaluate("document.querySelectorAll('main details').length"), 19);
+    assert.equal(evaluate("document.querySelectorAll('main details').length"), 12);
     open(`${prefix}/?design=new`);
     assert.equal(evaluate("document.querySelectorAll('.home-new-faqs details').length"), 6);
     assert.equal(evaluate("!!document.querySelector('.home-new-long-stay-search')"), false);
@@ -57,6 +57,6 @@ try {
     open(`${prefix}/blogs/?design=new`);
     for (const post of content.posts) assert.ok(mainText().includes(post[locale]), post.slug);
     images();
-    console.log(`${locale}: retired Long Stays redirects and navigation; 12 new/19 current FAQs; Home CMS answers; 11 property overviews and cards; nine Blog excerpts and images pass.`);
+    console.log(`${locale}: retired Long Stays redirects and navigation; 12 published FAQs; Home CMS answers; 11 property overviews and cards; nine Blog excerpts and images pass.`);
   }
 } finally { browser("close"); }

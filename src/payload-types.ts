@@ -122,7 +122,6 @@ export interface Config {
     'copy-gallery': CopyGallery;
     'copy-destination-gurugram': CopyDestinationGurugram;
     'copy-help': CopyHelp;
-    'copy-home': CopyHome;
     'copy-hospitality-services': CopyHospitalityService;
     'copy-property-listings': CopyPropertyListing;
     'copy-managed-housing': CopyManagedHousing;
@@ -130,6 +129,7 @@ export interface Config {
     'copy-news-page': CopyNewsPage;
     'copy-partner': CopyPartner;
     'copy-restaurants-banquet': CopyRestaurantsBanquet;
+    'copy-home': CopyHome;
     'copy-status-pages': CopyStatusPage;
     'copy-venue-capacity': CopyVenueCapacity;
     'copy-web-story-archive': CopyWebStoryArchive;
@@ -150,7 +150,6 @@ export interface Config {
     'copy-gallery': CopyGallerySelect<false> | CopyGallerySelect<true>;
     'copy-destination-gurugram': CopyDestinationGurugramSelect<false> | CopyDestinationGurugramSelect<true>;
     'copy-help': CopyHelpSelect<false> | CopyHelpSelect<true>;
-    'copy-home': CopyHomeSelect<false> | CopyHomeSelect<true>;
     'copy-hospitality-services': CopyHospitalityServicesSelect<false> | CopyHospitalityServicesSelect<true>;
     'copy-property-listings': CopyPropertyListingsSelect<false> | CopyPropertyListingsSelect<true>;
     'copy-managed-housing': CopyManagedHousingSelect<false> | CopyManagedHousingSelect<true>;
@@ -158,6 +157,7 @@ export interface Config {
     'copy-news-page': CopyNewsPageSelect<false> | CopyNewsPageSelect<true>;
     'copy-partner': CopyPartnerSelect<false> | CopyPartnerSelect<true>;
     'copy-restaurants-banquet': CopyRestaurantsBanquetSelect<false> | CopyRestaurantsBanquetSelect<true>;
+    'copy-home': CopyHomeSelect<false> | CopyHomeSelect<true>;
     'copy-status-pages': CopyStatusPagesSelect<false> | CopyStatusPagesSelect<true>;
     'copy-venue-capacity': CopyVenueCapacitySelect<false> | CopyVenueCapacitySelect<true>;
     'copy-web-story-archive': CopyWebStoryArchiveSelect<false> | CopyWebStoryArchiveSelect<true>;
@@ -395,7 +395,7 @@ export interface TeamMember {
   sortOrder: number;
   showOnPartner?: boolean | null;
   /**
-   * Optional full profile, preserving paragraphs and lists for the About comparison view. An empty profile uses the biography above.
+   * Optional extended profile, preserving paragraphs and lists for expandable Board biographies. An empty profile uses the biography above.
    */
   fullBiography?:
     | (
@@ -457,7 +457,7 @@ export interface Property {
    */
   summary: string;
   /**
-   * Optional editorial copy for new-design cards. Empty uses the current description.
+   * Optional editorial card copy. Empty uses the property summary.
    */
   redesignSummary?: string | null;
   redesignOverview?: string | null;
@@ -503,7 +503,7 @@ export interface Property {
    */
   homepageImage?: (number | null) | Media;
   /**
-   * Image for this property’s card on the new-design homepage. Edit the banner under Homepage (new design).
+   * Retained for migration recovery. Edit Homepage image instead.
    */
   redesignHomepageImage?: (number | null) | Media;
   heroImages: (number | Media)[];
@@ -657,7 +657,7 @@ export interface Post {
   author?: string | null;
   excerpt: string;
   /**
-   * Optional excerpt for the new-design Blog cards.
+   * Optional excerpt for Blog cards. Empty uses the article excerpt.
    */
   redesignExcerpt?: string | null;
   featuredImage: number | Media;
@@ -773,7 +773,7 @@ export interface Page {
       }[]
     | null;
   /**
-   * Separate ordered FAQ selections for the new design; empty uses the current groups.
+   * Ordered public FAQ selections. Empty uses the default groups.
    */
   redesignFaqGroups?:
     | {
@@ -1816,7 +1816,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Text and images for the homepage at /?design=new. Choose a language, save a draft, preview it, then publish. Images and card order are shared by both languages. Property cards come from Properties; questions and answers come from Pages → FAQs. The current-design comparison remains separate.
+ * Text and images for the homepage at /. Choose a language, save a draft, preview it, then publish. Images and card order are shared by both languages. Property cards come from Properties; questions and answers come from Pages → FAQs.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage".
@@ -2935,183 +2935,6 @@ export interface CopyHelp {
  * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "copy-home".
- */
-export interface CopyHome {
-  id: number;
-  hero: {
-    /**
-     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
-     */
-    slides: {
-      description: string;
-      image: number | Media;
-      title: string;
-      id?: string | null;
-    }[];
-    pauseSlideshow: string;
-    playSlideshow: string;
-  };
-  introduction: {
-    search: {
-      ariaLabel: string;
-      locationLabel: string;
-      allLocations: string;
-      stayLengthLabel: string;
-      allStayLengths: string;
-      stayLengthLabels: {
-        '1-day': string;
-        'one-month': string;
-        'one-month-2': string;
-        '10-days': string;
-        '2-3-days': string;
-        '4-5-days': string;
-      };
-      submit: string;
-      checkInLabel: string;
-      checkOutLabel: string;
-    };
-    aboutImageAlt: string;
-    title: string;
-    description: string;
-    moreAboutUs: string;
-    statisticsAriaLabel: string;
-    /**
-     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
-     */
-    statistics: {
-      label: string;
-      value: number;
-      id?: string | null;
-    }[];
-    valueSuffix: string;
-    image: number | Media;
-  };
-  stayOverview: {
-    business: {
-      imageAlt: string;
-      overline: string;
-      title: string;
-      introduction: string;
-      /**
-       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
-       */
-      facilitySegments: {
-        text: string;
-        emphasis: boolean;
-        id?: string | null;
-      }[];
-      experience: string;
-      closing: string;
-      linkLabel: string;
-      image: number | Media;
-    };
-    apartments: {
-      imageAlt: string;
-      title: string;
-      /**
-       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
-       */
-      paragraphs: {
-        value: string;
-        id?: string | null;
-      }[];
-      linkLabel: string;
-      image: number | Media;
-    };
-  };
-  stayFeatures: {
-    overline: string;
-    title: string;
-    /**
-     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
-     */
-    items: {
-      description: string;
-      icon: number | Media;
-      title: string;
-      id?: string | null;
-    }[];
-  };
-  properties: {
-    carouselLabel: string;
-    viewMore: string;
-    pauseCarousel: string;
-    playCarousel: string;
-    hotels: {
-      description: string;
-      overline: string;
-      title: string;
-      previous: string;
-      next: string;
-    };
-    apartments: {
-      description: string;
-      overline: string;
-      title: string;
-      previous: string;
-      next: string;
-    };
-  };
-  hospitalityServices: {
-    overline: string;
-    title: string;
-    description: string;
-    /**
-     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
-     */
-    items: {
-      description: string;
-      href: string;
-      icon: number | Media;
-      title: string;
-      id?: string | null;
-    }[];
-    viewMore: string;
-  };
-  faqs: {
-    overline: string;
-    title: string;
-    /**
-     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
-     */
-    groups: {
-      title: string;
-      /**
-       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
-       */
-      items: {
-        answer: string;
-        question: string;
-        id?: string | null;
-      }[];
-      id?: string | null;
-    }[];
-    viewMore: string;
-  };
-  blog: {
-    overline: string;
-    title: string;
-    ariaLabel: string;
-    readMore: string;
-    viewMore: string;
-  };
-  contact: {
-    overline: string;
-    title: string;
-    description: string;
-    imageAlt: string;
-    contactLabel: string;
-    expertLabel: string;
-  };
-  _status?: ('draft' | 'published') | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
- *
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "copy-hospitality-services".
  */
 export interface CopyHospitalityService {
@@ -3735,6 +3558,183 @@ export interface CopyRestaurantsBanquet {
   };
   metadata: {
     title: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Edit English or Japanese. Save Draft, Preview, then Publish. Keep shared page content published during normal editing. Text translations are independent; images and item order are shared. Profiles, properties, posts and venues remain in their own collections.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-home".
+ */
+export interface CopyHome {
+  id: number;
+  hero: {
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    slides: {
+      description: string;
+      image: number | Media;
+      title: string;
+      id?: string | null;
+    }[];
+    pauseSlideshow: string;
+    playSlideshow: string;
+  };
+  introduction: {
+    search: {
+      ariaLabel: string;
+      locationLabel: string;
+      allLocations: string;
+      stayLengthLabel: string;
+      allStayLengths: string;
+      stayLengthLabels: {
+        '1-day': string;
+        'one-month': string;
+        'one-month-2': string;
+        '10-days': string;
+        '2-3-days': string;
+        '4-5-days': string;
+      };
+      submit: string;
+      checkInLabel: string;
+      checkOutLabel: string;
+    };
+    aboutImageAlt: string;
+    title: string;
+    description: string;
+    moreAboutUs: string;
+    statisticsAriaLabel: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    statistics: {
+      label: string;
+      value: number;
+      id?: string | null;
+    }[];
+    valueSuffix: string;
+    image: number | Media;
+  };
+  stayOverview: {
+    business: {
+      imageAlt: string;
+      overline: string;
+      title: string;
+      introduction: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      facilitySegments: {
+        text: string;
+        emphasis: boolean;
+        id?: string | null;
+      }[];
+      experience: string;
+      closing: string;
+      linkLabel: string;
+      image: number | Media;
+    };
+    apartments: {
+      imageAlt: string;
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      paragraphs: {
+        value: string;
+        id?: string | null;
+      }[];
+      linkLabel: string;
+      image: number | Media;
+    };
+  };
+  stayFeatures: {
+    overline: string;
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      description: string;
+      icon: number | Media;
+      title: string;
+      id?: string | null;
+    }[];
+  };
+  properties: {
+    carouselLabel: string;
+    viewMore: string;
+    pauseCarousel: string;
+    playCarousel: string;
+    hotels: {
+      description: string;
+      overline: string;
+      title: string;
+      previous: string;
+      next: string;
+    };
+    apartments: {
+      description: string;
+      overline: string;
+      title: string;
+      previous: string;
+      next: string;
+    };
+  };
+  hospitalityServices: {
+    overline: string;
+    title: string;
+    description: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    items: {
+      description: string;
+      href: string;
+      icon: number | Media;
+      title: string;
+      id?: string | null;
+    }[];
+    viewMore: string;
+  };
+  faqs: {
+    overline: string;
+    title: string;
+    /**
+     * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+     */
+    groups: {
+      title: string;
+      /**
+       * Edit the existing items. Their number follows this page’s layout. Text is translated separately; item order and images are shared.
+       */
+      items: {
+        answer: string;
+        question: string;
+        id?: string | null;
+      }[];
+      id?: string | null;
+    }[];
+    viewMore: string;
+  };
+  blog: {
+    overline: string;
+    title: string;
+    ariaLabel: string;
+    readMore: string;
+    viewMore: string;
+  };
+  contact: {
+    overline: string;
+    title: string;
+    description: string;
+    imageAlt: string;
+    contactLabel: string;
+    expertLabel: string;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -5167,203 +5167,6 @@ export interface CopyHelpSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "copy-home_select".
- */
-export interface CopyHomeSelect<T extends boolean = true> {
-  hero?:
-    | T
-    | {
-        slides?:
-          | T
-          | {
-              description?: T;
-              image?: T;
-              title?: T;
-              id?: T;
-            };
-        pauseSlideshow?: T;
-        playSlideshow?: T;
-      };
-  introduction?:
-    | T
-    | {
-        search?:
-          | T
-          | {
-              ariaLabel?: T;
-              locationLabel?: T;
-              allLocations?: T;
-              stayLengthLabel?: T;
-              allStayLengths?: T;
-              stayLengthLabels?:
-                | T
-                | {
-                    '1-day'?: T;
-                    'one-month'?: T;
-                    'one-month-2'?: T;
-                    '10-days'?: T;
-                    '2-3-days'?: T;
-                    '4-5-days'?: T;
-                  };
-              submit?: T;
-              checkInLabel?: T;
-              checkOutLabel?: T;
-            };
-        aboutImageAlt?: T;
-        title?: T;
-        description?: T;
-        moreAboutUs?: T;
-        statisticsAriaLabel?: T;
-        statistics?:
-          | T
-          | {
-              label?: T;
-              value?: T;
-              id?: T;
-            };
-        valueSuffix?: T;
-        image?: T;
-      };
-  stayOverview?:
-    | T
-    | {
-        business?:
-          | T
-          | {
-              imageAlt?: T;
-              overline?: T;
-              title?: T;
-              introduction?: T;
-              facilitySegments?:
-                | T
-                | {
-                    text?: T;
-                    emphasis?: T;
-                    id?: T;
-                  };
-              experience?: T;
-              closing?: T;
-              linkLabel?: T;
-              image?: T;
-            };
-        apartments?:
-          | T
-          | {
-              imageAlt?: T;
-              title?: T;
-              paragraphs?:
-                | T
-                | {
-                    value?: T;
-                    id?: T;
-                  };
-              linkLabel?: T;
-              image?: T;
-            };
-      };
-  stayFeatures?:
-    | T
-    | {
-        overline?: T;
-        title?: T;
-        items?:
-          | T
-          | {
-              description?: T;
-              icon?: T;
-              title?: T;
-              id?: T;
-            };
-      };
-  properties?:
-    | T
-    | {
-        carouselLabel?: T;
-        viewMore?: T;
-        pauseCarousel?: T;
-        playCarousel?: T;
-        hotels?:
-          | T
-          | {
-              description?: T;
-              overline?: T;
-              title?: T;
-              previous?: T;
-              next?: T;
-            };
-        apartments?:
-          | T
-          | {
-              description?: T;
-              overline?: T;
-              title?: T;
-              previous?: T;
-              next?: T;
-            };
-      };
-  hospitalityServices?:
-    | T
-    | {
-        overline?: T;
-        title?: T;
-        description?: T;
-        items?:
-          | T
-          | {
-              description?: T;
-              href?: T;
-              icon?: T;
-              title?: T;
-              id?: T;
-            };
-        viewMore?: T;
-      };
-  faqs?:
-    | T
-    | {
-        overline?: T;
-        title?: T;
-        groups?:
-          | T
-          | {
-              title?: T;
-              items?:
-                | T
-                | {
-                    answer?: T;
-                    question?: T;
-                    id?: T;
-                  };
-              id?: T;
-            };
-        viewMore?: T;
-      };
-  blog?:
-    | T
-    | {
-        overline?: T;
-        title?: T;
-        ariaLabel?: T;
-        readMore?: T;
-        viewMore?: T;
-      };
-  contact?:
-    | T
-    | {
-        overline?: T;
-        title?: T;
-        description?: T;
-        imageAlt?: T;
-        contactLabel?: T;
-        expertLabel?: T;
-      };
-  _status?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "copy-hospitality-services_select".
  */
 export interface CopyHospitalityServicesSelect<T extends boolean = true> {
@@ -6071,6 +5874,203 @@ export interface CopyRestaurantsBanquetSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "copy-home_select".
+ */
+export interface CopyHomeSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        slides?:
+          | T
+          | {
+              description?: T;
+              image?: T;
+              title?: T;
+              id?: T;
+            };
+        pauseSlideshow?: T;
+        playSlideshow?: T;
+      };
+  introduction?:
+    | T
+    | {
+        search?:
+          | T
+          | {
+              ariaLabel?: T;
+              locationLabel?: T;
+              allLocations?: T;
+              stayLengthLabel?: T;
+              allStayLengths?: T;
+              stayLengthLabels?:
+                | T
+                | {
+                    '1-day'?: T;
+                    'one-month'?: T;
+                    'one-month-2'?: T;
+                    '10-days'?: T;
+                    '2-3-days'?: T;
+                    '4-5-days'?: T;
+                  };
+              submit?: T;
+              checkInLabel?: T;
+              checkOutLabel?: T;
+            };
+        aboutImageAlt?: T;
+        title?: T;
+        description?: T;
+        moreAboutUs?: T;
+        statisticsAriaLabel?: T;
+        statistics?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        valueSuffix?: T;
+        image?: T;
+      };
+  stayOverview?:
+    | T
+    | {
+        business?:
+          | T
+          | {
+              imageAlt?: T;
+              overline?: T;
+              title?: T;
+              introduction?: T;
+              facilitySegments?:
+                | T
+                | {
+                    text?: T;
+                    emphasis?: T;
+                    id?: T;
+                  };
+              experience?: T;
+              closing?: T;
+              linkLabel?: T;
+              image?: T;
+            };
+        apartments?:
+          | T
+          | {
+              imageAlt?: T;
+              title?: T;
+              paragraphs?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              linkLabel?: T;
+              image?: T;
+            };
+      };
+  stayFeatures?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        items?:
+          | T
+          | {
+              description?: T;
+              icon?: T;
+              title?: T;
+              id?: T;
+            };
+      };
+  properties?:
+    | T
+    | {
+        carouselLabel?: T;
+        viewMore?: T;
+        pauseCarousel?: T;
+        playCarousel?: T;
+        hotels?:
+          | T
+          | {
+              description?: T;
+              overline?: T;
+              title?: T;
+              previous?: T;
+              next?: T;
+            };
+        apartments?:
+          | T
+          | {
+              description?: T;
+              overline?: T;
+              title?: T;
+              previous?: T;
+              next?: T;
+            };
+      };
+  hospitalityServices?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        description?: T;
+        items?:
+          | T
+          | {
+              description?: T;
+              href?: T;
+              icon?: T;
+              title?: T;
+              id?: T;
+            };
+        viewMore?: T;
+      };
+  faqs?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        groups?:
+          | T
+          | {
+              title?: T;
+              items?:
+                | T
+                | {
+                    answer?: T;
+                    question?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        viewMore?: T;
+      };
+  blog?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        ariaLabel?: T;
+        readMore?: T;
+        viewMore?: T;
+      };
+  contact?:
+    | T
+    | {
+        overline?: T;
+        title?: T;
+        description?: T;
+        imageAlt?: T;
+        contactLabel?: T;
+        expertLabel?: T;
       };
   _status?: T;
   updatedAt?: T;

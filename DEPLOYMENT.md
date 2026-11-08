@@ -435,7 +435,7 @@ approved replacements for undersized originals remain editorial work.
 ## Page text and image editors
 
 `20261103_090732_page_editors` adds 24 versioned fixed globals under **Page text
-and images**. They own the remaining informational/policy pages, current Home,
+and images**. They own the remaining informational/policy pages, shared homepage/company content,
 page-specific photographs and icons, city event pages, venue capacity facts,
 listing/help/gallery introductions and labels, and confirmation copy. Existing
 Properties, Team Members, Posts, Venues and resource Pages retain their records.
@@ -483,6 +483,38 @@ workers stay within the database connection budget. Use `pnpm build` then
 in Preview also reproduces on the released baseline when public pages initialize
 Payload first; its separate development-runtime fix remains in the roadmap.
 
+## Approved design consolidation
+
+The November 7 design approval removes public comparison variants. Homepage and
+page-editor previews use clean localized paths. Obsolete `design` parameters get a
+308 to the same path with all other query parameters retained; preview cookies and
+authentication remain unchanged. Team's independent noindex/sitemap policy remains
+in [URL_MIGRATION.md](URL_MIGRATION.md#story-and-team).
+
+Before releasing this source, back up the shared database and apply the reviewed
+`20261107_120000_approved_homepage_images` migration once through the normal release
+procedure. It copies each non-null approved `redesignHomepageImage` into
+`homepageImage`, including saved drafts and historical Property versions. Blank
+selections retain their existing image. No Media file or version is deleted.
+Homepage cards use the permanent selection; Gurugram cards keep their listing-card
+override, then the homepage selection, then the standard listing image.
+The archived field is hidden from editors and no longer read by the frontend.
+Its columns and the older page-editor/Help fields remain for recovery and require
+separate reviewed retirement; migration history stays intact. Database rollback is
+blocked: a no-op down would clear the ledger and allow stale selections to overwrite
+later edits on the next migrate. Roll back application code while retaining this
+migration and its data. Earlier selections require reviewed recovery from backup.
+Do not re-run promotion after editors begin changing the permanent field. Local rehearsal is available with:
+
+```bash
+pnpm payload run scripts/check-approved-homepage-images.ts
+```
+
+The check uses temporary tables on one loopback transaction and refuses shared
+hosts. It verifies populated/empty selections, saved versions and later-edit
+preservation when rollback is rejected. Apply the shared migration only through
+the backed-up release procedure above.
+
 ## Property photo titles
 
 `20261105_013656_property_photo_titles` adds optional, localized photo-title rows
@@ -495,16 +527,14 @@ Titles use the existing editor draft/Preview and administrator Production publis
 boundary. Duplicate photo rows and titles over 120 characters are rejected when
 publishing. The
 loopback-only `pnpm payload run scripts/check-property-photo-titles.ts` check
-verifies HTTP saves, preview isolation, publication, translations and both public
-designs against a populated disposable fixture. Application rollback can retain
+verifies HTTP saves, preview isolation, publication, translations and the public design against a populated disposable fixture. Application rollback can retain
 the additive tables; do not run the down migration after editorial use without a
 reviewed content backup/recovery plan.
 
 ## Team CMS rollout
 
 Team profiles were released on November 1, 2026. The shared CMS owns 23 bilingual
-published records and their original Media portraits. Team, the legacy About
-comparison and Partner use the same records; no frontend roster fallback remains.
+published records and their original Media portraits. Team and Partner use the same records; no frontend roster fallback remains.
 Routine changes use **Content → Team Members** through the existing
 [publication boundary](#shared-cms-publication-boundary).
 

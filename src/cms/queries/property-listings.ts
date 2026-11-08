@@ -37,7 +37,6 @@ async function queryPropertyListingsFromPayload(
     select: {
       city: true,
       homepageImage: true,
-      redesignHomepageImage: true,
       listingAccessibleName: true,
       listingImage: true,
       listingTitle: true,
@@ -67,12 +66,7 @@ const queryCachedPublishedPropertyListings = unstable_cache(
     propertyType: PropertyType,
     slugs: string[],
   ): Promise<OrderedPropertyListing[]> => {
-    return queryPropertyListingsFromPayload(
-      locale,
-      propertyType,
-      slugs,
-      false,
-    );
+    return queryPropertyListingsFromPayload(locale, propertyType, slugs, false);
   },
   [PROPERTY_LISTINGS_CACHE_TAG, getPropertyListingsCacheScope()],
   {

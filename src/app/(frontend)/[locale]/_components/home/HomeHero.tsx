@@ -1,27 +1,12 @@
 "use client";
 
+import type { HomepageContent } from "@/cms/homepage-data";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import type { HomeContent } from "@/content/home";
-import type { SiteDesign } from "@/design-review";
 
 const slideDurationMilliseconds = 9_000;
 
-type HomeHeroContent = Omit<HomeContent["hero"], "slides"> & {
-  slides: ReadonlyArray<{
-    description: string;
-    image?: string;
-    title: string;
-  }>;
-};
-
-export function HomeHero({
-  content,
-  design = "current",
-}: {
-  content: HomeHeroContent;
-  design?: SiteDesign;
-}) {
+export function HomeHero({ content }: { content: HomepageContent["hero"] }) {
   const { slides } = content;
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -30,7 +15,7 @@ export function HomeHero({
   const hasMultipleSlides = slides.length > 1;
   const playing = hasMultipleSlides && !paused && !reduceMotion;
   const slide = slides[activeSlide];
-  const usesNewLayout = design === "new";
+
   const nextSlide = (activeSlide + 1) % slides.length;
   const visibleSlides = [previousSlide, activeSlide, nextSlide].filter(
     (index, position, indexes): index is number =>
@@ -75,11 +60,7 @@ export function HomeHero({
     <section
       aria-labelledby="home-hero-title"
       aria-live="off"
-      className={
-        usesNewLayout
-          ? "bg-brand relative isolate flex min-h-[clamp(560px,84svh,840px)] items-end overflow-hidden"
-          : "bg-brand relative isolate flex min-h-[400px] items-center justify-center overflow-hidden text-center sm:min-h-[650px] nav:min-h-[768px] nav:pt-[110px]"
-      }
+      className="bg-brand relative isolate flex min-h-[clamp(560px,84svh,840px)] items-end overflow-hidden"
     >
       {visibleSlides.map((index) => {
         const item = slides[index];
@@ -104,41 +85,25 @@ export function HomeHero({
       })}
       <div
         aria-hidden="true"
-        className={
-          usesNewLayout
-            ? "absolute inset-0 bg-[linear-gradient(180deg,rgba(8,17,30,0.55)_0%,rgba(8,17,30,0.2)_30%,rgba(8,17,30,0.55)_62%,rgba(8,17,30,0.86)_100%)]"
-            : "absolute inset-0 bg-black/45"
-        }
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,17,30,0.55)_0%,rgba(8,17,30,0.2)_30%,rgba(8,17,30,0.55)_62%,rgba(8,17,30,0.86)_100%)]"
       />
       <div
-        className={
-          usesNewLayout
-            ? "home-hero-new-copy relative z-10 w-full text-left text-white"
-            : "relative z-10 w-[calc(100%-0.5rem)] max-w-[1175px] text-white"
-        }
+        className="home-hero-new-copy relative z-10 w-full text-left text-white"
         key={activeSlide}
       >
         <h1
-          className={`home-hero-title font-display max-w-full font-light ${
-            usesNewLayout ? "" : "mx-auto w-fit"
-          }`}
+          className="home-hero-title font-display max-w-full font-light "
           id="home-hero-title"
         >
           {slide.title}
         </h1>
-        <p
-          className={`home-hero-description mt-4 font-sans ${
-            usesNewLayout ? "" : "mx-auto"
-          }`}
-        >
+        <p className="home-hero-description mt-4 font-sans ">
           {slide.description}
         </p>
       </div>
       {hasMultipleSlides ? (
         <button
-          aria-label={
-            playing ? content.pauseSlideshow : content.playSlideshow
-          }
+          aria-label={playing ? content.pauseSlideshow : content.playSlideshow}
           className="absolute right-5 bottom-5 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/70 bg-black/25 text-white backdrop-blur-sm transition-colors hover:bg-black/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           onClick={togglePlayback}
           type="button"

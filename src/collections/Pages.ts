@@ -168,8 +168,8 @@ export const Pages: CollectionConfig = {
             {
               name: "redesignFaqGroups",
               type: "array",
-              label: "New design questions",
-              admin: { condition: (data) => data?.pageKey === "faqs", description: "Separate ordered FAQ selections for the new design; empty uses the current groups." },
+              label: "Public questions",
+              admin: { condition: (data) => data?.pageKey === "faqs", description: "Ordered public FAQ selections. Empty uses the default groups." },
               fields: faqGroupFields,
             },
           ],

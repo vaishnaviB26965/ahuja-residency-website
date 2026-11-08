@@ -30,7 +30,7 @@ const titleAndDescription = () => [text("title", "Heading"), text("description",
 
 export const Homepage: GlobalConfig = {
   slug: "homepage",
-  label: "Homepage (new design)",
+  label: "Homepage",
   access: {
     read: authenticated,
     readVersions: authenticated,
@@ -38,8 +38,8 @@ export const Homepage: GlobalConfig = {
   },
   admin: {
     group: "Pages",
-    description: "Text and images for the homepage at /?design=new. Choose a language, save a draft, preview it, then publish. Images and card order are shared by both languages. Property cards come from Properties; questions and answers come from Pages → FAQs. The current-design comparison remains separate.",
-    preview: (_doc, { locale }) => getPreviewUrl(`${localizedPath("/", locale as Locale)}?design=new`),
+    description: "Text and images for the homepage at /. Choose a language, save a draft, preview it, then publish. Images and card order are shared by both languages. Property cards come from Properties; questions and answers come from Pages → FAQs.",
+    preview: (_doc, { locale }) => getPreviewUrl(localizedPath("/", locale as Locale)),
   },
   fields: [{
     type: "tabs",

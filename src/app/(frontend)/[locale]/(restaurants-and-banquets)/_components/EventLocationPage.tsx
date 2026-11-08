@@ -1,21 +1,20 @@
-import Image from "next/image";
-import { getRelatedPropertyListings } from "../../_data/propertyListings";
-import { getPropertyIdentityFromPath, getPropertyPath } from "@/cms/property-routes";
+import {
+  getPropertyIdentityFromPath,
+  getPropertyPath,
+} from "@/cms/property-routes";
 import { queryVenues } from "@/cms/queries/venues";
 import {
   indexVenues,
   resolveVenueReference,
   type VenueReference,
 } from "@/cms/venue-data";
-import {
-  addDesignReviewToHref,
-  type SiteDesign,
-} from "@/design-review";
+import Image from "next/image";
+import { getRelatedPropertyListings } from "../../_data/propertyListings";
+
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { PageIntroNew } from "../../_components/PageIntroNew";
 import { DiningContact } from "./DiningContact";
-import { VenuePageHero } from "./VenuePageHero";
 
 type VenueCard = {
   image: string;
@@ -63,39 +62,29 @@ type FeaturedSide = "left" | "right";
 
 export async function EventLocationPage({
   contact,
-  design,
   exploreLabel,
   featuredSides,
   locale,
   location,
 }: {
   contact: DiningContactContent;
-  design?: SiteDesign;
+
   exploreLabel: string;
   featuredSides: readonly FeaturedSide[];
   locale: Locale;
   location: EventLocation;
 }) {
   if (featuredSides.length !== location.groups.length) {
-    throw new Error("Each event location group must have a featured-card side.");
+    throw new Error(
+      "Each event location group must have a featured-card side.",
+    );
   }
 
   const groups = await resolveEventLocationGroups(locale, location);
 
   return (
-    <main
-      className={design === "new" ? "pattern-page-new" : undefined}
-      id="main-content"
-    >
-      {design === "new" ? (
-        <PageIntroNew title={location.heroTitle} />
-      ) : (
-        <VenuePageHero
-          image={location.image}
-          style="location"
-          title={location.heroTitle}
-        />
-      )}
+    <main className="pattern-page-new" id="main-content">
+      <PageIntroNew title={location.heroTitle} />
       <section className="event-location-intro px-5 py-[55px] text-center sm:px-8 nav:px-[50px]">
         <div className="mx-auto max-w-[1340px]">
           <p className="font-display text-brand text-xl leading-tight nav:text-[1.375rem]">
@@ -117,14 +106,13 @@ export async function EventLocationPage({
             group={group}
             index={index}
             key={group.title ?? index}
-            design={design}
           />
         ))}
       </div>
       <DiningContact
         contactLabel={contact.contactLabel}
         copy={contact.copy}
-        design={design}
+
         expertLabel={contact.expertLabel}
         imageAlt={contact.imageAlt}
         mobileHeight={944}
@@ -146,10 +134,12 @@ export async function resolveEventLocationGroups(
     group.featuredCard,
     ...group.supportingCards,
   ]);
-  const propertyReferences = new Map(location.groups.flatMap(({ href }) => {
-    const property = getPropertyIdentityFromPath(href);
-    return property ? [[href, property] as const] : [];
-  }));
+  const propertyReferences = new Map(
+    location.groups.flatMap(({ href }) => {
+      const property = getPropertyIdentityFromPath(href);
+      return property ? [[href, property] as const] : [];
+    }),
+  );
   const [properties, venues] = await Promise.all([
     getRelatedPropertyListings(locale, [...propertyReferences.values()]),
     queryVenues(
@@ -163,7 +153,11 @@ export async function resolveEventLocationGroups(
   const venueIndex = indexVenues(venues);
 
   return location.groups.flatMap((group) => {
-    if (propertyReferences.has(group.href) && !activePropertyPaths.has(group.href)) return [];
+    if (
+      propertyReferences.has(group.href) &&
+      !activePropertyPaths.has(group.href)
+    )
+      return [];
     const featuredCard = resolveCard(group.featuredCard, venueIndex);
     if (!featuredCard) return [];
 
@@ -192,13 +186,11 @@ function resolveCard(
 }
 
 function VenueGroupSection({
-  design,
   exploreLabel,
   featuredSide,
   group,
   index,
 }: {
-  design?: SiteDesign;
   exploreLabel: string;
   featuredSide: FeaturedSide;
   group: ResolvedVenueGroup;
@@ -208,7 +200,10 @@ function VenueGroupSection({
   const featuredLeft = featuredSide === "left";
 
   return (
-    <section aria-labelledby={titleId} className={index === 0 ? "" : "mt-[70px]"}>
+    <section
+      aria-labelledby={titleId}
+      className={index === 0 ? "" : "mt-[70px]"}
+    >
       {group.title ? (
         <h2
           className="font-display text-brand mb-10 text-center text-[1.875rem] leading-[1.1] font-normal nav:text-[2.5rem]"
@@ -227,7 +222,6 @@ function VenueGroupSection({
         <SupportingCards
           cards={group.supportingCards}
           className={featuredLeft ? "nav:order-2" : "nav:order-1"}
-          design={design}
         />
         <VenueCardPanel
           card={group.featuredCard}
@@ -236,7 +230,6 @@ function VenueGroupSection({
           }`}
           exploreHref={group.href}
           exploreLabel={exploreLabel}
-          design={design}
         />
       </div>
     </section>
@@ -246,11 +239,9 @@ function VenueGroupSection({
 function SupportingCards({
   cards,
   className,
-  design,
 }: {
   cards: readonly VenueCard[];
   className: string;
-  design?: SiteDesign;
 }) {
   const hasThreeCards = cards.length === 3;
 
@@ -268,7 +259,7 @@ function SupportingCards({
               ? "nav:col-span-2 nav:min-h-[275px]"
               : "nav:min-h-[255px]"
           }`}
-          design={design}
+
           key={card.title}
         />
       ))}
@@ -279,19 +270,18 @@ function SupportingCards({
 function VenueCardPanel({
   card,
   className,
-  design,
   exploreHref,
   exploreLabel,
 }: {
   card: VenueCard;
   className: string;
-  design?: SiteDesign;
+
   exploreHref?: string;
   exploreLabel?: string;
 }) {
   return (
     <article
-      className={`relative isolate flex overflow-hidden ${design === "new" ? "rounded-none" : "rounded-[25px]"} ${className}`}
+      className={`relative isolate flex overflow-hidden ${"rounded-none"} ${className}`}
     >
       <Image
         alt=""
@@ -309,11 +299,7 @@ function VenueCardPanel({
         {exploreHref && exploreLabel ? (
           <Link
             className="font-display bg-brand order-1 mb-5 inline-flex min-h-[50px] items-center justify-center rounded-full px-[30px] text-sm uppercase text-white transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            href={
-              design
-                ? addDesignReviewToHref(exploreHref, design)
-                : exploreHref
-            }
+            href={exploreHref}
           >
             {exploreLabel}
           </Link>

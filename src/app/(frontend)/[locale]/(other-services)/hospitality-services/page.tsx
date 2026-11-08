@@ -1,13 +1,12 @@
-import Image from "next/image";
-import type { Metadata } from "next";
 import { getHospitalityServicesContent } from "@/content/hospitality-services";
-import { resolveDesignReview } from "@/design-review";
+import type { Metadata } from "next";
+import Image from "next/image";
+
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { ContactCta } from "../../_components/ContactCta";
 import { PageIntroNew } from "../../_components/PageIntroNew";
 import { ServiceFeature } from "../_components/ServiceFeature";
-import { ServiceHero } from "../_components/ServiceHero";
 
 const serviceCardClassNames = [
   "min-h-[291px] nav:min-h-[235px] min-[1366px]:min-h-[232px]",
@@ -23,14 +22,13 @@ const serviceCardClassNames = [
 
 type HospitalityServicesPageProps = {
   params: Promise<{ locale: Locale }>;
-  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 export async function generateMetadata({
   params,
 }: HospitalityServicesPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const { metadata } = (await getHospitalityServicesContent(locale));
+  const { metadata } = await getHospitalityServicesContent(locale);
 
   return getLocalizedPageMetadata({
     locale,
@@ -41,23 +39,13 @@ export async function generateMetadata({
 
 export default async function HospitalityServicesPage({
   params,
-  searchParams,
 }: HospitalityServicesPageProps) {
-  const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = (await getHospitalityServicesContent(locale));
-  const review = resolveDesignReview(query.design);
-  const design = review.enabled ? review.design : undefined;
+  const { locale } = await params;
+  const content = await getHospitalityServicesContent(locale);
 
   return (
-    <main
-      className={design === "new" ? "pattern-page-new" : undefined}
-      id="main-content"
-    >
-      {design === "new" ? (
-        <PageIntroNew title={content.hero.title} />
-      ) : (
-        <ServiceHero image={content.hero.image} largeTitle title={content.hero.title} />
-      )}
+    <main className="pattern-page-new" id="main-content">
+      <PageIntroNew title={content.hero.title} />
 
       <section
         aria-labelledby="lpcs-services-title"
@@ -79,7 +67,9 @@ export default async function HospitalityServicesPage({
             const cardClassName = serviceCardClassNames[index];
 
             if (!cardClassName) {
-              throw new Error(`Missing hospitality card style at index ${index}`);
+              throw new Error(
+                `Missing hospitality card style at index ${index}`,
+              );
             }
 
             return (
@@ -193,7 +183,7 @@ export default async function HospitalityServicesPage({
         <ContactCta
           contactLabel={content.contact.contactLabel}
           description={content.contact.description}
-          design={design}
+
           expertLabel={content.contact.expertLabel}
           imageAlt={content.contact.imageAlt}
           overline={content.contact.overline}

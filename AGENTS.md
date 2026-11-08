@@ -97,15 +97,16 @@ use or stable cross-system contract.
 - Consult the repository's current-state research before assuming where pages,
   properties, media, or integrations live.
 
-## Preliminary design migration
+## Approved design and source references
 
-- Treat supplied design HTML as the target direction for opt-in redesign variants,
+- Treat supplied design HTML as the source for the approved design,
   including its intended page composition and editorial copy. Implement the parts
   that can be supported by verified local routes, CMS data, and current product
   capabilities; do not copy placeholder facts, prices, or unsupported behavior.
-- Adopt redesigns as small, reviewable `?design=new` slices while clean URLs keep
-  the current experience. Share verified data and behavior between variants;
-  separate React components when the target composition genuinely differs.
+- The new design was approved November 7, 2026 and is the only public experience.
+  Keep clean URLs on that composition; do not reintroduce comparison flags or old
+  layout fallbacks. Preserve shared verified data, authenticated CMS previews and
+  existing public URL outcomes.
 - Keep fixed design artwork in optimized local assets. Keep repeatable editorial
   records and their media in the CMS, and do not create frontend fallback records
   merely to make an empty local database look populated.
@@ -114,8 +115,9 @@ use or stable cross-system contract.
   the user the comparable production URL and exact design HTML path, explain the
   difference, and ask whether to omit, relabel, or implement that action. Hold only
   the dependent work; complete and verify the supported portion of the slice.
-- Track the final consolidation in `ROADMAP.md`. Once the new design is approved,
-  remove the review flag, superseded variant, and any resulting stale code.
+- Track outstanding editorial/capability work and any retained persisted-schema
+  retirement in `ROADMAP.md`; release and migration boundaries belong in
+  `DEPLOYMENT.md`.
 
 ## Review and commit cadence
 

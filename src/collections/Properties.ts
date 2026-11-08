@@ -270,14 +270,14 @@ export const Properties: CollectionConfig = {
             {
               name: "redesignSummary",
               type: "textarea",
-              label: "New design card description",
+              label: "Card description",
               localized: true,
-              admin: { description: "Optional editorial copy for new-design cards. Empty uses the current description." },
+              admin: { description: "Optional editorial card copy. Empty uses the property summary." },
             },
             {
               name: "redesignOverview",
               type: "textarea",
-              label: "New design overview",
+              label: "Overview introduction",
               localized: true,
             },
             {
@@ -301,7 +301,7 @@ export const Properties: CollectionConfig = {
             {
               name: "redesignListingImage",
               type: "upload",
-              label: "New design listing image",
+              label: "Listing card image",
               relationTo: "media",
             },
             {
@@ -317,9 +317,10 @@ export const Properties: CollectionConfig = {
             {
               name: "redesignHomepageImage",
               type: "upload",
-              label: "New design property card image",
+              label: "Archived homepage card selection",
               admin: {
-                description: "Image for this property’s card on the new-design homepage. Edit the banner under Homepage (new design).",
+                hidden: true,
+                description: "Retained for migration recovery. Edit Homepage image instead.",
               },
               relationTo: "media",
             },

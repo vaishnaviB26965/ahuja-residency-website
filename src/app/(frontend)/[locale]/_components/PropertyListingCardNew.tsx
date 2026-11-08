@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import type { PropertyListing } from "@/content/property-listings";
-import { addDesignReviewToHref } from "@/design-review";
+
 import { Link } from "@/i18n/navigation";
 
 import "./property-listing-card-new.css";
@@ -26,7 +26,7 @@ export function PropertyListingCardNew({
       <Link
         aria-label={listing.accessibleName ?? listing.title}
         className="property-listing-card-new-link group"
-        href={addDesignReviewToHref(href, "new")}
+        href={href}
       >
         <div className="property-listing-card-new-image">
           <Image
@@ -43,17 +43,13 @@ export function PropertyListingCardNew({
             <h2>{listing.title}</h2>
             <span>{typeLabel}</span>
           </div>
-          <p className="property-listing-card-new-location">
-            {locationLabel}
-          </p>
+          <p className="property-listing-card-new-location">{locationLabel}</p>
           {(listing.redesignSummary ?? listing.summary) ? (
             <p className="property-listing-card-new-summary">
               {listing.redesignSummary ?? listing.summary}
             </p>
           ) : null}
-          <span className="property-listing-card-new-action">
-            {viewLabel}
-          </span>
+          <span className="property-listing-card-new-action">{viewLabel}</span>
         </div>
       </Link>
     </article>

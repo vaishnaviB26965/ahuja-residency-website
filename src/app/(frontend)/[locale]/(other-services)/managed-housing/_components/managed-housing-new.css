@@ -139,7 +139,6 @@
   .managed-housing-design-new .managed-housing-mobile-actions a { display: flex; align-items: center; justify-content: center; min-width: 0; padding: .25rem; font-size: .78125rem; line-height: 1.4; text-align: center; text-decoration: none; }
   .managed-housing-mobile-actions a:first-child { background: var(--design-primary); color: white; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
   .managed-housing-design-new .managed-housing-mobile-actions a:focus-visible { outline-offset: -5px; }
-  body:has(.managed-housing-mobile-actions) [data-site-design] { bottom: calc(var(--mobile-stay-bar-height) + .75rem); }
 }
 @media (max-width: 560px) {
   .managed-housing-new-form-grid { grid-template-columns: minmax(0, 1fr); }

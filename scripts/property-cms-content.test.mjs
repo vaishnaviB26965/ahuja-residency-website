@@ -3824,7 +3824,6 @@ test("maps a published CMS listing into the public card contract", () => {
     accessibleName: "Accessible pilot",
     city: "Delhi",
     homepageImage: "/api/media/file/home.webp",
-    redesignHomepageImage: "/api/media/file/new-home.webp",
     image: "/api/media/file/listing.webp",
     slug: "pilot-property",
     sortOrder: 1,

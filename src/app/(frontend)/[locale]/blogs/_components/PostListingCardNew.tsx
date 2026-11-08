@@ -1,6 +1,6 @@
-import { getNewsSourceLink } from "@/content/news-source-link";
 import type { PublicPost } from "@/cms/post-data";
-import { addDesignReviewToHref } from "@/design-review";
+import { getNewsSourceLink } from "@/content/news-source-link";
+
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
@@ -24,7 +24,8 @@ export async function PostListingCardNew({
   readLabel: string;
 }) {
   const Heading = headingLevel;
-  const source = post.postType === "news" ? getNewsSourceLink(post.blocks) : undefined;
+  const source =
+    post.postType === "news" ? getNewsSourceLink(post.blocks) : undefined;
   const sourceLabel = !source
     ? undefined
     : "label" in source
@@ -32,7 +33,7 @@ export async function PostListingCardNew({
       : (await getTranslations({ locale, namespace: "news" }))("readIn", {
           publication: source.publication,
         });
-  const href = addDesignReviewToHref(`/blogs/${post.slug}/`, "new");
+  const href = `/blogs/${post.slug}/`;
   const dateLabel = new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "long",
@@ -83,7 +84,10 @@ export async function PostListingCardNew({
           className="mt-4 inline-flex min-h-11 items-center self-start text-sm font-medium text-brand underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           href={source.href}
         >
-          {sourceLabel} <span aria-hidden="true" className="ml-2">↗</span>
+          {sourceLabel}{" "}
+          <span aria-hidden="true" className="ml-2">
+            ↗
+          </span>
         </a>
       ) : null}
     </article>

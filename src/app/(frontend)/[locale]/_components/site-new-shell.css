@@ -241,7 +241,7 @@
   color: var(--design-primary);
 }
 
-/* The shared switcher keeps the original presentation outside the new shell. */
+/* Shared language controls in the header and footer. */
 :is(.site-header-new, .site-footer-new) .site-language-switcher > summary {
   gap: 0.5rem;
   font-family: var(--font-site-sans);
@@ -325,11 +325,6 @@
   padding: 4.5rem var(--design-page) 2.25rem;
   background: var(--design-ink);
   color: rgb(245 244 241 / 72%);
-}
-
-/* Leave room to reach footer controls above the temporary comparison toolbar. */
-html:has([data-site-design="new"]) .site-footer-new {
-  padding-bottom: 6rem;
 }
 
 .site-footer-new-grid {
@@ -422,6 +417,13 @@ html:has([data-site-design="new"]) .site-footer-new {
 .site-footer-new-bottom summary {
   min-height: 2.75rem;
   color: rgb(245 244 241 / 80%);
+}
+
+/* Keep the language control beside, rather than beneath, the floating contact action. */
+@media (min-width: 40.001rem) {
+  .site-footer-new-bottom {
+    padding-inline-end: calc(4.5rem + env(safe-area-inset-right, 0px));
+  }
 }
 
 @media (max-width: 73.75rem) {

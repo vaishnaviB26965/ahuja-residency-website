@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { RelatedPropertyListing } from "@/cms/property-listing-data";
-import { addDesignReviewToHref } from "@/design-review";
+import Image from "next/image";
+
 import { Link } from "@/i18n/navigation";
 import type { BookingConfig } from "../../_data/booking";
 import type {
@@ -67,7 +67,9 @@ export function PropertyPageNew({
     {
       href: "#amenities-1",
       label: labels.amenities,
-      visible: property.featureGroups.some((group) => group.items.some((item) => item.label.trim())),
+      visible: property.featureGroups.some((group) =>
+        group.items.some((item) => item.label.trim()),
+      ),
     },
     {
       href: `#${locationId}`,
@@ -94,11 +96,9 @@ export function PropertyPageNew({
   return (
     <main className="property-design-new" id="main-content">
       <nav aria-label={labels.breadcrumb} className="property-new-breadcrumb">
-        <Link href={addDesignReviewToHref("/", "new")}>{homeLabel}</Link>
+        <Link href="/">{homeLabel}</Link>
         <span aria-hidden="true">/</span>
-        <Link href={addDesignReviewToHref(categoryPath, "new")}>
-          {categoryLabel}
-        </Link>
+        <Link href={categoryPath}>{categoryLabel}</Link>
         <span aria-hidden="true">/</span>
         <span>{property.city}</span>
         <span aria-hidden="true">/</span>
@@ -119,8 +119,13 @@ export function PropertyPageNew({
           <h1>{property.name}</h1>
           <p className="property-new-city">{property.city}</p>
           <div className="property-new-heading-actions">
-            <a className="design-button" href="#property-booking">{labels.bookingAction}</a>
-            <a href={`tel:${reservations.phone}`} aria-label={labels.callReservations}>
+            <a className="design-button" href="#property-booking">
+              {labels.bookingAction}
+            </a>
+            <a
+              href={`tel:${reservations.phone}`}
+              aria-label={labels.callReservations}
+            >
               {reservations.phoneDisplay}
             </a>
           </div>
@@ -137,7 +142,10 @@ export function PropertyPageNew({
           ) : null}
         </header>
 
-        <nav aria-label={labels.onThisPage} className="property-new-section-nav">
+        <nav
+          aria-label={labels.onThisPage}
+          className="property-new-section-nav"
+        >
           {sectionLinks.map(({ href, label }) => (
             <a href={href} key={href}>
               {label}
@@ -145,10 +153,14 @@ export function PropertyPageNew({
           ))}
         </nav>
 
-        <div className="property-new-action" id="property-booking" tabIndex={-1}>
+        <div
+          className="property-new-action"
+          id="property-booking"
+          tabIndex={-1}
+        >
           <PropertyActionCard
             booking={booking}
-            design="new"
+
             propertyName={property.name}
             propertyType={property.propertyType}
           />
@@ -159,23 +171,28 @@ export function PropertyPageNew({
             <h2 id="overview-title">{labels.overviewHeading}</h2>
             <p>{property.redesignOverview ?? property.summary}</p>
           </section>
-          <PropertyDetailContent design="new" property={property} />
+          <PropertyDetailContent property={property} />
           <PropertySupplementaryContent property={property} />
         </div>
       </div>
 
       {closingImage ? (
-        <section className="property-new-closing" aria-labelledby="property-closing-title">
+        <section
+          className="property-new-closing"
+          aria-labelledby="property-closing-title"
+        >
           <Image alt="" fill sizes="100vw" src={closingImage.url} />
           <div>
             <h2 id="property-closing-title">{labels.closingHeading}</h2>
-            <a className="design-button" href="#property-booking">{labels.bookingAction}</a>
+            <a className="design-button" href="#property-booking">
+              {labels.bookingAction}
+            </a>
           </div>
         </section>
       ) : null}
 
       <div className="property-new-related">
-        <PropertyRelatedProperties design="new" listings={relatedListings} />
+        <PropertyRelatedProperties listings={relatedListings} />
       </div>
     </main>
   );

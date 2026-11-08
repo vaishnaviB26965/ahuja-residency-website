@@ -63,7 +63,7 @@ export const TeamMembers: CollectionConfig = {
     { name: "showOnPartner", label: "Show on Partner With Us", type: "checkbox", defaultValue: false },
     {
       name: "fullBiography", label: "Extended biography", type: "blocks",
-      admin: { description: "Optional full profile, preserving paragraphs and lists for the About comparison view. An empty profile uses the biography above." },
+      admin: { description: "Optional extended profile, preserving paragraphs and lists for expandable Board biographies. An empty profile uses the biography above." },
       blocks: [
         {
           slug: "paragraph", fields: [

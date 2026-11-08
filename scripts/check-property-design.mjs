@@ -36,7 +36,7 @@ try {
   for (const locale of ["", "/ja"]) {
     for (const width of [1440, 1000, 861, 860, 560, 390, 320]) {
       browser("set", "viewport", String(width), "1000");
-      open(`${locale}${hotel}?design=new`);
+      open(`${locale}${hotel}`);
       assert.equal(evaluate("document.documentElement.scrollWidth > innerWidth + 1"), false, `${locale} ${width}: overflow`);
       assert.equal(evaluate("getComputedStyle(document.querySelector('.property-gallery-new-grid')).gridTemplateColumns.split(' ').length"), width > 860 ? 2 : 1);
       assert.equal(evaluate("getComputedStyle(document.querySelector('.property-new-main')).gridTemplateColumns.split(' ').length"), width > 860 ? 2 : 1);
@@ -74,7 +74,7 @@ try {
     assert.equal(evaluate("document.querySelector('.property-new-action form.mt-6 fieldset').disabled"), true);
 
     for (const route of [hotel, rooms, apartment]) {
-      open(`${locale}${route}?design=new`);
+      open(`${locale}${route}`);
       if (route === rooms) {
         assert.ok(evaluate("document.querySelectorAll('#room-types article').length") > 0);
         for (const width of [1440, 861, 860, 320]) {
@@ -106,9 +106,9 @@ try {
     console.log(`${locale || 'English'}: Property responsive layout, galleries, keyboard, amenities, booking anchors, enquiry state, rooms and enlarged text pass.`);
   }
   browser("open", `${origin}${rooms}`);
-  assert.equal(evaluate("!!document.querySelector('.property-design-new')"), false);
-  assert.equal(evaluate("!!document.querySelector('.property-new-closing')"), false);
-  console.log("Current Property remains isolated. Provider submission and enquiry delivery were not attempted.");
+  assert.equal(evaluate("!!document.querySelector('.property-design-new')"), true);
+  assert.equal(evaluate("!!document.querySelector('.property-new-closing')"), true);
+  console.log("Clean property URLs use the approved design. Provider submission and enquiry delivery were not attempted.");
 } finally {
   browser("close");
 }

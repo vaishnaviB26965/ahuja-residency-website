@@ -1,13 +1,10 @@
 import Image from "next/image";
 
-import {
-  indexVenues,
-  type PublicVenue,
-} from "@/cms/venue-data";
+import { indexVenues, type PublicVenue } from "@/cms/venue-data";
 import type { AsagaoContent } from "@/content/asagao";
 import type { CafeBreezeContent } from "@/content/cafe-breeze";
 import type { FoodBeveragesContent } from "@/content/food-beverages";
-import { addDesignReviewToHref } from "@/design-review";
+
 import { Link } from "@/i18n/navigation";
 
 import { ActionLink } from "../../../_components/Action";
@@ -59,7 +56,10 @@ function CafeBreezeDirectory({
   venues: readonly PublicVenue[];
 }) {
   const index = indexVenues(venues);
-  const cities = new Map<string, { address: string; href: string; name: string; venue: PublicVenue }[]>();
+  const cities = new Map<
+    string,
+    { address: string; href: string; name: string; venue: PublicVenue }[]
+  >();
 
   for (const location of content.locations) {
     const venue = index.get(location.venueKey);
@@ -68,7 +68,10 @@ function CafeBreezeDirectory({
     const city = parts.at(-1) ?? "";
     const separator = location.address.includes("、") ? "、" : ", ";
     // The city heading and the name already say what these repeat.
-    const name = venue.property.name.replace(new RegExp(`\\s*[–-]\\s*${city}$`, "i"), "");
+    const name = venue.property.name.replace(
+      new RegExp(`\\s*[–-]\\s*${city}$`, "i"),
+      "",
+    );
     const address = parts
       .slice(0, -1)
       .filter((part) => part.toLowerCase() !== name.toLowerCase())
@@ -79,7 +82,11 @@ function CafeBreezeDirectory({
   }
 
   return (
-    <div aria-label={content.ariaLabel} className="restaurants-new-directory-cities" role="group">
+    <div
+      aria-label={content.ariaLabel}
+      className="restaurants-new-directory-cities"
+      role="group"
+    >
       {[...cities].map(([city, rows]) => (
         <section aria-labelledby={`cafe-breeze-${city}`} key={city}>
           <h3 id={`cafe-breeze-${city}`}>{city}</h3>
@@ -87,9 +94,7 @@ function CafeBreezeDirectory({
             {rows.map(({ address, href, name, venue }) => (
               <li key={venue.key}>
                 <div>
-                  <Link href={addDesignReviewToHref(`/hotels/${venue.property.slug}/`, "new")}>
-                    {name}
-                  </Link>
+                  <Link href={`/hotels/${venue.property.slug}/`}>{name}</Link>
                   {address ? <p>{address}</p> : null}
                 </div>
                 <a
@@ -123,7 +128,11 @@ export function RestaurantsPageNew({
   venues: readonly PublicVenue[];
 }) {
   const diningVenues = resolveDiningVenues(content, venues);
-  const cafeVenues = venues.filter((venue) => cafeContent.locationPanel.locations.some(({ venueKey }) => venue.key === venueKey));
+  const cafeVenues = venues.filter((venue) =>
+    cafeContent.locationPanel.locations.some(
+      ({ venueKey }) => venue.key === venueKey,
+    ),
+  );
   const asagaoVenue = diningVenues.find(
     ({ venue }) => venue.key === asagaoContent.hero.venueKey,
   );
@@ -196,7 +205,9 @@ export function RestaurantsPageNew({
                   href={cafeContent.reservation.href}
                   label={content.redesign.bookTable}
                 />
-                <a href="#cafe-breeze-locations">{content.redesign.cafeLocationsLink}</a>
+                <a href="#cafe-breeze-locations">
+                  {content.redesign.cafeLocationsLink}
+                </a>
               </div>
             </section>
           ) : null}
@@ -228,7 +239,7 @@ export function RestaurantsPageNew({
                   href={asagaoContent.features.experience.link.href}
                   label={content.redesign.bookTable}
                 />
-                <Link href={addDesignReviewToHref(asagaoVenue.href, "new")}>
+                <Link href={asagaoVenue.href}>
                   {content.redesign.asagaoLink}
                 </Link>
               </div>
@@ -261,21 +272,23 @@ export function RestaurantsPageNew({
         aria-labelledby="restaurants-new-contact-title"
         className="restaurants-new-contact restaurants-new-section"
       >
-        <h2 id="restaurants-new-contact-title">{content.redesign.contactTitle}</h2>
+        <h2 id="restaurants-new-contact-title">
+          {content.redesign.contactTitle}
+        </h2>
         <div>
           <p>{content.redesign.contactDescription}</p>
           <div className="restaurants-new-contact-actions">
-            <ActionLink
-              className="restaurants-new-action"
-              href={addDesignReviewToHref("/contact-us/", "new")}
-            >
+            <ActionLink className="restaurants-new-action" href="/contact-us/">
               {content.contact.contactLabel}
             </ActionLink>
             <a href={content.contact.href}>
               <span>{content.redesign.callLabel}</span>
               <strong>{content.contact.phone}</strong>
             </a>
-            <a className="restaurants-new-contact-email" href={`mailto:${contactEmail}`}>
+            <a
+              className="restaurants-new-contact-email"
+              href={`mailto:${contactEmail}`}
+            >
               {contactEmail}
             </a>
           </div>

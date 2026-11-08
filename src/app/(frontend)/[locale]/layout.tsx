@@ -1,28 +1,21 @@
-import type { Metadata } from "next";
-import {
-  Jost,
-  Marcellus,
-  Shippori_Mincho,
-} from "next/font/google";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
-import { connection } from "next/server";
-import { Suspense } from "react";
-import "../../globals.css";
-import "../../design-fonts.css";
-import "../../design-system.css";
-import { DesignReviewToolbar } from "@/app/_components/DesignReviewToolbar";
-import { isPublicLocale, publicLocales } from "@/i18n/locales";
-import { metadataBase } from "@/i18n/page-metadata";
+import { mapCmsMedia } from "@/cms/media-data";
 import { querySiteSettings } from "@/cms/queries/site-settings";
 import { mapCmsSiteShell } from "@/cms/site-settings-data";
-import { mapCmsMedia } from "@/cms/media-data";
-import { SiteFooter } from "./_components/SiteFooter";
-import { SiteHeader } from "./_components/SiteHeader";
+import { isPublicLocale, publicLocales } from "@/i18n/locales";
+import { metadataBase } from "@/i18n/page-metadata";
+import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { Jost, Marcellus, Shippori_Mincho } from "next/font/google";
+import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import "../../design-system.css";
+import "../../globals.css";
 import { DraftPreviewNotice } from "./_components/DraftPreviewNotice";
 import "./_components/pattern-page-new.css";
 import "./_components/site-new-shell.css";
+import { SiteFooter } from "./_components/SiteFooter";
+import { SiteHeader } from "./_components/SiteHeader";
 
 const jost = Jost({
   display: "swap",
@@ -70,7 +63,15 @@ export async function generateMetadata({
     description: settings.defaultDescription,
     metadataBase,
     title: settings.defaultTitle,
-    ...(settings.shareImage ? { openGraph: { images: [mapCmsMedia(settings.shareImage, "Default share image").url] } } : {}),
+    ...(settings.shareImage
+      ? {
+          openGraph: {
+            images: [
+              mapCmsMedia(settings.shareImage, "Default share image").url,
+            ],
+          },
+        }
+      : {}),
   };
 }
 
@@ -87,10 +88,13 @@ export default async function RootLayout({
     notFound();
   }
 
-  // The shared shell reads the request's design query before its first render.
+  // Language links preserve guest query parameters; render the shell in request context.
   await connection();
   setRequestLocale(locale);
-  const [messages, settings] = await Promise.all([getMessages({ locale }), querySiteSettings(locale)]);
+  const [messages, settings] = await Promise.all([
+    getMessages({ locale }),
+    querySiteSettings(locale),
+  ]);
 
   return (
     <html
@@ -99,13 +103,13 @@ export default async function RootLayout({
     >
       <body className="font-sans">
         <NextIntlClientProvider
-          messages={{ navigation: messages.navigation, enquiryUi: messages.enquiryUi }}
+          messages={{
+            navigation: messages.navigation,
+            enquiryUi: messages.enquiryUi,
+          }}
         >
           <DraftPreviewNotice locale={locale} />
           <SiteHeader settings={mapCmsSiteShell(settings)} />
-          <Suspense fallback={null}>
-            <DesignReviewToolbar locale={locale} />
-          </Suspense>
           {children}
           <SiteFooter locale={locale} />
         </NextIntlClientProvider>

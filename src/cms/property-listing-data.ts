@@ -21,7 +21,6 @@ type ListingProperty = Pick<
   Property,
   | "city"
   | "homepageImage"
-  | "redesignHomepageImage"
   | "listingAccessibleName"
   | "listingImage"
   | "listingTitle"
@@ -44,26 +43,25 @@ export function mapCmsPropertyListing(
     city: getPropertyCityFromSlug(city.slug),
     ...(document.homepageImage
       ? {
-          homepageImage: mapCmsMedia(
-            document.homepageImage,
-            "Homepage image",
-          ).url,
-        }
-      : {}),
-    ...(document.redesignHomepageImage
-      ? {
-          redesignHomepageImage: mapCmsMedia(
-            document.redesignHomepageImage,
-            "New design homepage image",
-          ).url,
+          homepageImage: mapCmsMedia(document.homepageImage, "Homepage image")
+            .url,
         }
       : {}),
     image: mapCmsMedia(document.listingImage, "Listing image").url,
     slug: document.slug,
     sortOrder: document.sortOrder,
     summary: document.summary,
-    ...(document.redesignSummary?.trim() ? { redesignSummary: document.redesignSummary } : {}),
-    ...(document.redesignListingImage ? { redesignListingImage: mapCmsMedia(document.redesignListingImage, "New design listing image").url } : {}),
+    ...(document.redesignSummary?.trim()
+      ? { redesignSummary: document.redesignSummary }
+      : {}),
+    ...(document.redesignListingImage
+      ? {
+          redesignListingImage: mapCmsMedia(
+            document.redesignListingImage,
+            "Listing card image",
+          ).url,
+        }
+      : {}),
     title: document.listingTitle?.trim() || document.name,
   };
 }

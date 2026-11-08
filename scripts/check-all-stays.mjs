@@ -40,7 +40,7 @@ try {
     const path = `${locale === "en" ? "" : "/ja"}/blogs/search-listing/`;
     for (const width of [320, 800, 1440]) {
       browser("set", "viewport", String(width), "1000");
-      open(`${path}?design=new`);
+      open(`${path}`);
       assert.ok(checkCount(locale) > 0);
       assert.equal(evaluate("document.documentElement.scrollWidth > innerWidth + 1"), false);
       assert.equal(evaluate("[...document.querySelectorAll('.all-stays-type-link')].every(a => a.getBoundingClientRect().height >= 44)"), true);
@@ -52,14 +52,15 @@ try {
     browser("set", "viewport", "390", "844");
     // Seed native date controls from the route; browser automation cannot reliably
     // fill their platform-specific segmented editors. Submit the actual search form.
-    open(`${path}?design=new&check-in=2026-10-01&check-out=2026-10-03`);
+    open(`${path}?check-in=2026-10-01&check-out=2026-10-03`);
     browser("select", '.all-stays-search select', "gurugram");
     browser("click", ".all-stays-search button[type=submit]");
-    browser("wait", "--url", "**check-out=2026-10-03*");
+    // Wait for the submitted location, not dates already present on the seed URL.
+    browser("wait", "--url", "**field*gurugram*");
     browser("wait", ".site-header-new");
     assert.ok(checkCount(locale) > 0);
     assert.ok(evaluate("document.querySelector('.all-stays-results-heading p').textContent").includes("2026"));
-    assert.equal(evaluate("[...document.querySelectorAll('.property-listing-card-new-link')].every(a => a.pathname.includes('/hotels/') && a.search.includes('design=new'))"), true);
+    assert.equal(evaluate("[...document.querySelectorAll('.property-listing-card-new-link')].every(a => a.pathname.includes('/hotels/') && !new URL(a.href).searchParams.has('design'))"), true);
 
     clickLink(".all-stays-type-nav", locale === "en" ? "Serviced apartments" : "サービスアパートメント");
     browser("wait", ".all-stays-empty");
@@ -75,16 +76,17 @@ try {
 
     clickLink(".all-stays-list", evaluate("document.querySelector('.property-listing-card-new-link').getAttribute('aria-label')"));
     browser("wait", ".property-new-heading");
-    assert.equal(evaluate("new URL(location.href).searchParams.get('design')"), "new");
-    open(`${path}?design=new&check-in=2026-10-03&check-out=2026-10-01`);
-    assert.ok(evaluate("document.querySelector('main [role=alert]').textContent"));
+    assert.equal(evaluate("new URL(location.href).searchParams.has('design')"), false);
+    open(`${path}?check-in=2026-10-03&check-out=2026-10-01`);
+    assert.equal(evaluate("!!document.querySelector('main [role=alert]')"), false);
+    assert.ok(checkCount(locale) > 0, "Invalid dates leave browsing unrestricted.");
     assert.equal(evaluate("!!document.querySelector('.all-stays-results-heading p')"), false);
     assert.deepEqual(browser("errors").errors, []);
 
     browser("open", `${origin}${path}`);
-    assert.equal(evaluate("!!document.querySelector('.all-stays-design-new')"), false);
-    assert.equal(evaluate("getComputedStyle(document.documentElement).getPropertyValue('--design-primary').trim()"), "");
-    console.log(`${locale}: responsive results, search, date/filter retention, empty/reset, detail link, invalid dates and current-design isolation pass.`);
+    assert.equal(evaluate("!!document.querySelector('.all-stays-design-new')"), true);
+    assert.equal(evaluate("getComputedStyle(document.documentElement).getPropertyValue('--design-primary').trim()"), "#063a72");
+    console.log(`${locale}: responsive results, search, date/filter retention, empty/reset, detail link, invalid dates and clean public URLs pass.`);
   }
 } finally {
   browser("close");

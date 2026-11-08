@@ -67,7 +67,6 @@ export async function PropertyListingsNew({
           <PropertyCityFilter
             activeCity={activeCity}
             cities={cities}
-            design="new"
             hrefBase={hrefBase}
             labelId={cityLabelId}
             placeholder={filterPlaceholder}

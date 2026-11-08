@@ -665,6 +665,7 @@
 }
 
 .property-new-action aside form.mt-6 label {
+  min-width: 0;
   font-size: 0.75rem;
   line-height: 1.4;
   font-weight: 600;
@@ -675,6 +676,8 @@
 .property-new-action aside form.mt-6 input,
 .property-new-action aside form.mt-6 select,
 .property-new-action aside form.mt-6 textarea {
+  min-width: 0;
+  max-width: 100%;
   font-family: var(--font-site-sans);
   font-size: 1rem;
   letter-spacing: normal;
@@ -810,4 +813,11 @@
   margin-top: 1.5rem;
   background: var(--design-cream);
   color: var(--design-primary);
+}
+
+/* Let enlarged text stack guest/date fields inside a narrow enquiry card. */
+@container (max-width: 14rem) {
+  .property-new-action aside form.mt-6 fieldset > .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

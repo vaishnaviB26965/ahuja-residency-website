@@ -237,9 +237,9 @@ export const Posts: CollectionConfig = {
             {
               name: "redesignExcerpt",
               type: "textarea",
-              label: "New design excerpt",
+              label: "Card excerpt",
               localized: true,
-              admin: { description: "Optional excerpt for the new-design Blog cards." },
+              admin: { description: "Optional excerpt for Blog cards. Empty uses the article excerpt." },
             },
             {
               name: "featuredImage",

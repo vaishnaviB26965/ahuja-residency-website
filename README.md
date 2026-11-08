@@ -12,7 +12,7 @@ The legacy `ahujaresidences.com` domain has not been cut over.
 - English uses unprefixed URLs; Japanese uses the same paths beneath `/ja/`.
   `/en/` URLs normalize to English. English-only Web Stories redirect Japanese
   requests to their English canonical.
-- Published Payload records drive both homepage designs, informational pages,
+- Published Payload records drive the homepage, informational pages,
   policy, listing introductions, Team, Properties, Blog/News, Venues, Gallery,
   FAQ, Testimonials and Web Stories. Shared identity/contact data belongs in Site
   Settings. Fixed page editors own unique copy and photographs; templates stay in
@@ -30,9 +30,9 @@ The legacy `ahujaresidences.com` domain has not been cut over.
   notification. Guest email and the separate campaign form remain off.
   [DEPLOYMENT.md](DEPLOYMENT.md#enquiry-delivery-boundary) owns the exact contract
   and verification limits.
-- Clean URLs retain the current design. `?design=current` and `?design=new` expose
-  noindex review variants. Both use the approved Marcellus/Jost brand typography,
-  with Japanese fallbacks. Review flags remain until design approval.
+- The approved design is the sole public experience on clean URLs, using
+  Marcellus/Jost typography with Japanese fallbacks. Old comparison query links
+  permanently redirect to the same clean route while preserving other parameters.
 - Careers redirects to the approved [PeopleStrong portal](https://ahujaresidencycareers.peoplestrong.com/home).
   The six legacy job URLs still need explicit migration outcomes.
 
@@ -77,15 +77,15 @@ new editorial records do not require an allowlist or application release.
 For visible property photo titles, open **Properties → the property → Media →
 Photo titles**. Select an existing banner, gallery or room photo and add its title.
 English and Japanese titles are separate; a blank translation shows no title.
-Titles follow the photo when reordered and appear in both gallery designs and
+Titles follow the photo when reordered and appear in the property galleries and
 the enlarged viewer. They use the property's Save Draft → Preview → Publish flow
 and do not change the shared Media accessibility description.
 
 The [production dashboard](https://ahuja-residences-website.vercel.app/admin/)
 contains a guide to each content section and the Save Draft → Preview → Publish
-flow. **Pages → Homepage (new design)** owns the content shown at `/?design=new`.
+flow. **Pages → Homepage** owns the content shown at `/`.
 **Page text and images** contains the named editors for the remaining pages,
-including the current-design Home comparison, shared contact photographs, Team
+including shared homepage search/company content, contact photographs, Team
 introductions, city pages and venue capacities. Records and their photographs
 remain in their existing collections. Publication and recovery rules are in
 [DEPLOYMENT.md](DEPLOYMENT.md#page-text-and-image-editors).
@@ -97,10 +97,9 @@ person has a name, job title, optional Media portrait and biography/LinkedIn, Bo
 Leadership section, display order and a **Show on Partner With Us** selection.
 Editors save drafts; administrators publish or unpublish. English and Japanese
 copy are edited separately; incomplete translated identities are omitted rather
-than replaced with English. Extended biographies preserve the About comparison's
+than replaced with English. Extended biographies preserve the imported profiles'
 full paragraphs and lists. Public Team headings and sister-company copy are in
-**Page text and images → About us and Team introductions** and **Homepage (current
-design)**; the fixed component composition remains in code.
+**Page text and images → About us and Team introductions** and **Shared homepage and company content**; the fixed component composition remains in code.
 Profiles without an approved portrait render their real text without a substitute
 image. Portraits can be added later through the same Media field.
 The Team page's leadership cards show portrait, name, title and LinkedIn only;

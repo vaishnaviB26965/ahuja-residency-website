@@ -22,7 +22,7 @@ function open(path) {
 
 try {
   for (const locale of ["", "/ja"]) {
-    open(`${locale}/food-beverages/?design=new`);
+    open(`${locale}/food-beverages/`);
     const directory = evaluate(`({
       cities: [...document.querySelectorAll('.restaurants-new-directory h3')].map(n => n.textContent),
       counts: [...document.querySelectorAll('.restaurants-new-directory-cities section')].map(n => n.querySelectorAll('li').length),
@@ -36,7 +36,7 @@ try {
     assert.equal(new Set(hotels.map(a => a.href)).size, 7);
     for (const link of hotels) {
       assert.ok(link.href.startsWith(`${locale}/hotels/`));
-      assert.equal(new URL(link.href, origin).searchParams.get("design"), "new");
+      assert.equal(new URL(link.href, origin).searchParams.has("design"), false);
       assert.equal((await fetch(new URL(link.href, origin))).status, 200, link.href);
     }
     for (const link of directory.links.filter(a => !a.href.startsWith("/"))) {
@@ -60,7 +60,7 @@ try {
     evaluate("document.documentElement.style.fontSize = '200%'");
     assert.equal(evaluate("document.documentElement.scrollWidth > innerWidth + 1"), false, `${locale}: enlarged dining overflow`);
 
-    open(`${locale}/faqs/?design=new`);
+    open(`${locale}/faqs/`);
     assert.equal(evaluate("document.querySelector('main > section:nth-child(2)').classList.contains('help-new-faqs')"), true);
     evaluate("document.querySelector('.help-new-faqs summary').focus()");
     browser("press", "Enter");
@@ -69,9 +69,9 @@ try {
     assert.deepEqual(browser("errors").errors, []);
     for (const route of ["food-beverages", "faqs"]) {
       open(`${locale}/${route}/`);
-      assert.equal(evaluate("!!document.querySelector('.restaurants-new-pair, .help-new-faqs')"), false);
+      assert.equal(evaluate("!!document.querySelector('.restaurants-new-pair, .help-new-faqs')"), true);
     }
-    console.log(`${locale || "English"}: dining directory, links, responsive layout, images, enlarged text, FAQ order/keyboard and current-design isolation pass`);
+    console.log(`${locale || "English"}: dining directory, links, responsive layout, images, enlarged text, FAQ order/keyboard and clean public URLs pass`);
   }
 } finally {
   browser("close");

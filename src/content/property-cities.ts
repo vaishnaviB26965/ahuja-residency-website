@@ -32,3 +32,14 @@ export function getPropertyCityFromSlug(slug: string): PropertyCity {
 
   return city;
 }
+
+export function resolvePropertyCity<City extends string>(
+  cities: readonly City[],
+  parameter: string | string[] | undefined,
+): City | undefined {
+  const requestedCity = Array.isArray(parameter) ? parameter[0] : parameter;
+
+  return requestedCity === undefined
+    ? undefined
+    : cities.find((city) => city.toLowerCase() === requestedCity.toLowerCase());
+}

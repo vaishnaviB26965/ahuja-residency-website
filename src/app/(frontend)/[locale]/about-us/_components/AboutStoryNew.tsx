@@ -1,13 +1,9 @@
-import Image from "next/image";
 import type { AboutContent } from "@/content/about";
-import { addDesignReviewToHref } from "@/design-review";
+import Image from "next/image";
+
 import { Link } from "@/i18n/navigation";
 
-export function AboutStoryNew({
-  content,
-}: {
-  content: AboutContent;
-}) {
+export function AboutStoryNew({ content }: { content: AboutContent }) {
   const [opening, growth] = content.redesign.beginning;
 
   return (
@@ -40,11 +36,10 @@ export function AboutStoryNew({
       <section className="about-new-story-section">
         <p className="about-new-overline">{content.redesign.todayLabel}</p>
         <div className="about-new-story-copy">
-          {content.redesign.today.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <Link
-            className="about-new-action"
-            href={addDesignReviewToHref("/blogs/search-listing/", "new")}
-          >
+          {content.redesign.today.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <Link className="about-new-action" href="/blogs/search-listing/">
             {content.redesign.exploreAllStays}
           </Link>
         </div>

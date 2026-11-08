@@ -1,8 +1,8 @@
 import Image from "next/image";
 
-import type { PublicFaqPage } from "@/cms/resource-page-data";
 import type { HomepageContent, HomepageMedia } from "@/cms/homepage-data";
-import { addDesignReviewToHref } from "@/design-review";
+import type { PublicFaqPage } from "@/cms/resource-page-data";
+
 import { Link } from "@/i18n/navigation";
 
 const fiveStars = [0, 1, 2, 3, 4] as const;
@@ -62,11 +62,7 @@ function ExpectationIcon({ index }: { index: number }) {
 
 function QuoteIcon() {
   return (
-    <svg
-      aria-hidden="true"
-      className="home-new-quote-icon"
-      viewBox="0 0 32 24"
-    >
+    <svg aria-hidden="true" className="home-new-quote-icon" viewBox="0 0 32 24">
       <path d="M0 24V12.6C0 5.9 3.9 1.2 11 0l1.4 3.6C8.6 5 6.6 7.3 6.6 10.3h4.6V24H0zm19.4 0V12.6C19.4 5.9 23.3 1.2 30.4 0L31.8 3.6C28 5 26 7.3 26 10.3h4.6V24H19.4z" />
     </svg>
   );
@@ -112,9 +108,7 @@ export function HomeNewTrust({
         className="home-new-testimonials"
       >
         <div className="home-new-section-introduction">
-          <h2 id="home-new-testimonials-title">
-            {content.testimonials.title}
-          </h2>
+          <h2 id="home-new-testimonials-title">{content.testimonials.title}</h2>
           <p>{content.testimonials.description}</p>
         </div>
         <div className="home-new-testimonial-grid">
@@ -152,10 +146,7 @@ export function HomeNewTrust({
           }
 
           return (
-            <Link
-              href={addDesignReviewToHref(item.href, "new")}
-              key={item.href}
-            >
+            <Link href={item.href} key={item.href}>
               <Image
                 alt={item.imageAlt}
                 className="object-cover transition-transform duration-500 hover:scale-[1.03]"
@@ -174,16 +165,10 @@ export function HomeNewTrust({
         })}
       </section>
 
-      <section
-        aria-labelledby="home-new-faq-title"
-        className="home-new-faqs"
-      >
+      <section aria-labelledby="home-new-faq-title" className="home-new-faqs">
         <div className="home-new-faq-heading">
           <h2 id="home-new-faq-title">{content.faqs.title}</h2>
-          <Link
-            className="home-new-text-link"
-            href={addDesignReviewToHref("/faqs/", "new")}
-          >
+          <Link className="home-new-text-link" href="/faqs/">
             {content.faqs.viewAll}
           </Link>
         </div>
@@ -204,9 +189,7 @@ export function HomeNewTrust({
           ))}
         </div>
         <div className="home-new-faq-contact">
-          <Link href={addDesignReviewToHref("/contact-us/", "new")}>
-            {content.faqs.contactLabel}
-          </Link>
+          <Link href="/contact-us/">{content.faqs.contactLabel}</Link>
           <a href={`tel:${content.faqs.phoneNumber}`}>
             {content.faqs.phoneDisplay}
           </a>

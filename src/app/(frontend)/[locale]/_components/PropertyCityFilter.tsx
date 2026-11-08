@@ -1,23 +1,19 @@
 "use client";
 
 import { useRouter } from "@/i18n/navigation";
-import {
-  addDesignReviewToHref,
-  type SiteDesign,
-} from "@/design-review";
+
 import type { ChangeEvent } from "react";
 
 export function PropertyCityFilter({
   activeCity,
   cities,
-  design,
   hrefBase,
   labelId,
   placeholder,
 }: {
   activeCity?: string;
   cities: readonly { label: string; value: string }[];
-  design?: SiteDesign;
+
   hrefBase: string;
   labelId: string;
   placeholder: string;
@@ -30,10 +26,7 @@ export function PropertyCityFilter({
       ? `${hrefBase}/${encodeURIComponent(city.toLowerCase())}/`
       : `${hrefBase}/`;
 
-    router.replace(
-      design ? addDesignReviewToHref(destination, design) : destination,
-      { scroll: false },
-    );
+    router.replace(destination, { scroll: false });
   };
 
   return (

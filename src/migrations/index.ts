@@ -1,3 +1,4 @@
+import * as migration_20261107_120000_approved_homepage_images from "./20261107_120000_approved_homepage_images";
 import * as migration_20260726_050324_initial_payload from './20260726_050324_initial_payload';
 import * as migration_20260726_054606_property_foundation from './20260726_054606_property_foundation';
 import * as migration_20260814_174407_property_localization from './20260814_174407_property_localization';
@@ -137,5 +138,10 @@ export const migrations = [
     up: migration_20261105_013656_property_photo_titles.up,
     down: migration_20261105_013656_property_photo_titles.down,
     name: '20261105_013656_property_photo_titles'
+  },
+  {
+    up: migration_20261107_120000_approved_homepage_images.up,
+    down: migration_20261107_120000_approved_homepage_images.down,
+    name: '20261107_120000_approved_homepage_images',
   },
 ];

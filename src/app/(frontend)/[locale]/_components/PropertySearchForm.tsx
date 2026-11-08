@@ -4,18 +4,14 @@ import {
   getPropertyCityLabel,
   type PropertyCityLabels,
 } from "@/content/property-listings";
-import type { SiteDesign } from "@/design-review";
 
 import {
   propertySearchLocationParam,
   propertySearchLocations,
   propertySearchPostTypeParam,
-  propertySearchStayLengthParam,
   propertySearchTypeParam,
-  type PropertySearchListing,
-  type StayLength,
-  stayLengthOptions,
-} from "../_data/propertySearch";
+  type PropertySearchFilters,
+} from "@/property-search-filters";
 import { ActionButton } from "./Action";
 
 import "./property-search-form.css";
@@ -25,11 +21,8 @@ type PropertySearchFormContent = {
   checkInLabel: string;
   checkOutLabel: string;
   allLocations: string;
-  allStayLengths: string;
   ariaLabel: string;
   locationLabel: string;
-  stayLengthLabel: string;
-  stayLengthLabels: Record<StayLength, string>;
   submit: string;
 };
 
@@ -66,30 +59,25 @@ export function PropertySearchForm({
   action,
   className,
   content,
-  design,
   locationLabels,
   propertyType,
   checkIn,
   checkOut,
   selectedLocation,
-  selectedStayLength,
   showLabels,
 }: {
   action: string;
   className: string;
   content: PropertySearchFormContent;
-  design?: SiteDesign;
+
   locationLabels: PropertyCityLabels;
-  propertyType?: PropertySearchListing["propertyType"];
+  propertyType?: PropertySearchFilters["propertyType"];
   checkIn?: string;
   checkOut?: string;
   selectedLocation?: string;
-  selectedStayLength?: StayLength;
   showLabels: boolean;
 }) {
-  const formClassName = `${
-    design === "new" ? "property-search-form-new " : ""
-  }${className}`;
+  const formClassName = `${"property-search-form-new "}${className}`;
 
   return (
     <form
@@ -99,7 +87,6 @@ export function PropertySearchForm({
       method="get"
       role="search"
     >
-      {design ? <input name="design" type="hidden" value={design} /> : null}
       <input
         name={propertySearchPostTypeParam}
         type="hidden"
@@ -125,33 +112,14 @@ export function PropertySearchForm({
           </option>
         ))}
       </SearchSelect>
-      {design === "new" ? (
-        <PropertySearchDates
-          key={`${checkIn ?? ""}:${checkOut ?? ""}`}
-          checkIn={checkIn}
-          checkOut={checkOut}
-          checkInLabel={content.checkInLabel}
-          checkOutLabel={content.checkOutLabel}
-        />
-      ) : (
-        <SearchSelect
-          defaultValue={selectedStayLength ?? ""}
-          label={content.stayLengthLabel}
-          name={propertySearchStayLengthParam}
-          showLabel={showLabels}
-        >
-          <option value="">{content.allStayLengths}</option>
-          {stayLengthOptions.map((value) => (
-            <option key={value} value={value}>
-              {content.stayLengthLabels[value]}
-            </option>
-          ))}
-        </SearchSelect>
-      )}
-      <ActionButton
-        className="property-search-submit h-[50px]"
-        type="submit"
-      >
+      <PropertySearchDates
+        key={`${checkIn ?? ""}:${checkOut ?? ""}`}
+        checkIn={checkIn}
+        checkOut={checkOut}
+        checkInLabel={content.checkInLabel}
+        checkOutLabel={content.checkOutLabel}
+      />
+      <ActionButton className="property-search-submit h-[50px]" type="submit">
         {content.submit}
       </ActionButton>
     </form>

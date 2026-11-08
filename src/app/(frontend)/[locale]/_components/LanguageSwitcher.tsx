@@ -1,46 +1,19 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
-import type { Locale } from "@/i18n/locales";
 import { localeLabels, publicLocales } from "@/i18n/locales";
 import { usePathname } from "@/i18n/navigation";
 import { localizedPath } from "@/i18n/public-urls.mjs";
 
-const localeIndicators: Record<
-  Locale,
-  { flagSrc: string; shortLabel: string }
-> = {
-  en: {
-    flagSrc:
-      "https://ahujaresidences.com/wp-content/plugins/translatepress-multilingual/assets/flags/1x1/en_US.svg",
-    shortLabel: "EN",
-  },
-  ja: {
-    flagSrc:
-      "https://ahujaresidences.com/wp-content/plugins/translatepress-multilingual/assets/flags/1x1/ja.svg",
-    shortLabel: "JA",
-  },
-};
-
-/** The new design labels languages in text; flags stand for countries, not languages. */
-export function LanguageSwitcher({
-  flags = true,
-  overlay,
-}: {
-  flags?: boolean;
-  overlay: boolean;
-}) {
+export function LanguageSwitcher({ overlay }: { overlay: boolean }) {
   const currentLocale = useLocale();
   const currentPath = usePathname();
   const searchParams = useSearchParams();
   const t = useTranslations("navigation");
-  const targetLocale = publicLocales.find(
-    (locale) => locale !== currentLocale,
-  );
+  const targetLocale = publicLocales.find((locale) => locale !== currentLocale);
 
   if (!targetLocale) {
     return null;
@@ -50,8 +23,6 @@ export function LanguageSwitcher({
   const path = localizedPath(currentPath, targetLocale);
   const href = query ? `${path}?${query}` : path;
   const label = localeLabels[targetLocale];
-  const currentIndicator = localeIndicators[currentLocale];
-  const targetIndicator = localeIndicators[targetLocale];
 
   return (
     <details className="site-language-switcher group relative w-full nav:w-auto nav:shrink-0">
@@ -64,17 +35,7 @@ export function LanguageSwitcher({
         }`}
         title={localeLabels[currentLocale]}
       >
-        {flags ? (
-          <Image
-            alt=""
-            aria-hidden="true"
-            className="h-[14px] w-[18px] object-fill"
-            height={14}
-            src={currentIndicator.flagSrc}
-            width={18}
-          />
-        ) : null}
-        <span lang={currentLocale}>{currentIndicator.shortLabel}</span>
+        <span lang={currentLocale}>{currentLocale.toUpperCase()}</span>
         <span
           aria-hidden="true"
           className="ml-auto h-2 w-2 transform-[rotate(-45deg)] border-r border-b border-current nav:hidden"
@@ -89,17 +50,7 @@ export function LanguageSwitcher({
           hrefLang={targetLocale}
           lang={targetLocale}
         >
-          {flags ? (
-            <Image
-              alt=""
-              aria-hidden="true"
-              className="h-[14px] w-[18px] object-fill"
-              height={14}
-              src={targetIndicator.flagSrc}
-              width={18}
-            />
-          ) : null}
-          <span>{flags ? targetIndicator.shortLabel : label}</span>
+          <span>{label}</span>
         </Link>
       </div>
     </details>

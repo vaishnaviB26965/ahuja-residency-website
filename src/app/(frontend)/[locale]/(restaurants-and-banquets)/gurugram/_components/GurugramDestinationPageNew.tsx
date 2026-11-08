@@ -1,7 +1,7 @@
-import { MobileStayActions } from "../../../_components/MobileStayActions";
+import { propertySearchLocationParam } from "@/property-search-filters";
 import Image from "next/image";
+import { MobileStayActions } from "../../../_components/MobileStayActions";
 
-import type { ResolvedVenueGroup } from "../../_components/EventLocationPage";
 import type { GurugramDestinationContent } from "@/content/destination-gurugram";
 import type { EventLocationsContent } from "@/content/event-locations";
 import {
@@ -9,13 +9,11 @@ import {
   type PropertyListingsContent,
 } from "@/content/property-listings";
 import type { PropertySearchContent } from "@/content/property-search";
-import { addDesignReviewToHref } from "@/design-review";
+import type { ResolvedVenueGroup } from "../../_components/EventLocationPage";
+
+import { type PropertySearchListing } from "@/app/(frontend)/[locale]/_data/propertySearch";
 import type { Locale } from "@/i18n/locales";
 import { Link } from "@/i18n/navigation";
-import {
-  propertySearchLocationParam,
-  type PropertySearchListing,
-} from "@/app/(frontend)/[locale]/_data/propertySearch";
 
 import "./gurugram-destination-new.css";
 
@@ -40,7 +38,7 @@ function PropertyCard({
       <Link
         aria-label={listing.accessibleName ?? listing.title}
         className="group"
-        href={addDesignReviewToHref(listing.href, "new")}
+        href={listing.href}
       >
         <div className="gurugram-new-property-image">
           <Image
@@ -49,7 +47,11 @@ function PropertyCard({
             fill
             loading={eager ? "eager" : "lazy"}
             sizes="(max-width: 53.75rem) 100vw, (max-width: 68.75rem) 50vw, 33vw"
-            src={listing.redesignListingImage ?? listing.redesignHomepageImage ?? listing.image}
+            src={
+              listing.redesignListingImage ??
+              listing.homepageImage ??
+              listing.image
+            }
           />
         </div>
         <div className="gurugram-new-property-copy">
@@ -61,7 +63,9 @@ function PropertyCard({
             {getPropertyCityLabel(locationLabels, listing.city)}
           </p>
           {(listing.redesignSummary ?? listing.summary) ? (
-            <p className="gurugram-new-property-summary">{listing.redesignSummary ?? listing.summary}</p>
+            <p className="gurugram-new-property-summary">
+              {listing.redesignSummary ?? listing.summary}
+            </p>
           ) : null}
           <span className="gurugram-new-property-action">
             {content.viewProperty}
@@ -99,9 +103,7 @@ function EventGroup({
             <li key={`${card.title}-${index}`}>{card.title}</li>
           ))}
         </ul>
-        <Link href={addDesignReviewToHref(group.href, "new")}>
-          {exploreLabel}
-        </Link>
+        <Link href={group.href}>{exploreLabel}</Link>
       </div>
     </article>
   );
@@ -129,7 +131,6 @@ export function GurugramDestinationPageNew({
   const location = events.locations.gurugram;
   const resultCount = new Intl.NumberFormat(locale).format(listings.length);
   const staysParameters = new URLSearchParams({
-    design: "new",
     [propertySearchLocationParam]: "gurugram",
   });
   const staysHref = `/blogs/search-listing/?${staysParameters.toString()}`;
@@ -150,9 +151,7 @@ export function GurugramDestinationPageNew({
         <div aria-hidden="true" />
         <div>
           <nav aria-label={content.breadcrumbAriaLabel}>
-            <Link href={addDesignReviewToHref("/", "new")}>
-              {content.breadcrumbHome}
-            </Link>
+            <Link href="/">{content.breadcrumbHome}</Link>
             <span aria-hidden="true">/</span>
             <span>{content.breadcrumbSection}</span>
             <span aria-hidden="true">/</span>
@@ -175,7 +174,9 @@ export function GurugramDestinationPageNew({
         className="gurugram-new-properties"
       >
         <header>
-          <h2 id="gurugram-properties-title">{content.propertiesTitle.replace("{count}", resultCount)}</h2>
+          <h2 id="gurugram-properties-title">
+            {content.propertiesTitle.replace("{count}", resultCount)}
+          </h2>
           <Link href={staysHref}>{content.viewAllStays}</Link>
         </header>
         {listings.length > 0 ? (
@@ -227,9 +228,7 @@ export function GurugramDestinationPageNew({
           <div>
             <p>{events.contact.copy}</p>
             <div>
-              <Link href={addDesignReviewToHref("/contact-us/", "new")}>
-                {events.contact.contactLabel}
-              </Link>
+              <Link href="/contact-us/">{events.contact.contactLabel}</Link>
               <a href={events.contact.href}>
                 <span>{events.contact.expertLabel}</span>
                 <strong>{events.contact.phone}</strong>
@@ -243,9 +242,7 @@ export function GurugramDestinationPageNew({
         <h2>{content.ctaTitle}</h2>
         <div>
           <Link href={staysHref}>{content.ctaPrimary}</Link>
-          <Link href={addDesignReviewToHref("/managed-housing/", "new")}>
-            {content.ctaSecondary}
-          </Link>
+          <Link href="/managed-housing/">{content.ctaSecondary}</Link>
         </div>
       </section>
       <MobileStayActions bookingHref={staysHref} />

@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
-import { Archivo, Jost, Marcellus, Newsreader } from "next/font/google";
-import { NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { Suspense } from "react";
-import "../globals.css";
-import "../design-fonts.css";
-import "../(frontend)/[locale]/_components/site-new-shell.css";
-import { DesignReviewToolbar } from "@/app/_components/DesignReviewToolbar";
 import { messagesByLocale } from "@/i18n/messages";
 import { metadataBase } from "@/i18n/page-metadata";
+import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import { Jost, Marcellus } from "next/font/google";
+import "../(frontend)/[locale]/_components/site-new-shell.css";
+import "../design-system.css";
+import "../globals.css";
 
 const jost = Jost({
   display: "swap",
@@ -23,22 +21,6 @@ const marcellus = Marcellus({
   variable: "--font-marcellus",
   weight: "400",
 });
-const archivo = Archivo({
-  display: "swap",
-  preload: false,
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-archivo",
-});
-const newsreader = Newsreader({
-  axes: ["opsz"],
-  display: "swap",
-  preload: false,
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-newsreader",
-});
-
 export const metadata: Metadata = { metadataBase };
 
 export default function WebStoriesLayout({
@@ -50,16 +32,13 @@ export default function WebStoriesLayout({
   return (
     <html
       lang="en"
-      className={`${jost.variable} ${marcellus.variable} ${archivo.variable} ${newsreader.variable}`}
+      className={`${jost.variable} ${marcellus.variable}`}
     >
       <body className="font-sans">
         <NextIntlClientProvider
           locale="en"
           messages={{ navigation: messages.navigation }}
         >
-          <Suspense fallback={null}>
-            <DesignReviewToolbar locale="en" />
-          </Suspense>
           {children}
         </NextIntlClientProvider>
       </body>

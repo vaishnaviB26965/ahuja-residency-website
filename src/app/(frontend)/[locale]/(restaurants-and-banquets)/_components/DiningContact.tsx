@@ -1,15 +1,14 @@
-import Image from "next/image";
-import { getLocale } from "next-intl/server";
 import { getContactContent } from "@/content/contact";
 import type { Locale } from "@/i18n/locales";
+import { getLocale } from "next-intl/server";
+import Image from "next/image";
 import type { CSSProperties } from "react";
-import { addDesignReviewToHref, type SiteDesign } from "@/design-review";
+
 import { Link } from "@/i18n/navigation";
 
 export async function DiningContact({
   contactLabel,
   copy,
-  design,
   expertLabel,
   enquiryHref,
   imageAlt,
@@ -22,7 +21,7 @@ export async function DiningContact({
 }: {
   contactLabel: string;
   copy: string;
-  design?: SiteDesign;
+
   expertLabel: string;
   enquiryHref?: string;
   imageAlt: string;
@@ -33,7 +32,7 @@ export async function DiningContact({
   tabletHeight?: number;
   title: string;
 }) {
-  const shared = await getContactContent(await getLocale() as Locale);
+  const shared = await getContactContent((await getLocale()) as Locale);
   const dimensions = {
     "--contact-mobile-height": `${mobileHeight}px`,
     "--contact-tablet-height": `${tabletHeight ?? mobileHeight}px`,
@@ -42,7 +41,7 @@ export async function DiningContact({
   return (
     <section
       aria-labelledby="dining-contact-title"
-      className={`bg-contact-blue relative isolate h-[var(--contact-mobile-height)] overflow-hidden px-5 pt-5 sm:h-[var(--contact-tablet-height)] sm:px-8 nav:h-[620px] nav:pt-[120px] ${design === "new" ? "dining-contact-new" : ""}`}
+      className="bg-contact-blue relative isolate h-[var(--contact-mobile-height)] overflow-hidden px-5 pt-5 sm:h-[var(--contact-tablet-height)] sm:px-8 nav:h-[620px] nav:pt-[120px] dining-contact-new"
       style={dimensions}
     >
       <Image
@@ -64,22 +63,22 @@ export async function DiningContact({
           />
         </div>
         <div className="flex flex-col justify-center px-5 py-10 sm:px-10 lg:p-[50px]">
-          <p className="font-display text-brand text-sm uppercase">{overline}</p>
+          <p className="font-display text-brand text-sm uppercase">
+            {overline}
+          </p>
           <h2
             className="font-display text-brand mt-3 text-[1.875rem] leading-none font-normal sm:text-[2.5rem]"
             id="dining-contact-title"
           >
             {title}
           </h2>
-          <p className="mt-5 max-w-[900px] text-base leading-[1.7] text-black">{copy}</p>
+          <p className="mt-5 max-w-[900px] text-base leading-[1.7] text-black">
+            {copy}
+          </p>
           <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-9">
             <Link
               className="font-display bg-accent inline-flex min-h-[50px] items-center justify-center rounded-[25px] px-[30px] text-sm uppercase text-white transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              href={
-                enquiryHref ?? (design
-                  ? addDesignReviewToHref("/contact-us/", design)
-                  : "/contact-us/")
-              }
+              href={enquiryHref ?? "/contact-us/"}
             >
               {contactLabel}
             </Link>
@@ -88,7 +87,9 @@ export async function DiningContact({
               href={phoneHref}
             >
               <span className="block text-base">{expertLabel}</span>
-              <strong className="mt-2 block text-2xl leading-none font-medium">{phone}</strong>
+              <strong className="mt-2 block text-2xl leading-none font-medium">
+                {phone}
+              </strong>
             </a>
           </div>
         </div>

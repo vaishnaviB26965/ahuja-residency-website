@@ -6,7 +6,7 @@ import ts from "typescript";
 const localizedSourceRoots = [
   "src/app/(frontend)/[locale]/page.tsx",
   "src/app/(frontend)/[locale]/_components/PropertyCityFilter.tsx",
-  "src/app/(frontend)/[locale]/_components/PropertyListings.tsx",
+  "src/app/(frontend)/[locale]/_components/PropertyListingCard.tsx",
   "src/app/(frontend)/[locale]/_components/home",
   "src/app/(frontend)/[locale]/about-us",
   "src/app/(frontend)/[locale]/(other-services)",
@@ -91,10 +91,7 @@ const technicalAttributes = new Set([
 const letterPattern = /\p{L}/u;
 
 function literalText(node) {
-  if (
-    ts.isStringLiteral(node) ||
-    ts.isNoSubstitutionTemplateLiteral(node)
-  ) {
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
     return node.text;
   }
 
@@ -219,7 +216,9 @@ async function listTsxFiles(path) {
 export async function auditLocalizedSourceFiles(projectRoot = resolve(".")) {
   const files = (
     await Promise.all(
-      localizedSourceRoots.map((path) => listTsxFiles(resolve(projectRoot, path))),
+      localizedSourceRoots.map((path) =>
+        listTsxFiles(resolve(projectRoot, path)),
+      ),
     )
   )
     .flat()

@@ -40,5 +40,4 @@
   }
   .mobile-stay-actions a:nth-child(2) { border-right: 1px solid var(--design-hairline); }
   .mobile-stay-actions a:focus-visible { outline: 2px solid currentcolor; outline-offset: -5px; }
-  body:has(.mobile-stay-actions) [data-site-design] { bottom: calc(var(--mobile-stay-bar-height) + .75rem); }
 }

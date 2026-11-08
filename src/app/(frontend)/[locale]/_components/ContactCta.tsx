@@ -1,12 +1,9 @@
-import Image from "next/image";
-import { getLocale } from "next-intl/server";
+import type { PublicImage } from "@/cms/media-data";
 import { getContactContent } from "@/content/contact";
 import type { Locale } from "@/i18n/locales";
-import type { PublicImage } from "@/cms/media-data";
-import {
-  addDesignReviewToHref,
-  type SiteDesign,
-} from "@/design-review";
+import { getLocale } from "next-intl/server";
+import Image from "next/image";
+
 import { ActionLink } from "./Action";
 import { SectionHeading } from "./SectionHeading";
 
@@ -15,7 +12,6 @@ import "./contact-cta-new.css";
 export async function ContactCta({
   backgroundImage,
   contactLabel,
-  design,
   description,
   expertLabel,
   imageAlt,
@@ -28,7 +24,7 @@ export async function ContactCta({
 }: {
   backgroundImage?: PublicImage;
   contactLabel?: string;
-  design?: SiteDesign;
+
   description?: string;
   expertLabel?: string;
   imageAlt?: string;
@@ -39,13 +35,13 @@ export async function ContactCta({
   phoneNumber?: string;
   variant?: "default" | "partner" | "service";
 }) {
-  const shared = await getContactContent(await getLocale() as Locale);
+  const shared = await getContactContent((await getLocale()) as Locale);
   const serviceLayout = variant !== "default";
 
   return (
     <section
       aria-labelledby="contact-cta-title"
-      className={`relative isolate overflow-hidden px-5 pt-5 sm:px-8 ${design === "new" ? "contact-cta-new" : ""} ${
+      className={`relative isolate overflow-hidden px-5 pt-5 sm:px-8 ${"contact-cta-new"} ${
         serviceLayout ? "nav:pt-[120px]" : "lg:pt-[120px]"
       }`}
     >
@@ -55,10 +51,7 @@ export async function ContactCta({
         className="-z-10 object-cover"
         fill
         sizes="100vw"
-        src={
-          backgroundImage?.url ??
-          shared.sharedImages.background
-        }
+        src={backgroundImage?.url ?? shared.sharedImages.background}
       />
       <div className="content-scroll-reveal relative mx-auto grid max-w-[1320px] overflow-hidden lg:grid-cols-[35%_65%]">
         <div
@@ -73,10 +66,7 @@ export async function ContactCta({
             className="object-cover"
             fill
             sizes="(min-width: 1024px) 35vw, calc(100vw - 40px)"
-            src={
-              image?.url ??
-              shared.sharedImages.courtyard
-            }
+            src={image?.url ?? shared.sharedImages.courtyard}
           />
         </div>
         <div
@@ -98,13 +88,7 @@ export async function ContactCta({
             {description ?? shared.contact.description}
           </p>
           <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-10">
-            <ActionLink
-              href={
-                design
-                  ? addDesignReviewToHref("/contact-us/", design)
-                  : "/contact-us/"
-              }
-            >
+            <ActionLink href="/contact-us/">
               {contactLabel ?? shared.contact.contactLabel}
             </ActionLink>
             <a
@@ -113,8 +97,12 @@ export async function ContactCta({
             >
               <PhoneIcon />
               <span>
-                <span className="block text-lg">{expertLabel ?? shared.contact.expertLabel}</span>
-                <strong className="block text-2xl">{phoneDisplay ?? shared.hero.phoneDisplay}</strong>
+                <span className="block text-lg">
+                  {expertLabel ?? shared.contact.expertLabel}
+                </span>
+                <strong className="block text-2xl">
+                  {phoneDisplay ?? shared.hero.phoneDisplay}
+                </strong>
               </span>
             </a>
           </div>

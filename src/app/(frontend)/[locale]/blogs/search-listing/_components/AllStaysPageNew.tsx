@@ -1,23 +1,23 @@
-import { MobileStayActions } from "../../../_components/MobileStayActions";
+import type { PropertySearchListing } from "../../../_data/propertySearch";
 import type { HomeContent } from "@/content/home";
 import {
   getPropertyCityLabel,
   type PropertyListingsContent,
 } from "@/content/property-listings";
 import type { PropertySearchContent } from "@/content/property-search";
-import type { SiteDesign } from "@/design-review";
-import { Link, getPathname } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/locales";
+import { MobileStayActions } from "../../../_components/MobileStayActions";
 
-import { PropertySearchForm } from "../../../_components/PropertySearchForm";
+import type { Locale } from "@/i18n/locales";
+import { Link, getPathname } from "@/i18n/navigation";
+
 import { PropertyListingCardNew } from "../../../_components/PropertyListingCardNew";
+import { PropertySearchForm } from "../../../_components/PropertySearchForm";
 import {
   propertySearchLocationParam,
   propertySearchStayLengthParam,
   propertySearchTypeParam,
   type PropertySearchFilters,
-  type PropertySearchListing,
-} from "../../../_data/propertySearch";
+} from "@/property-search-filters";
 
 import "./all-stays-new.css";
 
@@ -27,7 +27,7 @@ function getFilterHref(
   filters: PropertySearchFilters,
   propertyType?: StayType,
 ) {
-  const parameters = new URLSearchParams({ design: "new" });
+  const parameters = new URLSearchParams();
 
   if (filters.location) {
     parameters.set(propertySearchLocationParam, filters.location.toLowerCase());
@@ -43,7 +43,8 @@ function getFilterHref(
     parameters.set(propertySearchTypeParam, propertyType);
   }
 
-  return `/blogs/search-listing/?${parameters.toString()}`;
+  const query = parameters.toString();
+  return `/blogs/search-listing/${query ? `?${query}` : ""}`;
 }
 
 function StayTypeLink({
@@ -68,7 +69,6 @@ function StayTypeLink({
 
 export function AllStaysPageNew({
   content,
-  design,
   filters,
   heading,
   listingsContent,
@@ -77,7 +77,7 @@ export function AllStaysPageNew({
   searchContent,
 }: {
   content: PropertySearchContent;
-  design: SiteDesign;
+
   filters: PropertySearchFilters;
   heading: string;
   listingsContent: PropertyListingsContent;
@@ -116,23 +116,18 @@ export function AllStaysPageNew({
           content={{
             ...searchContent,
             ...redesign.search,
-            stayLengthLabels: searchContent.stayLengthLabels,
           }}
           checkIn={filters.dates?.checkIn}
           checkOut={filters.dates?.checkOut}
-          design={design}
+
           locationLabels={listingsContent.cities}
           propertyType={filters.propertyType}
           selectedLocation={filters.location}
-          selectedStayLength={filters.stayLength}
           showLabels
         />
       </section>
 
-      <nav
-        aria-label={redesign.filterAriaLabel}
-        className="all-stays-type-nav"
-      >
+      <nav aria-label={redesign.filterAriaLabel} className="all-stays-type-nav">
         <ul>
           <li>
             <StayTypeLink
@@ -161,10 +156,7 @@ export function AllStaysPageNew({
         </ul>
       </nav>
 
-      <section
-        aria-labelledby="all-stays-title"
-        className="all-stays-results"
-      >
+      <section aria-labelledby="all-stays-title" className="all-stays-results">
         <header className="all-stays-results-heading">
           <h1 id="all-stays-title">{heading}</h1>
           {dateLabel ? <p>{dateLabel}</p> : null}

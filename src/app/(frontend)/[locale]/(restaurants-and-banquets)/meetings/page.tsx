@@ -1,24 +1,20 @@
-import type { Metadata } from "next";
-import type { CSSProperties } from "react";
-import { Fragment } from "react";
 import { queryVenues } from "@/cms/queries/venues";
 import { indexVenues, resolveVenueReference } from "@/cms/venue-data";
 import { getMeetingsContent } from "@/content/meetings";
 import { getVenueCapacityContent } from "@/content/venue-capacity";
-import { resolveDesignReview } from "@/design-review";
+import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import { Fragment } from "react";
+
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PageIntroNew } from "../../_components/PageIntroNew";
 import { CapacityTable } from "../_components/CapacityTable";
 import { DiningContact } from "../_components/DiningContact";
-import {
-  FeatureSections,
-} from "../_components/FeatureSections";
-import { VenuePageHero } from "../_components/VenuePageHero";
+import { FeatureSections } from "../_components/FeatureSections";
 
 type MeetingsPageProps = {
   params: Promise<{ locale: Locale }>;
-  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 const locationPresentations = [
@@ -135,15 +131,11 @@ export async function generateMetadata({
   });
 }
 
-export default async function MeetingsPage({
-  params,
-  searchParams,
-}: MeetingsPageProps) {
-  const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = (await getMeetingsContent(locale));
-  const review = resolveDesignReview(query.design);
-  const design = review.enabled ? review.design : undefined;
-  const capacityContent = (await getVenueCapacityContent(locale));
+export default async function MeetingsPage({ params }: MeetingsPageProps) {
+  const { locale } = await params;
+  const content = await getMeetingsContent(locale);
+
+  const capacityContent = await getVenueCapacityContent(locale);
   const venueIndex = indexVenues(
     await queryVenues(locale, [
       ...content.locations.flatMap(({ rooms }) =>
@@ -182,19 +174,8 @@ export default async function MeetingsPage({
   };
 
   return (
-    <main
-      className={design === "new" ? "pattern-page-new" : undefined}
-      id="main-content"
-    >
-      {design === "new" ? (
-        <PageIntroNew title={content.hero.title} />
-      ) : (
-        <VenuePageHero
-          image={content.hero.image}
-          style="meeting"
-          title={content.hero.title}
-        />
-      )}
+    <main className="pattern-page-new" id="main-content">
+      <PageIntroNew title={content.hero.title} />
       <MeetingsIntroduction
         description={content.introduction.description}
         title={content.introduction.title}
@@ -208,7 +189,6 @@ export default async function MeetingsPage({
               title={location.title}
             />
             <FeatureSections
-              design={design}
               idPrefix={`${location.id}-meeting-room`}
               items={rooms}
               mobileGap={presentation.mobileGap}
@@ -221,12 +201,11 @@ export default async function MeetingsPage({
         compactMobileTitle
         content={visibleCapacityContent}
         locale={locale}
-        redesign={design === "new"}
       />
       <DiningContact
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
-        design={design}
+
         expertLabel={content.contact.expertLabel}
         imageAlt={content.contact.imageAlt}
         mobileHeight={744}

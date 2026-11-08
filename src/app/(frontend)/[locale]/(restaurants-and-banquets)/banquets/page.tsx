@@ -1,24 +1,24 @@
-import type { Metadata } from "next";
-import { VenueEnquiryForm } from "@/enquiries/VenueEnquiryForm";
-import { getVenueDisplayName } from "@/cms/venue-data";
 import { queryVenues } from "@/cms/queries/venues";
-import { indexVenues, resolveVenueReference } from "@/cms/venue-data";
+import {
+  getVenueDisplayName,
+  indexVenues,
+  resolveVenueReference,
+} from "@/cms/venue-data";
 import { getBanquetsContent } from "@/content/banquets";
 import { getVenueCapacityContent } from "@/content/venue-capacity";
-import { resolveDesignReview } from "@/design-review";
+import { VenueEnquiryForm } from "@/enquiries/VenueEnquiryForm";
+import type { Metadata } from "next";
+
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PageIntroNew } from "../../_components/PageIntroNew";
 import { CapacityTable } from "../_components/CapacityTable";
 import { DiningContact } from "../_components/DiningContact";
-import {
-  FeatureSections,
-} from "../_components/FeatureSections";
-import { VenuePageHero } from "../_components/VenuePageHero";
+import { FeatureSections } from "../_components/FeatureSections";
 
 type BanquetsPageProps = {
   params: Promise<{ locale: Locale }>;
-  searchParams: Promise<{ design?: string | string[]; venue?: string | string[] }>;
+  searchParams: Promise<{ venue?: string | string[] }>;
 };
 
 const venuePresentations = [
@@ -95,10 +95,9 @@ export default async function BanquetsPage({
   searchParams,
 }: BanquetsPageProps) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = (await getBanquetsContent(locale));
-  const review = resolveDesignReview(query.design);
-  const design = review.enabled ? review.design : undefined;
-  const capacityContent = (await getVenueCapacityContent(locale));
+  const content = await getBanquetsContent(locale);
+
+  const capacityContent = await getVenueCapacityContent(locale);
   const venueIndex = indexVenues(
     await queryVenues(locale, [
       ...content.venues.map(({ venueKey }) => venueKey),
@@ -116,7 +115,10 @@ export default async function BanquetsPage({
         details: reference.details,
         eyebrow: reference.eyebrow,
         image: resolved.image.url,
-        link: { ...reference.link, href: `/banquets/?venue=${encodeURIComponent(resolved.venue.key)}#venue-enquiry` },
+        link: {
+          ...reference.link,
+          href: `/banquets/?venue=${encodeURIComponent(resolved.venue.key)}#venue-enquiry`,
+        },
         title: resolved.venue.name,
         ...venuePresentations[index]!,
       },
@@ -130,43 +132,32 @@ export default async function BanquetsPage({
   };
 
   return (
-    <main
-      className={design === "new" ? "pattern-page-new" : undefined}
-      id="main-content"
-    >
-      {design === "new" ? (
-        <PageIntroNew title={content.hero.title} />
-      ) : (
-        <VenuePageHero
-          image={content.hero.image}
-          style="banquet"
-          title={content.hero.title}
-        />
-      )}
+    <main className="pattern-page-new" id="main-content">
+      <PageIntroNew title={content.hero.title} />
       <BanquetsIntroduction content={content.introduction} />
       <FeatureSections
-        design={design}
         idPrefix="banquet-venue"
         items={venues}
         mobileGap
         variant="banquet"
       />
-      <CapacityTable
-        content={visibleCapacityContent}
-        locale={locale}
-        redesign={design === "new"}
-      />
-      <VenueEnquiryForm banquetOnly key={typeof query.venue === "string" ? query.venue : ""}
+      <CapacityTable content={visibleCapacityContent} locale={locale} />
+      <VenueEnquiryForm
+        banquetOnly
+        key={typeof query.venue === "string" ? query.venue : ""}
         initialVenueKey={typeof query.venue === "string" ? query.venue : ""}
         venues={content.venues.flatMap(({ venueKey }) => {
           const venue = venueIndex.get(venueKey);
-          return venue ? [{ key: venue.key, label: getVenueDisplayName(venue) }] : [];
-        })} />
+          return venue
+            ? [{ key: venue.key, label: getVenueDisplayName(venue) }]
+            : [];
+        })}
+      />
       <DiningContact
         enquiryHref="#venue-enquiry"
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
-        design={design}
+
         expertLabel={content.contact.expertLabel}
         imageAlt={content.contact.imageAlt}
         mobileHeight={944}

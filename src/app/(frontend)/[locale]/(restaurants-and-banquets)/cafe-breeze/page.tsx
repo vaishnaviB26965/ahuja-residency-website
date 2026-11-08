@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-import { VenueEnquiryForm } from "@/enquiries/VenueEnquiryForm";
 import { queryVenues } from "@/cms/queries/venues";
 import {
   getVenueDisplayName,
@@ -10,22 +8,22 @@ import {
   getCafeBreezeContent,
   type CafeBreezeContent,
 } from "@/content/cafe-breeze";
-import { resolveDesignReview } from "@/design-review";
+import { VenueEnquiryForm } from "@/enquiries/VenueEnquiryForm";
+import type { Metadata } from "next";
+
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
 import { PageIntroNew } from "../../_components/PageIntroNew";
-import { CenteredIntroSection } from "../_components/CenteredIntroSection";
 import { CafeLocations } from "../_components/CafeLocations";
+import { CenteredIntroSection } from "../_components/CenteredIntroSection";
 import { DiningContact } from "../_components/DiningContact";
 import {
   FeatureSections,
   type FeatureItem,
 } from "../_components/FeatureSections";
-import { VenuePageHero } from "../_components/VenuePageHero";
 
 type CafeBreezePageProps = {
   params: Promise<{ locale: Locale }>;
-  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 const featurePresentations = [
@@ -113,14 +111,10 @@ export async function generateMetadata({
   });
 }
 
-export default async function CafeBreezePage({
-  params,
-  searchParams,
-}: CafeBreezePageProps) {
-  const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = (await getCafeBreezeContent(locale));
-  const review = resolveDesignReview(query.design);
-  const design = review.enabled ? review.design : undefined;
+export default async function CafeBreezePage({ params }: CafeBreezePageProps) {
+  const { locale } = await params;
+  const content = await getCafeBreezeContent(locale);
+
   const venueIndex = indexVenues(
     await queryVenues(locale, [
       ...content.features.flatMap((feature) =>
@@ -154,19 +148,8 @@ export default async function CafeBreezePage({
   };
 
   return (
-    <main
-      className={design === "new" ? "pattern-page-new" : undefined}
-      id="main-content"
-    >
-      {design === "new" ? (
-        <PageIntroNew title={content.hero.title} />
-      ) : (
-        <VenuePageHero
-          image={content.hero.image}
-          style="dining"
-          title={content.hero.title}
-        />
-      )}
+    <main className="pattern-page-new" id="main-content">
+      <PageIntroNew title={content.hero.title} />
       <CenteredIntroSection
         eyebrow={content.introduction.eyebrow}
         heights={{ desktop: 268, mobile: 281, tablet: 280 }}
@@ -175,11 +158,7 @@ export default async function CafeBreezePage({
       >
         <p>{content.introduction.description}</p>
       </CenteredIntroSection>
-      <FeatureSections
-        design={design}
-        idPrefix="cafe-feature"
-        items={features.slice(0, 1)}
-      />
+      <FeatureSections idPrefix="cafe-feature" items={features.slice(0, 1)} />
       <CenteredIntroSection
         eyebrow={content.locationsIntroduction.eyebrow}
         heights={{ desktop: 140, mobile: 150, tablet: 160 }}
@@ -190,26 +169,32 @@ export default async function CafeBreezePage({
         <p>{content.locationsIntroduction.description}</p>
       </CenteredIntroSection>
       <FeatureSections
-        design={design}
         idPrefix="cafe-location"
         items={features.slice(1)}
         mobileGap
       />
       <div aria-hidden="true" className="h-10 sm:h-[50px] nav:hidden" />
-      <FeatureSections design={design} idPrefix="cafe-menu" items={[menu]} />
+      <FeatureSections idPrefix="cafe-menu" items={[menu]} />
       <div aria-hidden="true" className="hidden h-10 nav:block" />
       <CafeReservationNotice content={content.reservation} />
       <div aria-hidden="true" className="hidden h-10 nav:block" />
-      <CafeLocations content={content.locationPanel} venues={[...venueIndex.values()]} design={design} />
-      <VenueEnquiryForm venues={content.locationPanel.locations.flatMap(({ venueKey }) => {
-        const venue = venueIndex.get(venueKey);
-        return venue ? [{ key: venue.key, label: getVenueDisplayName(venue) }] : [];
-      })} />
+      <CafeLocations
+        content={content.locationPanel}
+        venues={[...venueIndex.values()]}
+      />
+      <VenueEnquiryForm
+        venues={content.locationPanel.locations.flatMap(({ venueKey }) => {
+          const venue = venueIndex.get(venueKey);
+          return venue
+            ? [{ key: venue.key, label: getVenueDisplayName(venue) }]
+            : [];
+        })}
+      />
       <DiningContact
         enquiryHref="#venue-enquiry"
         contactLabel={content.contact.contactLabel}
         copy={content.contact.copy}
-        design={design}
+
         expertLabel={content.contact.expertLabel}
         imageAlt={content.contact.imageAlt}
         mobileHeight={714}
@@ -243,7 +228,9 @@ function CafeReservationNotice({
         >
           {content.title}
         </h2>
-        <p className="mt-6 text-base leading-[1.7] text-black">{content.copy}</p>
+        <p className="mt-6 text-base leading-[1.7] text-black">
+          {content.copy}
+        </p>
         <a
           className="font-display bg-brand mt-8 inline-flex min-h-[56px] items-center justify-center rounded-[25px] px-10 text-sm uppercase text-white hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           href="#venue-enquiry"

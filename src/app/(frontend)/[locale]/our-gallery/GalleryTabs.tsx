@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import { useRef, useState } from "react";
 import type { PublicImage } from "@/cms/media-data";
 import type { GalleryContent } from "@/content/gallery";
-import type { SiteDesign } from "@/design-review";
+import Image from "next/image";
+import { useRef, useState } from "react";
+
 import "./gallery-lightbox.css";
 
 type GalleryCategory = "hotels" | "apartments";
@@ -28,24 +28,21 @@ function formatGalleryLabel(
 export function GalleryTabs({
   apartmentImages,
   content,
-  design,
   hotelImages,
 }: {
   apartmentImages: readonly PublicImage[];
   content: GalleryCopy;
-  design?: SiteDesign;
+
   hotelImages: readonly PublicImage[];
 }) {
   const [activeCategory, setActiveCategory] =
     useState<GalleryCategory>("hotels");
   const [selectedIndex, setSelectedIndex] = useState<number>();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const images =
-    activeCategory === "hotels" ? hotelImages : apartmentImages;
+  const images = activeCategory === "hotels" ? hotelImages : apartmentImages;
   const categoryLabel = content.categories[activeCategory];
   const selectedImage =
     selectedIndex === undefined ? undefined : images[selectedIndex];
-  const usesNewDesign = design === "new";
 
   const openImage = (index: number) => {
     setSelectedIndex(index);
@@ -63,11 +60,12 @@ export function GalleryTabs({
     });
   };
 
-  const imageCount = selectedIndex === undefined
-    ? ""
-    : content.imageCountLabel
-        .replace("{number}", String(selectedIndex + 1))
-        .replace("{total}", String(images.length));
+  const imageCount =
+    selectedIndex === undefined
+      ? ""
+      : content.imageCountLabel
+          .replace("{number}", String(selectedIndex + 1))
+          .replace("{total}", String(images.length));
 
   return (
     <>
@@ -83,7 +81,7 @@ export function GalleryTabs({
             <button
               aria-controls="gallery-panel"
               aria-pressed={selected}
-              className={`h-[49px] w-full cursor-pointer px-[35px] text-sm font-semibold tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto ${usesNewDesign ? "border border-brand" : "rounded-full"} ${category === "hotels" ? "sm:min-w-[200px]" : "sm:min-w-[254px]"} ${selected ? "bg-[#173f73] text-white" : usesNewDesign ? "bg-transparent text-[#173f73] hover:bg-[#e9e8e4]" : "bg-[#e9edbd] text-[#173f73] hover:bg-[#dfe5a7]"}`}
+              className={`h-[49px] w-full cursor-pointer px-[35px] text-sm font-semibold tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:w-auto ${"border border-brand"} ${category === "hotels" ? "sm:min-w-[200px]" : "sm:min-w-[254px]"} ${selected ? "bg-[#173f73] text-white" : "bg-transparent text-[#173f73] hover:bg-[#e9e8e4]"}`}
               key={category}
               onClick={() => setActiveCategory(category)}
               type="button"
@@ -106,7 +104,7 @@ export function GalleryTabs({
               categoryLabel,
               index + 1,
             )}
-            className={`group relative cursor-zoom-in overflow-hidden bg-[#e9ece5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [content-visibility:auto] ${usesNewDesign ? "aspect-[3/2] [contain-intrinsic-block-size:auto_280px]" : "h-[220px] lg:h-[370px] [contain-intrinsic-block-size:auto_370px]"}`}
+            className="group relative cursor-zoom-in overflow-hidden bg-[#e9ece5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [content-visibility:auto] aspect-[3/2] [contain-intrinsic-block-size:auto_280px]"
             key={image.url}
             onClick={() => openImage(index)}
             type="button"
@@ -125,7 +123,7 @@ export function GalleryTabs({
 
       <dialog
         aria-label={selectedImage?.alt || content.genericImageLabel}
-        className={`m-auto h-[min(86vh,900px)] w-[min(92vw,1200px)] max-w-none overflow-visible border-0 bg-transparent p-0 backdrop:bg-black/80 ${usesNewDesign ? "gallery-lightbox-new" : ""}`}
+        className="m-auto h-[min(86vh,900px)] w-[min(92vw,1200px)] max-w-none overflow-visible border-0 bg-transparent p-0 backdrop:bg-black/80 gallery-lightbox-new"
         onClose={() => setSelectedIndex(undefined)}
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft") {
@@ -153,7 +151,7 @@ export function GalleryTabs({
               onClick={() => selectOffset(-1)}
               type="button"
             >
-              {usesNewDesign ? <GalleryControlIcon type="previous" /> : "‹"}
+              <GalleryControlIcon type="previous" />
             </button>
             <button
               aria-label={content.nextImageLabel}
@@ -161,7 +159,7 @@ export function GalleryTabs({
               onClick={() => selectOffset(1)}
               type="button"
             >
-              {usesNewDesign ? <GalleryControlIcon type="next" /> : "›"}
+              <GalleryControlIcon type="next" />
             </button>
             <p className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-sm text-white sm:bottom-4">
               {imageCount}
@@ -172,7 +170,7 @@ export function GalleryTabs({
               onClick={() => dialogRef.current?.close()}
               type="button"
             >
-              {usesNewDesign ? <GalleryControlIcon type="close" /> : "×"}
+              <GalleryControlIcon type="close" />
             </button>
           </div>
         ) : null}

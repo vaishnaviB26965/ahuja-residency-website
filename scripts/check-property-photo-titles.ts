@@ -58,14 +58,14 @@ try {
   assert.equal(saved.photoTitles[0].title, title);
   assert.deepEqual(saved.heroImages, original.heroImages, "Adding titles must preserve photo selection and order.");
   assert.equal((await successful(await request(`${path}&locale=en`))).photoTitles.length, 0);
-  assert.equal(await hasVisibleTitle(`${publicPath}?design=new`, title), false);
+  assert.equal(await hasVisibleTitle(`${publicPath}`, title), false);
   assert.equal((await request(`${path}&locale=en`, "editor", "PATCH", { _status: "published" })).status, 403);
   const preview = await request(`/api/preview?path=${encodeURIComponent(publicPath)}`, "editor");
   assert.equal(preview.status, 307);
   const cookie = preview.headers.getSetCookie().find(value => value.startsWith("__prerender_bypass="))?.split(";")[0];
   assert.ok(cookie);
-  assert.equal(await hasVisibleTitle(`${publicPath}?design=new`, title, "editor", cookie), true);
-  assert.equal(await hasVisibleTitle(`${publicPath}?design=new`, title, undefined, cookie), false);
+  assert.equal(await hasVisibleTitle(`${publicPath}`, title, "editor", cookie), true);
+  assert.equal(await hasVisibleTitle(`${publicPath}`, title, undefined, cookie), false);
   assert.equal((await request(`${path}&locale=en`, "administrator", "PATCH", { photoTitles: [...rows, { image: rows[0].image, title: "Duplicate" }], _status: "published" })).status, 400);
   assert.equal((await request(`${path}&locale=en`, "administrator", "PATCH", { photoTitles: [{ ...rows[0], title: "x".repeat(121) }], _status: "published" })).status, 400);
   await successful(await request(`${path}&locale=ja&draft=true`, "editor", "PATCH", { photoTitles: [{ ...rows[0], title: translatedTitle }], _status: "draft" }));
@@ -73,15 +73,15 @@ try {
   await successful(await request(`${path}&locale=en`, "administrator", "PATCH", { _status: "published" }));
   assert.equal((await successful(await request(`${path}&locale=en`))).photoTitles[0].title, title);
   assert.equal((await successful(await request(`${path}&locale=ja`))).photoTitles[0].title, translatedTitle);
-  for (const design of ["current", "new"]) {
-    assert.equal(await hasVisibleTitle(`${publicPath}?design=${design}`, title), true);
-    assert.equal(await hasVisibleTitle(`/ja${publicPath}?design=${design}`, translatedTitle), true);
-    assert.equal(await hasVisibleTitle(`/ja${publicPath}?design=${design}`, title), false);
+  {
+    assert.equal(await hasVisibleTitle(`${publicPath}`, title), true);
+    assert.equal(await hasVisibleTitle(`/ja${publicPath}`, translatedTitle), true);
+    assert.equal(await hasVisibleTitle(`/ja${publicPath}`, title), false);
   }
   await successful(await request(`${path}&locale=ja`, "administrator", "PATCH", { photoTitles: [{ ...rows[0], title: "" }], _status: "published" }));
-  assert.equal(await hasVisibleTitle(`/ja${publicPath}?design=new`, translatedTitle), false);
-  assert.equal(await hasVisibleTitle(`${publicPath}?design=new`, title), true);
-  console.log("Photo titles: HTTP save, private drafts/preview, denied anonymous/editor release, duplicate/length validation, bilingual publication, blank translation, unchanged photos and both designs passed.");
+  assert.equal(await hasVisibleTitle(`/ja${publicPath}`, translatedTitle), false);
+  assert.equal(await hasVisibleTitle(`${publicPath}`, title), true);
+  console.log("Photo titles: HTTP save, private drafts/preview, denied anonymous/editor release, duplicate/length validation, bilingual publication, blank translation, unchanged photos and the public design passed.");
 } finally {
   if (propertyId !== undefined) await successful(await request(`/api/properties/${propertyId}?locale=en&depth=0`, "administrator", "PATCH", { photoTitles: [], _status: "published" }));
   for (const id of users.toReversed()) await payload.delete({ collection: "users", id, overrideAccess: true });

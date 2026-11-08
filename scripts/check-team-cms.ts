@@ -60,7 +60,7 @@ try {
   assert.equal((await request("/api/preview?path=%2Four-team%2F")).status, 403);
   assert.equal((await request(memberPath, tokens.editor, "PATCH", { _status: "published" })).status, 403);
   for (const prefix of ["", "/ja"]) {
-    for (const path of ["/our-team/", "/about-us/?design=current", "/partner-with-us/"]) {
+    for (const path of ["/our-team/", "/partner-with-us/"]) {
       assert.equal((await request(`${prefix}${path}`)).status, 200);
     }
   }
@@ -85,7 +85,7 @@ try {
   const translated = await request(`${memberPath}?locale=ja`, adminToken, "PATCH", { name: japaneseName, role: "運営", _status: "published" });
   assert.equal(translated.status, 200, await translated.clone().text());
   for (const [prefix, expected] of [["", name], ["/ja", japaneseName]]) {
-    for (const path of ["/our-team/", "/about-us/?design=current", "/partner-with-us/"]) {
+    for (const path of ["/our-team/", "/partner-with-us/"]) {
       const response = await request(`${prefix}${path}`);
       assert.equal(response.status, 200);
       assert.ok((await response.text()).includes(expected), `${prefix}${path} must show the published profile.`);
@@ -105,7 +105,7 @@ try {
   assert.equal((await payload.findByID({ collection: "team-members", id: memberId!, locale: "en" }))._status, "draft");
   assert.equal((await request(memberPath)).status, 404);
   for (const prefix of ["", "/ja"]) {
-    for (const path of ["/our-team/", "/about-us/?design=current", "/partner-with-us/"]) {
+    for (const path of ["/our-team/", "/partner-with-us/"]) {
       const response = await request(`${prefix}${path}`);
       assert.equal(response.status, 200);
       assert.equal((await response.text()).includes(name), false, `${prefix}${path} must remove the unpublished profile.`);
@@ -113,7 +113,7 @@ try {
   }
   assert.equal((await request(memberPath, adminToken, "PATCH", { ...profile, _status: "published" })).status, 200);
   for (const [prefix, expected] of [["", name], ["/ja", japaneseName]]) {
-    for (const path of ["/our-team/", "/about-us/?design=current", "/partner-with-us/"]) {
+    for (const path of ["/our-team/", "/partner-with-us/"]) {
       assert.ok((await request(`${prefix}${path}`).then((r) => r.text())).includes(expected), "Republishing must restore the localized profile.");
     }
   }

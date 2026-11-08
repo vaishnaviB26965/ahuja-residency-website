@@ -1,17 +1,14 @@
 "use client";
 
+import type { PublicWebStoryCard } from "@/cms/web-story-data";
 import Image from "next/image";
 import { useState } from "react";
-import type { PublicWebStoryCard } from "@/cms/web-story-data";
-import { addDesignReviewToHref, type SiteDesign } from "@/design-review";
 
 const pageSize = 10;
 
 export function WebStoryArchive({
-  design,
   stories,
 }: {
-  design?: SiteDesign;
   stories: PublicWebStoryCard[];
 }) {
   const [visibleCount, setVisibleCount] = useState(pageSize);
@@ -23,12 +20,8 @@ export function WebStoryArchive({
         {visibleStories.map((story, index) => (
           <li key={story.slug}>
             <a
-              className={`group block overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${design === "new" ? "border border-rule" : "rounded-sm shadow-sm transition-transform hover:-translate-y-1"}`}
-              href={
-                design
-                  ? addDesignReviewToHref(`/web-stories/${story.slug}/`, design)
-                  : `/web-stories/${story.slug}/`
-              }
+              className="group block overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand border border-rule"
+              href={`/web-stories/${story.slug}/`}
             >
               <div className="relative aspect-[9/16] overflow-hidden bg-[#dce2e8]">
                 <Image
@@ -40,9 +33,7 @@ export function WebStoryArchive({
                   src={story.posterImage}
                 />
               </div>
-              <h2
-                className={`p-5 font-display ${design === "new" ? "text-[clamp(1.1875rem,1.8vw,1.375rem)] leading-[1.28] font-normal text-ink" : "text-2xl leading-tight text-brand"}`}
-              >
+              <h2 className="p-5 font-display text-[clamp(1.1875rem,1.8vw,1.375rem)] leading-[1.28] font-normal text-ink">
                 {story.title}
               </h2>
             </a>

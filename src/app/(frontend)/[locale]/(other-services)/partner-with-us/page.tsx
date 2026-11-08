@@ -1,38 +1,36 @@
-import Image from "next/image";
-import type { Metadata } from "next";
 import { queryTeamMembers } from "@/cms/queries/team";
-import {
-  getPartnerContent,
-  type PartnerContent,
-} from "@/content/partner";
-import { addDesignReviewToHref, resolveDesignReview } from "@/design-review";
+import { getPartnerContent, type PartnerContent } from "@/content/partner";
+import type { Metadata } from "next";
+import Image from "next/image";
+
 import type { Locale } from "@/i18n/locales";
 import { getLocalizedPageMetadata } from "@/i18n/page-metadata";
-import { ProfileCard } from "../../about-us/_components/ProfileCard";
 import { ActionLink } from "../../_components/Action";
 import { ContactCta } from "../../_components/ContactCta";
 import { PageIntroNew } from "../../_components/PageIntroNew";
-import { ServiceHero } from "../_components/ServiceHero";
+import { ProfileCard } from "../../about-us/_components/ProfileCard";
 import { ServiceLead } from "../_components/ServiceLead";
 
 const differenceIconPaths = {
   experience: "M7 20v-8l5-5 5 5v8M4 20h16M9 14h6M12 7V3M9 4l3-1 3 1",
-  location: "M12 21s6-6.2 6-12A6 6 0 0 0 6 9c0 5.8 6 12 6 12Zm0-9.5A2.5 2.5 0 1 0 12 6a2.5 2.5 0 0 0 0 5.5Z",
-  operations: "M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
+  location:
+    "M12 21s6-6.2 6-12A6 6 0 0 0 6 9c0 5.8 6 12 6 12Zm0-9.5A2.5 2.5 0 1 0 12 6a2.5 2.5 0 0 0 0 5.5Z",
+  operations:
+    "M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
   portfolio: "M4 8h16v12H4V8Zm3 0V5h10v3M8 12h8M8 16h5",
-  reputation: "m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z",
+  reputation:
+    "m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z",
 } as const;
 
 type PartnerWithUsPageProps = {
   params: Promise<{ locale: Locale }>;
-  searchParams: Promise<{ design?: string | string[] }>;
 };
 
 export async function generateMetadata({
   params,
 }: PartnerWithUsPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const { metadata } = (await getPartnerContent(locale));
+  const { metadata } = await getPartnerContent(locale);
 
   return getLocalizedPageMetadata({
     locale,
@@ -43,24 +41,17 @@ export async function generateMetadata({
 
 export default async function PartnerWithUsPage({
   params,
-  searchParams,
 }: PartnerWithUsPageProps) {
-  const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const content = (await getPartnerContent(locale));
-  const review = resolveDesignReview(query.design);
-  const design = review.enabled ? review.design : undefined;
-  const leaders = (await queryTeamMembers(locale)).filter((member) => member.showOnPartner);
+  const { locale } = await params;
+  const content = await getPartnerContent(locale);
+
+  const leaders = (await queryTeamMembers(locale)).filter(
+    (member) => member.showOnPartner,
+  );
 
   return (
-    <main
-      className={design === "new" ? "pattern-page-new" : undefined}
-      id="main-content"
-    >
-      {design === "new" ? (
-        <PageIntroNew title={content.hero.title} />
-      ) : (
-        <ServiceHero image={content.hero.image} title={content.hero.title} />
-      )}
+    <main className="pattern-page-new" id="main-content">
+      <PageIntroNew title={content.hero.title} />
 
       <ServiceLead
         label={content.lead.label}
@@ -88,7 +79,10 @@ export default async function PartnerWithUsPage({
             >
               {content.differences.title}
             </h2>
-            <DifferenceCard difference={content.differences.items[0]} featured />
+            <DifferenceCard
+              difference={content.differences.items[0]}
+              featured
+            />
           </div>
           <div className="grid gap-x-[50px] gap-y-[60px] sm:grid-cols-2 nav:min-h-[580px] nav:pt-10 min-[1366px]:min-h-[525px]">
             {content.differences.items.slice(1).map((difference) => (
@@ -140,52 +134,48 @@ export default async function PartnerWithUsPage({
         </div>
       </section>
 
-      {leaders.length > 0 ? <section
-        aria-labelledby="partner-leadership-title"
-        className="partner-leadership px-5 sm:px-10"
-      >
-        <div className="flex min-h-[437px] flex-col items-center justify-center nav:min-h-[280px] min-[1366px]:min-h-[165px]">
-          <h2
-            className="font-display text-brand text-center text-[26.24px] leading-[1.15] font-normal"
-            id="partner-leadership-title"
-          >
-            {content.leadership.title}
-          </h2>
-          <p className="mx-auto mt-5 max-w-[1000px] text-center text-base leading-7 text-[#333]">
-            {content.leadership.description}
-          </p>
-        </div>
-        <div className="mx-auto mt-[30px] grid min-h-[1687px] max-w-[1180px] gap-5 py-[10px] nav:mt-5 nav:min-h-[598px] nav:grid-cols-3 nav:gap-0 min-[1366px]:min-h-[652px] min-[1366px]:max-w-[1340px]">
-          {leaders.map((leader) => (
-            <div
-              className="min-h-[542px] nav:min-h-[578px] nav:px-[10px] min-[1366px]:min-h-[632px]"
-              key={leader.id}
+      {leaders.length > 0 ? (
+        <section
+          aria-labelledby="partner-leadership-title"
+          className="partner-leadership px-5 sm:px-10"
+        >
+          <div className="flex min-h-[437px] flex-col items-center justify-center nav:min-h-[280px] min-[1366px]:min-h-[165px]">
+            <h2
+              className="font-display text-brand text-center text-[26.24px] leading-[1.15] font-normal"
+              id="partner-leadership-title"
             >
-              <ProfileCard
-                actions={
-                  <ActionLink
-                    href={
-                      design
-                        ? addDesignReviewToHref(design === "new" ? "/our-team/" : "/about-us/#our_team", design)
-                        : "/about-us/#our_team"
-                    }
-                  >
-                    {content.leadership.knowMore}
-                  </ActionLink>
-                }
-                imageSizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, calc(100vw - 40px)"
-                profile={leader}
-              />
-            </div>
-          ))}
-        </div>
-      </section> : null}
+              {content.leadership.title}
+            </h2>
+            <p className="mx-auto mt-5 max-w-[1000px] text-center text-base leading-7 text-[#333]">
+              {content.leadership.description}
+            </p>
+          </div>
+          <div className="mx-auto mt-[30px] grid min-h-[1687px] max-w-[1180px] gap-5 py-[10px] nav:mt-5 nav:min-h-[598px] nav:grid-cols-3 nav:gap-0 min-[1366px]:min-h-[652px] min-[1366px]:max-w-[1340px]">
+            {leaders.map((leader) => (
+              <div
+                className="min-h-[542px] nav:min-h-[578px] nav:px-[10px] min-[1366px]:min-h-[632px]"
+                key={leader.id}
+              >
+                <ProfileCard
+                  actions={
+                    <ActionLink href="/our-team/">
+                      {content.leadership.knowMore}
+                    </ActionLink>
+                  }
+                  imageSizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, calc(100vw - 40px)"
+                  profile={leader}
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <div className="mt-5 nav:mt-20">
         <ContactCta
           contactLabel={content.contact.contactLabel}
           description={content.contact.description}
-          design={design}
+
           expertLabel={content.contact.expertLabel}
           imageAlt={content.contact.imageAlt}
           overline={content.contact.overline}

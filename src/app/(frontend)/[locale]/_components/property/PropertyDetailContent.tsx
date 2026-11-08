@@ -1,104 +1,87 @@
-import Image from "next/image";
-import { getTranslations } from "next-intl/server";
 import { isGoogleMapsEmbedUrl } from "@/cms/google-maps-url";
-import type { SiteDesign } from "@/design-review";
+import { getTranslations } from "next-intl/server";
+import Image from "next/image";
+
 import type {
   PropertyContent,
   PropertyDetailBlock,
 } from "../../_data/propertyContent";
+import { PropertyAmenitiesNew } from "./PropertyAmenitiesNew";
 import { PropertyImageGrid } from "./PropertyImageGallery";
 import { PropertyTestimonials } from "./PropertyTestimonials";
-import { PropertyAmenitiesNew } from "./PropertyAmenitiesNew";
 
 export async function PropertyDetailContent({
-  design = "current",
   property,
 }: {
-  design?: SiteDesign;
   property: PropertyContent;
 }) {
   const t = await getTranslations("propertyTemplate");
-  const featureSections = property.featureGroups.map((group, groupIndex) => (
-    <FeatureGroup group={group} index={groupIndex} key={group.title} />
-  ));
-  const roomSection = property.roomTypes.length > 0 ? (
-    <PropertySection
-      id="room-types"
-      title={t(
-        design === "new"
-          ? property.propertyType === "hotel"
+  const roomSection =
+    property.roomTypes.length > 0 ? (
+      <PropertySection
+        id="room-types"
+        title={t(
+          property.propertyType === "hotel"
             ? "redesign.roomsHeading"
-            : "redesign.apartmentsHeading"
-          : "roomType",
-      )}
-    >
-      <div className="space-y-14">
-        {property.roomTypes.map((room, roomIndex) => (
-          <article key={`${room.name}-${roomIndex}`}>
-            <h3 className="font-display text-brand text-[1.7rem] font-normal">
-              {room.name}
-            </h3>
-            {room.description ? (
-              <p className="text-muted mt-4 text-base font-semibold">
-                {room.description}
-              </p>
-            ) : null}
-            {room.features.length > 0 ? (
-              <ul className="text-muted mt-5 list-disc space-y-2 pl-8 font-semibold">
-                {room.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-            ) : null}
-            {room.images.length > 0 ? (
-              <PropertyImageGrid
-                fallbackAlts={room.images.map((_, imageIndex) =>
-                  t("contentImageAlt", {
-                    index: imageIndex + 1,
-                    title: `${property.name} ${room.name}`,
-                  }),
-                )}
-                images={room.images}
-                sizes={design === "new" ? "(min-width: 1280px) 16.25rem, (min-width: 861px) 55vw, (min-width: 501px) 92vw, calc(100vw - 40px)" : undefined}
-                title={`${property.name} ${room.name}`}
-              />
-            ) : null}
-          </article>
-        ))}
-      </div>
-    </PropertySection>
-  ) : null;
-  const detailBlocks = design === "new" && property.redesignOverview
+            : "redesign.apartmentsHeading",
+        )}
+      >
+        <div className="space-y-14">
+          {property.roomTypes.map((room, roomIndex) => (
+            <article key={`${room.name}-${roomIndex}`}>
+              <h3 className="font-display text-brand text-[1.7rem] font-normal">
+                {room.name}
+              </h3>
+              {room.description ? (
+                <p className="text-muted mt-4 text-base font-semibold">
+                  {room.description}
+                </p>
+              ) : null}
+              {room.features.length > 0 ? (
+                <ul className="text-muted mt-5 list-disc space-y-2 pl-8 font-semibold">
+                  {room.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {room.images.length > 0 ? (
+                <PropertyImageGrid
+                  fallbackAlts={room.images.map((_, imageIndex) =>
+                    t("contentImageAlt", {
+                      index: imageIndex + 1,
+                      title: `${property.name} ${room.name}`,
+                    }),
+                  )}
+                  images={room.images}
+                  sizes="(min-width: 1280px) 16.25rem, (min-width: 861px) 55vw, (min-width: 501px) 92vw, calc(100vw - 40px)"
+                  title={`${property.name} ${room.name}`}
+                />
+              ) : null}
+            </article>
+          ))}
+        </div>
+      </PropertySection>
+    ) : null;
+  const detailBlocks = property.redesignOverview
     ? property.detailBlocks.filter((block) => block.type === "list")
     : property.detailBlocks;
-  const detailSection = detailBlocks.length > 0 ? (
-    <PropertySection id="property-details" title={t("moreDetails")}>
-      <PropertyDetails blocks={detailBlocks} />
-    </PropertySection>
-  ) : null;
+  const detailSection =
+    detailBlocks.length > 0 ? (
+      <PropertySection id="property-details" title={t("moreDetails")}>
+        <PropertyDetails blocks={detailBlocks} />
+      </PropertySection>
+    ) : null;
 
   return (
     <div>
-      {design === "new" ? (
-        <>
-          {detailSection}
-          {roomSection}
-          <PropertyAmenitiesNew groups={property.featureGroups} />
-        </>
-      ) : (
-        <>
-          {featureSections[0]}
-          {roomSection}
-          {featureSections.slice(1)}
-          {detailSection}
-        </>
-      )}
+      <>
+        {detailSection}
+        {roomSection}
+        <PropertyAmenitiesNew groups={property.featureGroups} />
+      </>
 
       {property.mapEmbedUrl ? (
-        <PropertySection
-          id="location-map"
-          title={t(design === "new" ? "redesign.location" : "locationMap")}
-        >
+        <PropertySection id="location-map" title={t("redesign.location")}>
           {isGoogleMapsEmbedUrl(property.mapEmbedUrl) ? (
             <iframe
               allowFullScreen
@@ -183,7 +166,9 @@ export async function PropertySupplementaryContent({
                 <div className="border-rule border-t p-4">
                   <h3 className="text-brand font-semibold">{plan.name}</h3>
                   {plan.description ? (
-                    <p className="text-muted mt-1 text-sm">{plan.description}</p>
+                    <p className="text-muted mt-1 text-sm">
+                      {plan.description}
+                    </p>
                   ) : null}
                 </div>
               </article>
@@ -210,7 +195,9 @@ export async function PropertySupplementaryContent({
                     +
                   </span>
                 </summary>
-                <p className="text-muted max-w-3xl pb-5 leading-7">{faq.answer}</p>
+                <p className="text-muted max-w-3xl pb-5 leading-7">
+                  {faq.answer}
+                </p>
               </details>
             ))}
           </div>
@@ -219,43 +206,6 @@ export async function PropertySupplementaryContent({
 
       <PropertyTestimonials testimonials={property.testimonials} />
     </div>
-  );
-}
-
-function FeatureGroup({
-  group,
-  index,
-}: {
-  group: PropertyContent["featureGroups"][number];
-  index: number;
-}) {
-  return (
-    <PropertySection id={`amenities-${index + 1}`} title={group.title}>
-      <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 xl:grid-cols-4">
-        {group.items.map((item, itemIndex) => (
-          <li
-            className="flex min-w-0 items-start gap-4"
-            key={`${item.label}-${itemIndex}`}
-          >
-            {item.icon ? (
-              <span className="relative mt-0.5 block h-8 w-8 shrink-0">
-                <Image
-                  alt=""
-                  aria-hidden="true"
-                  className="object-contain"
-                  fill
-                  sizes="32px"
-                  src={item.icon}
-                />
-              </span>
-            ) : null}
-            <span className="text-muted text-[15px] leading-6 font-semibold">
-              {item.label}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </PropertySection>
   );
 }
 

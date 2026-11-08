@@ -2,7 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-import { resolveDesignReviewValues } from "./design-review";
+import { getDesignQueryRedirect } from "./i18n/design-query-redirect";
 import { isLocale, isPublicLocale } from "./i18n/locales";
 import { getLegacyTestimonialDestination } from "./i18n/legacy-testimonial-redirects";
 import {
@@ -17,6 +17,13 @@ export default function proxy(request: NextRequest) {
   if (hasUnpublishedLocalePrefix(request.nextUrl.pathname)) {
     return new NextResponse(null, { status: 404 });
   }
+
+  const designDestination = getDesignQueryRedirect(
+    request.nextUrl.pathname,
+    request.nextUrl.search,
+  );
+  if (designDestination)
+    return permanentPublicRedirect(request, designDestination);
 
   const testimonialDestination = getLegacyTestimonialDestination(
     request.nextUrl.pathname,
@@ -45,25 +52,10 @@ export default function proxy(request: NextRequest) {
   }
 
   if (isEnglishOnlyWebStoryPath(request.nextUrl.pathname)) {
-    return applyDesignReviewIndexing(request, NextResponse.next());
+    return NextResponse.next();
   }
 
-  return applyDesignReviewIndexing(request, routeLocale(request));
-}
-
-function applyDesignReviewIndexing(
-  request: NextRequest,
-  response: NextResponse,
-) {
-  const review = resolveDesignReviewValues(
-    request.nextUrl.searchParams.getAll("design"),
-  );
-
-  if (review.enabled) {
-    response.headers.set("X-Robots-Tag", "noindex, nofollow");
-  }
-
-  return response;
+  return routeLocale(request);
 }
 
 function permanentPublicRedirect(request: NextRequest, location: string) {

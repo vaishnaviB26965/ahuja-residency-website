@@ -156,7 +156,7 @@
     "dbName": "pc0"
   },
   "home": {
-    "label": "Homepage (current design)",
+    "label": "Shared homepage and company content",
     "path": "/",
     "fields": {
       "hero": {
@@ -664,7 +664,7 @@
   },
   "property-search": {
     "label": "All stays introduction",
-    "path": "/blogs/search-listing/?design=new",
+    "path": "/blogs/search-listing/",
     "fields": {
       "metadata": {
         "kind": "group",
@@ -4647,8 +4647,8 @@
     "dbName": "pc19"
   },
   "destination-gurugram": {
-    "label": "Gurugram destination (new design)",
-    "path": "/gurugram/?design=new",
+    "label": "Gurugram destination",
+    "path": "/gurugram/",
     "fields": {
       "metadata": {
         "kind": "group",
@@ -5024,7 +5024,7 @@
   },
   "help": {
     "label": "Help page introductions",
-    "path": "/faqs/?design=new",
+    "path": "/faqs/",
     "fields": {
       "title": {
         "kind": "text",

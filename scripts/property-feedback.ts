@@ -126,7 +126,7 @@ export function removeReviewedMedia(property: Property, filenames: string[], med
     if (property.heroImageFocalPoints?.length) data.heroImageFocalPoints = property.heroImageFocalPoints.filter((_, index) => keep(property.heroImages[index]));
   }
   if (property.galleryImages?.some((image) => !keep(image))) data.galleryImages = property.galleryImages.filter(keep).map(id);
-  for (const key of ["listingImage", "redesignListingImage", "redesignHomepageImage"] as const) if (property[key] && !keep(property[key]!)) data[key] = id(hero[0]);
+  for (const key of ["listingImage", "redesignListingImage", "homepageImage"] as const) if (property[key] && !keep(property[key]!)) data[key] = id(hero[0]);
   if (!keep(property.seo.image)) data.seo = { ...property.seo, image: id(hero[0]) };
   if (property.rooms?.some((room) => room.images.some((image) => !keep(image)))) {
     data.rooms = property.rooms.map((room) => {
