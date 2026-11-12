@@ -218,14 +218,15 @@
 
 .about-new-board-image {
   position: relative;
-  min-height: clamp(15rem, 26vw, 20rem);
+  aspect-ratio: 1;
   overflow: hidden;
   background: var(--about-panel);
 }
 
 .about-new-board-image img,
 .about-new-leadership-image img {
-  object-fit: cover;
+  /* Keep every portrait visible, including taller source photographs. */
+  object-fit: contain;
   object-position: top center;
   filter: saturate(0.92);
 }
@@ -292,7 +293,7 @@
 
 .about-new-leadership-image {
   position: relative;
-  min-height: clamp(13.75rem, 20vw, 16.25rem);
+  aspect-ratio: 1;
   overflow: hidden;
   background: var(--about-panel);
 }
@@ -530,12 +531,20 @@
 }
 
 @media (max-width: 48.75rem) {
+  .about-new-leadership-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
   .about-new-board-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
+@media (max-width: 30rem) {
   .about-new-leadership-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 40%)), 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

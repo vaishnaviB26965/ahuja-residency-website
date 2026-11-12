@@ -77,7 +77,7 @@ export async function DiningContact({
           </p>
           <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-9">
             <Link
-              className="font-display bg-accent inline-flex min-h-[50px] items-center justify-center rounded-[25px] px-[30px] text-sm uppercase text-white transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="font-display bg-brand inline-flex min-h-[50px] items-center justify-center rounded-[25px] px-[30px] text-sm uppercase text-white transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               href={enquiryHref ?? "/contact-us/"}
             >
               {contactLabel}

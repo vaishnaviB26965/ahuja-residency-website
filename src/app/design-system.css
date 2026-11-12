@@ -86,6 +86,10 @@ html main :is(p, blockquote, li, figcaption) {
 html :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+  /* Keep a visible focus boundary on both light and dark surfaces. */
+  box-shadow:
+    0 0 0 2px var(--design-primary),
+    0 0 0 4px var(--design-white);
 }
 
 

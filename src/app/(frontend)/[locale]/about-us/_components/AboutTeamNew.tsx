@@ -21,7 +21,7 @@ export function AboutTeamNew({ content, members }: { content: AboutContent; memb
                 <Image
                   alt={director.name}
                   fill
-                  sizes="(max-width: 48.75rem) 100vw, (max-width: 68.75rem) 50vw, 33vw"
+                  sizes="(max-width: 36rem) 100vw, (max-width: 68.75rem) 50vw, 33vw"
                   src={director.portrait.url}
                   style={director.portrait.focalX !== undefined && director.portrait.focalY !== undefined ? { objectPosition: `${director.portrait.focalX}% ${director.portrait.focalY}%` } : undefined}
                 />
@@ -66,7 +66,7 @@ export function AboutTeamNew({ content, members }: { content: AboutContent; memb
                 <Image
                   alt={member.name}
                   fill
-                  sizes="(max-width: 48.75rem) 50vw, (max-width: 68.75rem) 33vw, 25vw"
+                  sizes="(max-width: 30rem) 100vw, (max-width: 48.75rem) 50vw, (max-width: 68.75rem) 33vw, 25vw"
                   src={member.portrait.url}
                   style={member.portrait.focalX !== undefined && member.portrait.focalY !== undefined ? { objectPosition: `${member.portrait.focalX}% ${member.portrait.focalY}%` } : undefined}
                 />
