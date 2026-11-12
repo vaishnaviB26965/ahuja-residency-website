@@ -950,6 +950,11 @@
   color: var(--design-link-hover);
 }
 
+.home-design-new .home-property-card a:hover .action-control,
+.home-design-new .home-property-card a:focus-visible .action-control {
+  background-color: transparent;
+}
+
 .home-design-new .home-new-stay-image img,
 .home-design-new .home-property-card-image img,
 .home-design-new .home-new-journeys img {
