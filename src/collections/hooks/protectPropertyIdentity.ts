@@ -5,9 +5,11 @@ import type { Property } from "../../payload-types.ts";
 
 export const protectPropertyIdentity: CollectionBeforeChangeHook<Property> = ({
   data,
+  operation,
   originalDoc,
 }) => {
   if (
+    operation === "update" &&
     originalDoc &&
     changesPropertyIdentity(originalDoc, {
       propertyType: data.propertyType,

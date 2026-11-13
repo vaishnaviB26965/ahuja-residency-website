@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { protectPropertyIdentity } from "../src/collections/hooks/protectPropertyIdentity.ts";
+
 import { mapCmsPropertyPageData } from "../src/cms/property-page-data.ts";
 import {
   mapCmsPropertyListing,
@@ -4032,6 +4034,43 @@ test("blocks identity changes for every persisted Property", () => {
     changesPropertyIdentity(current, { slug: current.slug }),
     false,
   );
+});
+
+test("allows initial Property identities when Payload supplies an empty original document", () => {
+  for (const slug of ["ahuja-residency-greater-noida", "anvarat-air-haridwar"]) {
+    const data = { propertyType: "hotel", slug };
+    assert.equal(
+      protectPropertyIdentity({ data, operation: "create", originalDoc: {} }),
+      data,
+    );
+  }
+});
+
+test("allows a duplicated Property to receive its own identity", () => {
+  const data = { propertyType: "hotel", slug: "new-hotel" };
+  assert.equal(
+    protectPropertyIdentity({
+      data,
+      operation: "create",
+      originalDoc: { propertyType: "service-apartment", slug: "source-property" },
+    }),
+    data,
+  );
+});
+
+test("protects existing Property URLs while allowing routine content and publication updates", () => {
+  for (const _status of ["draft", "published"]) {
+    const originalDoc = { propertyType: "hotel", slug: "existing-hotel", _status };
+    for (const data of [{ slug: "renamed-hotel" }, { propertyType: "service-apartment" }]) {
+      assert.throws(
+        () => protectPropertyIdentity({ data, operation: "update", originalDoc }),
+        /approved URL migration/,
+      );
+    }
+    for (const data of [{ name: "Updated name" }, { _status: "published" }, { slug: originalDoc.slug, propertyType: originalDoc.propertyType }]) {
+      assert.equal(protectPropertyIdentity({ data, operation: "update", originalDoc }), data);
+    }
+  }
 });
 
 test("removes only unpublished Property detail routes from the sitemap", () => {
