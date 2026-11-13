@@ -216,8 +216,10 @@
   contain-intrinsic-block-size: auto 40rem;
 }
 
-.about-new-board-image {
+.about-new-board-image,
+.about-new-leadership-image {
   position: relative;
+  flex: none;
   aspect-ratio: 1;
   overflow: hidden;
   background: var(--about-panel);
@@ -289,13 +291,6 @@
   flex-direction: column;
   content-visibility: auto;
   contain-intrinsic-block-size: auto 24rem;
-}
-
-.about-new-leadership-image {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: var(--about-panel);
 }
 
 .about-new-leadership-grid h3 {
