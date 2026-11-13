@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { protectPropertyIdentity } from "../src/collections/hooks/protectPropertyIdentity.ts";
+import { getPropertyPhotoTitleFilter } from "../src/cms/property-photo-titles.ts";
 
 import { mapCmsPropertyPageData } from "../src/cms/property-page-data.ts";
 import {
@@ -229,6 +230,14 @@ test("property photo titles follow their image identity across banners, gallerie
   assert.equal(result.roomTypes[0].images[0].title, "Guest room");
   assert.equal(result.galleryImages[0].alt, "First image description", "A visible title must not replace accessibility text.");
   assert.equal(mapCmsPropertyPageData(property({ heroImages: [first] })).property.heroImages[0].title, undefined, "Titles belong to the property, not shared Media.");
+});
+
+test("photo title choices use the property's photos instead of unrelated or duplicate uploads", () => {
+  const source = { heroImages: [168, { id: 166 }, 170], galleryImages: [168, 138], rooms: [{ images: [138, { id: 139 }] }] };
+  assert.deepEqual(getPropertyPhotoTitleFilter(source), { id: { in: [168, 166, 170, 138, 139] } });
+  assert.deepEqual(getPropertyPhotoTitleFilter({}), { id: { in: [] } });
+  assert.deepEqual(getPropertyPhotoTitleFilter({ heroImages: [null, 168], rooms: [{ images: null }] }), { id: { in: [168] } });
+  assert.deepEqual(getPropertyPhotoTitleFilter(source, { id: 1161 }).id.in, [168, 166, 170, 138, 139, 1161], "Retain an existing saved selection without offering other unused uploads.");
 });
 
 test("empty translated photo titles stay absent without inventing or borrowing labels", () => {

@@ -15,6 +15,7 @@ import {
   updateDraftsOrManagePublishedContent,
 } from "@/cms/access";
 import { importSourceField, validateSlug } from "@/cms/fields";
+import { getPropertyPhotoTitleFilter } from "@/cms/property-photo-titles";
 import { getPreviewUrl } from "@/cms/preview-url";
 import { validateGoogleMapsUrl } from "@/cms/google-maps-url";
 import { protectPropertyIdentity } from "@/collections/hooks/protectPropertyIdentity";
@@ -375,7 +376,19 @@ export const Properties: CollectionConfig = {
                 description: "Optional visible titles for this property's banner, gallery and room photos. Choose a photo already used on this property. Titles are separate from Media accessibility descriptions; leave a language blank to show no title in that language.",
               },
               fields: [
-                { name: "image", label: "Photo", type: "upload", relationTo: "media", required: true },
+                {
+                  name: "image",
+                  label: "Photo",
+                  type: "upload",
+                  relationTo: "media",
+                  required: true,
+                  admin: { allowCreate: false },
+                  filterOptions: ({ data, siblingData }) =>
+                    getPropertyPhotoTitleFilter(
+                      data,
+                      (siblingData as { image?: number | { id: number } } | undefined)?.image,
+                    ),
+                },
                 { name: "title", label: "Photo title", type: "text", localized: true, maxLength: 120 },
               ],
               validate: (rows) => {

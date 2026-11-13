@@ -32,7 +32,7 @@ rights. The following content and capability work remains:
 | All Stays | Omit, relabel or implement guest, amenity, neighbourhood, sorting, map, price and availability controls only with complete data/contracts. Existing date inputs are browse filters. |
 | Property | Decide structured street addresses, policies, sourced reviews/ratings and room/mobile rate actions. Keep rooms conditional. Prices remain absent without an authoritative provider source. |
 | Dining | Confirm property-specific hours, cuisine, seating and outlet phones. Café Breeze and Asagao now accept dining/event enquiries through the existing delivery contract; reservations remain separately confirmed. |
-| Events | Reconcile venue inventory, every area/capacity and catering/support claim; approve the phone/Contact handoff or a distinct event form. Missing Aura, Sky Pavilion and KLJ lawn figures remain in the feedback tracker. |
+| Events | Reconcile venue inventory, every area/capacity and catering/support claim. The landing-page proposal action uses the existing Banquets form; additional meeting-venue choices need verified venue/routing support. Missing Aura, Sky Pavilion and KLJ lawn figures remain in the feedback tracker. |
 | Managed Housing | Approve service scope, meal/cook availability, lead times, billing/account arrangements and Japanese copy. The expanded eleven-field form is implemented and uses the active enquiry pipeline. |
 | Story / Team | Confirm people/roles, founding claims, archival photo rights/caption and sister-company destinations; Ahuja Rentals needs a verified destination or explicit omission. Sister Companies remains on Team. |
 | Help | Approve FAQ policies, operating hours, response/language claims and supported booking-change/quote actions. |

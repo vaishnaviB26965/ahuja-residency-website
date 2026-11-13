@@ -31,9 +31,9 @@ export async function EventsPageNew({
             <p>{content.redesign.description}</p>
           </div>
           <div className="events-new-actions">
-            <a className="events-new-action" href={content.contact.href}>
+            <Link className="events-new-action" href="/banquets/#venue-enquiry">
               {content.redesign.requestProposal}
-            </a>
+            </Link>
             <a className="events-new-text-action" href="#capacity">
               {content.redesign.seeCapacities}
             </a>
