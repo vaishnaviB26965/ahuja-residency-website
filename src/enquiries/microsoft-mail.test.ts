@@ -27,7 +27,7 @@ function stagingTask(){
   {sheets:null,salesforce:null,guestMail:null,staffMail:{transport:"microsoft-staging"}})[0];
   assert.equal(task.provider,"mail");if(task.provider!=="mail")throw new Error("Missing staging task");return task;
 }
-const health={pending:0,unknown:0,interrupted:0,rejected:0,maintenance:0,overdue:0,heartbeatAgeSeconds:0};
+const health={pending:0,unknown:0,interrupted:0,rejected:0,maintenance:0,overdue:0,heldStaffMail:0,overdueHeldStaffMail:0,heartbeatAgeSeconds:0};
 function storeFor(task:ReturnType<typeof stagingTask>,journal:DeliveryJournal):Pick<PostgresEnquiryJournal,"processBatch"|"recordWorkerHeartbeat"|"health">{
   return{async processBatch(run){await run({reference,plan:[task]},journal);return{processed:1};},
     async recordWorkerHeartbeat(){},async health(){return health;}};

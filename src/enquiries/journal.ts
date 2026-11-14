@@ -100,18 +100,34 @@ export class PostgresEnquiryJournal {
   }
 
   async health(): Promise<EnquiryHealth> {
-    const result = await this.pool.query(`SELECT
+    const result = await this.pool.query(`WITH held_staff_mail AS (
+      SELECT mail.reference FROM enquiry.tasks mail JOIN enquiry.requests r ON r.reference=mail.reference
+      WHERE mail.task_id='staff-email' AND mail.state='unknown' AND json_array_length(r.plan)=3
+        AND encode(sha256(convert_to(r.plan::text,'UTF8')),'hex')=r.plan_hash
+        AND EXISTS (SELECT 1 FROM json_array_elements(r.plan) p
+          WHERE p->>'id'='staff-email' AND p->>'provider'='mail'
+            AND encode(sha256(convert_to(p::text,'UTF8')),'hex')=mail.fingerprint)
+        AND (SELECT count(DISTINCT p->>'provider') FROM json_array_elements(r.plan) p
+          JOIN enquiry.tasks completed ON completed.reference=r.reference AND completed.task_id=p->>'id'
+          WHERE p->>'provider' IN ('sheets','salesforce') AND completed.state='accepted'
+            AND encode(sha256(convert_to(p::text,'UTF8')),'hex')=completed.fingerprint
+            AND completed.receipt IS NOT NULL AND btrim(completed.receipt)<>'' AND NOT completed.maintenance_pending)=2
+      ) SELECT
       count(*) FILTER (WHERE t.state IN ('pending','in_flight') OR (t.state='rejected' AND t.retryable))::int AS pending,
       count(*) FILTER (WHERE t.state='unknown')::int AS unknown,
       count(*) FILTER (WHERE t.state='in_flight' AND (t.claimed_at IS NULL OR t.claimed_at<now()-interval '5 minutes'))::int AS interrupted,
       count(*) FILTER (WHERE t.state='rejected' AND NOT t.retryable)::int AS rejected,
       count(*) FILTER (WHERE t.maintenance_pending)::int AS maintenance,
       count(*) FILTER (WHERE (t.state<>'accepted' OR t.maintenance_pending) AND r.created_at<now()-interval '5 minutes')::int AS overdue,
+      count(*) FILTER (WHERE held.reference IS NOT NULL)::int AS held_staff_mail,
+      count(*) FILTER (WHERE held.reference IS NOT NULL AND r.created_at<now()-interval '5 minutes')::int AS overdue_held_staff_mail,
       (SELECT extract(epoch FROM now()-completed_at)::float8 FROM enquiry.worker_status WHERE singleton) AS heartbeat_age
-      FROM enquiry.tasks t JOIN enquiry.requests r ON r.reference=t.reference`);
+      FROM enquiry.tasks t JOIN enquiry.requests r ON r.reference=t.reference
+      LEFT JOIN held_staff_mail held ON held.reference=t.reference AND t.task_id='staff-email'`);
     const row = result.rows[0];
     return { pending: row.pending, unknown: row.unknown, interrupted: row.interrupted, rejected: row.rejected,
-      maintenance: row.maintenance, overdue: row.overdue, heartbeatAgeSeconds: row.heartbeat_age ?? null };
+      maintenance: row.maintenance, overdue: row.overdue, heldStaffMail: row.held_staff_mail,
+      overdueHeldStaffMail: row.overdue_held_staff_mail, heartbeatAgeSeconds: row.heartbeat_age ?? null };
   }
 
   deliveryJournal(): DeliveryJournal {

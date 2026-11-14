@@ -191,10 +191,22 @@ never disable certificate validation. Production journal retention is explicitly
 an internal configuration contract, not proof of guest acknowledgement.
 
 Production acceptance requires a recovery heartbeat within five minutes, no
-unknown/interrupted/permanently rejected work and no unresolved work older than
-five minutes. Recovery verifies all eight bound Sheet layouts, including with an
-empty queue. TEST permits supervised recovery without a recent heartbeat, but
-unresolved delivery errors still block acceptance.
+interrupted/permanently rejected work and no unresolved work older than five
+minutes, with one narrow exception: an unknown `staff-email` send does not block
+new enquiries when its immutable three-task plan and task fingerprints match and
+both its Sheet and Salesforce tasks have accepted receipts without pending
+maintenance. The uncertain send stays held, cannot replay and cannot expire as
+completed work. Unknown tracker/CRM work, unconfirmed receipts and other backlog
+still block acceptance. Recovery verifies all eight bound Sheet layouts, including
+with an empty queue. TEST retains the stricter unresolved-delivery gate and permits
+supervised recovery without a recent heartbeat.
+
+Acceptance and complete delivery recovery are separate signals. While only that
+staff-mail exception remains, public capabilities can report `enabled: true` and
+`recoveryReady: false`. Private health and worker readiness remain strict (503),
+so monitoring continues to report the unresolved delivery; a fresh heartbeat
+confirms the scheduled worker is running. This acceptance-only change preserves
+the existing task format, claims and compatible immutable recovery target.
 
 `POST /api/enquiries/` validates origin, bounded input, abuse controls, idempotency,
 version and server-resolved published context. Attribution is empty by default.

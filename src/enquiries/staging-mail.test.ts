@@ -63,7 +63,7 @@ test("mail stays blocked without explicit Preview access, while approved synthet
   const store: Pick<PostgresEnquiryJournal, "processBatch" | "recordWorkerHeartbeat" | "health"> = {
     async processBatch(run) { await run({ reference, plan: [task] }, journal); return { processed: 1 }; },
     async recordWorkerHeartbeat() {}, async health() { return { pending: 0, unknown: 0, interrupted: 0,
-      rejected: 0, maintenance: 0, overdue: 0, heartbeatAgeSeconds: 0 }; },
+      rejected: 0, maintenance: 0, overdue:0,heldStaffMail:0,overdueHeldStaffMail:0,heartbeatAgeSeconds: 0 }; },
   };
   const options = { reference, acquireToken: async () => "synthetic", http: (async () => {
     sent++; return Response.json({ id: receipt });

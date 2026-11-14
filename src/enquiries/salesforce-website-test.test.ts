@@ -66,7 +66,7 @@ function fixture() {
       await run(saved, journal); return { processed: 1 };
     },
     async recordWorkerHeartbeat() { assert.fail("A one-enquiry test must not refresh normal recovery health"); },
-    async health() { return { pending: 0, unknown: 0, interrupted: 0, rejected: 0, maintenance: 0, overdue: 0, heartbeatAgeSeconds: 0 }; },
+    async health() { return { pending: 0, unknown: 0, interrupted: 0, rejected: 0, maintenance: 0, overdue: 0, heldStaffMail: 0, overdueHeldStaffMail: 0, heartbeatAgeSeconds: 0 }; },
   };
   return { deps, store, receipts, saved: () => saved };
 }

@@ -56,7 +56,7 @@ test("worker rejects a Production mail task unless its explicit mode is selected
   let touched = false;
   const journal: DeliveryJournal = { async verifyPlan() { touched = true; }, async claim() { touched = true; return "claimed"; }, async record() {} };
   const store = { async processBatch(run) { await run({ reference, plan }, journal); return { processed: 1 }; }, async recordWorkerHeartbeat() {},
-    async health() { return { pending: 0, unknown: 0, interrupted: 0, rejected: 0, maintenance: 0, overdue: 0, heartbeatAgeSeconds: 0 }; } } satisfies Pick<PostgresEnquiryJournal, "processBatch" | "recordWorkerHeartbeat" | "health">;
+    async health() { return { pending: 0, unknown: 0, interrupted: 0, rejected: 0, maintenance: 0, overdue: 0, heldStaffMail: 0, overdueHeldStaffMail: 0, heartbeatAgeSeconds: 0 }; } } satisfies Pick<PostgresEnquiryJournal, "processBatch" | "recordWorkerHeartbeat" | "health">;
   await assert.rejects(processEnquiryQueue(store, "production", { reference, acquireToken: async () => "fixture", acquireMicrosoftToken: async () => { touched = true; return "fixture"; } }));
   assert.equal(touched, false);
 });
@@ -76,7 +76,7 @@ for (const legacy of [false, true]) test(`Production worker delivers the ${legac
     async record(_ref, id, result) { assert.equal(result.state, "accepted"); states.add(id); }, async recordMaintenance() {},
   };
   const store = { async processBatch(run) { await run({ reference, plan: activePlan }, journal); return { processed: 1 }; },
-    async recordWorkerHeartbeat() {}, async health() { return { pending: 0, unknown: 0, interrupted: 0, rejected: 0, maintenance: 0, overdue: 0, heartbeatAgeSeconds: 0 }; } } satisfies Pick<PostgresEnquiryJournal, "processBatch" | "recordWorkerHeartbeat" | "health">;
+    async recordWorkerHeartbeat() {}, async health() { return { pending: 0, unknown: 0, interrupted: 0, rejected: 0, maintenance: 0, overdue: 0, heldStaffMail: 0, overdueHeldStaffMail: 0, heartbeatAgeSeconds: 0 }; } } satisfies Pick<PostgresEnquiryJournal, "processBatch" | "recordWorkerHeartbeat" | "health">;
   const options = { reference, productionMail: true, acquireToken: async () => "fixture", acquireMicrosoftToken: async () => { mailTokens++; return "fixture-mail"; },
     http: (async (url, init) => {
       const href = String(url);

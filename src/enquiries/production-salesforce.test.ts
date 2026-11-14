@@ -68,7 +68,7 @@ for (const uncertain of [false, true]) test(`normal submission → production pl
   let touched = false;
   const store = { async processBatch(run: (accepted: NonNullable<typeof saved>, journal: DeliveryJournal) => Promise<void>) {
     await run(saved!, journal); return { processed: 1 }; }, async recordWorkerHeartbeat() {},
-    async health() { return { pending: 0, unknown: uncertain ? 1 : 0, interrupted: 0, rejected: 0, maintenance: 0, overdue: 0, heartbeatAgeSeconds: 0 }; } };
+    async health() { return { pending: 0, unknown: uncertain ? 1 : 0, interrupted: 0, rejected: 0, maintenance: 0, overdue: 0, heldStaffMail: 0, overdueHeldStaffMail: 0, heartbeatAgeSeconds: 0 }; } };
   const options = { reference: saved!.reference, productionSalesforce: true, productionMail: true,
     acquireToken: async () => "fixture-google", acquireMicrosoftToken: async () => "fixture-mail",
     acquireSalesforceToken: async () => { touched = true; return "fixture-crm"; },

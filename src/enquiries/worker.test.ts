@@ -6,7 +6,7 @@ import type { PostgresEnquiryJournal } from "./journal.ts";
 
 function store():Pick<PostgresEnquiryJournal,"processBatch"|"recordWorkerHeartbeat"|"health"> {
   return {async processBatch(){return {processed:0};},async recordWorkerHeartbeat(){},
-    async health(){return {pending:0,unknown:0,interrupted:0,rejected:0,maintenance:0,overdue:0,heartbeatAgeSeconds:0};}};
+    async health(){return {pending:0,unknown:0,interrupted:0,rejected:0,maintenance:0,overdue:0,heldStaffMail:0,overdueHeldStaffMail:0,heartbeatAgeSeconds:0};}};
 }
 
 test("worker selects the actual deployment identity and bounds busy queues",async()=>{

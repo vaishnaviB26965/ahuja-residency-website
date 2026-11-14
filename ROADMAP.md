@@ -131,12 +131,12 @@ obsolete staging-only release gates.
 [DEPLOYMENT.md](DEPLOYMENT.md#enquiry-delivery-boundary) owns flags, identities,
 monitoring, exact release/rollback targets and retention constraints.
 
-- [ ] Restore Production enquiry availability. The public capability endpoint
-  reports submissions disabled and recovery not ready on both the current and
-  preceding deployment, despite the approved acceptance/dispatch switches remaining
-  enabled. Inspect private health, the scoped database identity, recovery heartbeat
-  and queued delivery state; restore availability only when the existing readiness
-  checks pass. Public forms remain disabled until then.
+- [ ] Reconcile the held banquet staff notification. Its Sheet row is accepted
+  and its Salesforce lead reconciles exactly. Obtain exact message evidence or an
+  explicit staff acknowledgement of handling that enquiry, then record an audited
+  operator resolution without replaying uncertain mail. The isolated staff-mail
+  hold remains visible to monitoring while new enquiries can be accepted under
+  the [Production readiness contract](DEPLOYMENT.md#runtime-and-activation-contract).
 - [ ] Verify business propagation for the remaining form kinds and native CRM
   automation under separately authorized testing: Housing → Hotel Sales,
   Apartment check-in → custom Event Date and Restaurant date → Follow-up Date.

@@ -10,7 +10,7 @@ import { siteOrigin, localizedPath } from "../i18n/public-urls.mjs";
 import { getCmsPayload } from "../cms/get-payload.ts";
 import { enquiryConfiguration, type EnquiryConfiguration, type EnquiryOperation } from "./configuration.ts";
 import { verifyEnquiryDatabase, hostedEnquiryConnectionOptions } from "./database-access.ts";
-import { enquiryHealthReady } from "./health.ts";
+import { enquiryAcceptanceReady, enquiryHealthReady } from "./health.ts";
 import { processEnquiryQueue } from "./worker.ts";
 import { getMicrosoftMailBrokerToken, microsoftMailBrokerConnection } from "./microsoft-mail.ts";
 import { dispatchMicrosoftStagingAlerts } from "./microsoft-alerts.ts";
@@ -64,7 +64,8 @@ async function storageRuntime(operation: EnquiryOperation, config = enquiryConfi
 export async function getEnquiryRuntime(): Promise<SubmissionDependencies & { recoveryReady: boolean }> {
   const { config, journal } = await storageRuntime("accept");
   const health = config.hosted ? await journal.health() : undefined;
-  if (health && !enquiryHealthReady(health, config.environment === "production")) throw new Error("Enquiry worker requires attention");
+  if (health && !(config.environment === "production" ? enquiryAcceptanceReady(health)
+    : enquiryHealthReady(health, false))) throw new Error("Enquiry worker requires attention");
   return {
     journal,
     routing: { sheets: { environment: getSheetsEnvironment(config.environment) },
