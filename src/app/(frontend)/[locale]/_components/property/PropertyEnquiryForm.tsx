@@ -19,6 +19,7 @@ export function PropertyEnquiryForm({
 }) {
   const t = useTranslations("propertyAction");
   const enquiry = useEnquiryForm(propertyType === "hotel" ? "hotel" : "apartment");
+  const received = !!enquiry.receipt;
   const idPrefix = `property-enquiry-${propertyType}`;
 
   return (
@@ -76,7 +77,7 @@ export function PropertyEnquiryForm({
         />
 
         {propertyType === "hotel" ? (
-          <HotelStayFields idPrefix={idPrefix} />
+          <HotelStayFields idPrefix={idPrefix} key={received ? "received" : "editing"} received={received} />
         ) : (
           <ApartmentStayFields idPrefix={idPrefix} />
         )}
@@ -110,7 +111,7 @@ export function PropertyEnquiryForm({
   );
 }
 
-function HotelStayFields({ idPrefix }: { idPrefix: string }) {
+function HotelStayFields({ idPrefix, received }: { idPrefix: string; received: boolean }) {
   const t = useTranslations("propertyAction");
 
   return (
@@ -133,7 +134,7 @@ function HotelStayFields({ idPrefix }: { idPrefix: string }) {
       </div>
       <div className="grid grid-cols-2 gap-5">
         <TextField
-          defaultValue={1}
+          defaultValue={received ? undefined : 1}
           id={`${idPrefix}-adults`}
           label={t("adults")}
           min={1}
@@ -144,7 +145,7 @@ function HotelStayFields({ idPrefix }: { idPrefix: string }) {
           type="number"
         />
         <TextField
-          defaultValue={0}
+          defaultValue={received ? undefined : 0}
           id={`${idPrefix}-children`}
           label={t("children")}
           min={0}

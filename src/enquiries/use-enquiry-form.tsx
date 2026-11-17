@@ -73,6 +73,7 @@ export function useEnquiryForm(kind: EnquiryKind, version?: "company-housing-v1"
         setMessage(result.error === "notice-changed" ? text.noticeChanged : response.status === 422 ? text.invalid : response.status === 409 ? text.changed : text.failed);
         return;
       }
+      form.reset();
       setState("received");
       setMessage(`${text.received} ${result.reference}`);
       setReceipt(result.reference);

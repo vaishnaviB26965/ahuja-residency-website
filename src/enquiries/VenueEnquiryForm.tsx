@@ -21,7 +21,7 @@ export function VenueEnquiryForm({ venues, banquetOnly = false, initialVenueKey 
         <h2 id="venue-enquiry-title">{t(banquetOnly ? "proposalTitle" : "diningTitle")}</h2>
         <p>{t("disclaimer")}</p>
         <form aria-label={t(banquetOnly ? "proposalTitle" : "diningTitle")} aria-busy={enquiry.busy}
-          aria-describedby="venue-enquiry-status" onSubmit={enquiry.onSubmit}>
+          aria-describedby="venue-enquiry-status" onReset={() => setVenueKey("")} onSubmit={enquiry.onSubmit}>
           <p className={enquiry.loading || (enquiry.enabled && !enquiry.feedback) ? "sr-only" : undefined}
             id="venue-enquiry-status" role="status" aria-live="polite">
             {enquiry.loading ? null : enquiry.enabled ? enquiry.feedback : t("unavailable")}
